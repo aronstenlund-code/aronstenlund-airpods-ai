@@ -131,11 +131,27 @@ final class ReminderFlowTests: XCTestCase {
         mark("ENDED")
         // A168 (Angela Fable 2026-11-27 04:57): after three questions heard, the summary sheet comes first
         // (`practiceSummary.sheet`); the reminder question comes when it is closed.
+        // Run 46201069173: the sheet came ("Bra jobbat", Klar) but no element had the id `practiceSummary.done` (the
+        // sheet's own id is set on the whole sheet), so its Klar button is taken by label when the id is missing.
         let done = app.descendants(matching: .any).matching(identifier: "practiceSummary.done").firstMatch
-        if done.waitForExistence(timeout: 6) {
+        let title = app.staticTexts["Bra jobbat"]
+        var summaryUp = false
+        let summaryEnd = Date().addingTimeInterval(8)
+        repeat {
+            summaryUp = done.exists || title.exists
+            if !summaryUp { pause(0.5) }
+        } while !summaryUp && Date() < summaryEnd
+        if summaryUp {
             screen("sammanfattning", "The summary after Avsluta (A168)")
             log.append("A168 summary after Avsluta: \(Self.labels(in: app.debugDescription, kind: "StaticText").prefix(8).joined(separator: " | "))")
-            done.tap()
+            if done.exists {
+                done.tap()
+            } else {
+                log.append("A168: no element with the id practiceSummary.done; Klar by its label")
+                let klar = app.buttons.matching(NSPredicate(format: "label ==[c] 'Klar'")).allElementsBoundByIndex.last { $0.isHittable }
+                    ?? app.buttons["Klar"].firstMatch
+                klar.tap()
+            }
             testTaps += 1
             pause(1.5)
         } else {
