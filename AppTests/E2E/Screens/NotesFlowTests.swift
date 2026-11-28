@@ -22,32 +22,38 @@ final class NotesFlowTests: XCTestCase {
     private var started = Date()
     private var shots = 0
     private var pretend = false
+    /// `reserv`: the pretend page with the test server's `unavailable` mode (x-earmind-test: unavailable, K64): the
+    /// voice service is "out of credits" (files fail, /tts 503), so the phone's own voice reads (K124, D267).
+    private var pass = "vision"
 
-    /// What the correction adds: a third part of its own.
-    static let added = "Repetition\nAllt vatten går runt i ett kretslopp."
+    /// What the correction adds: a third part of its own. The run's number makes the sound new on the server (D144:
+    /// a file's name comes from its text), so the `unavailable` mode has something to refuse.
+    static let added = "Repetition\nAllt vatten går runt i ett kretslopp. Körning \(Int(Date().timeIntervalSince1970) % 1_000_000)."
 
     func testNotes() throws {
         continueAfterFailure = true
         let env = ProcessInfo.processInfo.environment
         guard let folder = env["LUMEN_T64_OUT"] else { throw XCTSkip("T64 runs from scripts/apptest/t64.sh") }
         out = URL(fileURLWithPath: folder)
-        pretend = env["LUMEN_T64_MOCK"] == "1"
+        pass = env["LUMEN_T64_PASS"] ?? "vision"
+        pretend = pass != "vision"
         try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
         springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         addTeardownBlock { @MainActor [weak self] in self?.writeLog() }
         app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
         if pretend { app.launchArguments += ["-NoteScanMock", "1"] }
-        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = pass == "reserv" ? "unavailable" : "1"
         app.launch()
-        log.append("pass: \(pretend ? "pretend page (-NoteScanMock 1)" : "Apple's text recognition on t64-page.png")")
+        log.append("pass \(pass): \(pretend ? "pretend page (-NoteScanMock 1)" : "Apple's text recognition on t64-page.png")\(pass == "reserv" ? ", server mode unavailable" : "")")
 
         guard section("Första starten till Start", { firstStart() }) else { return }
         guard section("+ › Fota anteckningar › en sida ur bildbiblioteket", { snap() }) else { return }
         guard section("Kolla texten: det telefonen läste", { checkText() }) else { return }
         guard section("Rätta: en rad till i texten", { correct() }) else { return }
         guard section("Klar: texten i fältet, raden före Spela och styckena", { parts() }) else { return }
-        section("Ett tryck på stycke 2 spelar därifrån (Stycke 2 av 3)", { playFromPartTwo() })
+        section(pass == "reserv" ? "Utan röstkrediter: telefonens röst läser stycke 2 (K124)" : "Ett tryck på stycke 2 spelar därifrån (Stycke 2 av 3)",
+                { playFromPartTwo() })
         section("Stoppa", { stop() })
     }
 
@@ -125,6 +131,10 @@ final class NotesFlowTests: XCTestCase {
             : ["Vattnets kretslopp", "Nederbörd", "Vatten avdunstar från hav och sjöar.", "- grundvatten"]
         let missing = expected.filter { !read.contains($0) }
         if !missing.isEmpty { ok = miss("the read text lacks: \(missing.joined(separator: " / "))") }
+        // A heading on its own line (A171: a short line without a full stop above a wider one).
+        for heading in (pretend ? ["Fotosyntesen", "Cellandningen"] : ["Vattnets kretslopp", "Nederbörd"]) where !read.contains(heading + "\n") {
+            note("the heading '\(heading)' did not get a line of its own (joined with the line under it)")
+        }
         // Two parts: a blank line between the sections.
         if !read.contains("\n\n") { ok = miss("no blank line between the two sections of the page") }
         if pretend {
@@ -196,13 +206,21 @@ final class NotesFlowTests: XCTestCase {
         }
         let deadline = Date().addingTimeInterval(75)
         var place: String?
+        var phoneLine: String?
+        var offLine: String?
         var reminded = false
         repeat {
             if !reminded, let notNow = find(["Inte nu"]), find(["Vill du ha en påminnelse?"]) != nil {
                 notNow.tap(); reminded = true; log.append("TAP Inte nu (reminder question)")
             }
             place = label(containing: "Stycke 2 av 3")
+            if pass == "reserv", phoneLine == nil {
+                phoneLine = label(containing: "Telefonens röst läser just nu")
+                offLine = offLine ?? label(containing: "Uppläsningen är tillfälligt avstängd")
+            }
+            if pass == "reserv", place != nil, phoneLine == nil { place = nil; pause(1); continue }
             if place == nil {
+                if pass == "reserv", offLine != nil, Date().timeIntervalSince(deadline) > -45 { break }
                 if let line = label(containing: "Ljudet kunde inte hämtas") ?? label(containing: "krediter räcker inte") {
                     log.append("the card says: \(line)")
                     shoot("spela-fel")
@@ -212,6 +230,10 @@ final class NotesFlowTests: XCTestCase {
             }
         } while place == nil && Date() < deadline
         shoot("spelar-stycke-2")
+        if pass == "reserv" {
+            log.append("the phone's voice: \(phoneLine ?? "-"), the A112 line: \(offLine ?? "-")")
+            if phoneLine == nil { log.append("labels while waiting: \(texts())"); return miss("no 'Telefonens röst läser just nu.' with the voice service out (K124)") }
+        }
         guard let place else {
             log.append("labels while waiting: \(texts())")
             return miss("no 'Stycke 2 av 3' on the card within 75 s")
@@ -310,7 +332,7 @@ final class NotesFlowTests: XCTestCase {
     private func shoot(_ name: String) {
         shots += 1
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        attachment.name = String(format: "t64-%@-%02d-%@", pretend ? "lats" : "vision", shots, name)
+        attachment.name = String(format: "t64-%@-%02d-%@", pass, shots, name)
         attachment.lifetime = .keepAlways
         add(attachment)
         log.append(String(format: "shot %@ at %.0f s", attachment.name ?? name, Date().timeIntervalSince(started)))
@@ -341,9 +363,9 @@ final class NotesFlowTests: XCTestCase {
     }
 
     private func writeLog() {
-        let title = "T64 notes through the views, \(pretend ? "pretend page" : "text recognition") (simulator, not a device)"
+        let title = "T64 notes through the views, pass \(pass) (simulator, not a device)"
         let text = ([title, "", "Sections:"] + sections + ["", "Log:"] + log).joined(separator: "\n")
-        try? text.write(to: out.appending(path: "t64-\(pretend ? "lats" : "vision")-log.txt"), atomically: true, encoding: .utf8)
+        try? text.write(to: out.appending(path: "t64-\(pass)-log.txt"), atomically: true, encoding: .utf8)
     }
 }
 #endif

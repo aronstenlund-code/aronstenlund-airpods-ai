@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # T64 part A (Toby (moln), D276): notes into Säg i AirPods through the views (A171). A printed page of notes
 # (AppTests/E2E/Notes/t64-page.png) goes into the Simulator's photo library (no camera there); the test picks it under
-# "Fota anteckningar", checks and corrects the text, and plays from part 2. Two passes: Apple's text recognition on the
-# picture, then the pretend page (-NoteScanMock 1). Fake audio only (LUMEN_TEST_HEADER, D180: 0 ElevenLabs).
+# "Fota anteckningar", checks and corrects the text, and plays from part 2. Three passes: Apple's text recognition on the
+# picture, the pretend page (-NoteScanMock 1), and the pretend page with the server's `unavailable` mode (the
+# phone's voice reads, K124). Fake audio only (LUMEN_TEST_HEADER, D180: 0 ElevenLabs).
 #
 #   scripts/apptest/t64.sh
 #
@@ -39,7 +40,7 @@ test -n "$UDID" || { echo "::error::no Simulator"; exit 1; }
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
 
 FINAL=0
-for PASS in vision lats; do
+for PASS in vision lats reserv; do
   echo "::group::T64 $PASS"
   xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true
   xcrun simctl erase "$UDID"
@@ -55,8 +56,7 @@ for PASS in vision lats; do
   LOGPID=$!
   RESULT="$OUT/logs/t64-$PASS.xcresult"
   rm -rf "$RESULT"
-  MOCK=0; [ "$PASS" = lats ] && MOCK=1
-  TEST_RUNNER_LUMEN_T64_OUT="$OUT" TEST_RUNNER_LUMEN_T64_MOCK="$MOCK" \
+  TEST_RUNNER_LUMEN_T64_OUT="$OUT" TEST_RUNNER_LUMEN_T64_PASS="$PASS" \
   xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreenTour \
     -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$DD" -resultBundlePath "$RESULT" \
     -only-testing:"LumenScreenTour/NotesFlowTests" CODE_SIGNING_ALLOWED=NO \
@@ -77,7 +77,7 @@ python3 -I "$ROOT/scripts/apptest/screens_index.py" rename "$OUT/screens" || tru
   echo '```'
   cat "$OUT/logs/status.txt" 2>/dev/null
   echo '```'
-  for PASS in vision lats; do
+  for PASS in vision lats reserv; do
     echo
     echo "### $PASS"
     echo '```'
