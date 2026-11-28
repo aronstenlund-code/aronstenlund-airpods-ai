@@ -6,7 +6,7 @@ import { toSpeech } from "../answer/speech.ts";
 import { wordsToNumber } from "../answer/svnum.ts";
 import { pronounce } from "../tts/handler.ts";
 import { sentenceTimes, TEXT_LIMITS, voicedPart } from "./text.ts";
-import { polishVoice, preVoice, V4_MODEL, VOICE_RULES_VERSION, withPauseTag } from "./voicerules.ts";
+import { notesVoice, polishVoice, preVoice, V4_MODEL, VOICE_RULES_VERSION, withPauseTag } from "./voicerules.ts";
 import { type QuotaAnswer, walletFields } from "../_shared/wallet.ts";
 import { cleanStyle, mapOffset, STYLE_MODEL, styledKey, type Styler } from "./style.ts";
 import { textLanguage } from "../exam/read.ts";
@@ -301,6 +301,7 @@ export interface DrillDeps {
 
 /** Exactly what the voice reads: no markdown, numbers and symbols in words, measured spellings (K18). */
 export function voiceText(s: string, lang = "", rules = 1): string {
+  s = notesVoice(s, lang, rules); // K125 (D276): version 6 – abbreviations, subscripts, numbered lines first
   // K74: rules version 2 adds the table in voicerules.ts (abbreviations, brackets, slashes, symbols, quotes, long
   // sentences); version 1 is exactly the text before K74 (drills made earlier keep their hashes)
   if (lang) {

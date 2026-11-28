@@ -3141,7 +3141,7 @@
    "kind": "talformat",
    "lang": "sv",
    "rules4": "Mötet är klockan fjorton och trettio den tredje maj, till exempel i sal två B. Ta med cirka femtio kronor.",
-   "version": 5
+   "version": 6
   },
   "o105-harness/TT2": {
    "current": "Vattnet kokar vid hundra grader celsius och fryser vid noll grader celsius. Skolan har tolvhundrafemtio elever, tolv procent fler än tvåtusen nitton.",
@@ -3150,7 +3150,7 @@
    "kind": "talformat",
    "lang": "sv",
    "rules4": "Vattnet kokar vid hundra grader celsius och fryser vid noll grader celsius. Skolan har tolvhundrafemtio elever, tolv procent fler än tvåtusen nitton.",
-   "version": 5
+   "version": 6
   },
   "o105-harness/TT3": {
    "current": "Läs sidan fyrtiofem till fyrtiosju och kapitel tre. pH sju är neutralt, H två O är vatten och C O två koldioxid.",
@@ -3159,7 +3159,7 @@
    "kind": "talformat",
    "lang": "sv",
    "rules4": "Läs sidan fyrtiofem till fyrtiosju och kapitel tre. pH sju är neutralt, vatten är vatten och koldioxid koldioxid.",
-   "version": 5
+   "version": 6
   },
   "o105-harness/TT4": {
    "current": "The meeting is at 2.30 pm on 3 May, e.g. in room 2B. Bring about $5.",
@@ -3168,7 +3168,7 @@
    "kind": "talformat",
    "lang": "en",
    "rules4": "The meeting is at 2.30 pm on 3 May, e.g. in room 2B. Bring about $5.",
-   "version": 5
+   "version": 6
   },
   "o105-harness/TT5": {
    "current": "Ring ett ett två vid nödläge, elva sjuttiosju för vård. Karl den tolfte dog sjuttonhundraarton, och Gustav den andre Adolf sextonhundratrettiotvå.",
@@ -3177,7 +3177,7 @@
    "kind": "talformat",
    "lang": "sv",
    "rules4": "Ring ett ett två vid nödläge, elva sjuttiosju för vård. Karl den tolfte dog sjuttonhundraarton, och Gustav den andre Adolf sextonhundratrettiotvå.",
-   "version": 5
+   "version": 6
   },
   "o105-harness/VO1": {
    "id": "VO1",
