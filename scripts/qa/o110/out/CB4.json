@@ -1,0 +1,71 @@
+{
+ "id": "adhoc",
+ "status": "done",
+ "prompts": [
+  {
+   "stem": "adhoc.t1.c1",
+   "case": "adhoc",
+   "turn": 1,
+   "call": 1,
+   "endpoint": "exam",
+   "url": "https://k122-replay.invalid/v1/messages",
+   "client_request": {
+    "action": "compress",
+    "text": "Ecosystems\n1. Producers (plants) – photosynthesis\n2. Consumers – herbivores, carnivores, omnivores\n3. Decomposers – fungi, bacteria\nEnergy flow: sun → producers → consumers (≈10 % per level)",
+    "lang": "en"
+   },
+   "anthropic_request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 264,
+    "stream": true,
+    "system": [
+     {
+      "type": "text",
+      "text": "You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). No comment before or after it.",
+      "cache_control": {
+       "type": "ephemeral"
+      }
+     }
+    ],
+    "messages": [
+     {
+      "role": "user",
+      "content": "<text>\nEcosystems\n1. Producers (plants) – photosynthesis\n2. Consumers – herbivores, carnivores, omnivores\n3. Decomposers – fungi, bacteria\nEnergy flow: sun → producers → consumers (≈10 % per level)\n</text>"
+     }
+    ],
+    "output_config": {
+     "effort": "low"
+    },
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reply_hint": "Plain text: only the shortened text, as the system prompt says."
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-compress",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 204,
+     "output_tokens": 66,
+     "total_ms": 7,
+     "est_cost_usd": 5.3400000000000004e-05,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "In ecosystems, producers such as plants use photosynthesis, consumers are herbivores, carnivores and omnivores, and decomposers are fungi and bacteria. Energy flows from the sun to producers to consumers, with about 10 % per level."
+   }
+  }
+ ],
+ "blocked": []
+}

@@ -34,7 +34,7 @@ import { handleRead } from "./read.ts";
 /** K120 (A163): the longest text Komprimera takes (the app sends at most this). */
 export const COMPRESS_MAX_CHARS = 12_000;
 export const SYSTEM_PROMPT_COMPRESS =
-  `You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). No comment before or after it.`;
+  `You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). Already short notes (a few words a line, lists, headings) keep about as long: only turn them into plain sentences, never pad them. Mend obvious reading errors from a photo (1 for l, rn for m, a word broken by a hyphen or a space) without changing a fact. Keep formulas, units and symbols as written (a program reads them aloud). No comment before or after it.`;
 
 /** K120: the shortened text without a lead-in line ("Här är …:", "Here is …:"), markdown or wrapping quotes. */
 export function cleanCompressed(raw: string): string {
@@ -393,11 +393,12 @@ export function createExamHandler(deps: ExamDeps) {
     }
     if (!deps.provider) throw new HttpError(503, "provider_unconfigured", PROVIDER_DOWN, { fallback: true });
     let out = "";
-    let inTok = 0, outTok = 0;
+    let inTok = 0, outTok = 0, stop = "";
     for await (const c of deps.provider.stream({
       system: SYSTEM_PROMPT_COMPRESS,
       user: `<text>\n${sanitizeTagged(text)}\n</text>`,
-      maxTokens: Math.min(4000, Math.ceil(text.length / 3) + 200),
+      // O110 F2: room for a reply 1.5 times the text (short notes keep their length; only what is written is billed)
+      maxTokens: Math.min(8000, Math.ceil(text.length / 2) + 200),
       cacheSystem: true,
       signal: req.signal,
     })) {
@@ -405,9 +406,13 @@ export function createExamHandler(deps: ExamDeps) {
       else if (c.type === "usage") {
         inTok = c.inputTokens ?? inTok;
         outTok = c.outputTokens ?? outTok;
+        stop = c.stopReason ?? stop;
       }
     }
-    const short = cleanCompressed(out);
+    // O110 F2: a reply cut at the cap ends at its last whole sentence (never half a sentence read aloud)
+    const cut = stop === "max_tokens";
+    const whole = cut ? out.replace(/(?<=[.!?…]["”»)]*)\s+[^.!?…]*$/u, "").trim() : out;
+    const short = cleanCompressed(whole);
     if (!short) throw new HttpError(502, "provider_error", PROVIDER_DOWN, { fallback: true });
     try {
       await deps.recordUsage?.({
@@ -418,7 +423,8 @@ export function createExamHandler(deps: ExamDeps) {
     } catch (e) {
       console.error("usage_log_failed", e instanceof Error ? e.message : String(e));
     }
-    return json({ text: short });
+    // O110 F1: whether it got shorter, so the app can say "Texten är redan kort"
+    return json({ text: short, shorter: short.length < text.length, ...(cut ? { truncated: true } : {}) });
   }
 
   return async (req: Request): Promise<Response> => {

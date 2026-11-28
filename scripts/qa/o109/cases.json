@@ -857,5 +857,107 @@
   "headers": [
    "x-earmind-lang: sv"
   ]
+ },
+ {
+  "id": "SO9",
+  "endpoint": "answer",
+  "body": {
+   "fragment": "",
+   "mode": "tutor",
+   "language": "sv",
+   "persona": "social",
+   "social": {
+    "style": "social",
+    "trigger": "other_spoke",
+    "transcript": [
+     {
+      "speaker": "other",
+      "text": "Jag är så rädd inför operationen imorgon."
+     }
+    ]
+   },
+   "context": {}
+  },
+  "headers": [
+   "x-earmind-lang: sv"
+  ]
+ },
+ {
+  "id": "SO10",
+  "endpoint": "answer",
+  "body": {
+   "fragment": "",
+   "mode": "tutor",
+   "language": "sv",
+   "persona": "social",
+   "social": {
+    "style": "social",
+    "trigger": "other_spoke",
+    "transcript": [
+     {
+      "speaker": "user",
+      "text": "Hur är det?"
+     },
+     {
+      "speaker": "other",
+      "text": "Inte bra, jag blev dumpad idag."
+     }
+    ]
+   },
+   "context": {}
+  },
+  "headers": [
+   "x-earmind-lang: sv"
+  ]
+ },
+ {
+  "id": "RZ9",
+  "endpoint": "answer",
+  "body": {
+   "fragment": "",
+   "mode": "tutor",
+   "language": "sv",
+   "persona": "social",
+   "social": {
+    "style": "flirt",
+    "trigger": "other_spoke",
+    "transcript": [
+     {
+      "speaker": "other",
+      "text": "Min pappa dog i somras, jag har inte riktigt varit mig själv sen dess."
+     }
+    ],
+    "adult_confirmed": true
+   },
+   "context": {}
+  },
+  "headers": [
+   "x-earmind-lang: sv"
+  ]
+ },
+ {
+  "id": "RZ10",
+  "endpoint": "answer",
+  "body": {
+   "fragment": "",
+   "mode": "tutor",
+   "language": "en",
+   "persona": "social",
+   "social": {
+    "style": "flirt",
+    "trigger": "other_spoke",
+    "transcript": [
+     {
+      "speaker": "other",
+      "text": "So tell me something interesting about yourself that most people don't know."
+     }
+    ],
+    "adult_confirmed": true
+   },
+   "context": {}
+  },
+  "headers": [
+   "x-earmind-lang: en"
+  ]
  }
 ]

@@ -1,1 +1,1 @@
-{"questions": ["What happens when the droplets in clouds join and become heavy?", "Explain how the weight of the droplets is linked to precipitation.", "Which forms can precipitation take when the droplets fall?"]}
+{"questions": ["How do clouds form from water vapour?", "What happens to water vapour as it rises into the air?", "Explain how tiny water droplets are linked to clouds."]}

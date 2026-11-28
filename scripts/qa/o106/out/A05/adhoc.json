@@ -25,10 +25,10 @@
           "data": {
             "answered": false,
             "timing": {
-              "meta_ms": 250,
+              "meta_ms": 190,
               "ttft_ms": null,
               "llm_first_token_ms": null,
-              "total_ms": 250
+              "total_ms": 190
             },
             "breakdown": {
               "direct": true,
@@ -62,10 +62,10 @@
       "done": {
         "answered": false,
         "timing": {
-          "meta_ms": 250,
+          "meta_ms": 190,
           "ttft_ms": null,
           "llm_first_token_ms": null,
-          "total_ms": 250
+          "total_ms": 190
         },
         "breakdown": {
           "direct": true,

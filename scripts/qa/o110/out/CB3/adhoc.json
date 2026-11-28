@@ -1,0 +1,71 @@
+{
+  "id": "adhoc",
+  "status": "done",
+  "prompts": [
+    {
+      "stem": "adhoc.t1.c1",
+      "case": "adhoc",
+      "turn": 1,
+      "call": 1,
+      "endpoint": "exam",
+      "url": "https://k122-replay.invalid/v1/messages",
+      "client_request": {
+        "action": "compress",
+        "text": "Blodet: röda blodkroppar (syre, hemoglobin), vita (försvar), blodplättar (levring). Ca 5 l blod hos en vuxen. Pulsen i vila ca 60–80 slag/min.",
+        "lang": "sv"
+      },
+      "anthropic_request": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 248,
+        "stream": true,
+        "system": [
+          {
+            "type": "text",
+            "text": "You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). No comment before or after it.",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<text>\nBlodet: röda blodkroppar (syre, hemoglobin), vita (försvar), blodplättar (levring). Ca 5 l blod hos en vuxen. Pulsen i vila ca 60–80 slag/min.\n</text>"
+          }
+        ],
+        "output_config": {
+          "effort": "low"
+        },
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "reply_hint": "Plain text: only the shortened text, as the system prompt says."
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-compress",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 191,
+          "output_tokens": 48,
+          "total_ms": 7,
+          "est_cost_usd": 0.000043100000000000004,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "I blodet finns röda blodkroppar för syre och hemoglobin, vita för försvar och blodplättar för levring. En vuxen har ca 5 l blod och pulsen i vila är ca 60–80 slag/min."
+      }
+    }
+  ],
+  "blocked": []
+}

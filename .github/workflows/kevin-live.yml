@@ -54,6 +54,7 @@ on:
           - d239-live.py
           - k123-live.py
           - k124-live.py
+          - k125-live.py
           - qa/o86_eval_reproduce.py
           - k93-live.py
           - k94-apple-root.py
