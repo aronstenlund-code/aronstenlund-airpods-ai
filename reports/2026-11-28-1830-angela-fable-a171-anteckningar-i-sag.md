@@ -80,7 +80,7 @@ Kevin byggde samtidigt `POST /drill split_text` med nio fall (`testdata/notes/k1
 tar bort skiljelinjer); mina **grupperar raderna** i stycken på telefonen, utan nät. På sex av nio fall blir antalet
 stycken detsamma. Tre skiljer sig i den här versionen: en mening bruten över flera rader (S5, S6) blir hos mig ett
 stycke per rad, och "---" med upprepad rubrik (S9) blir egna stycken. Jag rättar grupperingen för de fallen i en
-följdpunkt. Den större frågan – ska appen skicka Kevins städade delar som ljudstycken i stället för råa rader – rör
+följdpunkt (gjord, se tillägget sist). Den större frågan – ska appen skicka Kevins städade delar som ljudstycken i stället för råa rader – rör
 alla tre (appen, spelaren, servern) och är Deangelos att bestämma.
 
 ## Kända brister och risker
@@ -101,3 +101,16 @@ Inga nya. Kameran öppnas bara på ett tryck, bilden lämnar inte telefonen, och
 - A172:s delar i vyn när de finns: Upprepa stycket, raden om 2 och 3 tryck, "Fortsätt vid stycke 3".
 - Raden "Läses med telefonens röst · gratis" när K124/D270 ligger på main.
 - Prov på telefon: fota en sida handskrivna och en sida tryckta anteckningar.
+
+## Tillägg 2026-11-28 19:11 – följdpunkten: stycken räknas som serverns fall (K125 S1–S8)
+
+- **En mening som fortsätter över en radbrytning är ett stycke** (raden före slutar utan punkt, frågetecken,
+  utropstecken eller kolon och nästa börjar med liten bokstav) – förut blev det ett stycke per rad (S5, S6).
+- **En skiljelinje ("---", "***", "___") delar och läses inte upp:** `SaidText.isRule(_:)`; raden tas bort ur det
+  som sparas och spelas.
+- **Test:** Kevins fall S1–S8 i `testdata/notes/k125-split-cases.json` räknas nu lika i appen och på servern
+  (nytt test i `LumenTests/A171NotesTests.swift`). **S9 skiljer sig fortfarande** (appen 2 stycken, servern 1): en
+  upprepad rubrik efter en skiljelinje slår servern ihop med det förra stycket, appen låter den börja ett nytt. Jag
+  har lämnat det så – i listan är det tydligare att rubriken står kvar.
+- **iOS build 46171347995 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester,
+  App Store-arkivet)** (verifierat i CI, Simulator). 0 ElevenLabs, inga modellanrop.
