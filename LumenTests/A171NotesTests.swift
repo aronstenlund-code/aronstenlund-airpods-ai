@@ -217,4 +217,15 @@ import Testing
         #expect(en("Skriv, klistra in eller fota dina anteckningar") == "Type, paste or snap your notes")
         #expect(en("Komprimera allt") == "Compress all")
     }
+
+    /// Ke98 §4 (D270): while the voice service is out and the phone's own voice reads the text, the card says so
+    /// where the cost stands. Nothing is counted then.
+    @Test func theCardSaysWhenThePhonesVoiceReads() {
+        #expect(RepetitionModel.isReadByPhone(problem: CloudDrillAudio.phoneLine))
+        #expect(!RepetitionModel.isReadByPhone(problem: CloudDrillAudio.unavailableLine), "then the text is not read at all")
+        #expect(!RepetitionModel.isReadByPhone(problem: nil))
+        #expect(NoteText.phoneVoice == "Läses med telefonens röst · gratis")
+        let en = AppLanguage.en.bundle.localizedString(forKey: "Läses med telefonens röst · gratis", value: "(missing)", table: nil)
+        #expect(en == "Read with the phone's voice · free")
+    }
 }

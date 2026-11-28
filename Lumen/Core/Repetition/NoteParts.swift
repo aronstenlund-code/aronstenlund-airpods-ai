@@ -260,6 +260,8 @@ enum NoteText {
     static var compressPart: String { String(localized: "Komprimera stycket") }
     static var deletePart: String { String(localized: "Ta bort stycket") }
     static var playFromHere: String { String(localized: "Spelar från det här stycket") }
+    /// Where the cost stands, while the voice service is out and the phone's own voice reads (D270; Ke98 §4).
+    static var phoneVoice: String { String(localized: "Läses med telefonens röst · gratis") }
 
     // Fota anteckningar
     static var snap: String { String(localized: "Fota anteckningar") }

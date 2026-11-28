@@ -478,6 +478,10 @@ final class RepetitionModel {
     /// Texten fungerar som vanligt."). Not an error: nothing is counted and the sound comes when the credits are back.
     func isReadingAloudOff(_ drill: Drill) -> Bool { audio.problem(for: drill) == CloudDrillAudio.unavailableLine }
 
+    /// A171 (Ke98 §4, D270): the voice service is out and the phone's own voice reads this text. Nothing is counted.
+    func isReadByPhone(_ drill: Drill) -> Bool { Self.isReadByPhone(problem: audio.problem(for: drill)) }
+    nonisolated static func isReadByPhone(problem: String?) -> Bool { problem == CloudDrillAudio.phoneLine }
+
     /// Aron's phone 2026-11-17: the sound did not come and the player said "Ingen kontakt med EarMind just nu" with
     /// a pause button, as if something played. Whatever the reason the sound is not coming (the voice service is out,
     /// no contact, no network), the player that waits for it is stepped by hand and offers nothing to pause.

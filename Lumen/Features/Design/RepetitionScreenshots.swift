@@ -100,6 +100,8 @@ enum RepetitionDemo {
                                       // with the line before Spela, and the sheet Kolla texten after a photo (a
                                       // page read, and nothing found)
                                       "repNotes", "repNotesCheck", "repNotesNothing",
+                                      // … and the same notes while the phone's own voice reads (D270): no cost
+                                      "repNotesPhone",
                                       // A117 (D205, Ke69): the month's questions, visible
                                       "repCredits", "repHomeCredits"]
 
@@ -528,7 +530,8 @@ enum RepetitionDemo {
         SayText.stagedPicked = nil
         UserDefaults.standard.removeObject(forKey: SayText.mixKey)
         SayText.stagedCompressed = nil
-        if name == "repNotes" { // A171: notes of three parts in the field
+        SayText.stagedPhoneVoice = name == "repNotesPhone"
+        if name == "repNotes" || name == "repNotesPhone" { // A171: notes of three parts in the field
             model.store.save(history)
             model.store.save(drill)
             var credits = DrillQuota(used: 264, limit: 1500, per: "month", resets: "2026-12-01")
@@ -842,7 +845,7 @@ enum RepetitionDemo {
                  "repSayText", "repSayRefused", "repHomeCredits", "repSayCredits", "repSayCreditsShort",
                  "repHomeSaid", "repHomeSaidOnly", "repSayOnCard", "repSayUnlimited", "repSayStyle", "repSayVoices", "repSayVoicesUser",
                  "repOwnHome", "repOwnHomeFirst", "repOwnHomeEmpty", "repOwnOffer", "repOwnOfferDown",
-                 "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes",
+                 "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes", "repNotesPhone",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",
                  "repSayKeyboard", "repSayKeyboardStyle", "repSayKeyboardShort", "repSayKeyboardNumbers", "repShopShortKeyboard",
