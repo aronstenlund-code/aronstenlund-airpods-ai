@@ -3158,7 +3158,7 @@
    "version": 6
   },
   "o105-harness/TT4": {
-   "current": "The meeting is at 2.30 pm on 3 May, e.g. in room 2B. Bring about $5.",
+   "current": "The meeting is at 2.30 pm on 3 May, for example in room 2B. Bring about $5.",
    "id": "TT4",
    "in": "The meeting is at 2.30 pm on 3 May, e.g. in room 2B. Bring about $5.",
    "kind": "talformat",
@@ -7582,25 +7582,25 @@
    "id": "VB1",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Cellen Cellkärna – styr cellen, innehåller DNA Mitokondrie – cellandning, ATP Ribosom – bygger proteiner Cellmembran – släpper in eller ut ämnen Växtceller: plus cellvägg, kloroplaster, vakuol."
+   "spoken": "Cellen. Cellkärna, styr cellen, innehåller DNA. Mitokondrie, cellandning, ATP. Ribosom, bygger proteiner. Cellmembran, släpper in eller ut ämnen. Växtceller: plus cellvägg, kloroplaster, vakuol."
   },
   "o110-voice/VB2": {
    "id": "VB2",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Genetik Gen är lika med bit av DNA som kodar för ett protein Dominant, A, vs recessiv Aa gånger Aa ger en AA: två Aa: en aa, tre:ett i utseende."
+   "spoken": "Genetik. Gen är lika med bit av DNA som kodar för ett protein. Dominant, A, mot recessiv, a. Aa gånger Aa ger en AA: två Aa: en aa, tre till ett i utseende."
   },
   "o110-voice/VB3": {
    "id": "VB3",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Blodet: röda blodkroppar, syre, hemoglobin, vita, försvar, blodplättar, levring. Cirka fem liter blod hos en vuxen. Pulsen i vila cirka sextio till åttio slag eller min."
+   "spoken": "Blodet: röda blodkroppar, syre, hemoglobin, vita, försvar, blodplättar, levring. Cirka fem liter blod hos en vuxen. Pulsen i vila cirka sextio till åttio slag per minut."
   },
   "o110-voice/VB4": {
    "id": "VB4",
    "lang": "en",
    "rules": 6,
-   "spoken": "Ecosystems Producers, plants, – photosynthesis Consumers – herbivores, carnivores, omnivores Decomposers – fungi, bacteria Energy flow: sun, so producers, so consumers, is about 10 percent per level."
+   "spoken": "Ecosystems. One, Producers, plants, photosynthesis. Two, Consumers, herbivores, carnivores, omnivores. Three, Decomposers, fungi, bacteria. Energy flow: sun, so producers, so consumers, is about 10 percent per level."
   },
   "o110-voice/VB5": {
    "id": "VB5",
@@ -7612,19 +7612,19 @@
    "id": "VE1",
    "lang": "en",
    "rules": 6,
-   "spoken": "Vocabulary – week 12 abundant – riklig reluctant – motvillig to cope, with, – klara av thorough – noggrann nevertheless – ändå."
+   "spoken": "Vocabulary, week 12. abundant, riklig. reluctant, motvillig. to cope, with, klara av. thorough, noggrann. nevertheless, ändå."
   },
   "o110-voice/VE2": {
    "id": "VE2",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Glosor v. fjorton dog – hund to run, ran, run, – springa cheap – billig although – fast, trots att to borrow – låna, av någon."
+   "spoken": "Glosor vecka fjorton. Ett, dog, hund. Två, to run, ran, run, springa. Tre, cheap, billig. Fyra, although, fast, trots att. Fem, to borrow, låna, av någon."
   },
   "o110-voice/VE3": {
    "id": "VE3",
    "lang": "en",
    "rules": 6,
-   "spoken": "Irregular verbs: go – went – gone. See – saw – seen. Take – took – taken. Write – wrote – written."
+   "spoken": "Irregular verbs: go, went, gone. See, saw, seen. Take, took, taken. Write, wrote, written."
   },
   "o110-voice/VE4": {
    "id": "VE4",
@@ -7636,43 +7636,43 @@
    "id": "VE5",
    "lang": "en",
    "rules": 6,
-   "spoken": "Phrasal verbs give up equals sluta, ge upp look after equals ta hand om put off equals skjuta upp run out of equals få slut på."
+   "spoken": "Phrasal verbs. give up equals sluta, ge upp. look after equals ta hand om. put off equals skjuta upp. run out of equals få slut på."
   },
   "o110-voice/VH1": {
    "id": "VH1",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Franska revolutionen Började sjuttonhundraåttio nio, stormningen av Bastiljen fjortonde juli. Orsaker: statsskuld, svält, upplysningens idéer. Ludvig den sextonde avrättades sjuttonhundranittiotre. Napoleon tog makten sjuttonhundranittio nio."
+   "spoken": "Franska revolutionen. Började sjuttonhundraåttio nio, stormningen av Bastiljen fjortonde juli. Orsaker: statsskuld, svält, upplysningens idéer. Ludvig den sextonde avrättades sjuttonhundranittiotre. Napoleon tog makten sjuttonhundranittio nio."
   },
   "o110-voice/VH2": {
    "id": "VH2",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Gustav Vasa, fjortonhundranittiosex till femtonhundrasextio, Kung femtonhundratjugotre till femtonhundrasextio. Bröt m. katolska kyrkan femtonhundratjugosju, Västerås riksdag. Arvrike femtonhundrafyrtiofyra. Efterträddes av Erik den fjortonde."
+   "spoken": "Gustav Vasa, fjortonhundranittiosex till femtonhundrasextio. Kung femtonhundratjugotre till femtonhundrasextio. Bröt med katolska kyrkan femtonhundratjugosju, Västerås riksdag. Arvrike femtonhundrafyrtiofyra. Efterträddes av Erik den fjortonde."
   },
   "o110-voice/VH3": {
    "id": "VH3",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Första världskriget nittonhundrafjorton till nittonhundraarton Skotten i Sarajevo tjugoåttonde juni nittonhundrafjorton Allianser: Trippelalliansen vs Trippelententen Skyttegravskrig på västfronten USA in nineteen seventeen Versaillesfreden nittonhundranitton."
+   "spoken": "Första världskriget nittonhundrafjorton till nittonhundraarton. Ett, Skotten i Sarajevo tjugoåttonde juni nittonhundrafjorton. Två, Allianser: Trippelalliansen mot Trippelententen. Tre, Skyttegravskrig på västfronten. Fyra, USA in nittonhundrasjutton. Fem, Versaillesfreden nittonhundranitton."
   },
   "o110-voice/VH4": {
    "id": "VH4",
    "lang": "en",
    "rules": 6,
-   "spoken": "The Industrial Revolution Started in Britain c. 1760 Steam engine, James Watt, 1769, Factories, urbanisation, child labour Spread to Europe and the USA in the 19th century."
+   "spoken": "The Industrial Revolution. Started in Britain circa 1760. Steam engine, James Watt, 1769. Factories, urbanisation, child labour. Spread to Europe and the USA in the 19th century."
   },
   "o110-voice/VH5": {
    "id": "VH5",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Kalla kriget cirka nittonhundrafyrtiosju till nittonhundranittioett. USA vs Sovjet, kapprustning, Kubakrisen okt. nittonhundrasextiotvå, Berlinmuren föll nio nov nittonhundraåttio nio, Sovjet upplöstes dec. nittonhundranittioett."
+   "spoken": "Kalla kriget cirka nittonhundrafyrtiosju till nittonhundranittioett. USA mot Sovjet, kapprustning, Kubakrisen oktober nittonhundrasextiotvå, Berlinmuren föll nionde november nittonhundraåttio nio, Sovjet upplöstes december nittonhundranittioett."
   },
   "o110-voice/VK1": {
    "id": "VK1",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Syror och baser pH är mindre än sju sur, pH är lika med sju neutral, pH är större än sju basisk H C L. Saltsyra, pH är ungefär lika med en newton A O H, natriumhydroxid, pH är ungefär lika med fjorton Neutralisation. H C L plus N A O H ger natriumklorid plus vatten."
+   "spoken": "Syror och baser. pH är mindre än sju sur, pH är lika med sju neutral, pH är större än sju basisk. H C L, saltsyra, pH är ungefär lika med ett. N A O H, natriumhydroxid, pH är ungefär lika med fjorton. Neutralisation: saltsyra plus natriumhydroxid ger natriumklorid plus vatten."
   },
   "o110-voice/VK2": {
    "id": "VK2",
@@ -7684,13 +7684,13 @@
    "id": "VK3",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Molmassa M, H två O, är lika med två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär lika med arton komma noll två gram eller mol n är lika med m delat med M Till exempel. Trettiosex gram vatten ger n är lika med trettiosex delat med arton är lika med två mol."
+   "spoken": "Molmassa. M, vatten, är lika med två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär lika med arton komma noll två gram per mol. n är lika med m delat med M. Till exempel: trettiosex gram vatten ger n är lika med trettiosex delat med arton är lika med två mol."
   },
   "o110-voice/VK4": {
    "id": "VK4",
    "lang": "en",
    "rules": 6,
-   "spoken": "Periodic table basics Group 1: alkali metals, Li, Na, K, Group 17: halogens, F, Cl, Br, Noble gases. He, Ne, Ar – full outer shell Atomic number equals number of protons."
+   "spoken": "Periodic table basics. Group 1: alkali metals, Li, Na, K. Group 17: halogens, F, Cl, Br. Noble gases: He, Ne, Ar, full outer shell. Atomic number equals number of protons."
   },
   "o110-voice/VK5": {
    "id": "VK5",
@@ -7702,43 +7702,43 @@
    "id": "VM1",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Andragradsekvationer x i kvadrat plus px plus q är lika med noll x är lika med −p delat med två plus minus roten ur (. P delat med två, i kvadrat − q) Till exempel. X i kvadrat − sex x plus åtta är lika med noll ger x är lika med två el. x är lika med fyra."
+   "spoken": "Andragradsekvationer. x i kvadrat plus px plus q är lika med noll. x är lika med minus p delat med två plus minus roten ur (. P delat med två, i kvadrat minus q). Till exempel: x i kvadrat minus sex x plus åtta är lika med noll ger x är lika med två eller x är lika med fyra."
   },
   "o110-voice/VM2": {
    "id": "VM2",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Pythagoras sats: a i kvadrat plus b i kvadrat är lika med c i kvadrat, gäller rätvinkliga trianglar. Till exempel: a är lika med tre, b är lika med fyra ⇒ c är lika med fem."
+   "spoken": "Pythagoras sats: a i kvadrat plus b i kvadrat är lika med c i kvadrat, gäller rätvinkliga trianglar. Till exempel: a är lika med tre, b är lika med fyra så c är lika med fem."
   },
   "o110-voice/VM3": {
    "id": "VM3",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Procent tjugofem procent är lika med noll komma två fem är lika med en fjärdedel Förändringsfaktor: ökning tolv procent ger ett komma ett två. Minskning tolv procent ger noll komma åtta åtta fyrahundrafemtio kronor gånger ett komma ett två är ungefär lika med femhundrafyra kronor."
+   "spoken": "Procent. Tjugofem procent är lika med noll komma två fem är lika med en fjärdedel. Förändringsfaktor: ökning tolv procent ger ett komma ett två. Minskning tolv procent ger noll komma åtta åtta. Fyrahundrafemtio kronor gånger ett komma ett två är ungefär lika med femhundrafyra kronor."
   },
   "o110-voice/VM4": {
    "id": "VM4",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Räta linjens ekvation: y är lika med kx plus m, k är lika med, y2 − y1, delat med, x2 − x1. Till exempel: punkterna (ett, och (tre, ger k är lika med tre, m är lika med −ett."
+   "spoken": "Räta linjens ekvation: y är lika med kx plus m, k är lika med, y två minus y ett, delat med, x två minus x ett. Till exempel: punkterna ett, två och tre, åtta ger k är lika med tre, m är lika med minus ett."
   },
   "o110-voice/VM5": {
    "id": "VM5",
    "lang": "en",
    "rules": 6,
-   "spoken": "Area and volume Circle: A equals πr squared Cylinder: V equals πr squaredh Sphere. V equals, 4 over 3, πr cubed For example r equals 2 centimetres ⇒ A is about 12.57 centimetres squared."
+   "spoken": "Area and volume. Circle: A equals pi r squared. Cylinder: V equals pi r squared h. Sphere: V equals, 4 over 3, pi r cubed. For example r equals 2 centimetres so A is about 12.57 centimetres squared."
   },
   "o110-voice/VO1": {
    "id": "VO1",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Fotosyn- tesen sker i bladens klorop1aster. Växten tar upp koldi- oxid genorn klyvöppningarna och vatten via rötter- na. Syre bildas sorn restprodukt."
+   "spoken": "Fotosyntesen sker i bladens klorop1aster. Växten tar upp koldioxid genorn klyvöppningarna och vatten via rötterna. Syre bildas sorn restprodukt."
   },
   "o110-voice/VO2": {
    "id": "VO2",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Vikinga- tiden cirka sjuhundranittiotre till tusen sextiosex efter Kristus Vikingarna fär- dades österut ti11 Konstantinopel, Mik1agård, och väs- terut ti11 Island, Grön1and."
+   "spoken": "Vikingatiden cirka sjuhundranittiotre till tusen sextiosex efter Kristus. Vikingarna färdades österut ti11 Konstantinopel, Mik1agård, och västerut ti11 Island, Grön1and."
   },
   "o110-voice/VO3": {
    "id": "VO3",
@@ -7750,7 +7750,7 @@
    "id": "VO4",
    "lang": "en",
    "rules": 6,
-   "spoken": "The Wa ter Cycle: evapo ration, conden sation, precipi tation. Sun heats the oce an - is greater than water vapour rises, cools and forrns clouds."
+   "spoken": "The Wa ter Cycle: evapo ration, conden sation, precipi tation. Sun heats the oce an, so water vapour rises, cools and forrns clouds."
   },
   "o110-voice/VO5": {
    "id": "VO5",
@@ -7768,13 +7768,13 @@
    "id": "WB2",
    "lang": "sv",
    "rules": 6,
-   "spoken": "En gen är en bit av DNA som kodar för ett protein. A är dominant och a recessiv. Aa gånger Aa ger en AA, två Aa och en aa, alltså tre:ett i utseende."
+   "spoken": "En gen är en bit av DNA som kodar för ett protein. A är dominant och a recessiv. Aa gånger Aa ger en AA, två Aa och en aa, alltså tre till ett i utseende."
   },
   "o110-voice/WB3": {
    "id": "WB3",
    "lang": "sv",
    "rules": 6,
-   "spoken": "I blodet finns röda blodkroppar för syre och hemoglobin, vita för försvar och blodplättar för levring. En vuxen har cirka fem liter blod och pulsen i vila är cirka sextio till åttio slag eller min."
+   "spoken": "I blodet finns röda blodkroppar för syre och hemoglobin, vita för försvar och blodplättar för levring. En vuxen har cirka fem liter blod och pulsen i vila är cirka sextio till åttio slag per minut."
   },
   "o110-voice/WB4": {
    "id": "WB4",
@@ -7834,7 +7834,7 @@
    "id": "WH3",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Första världskriget pågick nittonhundrafjorton till nittonhundraarton och började med skotten i Sarajevo den tjugoåttonde juni nittonhundrafjorton. Trippelalliansen stod mot Trippelententen och på västfronten blev det skyttegravskrig. USA gick in nineteen seventeen och Versaillesfreden kom nittonhundranitton."
+   "spoken": "Första världskriget pågick nittonhundrafjorton till nittonhundraarton och började med skotten i Sarajevo den tjugoåttonde juni nittonhundrafjorton. Trippelalliansen stod mot Trippelententen och på västfronten blev det skyttegravskrig. USA gick in nittonhundrasjutton och Versaillesfreden kom nittonhundranitton."
   },
   "o110-voice/WH4": {
    "id": "WH4",
@@ -7864,7 +7864,7 @@
    "id": "WK3",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Molmassan för vatten är två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär lika med arton komma noll två gram eller mol. N är lika med m delat med M. Till exempel ger trettiosex gram vatten n är lika med trettiosex delat med arton är lika med två mol."
+   "spoken": "Molmassan för vatten är två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär lika med arton komma noll två gram per mol. N är lika med m delat med M. Till exempel ger trettiosex gram vatten n är lika med trettiosex delat med arton är lika med två mol."
   },
   "o110-voice/WK4": {
    "id": "WK4",
@@ -7882,7 +7882,7 @@
    "id": "WM1",
    "lang": "sv",
    "rules": 6,
-   "spoken": "En andragradsekvation x i kvadrat plus px plus q är lika med noll löses med x är lika med −p delat med två plus minus roten ur (. P delat med två, i kvadrat − q). Till exempel ger x i kvadrat − sex x plus åtta är lika med noll att x är lika med två eller x är lika med fyra."
+   "spoken": "En andragradsekvation x i kvadrat plus px plus q är lika med noll löses med x är lika med minus p delat med två plus minus roten ur (. P delat med två, i kvadrat minus q). Till exempel ger x i kvadrat minus sex x plus åtta är lika med noll att x är lika med två eller x är lika med fyra."
   },
   "o110-voice/WM2": {
    "id": "WM2",
@@ -7900,13 +7900,13 @@
    "id": "WM4",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Räta linjens ekvation är y är lika med kx plus m, där k är lika med, y2 − y1, delat med, x2 − x1. Punkterna (ett, och (tre, ger k är lika med tre och m är lika med −ett."
+   "spoken": "Räta linjens ekvation är y är lika med kx plus m, där k är lika med, y två minus y ett, delat med, x två minus x ett. Punkterna ett, två och tre, åtta ger k är lika med tre och m är lika med minus ett."
   },
   "o110-voice/WM5": {
    "id": "WM5",
    "lang": "en",
    "rules": 6,
-   "spoken": "The area of a circle is A equals πr squared. The volume of a cylinder is V equals πr squaredh and the volume of a sphere is V equals, 4 over 3, πr cubed. For example, r equals 2 centimetres gives A is about 12.57 centimetres squared."
+   "spoken": "The area of a circle is A equals pi r squared. The volume of a cylinder is V equals pi r squared h and the volume of a sphere is V equals, 4 over 3, pi r cubed. For example, r equals 2 centimetres gives A is about 12.57 centimetres squared."
   },
   "o110-voice/WO1": {
    "id": "WO1",
@@ -7918,7 +7918,7 @@
    "id": "WO2",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Vikingatiden varade cirka sjuhundranittiotre till tusen sextiosex efter Kristus Vikingarna färdades österut till Konstantinopel, Miklagård, och västerut till Island och Grönland."
+   "spoken": "Vikingatiden varade cirka sjuhundranittiotre till tusen sextiosex efter Kristus. Vikingarna färdades österut till Konstantinopel, Miklagård, och västerut till Island och Grönland."
   },
   "o110-voice/WO3": {
    "id": "WO3",
