@@ -6,7 +6,7 @@ Angela Schrute (moln, Fable 5.2), 2026-11-28. Uppdrag: Deangelo 18:04 och A172 i
 
 Allt nedan är byggt i kärnan och prövat med låtsasspelare i CI. **Inget är provat på telefon, och låst skärm går bara att prova där (D209).**
 
-- **Stycken.** Texten räknas i stycken, samma uträkning för listan, trycken och låsskärmen. En rubrik hör till stycket efter den; ett stycke utan rubrik heter efter sina första ord.
+- **Stycken.** Texten räknas i stycken, och det finns en enda uträkning för listan, trycken, låsskärmen och "Fortsätt": Angela Fables uppdelning av anteckningarna (A171, `Drill.noteParts`: tom rad eller rubrik börjar ett nytt stycke, en lista hålls ihop). Stycket heter efter sin rubrik eller sina första ord.
 - **Tryck och knappar** i Säg i AirPods, som i en musikspelare:
   - 1 tryck = paus/spela.
   - 2 tryck = nästa stycke.
@@ -43,6 +43,7 @@ Allt nedan är byggt i kärnan och prövat med låtsasspelare i CI. **Inget är 
 
 - `Lumen/Core/Repetition/ReadingPlayer.swift`:
   - `ReadingSection`, `ReadingSections.make/title`.
+  - `ReadingSections.make(_:starts:titles:)` tar styckenas början och namn utifrån, och `ReadingSections.of(drill)` är det enda stället som bestämmer en sparad texts stycken. För en sagd text är det `drill.noteParts` (A171); för en uppläst text från servern är det rubrikdelarna (en rubrik hör till stycket efter den).
   - `sections`, `sectionIndex`, `currentSection`, `sectionTime`.
   - `stepsBySection` (på för Säg i AirPods, av för läsläget) och `previousWindow` 3 s.
   - `jump(toSection:)`, `setRepeat(section:)`, `repeatingSection`.
@@ -67,7 +68,7 @@ Allt nedan är byggt i kärnan och prövat med låtsasspelare i CI. **Inget är 
 
 BYGGRAD
 
-- `LumenTests/A172Tests.swift` (`A172Tests` 20 tester, `A172StartTests` 4):
+- `LumenTests/A172Tests.swift` (`A172Tests` 20 tester, `A172StartTests` 4, `A172GivenSectionsTests` 3):
   - Stycken och titlar.
   - 2 och 3 tryck, också pausad och i styckets andra fil.
   - Läsläget stegar fortfarande per mening.
@@ -82,6 +83,7 @@ BYGGRAD
   - Hållet före första ljudet.
   - Omstart av ljudtjänsterna.
   - Modellens Fortsätt och hastighet.
+  - Stycken givna utifrån (början och namn), början som inte passar, och att spelaren stegar efter dem.
 - **Röda först** (`angela/a172-test-rod`, bara befintligt API, mot main): 2 tryck = nästa stycke, hastigheten direkt, Play som inte pausar.
 - Ändrat test: `A122LockedPhoneTests.theLockScreenSaysSagIAirPods` är borttaget; låsskärmens ord är Ke98:s nu.
 
@@ -92,7 +94,6 @@ BYGGRAD
 - **Nedladdningen av nästa stycke stannar medan appen vilar** (pausad och låst länge). Den fortsätter när man trycker spela; då väntar spelaren in ljudet.
 - **Under 0,70 i hastighet** läser rösten i 0,70 utan extra tystnad i texter (prov får tystnaden). Inte ändrat.
 - **Tiden inom meningen sparas inte.** Fortsätt börjar från styckets början, som Kelly ville, och varvets tid kvar sparas inte.
-- **Säg i AirPods har inga rubriker i dag:** varje rad är ett stycke och heter efter sina första ord. Rubriker följer med när A171 märker dem.
 
 ## Arons prov på telefon (när A171:s vyer finns)
 
