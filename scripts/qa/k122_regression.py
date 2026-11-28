@@ -68,7 +68,7 @@ for s in ("o103", "o104", "o105", "o106", "o107", "o109", "o110"):
         results[f"{s}/{c['id']}"] = case_view(json.loads(f.read_text())) if f.exists() else {"status": "saknas"}
 # 3. the harnesses (style, voice, speech text; memory, profile, plan; O110 school notes read aloud)
 for name, path in (("o105-harness", "../scripts/qa/o105/style_voice.ts"), ("o107-harness", "../scripts/qa/o107/memory_plan.ts"),
-                   ("o110-voice", "../scripts/qa/o110/voice.ts")):
+                   ("o110-voice", "../scripts/qa/o110/voice.ts"), ("o110-split", "../scripts/qa/o110/split.ts")):
     p = run(WRAP + [path], ROOT / "backend")
     try:
         data = json.loads(p.stdout)
