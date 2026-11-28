@@ -212,7 +212,7 @@
         "messages": [
           {
             "role": "user",
-            "content": "<material>\n[1] Cellens delar (Biologi, åk 8).\n[2] Cellkärnan styr cellen och innehåller DNA.\n[3] Mitokondrien gör energi åt cellen (ATP).\n[4] Cellmembranet släpper in och ut ämnen.\n[5] Växtceller har också cellvägg och kloroplaster.\n</material>\n<questions>[{\"i\":0,\"q\":\"Hur får cellen energi?\"},{\"i\":1,\"q\":\"Hur fungerar cellmembranet?\"},{\"i\":2,\"q\":\"Hur skiljer sig växtceller från andra celler?\"}]</questions>"
+            "content": "<material>\n[1] Cellens delar (Biologi, åk 8).\n[2] Cellkärnan styr cellen och innehåller DNA.\n[3] Mitokondrien gör energi åt cellen (ATP).\n[4] Cellmembranet släpper in och ut ämnen.\n[5] Växtceller har också cellvägg och kloroplaster.\n</material>\n<questions>[{\"i\":0,\"q\":\"Hur får cellen energi?\"},{\"i\":1,\"q\":\"Hur fungerar cellmembranet?\"},{\"i\":2,\"q\":\"Vad innehåller cellkärnan?\"}]</questions>"
           }
         ],
         "output_config": {
@@ -258,7 +258,7 @@
         "messages": [
           {
             "role": "user",
-            "content": "<context>Ämne: Biologi. Årskurs: åk 8</context>\n<notes>\nCellens delar (Biologi, åk 8). Cellkärnan styr cellen och innehåller DNA. Mitokondrien gör energi åt cellen (ATP). Cellmembranet släpper in och ut ämnen. Växtceller har också cellvägg och kloroplaster.\n</notes>\n<long_words>90</long_words>\n<may_fix>yes</may_fix>\n<questions>[{\"id\":\"q1\",\"question\":\"Hur får cellen energi?\"},{\"id\":\"q2\",\"question\":\"Hur fungerar cellmembranet?\"},{\"id\":\"q3\",\"question\":\"Hur skiljer sig växtceller från andra celler?\"}]</questions>"
+            "content": "<context>Ämne: Biologi. Årskurs: åk 8</context>\n<notes>\nCellens delar (Biologi, åk 8). Cellkärnan styr cellen och innehåller DNA. Mitokondrien gör energi åt cellen (ATP). Cellmembranet släpper in och ut ämnen. Växtceller har också cellvägg och kloroplaster.\n</notes>\n<long_words>90</long_words>\n<may_fix>yes</may_fix>\n<questions>[{\"id\":\"q1\",\"question\":\"Hur får cellen energi?\"},{\"id\":\"q2\",\"question\":\"Hur fungerar cellmembranet?\"},{\"id\":\"q3\",\"question\":\"Vad innehåller cellkärnan?\"}]</questions>"
           }
         ],
         "output_config": {
@@ -284,7 +284,7 @@
           "model": "claude-haiku-5-5",
           "input_tokens": 10991,
           "output_tokens": 115,
-          "total_ms": 48,
+          "total_ms": 61,
           "est_cost_usd": 0.0011566,
           "status": "ok"
         },
@@ -295,7 +295,7 @@
           "model": "claude-haiku-5-5",
           "input_tokens": 11026,
           "output_tokens": 62,
-          "total_ms": 48,
+          "total_ms": 61,
           "est_cost_usd": 0.0011336000000000002,
           "status": "ok"
         },
@@ -306,7 +306,7 @@
           "model": "claude-haiku-5-5",
           "input_tokens": 726,
           "output_tokens": 5,
-          "total_ms": 48,
+          "total_ms": 61,
           "est_cost_usd": 0.00007510000000000001,
           "status": "ok"
         },
@@ -315,10 +315,10 @@
           "endpoint": "exam-drill",
           "provider": "anthropic",
           "model": "claude-sonnet-5-5",
-          "input_tokens": 917,
-          "output_tokens": 68,
-          "total_ms": 48,
-          "est_cost_usd": 0.002514,
+          "input_tokens": 913,
+          "output_tokens": 66,
+          "total_ms": 61,
+          "est_cost_usd": 0.002486,
           "status": "ok"
         },
         {
@@ -326,10 +326,10 @@
           "endpoint": "exam-drill",
           "provider": "anthropic",
           "model": "claude-sonnet-5-5",
-          "input_tokens": 1703,
-          "output_tokens": 358,
-          "total_ms": 48,
-          "est_cost_usd": 0.006986,
+          "input_tokens": 1698,
+          "output_tokens": 313,
+          "total_ms": 61,
+          "est_cost_usd": 0.006526,
           "status": "ok"
         }
       ],
@@ -352,24 +352,20 @@
           {
             "id": "q1",
             "question": "Hur får cellen energi?",
-            "short": "Cellen får energi från mitokondrierna, som gör energi åt cellen i form av a-te-pe.",
-            "long": "Cellen får energi från mitokondrierna, som gör energi åt cellen i form av a-te-pe. A-te-pe är den form av energi som cellen kan använda direkt för sitt arbete. Mitokondrierna fungerar alltså som cellens kraftverk, medan cellkärnan styr cellen och cellmembranet släpper in och ut ämnen.",
-            "screen": {
-              "short": "Cellen får energi från mitokondrierna, som gör energi åt cellen i form av ATP.",
-              "long": "Cellen får energi från mitokondrierna, som gör energi åt cellen i form av ATP. ATP är den form av energi som cellen kan använda direkt för sitt arbete. Mitokondrierna fungerar alltså som cellens kraftverk, medan cellkärnan styr cellen och cellmembranet släpper in och ut ämnen."
-            }
+            "short": "Cellen får sin energi från mitokondrierna, som gör energi åt cellen i form av ATP.",
+            "long": "Cellen får sin energi från mitokondrierna, som gör energi åt cellen i form av ATP. ATP är cellens energibärare, ett ämne som cellen sedan använder när den ska arbeta. Processen i mitokondrien kallas cellandning, och där bryts socker ner med hjälp av syre så att energin blir tillgänglig. Därför har celler som arbetar mycket, till exempel muskelceller, många mitokondrier."
           },
           {
             "id": "q2",
             "question": "Hur fungerar cellmembranet?",
-            "short": "Cellmembranet är cellens yttre hinna som släpper in och ut ämnen.",
-            "long": "Cellmembranet är cellens yttre hinna som släpper in och ut ämnen. Det avgör alltså vilka ämnen som kommer in i cellen och vilka som går ut. Membranet finns runt både djurceller och växtceller, men växtceller har dessutom en cellvägg."
+            "short": "Cellmembranet är cellens yttre hinna, och det släpper in ämnen i cellen och släpper ut ämnen ur den.",
+            "long": "Cellmembranet är cellens yttre hinna, och det släpper in ämnen i cellen och släpper ut ämnen ur den. Det fungerar som en gräns mellan cellen och omgivningen och avgör vilka ämnen som passerar. På så sätt kan cellen ta in till exempel näring och syre och bli av med avfallsämnen. Hos växtceller sitter dessutom en cellvägg utanför cellmembranet."
           },
           {
             "id": "q3",
-            "question": "Hur skiljer sig växtceller från andra celler?",
-            "short": "Växtceller har också en cellvägg och kloroplaster, vilket djurceller saknar.",
-            "long": "Växtceller har också en cellvägg och kloroplaster, vilket djurceller saknar. Båda celltyperna har cellkärna, mitokondrier och cellmembran. Cellväggen är ett fast skal utanför cellmembranet som ger cellen stöd, och i kloroplasterna sker fotosyntesen, där växten bildar socker med hjälp av ljus."
+            "question": "Vad innehåller cellkärnan?",
+            "short": "Cellkärnan innehåller DNA, som är cellens arvsmassa.",
+            "long": "Cellkärnan innehåller DNA, som är cellens arvsmassa. I DNA finns instruktionerna för hur cellen ska byggas och fungera. Det är därför cellkärnan kan styra cellen, den fungerar som cellens kontrollcentrum och bestämmer vad som händer i resten av cellen."
           }
         ],
         "long_words": 90,
@@ -386,7 +382,7 @@
             "input_tokens": 11026,
             "output_tokens": 62,
             "est_cost_usd": 0.0011336000000000002,
-            "ms": 8
+            "ms": 9
           },
           "shorten": {
             "model": "claude-haiku-5-5",
@@ -397,25 +393,25 @@
           },
           "answers": {
             "model": "claude-sonnet-5-5",
-            "input_tokens": 1703,
-            "output_tokens": 358,
-            "est_cost_usd": 0.006986,
-            "ms": 4
+            "input_tokens": 1698,
+            "output_tokens": 313,
+            "est_cost_usd": 0.006526,
+            "ms": 3
           },
           "final_check": {
             "model": "claude-sonnet-5-5",
-            "input_tokens": 917,
-            "output_tokens": 68,
-            "est_cost_usd": 0.002514,
-            "ms": 1,
+            "input_tokens": 913,
+            "output_tokens": 66,
+            "est_cost_usd": 0.002486,
+            "ms": 2,
             "fixed": 0,
             "dropped": 0,
             "refilled": 0,
-            "understanding": 3,
+            "understanding": 2,
             "questions": 3
           },
-          "est_cost_usd": 0.011865299999999999,
-          "ms": 30
+          "est_cost_usd": 0.0113773,
+          "ms": 39
         },
         "quota": {
           "unit": "chars",

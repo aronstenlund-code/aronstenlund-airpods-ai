@@ -181,6 +181,21 @@ struct SayCompression: Equatable {
         }
     }
 
+    /// A171 (Ke98 §3): Komprimera for one part of the text. The shorter part takes its place among the others, and
+    /// Ångra still gives the whole text back as it was.
+    mutating func took(_ outcome: SayCompressor.Outcome, forPart part: Int, in text: String) -> String {
+        switch outcome {
+        case .shortened(let shorter, let by):
+            guard let replaced = NoteParts.replacing(part: part, with: shorter, in: text) else { return text }
+            original = original ?? text
+            note = SayCompressText.note(before: text.count, after: replaced.count, by: by)
+            return replaced
+        case .failed(let line):
+            note = line
+            return text
+        }
+    }
+
     /// The field changed. An emptied field forgets the original; typing clears a failure's line.
     mutating func edited(_ text: String) {
         if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {

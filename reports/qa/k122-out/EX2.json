@@ -43,7 +43,7 @@
           "type": "disabled"
         }
       },
-      "reply_hint": "As the system prompt asks (exam, help and the judge read a JSON object from the reply)."
+      "reply_hint": "A JSON object, exactly as the system prompt's Return line says."
     },
     {
       "stem": "EX2.t1.c2",
@@ -86,7 +86,7 @@
           "type": "disabled"
         }
       },
-      "reply_hint": "As the system prompt asks (exam, help and the judge read a JSON object from the reply)."
+      "reply_hint": "A JSON object, exactly as the system prompt's Return line says."
     },
     {
       "stem": "EX2.t1.c3",
@@ -129,7 +129,7 @@
           "type": "disabled"
         }
       },
-      "reply_hint": "As the system prompt asks (exam, help and the judge read a JSON object from the reply)."
+      "reply_hint": "A JSON object, exactly as the system prompt's Return line says."
     },
     {
       "stem": "EX2.t1.c4",
@@ -162,14 +162,14 @@
         "messages": [
           {
             "role": "user",
-            "content": "<material>\n[1] The Water Cycle\n[2] Water moves between the oceans, the air and the land in a cycle.\n[3] The sun heats the oceans and water evaporates into the air as water vapour.\n[4] As the vapour rises it cools and condenses into tiny droplets that form clouds.\n[5] When the droplets join and become heavy they fall as precipitation: rain, snow or hail.\n</material>\n<questions>[{\"i\":0,\"q\":\"How does water move between the oceans, the air and the land?\"},{\"i\":1,\"q\":\"What makes water from the oceans evaporate into the air?\"},{\"i\":2,\"q\":\"How do clouds form from water vapour?\"}]</questions>"
+            "content": "<material>\n[1] The Water Cycle\n[2] Water moves between the oceans, the air and the land in a cycle.\n[3] The sun heats the oceans and water evaporates into the air as water vapour.\n[4] As the vapour rises it cools and condenses into tiny droplets that form clouds.\n[5] When the droplets join and become heavy they fall as precipitation: rain, snow or hail.\n</material>\n<questions>[{\"i\":0,\"q\":\"How does water move between the oceans, the air and the land?\"},{\"i\":1,\"q\":\"What makes water from the oceans evaporate into the air?\"},{\"i\":2,\"q\":\"Why do the droplets in clouds fall as precipitation?\"}]</questions>"
           }
         ],
         "output_config": {
           "effort": "low"
         }
       },
-      "reply_hint": "As the system prompt asks (exam, help and the judge read a JSON object from the reply)."
+      "reply_hint": "As the system prompt's Return line says."
     },
     {
       "stem": "EX2.t1.c5",
@@ -202,14 +202,14 @@
         "messages": [
           {
             "role": "user",
-            "content": "<material>\n[1] The Water Cycle\n[2] Water moves between the oceans, the air and the land in a cycle.\n[3] The sun heats the oceans and water evaporates into the air as water vapour.\n[4] As the vapour rises it cools and condenses into tiny droplets that form clouds.\n[5] When the droplets join and become heavy they fall as precipitation: rain, snow or hail.\n</material>\n<used_sentences>2, 3, 4</used_sentences>\nThe kept questions are already answered by the sentences in <used_sentences>: base every new question on other sentences.\n<kept>[\"How does water move between the oceans, the air and the land?\",\"How do clouds form from water vapour?\"]</kept>\n<count>3</count>"
+            "content": "<material>\n[1] The Water Cycle\n[2] Water moves between the oceans, the air and the land in a cycle.\n[3] The sun heats the oceans and water evaporates into the air as water vapour.\n[4] As the vapour rises it cools and condenses into tiny droplets that form clouds.\n[5] When the droplets join and become heavy they fall as precipitation: rain, snow or hail.\n</material>\n<used_sentences>2, 3, 5</used_sentences>\nThe kept questions are already answered by the sentences in <used_sentences>: base every new question on other sentences.\n<kept>[\"How does water move between the oceans, the air and the land?\",\"Why do the droplets in clouds fall as precipitation?\"]</kept>\n<count>3</count>"
           }
         ],
         "output_config": {
           "effort": "low"
         }
       },
-      "reply_hint": "As the system prompt asks (exam, help and the judge read a JSON object from the reply)."
+      "reply_hint": "As the system prompt's Return line says."
     }
   ],
   "turns": [
@@ -225,7 +225,7 @@
           "model": "claude-haiku-5-5",
           "input_tokens": 1613,
           "output_tokens": 146,
-          "total_ms": 57,
+          "total_ms": 37,
           "est_cost_usd": 0.0002343,
           "status": "ok"
         },
@@ -236,7 +236,7 @@
           "model": "claude-haiku-5-5",
           "input_tokens": 1648,
           "output_tokens": 97,
-          "total_ms": 57,
+          "total_ms": 37,
           "est_cost_usd": 0.0002133,
           "status": "ok"
         },
@@ -247,7 +247,7 @@
           "model": "claude-haiku-5-5",
           "input_tokens": 846,
           "output_tokens": 5,
-          "total_ms": 57,
+          "total_ms": 37,
           "est_cost_usd": 0.0000871,
           "status": "ok"
         },
@@ -256,10 +256,10 @@
           "endpoint": "exam-drill",
           "provider": "anthropic",
           "model": "claude-sonnet-5-5",
-          "input_tokens": 963,
-          "output_tokens": 97,
-          "total_ms": 57,
-          "est_cost_usd": 0.002896,
+          "input_tokens": 967,
+          "output_tokens": 110,
+          "total_ms": 37,
+          "est_cost_usd": 0.003034,
           "status": "ok"
         },
         {
@@ -267,10 +267,10 @@
           "endpoint": "exam-drill",
           "provider": "anthropic",
           "model": "claude-sonnet-5-5",
-          "input_tokens": 406,
-          "output_tokens": 62,
-          "total_ms": 57,
-          "est_cost_usd": 0.001432,
+          "input_tokens": 410,
+          "output_tokens": 49,
+          "total_ms": 37,
+          "est_cost_usd": 0.00131,
           "status": "ok"
         }
       ],
@@ -292,11 +292,11 @@
         "items": [
           {
             "id": "q1",
-            "question": "What happens when the droplets in clouds join and become heavy?"
+            "question": "How does water move between the oceans, the air and the land?"
           },
           {
             "id": "q2",
-            "question": "How does water move between the oceans, the air and the land?"
+            "question": "Why do the droplets in clouds fall as precipitation?"
           },
           {
             "id": "q3",
@@ -310,14 +310,14 @@
             "input_tokens": 1613,
             "output_tokens": 146,
             "est_cost_usd": 0.0002343,
-            "ms": 9
+            "ms": 5
           },
           "notes": {
             "model": "claude-haiku-5-5",
             "input_tokens": 1648,
             "output_tokens": 97,
             "est_cost_usd": 0.0002133,
-            "ms": 12
+            "ms": 8
           },
           "shorten": {
             "model": "claude-haiku-5-5",
@@ -328,19 +328,19 @@
           },
           "final_check": {
             "model": "claude-sonnet-5-5",
-            "input_tokens": 963,
-            "output_tokens": 97,
-            "est_cost_usd": 0.002896,
+            "input_tokens": 967,
+            "output_tokens": 110,
+            "est_cost_usd": 0.003034,
             "ms": 2,
             "fixed": 0,
             "dropped": 1,
             "refilled": 1,
-            "refill_ms": 3,
+            "refill_ms": 1,
             "understanding": 3,
             "questions": 3
           },
-          "est_cost_usd": 0.0048627,
-          "ms": 30
+          "est_cost_usd": 0.0048787,
+          "ms": 22
         },
         "quota": {
           "unit": "chars",

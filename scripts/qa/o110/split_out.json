@@ -1,0 +1,951 @@
+{
+ "out": [
+  {
+   "id": "SPS1",
+   "rules": 1,
+   "same_as_shared": true,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Cellens delar"
+    },
+    {
+     "kind": "para",
+     "text": "Cellkärnan styr cellen och innehåller DNA."
+    },
+    {
+     "kind": "para",
+     "text": "Mitokondrien gör energi åt cellen."
+    }
+   ],
+   "truncated": false
+  },
+  {
+   "id": "SPS2",
+   "rules": 1,
+   "same_as_shared": true,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Fotosyntes"
+    },
+    {
+     "kind": "para",
+     "text": "Växter gör socker av ljus."
+    },
+    {
+     "kind": "heading",
+     "text": "Var sker den?"
+    },
+    {
+     "kind": "para",
+     "text": "I kloroplasterna."
+    }
+   ],
+   "truncated": false
+  },
+  {
+   "id": "SPS3",
+   "rules": 1,
+   "same_as_shared": true,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Cellens delar"
+    },
+    {
+     "kind": "para",
+     "text": "Cellkärnan styr cellen. Mitokondrien gör energi. Cellmembranet släpper in ämnen."
+    }
+   ],
+   "truncated": false
+  },
+  {
+   "id": "SPS4",
+   "rules": 1,
+   "same_as_shared": true,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Så gör du"
+    },
+    {
+     "kind": "para",
+     "text": "1. Värm vattnet. 2. Häll i pastan. 3. Koka i tio minuter."
+    }
+   ],
+   "truncated": false
+  },
+  {
+   "id": "SPS5",
+   "rules": 1,
+   "same_as_shared": true,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Fotosyntesen är en process där växter gör socker av ljus, vatten och koldioxid. Den sker i bladen."
+    }
+   ],
+   "truncated": false
+  },
+  {
+   "id": "SPS6",
+   "rules": 1,
+   "same_as_shared": true,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Vatten kokar vid hundra grader."
+    }
+   ],
+   "truncated": false
+  },
+  {
+   "id": "SPS7",
+   "rules": 1,
+   "same_as_shared": true,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "The Cell"
+    },
+    {
+     "kind": "para",
+     "text": "The nucleus controls the cell. Mitochondria make energy."
+    },
+    {
+     "kind": "para",
+     "text": "Plants also have a cell wall."
+    }
+   ],
+   "truncated": false
+  },
+  {
+   "id": "SPS8",
+   "rules": 1,
+   "same_as_shared": true,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Rubrik"
+    },
+    {
+     "kind": "para",
+     "text": "Första stycket."
+    },
+    {
+     "kind": "para",
+     "text": "Andra stycket."
+    }
+   ],
+   "truncated": false
+  },
+  {
+   "id": "SPS9",
+   "rules": 1,
+   "same_as_shared": true,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Kapitel 1"
+    },
+    {
+     "kind": "para",
+     "text": "Text här."
+    }
+   ],
+   "truncated": false
+  },
+  {
+   "id": "NH1",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 170,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Franska revolutionen",
+     "spoken": "Franska revolutionen."
+    },
+    {
+     "kind": "para",
+     "text": "Började 1789, stormningen av Bastiljen 14 juli. Orsaker: statsskuld, svält, upplysningens idéer. Ludvig XVI avrättades 1793. Napoleon tog makten 1799.",
+     "spoken": "Började sjuttonhundraåttio nio, stormningen av Bastiljen fjortonde juli. Orsaker: statsskuld, svält, upplysningens idéer. Ludvig den sextonde avrättades sjuttonhundranittiotre. Napoleon tog makten sjuttonhundranittio nio."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NH2",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 127,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Gustav Vasa (1496–1560)",
+     "spoken": "Gustav Vasa, fjortonhundranittiosex till femtonhundrasextio."
+    },
+    {
+     "kind": "para",
+     "text": "Kung 1523–1560. Bröt m. katolska kyrkan 1527 (Västerås riksdag). Arvrike 1544. Efterträddes av Erik XIV.",
+     "spoken": "Kung femtonhundratjugotre till femtonhundrasextio. Bröt med katolska kyrkan femtonhundratjugosju, Västerås riksdag. Arvrike femtonhundrafyrtiofyra. Efterträddes av Erik den fjortonde."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NH3",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 189,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Första världskriget 1914–1918",
+     "spoken": "Första världskriget nittonhundrafjorton till nittonhundraarton."
+    },
+    {
+     "kind": "para",
+     "text": "1. Skotten i Sarajevo 28/6 1914. 2. Allianser: Trippelalliansen vs Trippelententen. 3. Skyttegravskrig på västfronten. 4. USA in 1917. 5. Versaillesfreden 1919.",
+     "spoken": "Ett, Skotten i Sarajevo tjugoåttonde juni nittonhundrafjorton. Två, Allianser: Trippelalliansen mot Trippelententen. Tre, Skyttegravskrig på västfronten. Fyra, USA in nittonhundrasjutton. Fem, Versaillesfreden nittonhundranitton."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NH4",
+   "lang": "en",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 172,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "The Industrial Revolution",
+     "spoken": "The Industrial Revolution."
+    },
+    {
+     "kind": "para",
+     "text": "Started in Britain c. 1760. Steam engine (James Watt, 1769). Factories, urbanisation, child labour. Spread to Europe & the USA in the 19th century.",
+     "spoken": "Started in Britain circa 1760. Steam engine, James Watt, 1769. Factories, urbanisation, child labour. Spread to Europe and the USA in the 19th century."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NH5",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 134,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Kalla kriget ca 1947–1991. USA vs Sovjet, kapprustning, Kubakrisen okt. 1962, Berlinmuren föll 9 nov 1989, Sovjet upplöstes dec. 1991.",
+     "spoken": "Kalla kriget cirka nittonhundrafyrtiosju till nittonhundranittioett. USA mot Sovjet, kapprustning, Kubakrisen oktober nittonhundrasextiotvå, Berlinmuren föll nionde november nittonhundraåttio nio, Sovjet upplöstes december nittonhundranittioett."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NK1",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 151,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Syror & baser",
+     "spoken": "Syror och baser."
+    },
+    {
+     "kind": "para",
+     "text": "pH < 7 sur, pH = 7 neutral, pH > 7 basisk. HCl (saltsyra) pH ≈ 1. NaOH (natriumhydroxid) pH ≈ 14. Neutralisation: HCl + NaOH → NaCl + H2O.",
+     "spoken": "pH är mindre än sju sur, pH är lika med sju neutral, pH är större än sju basisk. H C L, saltsyra, pH är ungefär lika med ett. N A O H, natriumhydroxid, pH är ungefär lika med fjorton. Neutralisation: saltsyra plus natriumhydroxid ger natriumklorid plus vatten."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NK2",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 102,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Förbränning: CH4 + 2O2 → CO2 + 2H2O. Metan + syre ger koldioxid och vatten. Exoterm reaktion (ΔH < 0).",
+     "spoken": "Förbränning: metan plus två syre ger koldioxid plus två vatten. Metan plus syre ger koldioxid och vatten. Exoterm reaktion, delta H är mindre än noll."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NK3",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 92,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Molmassa",
+     "spoken": "Molmassa."
+    },
+    {
+     "kind": "para",
+     "text": "M(H2O) = 2·1,008 + 16,00 ≈ 18,02 g/mol n = m / M Ex: 36 g vatten → n = 36/18 = 2 mol",
+     "spoken": "M, H två O, är lika med två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär lika med arton komma noll två gram per mol n är lika med m delat med M Till exempel. Trettiosex gram vatten ger n är lika med trettiosex delat med arton är lika med två mol."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NK4",
+   "lang": "en",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 167,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Periodic table basics",
+     "spoken": "Periodic table basics."
+    },
+    {
+     "kind": "para",
+     "text": "Group 1: alkali metals (Li, Na, K). Group 17: halogens (F, Cl, Br). Noble gases: He, Ne, Ar – full outer shell. Atomic number = number of protons.",
+     "spoken": "Group 1: alkali metals, Li, Na, K. Group 17: halogens, F, Cl, Br. Noble gases: He, Ne, Ar, full outer shell. Atomic number equals number of protons."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NK5",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 95,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Fotosyntes: 6CO₂ + 6H₂O + ljus → C₆H₁₂O₆ + 6O₂. Sker i kloroplasterna, klorofyll fångar ljuset.",
+     "spoken": "Fotosyntes: sex koldioxid plus sex vatten plus ljus ger glukos plus sex syre. Sker i kloroplasterna, klorofyll fångar ljuset."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NM1",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 99,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Andragradsekvationer x² + px + q = 0 x = −p/2 ± √((p/2)² − q) Ex: x² − 6x + 8 = 0 → x = 2 el. x = 4",
+     "spoken": "Andragradsekvationer x i kvadrat plus px plus q är lika med noll x är lika med minus p delat med två plus minus roten ur (. P delat med två, i kvadrat minus q) Till exempel. X i kvadrat minus sex x plus åtta är lika med noll ger x är lika med två eller x är lika med fyra."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NM2",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 87,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Pythagoras sats: a² + b² = c² (gäller rätvinkliga trianglar). Ex: a = 3, b = 4 ⇒ c = 5.",
+     "spoken": "Pythagoras sats: a i kvadrat plus b i kvadrat är lika med c i kvadrat, gäller rätvinkliga trianglar. Till exempel: a är lika med tre, b är lika med fyra så c är lika med fem."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NM3",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 111,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Procent",
+     "spoken": "Procent."
+    },
+    {
+     "kind": "para",
+     "text": "25 % = 0,25 = 1/4. Förändringsfaktor: ökning 12 % → 1,12; minskning 12 % → 0,88. 450 kr × 1,12 ≈ 504 kr.",
+     "spoken": "Tjugofem procent är lika med noll komma två fem är lika med en fjärdedel. Förändringsfaktor: ökning tolv procent ger ett komma ett två. Minskning tolv procent ger noll komma åtta åtta. Fyrahundrafemtio kronor gånger ett komma ett två är ungefär lika med femhundrafyra kronor."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NM4",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 110,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Räta linjens ekvation: y = kx + m, k = (y₂ − y₁)/(x₂ − x₁). Ex: punkterna (1, 2) och (3, 8) ger k = 3, m = −1.",
+     "spoken": "Räta linjens ekvation: y är lika med kx plus m, k är lika med, y två minus y ett, delat med, x två minus x ett. Till exempel: punkterna ett, två och tre, åtta ger k är lika med tre, m är lika med minus ett."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NM5",
+   "lang": "en",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 101,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Area & volume",
+     "spoken": "Area and volume."
+    },
+    {
+     "kind": "para",
+     "text": "Circle: A = πr². Cylinder: V = πr²h. Sphere: V = (4/3)πr³. E.g. r = 2 cm ⇒ A ≈ 12.57 cm²",
+     "spoken": "Circle: A equals pi r squared. Cylinder: V equals pi r squared h. Sphere: V equals, 4 over 3, pi r cubed. For example r equals 2 centimetres so A is about 12.57 centimetres squared."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NE1",
+   "lang": "en",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 126,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Vocabulary – week 12 abundant – riklig reluctant – motvillig to cope (with) – klara av thorough – noggrann nevertheless – ändå",
+     "spoken": "Vocabulary, week 12 abundant, riklig reluctant, motvillig to cope, with, klara av thorough, noggrann nevertheless, ändå."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NE2",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 140,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Glosor v. 14",
+     "spoken": "Glosor vecka fjorton."
+    },
+    {
+     "kind": "para",
+     "text": "1. dog – hund. 2. to run (ran, run) – springa. 3. cheap – billig. 4. although – fast, trots att. 5. to borrow – låna (av någon).",
+     "spoken": "Ett, dog, hund. Två. to run, ran, run, springa. Tre. cheap, billig. Fyra. although, fast, trots att. fem. to borrow, låna, av någon."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NE3",
+   "lang": "en",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 98,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Irregular verbs: go – went – gone; see – saw – seen; take – took – taken; write – wrote – written.",
+     "spoken": "Irregular verbs: go, went, gone. See, saw, seen. Take, took, taken. Write, wrote, written."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NE4",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 126,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Engelska: skillnad its/it's. it's = it is (it's raining). its = dess/dess egen (the dog wagged its tail). Vanligt fel på prov!",
+     "spoken": "Engelska: skillnad its eller it's. it's är lika med it is, it's raining. its är lika med dess eller dess egen, the dog wagged its tail. Vanligt fel på prov!"
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NE5",
+   "lang": "en",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 109,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Phrasal verbs",
+     "spoken": "Phrasal verbs."
+    },
+    {
+     "kind": "para",
+     "text": "give up = sluta, ge upp. look after = ta hand om. put off = skjuta upp. run out of = få slut på.",
+     "spoken": "give up equals sluta, ge upp. look after equals ta hand om. put off equals skjuta upp. run out of equals få slut på."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NB1",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 187,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Cellen",
+     "spoken": "Cellen."
+    },
+    {
+     "kind": "para",
+     "text": "Cellkärna – styr cellen, innehåller DNA. Mitokondrie – cellandning, ATP. Ribosom – bygger proteiner. Cellmembran – släpper in/ut ämnen. Växtceller: + cellvägg, kloroplaster, vakuol.",
+     "spoken": "Cellkärna, styr cellen, innehåller DNA. Mitokondrie, cellandning, ATP. Ribosom, bygger proteiner. Cellmembran, släpper in eller ut ämnen. Växtceller: plus cellvägg, kloroplaster, vakuol."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NB2",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 127,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Genetik",
+     "spoken": "Genetik."
+    },
+    {
+     "kind": "para",
+     "text": "Gen = bit av DNA som kodar för ett protein. Dominant (A) vs recessiv (a). Aa × Aa → 1 AA : 2 Aa : 1 aa (3:1 i utseende).",
+     "spoken": "Gen är lika med bit av DNA som kodar för ett protein. Dominant, A, mot recessiv, a. Aa gånger Aa ger en AA: två Aa: en aa, tre till ett i utseende."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NB3",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 142,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Blodet: röda blodkroppar (syre, hemoglobin), vita (försvar), blodplättar (levring). Ca 5 l blod hos en vuxen. Pulsen i vila ca 60–80 slag/min.",
+     "spoken": "Blodet: röda blodkroppar, syre, hemoglobin, vita, försvar, blodplättar, levring. Cirka fem liter blod hos en vuxen. Pulsen i vila cirka sextio till åttio slag per minut."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NB4",
+   "lang": "en",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 192,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Ecosystems",
+     "spoken": "Ecosystems."
+    },
+    {
+     "kind": "para",
+     "text": "1. Producers (plants) – photosynthesis. 2. Consumers – herbivores, carnivores, omnivores. 3. Decomposers – fungi, bacteria. Energy flow: sun → producers → consumers (≈10 % per level)",
+     "spoken": "One, Producers, plants, photosynthesis. Two, Consumers, herbivores, carnivores, omnivores. Three, Decomposers, fungi, bacteria. Energy flow: sun, so producers, so consumers, is about 10 percent per level."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 2,
+    "parts_after": 2,
+    "changed": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NB5",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 115,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Evolution (Darwin, 1859): variation, ärftlighet, naturligt urval → anpassning. T.ex. finkarnas näbbar på Galápagos.",
+     "spoken": "Evolution, Darwin, artonhundrafemtio nio: variation, ärftlighet, naturligt urval ger anpassning. till exempel finkarnas näbbar på Galápagos."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NO1",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 144,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Fotosyntesen sker i bladens klorop1aster. Växten tar upp koldioxid genorn klyvöppningarna och vatten via rötterna. Syre bildas sorn restprodukt.",
+     "spoken": "Fotosyntesen sker i bladens klorop1aster. Växten tar upp koldioxid genorn klyvöppningarna och vatten via rötterna. Syre bildas sorn restprodukt."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NO2",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 126,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Vikingatiden ca 793-1066 e.Kr. Vikingarna färdades österut ti11 Konstantinopel (Mik1agård) och västerut ti11 Island, Grön1and.",
+     "spoken": "Vikingatiden cirka sjuhundranittiotre till tusen sextiosex efter Kristus. Vikingarna färdades österut ti11 Konstantinopel, Mik1agård, och västerut ti11 Island, Grön1and."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NO3",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 126,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Newtons lagar 1) Tröghetslagen 2) F = m·a (kraft = massa ggr acceleration) 3) Verkan = motverkan. Enhet: N (newton) = kg·rn/s²",
+     "spoken": "Newtons lagar Tröghetslagen F är lika med m gånger a, kraft är lika med massa gånger acceleration, Verkan är lika med motverkan. Enhet: N, newton, är lika med kg gånger rn delat med s i kvadrat."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NO4",
+   "lang": "en",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 133,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "The Wa ter Cycle: evapo ration, conden sation, precipi tation. Sun heats the oce an -> water vapour rises , cools and forrns clouds .",
+     "spoken": "The Wa ter Cycle: evapo ration, conden sation, precipi tation. Sun heats the oce an, so water vapour rises, cools and forrns clouds."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NO5",
+   "lang": "sv",
+   "rules": 1,
+   "voice_rules": 6,
+   "chars": 116,
+   "truncated": false,
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Sverige styrs av riksdagen (349 1edamöter) . Va1 vart fjärde år , senast 2022 . Statsminister: U1f Kristersson (M) .",
+     "spoken": "Sverige styrs av riksdagen, trehundrafyrtio nio ettedamöter. Va1 vart fjärde år, senast tvåtusen tjugotvå. Statsminister: U1f Kristersson, M."
+    }
+   ],
+   "edit_last_line": {
+    "parts_before": 1,
+    "parts_after": 1,
+    "changed": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "LH",
+   "kind": "a subject as one document, the middle note changed",
+   "parts_before": 9,
+   "parts_after": 9,
+   "new_parts": 1
+  },
+  {
+   "id": "LK",
+   "kind": "a subject as one document, the middle note changed",
+   "parts_before": 8,
+   "parts_after": 8,
+   "new_parts": 1
+  },
+  {
+   "id": "LM",
+   "kind": "a subject as one document, the middle note changed",
+   "parts_before": 7,
+   "parts_after": 7,
+   "new_parts": 1
+  },
+  {
+   "id": "LE",
+   "kind": "a subject as one document, the middle note changed",
+   "parts_before": 7,
+   "parts_after": 7,
+   "new_parts": 1
+  },
+  {
+   "id": "LB",
+   "kind": "a subject as one document, the middle note changed",
+   "parts_before": 8,
+   "parts_after": 8,
+   "new_parts": 1
+  },
+  {
+   "id": "LO",
+   "kind": "a subject as one document, the middle note changed",
+   "parts_before": 5,
+   "parts_after": 5,
+   "new_parts": 1
+  },
+  {
+   "id": "LLONG",
+   "kind": "one paragraph over 1 500 characters, a sentence added at the start",
+   "lengths": [
+    1404,
+    1413,
+    1211
+   ],
+   "parts_before": 3,
+   "parts_after": 3,
+   "new_parts": 1
+  },
+  {
+   "id": "LLONG-END",
+   "kind": "the same paragraph, a sentence added at the end",
+   "parts_before": 3,
+   "parts_after": 3,
+   "new_parts": 1
+  }
+ ]
+}

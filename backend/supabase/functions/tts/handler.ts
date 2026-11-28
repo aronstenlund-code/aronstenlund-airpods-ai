@@ -132,7 +132,39 @@ export interface TtsDeps {
   demo?: DemoCaps;
   /** K124: the clock for the quota pause (tests); default Date.now. */
   now?: () => number;
+  /** K125 (D276): saved audio for requests with `cache: true` (notes); none = nothing is saved or looked up. */
+  cache?: TtsCache;
+  /** K125: keeps the isolate alive while a new file is saved after the response (EdgeRuntime.waitUntil). */
+  waitUntil?: (p: Promise<unknown>) => void;
+  /** K125: how long a lookup may take before it counts as a miss (default TTS_CACHE_LOOKUP_MS). */
+  cacheLookupMs?: number;
 }
+
+/**
+ * K125 (1) (D276): a file per exact request, named by the hash of what the voice gets (the spoken text after
+ * `pronounce`), the model, the voice, the format, the language and the voice settings (speed included). Only for
+ * requests that ask for it (`cache: true`: the app's notes); a live answer is never stored (D48, zero retention).
+ * Old files are never deleted (D178); the storage is watched every morning (K59).
+ */
+export interface TtsCache {
+  get(key: string, format: string): Promise<Uint8Array | null>;
+  put(key: string, bytes: Uint8Array, format: string, contentType: string): Promise<void>;
+}
+export const TTS_CACHE_LOOKUP_MS = 800;
+/** The bucket's own limit (drill_audio: 5 MB, audio/mpeg only); a larger file is streamed but not saved. */
+export const TTS_CACHE_MAX_BYTES = 5 * 1024 * 1024;
+export async function ttsCacheKey(k: { text: string; model: string; voiceId: string; format: string; language: string; settings: Record<string, number | boolean> | null }): Promise<string> {
+  const settings = k.settings ? Object.keys(k.settings).sort().map((x) => [x, k.settings![x]]) : null;
+  const data = new TextEncoder().encode(JSON.stringify(["tts-v1", k.text, k.model, k.voiceId, k.format, k.language, settings]));
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+  return Array.from(d, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+const platformWaitUntil = (p: Promise<unknown>) => {
+  // deno-lint-ignore no-explicit-any
+  const wu = (globalThis as any).EdgeRuntime?.waitUntil;
+  // deno-lint-ignore no-explicit-any
+  if (typeof wu === "function") (globalThis as any).EdgeRuntime.waitUntil(p);
+};
 
 /**
  * K124 (D267): ElevenLabs' plan is about 90 000 characters a month. When it says the quota is out, or that too little
@@ -242,6 +274,28 @@ export function createTtsHandler(deps: TtsDeps): (req: Request) => Promise<Respo
         throw new HttpError(503, "provider_unconfigured", "No TTS voice configured", {
           fallback: true,
         });
+      }
+      // K125 (1): saved audio for this exact request is played as it is: no ElevenLabs call, no characters counted
+      const contentType = CONTENT_TYPES[format.split("_")[0]] ?? "application/octet-stream";
+      // only mp3: the drill_audio bucket takes audio/mpeg (PCM streams as before and is not saved)
+      const cacheKey = deps.cache && !demo && raw.cache === true && format.startsWith("mp3_")
+        ? await ttsCacheKey({ text: pronounce(text, language), model: modelId, voiceId, format, language, settings: voiceSettings })
+        : null;
+      if (cacheKey) {
+        const hit = await Promise.race([
+          deps.cache!.get(cacheKey, format).catch(() => null),
+          new Promise<null>((r) => setTimeout(() => r(null), deps.cacheLookupMs ?? TTS_CACHE_LOOKUP_MS)),
+        ]);
+        if (hit && hit.byteLength) {
+          await Promise.resolve(deps.recordUsage({
+            user_id: user.id, endpoint: "tts", language, provider: "cache", model: modelId, chars: 0,
+            total_ms: Math.round(performance.now() - t0), status: "cached",
+          })).catch(() => {});
+          return new Response(new Uint8Array(hit), {
+            status: 200,
+            headers: { "content-type": contentType, "cache-control": "no-store", "x-audio-format": format, "x-tts-model": modelId, "x-tts-cache": "hit", ...CORS_HEADERS },
+          });
+        }
       }
       if (!deps.apiKey) {
         throw new HttpError(503, "provider_unconfigured", "TTS not configured", { fallback: true });
@@ -404,10 +458,22 @@ export function createTtsHandler(deps: TtsDeps): (req: Request) => Promise<Respo
         throw err;
       }
       await Promise.resolve(deps.recordUsage(rec("ok"))).catch(() => {});
-      return new Response(upstream.body, {
+      // K125 (1): a new file is saved while it streams (only when complete; the fallback model's audio is not this key)
+      let body = upstream.body;
+      if (cacheKey && body && usedModel === modelId) {
+        const [toClient, toStore] = body.tee();
+        body = toClient;
+        const save = (async () => {
+          const buf = new Uint8Array(await new Response(toStore).arrayBuffer());
+          if (buf.byteLength > 0 && buf.byteLength <= TTS_CACHE_MAX_BYTES) await deps.cache!.put(cacheKey, buf, format, contentType);
+        })().catch((e) => console.warn("tts_cache_put", e instanceof Error ? e.message.slice(0, 80) : String(e)));
+        (deps.waitUntil ?? platformWaitUntil)(save);
+      }
+      return new Response(body, {
         status: 200,
         headers: {
-          "content-type": CONTENT_TYPES[format.split("_")[0]] ?? "application/octet-stream",
+          ...(cacheKey ? { "x-tts-cache": "miss" } : {}),
+          "content-type": contentType,
           "cache-control": "no-store",
           "x-audio-format": format,
           "x-tts-model": usedModel,

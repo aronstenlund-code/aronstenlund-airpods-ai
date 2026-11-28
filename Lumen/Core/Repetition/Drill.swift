@@ -52,6 +52,19 @@ struct Drill: Codable, Identifiable, Equatable, Sendable {
     /// A132: the text as it was written in the field (one line per part).
     var saidText: String { items.map(\.long).joined(separator: "\n") }
 
+    /// A171 (D276, Ke98 §3): the lines where the parts ("stycken") of a said text begin, as the text was divided
+    /// when it was played. A said text is kept line by line (the blank lines are not), so the parts are kept here.
+    /// Only on the phone; nil for a text of one part and for texts from before.
+    var noteStarts: [Int]?
+
+    /// A171: the text's parts: as they were when it was played, else as its lines divide now.
+    var noteParts: [NotePart] {
+        NoteParts.parts(lines: items.map(\.long), starts: noteStarts) ?? NoteParts.split(saidText)
+    }
+
+    /// A171: the text with a blank line between its parts, as it goes back into the field.
+    var noteText: String { noteParts.map(\.text).joined(separator: "\n\n") }
+
     /// A135 (D219.5; Angela Schrute's finding): some of this exam's sound was removed from the phone to stay under the
     /// storage ceiling. It is on the server and is fetched again when the exam is opened or started, not before
     /// (else Start would remove and fetch the same files over and over).
@@ -461,7 +474,13 @@ enum SaidText {
     static func parts(_ text: String) -> [String] {
         text.components(separatedBy: .newlines)
             .map { $0.trimmingCharacters(in: .whitespaces) }
-            .filter { !$0.isEmpty }
+            .filter { !$0.isEmpty && !isRule($0) }
+    }
+
+    /// A171 (K125 S9): a line that only divides ("---", "***", "___", "==="). It is not read aloud; it parts the
+    /// text like a blank line.
+    static func isRule(_ line: String) -> Bool {
+        line.count >= 3 && line.allSatisfy { "-*_=–—".contains($0) }
     }
 
     /// The characters that are read (what the month's questions are counted on).

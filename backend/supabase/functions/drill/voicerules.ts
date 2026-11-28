@@ -1,3 +1,4 @@
+import { numbersToSpeech } from "../answer/svnum.ts";
 /**
  * K74 (Aron: "ibland låter det rätt konstigt"): the last step of the text the voice reads (`voiceText`), after
  * numbers, units and formulas became words (K18, K66, K67). A table, so a rule is one line. Only what the voice gets
@@ -5,7 +6,7 @@
  * Rules are versioned (`drills.voice_rules`): a drill made before K74 keeps version 1 (the same hashes, so no file
  * is made again and nothing is counted again when it is edited or started); new drills get version 2.
  */
-export const VOICE_RULES_VERSION = 5; // O105-3: a formula next to its own name is read as written
+export const VOICE_RULES_VERSION = 6; // K125 (D276): notes – abbreviations first, subscripts, numbered lines (notesVoice)
 
 /**
  * K115 (D253): Aron heard "1999" as "nittonhundranittionien". The text was right ("nittonhundranittionio"), but every
@@ -286,4 +287,134 @@ export function polishVoice(text: string, lang = "", version = 2): string {
   const out = version >= 4 && L === "sv" && !only ? splitNine(out0) : out0;
   // K75: the text ends with a stop, so the voice ends calmly ("... med mera", "every 5 seconds" had lost theirs)
   return version >= 3 && out && !/[.!?…:]["”»)]*$/.test(out) ? `${out}.` : out;
+}
+
+// ---------- K125 (D276): version 6, notes read in the AirPods ----------
+const SUB = "₀₁₂₃₄₅₆₇₈₉";
+const NUM_WORD: Record<"sv" | "en", string[]> = {
+  sv: ["Noll", "Ett", "Två", "Tre", "Fyra", "Fem", "Sex", "Sju", "Åtta", "Nio", "Tio", "Elva", "Tolv", "Tretton", "Fjorton", "Femton", "Sexton", "Sjutton", "Arton", "Nitton", "Tjugo"],
+  en: ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"],
+};
+/** keeps the case of the abbreviation's first letter ("Kl." -> "Klockan", "kl." -> "klockan") */
+const asIn = (word: string) => (m: string) => /^\p{Lu}/u.test(m) ? cap(word) : word;
+/**
+ * Version 6, run FIRST (before list marks are stripped and numbers become words), so an abbreviation's full stop no
+ * longer reads as a sentence end ("resp. 16" was "respektive Sexton", "i.e. H2O" was "that is Water").
+ */
+const MONTHS_SV: Record<string, string> = { jan: "januari", feb: "februari", apr: "april", jun: "juni", jul: "juli", aug: "augusti", sep: "september", sept: "september", okt: "oktober", nov: "november", dec: "december" };
+const MONTHS_EN: Record<string, string> = { jan: "January", feb: "February", mar: "March", apr: "April", jun: "June", jul: "July", aug: "August", sep: "September", sept: "September", oct: "October", nov: "November", dec: "December" };
+const UNIT_TOP = "g|kg|mg|mol|kr|km|cm|mm|l|dl|cl|ml|kJ|J|W|slag|varv|ord|st|kcal|beats|words";
+const UNIT_BOTTOM: Record<string, [string, string]> = {
+  mol: ["mol", "mole"], l: ["liter", "litre"], kg: ["kilogram", "kilogram"], g: ["gram", "gram"], st: ["styck", "piece"],
+  h: ["timme", "hour"], s: ["sekund", "second"], min: ["minut", "minute"], dm3: ["kubikdecimeter", "cubic decimetre"], "dm³": ["kubikdecimeter", "cubic decimetre"],
+  år: ["år", "year"], dag: ["dag", "day"], vecka: ["vecka", "week"], person: ["person", "person"],
+};
+export const NOTES_RULES_V6: VoiceRule[] = [
+  // ASCII arrows are arrows ("ocean -> water vapour" was "is greater than")
+  { kind: "symbol", lang: "*", re: /\s?-+>\s?/gu, to: " → " },
+  { kind: "symbol", lang: "*", re: /\s?=>\s?/gu, to: " ⇒ " },
+  // O110 F5.5: a unit over a unit is "per" ("18,02 g/mol" -> "gram per mol", "slag/min" -> "slag per minut")
+  { kind: "unit", lang: "sv", re: new RegExp(String.raw`(?<![\p{L}])(${UNIT_TOP})\s?\/\s?(mol|l|kg|g|st|h|s|min|dm3|dm³|år|dag|vecka|person)(?![\p{L}\p{N}])`, "gu"), to: (_m, a, b) => `${a} per ${UNIT_BOTTOM[b][0]}` },
+  { kind: "unit", lang: "en", re: new RegExp(String.raw`(?<![\p{L}])(${UNIT_TOP})\s?\/\s?(mol|l|kg|g|st|h|s|min|dm3|dm³|år|dag|vecka|person)(?![\p{L}\p{N}])`, "gu"), to: (_m, a, b) => `${a} per ${UNIT_BOTTOM[b][1]}` },
+  // O110 F5.6: maths signs and points ("−p" -> "minus p", "⇒" -> "så", "(1, 2)" -> "1, 2", "3:1" -> "3 till 1", "π")
+  { kind: "symbol", lang: "sv", re: /\s?−\s?/gu, to: " minus " },
+  { kind: "symbol", lang: "en", re: /\s?−\s?/gu, to: " minus " },
+  { kind: "symbol", lang: "sv", re: /\s?⇒\s?/gu, to: " så " },
+  { kind: "symbol", lang: "en", re: /\s?⇒\s?/gu, to: " so " },
+  { kind: "symbol", lang: "*", re: /\((-?\d+(?:[.,]\d+)?)\s*[,;]\s+(-?\d+(?:[.,]\d+)?)\)/gu, to: "$1, $2" },
+  { kind: "symbol", lang: "sv", re: /(?<![\d:.,])(\d{1,2}):(\d)(?![\d:])/gu, to: "$1 till $2" },
+  { kind: "symbol", lang: "en", re: /(?<![\d:.,])(\d{1,2}):(\d)(?![\d:])/gu, to: "$1 to $2" },
+  { kind: "symbol", lang: "*", re: /π\s?/gu, to: "pi " },
+  { kind: "formula", lang: "*", re: /([²³])(?=[a-z])/gu, to: "$1 " },
+  // O110 F5.11: a glossary line "abundant – riklig" pauses between the two languages
+  { kind: "list", lang: "*", re: /(\p{L}|\))\s+[–—]\s+(?=\p{L})/gu, to: "$1, " },
+  // a plain hyphen only between words of three letters or more ("x - y" is a minus, said as before)
+  { kind: "list", lang: "*", re: /(\p{L}{3,}|\))\s+-\s+(?=\p{L}{3,})/gu, to: "$1, " },
+  // an abbreviation that also ends the sentence keeps its stop ("… e.Kr. Vikingarna …")
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])([ef])\.\s?Kr\.(?=\s+\p{Lu})/gu, to: (_m, k) => `${k === "e" ? "efter" : "före"} Kristus.` },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])o\.?\s?s\.?\s?v\.(?=\s+\p{Lu})/giu, to: "och så vidare." },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])m\.\s?m\.(?=\s+\p{Lu})/giu, to: "med mera." },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])etc\.(?=\s+\p{Lu})/giu, to: "etcetera." },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])etc\.(?=\s+\p{Lu})/giu, to: "et cetera." },
+  // O110 F5.10: Swedish "in" before a year is Swedish ("USA gick in 1917"); K2's English year rule is for English text
+  { kind: "number", lang: "sv", re: /(?<![\p{L}])(in )(1[1-9]\d\d|20\d\d)(?![\d]|[.,:]\d)/gu, to: (_m, pre, y) => pre + numbersToSpeech(y).replace(/\.$/, "") },
+  // O110 F5.3: Swedish abbreviations in notes
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}\p{N}])(?<!\d\s)m\.(?=\s+\p{Ll})/gu, to: "med" },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])el\.(?=\s)/giu, to: asIn("eller") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])vs\.?(?=\s)/gu, to: "mot" },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])v\.\s?(?=\d)/giu, to: (m) => (/^V/.test(m) ? "Vecka " : "vecka ") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])(jan|feb|apr|jun|jul|aug|sept?|okt|nov|dec)\.?(?=\s+\d)/gu, to: (_m, k) => MONTHS_SV[k] },
+  { kind: "abbreviation", lang: "sv", re: /(?<=\d\s)(jan|feb|apr|jun|jul|aug|sept?|okt|nov|dec)\.?(?![\p{L}])/gu, to: (_m, k) => MONTHS_SV[k] },
+  // English
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])c\.\s?(?=\d)/gu, to: "circa " },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.(?=\s+\d)/gu, to: (_m, k) => MONTHS_EN[k.toLowerCase()] },
+  // subscript digits are digits ("CO₂" -> "CO2", so the formula's name is found); a coefficient is its own word
+  { kind: "formula", lang: "*", re: /[₀-₉]/gu, to: (m) => String(SUB.indexOf(m)) },
+  { kind: "formula", lang: "*", re: /(?<![\p{L}\p{N},.])(\d{1,2})(?=(?:[A-Z][a-z]?\d*)*[A-Z][a-z]?\d+(?:[A-Z][a-z]?\d*)*(?![\p{L}\p{N}]))/gu, to: "$1 " },
+  // a variable with an index ("y₂ − y₁" -> "y 2 minus y 1", said "y två"); capital letters are element symbols
+  { kind: "formula", lang: "*", re: /(?<![\p{L}\p{N}])([a-z])(\d)(?![\p{L}\p{N}])/gu, to: "$1 $2" },
+  // two letters squared in a formula are two quantities ("E = mc²" -> "m c i kvadrat")
+  { kind: "formula", lang: "*", re: /([=+\-−·×*/]\s*\d*)([a-z])([a-z])(?=[²³])/gu, to: "$1$2 $3" },
+  // Swedish abbreviations not covered before
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])(ett\s+)s\.\s?k\.?(?=\s)/giu, to: (_m, a) => `${a}så kallat` },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])s\.\s?k\.?(?=\s)/giu, to: asIn("så kallad") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])fr\.\s?a\.?(?=\s)/giu, to: asIn("framför allt") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])f\.\s?d\.?(?=\s)/giu, to: asIn("före detta") },
+  { kind: "abbreviation", lang: "sv", re: /^Ex\.(?=\s)/u, to: "Exempel" },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])tab\.(?=\s)/giu, to: asIn("tabell") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])tel\.(?=\s)/giu, to: asIn("telefon") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])adr\.(?=\s|$)/giu, to: asIn("adress") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])resp\.(?=\s)/giu, to: asIn("respektive") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])kl\.(?=\s)/giu, to: asIn("klockan") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])nr\.?(?=\s+\p{N})/giu, to: asIn("nummer") },
+  // English abbreviations (digits stay digits: the voice reads them, D182)
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])fig\.(?=\s)/giu, to: asIn("figure") },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])pp\.(?=\s*\p{N})/giu, to: asIn("pages") },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])p\.(?=\s*\p{N})/giu, to: asIn("page") },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])no\.(?=\s*\p{N})/giu, to: asIn("number") },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])ch\.(?=\s*\p{N})/giu, to: asIn("chapter") },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])B\.C\.(?=\s|$)/gu, to: "BC" },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])A\.D\.(?=\s|$)/gu, to: "AD" },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])e\.\s?g\.,?/giu, to: (m) => (/^E/.test(m) ? "For example" : "for example") + (m.endsWith(",") ? "," : "") },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])i\.\s?e\.,?/giu, to: (m) => (/^I/.test(m) ? "That is" : "that is") + (m.endsWith(",") ? "," : "") },
+  // last, after the abbreviations ("v. 14." is a week, not a numbered line): a numbered line says its number ("1. Cellkärnan …" -> "Ett, Cellkärnan …"), also after a sentence end; inside
+  // running text ("argument: 1) …, 2) …") K75 still drops it
+  { kind: "list", lang: "sv", re: /(^|[.!?…]["”»)]*\s+)(\d{1,2})[.)]\s+(?=\p{Lu}|(?<=^\s*\d{1,2}[.)]\s+)\S)/gu, to: (_m, pre, n) => `${pre}${NUM_WORD.sv[Number(n)] ?? n}, ` },
+  { kind: "list", lang: "en", re: /(^|[.!?…]["”»)]*\s+)(\d{1,2})[.)]\s+(?=\p{Lu}|(?<=^\s*\d{1,2}[.)]\s+)\S)/gu, to: (_m, pre, n) => `${pre}${NUM_WORD.en[Number(n)] ?? n}, ` },
+];
+/** K125: version 6's first step (nothing below version 6, so earlier drills keep their hashes). */
+export function notesVoice(text: string, lang = "", version = 6): string {
+  if (version < 6) return text;
+  const L = /^english$/i.test(lang) ? "en" : lang ? "other" : "sv";
+  let t = notesLines(text, L);
+  for (const r of NOTES_RULES_V6) if (r.lang === "*" || r.lang === L) t = t.replace(r.re, r.to as never);
+  return t;
+}
+
+/**
+ * O110 F5.1: a line break is a pause, as the notes splitter reads it (drill/notes.ts): a line that ends without a stop
+ * and is followed by a line in capitals, a digit or a list mark ends a sentence; a line followed by lower case is a
+ * sentence broken by the photo (joined, a hyphen at the end mended); a bullet loses its mark; "1." stays (said).
+ */
+export function notesLines(text: string, L: "sv" | "en" | "other" = "sv"): string {
+  if (!/\n/.test(text)) return text;
+  // a line with a spaced dash ("abundant – riklig") or a formula ("n = m / M") is a sentence of its own
+  const own = (l: string) => /\s[–—-]\s|=/.test(l);
+  const ITEM = /^(?:[-•*–▪◦]\s+|\d{1,2}[.)]\s+)/u;
+  const raw = text.replace(/\r\n?/g, "\n").split("\n").map((l) => l.trim()).filter(Boolean);
+  const isItem = raw.map((l) => ITEM.test(l));
+  const lines = raw.map((l) => l.replace(/^[-•*–▪◦]\s+/u, "").replace(/^(\d{1,2})[.)]\s+/u, (m, n) => L === "other" ? m : `${NUM_WORD[L][Number(n)] ?? n}, `));
+  let out = "";
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i], next = lines[i + 1];
+    // the next line goes on with this sentence only when it is in lower case and not a list item
+    const goesOn = next !== undefined && !isItem[i + 1] && /^\p{Ll}/u.test(next) && !own(l) && !own(next);
+    if (goesOn && /\p{L}-$/u.test(l)) {
+      lines[i + 1] = l.slice(0, -1) + next;
+      continue;
+    }
+    const ends = /[.!?…:;,]["”»)]*$/u.test(l);
+    out += (out ? " " : "") + l + (next === undefined || ends || goesOn ? "" : ".");
+  }
+  return out;
 }
