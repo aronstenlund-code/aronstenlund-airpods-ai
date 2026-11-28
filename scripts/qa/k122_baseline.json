@@ -238,6 +238,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": true,
       "text": "Andra världskriget började 1 september 1939 när Tyskland anföll Polen. Två dagar senare förklarade Storbritannien och Frankrike krig. Kriget slutade i Europa i maj 1945 och i Asien i september 1945, när Japan kapitulerade efter atombomberna över Hiroshima och Nagasaki."
      },
      "said": null,
@@ -1626,6 +1627,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": true,
       "text": "The water cycle is how water moves between the oceans, the atmosphere and the land. The Sun heats water so it evaporates as water vapour, and plants release vapour through transpiration; together this is called evapotranspiration. Rising air cools and the vapour condenses around dust or salt into clouds. When droplets collide and grow, they fall as precipitation: rain, snow, sleet or hail depending on the temperature. Some water runs off into streams and rivers and back to the sea. Some soaks in through infiltration and becomes groundwater, which can stay underground for thousands of years. Glaciers and ice caps store water as snow and ice. About 97 percent of Earth's water is salt water, and only about 3 percent is fresh, mostly frozen. Humans affect the cycle through deforestation, which reduces transpiration, and climate change, which speeds evaporation and brings heavier rain in some regions and drought in others."
      },
      "said": null,
@@ -1643,6 +1645,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": true,
       "text": "Fotosyntesen är processen där gröna växter, alger och vissa bakterier gör om ljusenergi till kemisk energi. Den sker främst i bladens kloroplaster, som innehåller klorofyll. Klorofyllet tar upp rött och blått ljus men reflekterar grönt, därför ser bladen gröna ut. Koldioxid tas in genom klyvöppningarna på bladens undersida, och vatten tas upp av rötterna och leds upp i vedkärlen. I de ljusberoende reaktionerna spjälkas vatten med hjälp av ljus; syre frigörs och energin lagras i ATP och NADPH. I Calvincykeln används ATP och NADPH för att bygga glukos av koldioxid. Glukosen används i cellandningen, lagras som stärkelse eller blir cellulosa i cellväggarna. Sammanfattat blir sex koldioxid och sex vatten med ljus en glukos och sex syre. Fotosyntesen är grunden för nästan allt liv, eftersom den ger syret vi andas och energin i näringskedjorna. Hastigheten beror på ljusintensitet, koldioxidhalt och temperatur, och den faktor som är lägst begränsar, så kallade begränsande faktorer. Odlare höjer ibland koldioxidhalten i växthus. På 1700-talet visade Jan Ingenhousz att växter bara ger syre i ljus."
      },
      "said": null,
@@ -1660,6 +1663,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": true,
       "text": "The water cycle is how water moves between the oceans, the atmosphere and the land. The Sun heats water so it evaporates as water vapour, and plants release vapour through transpiration; together this is called evapotranspiration. Rising air cools and the vapour condenses around dust or salt into clouds. When droplets collide and grow, they fall as precipitation: rain, snow, sleet or hail depending on the temperature. Some water runs off into streams and rivers and back to the sea. Some soaks in through infiltration and becomes groundwater, which can stay underground for thousands of years. Glaciers and ice caps store water as snow and ice. About 97 percent of Earth's water is salt water, and only about 3 percent is fresh, mostly frozen. Humans affect the cycle through deforestation, which reduces transpiration, and climate change, which speeds evaporation and brings heavier rain in some regions and drought in others."
      },
      "said": null,
@@ -3236,6 +3240,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": true,
       "text": "Mitokondrien kallas cellens kraftverk, där cellandningen gör socker och syre till energi i form av ATP, och koldioxid och vatten bildas."
      },
      "said": null,
@@ -7948,6 +7953,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Cellkärnan styr cellen och innehåller DNA. Mitokondrien sköter cellandningen och ATP, ribosomen bygger proteiner och cellmembranet släpper in och ut ämnen. Växtceller har dessutom cellvägg, kloroplaster och vakuol."
      },
      "said": null,
@@ -7965,6 +7971,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "En gen är en bit av DNA som kodar för ett protein. A är dominant och a recessiv. Aa × Aa ger 1 AA, 2 Aa och 1 aa, alltså 3:1 i utseende."
      },
      "said": null,
@@ -7982,6 +7989,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "I blodet finns röda blodkroppar för syre och hemoglobin, vita för försvar och blodplättar för levring. En vuxen har ca 5 l blod och pulsen i vila är ca 60–80 slag/min."
      },
      "said": null,
@@ -7999,6 +8007,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "In ecosystems, producers such as plants use photosynthesis, consumers are herbivores, carnivores and omnivores, and decomposers are fungi and bacteria. Energy flows from the sun to producers to consumers, with about 10 % per level."
      },
      "said": null,
@@ -8016,6 +8025,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Evolutionen enligt Darwin 1859 bygger på variation, ärftlighet och naturligt urval, som leder till anpassning, till exempel finkarnas näbbar på Galápagos."
      },
      "said": null,
@@ -8033,6 +8043,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Vocabulary for week 12: abundant means riklig, reluctant means motvillig, to cope with means klara av, thorough means noggrann, and nevertheless means ändå."
      },
      "said": null,
@@ -8050,6 +8061,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Glosor vecka 14: dog betyder hund, to run, ran, run betyder springa, cheap betyder billig, although betyder fast eller trots att, och to borrow betyder låna av någon."
      },
      "said": null,
@@ -8067,6 +8079,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": true,
       "text": "Irregular verbs: go, went, gone; see, saw, seen; take, took, taken; and write, wrote, written."
      },
      "said": null,
@@ -8084,6 +8097,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "På engelska betyder it's it is, som i it's raining, medan its betyder dess eller dess egen, som i the dog wagged its tail. Det är ett vanligt fel på prov."
      },
      "said": null,
@@ -8101,6 +8115,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Phrasal verbs: give up means sluta or ge upp, look after means ta hand om, put off means skjuta upp, and run out of means få slut på."
      },
      "said": null,
@@ -8118,6 +8133,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Franska revolutionen började 1789 med stormningen av Bastiljen den 14 juli. Orsakerna var statsskuld, svält och upplysningens idéer. Ludvig XVI avrättades 1793 och Napoleon tog makten 1799."
      },
      "said": null,
@@ -8135,6 +8151,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Gustav Vasa levde 1496–1560 och var kung 1523–1560. Han bröt med katolska kyrkan 1527 vid Västerås riksdag, arvrike infördes 1544 och han efterträddes av Erik XIV."
      },
      "said": null,
@@ -8152,6 +8169,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Första världskriget pågick 1914–1918 och började med skotten i Sarajevo den 28 juni 1914. Trippelalliansen stod mot Trippelententen och på västfronten blev det skyttegravskrig. USA gick in 1917 och Versaillesfreden kom 1919."
      },
      "said": null,
@@ -8169,6 +8187,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "The Industrial Revolution started in Britain around 1760, with James Watt's steam engine in 1769. It brought factories, urbanisation and child labour, and spread to Europe and the USA in the 19th century."
      },
      "said": null,
@@ -8186,6 +8205,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Kalla kriget pågick ca 1947–1991 mellan USA och Sovjet, med kapprustning och Kubakrisen i oktober 1962. Berlinmuren föll den 9 november 1989 och Sovjet upplöstes i december 1991."
      },
      "said": null,
@@ -8203,6 +8223,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Under pH 7 är surt, pH 7 är neutralt och över pH 7 är basiskt. Saltsyra, HCl, har pH ungefär 1 och natriumhydroxid, NaOH, har pH ungefär 14. Vid neutralisation ger HCl + NaOH NaCl + H2O."
      },
      "said": null,
@@ -8220,6 +8241,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Vid förbränning ger CH4 + 2O2 CO2 + 2H2O, alltså ger metan och syre koldioxid och vatten. Reaktionen är exoterm, ΔH < 0."
      },
      "said": null,
@@ -8237,6 +8259,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Molmassan för H2O är 2 · 1,008 + 16,00 ≈ 18,02 g/mol, och n = m / M. Till exempel ger 36 g vatten n = 36/18 = 2 mol."
      },
      "said": null,
@@ -8254,6 +8277,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "In the periodic table, group 1 is the alkali metals Li, Na and K, and group 17 is the halogens F, Cl and Br. The noble gases He, Ne and Ar have a full outer shell. The atomic number is the number of protons."
      },
      "said": null,
@@ -8271,6 +8295,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "I fotosyntesen blir 6CO₂ + 6H₂O + ljus till C₆H₁₂O₆ + 6O₂. Den sker i kloroplasterna, där klorofyll fångar ljuset."
      },
      "said": null,
@@ -8288,6 +8313,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "En andragradsekvation x² + px + q = 0 löses med x = −p/2 ± √((p/2)² − q). Till exempel ger x² − 6x + 8 = 0 att x = 2 eller x = 4."
      },
      "said": null,
@@ -8305,6 +8331,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Pythagoras sats a² + b² = c² gäller rätvinkliga trianglar. Om a = 3 och b = 4 blir c = 5."
      },
      "said": null,
@@ -8322,6 +8349,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "25 % är 0,25 eller 1/4. Förändringsfaktorn är 1,12 vid en ökning på 12 % och 0,88 vid en minskning på 12 %. Till exempel blir 450 kr × 1,12 ungefär 504 kr."
      },
      "said": null,
@@ -8339,6 +8367,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Räta linjens ekvation är y = kx + m, där k = (y₂ − y₁)/(x₂ − x₁). Punkterna (1, 2) och (3, 8) ger k = 3 och m = −1."
      },
      "said": null,
@@ -8356,6 +8385,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "The area of a circle is A = πr², the volume of a cylinder is V = πr²h and the volume of a sphere is V = (4/3)πr³. For example, r = 2 cm gives A ≈ 12.57 cm²."
      },
      "said": null,
@@ -8373,6 +8403,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": true,
       "text": "Fotosyntesen sker i bladens kloroplaster. Växten tar upp koldioxid genom klyvöppningarna och vatten via rötterna, och syre bildas som restprodukt."
      },
      "said": null,
@@ -8390,6 +8421,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Vikingatiden varade ca 793–1066 e.Kr. Vikingarna färdades österut till Konstantinopel, Miklagård, och västerut till Island och Grönland."
      },
      "said": null,
@@ -8407,6 +8439,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Newtons första lag är tröghetslagen, den andra är F = m·a, alltså kraft är massa gånger acceleration, och den tredje är verkan = motverkan. Enheten N, newton, är kg·m/s²."
      },
      "said": null,
@@ -8424,6 +8457,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "The water cycle is evaporation, condensation and precipitation. The sun heats the ocean, and water vapour rises, cools and forms clouds."
      },
      "said": null,
@@ -8441,6 +8475,7 @@
      "error": null,
      "http": 200,
      "json": {
+      "shorter": false,
       "text": "Sverige styrs av riksdagen med 349 ledamöter. Val hålls vart fjärde år, senast 2022, och statsminister är Ulf Kristersson (M)."
      },
      "said": null,

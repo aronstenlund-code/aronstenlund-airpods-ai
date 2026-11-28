@@ -50,6 +50,8 @@ export type LLMChunk =
     cacheWriteTokens?: number;
     /** web_search requests billed for this answer (server_tool_use.web_search_requests). */
     webSearches?: number;
+    /** O110 F2: why the model stopped ("end_turn", "max_tokens" …), when the provider says. */
+    stopReason?: string;
   };
 
 /** Provider-agnostic streaming LLM. Implementations must yield `text` chunks as they arrive and a
