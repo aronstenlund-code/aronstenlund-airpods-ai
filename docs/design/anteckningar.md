@@ -19,7 +19,7 @@ låst skärm. Inga nya färger eller ikoner utöver systemets (`camera`, `doc.on
   - rubrik **Kolla texten** · knapp **Klar** (lägger texten i fältet);
   - raden överst, grå: *Läst på telefonen. Bilden sparas inte.*;
   - texten i ett vanligt redigerbart fält (systemets typsnitt, inte SF Mono, så att det är lätt att rätta);
-  - ord som telefonen var osäker på: **understrukna med prickad linje**, inget annat. Ingen förklaring behövs;
+  - rader som telefonen var osäker på: **understrukna med prickad linje** (Apples textigenkänning ger ett mått per rad, A171); raden överst säger *Prickade rader var svåra att läsa.*;
   - längst ner: **Fota en sida till** (tonad) · antal sidor *3 sidor*.
 - Gick inget att läsa: *Ingen text hittades. Fota rakt ovanifrån i bra ljus.* · **Fota igen**.
 
@@ -28,17 +28,17 @@ låst skärm. Inga nya färger eller ikoner utöver systemets (`camera`, `doc.on
 - **Hur texten delas** (A171 bestämmer detaljerna):
   - en tom rad eller en rubrik börjar ett nytt stycke;
   - en punktlista eller numrerad lista hålls ihop med raden före;
-  - ett stycke som är längre än cirka 600 tecken delas vid en mening.
+  - ett stycke som är längre än cirka 600 tecken delas vid en mening (A171: en enda lång rad utan meningar delas inte).
 - **Under Säg-kortet**, i stället för Senaste medan texten är öppen: rubriken **Stycken · 6** och en lista i ett kort:
   - varje rad har styckets rubrik eller de första orden i fet stil (en rad), en grå rad med de första orden och längden *ca 40 s*, och `›`;
   - **tryck på en rad** = spela därifrån;
-  - **svep åt vänster** = **Komprimera** · **Ta bort**;
-  - **håll inne** = **Upprepa stycket** (på eller av; ikonen `repeat` på raden när det är på).
-- Överst i listan till höger: **Komprimera allt** (textknapp). Komprimera fungerar som i dag (D262): **Ångra** finns kvar.
+  - **håll inne** = **Komprimera** · **Ta bort** · **Upprepa stycket** (A171: långt tryck i stället för svep, eftersom listan står i kortets egen ruta; Upprepa kommer med A172);
+  - längden står högerställd i grått före `›` på varje rad.
+- Hela texten komprimeras med kapseln **Komprimera** i kortet som i dag (D262, **Ångra** finns kvar); ingen extra knapp "Komprimera allt".
 - Formler och förkortningar visas som de står; uppläsningen bestäms i A172 och Kevins tolkning.
 
 ## 4. Före Spela (A171)
-Raden ovanför knappraden säger vad som händer, utan räkning:
+Två rader ovanför knappraden (A171): stycken och tid, och kostnaden under. De säger vad som händer, utan räkning:
 - *6 stycken · ett varv ca 4 min · Kostar 1 240 krediter. Upprepningar kostar inget.*
 - Finns ljudet redan: *6 stycken · ett varv ca 4 min · Ljudet finns redan · gratis*.
 - Räcker inte krediterna, eller är rösten slut (D270): *6 stycken · ett varv ca 4 min · Läses med telefonens röst · gratis*.
@@ -83,13 +83,13 @@ Inget dolt: spelkortet i appen och Now Playing visar alltid att det spelar. **L�
 | Platshållare | Skriv, klistra in eller fota dina anteckningar | Type, paste or snap your notes |
 | `+`-menyn | Fota anteckningar | Snap your notes |
 | Blad | Kolla texten · Klar | Check the text · Done |
-| Bladets rad | Läst på telefonen. Bilden sparas inte. | Read on your phone. The photo isn't saved. |
+| Bladets rad | Läst på telefonen. Bilden sparas inte. Prickade rader var svåra att läsa. | Read on your phone. The photo isn't saved. Dotted lines were hard to read. |
 | Bladet, fler sidor | Fota en sida till · {3} sidor | Snap another page · {3} pages |
 | Ingen text | Ingen text hittades. Fota rakt ovanifrån i bra ljus. · Fota igen | No text found. Take the photo straight from above in good light. · Try again |
 | Lista | Stycken · {6} | Parts · {6} |
 | Rad | ca {40} s | about {40} s |
 | Svep / håll | Komprimera · Ta bort · Upprepa stycket | Compress · Delete · Repeat this part |
-| Knapp | Komprimera allt · Ångra | Compress all · Undo |
+| Knapp | Komprimera · Ångra | Compress · Undo |
 | Före Spela | {6} stycken · ett varv ca {4} min | {6} parts · one round about {4} min |
 | Kostnad | Kostar {1 240} krediter. Upprepningar kostar inget. · Ljudet finns redan · gratis · Läses med telefonens röst · gratis | Costs {1,240} credits. Repeats are free. · Audio already made · free · Read with the phone's voice · free |
 | Spelkort | ● Spelar i AirPods · Stycke {2} av {6} · {7:32} kvar | ● Playing in AirPods · Part {2} of {6} · {7:32} left |
