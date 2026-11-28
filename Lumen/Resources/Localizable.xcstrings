@@ -808,24 +808,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "%@ · varv %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "%@ · round %lld"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · varv %lld"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "%@ är tillagt.": {
       "extractionState": "manual",
       "localizations": {
@@ -7477,19 +7459,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "EarMind · Säg i AirPods": {
+    "EarMind · Stycke %lld av %lld": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "EarMind · Say in AirPods"
+            "value": "EarMind · Part %lld of %lld"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "EarMind · Säg i AirPods"
+            "value": "EarMind · Stycke %lld av %lld"
           }
         }
       },

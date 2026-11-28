@@ -7,6 +7,61 @@ struct ReadingParagraph: Equatable, Sendable {
     var isHeading: Bool = false
 }
 
+/// A172 (D276, Kelly Ke98 §5–§7): a "stycke" of one's notes, as the list, the presses and the Lock Screen count them.
+/// A heading belongs to the paragraph after it (it is that stycke's title); a paragraph without a heading of its own
+/// is a stycke named by its first words.
+struct ReadingSection: Equatable, Sendable {
+    /// The parts (files) it is made of: a heading and its paragraph, or one paragraph.
+    var parts: ClosedRange<Int>
+    /// Its first sentence, counted through the whole text.
+    var firstSentence: Int
+    var sentenceCount: Int
+    /// The heading, or the first words (at most `ReadingSections.titleLimit` characters).
+    var title: String
+    var hasHeading: Bool
+}
+
+enum ReadingSections {
+    static let titleLimit = 40
+
+    /// The stycken of a text. Parts without a sentence belong to no stycke.
+    static func make(_ parts: [ReadingParagraph]) -> [ReadingSection] {
+        var sections: [ReadingSection] = []
+        var sentence = 0
+        /// The stycke being built is only headings so far: the next paragraph belongs to it.
+        var openHeading = false
+        for (index, part) in parts.enumerated() where !part.sentences.isEmpty {
+            if !part.isHeading, openHeading, !sections.isEmpty {
+                sections[sections.count - 1].parts = sections[sections.count - 1].parts.lowerBound...index
+                sections[sections.count - 1].sentenceCount += part.sentences.count
+                openHeading = false
+            } else if part.isHeading, openHeading, !sections.isEmpty {
+                // A heading right after a heading: the same stycke, named by the first.
+                sections[sections.count - 1].parts = sections[sections.count - 1].parts.lowerBound...index
+                sections[sections.count - 1].sentenceCount += part.sentences.count
+            } else {
+                let text = part.sentences.joined(separator: " ")
+                sections.append(ReadingSection(parts: index...index, firstSentence: sentence, sentenceCount: part.sentences.count,
+                                               title: title(text), hasHeading: part.isHeading))
+                openHeading = part.isHeading
+            }
+            sentence += part.sentences.count
+        }
+        return sections
+    }
+
+    /// The first words, cut at a word when longer than the limit.
+    static func title(_ text: String) -> String {
+        let clean = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        guard clean.count > titleLimit else { return clean }
+        var cut = String(clean.prefix(titleLimit))
+        if let space = cut.lastIndex(of: " "), cut.distance(from: cut.startIndex, to: space) > titleLimit / 2 {
+            cut = String(cut[..<space])
+        }
+        return cut.trimmingCharacters(in: CharacterSet(charactersIn: " ,;:–-")) + "…"
+    }
+}
+
 /// D185, K70: a part's downloaded file and where each of its sentences starts and ends in it (seconds at normal
 /// speed, from the server's `audio.text.sentences`).
 struct ReadingAudio: Equatable, Sendable {
@@ -188,8 +243,25 @@ final class ReadingPlayer {
     let parts: [ReadingParagraph]
     /// Part and sentence of every sentence number.
     let positions: [Position]
-    /// A84 (D151): the chosen tempo, as for the questions (the voice never under 0.7).
-    var tempo: Double = 1
+    /// A172: the text's stycken (`ReadingSections`).
+    let sections: [ReadingSection]
+    /// A172 (Kelly Ke98 §5): "Säg i AirPods" steps by stycke, as a music player by track: 2 presses = the next
+    /// stycke, 3 = the previous one (within the stycke's first seconds; later, its own beginning). False: by sentence
+    /// (the reading mode, Ke63).
+    var stepsBySection = false
+    /// A172: 3 presses within this many seconds of a stycke's start go to the stycke before it.
+    static let previousWindow: TimeInterval = 3
+    /// A172 ("Upprepa stycket"): this stycke is read again when it ends, until it is turned off or another is chosen.
+    private(set) var repeatingSection: Int?
+    /// A84 (D151): the chosen tempo, as for the questions (the voice never under 0.7). A172: a change is heard at
+    /// once, in the file that plays.
+    var tempo: Double = 1 {
+        didSet {
+            guard tempo != oldValue, !inPace else { return }
+            current?.rate = voiceRate
+            step("tempo \(String(format: "%.2f", tempo))")
+        }
+    }
     /// A136 (D220.1): "Skriv i takt": 0,85× and a pause after each phrase (`WritingPace`).
     var inPace = false
     /// Called when the sentence changes, with the sentence to come back to; 0 after the end (next time from the start).
@@ -215,6 +287,10 @@ final class ReadingPlayer {
     /// A136: where `current` stops for a pause, when it is read in pace.
     private var plan: WritingPace.Plan?
     private var failuresInARow = 0
+    /// A172: the length of each part's file, known once it has been opened (the Lock Screen's time).
+    private var partDurations: [Int: TimeInterval] = [:]
+
+    private var voiceRate: Float { Float(inPace ? WritingPace.rate : max(RepetitionPlayer.lowestVoiceRate, tempo)) }
 
     /// `audio` gives a part's file and times, or nil while it is not downloaded; asked each time a part begins.
     init(parts: [ReadingParagraph], audio: @escaping @MainActor (Int) -> ReadingAudio?,
@@ -223,6 +299,7 @@ final class ReadingPlayer {
         self.positions = parts.enumerated().flatMap { p, part in
             part.sentences.indices.map { Position(part: p, sentence: $0) }
         }
+        self.sections = ReadingSections.make(parts)
         self.audioAt = audio
         self.source = source
         self.timer = timer
@@ -246,6 +323,62 @@ final class ReadingPlayer {
     var currentHeading: String? {
         guard let position else { return nil }
         return parts[...position.part].last(where: \.isHeading)?.sentences.joined(separator: " ")
+    }
+
+    // MARK: Stycken (A172)
+
+    /// The stycke being read (0-based).
+    var sectionIndex: Int { sections.lastIndex { $0.firstSentence <= sentenceIndex } ?? 0 }
+    var currentSection: ReadingSection? { sections.indices.contains(sectionIndex) ? sections[sectionIndex] : nil }
+
+    /// A tap on a stycke in the list: reads from its start, also when paused. Another stycke ends "Upprepa stycket".
+    func jump(toSection index: Int) {
+        guard isRunning, sections.indices.contains(index) else { return }
+        if repeatingSection != index { repeatingSection = nil }
+        jump(to: sections[index].firstSentence)
+    }
+
+    /// "Upprepa stycket": the stycke is read again each time it ends. Nil turns it off.
+    func setRepeat(section index: Int?) {
+        guard index.map({ sections.indices.contains($0) }) ?? true else { return }
+        repeatingSection = index
+        step(index.map { "repeat part \($0 + 1)" } ?? "repeat off")
+    }
+
+    /// Seconds into the stycke, by its files' own time (at the normal speed): the Lock Screen's elapsed time, and
+    /// what decides where 3 presses go. Nil when no file of it is open.
+    var sectionTime: (elapsed: TimeInterval, duration: TimeInterval)? {
+        guard let current, let part = currentPart, let section = currentSection, section.parts.contains(part) else { return nil }
+        let before = (section.parts.lowerBound..<part).reduce(0) { $0 + (partDurations[$1] ?? 0) }
+        let known = section.parts.reduce(0) { $0 + (partDurations[$1] ?? 0) }
+        return (before + current.currentTime, max(known, before + current.duration))
+    }
+
+    private func moveSection(by delta: Int) {
+        guard !sections.isEmpty else { return }
+        if phase == .atEnd {
+            guard delta < 0, let last = sections.last else { return }
+            step("previous from the end")
+            read(from: last.firstSentence)
+            return
+        }
+        let here = sectionIndex
+        var target = here + 1
+        if delta < 0 {
+            // As a music player: early in the stycke goes to the one before, later to its own beginning.
+            let into = sectionTime?.elapsed ?? (sentenceIndex > sections[here].firstSentence ? .infinity : 0)
+            target = into < Self.previousWindow ? here - 1 : here
+        }
+        if target >= sections.count {
+            step("next after the last part")
+            reachEnd()
+            return
+        }
+        target = max(target, 0)
+        if target != here { repeatingSection = nil }
+        step("\(delta > 0 ? "next" : "previous") → part \(target + 1)")
+        let sentence = sections[target].firstSentence
+        if isPaused { place(at: sentence) } else { read(from: sentence) }
     }
 
     func start() {
@@ -299,6 +432,7 @@ final class ReadingPlayer {
     }
 
     private func move(by delta: Int) {
+        if stepsBySection { moveSection(by: delta); return }
         let target = sentenceIndex + delta
         if phase == .atEnd {
             // 2 presses at the end do nothing; 3 presses read the last sentence again.
@@ -329,6 +463,15 @@ final class ReadingPlayer {
         guard isRunning, !isPaused, phase != .atEnd else { return }
         step("system pause: \(why)")
         pause(bySystem: true)
+    }
+
+    /// A172: iOS's sound services were reset: the open file cannot go on. Paused as by iOS, the place kept; the
+    /// next 1 press opens the file again and reads from the sentence.
+    func systemLostSound() {
+        guard isRunning, phase != .atEnd else { return }
+        if !isPaused { pause(bySystem: true) }
+        drop()
+        step("sound services reset: the file is opened again at the next press")
     }
 
     /// An interruption ended with `shouldResume`: only a pause iOS made comes back by itself.
@@ -427,8 +570,9 @@ final class ReadingPlayer {
         do {
             let player = try source.player(for: audio.url)
             failuresInARow = 0
-            player.rate = Float(inPace ? WritingPace.rate : max(RepetitionPlayer.lowestVoiceRate, tempo))
+            player.rate = voiceRate
             let part = position.part
+            partDurations[part] = player.duration
             current = player
             currentPart = part
             currentAudio = audio
@@ -476,6 +620,12 @@ final class ReadingPlayer {
     }
 
     private func afterPart(_ part: Int) {
+        // A172 ("Upprepa stycket"): the stycke that just ended is read again.
+        if let repeating = repeatingSection, sections.indices.contains(repeating), sections[repeating].parts.upperBound == part {
+            step("part \(repeating + 1) again")
+            read(from: sections[repeating].firstSentence)
+            return
+        }
         guard let next = positions.firstIndex(where: { $0.part > part }) else {
             reachEnd()
             return

@@ -7986,12 +7986,7 @@
 {
 "comment": "",
 "file": "RepetitionSession",
-"key": "EarMind · Säg i AirPods"
-},
-{
-"comment": "",
-"file": "RepetitionSession",
-"key": "%@ · varv %lld"
+"key": "EarMind · Stycke %lld av %lld"
 },
 {
 "comment": "",

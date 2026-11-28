@@ -25,12 +25,7 @@ import Testing
         #expect(SayText.lockLine == "Du kan låsa telefonen. Det hörs i AirPods ändå.")
     }
 
-    @Test func theLockScreenSaysSagIAirPods() {
-        let once = RepetitionSession.sayingNowPlaying(title: "Fotosyntes: koldioxid + vatten …", lap: 1, repeats: false)
-        #expect(once.title == "EarMind · Säg i AirPods" && once.artist == "Fotosyntes: koldioxid + vatten …")
-        let round = RepetitionSession.sayingNowPlaying(title: "Fotosyntes", lap: 3, repeats: true)
-        #expect(round.title == "EarMind · Säg i AirPods" && round.artist == "Fotosyntes · varv 3")
-    }
+    // The Lock Screen's words for "Säg i AirPods" are A172's now (Kelly Ke98 §6): `A172Tests`.
 
     /// No view and no screen: the session alone takes the text round, and a press from the Lock Screen or the AirPods
     /// (1 press = play/pause) pauses it and goes on, with the lap and the time kept.
