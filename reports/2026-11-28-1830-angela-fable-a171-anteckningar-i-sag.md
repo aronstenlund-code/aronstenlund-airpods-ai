@@ -66,7 +66,11 @@ Underlag: Kellys `docs/design/anteckningar.md` (Ke98). Uppspelningen med låst s
   kommer tillbaka med tomma rader; uppspelning från ett stycke börjar vid dess första mening; Komprimera för ett
   stycke går att ångra till hela texten; orden på sv och en.
 - **iOS build 46168444176 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (verifierat i CI, Simulator).
-- Bilder: BILDERNA
+- Bilder (Fable screens 46169619050, iPhone 17 Pro, Simulator, sv/en, ljust/mörkt): `reports/2026-11-28-a171-bilder/`
+  – översikt `a171-anteckningar.jpg` (kortet med styckeraden och listan "Stycken · 3", "Kolla texten" med prickad
+  understrykning där telefonen var osäker, engelska i mörkt, "Ingen text hittades"). Sidan i bilderna är den
+  låtsade (`-NoteScanMock 1`); riktig textigenkänning på en fotad sida är **otestat antagande** tills Aron provat
+  på telefonen (Simulatorn har ingen kamera).
 - 0 ElevenLabs, inga modellanrop.
 
 ## Kevins styckeindelning på servern (K125) – inte samma sak, och tre fall skiljer sig
