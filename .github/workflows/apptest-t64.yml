@@ -32,8 +32,10 @@ jobs:
         if: ${{ inputs.app_ref != '' }}
         run: |
           set -euo pipefail
-          git checkout "${{ inputs.app_ref }}" -- Lumen project.yml
-          git log -1 --format='%h %s' "${{ inputs.app_ref }}"
+          # A branch name is fetched (it is not a local branch when this run is on another ref, 46202534798).
+          git fetch --no-tags origin "${{ inputs.app_ref }}"
+          git checkout FETCH_HEAD -- Lumen project.yml
+          git log -1 --format='app from %h %s' FETCH_HEAD
 
       - name: Select Xcode 26
         run: |
