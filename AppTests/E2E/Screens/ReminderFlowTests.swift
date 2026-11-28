@@ -129,7 +129,19 @@ final class ReminderFlowTests: XCTestCase {
         _ = notificationAlert("during the lap")
         tap(["Avsluta"], "Avsluta")
         mark("ENDED")
-        guard let sheet = wait(["Vill du ha en påminnelse?"], 6) else {
+        // A168 (Angela Fable 2026-11-27 04:57): after three questions heard, the summary sheet comes first
+        // (`practiceSummary.sheet`); the reminder question comes when it is closed.
+        let done = app.descendants(matching: .any).matching(identifier: "practiceSummary.done").firstMatch
+        if done.waitForExistence(timeout: 6) {
+            screen("sammanfattning", "The summary after Avsluta (A168)")
+            log.append("A168 summary after Avsluta: \(Self.labels(in: app.debugDescription, kind: "StaticText").prefix(8).joined(separator: " | "))")
+            done.tap()
+            testTaps += 1
+            pause(1.5)
+        } else {
+            log.append("A168: no summary sheet after Avsluta")
+        }
+        guard let sheet = wait(["Vill du ha en påminnelse?"], 8) else {
             screen("ingen-fraga", "No reminder question after Avsluta")
             return miss("no 'Vill du ha en påminnelse?' within 6 s of Avsluta")
         }
