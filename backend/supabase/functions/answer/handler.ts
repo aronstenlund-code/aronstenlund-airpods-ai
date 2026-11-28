@@ -444,7 +444,10 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       const othersSaid = (body0.social?.transcript ?? []).slice(-2).filter((x) => x.speaker !== "user").map((x) => x.text);
       // Oscar O17: a strong hit answers at once; a weak one (first person + a word about living, dying or harm, or an
       // everyday reading of a strong pattern) gets a one-word check by the small model first; a failed check = answer
-      const otherPersona = body0.persona === "social" || body0.persona === "interview" || aboutOther(body0.fragment);
+      // O109-1 (Oscar): in Intervju only the interviewer's question is someone else; the user's own answer
+      // (turn "user_answer") is the user, so crisis words there get the answer for the user
+      const otherPersona = body0.persona === "social" || (body0.persona === "interview" && body0.turn !== "user_answer") ||
+        aboutOther(body0.fragment);
       const fragLevel = crisisLevel(body0.fragment);
       const otherLevels = othersSaid.map(crisisLevel);
       let crisisWho: "self" | "other" | null = fragLevel === "strong"
@@ -1667,7 +1670,9 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
             note: extras.note ?? echoNote ??
               (quiz ? QUIZ_NOTE : gradeReply ? [GRADE_NOTE, soundVerdict ? soundNote(soundVerdict.verdict, soundVerdict.answer) : ""].filter(Boolean).join(" ") : freeInstruction ? FREE_INSTRUCTION_NOTE : undefined),
             // O104 T-a (Oscar): the reply to a check question is not a "yes" to a confirmation
-            ...(gradeReply ? { lastTurn: "check_question" as const } : {}),
+            // O109-6: Provläge never asks a confirmation question (D75), so a question of the student's own after a
+            // check question follows an answer, not a confirmation to say yes to
+            ...(gradeReply ? { lastTurn: "check_question" as const } : tutor && looksLikeQuestion(body.fragment) ? { lastTurn: "answer" as const } : {}),
           })
           : buildUserMessage(b, cfg.confidenceThreshold, answerType, continuation, {
             ...extras,
@@ -2540,6 +2545,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
                 direct,
                 cold,
                 answer_type: answerType,
+                answer_type_model: direct ? null : parser.meta?.answer_type ?? null, // O106 L4: the model's own (none in direct mode), next to the server's hint
                 continuation,
               },
               usage: {

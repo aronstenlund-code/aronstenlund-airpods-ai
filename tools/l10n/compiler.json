@@ -1451,7 +1451,7 @@
 {
 "comment": "",
 "file": "ControlCheckView",
-"key": "tryck 1 gång för frågans A-svar."
+"key": "Tryck 1 gång för frågans A-svar."
 },
 {
 "comment": "",
@@ -8611,7 +8611,7 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Mikrofon, pauser, känslighet, taligenkänning, röstprofil, kalibrering och diagnostik."
+"key": "Påminnelser, svarslängd, röstkommandon, minne, utseende, mikrofon och taligenkänning."
 },
 {
 "comment": "",

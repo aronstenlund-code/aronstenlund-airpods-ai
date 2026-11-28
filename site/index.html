@@ -6,8 +6,8 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>EarMind: study by listening in your AirPods</title>
-<meta name="description" content="Type what you want to learn, tap Play and hear it in your AirPods, again and again. Or snap your textbook and get quiz questions with answers. Try the beta in your browser.">
+<title>EarMind: listen to your notes in your AirPods</title>
+<meta name="description" content="Listen to your notes in your AirPods. Type, paste or snap your notes and hear them again and again. Or snap your textbook for quiz questions with answers. Try the beta in your browser.">
 <link rel="canonical" href="https://earmind.vercel.app/">
 <link rel="alternate" hreflang="en" href="https://earmind.vercel.app/">
 <link rel="alternate" hreflang="sv" href="https://earmind.vercel.app/sv">
@@ -17,8 +17,8 @@
 <meta property="og:locale:alternate" content="sv_SE">
 <meta property="og:site_name" content="EarMind">
 <meta property="og:url" content="https://earmind.vercel.app/">
-<meta property="og:title" content="Study by listening in your AirPods.">
-<meta property="og:description" content="Type what you want to learn and hear it in your AirPods, again and again. Try the beta in your browser.">
+<meta property="og:title" content="Listen to your notes in your AirPods.">
+<meta property="og:description" content="Type, paste or snap your notes and hear them in your AirPods, again and again. Try the beta in your browser.">
 <meta property="og:image" content="https://earmind.vercel.app/og-earmind-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -597,6 +597,7 @@
   .steps p { margin-top: 4px; color: var(--mut); }
   .shot { display: block; width: 100%; max-width: 220px; height: auto; margin: 14px auto 0; border-radius: 18px; border: 1px solid var(--line); }
   .shot-note { margin-top: 10px; font-size: .875rem; color: var(--mut); }
+  .shot-note a, .fine a[href="/start"], .fine a[href="/sv/start"] { color: var(--blue); }
   /* Ke82: krediter */
   .price { padding-top: 8px; padding-bottom: 40px; }
   .price .lead { margin-top: 8px; max-width: 62ch; color: var(--mut); }
@@ -664,8 +665,8 @@
 <div class="launch" id="launch" role="status"><div>65% off everything – launch week<small></small></div></div>
   <section class="hero wrap" aria-labelledby="hero-h">
     <div class="intro">
-      <h1 id="hero-h">Learn it by listening.</h1>
-      <p class="pitch">Type what you want to learn. EarMind reads it in your AirPods, again and again.</p>
+      <h1 id="hero-h">Listen to your notes.</h1>
+      <p class="pitch">Type, paste or snap your notes. EarMind reads them in your AirPods, again and again.</p>
       <p class="pitch-sub">Or snap your textbook and get quiz questions with answers. You control it by pressing your AirPods, no microphone.</p>
       <p class="pitch-cta"><a class="pill" href="/beta">Try the beta</a></p>
     </div>
@@ -681,14 +682,14 @@
 
   <section class="start wrap" id="how" aria-labelledby="start-h">
     <h2 id="start-h">How it works</h2>
-    <p class="lead">Type what you want to hear, or snap your textbook. You listen in your AirPods.</p>
+    <p class="lead">Listen to your notes, or snap your textbook for a quiz. You listen in your AirPods.</p>
     <ol class="steps">
-      <li class="paper"><h3>Type what you want to hear</h3><p>Type or paste a text and tap <b>Play for 10 min</b>. It repeats for up to an hour. Long text? Tap <b>Compress</b> for a shorter one with the same content.</p><img class="shot" src="img/en/app-sag.webp" width="300" height="652" loading="lazy" alt="The first screen: a dark card with a text about photosynthesis, the cost and the Play button."></li>
+      <li class="paper"><h3>Listen to your notes</h3><p>Type, paste or snap your notes and tap <b>Play for 10 min</b>. It repeats for up to an hour. Long text? Tap <b>Compress</b> for a shorter one with the same content.</p><img class="shot" src="img/en/app-sag.webp" width="300" height="652" loading="lazy" alt="The first screen: a dark card with a text about photosynthesis, the cost and the Play button."></li>
       <li class="paper"><h3>How should it sound?</h3><p>Type something like <b>calm, like a teacher</b> and EarMind picks a voice. Or choose one yourself and preview it for free.</p><img class="shot" src="img/en/app-stil.webp" width="300" height="652" loading="lazy" alt="The Say card with a voice chosen for the style."></li>
       <li class="paper"><h3>Or snap your textbook</h3><p>Tap <b>New quiz</b> and add photos, a document, a link or text. Choose <b>Questions</b> or <b>Read aloud</b>.</p><img class="shot" src="img/en/app-fota.webp" width="300" height="652" loading="lazy" alt="The New quiz screen with Questions or Read aloud and the ways to add material."></li>
       <li class="paper"><h3>Start quiz</h3><p>Questions are read in your AirPods. Press once for the long answer, twice for the short one, three times to pause.</p><img class="shot" src="img/en/app-prov.webp" width="300" height="652" loading="lazy" alt="The quiz screen: the question, the answer and the three taps."></li>
     </ol>
-    <p class="shot-note">Screens from a test version of the app.</p>
+    <p class="shot-note">Screens from a test version of the app. Step by step: <a href="/start">Get started</a>.</p>
   </section>
 
   <!-- Ke90 (D263): Spela in själv ligger på Start i appen (A165), inte bland lägena som lyssnar. -->
@@ -765,7 +766,7 @@
         </dl>
       </details>
     </div>
-    <p class="fine"><a href="/support">Help and support</a></p>
+    <p class="fine"><a href="/start">Get started</a> · <a href="/support">Help and support</a></p>
   </section>
 </main>
 <script>

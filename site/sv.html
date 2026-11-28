@@ -7,8 +7,8 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<title>EarMind: plugga med AirPods utan att röra mobilen</title>
-<meta name="description" content="Fota ditt material. EarMind gör frågor och svar och läser upp dem i dina AirPods. Du styr med tryck, utan mikrofon. Eller låt EarMind läsa upp texten.">
+<title>EarMind: lyssna på dina anteckningar i AirPods</title>
+<meta name="description" content="Lyssna på dina anteckningar i AirPods. Skriv, klistra in eller fota dina anteckningar och hör dem om och om igen. Eller fota boken och få provfrågor med svar.">
 <link rel="canonical" href="https://earmind.vercel.app/sv">
 <link rel="alternate" hreflang="sv" href="https://earmind.vercel.app/sv">
 <link rel="alternate" hreflang="en" href="https://earmind.vercel.app/">
@@ -17,8 +17,8 @@
 <meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="EarMind">
 <meta property="og:url" content="https://earmind.vercel.app/sv">
-<meta property="og:title" content="Kom förberedd till provet.">
-<meta property="og:description" content="Fota ditt material. EarMind gör frågor och svar och läser upp dem i dina AirPods.">
+<meta property="og:title" content="Lyssna på dina anteckningar i AirPods.">
+<meta property="og:description" content="Skriv, klistra in eller fota dina anteckningar och hör dem i dina AirPods, om och om igen.">
 <meta property="og:image" content="https://earmind.vercel.app/og-earmind-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -600,6 +600,7 @@
   .steps p { margin-top: 4px; color: var(--mut); }
   .shot { display: block; width: 100%; max-width: 220px; height: auto; margin: 14px auto 0; border-radius: 18px; border: 1px solid var(--line); }
   .shot-note { margin-top: 10px; font-size: .875rem; color: var(--mut); }
+  .shot-note a, .fine a[href="/start"], .fine a[href="/sv/start"] { color: var(--blue); }
   /* Ke86: språklänk */
   .top { display: flex; align-items: center; justify-content: space-between; }
   .langsw { display: inline-flex; border-radius: 999px; background: var(--line, rgba(127,127,127,.18)); padding: 3px; gap: 2px; }
@@ -665,10 +666,10 @@
 <div class="launch" id="launch" role="status"><div>65 % på allt – lanseringsveckan<small></small></div></div>
   <section class="hero wrap" aria-labelledby="hero-h">
     <div class="intro">
-      <h1 id="hero-h">Kom förberedd till provet.</h1>
+      <h1 id="hero-h">Lyssna på dina anteckningar.</h1>
       <!-- Ke67: samma ord som appens Hem (A86). Huvudläget är repetitionsläget, de lyssnande lägena är Beta. -->
       <!-- Ke82: samma ordning som appen på main (D215): Säg i AirPods först, sedan fota boken. -->
-      <p class="pitch">Skriv det du vill höra. <span data-app></span> läser upp det i dina AirPods, om och om igen.</p>
+      <p class="pitch">Skriv, klistra in eller fota dina anteckningar. <span data-app></span> läser upp dem i dina AirPods, om och om igen.</p>
       <p class="pitch-sub">Eller fota boken och få provfrågor med svar. Du styr med tryck på AirPods, utan mikrofon.</p>
       <p class="pitch-cta"><a class="pill" href="/beta">Prova betan</a> <a class="pill quiet" href="#kom-igang">Så fungerar det</a></p>
     </div>
@@ -761,14 +762,14 @@
   <!-- Ke67: samma flöde och knappnamn som appen i dag (A106–A112). Bilder från appens skärmbildsscener. -->
   <section class="start wrap" id="kom-igang" aria-labelledby="start-h">
     <h2 id="start-h">Så fungerar det</h2>
-    <p class="lead">Skriv det du vill höra, eller fota boken. Du lyssnar i dina AirPods.</p>
+    <p class="lead">Lyssna på dina anteckningar, eller fota boken och få ett prov. Du lyssnar i dina AirPods.</p>
     <ol class="steps">
-      <li class="paper"><h3>Skriv det du vill höra</h3><p>Skriv eller klistra in en text och tryck <b>Spela i 10 min</b>. Den läses upp om och om igen, upp till en timme. Lång text? Tryck <b>Komprimera</b>, så blir den kortare med samma innehåll.</p><img class="shot" src="img/app-sag.webp" width="300" height="652" loading="lazy" alt="Första skärmen i appen: ett mörkt fält med en text om fotosyntes, raden Hur ska det låta?, kostnaden 120 krediter och knappen Spela i 10 min."></li>
+      <li class="paper"><h3>Lyssna på dina anteckningar</h3><p>Skriv, klistra in eller fota dina anteckningar och tryck <b>Spela i 10 min</b>. Den läses upp om och om igen, upp till en timme. Lång text? Tryck <b>Komprimera</b>, så blir den kortare med samma innehåll.</p><img class="shot" src="img/app-sag.webp" width="300" height="652" loading="lazy" alt="Första skärmen i appen: ett mörkt fält med en text om fotosyntes, raden Hur ska det låta?, kostnaden 120 krediter och knappen Spela i 10 min."></li>
       <li class="paper"><h3>Hur ska det låta?</h3><p>Skriv till exempel <b>lugnt, som en lärare</b>, så väljer <span data-app></span> en röst som passar. Eller välj själv bland rösterna och lyssna först. Det kostar inget.</p><img class="shot" src="img/app-stil.webp" width="300" height="652" loading="lazy" alt="Säg-kortet med rösten Gustav vald efter stilen Lugnt, som en lärare, och raden Vald efter stilen: Mörk och tydlig, passar en lärare."></li>
       <li class="paper"><h3>Eller fota boken</h3><p>Tryck <b>Nytt prov</b> och fota sidorna. Välj <b>Frågor</b>, eller <b>Läs upp texten</b> om du vill lyssna på materialet.</p><img class="shot" src="img/app-fota.webp" width="300" height="652" loading="lazy" alt="Skärmen Nytt prov i appen: provets namn, valet Frågor eller Läs upp texten, och Fota sidor, Välj bilder, Skriv text, Lägg till dokument och Klistra in länk."></li>
       <li class="paper"><h3>Starta prov</h3><p>Frågorna läses upp i dina AirPods. Tryck en gång för det långa svaret, två gånger för det korta och tre gånger för paus.</p><img class="shot" src="img/app-prov.webp" width="300" height="652" loading="lazy" alt="Provläget i appen: frågan Vad bildas vid fotosyntesen? med svaret, och raden med de tre trycken."></li>
     </ol>
-    <p class="shot-note">Skärmbilder från en testversion av appen.</p>
+    <p class="shot-note">Skärmbilder från en testversion av appen. Steg för steg: <a href="/sv/start">Kom igång</a>.</p>
   </section>
 
   <!-- Ke90 (D263): Spela in själv ligger på Start i appen (A165), inte bland lägena som lyssnar. -->
@@ -885,7 +886,7 @@
         </dl>
       </details>
     </div>
-    <p class="fine"><a href="/sv/support">Hjälp och support</a></p>
+    <p class="fine"><a href="/sv/start">Kom igång</a> · <a href="/sv/support">Hjälp och support</a></p>
   </section>
 </main>
 <noscript><p style="padding:20px">Demon behöver JavaScript. Väntelistan också.</p></noscript>
