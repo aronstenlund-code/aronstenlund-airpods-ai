@@ -122,6 +122,41 @@ import Testing
         #expect(NoteParts.replacing(part: 7, with: "x", in: Self.notes) == nil)
     }
 
+    // MARK: The same parts as the server's split (Kevin's K125, `testdata/notes/k125-split-cases.json`)
+
+    /// Kevin's cases S1–S8, with how many parts each has there (a heading belongs to the part after it). The server
+    /// cleans the text for reading aloud and the app groups its lines, but they must count the parts alike.
+    @Test func thePartsAreCountedAsTheServerCountsThem() {
+        let cases: [(id: String, text: String, parts: Int)] = [
+            ("S1", "Cellens delar\nCellkärnan styr cellen och innehåller DNA.\n\nMitokondrien gör energi åt cellen.", 2),
+            ("S2", "# Fotosyntes\nVäxter gör socker av ljus.\n## Var sker den?\nI kloroplasterna.", 2),
+            ("S3", "Cellens delar:\n- Cellkärnan styr cellen\n- Mitokondrien gör energi\n• Cellmembranet släpper in ämnen.", 1),
+            ("S4", "Så gör du:\n1. Värm vattnet\n2) Häll i pastan.\n3. Koka i tio minuter", 1),
+            ("S5", "Fotosyntesen är en process där växter gör\nsocker av ljus, vatten och kol-\ndioxid. Den sker i bladen.", 1),
+            ("S6", "Vatten kokar vid\nhundra grader.", 1),
+            ("S7", "The Cell\n- The nucleus controls the cell\n- Mitochondria make energy\n\nPlants also have a cell wall.", 2),
+            ("S8", "Rubrik\r\n\r\n\r\n  Första   stycket.\t\r\n\r\nAndra stycket.  ", 2),
+        ]
+        for item in cases {
+            #expect(NoteParts.split(item.text).count == item.parts, "\(item.id)")
+        }
+        // A sentence that goes on over the line's end is no heading (S6), and a marked heading loses its marks (S2).
+        #expect(NoteParts.split("Vatten kokar vid\nhundra grader.").first?.heading == nil)
+        #expect(NoteParts.split("# Fotosyntes\nVäxter gör socker av ljus.").first?.heading == "Fotosyntes")
+        #expect(NoteParts.split("Cellens delar:\n- Cellkärnan styr cellen").first?.heading == "Cellens delar")
+    }
+
+    @Test func aRuleLineDividesAndIsNotRead() {
+        // S9: "---" is not a line to read; it parts the text like a blank line.
+        let text = "Kapitel 1\nText om cellen.\n---\nKapitel 2\nText om växter."
+        #expect(SaidText.parts(text) == ["Kapitel 1", "Text om cellen.", "Kapitel 2", "Text om växter."])
+        #expect(SaidText.isRule("---") && SaidText.isRule("*****") && !SaidText.isRule("--") && !SaidText.isRule("- a -"))
+        let parts = NoteParts.split(text)
+        #expect(parts.map(\.heading) == ["Kapitel 1", "Kapitel 2"] && parts.map(\.lines) == [0..<2, 2..<4])
+        // Taking the first part away takes the rule that parted them along.
+        #expect(NoteParts.replacing(part: 0, with: nil, in: text) == "Kapitel 2\nText om växter.")
+    }
+
     // MARK: A said text keeps its parts
 
     @Test func aSaidTextRemembersWhereItsPartsBeginAndGoesBackWithBlankLines() {
