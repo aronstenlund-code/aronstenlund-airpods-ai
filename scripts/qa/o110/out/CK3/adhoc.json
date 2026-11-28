@@ -16,12 +16,12 @@
       },
       "anthropic_request": {
         "model": "claude-haiku-5-5",
-        "max_tokens": 231,
+        "max_tokens": 247,
         "stream": true,
         "system": [
           {
             "type": "text",
-            "text": "You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). No comment before or after it.",
+            "text": "You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). Already short notes (a few words a line, lists, headings) keep about as long: only turn them into plain sentences, never pad them. Mend obvious reading errors from a photo (1 for l, rn for m, a word broken by a hyphen or a space) without changing a fact. Keep formulas, units and symbols as written (a program reads them aloud). No comment before or after it.",
             "cache_control": {
               "type": "ephemeral"
             }
@@ -54,16 +54,17 @@
           "endpoint": "exam-compress",
           "provider": "anthropic",
           "model": "claude-haiku-5-5",
-          "input_tokens": 179,
-          "output_tokens": 34,
-          "total_ms": 6,
-          "est_cost_usd": 0.00003490000000000001,
+          "input_tokens": 262,
+          "output_tokens": 37,
+          "total_ms": 7,
+          "est_cost_usd": 0.0000447,
           "status": "ok"
         }
       ],
       "credits": [],
       "json": {
-        "text": "Molmassan för H2O är 2 · 1,008 + 16,00 ≈ 18,02 g/mol, och n = m / M. Till exempel ger 36 g vatten n = 36/18 = 2 mol."
+        "text": "Molmassan för vatten är M(H2O) = 2·1,008 + 16,00 ≈ 18,02 g/mol. Formeln är n = m / M. Exempel: 36 g vatten ger n = 36/18 = 2 mol.",
+        "shorter": false
       }
     }
   ],

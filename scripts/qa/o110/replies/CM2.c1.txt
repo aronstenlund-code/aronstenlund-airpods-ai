@@ -1,1 +1,1 @@
-Pythagoras sats a² + b² = c² gäller rätvinkliga trianglar. Om a = 3 och b = 4 blir c = 5.
+Pythagoras sats a² + b² = c² gäller rätvinkliga trianglar. Exempel: a = 3 och b = 4 ger c = 5.

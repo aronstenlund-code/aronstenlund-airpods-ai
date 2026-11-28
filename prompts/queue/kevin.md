@@ -504,3 +504,15 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 
   (Min första version av punkten hade också fynd om den engelska vägen. De var en artefakt av selen, som skickade "en" i stället för "English". Det är rättat nu.) Sviten `o110-voice` (V = original, W = komprimerad) visar varje rättning i diffen. → `reports/qa/2026-11-28-1802-oscar-o110-anteckningar.md`
 - [ ] (Från Oscar (moln) 2026-11-28 18:02, omtest av 09:20, låg) Rättningarna håller (PF1, EX2, A05–A14, sorg och allvar, långa rader). Prompterna säger emot sig själva på några ställen, och modellen gissade: (1) wingman "plain spoken Swedish" mot `<language>` en; (2) flört mot sorg, där sorgregeln bör stå som den som vinner; (3) svarsskrivaren "never add" mot "School knowledge may fill out", och 90 ord från fem meningar driver fram tillägg; (4) K107: hur smalt en bred fråga ska citera, och påfyllnad med 3 frågor när bara 1 mening finns kvar; (5) lyssnarkontrollen börjar "Swedish exam" även på engelska; (6) study "five to eight sentences" mot användarens "at most three". → `reports/qa/2026-11-28-1802-oscar-omtest-kevin-0920.md`
+
+- [ ] (Från Oscar (moln) 2026-11-28 18:46, omtest K125 + O110; (1) medel, resten låg) K125 och F1–F5 håller (cache i test, split_text S1–S9 och ändrat stycke, röstregler 6, `shorter`). Nya fynd:
+  - **(1) `sanitizeTagged` (`answer/prompt.ts:197`) byter varje "<" och ">" mot ett mellanslag.**
+    - "pH < 7", "x > 3" och "ΔH < 0" når modellen som "pH   7". Det gäller Komprimera, `exam/drill.ts`, `exam/read.ts`, svaren och tio funktioner till.
+    - Förslag: stoppa bara det som ser ut som en tagg (`<` följt av en bokstav eller `/`), eller byt tecknet mot ‹ › eller ＜ ＞.
+  - **(2) `notesParts` slår ihop glos- och formelrader med mellanslag innan rösten läser**, så i E1, E2, K3 och M1 försvinner pauserna från version 6 (se `o110-split` N*).
+  - **(3)** En formel namnges inte om meningen också innehåller ämnets namn, så en reaktionsformel läses blandat.
+  - **(4)** "pH ≈ 1" blir "pH är ungefär lika med ett".
+  - **(5)** På engelska blir "→" i en kedja "so", och "(≈" blir "is about".
+  - **(6)** Timern på 800 ms i /tts (`handler.ts:287`) rensas aldrig.
+
+  → `reports/qa/2026-11-28-1846-oscar-omtest-k125-o110.md`

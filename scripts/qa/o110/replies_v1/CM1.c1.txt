@@ -1,0 +1,1 @@
+En andragradsekvation x² + px + q = 0 löses med x = −p/2 ± √((p/2)² − q). Till exempel ger x² − 6x + 8 = 0 att x = 2 eller x = 4.
