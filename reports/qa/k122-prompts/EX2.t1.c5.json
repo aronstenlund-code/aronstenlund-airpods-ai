@@ -29,7 +29,7 @@
     "messages": [
       {
         "role": "user",
-        "content": "<material>\n[1] The Water Cycle\n[2] Water moves between the oceans, the air and the land in a cycle.\n[3] The sun heats the oceans and water evaporates into the air as water vapour.\n[4] As the vapour rises it cools and condenses into tiny droplets that form clouds.\n[5] When the droplets join and become heavy they fall as precipitation: rain, snow or hail.\n</material>\n<used_sentences>2, 3, 4</used_sentences>\nThe kept questions are already answered by the sentences in <used_sentences>: base every new question on other sentences.\n<kept>[\"How does water move between the oceans, the air and the land?\",\"How do clouds form from water vapour?\"]</kept>\n<count>3</count>"
+        "content": "<material>\n[1] The Water Cycle\n[2] Water moves between the oceans, the air and the land in a cycle.\n[3] The sun heats the oceans and water evaporates into the air as water vapour.\n[4] As the vapour rises it cools and condenses into tiny droplets that form clouds.\n[5] When the droplets join and become heavy they fall as precipitation: rain, snow or hail.\n</material>\n<used_sentences>2, 3, 5</used_sentences>\nThe kept questions are already answered by the sentences in <used_sentences>: base every new question on other sentences.\n<kept>[\"How does water move between the oceans, the air and the land?\",\"Why do the droplets in clouds fall as precipitation?\"]</kept>\n<count>3</count>"
       }
     ],
     "output_config": {
