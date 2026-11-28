@@ -5,7 +5,7 @@
  * Rules are versioned (`drills.voice_rules`): a drill made before K74 keeps version 1 (the same hashes, so no file
  * is made again and nothing is counted again when it is edited or started); new drills get version 2.
  */
-export const VOICE_RULES_VERSION = 5; // O105-3: a formula next to its own name is read as written
+export const VOICE_RULES_VERSION = 6; // K125 (D276): notes – abbreviations first, subscripts, numbered lines (notesVoice)
 
 /**
  * K115 (D253): Aron heard "1999" as "nittonhundranittionien". The text was right ("nittonhundranittionio"), but every
@@ -286,4 +286,57 @@ export function polishVoice(text: string, lang = "", version = 2): string {
   const out = version >= 4 && L === "sv" && !only ? splitNine(out0) : out0;
   // K75: the text ends with a stop, so the voice ends calmly ("... med mera", "every 5 seconds" had lost theirs)
   return version >= 3 && out && !/[.!?…:]["”»)]*$/.test(out) ? `${out}.` : out;
+}
+
+// ---------- K125 (D276): version 6, notes read in the AirPods ----------
+const SUB = "₀₁₂₃₄₅₆₇₈₉";
+const NUM_WORD: Record<"sv" | "en", string[]> = {
+  sv: ["Noll", "Ett", "Två", "Tre", "Fyra", "Fem", "Sex", "Sju", "Åtta", "Nio", "Tio", "Elva", "Tolv", "Tretton", "Fjorton", "Femton", "Sexton", "Sjutton", "Arton", "Nitton", "Tjugo"],
+  en: ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"],
+};
+/** keeps the case of the abbreviation's first letter ("Kl." -> "Klockan", "kl." -> "klockan") */
+const asIn = (word: string) => (m: string) => /^\p{Lu}/u.test(m) ? cap(word) : word;
+/**
+ * Version 6, run FIRST (before list marks are stripped and numbers become words), so an abbreviation's full stop no
+ * longer reads as a sentence end ("resp. 16" was "respektive Sexton", "i.e. H2O" was "that is Water").
+ */
+export const NOTES_RULES_V6: VoiceRule[] = [
+  // a numbered line says its number ("1. Cellkärnan …" -> "Ett, Cellkärnan …"); inside running text K75 still drops it
+  { kind: "list", lang: "sv", re: /^\s*(\d{1,2})[.)]\s+(?=\S)/u, to: (_m, n) => `${NUM_WORD.sv[Number(n)] ?? n}, ` },
+  { kind: "list", lang: "en", re: /^\s*(\d{1,2})[.)]\s+(?=\S)/u, to: (_m, n) => `${NUM_WORD.en[Number(n)] ?? n}, ` },
+  // subscript digits are digits ("CO₂" -> "CO2", so the formula's name is found); a coefficient is its own word
+  { kind: "formula", lang: "*", re: /[₀-₉]/gu, to: (m) => String(SUB.indexOf(m)) },
+  { kind: "formula", lang: "*", re: /(?<![\p{L}\p{N},.])(\d{1,2})(?=(?:[A-Z][a-z]?\d*)*[A-Z][a-z]?\d+(?:[A-Z][a-z]?\d*)*(?![\p{L}\p{N}]))/gu, to: "$1 " },
+  // two letters squared in a formula are two quantities ("E = mc²" -> "m c i kvadrat")
+  { kind: "formula", lang: "*", re: /([=+\-−·×*/]\s*\d*)([a-z])([a-z])(?=[²³])/gu, to: "$1$2 $3" },
+  // Swedish abbreviations not covered before
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])(ett\s+)s\.\s?k\.?(?=\s)/giu, to: (_m, a) => `${a}så kallat` },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])s\.\s?k\.?(?=\s)/giu, to: asIn("så kallad") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])fr\.\s?a\.?(?=\s)/giu, to: asIn("framför allt") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])f\.\s?d\.?(?=\s)/giu, to: asIn("före detta") },
+  { kind: "abbreviation", lang: "sv", re: /^Ex\.(?=\s)/u, to: "Exempel" },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])tab\.(?=\s)/giu, to: asIn("tabell") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])tel\.(?=\s)/giu, to: asIn("telefon") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])adr\.(?=\s|$)/giu, to: asIn("adress") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])resp\.(?=\s)/giu, to: asIn("respektive") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])kl\.(?=\s)/giu, to: asIn("klockan") },
+  { kind: "abbreviation", lang: "sv", re: /(?<![\p{L}])nr\.?(?=\s+\p{N})/giu, to: asIn("nummer") },
+  // English abbreviations (digits stay digits: the voice reads them, D182)
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])fig\.(?=\s)/giu, to: asIn("figure") },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])pp\.(?=\s*\p{N})/giu, to: asIn("pages") },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])p\.(?=\s*\p{N})/giu, to: asIn("page") },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])no\.(?=\s*\p{N})/giu, to: asIn("number") },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])ch\.(?=\s*\p{N})/giu, to: asIn("chapter") },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])B\.C\.(?=\s|$)/gu, to: "BC" },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])A\.D\.(?=\s|$)/gu, to: "AD" },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])e\.\s?g\.,?/giu, to: (m) => (/^E/.test(m) ? "For example" : "for example") + (m.endsWith(",") ? "," : "") },
+  { kind: "abbreviation", lang: "en", re: /(?<![\p{L}])i\.\s?e\.,?/giu, to: (m) => (/^I/.test(m) ? "That is" : "that is") + (m.endsWith(",") ? "," : "") },
+];
+/** K125: version 6's first step (nothing below version 6, so earlier drills keep their hashes). */
+export function notesVoice(text: string, lang = "", version = 6): string {
+  if (version < 6) return text;
+  const L = /^english$/i.test(lang) ? "en" : lang ? "other" : "sv";
+  let t = text;
+  for (const r of NOTES_RULES_V6) if (r.lang === "*" || r.lang === L) t = t.replace(r.re, r.to as never);
+  return t;
 }
