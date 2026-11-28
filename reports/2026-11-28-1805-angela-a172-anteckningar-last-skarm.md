@@ -62,7 +62,9 @@ Allt nedan är byggt i kärnan och prövat med låtsasspelare i CI. **Inget är 
   - `sayAgain(..., at:)`, `sayOn`, `resumePoint`, `lastResumable`, `setTempo`.
   - Hållet medan servern tillfrågas.
 - Texter: "EarMind · Stycke N av M" / "EarMind · Part N of M". Låsskärmens gamla rader ("EarMind · Säg i AirPods", "· varv N") används inte längre.
-- Gränssnittet är skickat till Angela Fable (A171). Inga vyer är ändrade.
+- Låsskärmens rad är "EarMind · " + `NoteText.place` (Angela Fables hjälpare, samma ord som i listan).
+- Gränssnittet är skickat till Angela Fable och vi är överens (D278). **Inga vyer är ändrade.** Hon sätter in det här i sina vyer som en egen punkt: Upprepa stycket, raden "Tryck 2 gånger för nästa stycke, 3 för förra.", "Fortsätt vid stycke 3" och hastigheten direkt. Tills dess finns trycken, låsskärmen och avbrotten, men inte de nya knapparna på skärmen.
+- Kevins rad (K125): Säg i AirPods sparas som textprov och har redan en fil per rad, så `/tts` med `cache` behövs inte här.
 
 ## Testresultat
 
@@ -95,7 +97,15 @@ BYGGRAD
 - **Under 0,70 i hastighet** läser rösten i 0,70 utan extra tystnad i texter (prov får tystnaden). Inte ändrat.
 - **Tiden inom meningen sparas inte.** Fortsätt börjar från styckets början, som Kelly ville, och varvets tid kvar sparas inte.
 
-## Arons prov på telefon (när A171:s vyer finns)
+## Beslut (D279)
+
+- 2 och 3 tryck stegar per stycke i Säg i AirPods; läsläget stegar per mening som förut.
+- Play startar bara och Pause pausar bara, för texter. Prov tar varje kommando som ett tryck, som förut (D142).
+- Fortsätt börjar vid styckets början, inte mitt i en mening.
+- Efter ett avbrott fortsätter texten själv bara när iOS säger det.
+- Appen håller ljudsessionen igång med tystnad i högst 60 s medan ljudet hämtas efter Spela.
+
+## Arons prov på telefon
 
 1. Klistra in anteckningar med flera stycken, tryck Spela och lås telefonen direkt.
 2. Lyssna i minst 10 minuter med låst skärm.
