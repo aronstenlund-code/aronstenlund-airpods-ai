@@ -7581,361 +7581,361 @@
   "o110-voice/VB1": {
    "id": "VB1",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Cellen Cellkärna – styr cellen, innehåller DNA Mitokondrie – cellandning, ATP Ribosom – bygger proteiner Cellmembran – släpper in eller ut ämnen Växtceller: plus cellvägg, kloroplaster, vakuol."
   },
   "o110-voice/VB2": {
    "id": "VB2",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Genetik Gen är lika med bit av DNA som kodar för ett protein Dominant, A, vs recessiv Aa gånger Aa ger en AA: två Aa: en aa, tre:ett i utseende."
   },
   "o110-voice/VB3": {
    "id": "VB3",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Blodet: röda blodkroppar, syre, hemoglobin, vita, försvar, blodplättar, levring. Cirka fem liter blod hos en vuxen. Pulsen i vila cirka sextio till åttio slag eller min."
   },
   "o110-voice/VB4": {
    "id": "VB4",
    "lang": "en",
-   "rules": 5,
-   "spoken": "Ecosystems Producers, plants, – photosynthesis Consumers – herbivores, carnivores, omnivores Decomposers – fungi, bacteria Energy flow: sun → producers → consumers, ≈10 percent per level."
+   "rules": 6,
+   "spoken": "Ecosystems Producers, plants, – photosynthesis Consumers – herbivores, carnivores, omnivores Decomposers – fungi, bacteria Energy flow: sun, so producers, so consumers, is about 10 percent per level."
   },
   "o110-voice/VB5": {
    "id": "VB5",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Evolution, Darwin, artonhundrafemtio nio: variation, ärftlighet, naturligt urval ger anpassning. till exempel finkarnas näbbar på Galápagos."
   },
   "o110-voice/VE1": {
    "id": "VE1",
    "lang": "en",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Vocabulary – week 12 abundant – riklig reluctant – motvillig to cope, with, – klara av thorough – noggrann nevertheless – ändå."
   },
   "o110-voice/VE2": {
    "id": "VE2",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Glosor v. fjorton dog – hund to run, ran, run, – springa cheap – billig although – fast, trots att to borrow – låna, av någon."
   },
   "o110-voice/VE3": {
    "id": "VE3",
    "lang": "en",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Irregular verbs: go – went – gone. See – saw – seen. Take – took – taken. Write – wrote – written."
   },
   "o110-voice/VE4": {
    "id": "VE4",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Engelska: skillnad its eller it's. it's är lika med it is, it's raining. its är lika med dess eller dess egen, the dog wagged its tail. Vanligt fel på prov!"
   },
   "o110-voice/VE5": {
    "id": "VE5",
    "lang": "en",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Phrasal verbs give up equals sluta, ge upp look after equals ta hand om put off equals skjuta upp run out of equals få slut på."
   },
   "o110-voice/VH1": {
    "id": "VH1",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Franska revolutionen Började sjuttonhundraåttio nio, stormningen av Bastiljen fjortonde juli. Orsaker: statsskuld, svält, upplysningens idéer. Ludvig den sextonde avrättades sjuttonhundranittiotre. Napoleon tog makten sjuttonhundranittio nio."
   },
   "o110-voice/VH2": {
    "id": "VH2",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Gustav Vasa, fjortonhundranittiosex till femtonhundrasextio, Kung femtonhundratjugotre till femtonhundrasextio. Bröt m. katolska kyrkan femtonhundratjugosju, Västerås riksdag. Arvrike femtonhundrafyrtiofyra. Efterträddes av Erik den fjortonde."
   },
   "o110-voice/VH3": {
    "id": "VH3",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Första världskriget nittonhundrafjorton till nittonhundraarton Skotten i Sarajevo tjugoåttonde juni nittonhundrafjorton Allianser: Trippelalliansen vs Trippelententen Skyttegravskrig på västfronten USA in nineteen seventeen Versaillesfreden nittonhundranitton."
   },
   "o110-voice/VH4": {
    "id": "VH4",
    "lang": "en",
-   "rules": 5,
-   "spoken": "The Industrial Revolution Started in Britain c. 1760 Steam engine, James Watt, 1769, Factories, urbanisation, child labour Spread to Europe & the USA in the 19th century."
+   "rules": 6,
+   "spoken": "The Industrial Revolution Started in Britain c. 1760 Steam engine, James Watt, 1769, Factories, urbanisation, child labour Spread to Europe and the USA in the 19th century."
   },
   "o110-voice/VH5": {
    "id": "VH5",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Kalla kriget cirka nittonhundrafyrtiosju till nittonhundranittioett. USA vs Sovjet, kapprustning, Kubakrisen okt. nittonhundrasextiotvå, Berlinmuren föll nio nov nittonhundraåttio nio, Sovjet upplöstes dec. nittonhundranittioett."
   },
   "o110-voice/VK1": {
    "id": "VK1",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Syror och baser pH är mindre än sju sur, pH är lika med sju neutral, pH är större än sju basisk H C L. Saltsyra, pH är ungefär lika med en newton A O H, natriumhydroxid, pH är ungefär lika med fjorton Neutralisation. H C L plus N A O H ger natriumklorid plus vatten."
   },
   "o110-voice/VK2": {
    "id": "VK2",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Förbränning: metan plus två syre ger koldioxid plus två vatten. Metan plus syre ger koldioxid och vatten. Exoterm reaktion, delta H är mindre än noll."
   },
   "o110-voice/VK3": {
    "id": "VK3",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Molmassa M, H två O, är lika med två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär lika med arton komma noll två gram eller mol n är lika med m delat med M Till exempel. Trettiosex gram vatten ger n är lika med trettiosex delat med arton är lika med två mol."
   },
   "o110-voice/VK4": {
    "id": "VK4",
    "lang": "en",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Periodic table basics Group 1: alkali metals, Li, Na, K, Group 17: halogens, F, Cl, Br, Noble gases. He, Ne, Ar – full outer shell Atomic number equals number of protons."
   },
   "o110-voice/VK5": {
    "id": "VK5",
    "lang": "sv",
-   "rules": 5,
-   "spoken": "Fotosyntes: sexCO2 plus sexH2O plus ljus ger se sex ha tolv o sex plus sexO2. Sker i kloroplasterna, klorofyll fångar ljuset."
+   "rules": 6,
+   "spoken": "Fotosyntes: sex koldioxid plus sex vatten plus ljus ger glukos plus sex syre. Sker i kloroplasterna, klorofyll fångar ljuset."
   },
   "o110-voice/VM1": {
    "id": "VM1",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Andragradsekvationer x i kvadrat plus px plus q är lika med noll x är lika med −p delat med två plus minus roten ur (. P delat med två, i kvadrat − q) Till exempel. X i kvadrat − sex x plus åtta är lika med noll ger x är lika med två el. x är lika med fyra."
   },
   "o110-voice/VM2": {
    "id": "VM2",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Pythagoras sats: a i kvadrat plus b i kvadrat är lika med c i kvadrat, gäller rätvinkliga trianglar. Till exempel: a är lika med tre, b är lika med fyra ⇒ c är lika med fem."
   },
   "o110-voice/VM3": {
    "id": "VM3",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Procent tjugofem procent är lika med noll komma två fem är lika med en fjärdedel Förändringsfaktor: ökning tolv procent ger ett komma ett två. Minskning tolv procent ger noll komma åtta åtta fyrahundrafemtio kronor gånger ett komma ett två är ungefär lika med femhundrafyra kronor."
   },
   "o110-voice/VM4": {
    "id": "VM4",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Räta linjens ekvation: y är lika med kx plus m, k är lika med, y2 − y1, delat med, x2 − x1. Till exempel: punkterna (ett, och (tre, ger k är lika med tre, m är lika med −ett."
   },
   "o110-voice/VM5": {
    "id": "VM5",
    "lang": "en",
-   "rules": 5,
-   "spoken": "Area & volume Circle: A equals πr squared Cylinder: V equals πr squaredh Sphere. V equals, 4 over 3, πr cubed E.g. r equals 2 cm ⇒ A ≈ 12.57 cm squared."
+   "rules": 6,
+   "spoken": "Area and volume Circle: A equals πr squared Cylinder: V equals πr squaredh Sphere. V equals, 4 over 3, πr cubed For example r equals 2 centimetres ⇒ A is about 12.57 centimetres squared."
   },
   "o110-voice/VO1": {
    "id": "VO1",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Fotosyn- tesen sker i bladens klorop1aster. Växten tar upp koldi- oxid genorn klyvöppningarna och vatten via rötter- na. Syre bildas sorn restprodukt."
   },
   "o110-voice/VO2": {
    "id": "VO2",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Vikinga- tiden cirka sjuhundranittiotre till tusen sextiosex efter Kristus Vikingarna fär- dades österut ti11 Konstantinopel, Mik1agård, och väs- terut ti11 Island, Grön1and."
   },
   "o110-voice/VO3": {
    "id": "VO3",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Newtons lagar Tröghetslagen F är lika med m gånger a, kraft är lika med massa gånger acceleration, Verkan är lika med motverkan. Enhet: N, newton, är lika med kg gånger rn delat med s i kvadrat."
   },
   "o110-voice/VO4": {
    "id": "VO4",
    "lang": "en",
-   "rules": 5,
-   "spoken": "The Wa ter Cycle: evapo ration, conden sation, precipi tation. Sun heats the oce an -> water vapour rises, cools and forrns clouds."
+   "rules": 6,
+   "spoken": "The Wa ter Cycle: evapo ration, conden sation, precipi tation. Sun heats the oce an - is greater than water vapour rises, cools and forrns clouds."
   },
   "o110-voice/VO5": {
    "id": "VO5",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Sverige styrs av riksdagen, trehundrafyrtio nio ettedamöter. Va1 vart fjärde år, senast tvåtusen tjugotvå. Statsminister: U1f Kristersson, M."
   },
   "o110-voice/WB1": {
    "id": "WB1",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Cellkärnan styr cellen och innehåller DNA. Mitokondrien sköter cellandningen och ATP, ribosomen bygger proteiner och cellmembranet släpper in och ut ämnen. Växtceller har dessutom cellvägg, kloroplaster och vakuol."
   },
   "o110-voice/WB2": {
    "id": "WB2",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "En gen är en bit av DNA som kodar för ett protein. A är dominant och a recessiv. Aa gånger Aa ger en AA, två Aa och en aa, alltså tre:ett i utseende."
   },
   "o110-voice/WB3": {
    "id": "WB3",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "I blodet finns röda blodkroppar för syre och hemoglobin, vita för försvar och blodplättar för levring. En vuxen har cirka fem liter blod och pulsen i vila är cirka sextio till åttio slag eller min."
   },
   "o110-voice/WB4": {
    "id": "WB4",
    "lang": "en",
-   "rules": 5,
+   "rules": 6,
    "spoken": "In ecosystems, producers such as plants use photosynthesis, consumers are herbivores, carnivores and omnivores, and decomposers are fungi and bacteria. Energy flows from the sun to producers to consumers, with about 10 percent per level."
   },
   "o110-voice/WB5": {
    "id": "WB5",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Evolutionen enligt Darwin artonhundrafemtio nio bygger på variation, ärftlighet och naturligt urval, som leder till anpassning, till exempel finkarnas näbbar på Galápagos."
   },
   "o110-voice/WE1": {
    "id": "WE1",
    "lang": "en",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Vocabulary for week 12: abundant means riklig, reluctant means motvillig, to cope with means klara av, thorough means noggrann, and nevertheless means ändå."
   },
   "o110-voice/WE2": {
    "id": "WE2",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Glosor vecka fjorton: dog betyder hund, to run, ran, run betyder springa, cheap betyder billig, although betyder fast eller trots att, och to borrow betyder låna av någon."
   },
   "o110-voice/WE3": {
    "id": "WE3",
    "lang": "en",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Irregular verbs: go, went, gone. See, saw, seen. Take, took, taken. And write, wrote, written."
   },
   "o110-voice/WE4": {
    "id": "WE4",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "På engelska betyder it's it is, som i it's raining, medan its betyder dess eller dess egen, som i the dog wagged its tail. Det är ett vanligt fel på prov."
   },
   "o110-voice/WE5": {
    "id": "WE5",
    "lang": "en",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Phrasal verbs: give up means sluta or ge upp, look after means ta hand om, put off means skjuta upp, and run out of means få slut på."
   },
   "o110-voice/WH1": {
    "id": "WH1",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Franska revolutionen började sjuttonhundraåttio nio med stormningen av Bastiljen den fjortonde juli. Orsakerna var statsskuld, svält och upplysningens idéer. Ludvig den sextonde avrättades sjuttonhundranittiotre och Napoleon tog makten sjuttonhundranittio nio."
   },
   "o110-voice/WH2": {
    "id": "WH2",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Gustav Vasa levde fjortonhundranittiosex till femtonhundrasextio och var kung femtonhundratjugotre till femtonhundrasextio. Han bröt med katolska kyrkan femtonhundratjugosju vid Västerås riksdag, arvrike infördes femtonhundrafyrtiofyra och han efterträddes av Erik den fjortonde."
   },
   "o110-voice/WH3": {
    "id": "WH3",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Första världskriget pågick nittonhundrafjorton till nittonhundraarton och började med skotten i Sarajevo den tjugoåttonde juni nittonhundrafjorton. Trippelalliansen stod mot Trippelententen och på västfronten blev det skyttegravskrig. USA gick in nineteen seventeen och Versaillesfreden kom nittonhundranitton."
   },
   "o110-voice/WH4": {
    "id": "WH4",
    "lang": "en",
-   "rules": 5,
+   "rules": 6,
    "spoken": "The Industrial Revolution started in Britain around 1760, with James Watt's steam engine in 1769. It brought factories, urbanisation and child labour, and spread to Europe and the USA in the 19th century."
   },
   "o110-voice/WH5": {
    "id": "WH5",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Kalla kriget pågick cirka nittonhundrafyrtiosju till nittonhundranittioett mellan USA och Sovjet, med kapprustning och Kubakrisen i oktober nittonhundrasextiotvå. Berlinmuren föll den nionde november nittonhundraåttio nio och Sovjet upplöstes i december nittonhundranittioett."
   },
   "o110-voice/WK1": {
    "id": "WK1",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Under pH sju är surt, pH sju är neutralt och över pH sju är basiskt. Saltsyra, H C L, har pH ungefär ett och natriumhydroxid, N A O H, har pH ungefär fjorton. Vid neutralisation ger saltsyra plus natriumhydroxid natriumklorid plus vatten."
   },
   "o110-voice/WK2": {
    "id": "WK2",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Vid förbränning ger C H fyra plus två O två C O två plus två H två O, alltså ger metan och syre koldioxid och vatten. Reaktionen är exoterm, delta H är mindre än noll."
   },
   "o110-voice/WK3": {
    "id": "WK3",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Molmassan för vatten är två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär lika med arton komma noll två gram eller mol. N är lika med m delat med M. Till exempel ger trettiosex gram vatten n är lika med trettiosex delat med arton är lika med två mol."
   },
   "o110-voice/WK4": {
    "id": "WK4",
    "lang": "en",
-   "rules": 5,
+   "rules": 6,
    "spoken": "In the periodic table, group 1 is the alkali metals Li, Na and K, and group 17 is the halogens F, Cl and Br. The noble gases He, Ne and Ar have a full outer shell. The atomic number is the number of protons."
   },
   "o110-voice/WK5": {
    "id": "WK5",
    "lang": "sv",
-   "rules": 5,
-   "spoken": "I fotosyntesen blir sexCO2 plus sexH2O plus ljus till se sex ha tolv o sex plus sexO2. Den sker i kloroplasterna, där klorofyll fångar ljuset."
+   "rules": 6,
+   "spoken": "I fotosyntesen blir sex koldioxid plus sex vatten plus ljus till glukos plus sex syre. Den sker i kloroplasterna, där klorofyll fångar ljuset."
   },
   "o110-voice/WM1": {
    "id": "WM1",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "En andragradsekvation x i kvadrat plus px plus q är lika med noll löses med x är lika med −p delat med två plus minus roten ur (. P delat med två, i kvadrat − q). Till exempel ger x i kvadrat − sex x plus åtta är lika med noll att x är lika med två eller x är lika med fyra."
   },
   "o110-voice/WM2": {
    "id": "WM2",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Pythagoras sats a i kvadrat plus b i kvadrat är lika med c i kvadrat gäller rätvinkliga trianglar. Om a är lika med tre och b är lika med fyra blir c är lika med fem."
   },
   "o110-voice/WM3": {
    "id": "WM3",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Tjugofem procent är noll komma två fem eller en fjärdedel. Förändringsfaktorn är ett komma ett två vid en ökning på tolv procent och noll komma åtta åtta vid en minskning på tolv procent. Till exempel blir fyrahundrafemtio kronor gånger ett komma ett två ungefär femhundrafyra kronor."
   },
   "o110-voice/WM4": {
    "id": "WM4",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Räta linjens ekvation är y är lika med kx plus m, där k är lika med, y2 − y1, delat med, x2 − x1. Punkterna (ett, och (tre, ger k är lika med tre och m är lika med −ett."
   },
   "o110-voice/WM5": {
    "id": "WM5",
    "lang": "en",
-   "rules": 5,
-   "spoken": "The area of a circle is A equals πr squared. The volume of a cylinder is V equals πr squaredh and the volume of a sphere is V equals, 4 over 3, πr cubed. For example, r equals 2 cm gives A ≈ 12.57 cm squared."
+   "rules": 6,
+   "spoken": "The area of a circle is A equals πr squared. The volume of a cylinder is V equals πr squaredh and the volume of a sphere is V equals, 4 over 3, πr cubed. For example, r equals 2 centimetres gives A is about 12.57 centimetres squared."
   },
   "o110-voice/WO1": {
    "id": "WO1",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Fotosyntesen sker i bladens kloroplaster. Växten tar upp koldioxid genom klyvöppningarna och vatten via rötterna, och syre bildas som restprodukt."
   },
   "o110-voice/WO2": {
    "id": "WO2",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Vikingatiden varade cirka sjuhundranittiotre till tusen sextiosex efter Kristus Vikingarna färdades österut till Konstantinopel, Miklagård, och västerut till Island och Grönland."
   },
   "o110-voice/WO3": {
    "id": "WO3",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Newtons första lag är tröghetslagen, den andra är F är lika med m gånger a, alltså kraft är massa gånger acceleration, och den tredje är verkan är lika med motverkan. Enheten newton, newton, är kg gånger meter per sekund i kvadrat."
   },
   "o110-voice/WO4": {
    "id": "WO4",
    "lang": "en",
-   "rules": 5,
+   "rules": 6,
    "spoken": "The water cycle is evaporation, condensation and precipitation. The sun heats the ocean, and water vapour rises, cools and forms clouds."
   },
   "o110-voice/WO5": {
    "id": "WO5",
    "lang": "sv",
-   "rules": 5,
+   "rules": 6,
    "spoken": "Sverige styrs av riksdagen med trehundrafyrtio nio ledamöter. Val hålls vart fjärde år, senast tvåtusen tjugotvå, och statsminister är Ulf Kristersson, Moderaterna."
   },
   "o110/CB1": {

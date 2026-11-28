@@ -6,8 +6,18 @@ Oscar Martinez (QA, moln). Uppdrag från Deangelo, 2026-11-28 kl. 18.00 och 18.0
 - **Komprimera gör skolanteckningar längre, inte kortare.** 28 av 30 svar blev längre än originalet. Längden blev 0,96–1,49 gånger originalet, de flesta 1,1–1,3. Prompten säger "about half as long, every fact … kept … as plain sentences". För anteckningar som redan är korta går inte de tre kraven ihop. Modellen väljer då fulla meningar och alla fakta, och halveringen faller bort. Servern lämnar tillbaka texten som den är. Den har ingen kontroll av att resultatet faktiskt är kortare. *(verifierat i återspelning; att den riktiga Haiku gör så är ett **antagande som inte är testat**, men det följer direkt av prompten)*
 - **Inga påhittade fakta och rätt språk i alla 30.** Varje siffra i originalet finns kvar. De enda siffror som saknas är listnumrering och OCR-skräp som "ti11" och "1edamöter". Inga nya siffror har tillkommit. Svenska anteckningar fick svenska svar och engelska fick engelska. Glosorna har båda språken kvar. *(verifierat i återspelning, maskinkontroll av siffror plus egen läsning)*
 - **OCR-fel rättas tyst av modellen** (klorop1aster → kloroplaster, ti11 → till, kg·rn/s² → kg·m/s²). Det är bra för lyssnaren, men prompten säger "nothing added" och säger inget om OCR-fel. *(verifierat i återspelning)*
-- **voiceText läser inte anteckningar naturligt.** Radbrytningar och punktlistor försvinner, så rader flyter ihop ("Franska revolutionen Började …"). Förkortningar, kemiska formler, snedstreck, koordinater och OCR-fel läses som de står. Den engelska vägen normaliserar nästan ingenting. Hela listan finns nedan. Många av felen försvinner om texten först går genom Komprimera, eftersom modellen gör om listor till meningar. Formlerna är fortfarande fel. *(verifierat i test: `voice_out.json`, VOICE_RULES_VERSION 5)*
-- **K125 (styckeindelning) är inte byggd än.** De fallen läggs till när Kevin driftsätter K125.
+- **voiceText läser inte anteckningar naturligt ännu**, inte heller i version 6, som Kevin driftsatte medan jag arbetade (K125 punkt 3). Version 6 rättar formler med index ("sex koldioxid plus sex vatten … ger glukos") och flera engelska tecken. Kvar är 12 punkter, se nedan:
+  - radbrytningar och listpunkter ger ingen paus;
+  - numrerade rader säger inte sitt nummer om anteckningen har mer än en rad;
+  - förkortningar som m., vs, el., okt. och c.;
+  - "g/mol" läses "gram eller mol";
+  - "NaOH" läses "en newton A O H";
+  - koordinater;
+  - OCR-fel;
+  - på engelska blir "→" "so" och "->" "is greater than".
+
+  *(verifierat i test: `voice_out.json`, VOICE_RULES_VERSION 6)*
+- **K125 punkt 2 (styckeindelning på servern) är inte byggd än.** De fallen läggs till när den finns.
 - **Regressionssviten har nu 334 fall** (tidigare 240). Nya är 30 komprimera-fall (`o110/C*`), 60 fall från voiceText-selen (`o110-voice/V*` för originalen och `W*` för de komprimerade texterna) och 4 nya O109-fall. Grönt efter `--update`.
 
 ## Vad jag gjorde
@@ -26,34 +36,47 @@ Oscar Martinez (QA, moln). Uppdrag från Deangelo, 2026-11-28 kl. 18.00 och 18.0
 | Biologi B1–B5 | 1,04–1,34 | ja | nej | rätt | Punktlistor blir meningar. "ca 5 l" och "slag/min" står kvar. |
 | OCR O1–O5 | 0,97–1,35 | ja | nej (OCR-felen rättade) | rätt | Avstavningarna slås ihop. "1edamöter" blir "ledamöter". |
 
-## voiceText (VOICE_RULES_VERSION 5), fynd
-Hela utfallet finns i `scripts/qa/o110/voice_out.json`.
-1. **Struktur försvinner:**
-   - Radbrytningar och listpunkter ger ingen paus. Exempel: "Franska revolutionen Började sjuttonhundraåttio nio", "Cellen Cellkärna – styr cellen, innehåller DNA Mitokondrie – …" och "Periodic table basics Group 1: …".
-   - Numrerade steg ("1." till "6.") läses ihop med raden före.
-2. **Årtal delas:** "sjuttonhundraåttio nio", "sjuttonhundranittio nio", "trehundrafyrtio nio". Mellanslaget mitt i talet kan ge en paus.
-3. **Förkortningar läses inte ut:** m., vs, el., okt., nov, dec., v. och c. (engelska "circa").
-4. **Kemi:**
-   - "HCl" läses "H C L". Inne i en reaktionsformel blir det däremot "saltsyra", så läsningen är olika i olika delar av samma text.
-   - "NaOH" blir "en newton A O H" efter "pH ≈ 1".
-   - "6CO₂" blir "sexCO2" och "C₆H₁₂O₆" blir "se sex ha tolv o sex".
-   - "N" (newton) läses två gånger: "Enheten newton, newton".
+## voiceText, fynd (version 6 från Kevins K125 punkt 3, driftsatt under arbetet, commit ad860c05)
+Hela utfallet finns i `scripts/qa/o110/voice_out.json`. Selen anropar `voiceText(text, lang, VOICE_RULES_VERSION)` precis som drill-handlern: `""` för svenska och `"English"` för engelska.
+
+**Rättelse av min egen sele:** den första körningen skickade `"en"` i stället för `"English"`. Det ger den allmänna vägen för främmande språk, där inga engelska regler gäller. Fynden om den engelska vägen i det första utkastet var alltså en artefakt av selen. Nedan gäller den rättade körningen.
+
+**Version 6 rättar** *(verifierat i test)*:
+- Formler med index och koefficient (K5): "6CO₂ + 6H₂O + ljus → C₆H₁₂O₆ + 6O₂" läses nu "sex koldioxid plus sex vatten plus ljus ger glukos plus sex syre".
+- K2 "CH₄ + 2O₂" läses "metan plus två syre".
+- På engelska: "&" blir "and", "≈" blir "is about", "cm" blir "centimetres" och "E.g." blir "For example".
+
+**Kvar i version 6**, i ordning efter hur ofta det hörs i anteckningar:
+1. **Radbrytningar och listpunkter ger ingen paus**, så rader flyter ihop. Exempel: "Franska revolutionen Började sjuttonhundraåttio nio", "Cellen Cellkärna – styr cellen, innehåller DNA Mitokondrie – …" och "Periodic table basics Group 1: …".
+2. **Numrerade rader säger inte sitt nummer när anteckningen har flera rader.** Regeln `^\s*(\d{1,2})[.)]` saknar flaggan `m` och träffar därför bara textens första tecken. I H3, B4 och O3 ("1. Skotten …", "1) Tröghetslagen") försvinner numren helt. Kevins test prövar bara enradiga texter. Om appen skickar en hel lista som ett stycke (A171) blir regeln verkningslös.
+3. **Årtal delas:** "sjuttonhundraåttio nio", "sjuttonhundranittio nio", "trehundrafyrtio nio" och "artonhundrafemtio nio". Mellanslaget mitt i talet kan ge en paus.
+4. **Förkortningar som saknas:**
+   - på svenska: m. (med), vs, el. (eller), okt., nov, dec. och v. (vecka);
+   - på engelska: c. (circa).
+5. **Kemi:**
+   - "HCl" utanför en reaktionsformel läses "H C L" (inne i formeln blir det "saltsyra").
+   - "NaOH" efter "pH ≈ 1" blir "en newton A O H", eftersom "1 N" läses som en kraft.
+   - En formel utan index, som "CH4 + 2O2" (Komprimera skriver så), läses "C H fyra plus två O två".
+   - "N (newton)" läses två gånger: "N, newton" blir "newton, newton".
    - "kg" läses inte ut.
-5. **Snedstreck:** "g/mol" blir "gram eller mol" och "slag/min" blir "slag eller min". För enheter ska snedstrecket läsas "per".
-6. **Matte:**
+6. **Snedstreck i enheter:** "g/mol" blir "gram eller mol" och "slag/min" blir "slag eller min". Det ska läsas "per".
+7. **Matte:**
    - "−p" och "−ett" behåller minustecknet.
-   - "(. P delat med två, i kvadrat − q)" ger både en lös parentes och fel versal.
+   - "(. P delat med två, i kvadrat − q)" ger en lös parentes och fel versal.
    - "⇒" står kvar.
    - Koordinater går sönder: "(1, 3)" blir "(ett, och (tre,".
-   - "n = m/M" blir "N är lika med m delat med M", så skillnaden mellan liten och stor bokstav försvinner.
+   - I "n = m/M" blir lilla n stort ("N är lika med").
    - "y2 − y1" står kvar.
-7. **Genetik:** "3:1" blir "tre:ett". Det ska vara "tre till ett".
-8. **OCR-fel läses som de står:** "klorop1aster", "genorn", "sorn", "ti11", "Grön1and", "1edamöter" (läses "ettedamöter"), "U1f", "Wa ter", "forrns" och avstavningar som "Fotosyn- tesen".
-9. **Engelska vägen** (lang en) gör nästan ingenting:
-   - "c. 1760", "19th century", "&" och "→" står kvar.
-   - "πr squaredh" (ihopskrivet) och "A ≈ 12.57" läses inte ut.
-10. **Svenska "in" före årtal:** "USA gick in 1917" blir "in nineteen seventeen", både i originalet (H3) och i den komprimerade texten. Den engelska årtalsregeln slår till på det svenska ordet "in".
-11. **Glosor:** "abundant – riklig" har inget mellanrum i talet mellan engelska och svenska, och listan flyter ihop. Komprimera gör om det till "abundant means riklig, …", vilket fungerar.
+   - "Ex:" blir "Till exempel." med punkt, så meningen bryts ("Till exempel. X i kvadrat").
+8. **Pilar på engelska (nya fel):**
+   - "sun → producers → consumers (≈10 % per level)" blir "sun, so producers, so consumers, is about 10 percent per level".
+   - "->" blir "- is greater than" (O4).
+9. **Genetik:** "3:1" blir "tre:ett". Det ska vara "tre till ett".
+10. **OCR-fel läses som de står:** "klorop1aster", "genorn", "sorn", "ti11", "Grön1and", "1edamöter" (läses "ettedamöter"), "U1f", "Wa ter", "forrns" och avstavningar som "Fotosyn- tesen".
+11. **Svenska "in" före årtal:** "USA gick in 1917" blir "in nineteen seventeen", både i originalet (H3) och i den komprimerade texten. Den engelska årtalsregeln slår till på det svenska ordet "in".
+12. **Glosor:** "abundant – riklig" har inget mellanrum i talet mellan engelska och svenska, och listan flyter ihop. Komprimera gör om det till "abundant means riklig, …", vilket fungerar.
+
+Många av punkterna 1, 2 och 12 försvinner när texten först går genom Komprimera, eftersom modellen gör om listor till meningar (W-raderna).
 
 ## Fynd till Kevin
 Allt nedan är lagt i `prompts/queue/kevin.md`.
@@ -63,7 +86,16 @@ Allt nedan är lagt i `prompts/queue/kevin.md`.
 - **F2, trunkering (K120):** `maxTokens = len/3 + 200` (högst 4000). Svaren blev 1,2–1,5 gånger originalet. En lång anteckning nära 12 000 tecken kan då slå i taket mitt i en mening, och servern kontrollerar inte stop_reason. *(antagande som inte är testat: räknat från kvoterna, inte provat)*
 - **F3, OCR i prompten:** säg uttryckligen att uppenbara OCR-fel och avstavningar ska rättas (1↔l, rn↔m, "ord- ord"). I dag gör modellen det mot en ordagrann läsning av "nothing added".
 - **F4, formler i Komprimera:** prompten säger inget om formler. Modellen låter symbolerna stå, så det är voiceText som måste klara dem. Kevin behöver välja var formler skrivs ut i ord, i prompten eller i voiceText. Jag föreslår voiceText, eftersom det gäller även okomprimerad text.
-- **F5, voiceText för anteckningar (K125 punkt 3):** punkterna 1–11 ovan. De viktigaste är pauser vid radbrytning och listpunkt, enheter med "/" som "per", kemiska formler med koefficient och index (6CO₂, C₆H₁₂O₆, NaOH, HCl), minus, koordinater, "3:1", förkortningar på sv och en, och normalisering på engelska vägen. Med sviten `o110-voice` syns varje rättning direkt i diffen.
+- **F5, voiceText för anteckningar (K125 punkt 3):** punkterna 1–12 ovan (version 6). De viktigaste är:
+  - pauser vid radbrytning och listpunkt;
+  - numrerade rader i en text med flera rader (flaggan `m`);
+  - enheter med "/" som "per";
+  - NaOH och HCl;
+  - formler utan index (CH4);
+  - minus och koordinater;
+  - "3:1";
+  - förkortningar;
+  - pilarna på engelska. Med sviten `o110-voice` syns varje rättning direkt i diffen.
 
 ## Testresultat
 - K122-återspelning: 30/30 done, HTTP 200, och texten kom tillbaka oförändrad. Den enda städning servern gör är `cleanCompressed`. *(verifierat i återspelning)*

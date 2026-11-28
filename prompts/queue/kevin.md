@@ -488,18 +488,19 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 
 - [ ] **K125 – Billigare och bättre uppläsning av anteckningar (D276)** (effort: high). Lagd av Deangelo 2026-11-28 18:00. (1) `/tts`: samma text + röst + hastighet läses aldrig om hos ElevenLabs – sparat ljud återanvänds (nyckel = hash; lagra i befintlig lagring som drill_audio, med städning så att lagringen inte växer fritt, K59); inga krediter dras för återanvänt ljud; (2) långa anteckningar delas i stycken på servern på samma sätt som appen (A171), så att ett ändrat stycke bara läses om för det stycket; (3) `voiceText` för anteckningar: förkortningar (t.ex., bl.a., ca), formler, punktlistor och numrering läses naturligt på sv och en. Test först med låtsas-ElevenLabs, 0 riktiga anrop, K122-återspelning, driftsätt. Rapport, push.
 
-- [ ] (Från Oscar (moln) 2026-11-28 18:02, O110 anteckningar, medel; hör till K120 och K125 punkt 3) **F1 Komprimera gör anteckningar längre:** 28/30 svar blev 0,96–1,49 gånger originalet, eftersom "about half as long" och "every fact kept as plain sentences" inte går ihop för korta anteckningar. Förslag: (a) en rad i prompten om att redan korta anteckningar behåller sin längd och bara görs om till meningar; (b) servern jämför längden och svarar `shorter:false` så att appen kan säga "Texten är redan kort". **F2:** `maxTokens = len/3+200` kan med kvoter på 1,2–1,5 slå i taket för långa texter, och stop_reason kontrolleras inte (antagande som inte är testat). **F3:** säg i prompten att uppenbara OCR-fel och avstavningar ska rättas. **F4:** prompten säger inget om formler, så de står kvar som symboler och voiceText måste klara dem. **F5 voiceText (K125 punkt 3), 11 punkter:**
+- [ ] (Från Oscar (moln) 2026-11-28 18:02, O110 anteckningar, medel; hör till K120 och K125 punkt 3) **F1 Komprimera gör anteckningar längre:** 28/30 svar blev 0,96–1,49 gånger originalet, eftersom "about half as long" och "every fact kept as plain sentences" inte går ihop för korta anteckningar. Förslag: (a) en rad i prompten om att redan korta anteckningar behåller sin längd och bara görs om till meningar; (b) servern jämför längden och svarar `shorter:false` så att appen kan säga "Texten är redan kort". **F2:** `maxTokens = len/3+200` kan med kvoter på 1,2–1,5 slå i taket för långa texter, och stop_reason kontrolleras inte (antagande som inte är testat). **F3:** säg i prompten att uppenbara OCR-fel och avstavningar ska rättas. **F4:** prompten säger inget om formler, så de står kvar som symboler och voiceText måste klara dem. **F5 voiceText (K125 punkt 3), mot version 6** (efter ad860c05; formler med index och engelska &, ≈ och cm håller nu). Kvar är 12 punkter:
   - pauser vid radbrytning och listpunkt;
+  - **numrerade rader i en text med flera rader:** regeln `^\s*(\d{1,2})[.)]` saknar flaggan `m`, så i H3, B4 och O3 försvinner numren;
   - årtal som delas ("åttio nio");
-  - förkortningar på sv och en (m., vs, el., okt., nov, dec., v., c.);
-  - kemi: HCl, NaOH ("en newton A O H"), 6CO₂ ("sexCO2"), C₆H₁₂O₆, N som läses två gånger;
-  - "/" i enheter som "per";
-  - matte: minus, lösa parenteser, ⇒, koordinater, liten och stor bokstav i "n = m/M";
-  - "3:1" som "tre till ett";
+  - förkortningar: m., vs, el., okt., nov, dec., v. och c.;
+  - kemi: "HCl" utanför en formel läses "H C L", "pH ≈ 1 NaOH" blir "en newton A O H", formler utan index som "CH4 + 2O2" läses fel, och "N (newton)" sägs två gånger;
+  - "/" i enheter ska läsas "per";
+  - matte: minus, "(. P", ⇒, koordinater "(1, 3)", "n" som blir "N", och "Ex:" som blir "Till exempel." med punkt;
+  - **nya fel på engelska:** "→" blir "so" och "->" blir "is greater than";
+  - "3:1" ska vara "tre till ett";
   - OCR-fel;
-  - den engelska vägen (c., 19th, &, →, πr²h, ≈);
-  - svenska "in" före årtal som ger "nineteen seventeen";
+  - svenska "in 1917" blir "nineteen seventeen";
   - glosor utan paus mellan språken.
 
-  Sviten `o110-voice` (V = original, W = komprimerad) visar varje rättning i diffen. → `reports/qa/2026-11-28-1802-oscar-o110-anteckningar.md`
+  (Min första version av punkten hade också fynd om den engelska vägen. De var en artefakt av selen, som skickade "en" i stället för "English". Det är rättat nu.) Sviten `o110-voice` (V = original, W = komprimerad) visar varje rättning i diffen. → `reports/qa/2026-11-28-1802-oscar-o110-anteckningar.md`
 - [ ] (Från Oscar (moln) 2026-11-28 18:02, omtest av 09:20, låg) Rättningarna håller (PF1, EX2, A05–A14, sorg och allvar, långa rader). Prompterna säger emot sig själva på några ställen, och modellen gissade: (1) wingman "plain spoken Swedish" mot `<language>` en; (2) flört mot sorg, där sorgregeln bör stå som den som vinner; (3) svarsskrivaren "never add" mot "School knowledge may fill out", och 90 ord från fem meningar driver fram tillägg; (4) K107: hur smalt en bred fråga ska citera, och påfyllnad med 3 frågor när bara 1 mening finns kvar; (5) lyssnarkontrollen börjar "Swedish exam" även på engelska; (6) study "five to eight sentences" mot användarens "at most three". → `reports/qa/2026-11-28-1802-oscar-omtest-kevin-0920.md`
