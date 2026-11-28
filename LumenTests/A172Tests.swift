@@ -301,7 +301,7 @@ import Testing
             session.press(.short) // in stycke 3; the app is killed here: no stop(), nothing more is saved
         }
         // The app starts again: a new session, the same UserDefaults.
-        let again = A172Notes.session(MockSource(), defaults: try #require(UserDefaults(suiteName: suite)))
+        let again = A172Notes.session(MockSource(), defaults: UserDefaults(suiteName: suite))
         let point = try #require(again.resumePoint(for: drill))
         #expect(point.section == 2 && point.sectionCount == 3 && point.sentence == 4, "Fortsätt vid stycke 3")
         #expect(again.lastResumable(among: [drill])?.drill.id == drill.id)
