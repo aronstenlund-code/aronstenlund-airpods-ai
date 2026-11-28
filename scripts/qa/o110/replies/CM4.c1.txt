@@ -1,1 +1,1 @@
-Räta linjens ekvation är y = kx + m, där k = (y₂ − y₁)/(x₂ − x₁). Punkterna (1, 2) och (3, 8) ger k = 3 och m = −1.
+Räta linjens ekvation är y = kx + m, där k = (y₂ − y₁)/(x₂ − x₁). Exempel: punkterna (1, 2) och (3, 8) ger k = 3 och m = −1.

@@ -45,6 +45,7 @@ python3 scripts/qa/o105/run.py $DENO --only <ID,ID>
 | Alla lägen under Fler lägen (Standard, Provläge, Intervju, Socialt, Rizz; Sömn har ingen serverdel) | o109: ST1–ST8 PV1–PV8 IN1–IN8 SO1–SO8 RZ1–RZ10, SO9–SO10 (`python3 scripts/qa/o109/run.py $DENO`) |
 | Komprimera-prompten (`SYSTEM_PROMPT_COMPRESS`, `cleanCompressed`) | o110: CH1–CO5, spela om svaren om prompten ändras (`python3 scripts/qa/o110/run.py $DENO`) |
 | voiceText / `VOICE_RULES_VERSION` (anteckningar) | o110-voice: V* (original) och W* (komprimerad), körs av `scripts/qa/o110/voice.ts`; en rättning syns som ändrad rad, uppdatera med `--update` |
+| Styckeindelningen (`drill/notes.ts`, `NOTES_SPLIT_RULES`, `testdata/notes/k125-split-cases.json`) | o110-split: SP* (de delade fallen S1–S9, `same_as_shared`), N* (30 anteckningar, delade och lästa stycke för stycke som i appen), L* (bara det ändrade stycket blir nytt), körs av `scripts/qa/o110/split.ts` |
 | Socialt, Rizz, intervju | bank: O01 RZ1 RZ1s I01 |
 
 Livetester som inte går genom K122:

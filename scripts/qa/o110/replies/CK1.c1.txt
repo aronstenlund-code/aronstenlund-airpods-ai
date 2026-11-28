@@ -1,1 +1,1 @@
-Under pH 7 är surt, pH 7 är neutralt och över pH 7 är basiskt. Saltsyra, HCl, har pH ungefär 1 och natriumhydroxid, NaOH, har pH ungefär 14. Vid neutralisation ger HCl + NaOH NaCl + H2O.
+För syror och baser gäller att pH under 7 är surt, pH = 7 är neutralt och pH över 7 är basiskt. Saltsyra, HCl, har pH ≈ 1. Natriumhydroxid, NaOH, har pH ≈ 14. Vid neutralisation gäller HCl + NaOH → NaCl + H2O.

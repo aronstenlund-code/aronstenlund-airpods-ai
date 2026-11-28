@@ -16,12 +16,12 @@
    },
    "anthropic_request": {
     "model": "claude-haiku-5-5",
-    "max_tokens": 229,
+    "max_tokens": 244,
     "stream": true,
     "system": [
      {
       "type": "text",
-      "text": "You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). No comment before or after it.",
+      "text": "You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). Already short notes (a few words a line, lists, headings) keep about as long: only turn them into plain sentences, never pad them. Mend obvious reading errors from a photo (1 for l, rn for m, a word broken by a hyphen or a space) without changing a fact. Keep formulas, units and symbols as written (a program reads them aloud). No comment before or after it.",
       "cache_control": {
        "type": "ephemeral"
       }
@@ -54,16 +54,17 @@
      "endpoint": "exam-compress",
      "provider": "anthropic",
      "model": "claude-haiku-5-5",
-     "input_tokens": 177,
-     "output_tokens": 26,
-     "total_ms": 6,
-     "est_cost_usd": 3.07e-05,
+     "input_tokens": 259,
+     "output_tokens": 27,
+     "total_ms": 9,
+     "est_cost_usd": 3.940000000000001e-05,
      "status": "ok"
     }
    ],
    "credits": [],
    "json": {
-    "text": "Pythagoras sats a² + b² = c² gäller rätvinkliga trianglar. Om a = 3 och b = 4 blir c = 5."
+    "text": "Pythagoras sats a² + b² = c² gäller rätvinkliga trianglar. Exempel: a = 3 och b = 4 ger c = 5.",
+    "shorter": false
    }
   }
  ],

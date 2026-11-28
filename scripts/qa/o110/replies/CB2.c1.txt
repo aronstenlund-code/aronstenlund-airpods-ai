@@ -1,1 +1,1 @@
-En gen är en bit av DNA som kodar för ett protein. A är dominant och a recessiv. Aa × Aa ger 1 AA, 2 Aa och 1 aa, alltså 3:1 i utseende.
+Inom genetik är en gen en bit av DNA som kodar för ett protein. Dominant skrivs A och recessiv skrivs a. Aa × Aa ger 1 AA : 2 Aa : 1 aa, alltså 3:1 i utseende.

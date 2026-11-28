@@ -474,7 +474,13 @@ enum SaidText {
     static func parts(_ text: String) -> [String] {
         text.components(separatedBy: .newlines)
             .map { $0.trimmingCharacters(in: .whitespaces) }
-            .filter { !$0.isEmpty }
+            .filter { !$0.isEmpty && !isRule($0) }
+    }
+
+    /// A171 (K125 S9): a line that only divides ("---", "***", "___", "==="). It is not read aloud; it parts the
+    /// text like a blank line.
+    static func isRule(_ line: String) -> Bool {
+        line.count >= 3 && line.allSatisfy { "-*_=–—".contains($0) }
     }
 
     /// The characters that are read (what the month's questions are counted on).

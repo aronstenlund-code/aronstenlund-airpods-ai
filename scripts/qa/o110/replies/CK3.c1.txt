@@ -1,1 +1,1 @@
-Molmassan för H2O är 2 · 1,008 + 16,00 ≈ 18,02 g/mol, och n = m / M. Till exempel ger 36 g vatten n = 36/18 = 2 mol.
+Molmassan för vatten är M(H2O) = 2·1,008 + 16,00 ≈ 18,02 g/mol. Formeln är n = m / M. Exempel: 36 g vatten ger n = 36/18 = 2 mol.

@@ -1,1 +1,1 @@
-Newtons första lag är tröghetslagen, den andra är F = m·a, alltså kraft är massa gånger acceleration, och den tredje är verkan = motverkan. Enheten N, newton, är kg·m/s².
+Newtons första lag är tröghetslagen. Den andra är F = m·a, kraft = massa gånger acceleration. Den tredje är verkan = motverkan. Enheten är N (newton) = kg·m/s².

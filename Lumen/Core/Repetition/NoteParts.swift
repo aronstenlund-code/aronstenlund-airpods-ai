@@ -44,7 +44,7 @@ enum NoteParts {
         var hasBlank = false
         for raw in text.components(separatedBy: .newlines) {
             let line = raw.trimmingCharacters(in: .whitespaces)
-            if line.isEmpty {
+            if line.isEmpty || SaidText.isRule(line) { // a rule ("---") parts the text as a blank line does
                 if !lines.isEmpty { blank = true }
                 continue
             }
@@ -72,12 +72,14 @@ enum NoteParts {
                 headingOpen = block.count == 1 && looksLikeHeading(lines[block[0]].text)
             }
         } else {
-            // No blank lines anywhere: every line is a paragraph. A list stays with the line before it, and the
-            // line after a marked heading stays with the heading.
+            // No blank lines anywhere: every line is a paragraph. A list stays with the line before it, the line
+            // after a marked heading stays with the heading, and a sentence that goes on over the line's end (a
+            // text pasted from a page, K125 S5 and S6) is one paragraph.
             var headingOpen = false
             for (i, line) in lines.enumerated() {
                 let marked = isMarkedHeading(line.text)
-                if groups.isEmpty || marked || !(headingOpen || isListItem(line.text)) {
+                let goesOn = i > 0 && continues(lines[i - 1].text, line.text)
+                if groups.isEmpty || marked || !(headingOpen || goesOn || isListItem(line.text)) {
                     groups.append([i])
                 } else {
                     groups[groups.count - 1].append(i)
@@ -106,7 +108,7 @@ enum NoteParts {
 
         return divided.enumerated().map { index, group in
             let first = lines[group[0]].text
-            let heading = group.count > 1 && looksLikeHeading(first) ? cleanHeading(first) : nil
+            let heading = group.count > 1 && isHeading(first, before: lines[group[1]].text) ? cleanHeading(first) : nil
             return NotePart(id: index, lines: group[0]..<(group[group.count - 1] + 1), heading: heading,
                             text: group.map { lines[$0].text }.joined(separator: "\n"))
         }
@@ -120,7 +122,7 @@ enum NoteParts {
         return starts.enumerated().map { index, start in
             let end = index + 1 < starts.count ? starts[index + 1] : lines.count
             let group = Array(lines[start..<end])
-            let heading = group.count > 1 && looksLikeHeading(group[0]) ? cleanHeading(group[0]) : nil
+            let heading = group.count > 1 && isHeading(group[0], before: group[1]) ? cleanHeading(group[0]) : nil
             return NotePart(id: index, lines: start..<end, heading: heading, text: group.joined(separator: "\n"))
         }
     }
@@ -138,6 +140,19 @@ enum NoteParts {
         if isMarkedHeading(line) { return true }
         guard line.count <= longestHeading, !isListItem(line), let last = line.last else { return false }
         return !".!?,;…".contains(last) && line.split(separator: " ").count <= 8
+    }
+
+    /// A line that goes on from the one before it: that one does not end a sentence, and this one begins with a
+    /// small letter ("Vatten kokar vid" / "hundra grader."). Not a list item, and not after a marked heading.
+    static func continues(_ before: String, _ line: String) -> Bool {
+        guard let last = before.last, let first = line.first, first.isLowercase else { return false }
+        return !".!?:".contains(last) && !isListItem(line) && !isMarkedHeading(before)
+    }
+
+    /// The first line of a part names it: marked, or a few words without a full stop that the next line does not
+    /// go on from.
+    static func isHeading(_ first: String, before next: String) -> Bool {
+        isMarkedHeading(first) || (looksLikeHeading(first) && !continues(first, next))
     }
 
     /// The heading as it is shown: without `#` and without the colon at its end.
@@ -192,7 +207,8 @@ enum NoteParts {
         var seen = 0
         var inserted = false
         for raw in text.components(separatedBy: .newlines) {
-            if raw.trimmingCharacters(in: .whitespaces).isEmpty {
+            let line = raw.trimmingCharacters(in: .whitespaces)
+            if line.isEmpty || SaidText.isRule(line) {
                 out.append(raw)
                 continue
             }
@@ -213,7 +229,10 @@ enum NoteParts {
             if empty, tidy.last.map({ $0.trimmingCharacters(in: .whitespaces).isEmpty }) ?? true { continue }
             tidy.append(line)
         }
-        while let last = tidy.last, last.trimmingCharacters(in: .whitespaces).isEmpty { tidy.removeLast() }
+        // Nothing that only divides is left at the ends (a blank line, or a rule that parted what is gone).
+        let divides: (String) -> Bool = { $0.trimmingCharacters(in: .whitespaces).isEmpty || SaidText.isRule($0.trimmingCharacters(in: .whitespaces)) }
+        while let last = tidy.last, divides(last) { tidy.removeLast() }
+        while let first = tidy.first, divides(first) { tidy.removeFirst() }
         return tidy.joined(separator: "\n")
     }
 }
