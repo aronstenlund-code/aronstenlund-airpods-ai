@@ -85,22 +85,41 @@ final class NotesFlowTests: XCTestCase {
         return pickPage()
     }
 
-    /// The Simulator has no camera: the picker is the photo library. The page t64.sh added is the newest, last in the
-    /// grid. The labels are written to the log, so a wrong pick shows.
+    /// The Simulator has no camera: the picker is the photo library (`UIImagePickerController`). The page t64.sh added
+    /// is dated today; the Simulator's own samples are from 2009–2012. Run 46199535690: only the three samples were in
+    /// the tree and the bottom one was not hittable, so the page is looked for by its date, the grid is swiped to show
+    /// more, and the tap goes to the cell's centre on the screen. Every label seen is written to the log.
     private func pickPage() -> Bool {
-        let deadline = Date().addingTimeInterval(20)
+        let year = String(Calendar(identifier: .gregorian).component(.year, from: Date()))
+        let samples = ["2009", "2010", "2011", "2012"]
+        var seen: [String] = []
+        var page: XCUIElement?
         var photos: [XCUIElement] = []
+        let deadline = Date().addingTimeInterval(45)
+        var swipes = 0
         repeat {
             photos = app.images.allElementsBoundByIndex.filter { $0.exists && $0.frame.width > 40 && $0.frame.height > 40 }
-            if photos.isEmpty { pause(0.5) }
-        } while photos.isEmpty && Date() < deadline
-        log.append("picker images: \(photos.count): \(photos.map(\.label).joined(separator: " | ").prefix(400))")
+            for label in photos.map(\.label) where !seen.contains(label) { seen.append(label) }
+            page = photos.first { image in image.label.contains(year) || !samples.contains { image.label.contains($0) } && !image.label.isEmpty }
+            if page != nil { break }
+            if photos.isEmpty { pause(0.5); continue }
+            if swipes < 6 {
+                // Newest last or first: swipe up (towards the end) three times, then down (towards the start).
+                if swipes < 3 { app.swipeUp(velocity: .slow) } else { app.swipeDown(velocity: .slow) }
+                swipes += 1
+                pause(1)
+            } else {
+                pause(0.5)
+            }
+        } while Date() < deadline
+        log.append("picker images (\(swipes) swipes): \(seen.count): \(seen.joined(separator: " | ").prefix(500))")
         shoot("bildval")
-        guard let newest = photos.last(where: { $0.isHittable }) ?? photos.last else {
+        guard let chosen = page ?? photos.last else {
             return miss("no photo in the picker (Simulator photo library)")
         }
-        log.append("picked: \(newest.label)")
-        newest.tap()
+        if page == nil { note("the page from t64.sh was not found by its date; took the last photo (\(chosen.label))") }
+        log.append("picked: \(chosen.label)")
+        chosen.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         pause(1)
         // The old picker can ask "Välj" / "Choose" after the photo.
         if let choose = find(["Välj", "Choose", "Använd foto", "Use Photo"]), choose.isHittable { choose.tap(); log.append("TAP \(choose.label)") }
