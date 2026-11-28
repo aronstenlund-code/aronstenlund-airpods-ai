@@ -302,7 +302,9 @@ export interface DrillDeps {
 
 /** Exactly what the voice reads: no markdown, numbers and symbols in words, measured spellings (K18). */
 export function voiceText(s: string, lang = "", rules = 1): string {
-  s = notesVoice(s, lang, rules); // K125 (D276): version 6 – abbreviations, subscripts, numbered lines first
+  // K125 (D276): version 6 – lines, abbreviations, units, signs, subscripts and numbered lines first; "en" is English
+  if (rules >= 6 && lang === "en") lang = "English";
+  s = notesVoice(s, lang, rules);
   // K74: rules version 2 adds the table in voicerules.ts (abbreviations, brackets, slashes, symbols, quotes, long
   // sentences); version 1 is exactly the text before K74 (drills made earlier keep their hashes)
   if (lang) {

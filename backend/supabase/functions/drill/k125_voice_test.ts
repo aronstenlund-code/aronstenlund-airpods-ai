@@ -61,3 +61,60 @@ Deno.test("K125: version 5 reads exactly as before (old drills keep their hashes
   assertEquals(voiceText("En s.k. katalysator.", "", 5), "En s.k. katalysator.");
   assertEquals(voiceText("See fig. 3 and p. 4.", "English", 5), "See fig. 3 and p. 4.");
 });
+
+// Oscar O110 F5 (voiceText over 30 school notes, scripts/qa/o110/notes.json): the notes as students write them.
+const notes = Object.fromEntries((JSON.parse(Deno.readTextFileSync(new URL("../../../../scripts/qa/o110/notes.json", import.meta.url))) as { id: string; lang: string; text: string }[]).map((n) => [n.id, n]));
+const say = (id: string) => voiceText(notes[id].text, notes[id].lang === "en" ? "en" : "", 6);
+const has = (id: string, ...parts: string[]) => { const s = say(id); for (const p of parts) assertEquals(s.includes(p), true, `${id}: "${p}" in "${s}"`); };
+const hasNot = (id: string, ...parts: string[]) => { const s = say(id); for (const p of parts) assertEquals(s.includes(p), false, `${id}: no "${p}" in "${s}"`); };
+
+Deno.test("O110 F5.1: a line break and a list mark are a pause; numbered steps say their number", () => {
+  has("H1", "Franska revolutionen. Började");
+  has("H3", "nittonhundraarton. Ett, Skotten i Sarajevo", "Två, Allianser");
+  has("K1", "Syror och baser. pH");
+});
+
+Deno.test("O110 F5.3: abbreviations in Swedish notes (m., el., vs, okt., nov, dec.) and English (c.)", () => {
+  has("H2", "Bröt med katolska kyrkan");
+  has("H5", "USA mot Sovjet", "oktober nittonhundrasextiotvå", "nionde november", "december nittonhundranittioett");
+  has("M1", "x är lika med två eller x är lika med fyra");
+  has("H4", "circa 1760");
+});
+
+Deno.test("O110 F5.4–7: units per, minus, ⇒, coordinates, ratios, π", () => {
+  has("K3", "gram per mol");
+  hasNot("K1", "newton");
+  has("M1", "minus p");
+  hasNot("M1", "−");
+  has("M2", "så c är lika med fem");
+  has("M4", "punkterna ett, två och tre, åtta", "m är lika med minus ett");
+  has("B2", "tre till ett");
+  has("M5", "pi r squared");
+  hasNot("M5", "π");
+});
+
+Deno.test("O110 F5.9–11: the English path (lang en) normalises; Swedish 'in' before a year stays Swedish; a glossary pauses between the languages", () => {
+  has("H4", "Europe and the USA");
+  has("H3", "in nittonhundrasjutton");
+  hasNot("H3", "nineteen");
+  has("E1", "abundant, riklig");
+});
+
+Deno.test("K125: a minus written with spaces between letters stays a minus", () => {
+  assertEquals(sv("Formeln är x - y = z."), voiceText("Formeln är x - y = z.", "", 5));
+  assertEquals(sv("abundant - riklig").startsWith("abundant, riklig"), true);
+});
+
+Deno.test("K125: a number after an abbreviation's stop is not a numbered line ('kap. 3. pH 7', O105 TT3)", () => {
+  assertEquals(sv("Läs s. 45–47 och kap. 3. pH 7 är neutralt."), voiceText("Läs s. 45–47 och kap. 3. pH 7 är neutralt.", "", 5));
+});
+
+Deno.test("O110 F5 review: glossary and formula lines stay apart, items in lower case say their number, y₂, ->, e.Kr. before a new sentence", () => {
+  has("E1", "Vocabulary, week 12. abundant, riklig. reluctant, motvillig."); // a stop between the pairs (the case of the word is kept)
+  has("E2", "Glosor vecka fjorton. Ett, dog, hund. Två, to run");
+  has("K3", "gram per mol. n är lika med m delat med M"); // the formula keeps its small n
+  has("M4", "y två minus y ett");
+  has("O2", "efter Kristus. Vikingarna");
+  assertEquals(en("The sun heats the ocean -> water vapour rises."), "The sun heats the ocean, so water vapour rises.");
+  assertEquals(sv("a = 3 => b = 4").includes("så b"), true);
+});
