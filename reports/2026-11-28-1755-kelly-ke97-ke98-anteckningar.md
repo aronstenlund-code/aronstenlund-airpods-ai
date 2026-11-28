@@ -46,3 +46,11 @@ Raderna i köerna: `angela-fable.md` och `angela.md`, plus ett meddelande till F
 - **Live:** se tillägget nedan.
 
 Inget är uppladdat. 0 ElevenLabs. Ingen appkod är ändrad.
+
+**Live** (kelly-site-check 46167723897, 16:55 UTC):
+- `/` svarar 200 med 42 498 byte och har rubriken "Listen to your notes.";
+- `/sv` svarar 200 med 89 521 byte;
+- `/support` (13 928 byte), `/sv/support`, `/start`, `/sv/start` och `/beta` svarar 200;
+- 0 platshållare, och ingen sida rullar i sidled vid 393 px.
+
+Alla storlekar är samma som lokalt. **Verifierat i Actions.**
