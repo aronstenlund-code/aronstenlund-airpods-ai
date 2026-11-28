@@ -6,6 +6,7 @@ import { toSpeech } from "../answer/speech.ts";
 import { wordsToNumber } from "../answer/svnum.ts";
 import { pronounce } from "../tts/handler.ts";
 import { sentenceTimes, TEXT_LIMITS, voicedPart } from "./text.ts";
+import { NOTES_SPLIT_RULES, notesParts } from "./notes.ts";
 import { notesVoice, polishVoice, preVoice, V4_MODEL, VOICE_RULES_VERSION, withPauseTag } from "./voicerules.ts";
 import { type QuotaAnswer, walletFields } from "../_shared/wallet.ts";
 import { cleanStyle, mapOffset, STYLE_MODEL, styledKey, type Styler } from "./style.ts";
@@ -1195,6 +1196,12 @@ export function createDrillHandler(deps: DrillDeps) {
       const user = await deps.authenticate(req);
       const b = (await readLimitedJson(req, DRILL_STORE_LIMITS.bodyBytes)) as Record<string, unknown> | null;
       const action = String(b?.action ?? "");
+      // K125 (2) (D276): notes to parts in code (no model, no credits, nothing stored); the app's A171 rules
+      if (action === "split_text") {
+        if (typeof b?.text !== "string" || !b.text.trim()) throw new HttpError(400, "invalid_request", "text is required");
+        const r = notesParts(b.text.slice(0, TEXT_LIMITS.chars * 2));
+        return json({ parts: r.parts, chars: r.chars, truncated: r.truncated, rules: NOTES_SPLIT_RULES });
+      }
       if (action === "import_text") {
         const rl = await enforceLimits(deps.rateLimiter, "drill_import_text", user.id, { perMinute: 20, perDay: 200, globalPerDay: 200_000 }, 1);
         if (!rl.allowed) throw new HttpError(429, "rate_limited", "För många försök just nu. Vänta en liten stund.", { retryAfterSec: rl.retryAfterSec });

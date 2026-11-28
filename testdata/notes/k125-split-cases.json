@@ -1,0 +1,152 @@
+{
+ "about": "K125 (D276): how notes are split into parts, the same in the server (drill/notes.ts) and the app (A171). Each case: the text and the parts it gives.",
+ "cases": [
+  {
+   "id": "S1",
+   "why": "a heading line, two paragraphs separated by a blank line",
+   "text": "Cellens delar\nCellkärnan styr cellen och innehåller DNA.\n\nMitokondrien gör energi åt cellen.",
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Cellens delar"
+    },
+    {
+     "kind": "para",
+     "text": "Cellkärnan styr cellen och innehåller DNA."
+    },
+    {
+     "kind": "para",
+     "text": "Mitokondrien gör energi åt cellen."
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "why": "markdown headings (# and ##) are headings without the marks",
+   "text": "# Fotosyntes\nVäxter gör socker av ljus.\n## Var sker den?\nI kloroplasterna.",
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Fotosyntes"
+    },
+    {
+     "kind": "para",
+     "text": "Växter gör socker av ljus."
+    },
+    {
+     "kind": "heading",
+     "text": "Var sker den?"
+    },
+    {
+     "kind": "para",
+     "text": "I kloroplasterna."
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "why": "a bullet list is one part, each item a sentence of its own (a stop added); its lead line ending in ':' is a heading",
+   "text": "Cellens delar:\n- Cellkärnan styr cellen\n- Mitokondrien gör energi\n• Cellmembranet släpper in ämnen.",
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Cellens delar"
+    },
+    {
+     "kind": "para",
+     "text": "Cellkärnan styr cellen. Mitokondrien gör energi. Cellmembranet släpper in ämnen."
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "why": "a numbered list keeps its numbers as '1.' (the voice says them, K125 (3)); '2)' is written '2.'; one part",
+   "text": "Så gör du:\n1. Värm vattnet\n2) Häll i pastan.\n3. Koka i tio minuter",
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Så gör du"
+    },
+    {
+     "kind": "para",
+     "text": "1. Värm vattnet. 2. Häll i pastan. 3. Koka i tio minuter."
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "why": "lines broken inside a sentence (a photo's line ends) are one paragraph; a word broken with a hyphen is mended",
+   "text": "Fotosyntesen är en process där växter gör\nsocker av ljus, vatten och kol-\ndioxid. Den sker i bladen.",
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Fotosyntesen är en process där växter gör socker av ljus, vatten och koldioxid. Den sker i bladen."
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "why": "a short first line without a full stop followed by a lower-case line is not a heading (a broken sentence)",
+   "text": "Vatten kokar vid\nhundra grader.",
+   "parts": [
+    {
+     "kind": "para",
+     "text": "Vatten kokar vid hundra grader."
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "why": "English notes the same way",
+   "text": "The Cell\n- The nucleus controls the cell\n- Mitochondria make energy\n\nPlants also have a cell wall.",
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "The Cell"
+    },
+    {
+     "kind": "para",
+     "text": "The nucleus controls the cell. Mitochondria make energy."
+    },
+    {
+     "kind": "para",
+     "text": "Plants also have a cell wall."
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "why": "Windows line ends, tabs, extra spaces and empty lines in a row change nothing",
+   "text": "Rubrik\r\n\r\n\r\n  Första   stycket.\t\r\n\r\nAndra stycket.  ",
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Rubrik"
+    },
+    {
+     "kind": "para",
+     "text": "Första stycket."
+    },
+    {
+     "kind": "para",
+     "text": "Andra stycket."
+    }
+   ]
+  },
+  {
+   "id": "S9",
+   "why": "rules (---, ***) and the same heading twice in a row are dropped",
+   "text": "Kapitel 1\nKapitel 1\n---\nText här.",
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Kapitel 1"
+    },
+    {
+     "kind": "para",
+     "text": "Text här."
+    }
+   ]
+  }
+ ]
+}
