@@ -407,6 +407,7 @@ import Testing
                                     defaults: defaults)
         var notes = A172Notes.drill
         notes.said = true
+        notes.noteStarts = [0, 2, 3] // the three stycken, as the list has them (D278)
         store.save(notes)
         for item in notes.items {
             try WAVWriter.write(samples: [Int16](repeating: 0, count: 1_600), sampleRate: 16_000, to: voice.url(text: item.long))
