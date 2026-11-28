@@ -24,6 +24,33 @@ const db = restDbFromEnv();
 const { voices, errors: voiceErrors } = parseVoices(env.get("ELEVENLABS_VOICES"));
 if (voiceErrors.length) console.error("ELEVENLABS_VOICES problems:", voiceErrors.join("; "));
 
+// K125 (1) (D276): saved notes audio in the drill_audio bucket under tts/ (service role; the bucket is private)
+const storageBase = (env.get("SUPABASE_URL") ?? "").replace(/\/+$/, "");
+const serviceKey = env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const ttsPath = (key: string) => `tts/${key.slice(0, 2)}/${key}.mp3`;
+const storageHeaders = (extra: Record<string, string> = {}) => ({ apikey: serviceKey, authorization: `Bearer ${serviceKey}`, ...extra });
+const ttsCache = storageBase && serviceKey
+  ? {
+    get: async (key: string) => {
+      const r = await fetch(`${storageBase}/storage/v1/object/drill_audio/${ttsPath(key)}`, { headers: storageHeaders() });
+      if (!r.ok) {
+        await r.body?.cancel();
+        return null;
+      }
+      return new Uint8Array(await r.arrayBuffer());
+    },
+    put: async (key: string, bytes: Uint8Array) => {
+      const r = await fetch(`${storageBase}/storage/v1/object/drill_audio/${ttsPath(key)}`, {
+        method: "POST",
+        headers: storageHeaders({ "content-type": "audio/mpeg", "x-upsert": "true" }),
+        body: new Uint8Array(bytes),
+      });
+      await r.body?.cancel();
+      if (!r.ok) throw new Error(`storage upload ${r.status}`);
+    },
+  }
+  : undefined;
+
 const handler = createTtsHandler({
   authenticate: createJwtAuthenticator({
     supabaseUrl: env.get("SUPABASE_URL")!,
@@ -36,6 +63,7 @@ const handler = createTtsHandler({
   recordUsage: supabaseUsageSink(db),
   demo: demoCapsFromEnv(env),
   fetchImpl: guardedFetch(fetch, "tts"), // K62b: a test request that gets this far throws
+  cache: ttsCache,
   config: {
     voiceId: env.get("ELEVENLABS_VOICE_ID") ?? null,
     voices,

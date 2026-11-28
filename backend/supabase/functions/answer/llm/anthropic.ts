@@ -77,6 +77,7 @@ export function mapAnthropicEvent(ev: {
       return {
         type: "usage",
         outputTokens: ev.usage?.output_tokens,
+        ...(typeof ev.delta?.stop_reason === "string" ? { stopReason: ev.delta.stop_reason } : {}),
         ...(ev.usage?.server_tool_use?.web_search_requests === undefined ? {} : {
           webSearches: ev.usage.server_tool_use.web_search_requests,
         }),

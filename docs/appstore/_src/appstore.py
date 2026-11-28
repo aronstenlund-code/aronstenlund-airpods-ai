@@ -28,7 +28,7 @@ W, H = 1320, 2868
 # Bild 8 aktiveringsordet: scenen listeningActivation (Angela Schrute, A166). Ke95: alla tio i samma körning.
 SHOTS = {
     "en": [
-        ("repSayCredits", "Type. Listen.", "What you type is read in your earbuds."),
+        ("repSayCredits", "Listen to your notes.", "Type, paste or snap them. Hear them in your earbuds."),
         ("repSayOnCard", "Again and again.", "From 10 minutes up to an hour."),
         ("repSayPicked", "How should it sound?", "Describe it, and EarMind picks a voice."),
         ("repSayVoicesUser", "Pick a voice.", "Listen first. It's free."),
@@ -40,7 +40,7 @@ SHOTS = {
         ("repOwnDeck", "Record it yourself.", "Completely free. The sound stays on your phone."),
     ],
     "sv": [
-        ("repSayCredits", "Skriv. Lyssna.", "Det du skriver läses upp i dina hörlurar."),
+        ("repSayCredits", "Lyssna på dina anteckningar.", "Skriv, klistra in eller fota dem. Hör dem i hörlurarna."),
         ("repSayOnCard", "Om och om igen.", "Från 10 minuter upp till en timme."),
         ("repSayPicked", "Hur ska det låta?", "Skriv det, så väljer EarMind en röst."),
         ("repSayVoicesUser", "Välj en röst.", "Lyssna först. Det kostar inget."),
@@ -66,11 +66,14 @@ def lines(d, text, font, width):
 def make(src: Image.Image, title: str, sub: str) -> Image.Image:
     c = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(c)
-    tf, sf = ImageFont.truetype(BOLD, 112), ImageFont.truetype(REG, 52)
-    y = 210
+    size = 112
+    tf, sf = ImageFont.truetype(BOLD, size), ImageFont.truetype(REG, 52)
+    while d.textlength(title, font=tf) > W - 120 and size > 72:  # Ke98: långa rubriker krymper, så att de får plats
+        size -= 4
+        tf = ImageFont.truetype(BOLD, size)
     tw = d.textlength(title, font=tf)
-    d.text(((W - tw) / 2, y), title, font=tf, fill=INK)
-    y += 160
+    d.text(((W - tw) / 2, 210 + (112 - size) // 2), title, font=tf, fill=INK)
+    y = 210 + 160
     for k, line in enumerate(lines(d, sub, sf, W - 160)):
         d.text(((W - d.textlength(line, font=sf)) / 2, y + 68 * k), line, font=sf, fill=MUTED)
     top = y + 68 * 2 + 70  # plats för två rader på alla bilder, så att telefonerna står i samma höjd

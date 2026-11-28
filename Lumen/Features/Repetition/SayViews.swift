@@ -140,6 +140,12 @@ enum SayText {
     /// A140 (D223): "Spelar i AirPods · Astrid" while it plays.
     static func playingLine(voice: String?) -> String { voice.map { String(localized: "Spelar i AirPods · \($0)") } ?? String(localized: "Spelar i AirPods") }
 
+    /// A171 (Ke98 §5): with the part that is being read, "Spelar i AirPods · Stycke 2 av 6".
+    static func playingLine(voice: String?, part: (part: Int, of: Int)?) -> String {
+        guard let part else { return playingLine(voice: voice) }
+        return playingLine(voice: voice) + " · " + NoteText.place(part.part, of: part.of)
+    }
+
     /// A132 (Ke72): the main button says how long: "Spela i 10 min", "Spela i 1 timme".
     static func playTitle(_ minutes: Int) -> String { String(localized: "Spela i \(howLong(minutes))") }
 
@@ -259,6 +265,9 @@ struct SayInAirPodsField: View {
     // A116 (D204, Ke69 `material.png`): "+" takes photos, pictures, a file or a link. What is read from the material is
     // put in the field, so one sees what will be read aloud.
     @State private var isTakingPhotos = false
+    /// A171 (D276, Ke98 §2): the pages just photographed (or chosen), on their way to "Kolla texten".
+    @State private var noteCheck: NoteCheck?
+    @State private var takenPages: [Data] = []
     @State private var isPickingPhotos = false
     @State private var photoItems: [PhotosPickerItem] = []
     @State private var isImporting = false
@@ -375,9 +384,10 @@ struct SayInAirPodsField: View {
             if SayText.stagedKeyboardNumbers { Text(verbatim: keyboardNumbers).font(.caption2.monospaced()) }
             #endif
             card
-            if playing == nil { recents.transition(SayMotion.appear) }
+            underCard
         }
         .animation(SayMotion.change(reduceMotion), value: playing != nil)
+        .animation(SayMotion.change(reduceMotion), value: noteParts.count > 1)
         // A150: the phone answers what the eye may miss: a no from the server or a Spela that gave up is felt once.
         .sensoryFeedback(trigger: refused) { (_: String?, new: String?) -> SensoryFeedback? in
             guard let new, new != SayText.slowServerLine else { return nil }
@@ -454,6 +464,38 @@ struct SayInAirPodsField: View {
             let line = why.map { "cannot be pressed (" + $0 + ")" } ?? "can be pressed"
             Log.repetition.info("Say: Spela \(line, privacy: .public)")
         }
+    }
+
+    /// A171 (Ke98 §3): a text of several parts shows them under the card, in the place of Senaste.
+    @ViewBuilder
+    private var underCard: some View {
+        if noteParts.count > 1 {
+            partsList.transition(SayMotion.appear)
+        } else if playing == nil {
+            recents.transition(SayMotion.appear)
+        }
+    }
+
+    private var partsList: some View {
+        NotePartsList(parts: noteParts, tempo: inPace ? 0.85 : tempo, current: currentPart,
+                      canCompress: model.compressor != nil, isBusy: isCompressing || isStarting,
+                      onPlay: { part in play(fromLine: part.lines.lowerBound) },
+                      onCompress: { part in if let compressor = model.compressor { compress(part, with: compressor) } },
+                      onDelete: { part in deletePart(part) },
+                      onCompressAll: { if let compressor = model.compressor { compress(with: compressor) } })
+    }
+
+    private func deletePart(_ part: NotePart) {
+        if let shorter = NoteParts.replacing(part: part.id, with: nil, in: text) { text = shorter }
+    }
+
+    /// A171: the parts of the text in the field.
+    private var noteParts: [NotePart] { NoteParts.split(text) }
+
+    /// A171 (Ke98 §5): the part being read, when what plays is the text in the field.
+    private var currentPart: Int? {
+        guard let playing, playing.drill.items.map(\.long) == SaidText.parts(text), let place = model.sayingPart else { return nil }
+        return place.part - 1
     }
 
     /// A153: the answer changes the row above the keyboard; the numbers behind it change all the time.
@@ -598,7 +640,7 @@ struct SayInAirPodsField: View {
     /// "Nästa prov" and never among "Andra prov".
     /// A136 (Ke75 §7.3): a said text back in the field with its voice and its style.
     private func putBack(_ drill: Drill) {
-        text = String(drill.saidText.prefix(SaidText.maxChars))
+        text = String(drill.noteText.prefix(SaidText.maxChars)) // A171: with a blank line between its parts
         style = drill.style ?? ""
         storedVoice = drill.voicePicked == true ? "" : drill.voiceID ?? "" // a voice the server chose is chosen again
         mixVoices = drill.mixVoices == true
@@ -672,7 +714,7 @@ struct SayInAirPodsField: View {
             HStack(spacing: 6) {
                 Circle().fill(SayText.accent).frame(width: 8, height: 8).accessibilityHidden(true)
                 // A140 (D223): which voice speaks now (the part's own when they are mixed).
-                Text(verbatim: waiting ? String(localized: "Gör ljudet …") : SayText.playingLine(voice: model.speakingVoice(drill, part: reader.position?.part)))
+                Text(verbatim: waiting ? String(localized: "Gör ljudet …") : SayText.playingLine(voice: model.speakingVoice(drill, part: reader.position?.part), part: model.sayingPart))
                     .font(.footnote.weight(.semibold))
             }
             .foregroundStyle(SayText.accent)
@@ -796,7 +838,11 @@ struct SayInAirPodsField: View {
         }
         #endif
         // A116: presented from outside the field's dark colour scheme, so the system's sheets look as usual.
-        .sheet(isPresented: $isTakingPhotos) { camera.ignoresSafeArea() }
+        .sheet(isPresented: $isTakingPhotos, onDismiss: checkTakenPages) { camera.ignoresSafeArea() }
+        // A171: the text of the photos, read on the phone, to correct before it goes into the field.
+        .sheet(item: $noteCheck) { check in
+            CheckTextSheet(pages: check.pages, reader: model.noteReader) { add($0) }
+        }
         .sheet(isPresented: $showsVoices) { SayVoicesSheet(model: model, chosen: $storedVoice, mix: $mixVoices) }
         .sheet(isPresented: $showsCredits) { CreditsSheet(model: model) }
         .photosPicker(isPresented: $isPickingPhotos, selection: $photoItems, maxSelectionCount: 20, matching: .images)
@@ -829,7 +875,7 @@ struct SayInAirPodsField: View {
     private var writingCard: some View {
         HStack(alignment: .top, spacing: 8) { // the empty field keeps three rows: the mark stands at the first
             Text(verbatim: "›").foregroundStyle(SayText.accent).accessibilityHidden(true)
-            TextField("", text: $text, prompt: Text(typeSize.isAccessibilitySize ? String(localized: "Skriv här") : String(localized: "Skriv eller klistra in det du vill höra")).foregroundStyle(SayText.ink.opacity(SayText.promptOpacity)),
+            TextField("", text: $text, prompt: Text(typeSize.isAccessibilitySize ? String(localized: "Skriv här") : NoteText.placeholder).foregroundStyle(SayText.ink.opacity(SayText.promptOpacity)),
                       axis: .vertical)
                 // A132 (D215.4): at most 5 rows, then it scrolls inside; 3 rows when it is not being written in.
                 .lineLimit(focused ? (typeSize.isAccessibilitySize ? 2...5 : 3...5) : (typeSize.isAccessibilitySize ? 2...3 : 3...3))
@@ -868,6 +914,17 @@ struct SayInAirPodsField: View {
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .fixedSize(horizontal: false, vertical: true)
                 .transition(SayMotion.appear)
+        }
+        if noteParts.count > 1 {
+            // A171 (Ke98 §4): what Spela does, before it is pressed: how many parts and about how long one round is.
+            Text(verbatim: NoteText.round(parts: noteParts.count,
+                                          seconds: NoteParts.seconds(chars: SaidText.chars(text), tempo: inPace ? 0.85 : tempo)))
+                .font(.footnote)
+                .opacity(0.7)
+                .monospacedDigit()
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                .transition(SayMotion.appear)
+                .accessibilityIdentifier("say.round")
         }
         Group { costRow }.transition(SayMotion.appear)
         controls
@@ -908,6 +965,20 @@ struct SayInAirPodsField: View {
             }
         }
         .animation(SayMotion.change(reduceMotion), value: compression)
+    }
+
+    /// A171 (Ke98 §3): Komprimera for one part. The shorter part takes its place; Ångra gives the whole text back.
+    private func compress(_ part: NotePart, with compressor: SayCompressor) {
+        guard !isCompressing else { return }
+        let asked = text
+        isCompressing = true
+        Task {
+            let outcome = await compressor.shorten(part.text)
+            isCompressing = false
+            guard text == asked else { return } // the text was changed meanwhile: it stays
+            text = compression.took(outcome, forPart: part.id, in: asked)
+            if let note = compression.note { AccessibilityNotification.Announcement(note).post() }
+        }
     }
 
     private func compress(with compressor: SayCompressor) {
@@ -1077,7 +1148,7 @@ struct SayInAirPodsField: View {
 
     private var addMenu: some View {
         Menu {
-            Button("Fota sidor", systemImage: "camera") { takePhotos() }
+            Button(NoteText.snap, systemImage: "camera") { takePhotos() } // A171 (Ke98): first, and read on the phone
             Button("Välj bilder", systemImage: "photo") { isPickingPhotos = true }
             Button("Lägg till fil", systemImage: "doc") { isImporting = true }
             Button("Klistra in länk", systemImage: "link") {
@@ -1185,25 +1256,22 @@ struct SayInAirPodsField: View {
 
     // MARK: A116, material into the field
 
-    @ViewBuilder
+    /// A171 (D276): the camera for notes. The pages' text is read on the phone ("Kolla texten"); the photos are
+    /// never sent anywhere. (Before A171 they went to the server to be read.)
     private var camera: some View {
-        if PageScanner.isAvailable {
-            PageScanner { images in
-                isTakingPhotos = false
-                let pages = images.compactMap { ExamMaterials.jpeg($0) }
-                Task { await readPages(pages) }
-            } onCancel: {
-                isTakingPhotos = false
-            }
-        } else {
-            PagePhotoPicker { image in
-                isTakingPhotos = false
-                let pages = [ExamMaterials.jpeg(image)].compactMap { $0 }
-                Task { await readPages(pages) }
-            } onCancel: {
-                isTakingPhotos = false
-            }
+        NoteCamera { pages in
+            takenPages = pages
+            isTakingPhotos = false
+        } onCancel: {
+            isTakingPhotos = false
         }
+    }
+
+    /// The camera's sheet is down: the sheet with the text comes (two sheets cannot change places at once).
+    private func checkTakenPages() {
+        guard !takenPages.isEmpty else { return }
+        noteCheck = NoteCheck(pages: takenPages)
+        takenPages = []
     }
 
     /// As in Nytt prov (Ke50 §2): after a no to the camera the form says what to do instead of opening a black camera.
@@ -1227,7 +1295,7 @@ struct SayInAirPodsField: View {
             }
         }
         photoItems = []
-        await readPages(pages)
+        if !pages.isEmpty { noteCheck = NoteCheck(pages: pages) } // A171: read on the phone, as the camera's pages
     }
 
     /// Photos are read by the server (`/exam read`, K70): the pages' text, cleaned for reading aloud. Nothing is
@@ -1293,7 +1361,7 @@ struct SayInAirPodsField: View {
 
     /// Spela: the same text again plays the sound that is already made; a new text is saved and started (counted
     /// then, D185). Either way the reading player comes up, and that is where it plays.
-    private func play() {
+    private func play(fromLine: Int = 0) {
         focused = false
         styleFocused = false
         hasPlayed = true
@@ -1312,7 +1380,7 @@ struct SayInAirPodsField: View {
         Log.repetition.info("Say: Spela pressed (attempt \(mine, privacy: .public), online \(NetworkStatus.shared.isOnline, privacy: .public))")
         Task {
             // A130: the model knows whether this text is already an exam (the same text never becomes two).
-            let drill = await model.say(text, repeatMinutes: minutes, sound: sound, inPace: inPace, picked: picked)
+            let drill = await model.say(text, repeatMinutes: minutes, sound: sound, inPace: inPace, picked: picked, fromLine: fromLine)
             guard mine == attempt, isStarting else { // given up meanwhile: the line below stands
                 Log.repetition.info("Say: answered after it was given up (attempt \(mine, privacy: .public))")
                 return

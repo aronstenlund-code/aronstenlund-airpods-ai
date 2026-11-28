@@ -94,6 +94,12 @@ enum RepetitionDemo {
                                       // A168: after Avsluta (missed questions, and none asked for), and Start with
                                       // the quiz played last at the top
                                       "repSummary", "repSummaryNone", "repHomeLastPlayed",
+                                      // A170: the widget "Fortsätt öva", small and medium (a quiz, a said text, empty)
+                                      "widgetPractice",
+                                      // A171 (D276, Ke98): notes in Säg i AirPods: the text as parts under the card
+                                      // with the line before Spela, and the sheet Kolla texten after a photo (a
+                                      // page read, and nothing found)
+                                      "repNotes", "repNotesCheck", "repNotesNothing",
                                       // A117 (D205, Ke69): the month's questions, visible
                                       "repCredits", "repHomeCredits"]
 
@@ -113,6 +119,29 @@ enum RepetitionDemo {
     static func demo(_ swedish: String, _ english: String) -> String {
         AppLanguage.current == .en ? english : swedish
     }
+
+    /// A171: notes as someone might have written them: two headings, a list and a line of its own (made up).
+    static let notes = demo("""
+    Fotosyntesen
+    Växter gör socker och syre av koldioxid, vatten och ljus.
+
+    Cellandningen
+    Sockret bryts ner i mitokondrierna.
+    - ger energi (ATP)
+    - koldioxid och vatten blir kvar
+
+    Kom ihåg: provet är på torsdag.
+    """, """
+    Photosynthesis
+    Plants make sugar and oxygen from carbon dioxide, water and light.
+
+    Cellular respiration
+    The sugar is broken down in the mitochondria.
+    - gives energy (ATP)
+    - carbon dioxide and water are left
+
+    Remember: the quiz is on Thursday.
+    """)
 
     /// A115: a text someone might want to hear over and over before an exam (made up).
     static let said = demo("Fotosyntes: koldioxid + vatten + ljus blir socker och syre.\nCellandning: socker + syre blir energi, koldioxid och vatten.",
@@ -499,6 +528,16 @@ enum RepetitionDemo {
         SayText.stagedPicked = nil
         UserDefaults.standard.removeObject(forKey: SayText.mixKey)
         SayText.stagedCompressed = nil
+        if name == "repNotes" { // A171: notes of three parts in the field
+            model.store.save(history)
+            model.store.save(drill)
+            var credits = DrillQuota(used: 264, limit: 1500, per: "month", resets: "2026-12-01")
+            credits.unit = "chars"
+            credits.remaining = 1236
+            model.quota = credits
+            SayText.stagedForScreenshots = notes
+            return
+        }
         if name.hasPrefix("repSayCompress") { // A163: a text worth shortening; Komprimera, and after it Ångra
             model.store.save(history)
             model.store.save(drill)
@@ -803,13 +842,21 @@ enum RepetitionDemo {
                  "repSayText", "repSayRefused", "repHomeCredits", "repSayCredits", "repSayCreditsShort",
                  "repHomeSaid", "repHomeSaidOnly", "repSayOnCard", "repSayUnlimited", "repSayStyle", "repSayVoices", "repSayVoicesUser",
                  "repOwnHome", "repOwnHomeFirst", "repOwnHomeEmpty", "repOwnOffer", "repOwnOfferDown",
-                 "repSummary", "repSummaryNone", "repHomeLastPlayed",
+                 "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",
                  "repSayKeyboard", "repSayKeyboardStyle", "repSayKeyboardShort", "repSayKeyboardNumbers", "repShopShortKeyboard",
                  "repShopShortKeyboardStyle":
                 NavigationStack { HomeView(model: listening) }
             // A165 (D263): Spela in själv, a deck's screen as the sheet it is
+            case "widgetPractice": WidgetPracticeStage()
+            // A171: the sheet after a photo, as the phone read the page (one line it was unsure of), and an empty page
+            case "repNotesCheck", "repNotesNothing":
+                Color(.systemGroupedBackground).ignoresSafeArea()
+                    .sheet(isPresented: .constant(true)) {
+                        CheckTextSheet(staged: name == "repNotesCheck" ? NoteScan.text(from: PretendNoteReader.page) : .none,
+                                       pages: name == "repNotesCheck" ? 1 : 0)
+                    }
             case "repOwnDeck", "repOwnDeckNew", "repOwnRecording":
                 if let decks = model.ownDecks, let shown = ownShown {
                     Color(.systemGroupedBackground).ignoresSafeArea()
@@ -955,5 +1002,35 @@ final class DemoPublishing: DrillPublishingService {
     }
     func report(publicationID: String, reason: DrillReportReason) async throws(DrillCloudError) {}
     func played(drillID: String) async {}
+}
+/// A170: the widget's faces as the home screen shows them (iPhone 17 Pro sizes), in the app's light or dark look.
+struct WidgetPracticeStage: View {
+    private let quiz = PracticeWidgetSnapshot(what: .quiz, title: RepetitionDemo.drill.title, place: 3, total: 12,
+                                              drillID: nil, updatedAt: Date())
+    private let said = PracticeWidgetSnapshot(what: .said, title: "", place: nil, total: nil, drillID: nil, updatedAt: Date())
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                HStack(spacing: 20) {
+                    face(quiz, medium: false)
+                    face(nil, medium: false)
+                }
+                face(quiz, medium: true)
+                face(said, medium: true)
+            }
+            .padding(.vertical, 40)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color(.systemGroupedBackground))
+    }
+
+    private func face(_ snapshot: PracticeWidgetSnapshot?, medium: Bool) -> some View {
+        PracticeWidgetView(snapshot: snapshot, isMedium: medium)
+            .padding(16)
+            .frame(width: medium ? 364 : 170, height: 170)
+            .background(LumenColor.background, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
+    }
 }
 #endif

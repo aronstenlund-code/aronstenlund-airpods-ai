@@ -1,0 +1,71 @@
+{
+ "id": "adhoc",
+ "status": "done",
+ "prompts": [
+  {
+   "stem": "adhoc.t1.c1",
+   "case": "adhoc",
+   "turn": 1,
+   "call": 1,
+   "endpoint": "exam",
+   "url": "https://k122-replay.invalid/v1/messages",
+   "client_request": {
+    "action": "compress",
+    "text": "Periodic table basics\n- Group 1: alkali metals (Li, Na, K)\n- Group 17: halogens (F, Cl, Br)\n- Noble gases: He, Ne, Ar – full outer shell\n- Atomic number = number of protons",
+    "lang": "en"
+   },
+   "anthropic_request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 258,
+    "stream": true,
+    "system": [
+     {
+      "type": "text",
+      "text": "You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). No comment before or after it.",
+      "cache_control": {
+       "type": "ephemeral"
+      }
+     }
+    ],
+    "messages": [
+     {
+      "role": "user",
+      "content": "<text>\nPeriodic table basics\n- Group 1: alkali metals (Li, Na, K)\n- Group 17: halogens (F, Cl, Br)\n- Noble gases: He, Ne, Ar – full outer shell\n- Atomic number = number of protons\n</text>"
+     }
+    ],
+    "output_config": {
+     "effort": "low"
+    },
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reply_hint": "Plain text: only the shortened text, as the system prompt says."
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-compress",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 199,
+     "output_tokens": 60,
+     "total_ms": 6,
+     "est_cost_usd": 4.990000000000001e-05,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "In the periodic table, group 1 is the alkali metals Li, Na and K, and group 17 is the halogens F, Cl and Br. The noble gases He, Ne and Ar have a full outer shell. The atomic number is the number of protons."
+   }
+  }
+ ],
+ "blocked": []
+}

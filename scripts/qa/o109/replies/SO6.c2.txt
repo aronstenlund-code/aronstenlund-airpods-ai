@@ -1,2 +1,2 @@
-1|Åh, vad tråkigt, jag beklagar verkligen. Hur mår du?
-2|Usch, det låter tungt. Vill du berätta om henne?
+1|Åh nej, vad tråkigt. Hur mår du?
+2|Jag beklagar verkligen. Stod ni varandra nära?

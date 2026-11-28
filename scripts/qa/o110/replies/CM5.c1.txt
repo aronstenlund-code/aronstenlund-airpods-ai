@@ -1,0 +1,1 @@
+The area of a circle is A = πr², the volume of a cylinder is V = πr²h and the volume of a sphere is V = (4/3)πr³. For example, r = 2 cm gives A ≈ 12.57 cm².

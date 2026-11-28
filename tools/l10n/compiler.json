@@ -1451,7 +1451,7 @@
 {
 "comment": "",
 "file": "ControlCheckView",
-"key": "tryck 1 gång för frågans A-svar."
+"key": "Tryck 1 gång för frågans A-svar."
 },
 {
 "comment": "",
@@ -7985,11 +7985,6 @@
 },
 {
 "comment": "",
-"file": "RepetitionSession",
-"key": "EarMind · Stycke %lld av %lld"
-},
-{
-"comment": "",
 "file": "RootView",
 "key": "Avbryt"
 },
@@ -8267,11 +8262,6 @@
 "comment": "",
 "file": "SayViews",
 "key": "Skriv här"
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Skriv eller klistra in det du vill höra"
 },
 {
 "comment": "",

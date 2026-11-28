@@ -35,7 +35,7 @@
     "messages": [
       {
         "role": "user",
-        "content": "<context>Ämne: Biologi. Årskurs: åk 8</context>\n<notes>\nCellens delar (Biologi, åk 8). Cellkärnan styr cellen och innehåller DNA. Mitokondrien gör energi åt cellen (ATP). Cellmembranet släpper in och ut ämnen. Växtceller har också cellvägg och kloroplaster.\n</notes>\n<long_words>90</long_words>\n<may_fix>yes</may_fix>\n<questions>[{\"id\":\"q3\",\"question\":\"Hur skiljer sig växtceller från andra celler?\"}]</questions>"
+        "content": "<context>Ämne: Biologi. Årskurs: åk 8</context>\n<notes>\nCellens delar (Biologi, åk 8). Cellkärnan styr cellen och innehåller DNA. Mitokondrien gör energi åt cellen (ATP). Cellmembranet släpper in och ut ämnen. Växtceller har också cellvägg och kloroplaster.\n</notes>\n<long_words>90</long_words>\n<may_fix>yes</may_fix>\n<questions>[{\"id\":\"q3\",\"question\":\"Vad innehåller cellkärnan?\"}]</questions>"
       }
     ],
     "output_config": {

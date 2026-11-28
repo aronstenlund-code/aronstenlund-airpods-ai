@@ -471,3 +471,53 @@ import Testing
         #expect(player.isAtEnd)
     }
 }
+
+/// A172 ↔ A171 (D278): a said text's stycken are its notes' parts, one count for the list, the presses and the Lock Screen.
+@MainActor
+@Suite struct A172NotesPartsTests {
+    private var said: Drill {
+        let lines = ["Fotosyntes", "Växter gör socker av ljus.", "De behöver vatten.", "Cellandning", "Sockret bryts ner i cellen."]
+        var drill = Drill.text(title: "Biologi", summary: DrillSummary(subject: "", grade: "", covers: ""),
+                               parts: lines.map { DrillItem.textPart($0, part: .para) })
+        drill.said = true
+        drill.noteStarts = [0, 3]
+        return drill
+    }
+
+    @Test func aSaidTextsStyckenAreItsNotesParts() {
+        let drill = said
+        let sections = ReadingSections.of(drill)
+        #expect(sections.map(\.parts) == [0...2, 3...4])
+        #expect(sections.map(\.firstSentence) == [0, 3])
+        #expect(sections.map(\.title) == drill.noteParts.map(\.title), "the list's names are the Lock Screen's")
+        #expect(sections.map(\.title) == ["Fotosyntes", "Cellandning"])
+    }
+
+    @Test func oneCountAlsoWithoutSavedBeginnings() {
+        var drill = said
+        drill.noteStarts = nil // a text of one part, or one from before: as its lines divide now
+        #expect(ReadingSections.of(drill).count == drill.noteParts.count)
+        #expect(ReadingSections.of(drill).map(\.parts.lowerBound) == drill.noteParts.map(\.lines.lowerBound))
+    }
+
+    @Test func aTextReadFromTheServerKeepsItsHeadings() {
+        #expect(ReadingSections.of(A172Notes.drill).map(\.title)
+                == ["Fotosyntes", "Cellandningen bryter ner sockret och…", "Kolets kretslopp"])
+    }
+
+    @Test func twoPressesGoToTheNextNotesPartAndTheLockScreenSaysIt() throws {
+        let source = A78RepetitionTests.MockSource()
+        let session = A172Notes.session(source)
+        let drill = said
+        session.startReading(drill, saying: .init(repeatMinutes: nil)) {
+            ReadingAudio(url: URL(fileURLWithPath: "/tmp/s\($0).mp3"), times: [0...4])
+        }
+        let reader = try #require(session.reader)
+        #expect(reader.sections.count == 2 && reader.stepsBySection)
+        reader.handle(.short)
+        #expect(reader.sectionIndex == 1 && source.last.url.lastPathComponent == "s3.mp3")
+        let shown = RepetitionSession.sayingNowPlaying(reader, notes: drill.title)
+        #expect(shown.title == "Cellandning" && shown.artist == "EarMind · Stycke 2 av 2" && shown.album == "Biologi")
+        session.stop()
+    }
+}

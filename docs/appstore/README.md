@@ -9,11 +9,11 @@ Connect och lägg till *Swedish* som lokalisering med texterna i §2b. Integrite
 Rubrik ovanför en oförändrad skärmbild ur appen (Apple-stil, D160): grå bakgrund, mörk ram, ingen skugga. Skärmbilderna
 är tagna i **full storlek** på iPhone 17 Pro Max med Kellys bildflöde `kelly-appstore-shots.yml` på engelska
 (`en/`) och svenska (`sv/`), ljust läge, med `say.hasPlayed` så att raden om låst skärm inte syns. Rådata: grenen
-`kelly/appstore-shots-ke95` (körning 45932431120, main `4aed5848`, alla tio scener i en körning). Rubrikerna är satta i Inter Display (molnet); byt till SF Pro Display på en Mac om Aron vill.
+`kelly/appstore-shots-ke97` (körning 45945398735, alla tio scener i en körning; Ke98: bild 1 lyfter anteckningarna, D276). Rubrikerna är satta i Inter Display (molnet); byt till SF Pro Display på en Mac om Aron vill.
 
 | # | Scen | English | Svenska |
 |---|---|---|---|
-| 1 | `repSayCredits` | **Type. Listen.** What you type is read in your earbuds. | **Skriv. Lyssna.** Det du skriver läses upp i dina hörlurar. |
+| 1 | `repSayCredits` | **Listen to your notes.** Type, paste or snap them. Hear them in your earbuds. | **Lyssna på dina anteckningar.** Skriv, klistra in eller fota dem. Hör dem i hörlurarna. |
 | 2 | `repSayOnCard` | **Again and again.** From 10 minutes up to an hour. | **Om och om igen.** Från 10 minuter upp till en timme. |
 | 3 | `repSayPicked` | **How should it sound?** Describe it, and EarMind picks a voice. | **Hur ska det låta?** Skriv det, så väljer EarMind en röst. |
 | 4 | `repSayVoicesUser` | **Pick a voice.** Listen first. It's free. | **Välj en röst.** Lyssna först. Det kostar inget. |
@@ -33,10 +33,10 @@ Bild 4 heter nu "Voices" / "Röster" (Ke91), och priserna i kr kommer från simu
 | Field | Limit | Text | Chars |
 |---|---|---|---|
 | Name | 30 | EarMind | 7 |
-| Subtitle | 30 | Study by listening in earbuds | 29 |
-| Promotional text | 170 | Type what you want to hear, or snap your textbook. EarMind reads it in your earbuds, again and again, or turns it into quiz questions. | 134 |
+| Subtitle | 30 | Listen to your notes | 20 |
+| Promotional text | 170 | Type, paste or snap your notes. EarMind reads them in your earbuds, again and again. Or snap your textbook for quiz questions with answers. | 139 |
 | Promotional text, launch week only | 170 | Launch week: 65% off everything in EarMind. Ends soon. *(kan bytas utan ny granskning; byt tillbaka när veckan slutar, D259)* | 54 |
-| Keywords | 100 | `study,exam,quiz,flashcards,read aloud,revision,homework,vocabulary,school,audio,learn,record,voice` | 98 |
+| Keywords | 100 | `notes,study,exam,quiz,flashcards,read aloud,revision,homework,vocabulary,school,audio,learn,record` | 98 |
 | Support URL | – | https://earmind.vercel.app/support (Ke94; svenska lokaliseringen: /sv/support). **Kontaktadress saknas** – Aron väljer en (TILL-ARON #38) | – |
 | Marketing URL | – | https://earmind.vercel.app | – |
 | Privacy Policy URL | – | https://earmind.vercel.app/integritet (**Ke78, inte publicerad**: Arons ja först) | – |
@@ -47,12 +47,12 @@ Bild 4 heter nu "Voices" / "Röster" (Ke91), och priserna i kr kommer från simu
 "AirPods" står inte i namnet, undertiteln eller nyckelorden (D122, Apples varumärkesregler), bara i beskrivningen.
 Ke78-sidorna är på svenska; en engelsk version behövs innan den engelska sidan skickas in (förslag, Arons ja först).
 
-**Description** (2 508 av 4 000 tecken):
+**Description** (2 583 av 4 000 tecken):
 
-> Type what you want to hear, or snap your textbook. EarMind reads it in your earbuds, again and again.
+> Listen to your notes in your AirPods. Type, paste or snap your notes, and EarMind reads them in your ear, again and again.
 >
-> SAY IN AIRPODS
-> • Type or paste a text and tap Play. It repeats from 10 minutes up to an hour.
+> LISTEN TO YOUR NOTES (SAY IN AIRPODS)
+> • Type or paste your notes, or snap a photo of them, and tap Play. They repeat from 10 minutes up to an hour.
 > • Describe how it should sound, like "calm, like a teacher", and EarMind picks a voice that fits. Or pick one yourself and listen first.
 > • Long text? Tap Compress for a shorter version with the same content. You can edit it before it's read.
 > • Type along reads slowly with pauses, so you have time to write.
@@ -97,19 +97,19 @@ Ke78-sidorna är på svenska; en engelsk version behövs innan den engelska sida
 | Fält | Gräns | Text | Tecken |
 |---|---|---|---|
 | Namn | 30 | EarMind | 7 |
-| Undertitel | 30 | Lyssna och plugga i hörlurarna | 30 |
-| Reklamtext | 170 | Skriv det du vill höra, eller fota boken. EarMind läser upp det i dina hörlurar, om och om igen, eller gör provfrågor med svar. | 127 |
+| Undertitel | 30 | Lyssna på dina anteckningar | 27 |
+| Reklamtext | 170 | Skriv, klistra in eller fota dina anteckningar. EarMind läser upp dem i dina hörlurar, om och om igen. Eller fota boken och få provfrågor med svar. | 147 |
 | Reklamtext, bara lanseringsveckan | 170 | Lanseringsvecka: 65 % rabatt på allt i EarMind. Slutar snart. | 61 |
-| Nyckelord | 100 | `plugga,prov,förhör,glosor,uppläsning,läxor,repetition,instudering,provfrågor,skola,gymnasiet,röster` | 99 |
+| Nyckelord | 100 | `anteckningar,plugga,prov,förhör,glosor,uppläsning,läxor,repetition,provfrågor,skola,gymnasiet,röster` | 100 |
 
 URL:er, kategori och åldersgräns som på engelska.
 
-**Beskrivning** (2 473 av 4 000 tecken):
+**Beskrivning** (2 568 av 4 000 tecken):
 
-> Skriv det du vill höra, eller fota boken. EarMind läser upp det i dina hörlurar, om och om igen.
+> Lyssna på dina anteckningar i AirPods. Skriv, klistra in eller fota dina anteckningar, så läser EarMind upp dem i örat, om och om igen.
 >
-> SÄG I AIRPODS
-> • Skriv eller klistra in en text och tryck Spela. Den läses upp om och om igen, från 10 minuter upp till en timme.
+> LYSSNA PÅ DINA ANTECKNINGAR (SÄG I AIRPODS)
+> • Skriv eller klistra in dina anteckningar, eller fota dem, och tryck Spela. De läses upp om och om igen, från 10 minuter upp till en timme.
 > • Skriv hur det ska låta, till exempel "lugnt, som en lärare", så väljer EarMind en röst som passar. Eller välj själv och lyssna först.
 > • Lång text? Tryck Komprimera, så får du en kortare text med samma innehåll. Du kan ändra den innan den läses upp.
 > • Skriv i takt läser långsamt med pauser, så att du hinner skriva.
@@ -154,7 +154,7 @@ URL:er, kategori och åldersgräns som på engelska.
 1. **Ke78 publicerad** (integritet och villkor), annars fungerar inte länkarna. Arons ja (TILL-ARON #30).
 2. **Produkterna** (tre paket och veckokortet) finns i App Store Connect och skickas med bygget; annars ser granskaren
    bara "Paketen kunde inte hämtas …". (TILL-ARON #27)
-3. **Byggnummer** på bilderna: se `kelly/appstore-shots-ke95`/RUN.txt (körning och commit). Ändras en skärm före
+3. **Byggnummer** på bilderna: se `kelly/appstore-shots-ke97`/RUN.txt (körning och commit). Ändras en skärm före
    inskickning: kör flödet igen och `appstore.py`.
 4. **Telefonens egen modell** (D258): Aron har provat den på sin iPhone; annars stryks stycket "WHEN OUR SERVER CAN'T
    ANSWER" / "NÄR VÅR SERVER INTE KAN SVARA" och punkt 9 i granskningsanteckningarna.
@@ -189,11 +189,12 @@ Mot `granskning.md` §1 och dagens main. [V] i koden eller beslut, [S] sett i Si
 | Telefonens egen modell svarar och rättar, säger till, inga krediter (Ke90) | [V] A159/A160 med låtsasmodell i CI; **[O]** på telefon, se §3 punkt 4 |
 | Spela in själv, gratis, ljudet stannar på telefonen (Ke90) | [V] A164/A165 (`OwnDeckStore` på telefonen, `PhoneVoice` = `AVSpeechSynthesizer` för det som inte är inspelat); [S] A165. Inspelning på telefon **[O]** |
 | Historik: söka och spela upp igen, på telefonen (Ke95) | [V] D269/D271; [S] `fable/screens-historik` (sök, ▶, "Saved only on this iPhone") |
+| Anteckningar: skriv, klistra in eller fota och lyssna (Ke98, D276) | [V] Säg-kortets `+` › Fota sidor ("EarMind reads the page's text and puts it in the field"); [S] A116. Stycken, telefonens egen textigenkänning (A171) och låst skärm (A172, D209) **står inte i texten** förrän de är byggda och provade |
 | **Står inte i texten:** låst skärm (D209), "andra hörlurar", att ljudet fungerar utan nät | medvetet utelämnat |
 
 ## Göra om bilderna
 ```
-gh workflow run kelly-appstore-shots.yml --ref main -f branch=kelly/appstore-shots-ke95 -f languages="en sv" -f screens="repSayCredits repSayOnCard repSayPicked repSayVoicesUser repSayCompressed repTextNew repPlayAnswer listeningActivation repShop repOwnDeck"
+gh workflow run kelly-appstore-shots.yml --ref main -f branch=kelly/appstore-shots-ke97 -f languages="en sv" -f screens="repSayCredits repSayOnCard repSayPicked repSayVoicesUser repSayCompressed repTextNew repPlayAnswer listeningActivation repShop repOwnDeck"
 python3 -I docs/appstore/_src/appstore.py <mapp med bilderna> en
 python3 -I docs/appstore/_src/appstore.py <mapp med bilderna> sv
 ```

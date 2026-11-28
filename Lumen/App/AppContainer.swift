@@ -220,6 +220,10 @@ final class AppContainer {
         let ownDecks = OwnDeckModel(store: ownStore, audio: OwnDeckAudio(store: ownStore, voice: ownVoice), recorder: ownRecorder)
         ownDecks.onWillRecord = { [weak repetitionModel] in repetitionModel?.end() } // one thing at a time
         repetitionModel.ownDecks = ownDecks
+        #if LUMEN_TESTMODE
+        // A171: a page that is always read the same, for the Simulator (no camera there) and Toby's tests.
+        if PretendNoteReader.isRequested() { repetitionModel.noteReader = PretendNoteReader() }
+        #endif
         repetitionModel.publishing = drillCloud as? DrillCloudClient // A83 (K49)
         repetitionModel.help = mock ? MockHelp() as any HelpAnswering
             : HelpClient(config: .lumen, auth: auth, http: http) as any HelpAnswering // A92 (K57)

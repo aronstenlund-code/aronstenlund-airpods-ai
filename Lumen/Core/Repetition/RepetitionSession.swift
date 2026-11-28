@@ -50,6 +50,9 @@ final class RepetitionSession {
 
     var isActive: Bool { player?.isRunning == true || reader?.isRunning == true }
 
+    /// A170: where a text was left and when, for the widget.
+    func readingProgress(_ drillID: UUID) -> ReadingProgress? { ReadingProgress.load(drillID, defaults) }
+
     /// A105 (D185, Ke63 §5): the sentence a text was left at, if any ("Fortsätt"); nil after the end.
     func savedSentence(for drill: Drill) -> Int? {
         guard let saved = ReadingProgress.load(drill.id, defaults), saved.sentence > 0,
@@ -491,7 +494,7 @@ final class RepetitionSession {
         let number = reader.sectionIndex + 1
         let count = max(reader.sections.count, 1)
         return NowPlaying(title: section?.title ?? notes,
-                          artist: String(localized: "EarMind · Stycke \(number) av \(count)"),
+                          artist: "EarMind · " + NoteText.place(number, of: count),
                           album: notes, elapsed: time?.elapsed, duration: time?.duration, rate: playing ? speed : 0)
     }
 

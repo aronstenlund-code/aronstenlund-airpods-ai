@@ -3,6 +3,7 @@ import Foundation
 import MediaPlayer
 import Observation
 import UIKit
+import WidgetKit
 
 /// Settings for a new exam (D146): number of questions and the long answers' length.
 struct DrillSettings: Equatable, Sendable {
@@ -160,6 +161,10 @@ final class RepetitionModel {
 
     /// A163 (D259): Komprimera in Säg i AirPods. Nil in tests and scenes without it: the button is not shown then.
     var compressor: SayCompressor?
+
+    /// A171 (D276): reads the text of photographed notes, on the phone (Apple's text recognition). A pretend reader
+    /// in the test builds when asked for (`-NoteScanMock 1`).
+    @ObservationIgnored var noteReader: any NoteReading = VisionNoteReader()
 
     /// A165: the sheet that points to "Spela in själv" when the server says no for credits or its model is down.
     let ownOffer = OwnDeckOffer()
@@ -999,8 +1004,9 @@ final class RepetitionModel {
     /// characters (D185), and repeating the same sound costs nothing. Without credits the text is shown and nothing is
     /// counted (D200). Always with the player on the screen; nothing is scheduled and nothing plays hidden.
     @discardableResult
+    /// A171 (Ke98 §3): `fromLine` is the piece (line) to begin at, for a tap on a part in the list.
     func say(_ text: String, repeatMinutes: Int?, sound: SaySound = .plain, inPace: Bool = false,
-             picked: (voiceID: String, reason: String?)? = nil) async -> Drill? {
+             picked: (voiceID: String, reason: String?)? = nil, fromLine: Int = 0) async -> Drill? {
         let parts = SaidText.parts(text)
         guard !parts.isEmpty else { return nil }
         sayAttempt += 1
@@ -1009,13 +1015,19 @@ final class RepetitionModel {
         // one more unstarted exam. The same text is the same exam: it is started again, never saved again.
         if let same = saidDrill(for: text, sound: sound)
             ?? lastSaid.flatMap({ $0.text == text && $0.sound == sound ? store.drill($0.drillID) : nil }) {
-            await sayAgain(same, repeatMinutes: repeatMinutes, inPace: inPace, attempt: mine)
+            // A171: the same words divided another way (a blank line moved) are the same sound, with the new parts.
+            if var known = store.drill(same.id), known.noteStarts != Self.noteStarts(text), known.items.count == parts.count {
+                known.noteStarts = Self.noteStarts(text)
+                store.save(known)
+            }
+            await sayAgain(same, repeatMinutes: repeatMinutes, inPace: inPace, attempt: mine, fromLine: fromLine)
             return store.drill(same.id) ?? same
         }
         var made = Drill.text(title: SaidText.title(text), summary: DrillSummary(subject: "", grade: "", covers: ""),
                               parts: parts.map { DrillItem.textPart($0, part: .para) })
         made.audioStarted = false // nothing is asked for or counted until it is started, just below
         made.said = true // A132 (D215): kept as "Senaste" under the field, never as an exam on Start
+        made.noteStarts = Self.noteStarts(text) // A171: where its parts begin
         made.style = sound.style // A136 (D220): how it should sound, and in which voice (locked at this save)
         made.voiceID = sound.voiceID
         made.mixVoices = sound.mix ? true : nil // A140 (K99)
@@ -1029,7 +1041,7 @@ final class RepetitionModel {
         let drill = save(made)
         lastSaid = (text, sound, drill.id)
         sayOptions = RepetitionSession.SayOptions(repeatMinutes: repeatMinutes, inPace: inPace)
-        await start(drill, stillWanted: { [weak self] in self?.sayAttempt == mine })
+        await start(drill, at: Self.firstSentence(ofLine: fromLine, in: drill), stillWanted: { [weak self] in self?.sayAttempt == mine })
         sayOptions = nil
         // A131 (D212 point 3, K90): the credits did not cover it, so the server saved nothing. The phone keeps nothing
         // either: no card on Start for a text that was refused. The text is still in the field, and why is said there.
@@ -1042,12 +1054,37 @@ final class RepetitionModel {
     }
 
     /// A115: Spela on the same text again: the sound that is already made, from the beginning. Costs nothing.
-    /// A172: `sentence` is where it starts (`sayOn` goes on where it was left).
-    func sayAgain(_ drill: Drill, repeatMinutes: Int?, inPace: Bool = false, attempt: Int? = nil, at sentence: Int = 0) async {
+    /// A172: `sentence`, when given, is where it starts (`sayOn` goes on where it was left); else the line's first.
+    func sayAgain(_ drill: Drill, repeatMinutes: Int?, inPace: Bool = false, attempt: Int? = nil, fromLine: Int = 0,
+                  at sentence: Int? = nil) async {
         sayOptions = RepetitionSession.SayOptions(repeatMinutes: repeatMinutes, inPace: inPace)
         let mine = attempt ?? sayAttempt
-        await start(store.drill(drill.id) ?? drill, at: sentence, stillWanted: { [weak self] in self?.sayAttempt == mine })
+        let latest = store.drill(drill.id) ?? drill
+        await start(latest, at: sentence ?? Self.firstSentence(ofLine: fromLine, in: latest),
+                    stillWanted: { [weak self] in self?.sayAttempt == mine })
         sayOptions = nil
+    }
+
+    /// A171: where the parts of a text begin among its lines; nil for a text of one part.
+    nonisolated static func noteStarts(_ text: String) -> [Int]? {
+        let parts = NoteParts.split(text)
+        return parts.count > 1 ? parts.map(\.lines.lowerBound) : nil
+    }
+
+    /// A171: the first sentence of a line (a piece the player reads), as the reader counts sentences. The inverse of
+    /// `part(of:in:)`.
+    nonisolated static func firstSentence(ofLine line: Int, in drill: Drill) -> Int {
+        guard line > 0 else { return 0 }
+        return drill.items.prefix(line).reduce(0) { $0 + $1.readingSentences.count }
+    }
+
+    /// A171 (Ke98 §5): the part that is being read now, among the parts of the text that plays ("Stycke 2 av 6").
+    /// Nil when nothing is read or the text is a single part.
+    var sayingPart: (part: Int, of: Int)? {
+        guard let drill = session.drill, drill.isText, let line = session.reader?.position?.part else { return nil }
+        let parts = drill.noteParts
+        guard parts.count > 1, let part = NoteParts.part(ofLine: line, in: parts) else { return nil }
+        return (part + 1, parts.count)
     }
 
     // MARK: Going on where one stopped, the speed and the stycken (A172, D276, Kelly Ke98 §5–§7)
@@ -1296,6 +1333,7 @@ final class RepetitionModel {
     func end() {
         session.stop()
         showsPlayer = false
+        updatePracticeWidget() // A170
         practiceSummary = PracticeSummary(session.lastRun, origin: missedRun, inStore: { [store] in store.drill($0) != nil })
         missedRun = nil
     }
@@ -1345,6 +1383,12 @@ final class RepetitionModel {
     }
 
     func handle(_ url: URL) -> Bool {
+        // A170: the widget "Fortsätt öva". The quiz's own screen (Fortsätt is there), or Start with Säg i AirPods.
+        if let id = PracticeWidgetSnapshot.drillID(in: url) {
+            if store.drill(id) != nil { openDrill = id } // a quiz deleted since then: the app opens on Start
+            return true
+        }
+        if PracticeWidgetSnapshot.isSayLink(url) { return true } // Start is where the field is
         if shop?.handle(url) == true { return true } // A141 (K98): an invitation, `earmind://invite/<code>`
         guard let code = DrillShareClient.code(in: url) else { return false }
         open(code: code)
@@ -1559,5 +1603,53 @@ struct PracticeSummary: Identifiable, Equatable, Sendable {
         heard = run.heard
         laps = run.laps
         missed = asked.map { run.drill.items[$0].question }
+    }
+}
+
+// MARK: The widget "Fortsätt öva" (A170)
+
+extension RepetitionModel {
+    /// What one was doing last: the quiz or text played last (its saved place), or the latest said text, whichever
+    /// is newest; without any of them the newest quiz, not started. Nil when there is nothing at all.
+    nonisolated static func practiceSnapshot(exams: [Drill], said: Drill?, progress: RepetitionProgress?,
+                                             reading: (UUID) -> ReadingProgress?, now: Date) -> PracticeWidgetSnapshot? {
+        var best: (date: Date, snapshot: PracticeWidgetSnapshot)?
+        func consider(_ date: Date, _ snapshot: PracticeWidgetSnapshot) {
+            if best == nil || date > best!.date { best = (date, snapshot) }
+        }
+        if let progress, let drill = exams.first(where: { $0.id == progress.drillID }), !drill.isText, !drill.items.isEmpty {
+            let place = min(max(progress.index, 0), drill.items.count - 1) + 1
+            consider(progress.savedAt, PracticeWidgetSnapshot(what: .quiz, title: drill.title, place: place, total: drill.items.count,
+                                                              drillID: drill.id, updatedAt: now))
+        }
+        for drill in exams where drill.isText {
+            guard let read = reading(drill.id), drill.sentenceCount > 0 else { continue }
+            let place = min(max(read.sentence, 0), drill.sentenceCount - 1) + 1
+            consider(read.savedAt, PracticeWidgetSnapshot(what: .text, title: drill.title, place: place, total: drill.sentenceCount,
+                                                          drillID: drill.id, updatedAt: now))
+        }
+        if let said {
+            consider(said.createdAt, PracticeWidgetSnapshot(what: .said, title: "", place: nil, total: nil, drillID: nil, updatedAt: now))
+        }
+        if let best { return best.snapshot }
+        guard let newest = exams.first else { return nil }
+        return PracticeWidgetSnapshot(what: newest.isText ? .text : .quiz, title: newest.title, place: nil, total: nil,
+                                      drillID: newest.id, updatedAt: now)
+    }
+
+    /// Writes the snapshot for the widget, and reloads it only when what it shows has changed.
+    func updatePracticeWidget(now: Date = Date(), into shared: UserDefaults? = UserDefaults(suiteName: ExamWidgetSnapshot.appGroup)) {
+        let exams = store.drills.filter { !$0.isSaid } // the store's order: the newest first
+        let snapshot = Self.practiceSnapshot(exams: exams, said: recentSaid.first, progress: session.lastProgress,
+                                             reading: { [session] in session.readingProgress($0) }, now: now)
+        let old = PracticeWidgetSnapshot.load(shared)
+        if let snapshot {
+            guard !snapshot.sameContent(as: old) else { return }
+            snapshot.save(shared)
+        } else {
+            guard old != nil else { return }
+            PracticeWidgetSnapshot.clear(shared)
+        }
+        WidgetCenter.shared.reloadTimelines(ofKind: PracticeWidgetSnapshot.kind)
     }
 }

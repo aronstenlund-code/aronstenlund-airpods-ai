@@ -29,7 +29,7 @@
     "messages": [
       {
         "role": "user",
-        "content": "<material>\n[1] The Water Cycle\n[2] Water moves between the oceans, the air and the land in a cycle.\n[3] The sun heats the oceans and water evaporates into the air as water vapour.\n[4] As the vapour rises it cools and condenses into tiny droplets that form clouds.\n[5] When the droplets join and become heavy they fall as precipitation: rain, snow or hail.\n</material>\n<questions>[{\"i\":0,\"q\":\"How does water move between the oceans, the air and the land?\"},{\"i\":1,\"q\":\"What makes water from the oceans evaporate into the air?\"},{\"i\":2,\"q\":\"How do clouds form from water vapour?\"}]</questions>"
+        "content": "<material>\n[1] The Water Cycle\n[2] Water moves between the oceans, the air and the land in a cycle.\n[3] The sun heats the oceans and water evaporates into the air as water vapour.\n[4] As the vapour rises it cools and condenses into tiny droplets that form clouds.\n[5] When the droplets join and become heavy they fall as precipitation: rain, snow or hail.\n</material>\n<questions>[{\"i\":0,\"q\":\"How does water move between the oceans, the air and the land?\"},{\"i\":1,\"q\":\"What makes water from the oceans evaporate into the air?\"},{\"i\":2,\"q\":\"Why do the droplets in clouds fall as precipitation?\"}]</questions>"
       }
     ],
     "output_config": {

@@ -84,9 +84,17 @@ enum ReadingSections {
 }
 
 extension ReadingSections {
-    /// The stycken of a saved text, the same for the list, the presses, the Lock Screen and "Fortsätt".
+    /// The stycken of a saved text, the same for the list, the presses, the Lock Screen and "Fortsätt" (D278).
+    /// A said text's are its notes' parts (A171, `Drill.noteParts`: a blank line or a heading begins one, a list
+    /// stays together), also for a text of one part and for texts from before. A text read from the server has
+    /// heading parts of its own.
     static func of(_ drill: Drill) -> [ReadingSection] {
-        make(drill.readingParts)
+        let parts = drill.readingParts
+        if drill.said == true {
+            let notes = drill.noteParts
+            if let given = make(parts, starts: notes.map(\.lines.lowerBound), titles: notes.map(\.title)) { return given }
+        }
+        return make(parts)
     }
 }
 
