@@ -1,0 +1,343 @@
+import AVFoundation
+import SwiftUI
+import UIKit
+
+// A171 (D276, Kelly Ke98 `docs/design/anteckningar.md`): notes into Säg i AirPods. Two views: the sheet "Kolla
+// texten" after a photo (the text the phone read, to correct before listening), and the list "Stycken" under the
+// card (jump to a part, compress it or take it away). No new mode and no new colours; the system's own parts (D160).
+
+/// The pages that were just photographed, for the sheet.
+struct NoteCheck: Identifiable {
+    let id = UUID()
+    var pages: [Data]
+}
+
+/// "Kolla texten": the text of the photographed pages, read on the phone, in an ordinary field that can be
+/// corrected. What the phone was unsure of is underlined with dots. Klar puts the text in the Säg field; Fota en
+/// sida till adds a page after what is there. The photos are gone when their text has been read.
+struct CheckTextSheet: View {
+    let reader: any NoteReading
+    /// Klar: the text, as corrected.
+    let onDone: (String) -> Void
+    @State private var waiting: [Data]
+    @State private var scan = ScannedText.none
+    @State private var text = ""
+    @State private var pages = 0
+    @State private var isReading = true
+    @State private var isTaking = false
+    @State private var cameraNote: String?
+    @Environment(\.dismiss) private var dismiss
+
+    init(pages: [Data], reader: any NoteReading, onDone: @escaping (String) -> Void) {
+        self.reader = reader
+        self.onDone = onDone
+        _waiting = State(initialValue: pages)
+    }
+
+    #if DEBUG
+    /// The pictures: the sheet with a page already read.
+    init(staged: ScannedText, pages: Int) {
+        reader = VisionNoteReader()
+        onDone = { _ in }
+        _waiting = State(initialValue: [])
+        _scan = State(initialValue: staged)
+        _text = State(initialValue: staged.text)
+        _pages = State(initialValue: pages)
+        _isReading = State(initialValue: false)
+    }
+    #endif
+
+    private var found: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if isReading, !found {
+                    VStack(spacing: 12) {
+                        ProgressView()
+                        Text(verbatim: NoteText.reading).foregroundStyle(LumenColor.secondaryText)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .accessibilityElement(children: .combine)
+                } else if !found {
+                    ContentUnavailableView {
+                        Label(NoteText.nothingFound, systemImage: "text.viewfinder")
+                    } actions: {
+                        Button(NoteText.again) { takeAnother() }
+                            .buttonStyle(.borderedProminent)
+                            .accessibilityIdentifier("noteCheck.again")
+                    }
+                } else {
+                    checked
+                }
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle(NoteText.checkTitle)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Avbryt")) { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(String(localized: "Klar")) {
+                        onDone(text.trimmingCharacters(in: .whitespacesAndNewlines))
+                        dismiss()
+                    }
+                    .disabled(!found || isReading)
+                    .accessibilityIdentifier("noteCheck.done")
+                }
+            }
+        }
+        .sheet(isPresented: $isTaking) {
+            NoteCamera { taken in
+                isTaking = false
+                waiting = taken
+            } onCancel: {
+                isTaking = false
+            }
+            .ignoresSafeArea()
+        }
+        .task(id: waiting) { await read() }
+        .interactiveDismissDisabled(found) // a pull does not throw a corrected text away
+        .accessibilityIdentifier("noteCheck.sheet")
+    }
+
+    private var checked: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: NoteText.readOnPhone)
+                if !scan.uncertain.isEmpty { Text(verbatim: NoteText.uncertainHint) }
+            }
+            .font(.footnote)
+            .foregroundStyle(LumenColor.secondaryText)
+            .padding(.horizontal, 20)
+            CheckedTextView(text: $text, scan: scan)
+                .padding(.horizontal, 12)
+                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .padding(.horizontal, 16)
+                .accessibilityLabel(NoteText.checkTitle)
+                .accessibilityIdentifier("noteCheck.text")
+            if let cameraNote {
+                Text(verbatim: cameraNote).font(.footnote).padding(.horizontal, 20)
+            }
+            HStack(spacing: 12) {
+                Button { takeAnother() } label: {
+                    HStack(spacing: 6) {
+                        if isReading { ProgressView().controlSize(.small).accessibilityHidden(true) }
+                        Label(NoteText.another, systemImage: "camera")
+                    }
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .tint(.accentColor)
+                .disabled(isReading)
+                .accessibilityIdentifier("noteCheck.another")
+                Spacer(minLength: 8)
+                Text(verbatim: NoteText.pages(pages))
+                    .font(.footnote)
+                    .foregroundStyle(LumenColor.secondaryText)
+                    .monospacedDigit()
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
+        }
+        .padding(.top, 8)
+    }
+
+    /// As in the card (Ke50 §2): after a no to the camera the sheet says what to do instead of a black camera.
+    private func takeAnother() {
+        if let line = NoteCamera.blockedLine() {
+            cameraNote = line
+        } else {
+            cameraNote = nil
+            isTaking = true
+        }
+    }
+
+    /// Reads the pages that wait, one after the other, and puts their text after what is there. A corrected text
+    /// keeps its corrections; its marks stay only while it is untouched.
+    private func read() async {
+        let pagesToRead = waiting
+        guard !pagesToRead.isEmpty else {
+            if pages == 0, scan.isEmpty { isReading = false }
+            return
+        }
+        isReading = true
+        var texts: [ScannedText] = [text == scan.text ? scan : ScannedText(text: text, uncertain: [])]
+        var readPages = 0
+        for page in pagesToRead {
+            let one = NoteScan.text(from: await reader.lines(of: page))
+            if NoteScan.found(one) {
+                texts.append(one)
+                readPages += 1
+            }
+        }
+        let all = NoteScan.joined(texts)
+        scan = all
+        text = all.text
+        pages += readPages
+        waiting = []
+        isReading = false
+        AccessibilityNotification.Announcement(all.isEmpty ? NoteText.nothingFound : NoteText.checkTitle).post()
+    }
+}
+
+/// The camera for notes: the system's document camera (several pages in a row) where it exists, else one photo.
+/// Each page is drawn upright as a JPEG that only lives until its text has been read.
+struct NoteCamera: View {
+    let onPages: ([Data]) -> Void
+    let onCancel: () -> Void
+
+    var body: some View {
+        if PageScanner.isAvailable {
+            PageScanner { images in onPages(images.compactMap { ExamMaterials.jpeg($0) }) } onCancel: { onCancel() }
+        } else {
+            PagePhotoPicker { image in onPages([ExamMaterials.jpeg(image)].compactMap { $0 }) } onCancel: { onCancel() }
+        }
+    }
+
+    /// Why the camera cannot be opened (the user said no to it); nil when it can.
+    static func blockedLine() -> String? {
+        let status = AVCaptureDevice.authorizationStatus(for: .video)
+        guard status == .denied || status == .restricted else { return nil }
+        return String(localized: "EarMind får inte använda kameran. Tillåt den i Inställningar, eller välj bilder ur bildbiblioteket.")
+    }
+}
+
+/// An ordinary text view (the system's body text, not the card's monospaced) that shows the unsure stretches with a
+/// dotted underline. Typing is never underlined; a stretch that is corrected loses its dots as it is rewritten.
+struct CheckedTextView: UIViewRepresentable {
+    @Binding var text: String
+    let scan: ScannedText
+
+    func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
+
+    func makeUIView(context: Context) -> UITextView {
+        let view = UITextView()
+        view.delegate = context.coordinator
+        view.backgroundColor = .clear
+        view.adjustsFontForContentSizeCategory = true
+        view.textContainerInset = UIEdgeInsets(top: 12, left: 0, bottom: 12, right: 0)
+        view.alwaysBounceVertical = true
+        view.keyboardDismissMode = .interactive
+        view.typingAttributes = Self.plain
+        return view
+    }
+
+    func updateUIView(_ view: UITextView, context: Context) {
+        guard context.coordinator.shown != scan else { return } // only a newly read page replaces what is there
+        context.coordinator.shown = scan
+        view.attributedText = Self.attributed(scan)
+        view.typingAttributes = Self.plain
+    }
+
+    static var plain: [NSAttributedString.Key: Any] {
+        [.font: UIFont.preferredFont(forTextStyle: .body), .foregroundColor: UIColor.label]
+    }
+
+    static func attributed(_ scan: ScannedText) -> NSAttributedString {
+        let out = NSMutableAttributedString(string: scan.text, attributes: plain)
+        let length = out.length
+        for range in scan.uncertain where range.location >= 0 && range.location + range.length <= length {
+            out.addAttributes([.underlineStyle: NSUnderlineStyle.single.union(.patternDot).rawValue,
+                               .underlineColor: UIColor.secondaryLabel], range: range)
+        }
+        return out
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UITextViewDelegate {
+        let text: Binding<String>
+        var shown: ScannedText?
+
+        init(text: Binding<String>) { self.text = text }
+
+        func textViewDidChange(_ textView: UITextView) { text.wrappedValue = textView.text }
+
+        func textViewDidChangeSelection(_ textView: UITextView) { textView.typingAttributes = CheckedTextView.plain }
+    }
+}
+
+/// "Stycken · 6": the text's parts as rows in one card under the Säg card. A tap plays from that part; a long press
+/// gives Komprimera stycket and Ta bort stycket; Komprimera allt stands at the top. The part that is being read is
+/// marked with the accent colour.
+struct NotePartsList: View {
+    let parts: [NotePart]
+    var tempo: Double = 1
+    /// The part being read now (from 0), if this text plays.
+    var current: Int?
+    /// Compress is on offer (there is something that can shorten).
+    var canCompress = false
+    /// Something is being compressed or started: the rows wait.
+    var isBusy = false
+    let onPlay: (NotePart) -> Void
+    var onCompress: (NotePart) -> Void = { _ in }
+    var onDelete: (NotePart) -> Void = { _ in }
+    var onCompressAll: () -> Void = {}
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(verbatim: NoteText.heading(parts.count))
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(LumenColor.secondaryText)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 8)
+                if canCompress {
+                    Button(NoteText.compressAll, action: onCompressAll)
+                        .font(.footnote)
+                        .disabled(isBusy)
+                        .accessibilityIdentifier("notes.compressAll")
+                }
+            }
+            .padding(.horizontal, 4)
+            VStack(spacing: 0) {
+                ForEach(parts) { part in
+                    if part.id > 0 { Divider().padding(.leading, 16) }
+                    row(part)
+                }
+            }
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+
+    private func row(_ part: NotePart) -> some View {
+        let isCurrent = current == part.id
+        let about = NoteText.about(NoteParts.seconds(chars: part.chars, tempo: tempo))
+        let line = part.preview.isEmpty ? about : "\(part.preview) · \(about)"
+        return Button { onPlay(part) } label: {
+            HStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: part.title)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(isCurrent ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.primary))
+                        .lineLimit(1)
+                    Text(verbatim: line)
+                        .font(.footnote)
+                        .foregroundStyle(LumenColor.secondaryText)
+                        .lineLimit(1)
+                        .monospacedDigit()
+                }
+                Spacer(minLength: 0)
+                Image(systemName: isCurrent ? "waveform" : "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(isCurrent ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(.tertiaryLabel)))
+                    .accessibilityHidden(true)
+            }
+            .padding(.vertical, 10)
+            .padding(.horizontal, 16)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressFeedback)
+        .disabled(isBusy)
+        .accessibilityLabel(Text(verbatim: "\(NoteText.place(part.id + 1, of: parts.count)). \(part.title). \(about)"))
+        .accessibilityHint(NoteText.playFromHere)
+        .accessibilityAddTraits(isCurrent ? .isSelected : [])
+        .accessibilityIdentifier("notes.part")
+        .contextMenu {
+            if canCompress, SayCompression.offers(part.text) {
+                Button(NoteText.compressPart, systemImage: "arrow.down.right.and.arrow.up.left") { onCompress(part) }
+            }
+            Button(NoteText.deletePart, systemImage: "trash", role: .destructive) { onDelete(part) }
+        }
+    }
+}

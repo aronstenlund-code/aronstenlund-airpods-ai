@@ -174,19 +174,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Fråga %@ av %lld": {
+    "Fråga %lld av %lld": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Question %@ of %lld"
+            "value": "Question %lld of %lld"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fråga %@ av %lld"
+            "value": "Fråga %lld av %lld"
           }
         }
       },
@@ -358,19 +358,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Mening %@ av %lld": {
+    "Mening %lld av %lld": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sentence %@ of %lld"
+            "value": "Sentence %lld of %lld"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mening %@ av %lld"
+            "value": "Mening %lld av %lld"
           }
         }
       },
