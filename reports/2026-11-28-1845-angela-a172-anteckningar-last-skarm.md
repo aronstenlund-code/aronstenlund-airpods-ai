@@ -1,0 +1,103 @@
+# A172 – Lyssna på anteckningar med låst skärm (D276)
+
+Angela Schrute (moln, Fable 5.2), 2026-11-28. Uppdrag: Deangelo 18:04 och A172 i kön: uppspelningen i Säg i AirPods ska fungera hela vägen med låst skärm och i bakgrunden; AirPods-tryck och låsskärmens knappar för paus/spela och nästa/förra stycke; Now Playing med styckets rubrik och tid kvar; samtal och avbrott; fortsätt där man slutade, också efter att appen stängts; hastighet och upprepa per stycke. Kellys underlag: `docs/design/anteckningar.md` §5–§7 (Ke98). Vyerna gör Angela Fable (A171).
+
+## Kort
+
+Allt nedan är byggt i kärnan och prövat med låtsasspelare i CI. **Inget är provat på telefon, och låst skärm går bara att prova där (D209).**
+
+- **Stycken.** Texten räknas i stycken, samma uträkning för listan, trycken och låsskärmen. En rubrik hör till stycket efter den; ett stycke utan rubrik heter efter sina första ord.
+- **Tryck och knappar** i Säg i AirPods, som i en musikspelare:
+  - 1 tryck = paus/spela.
+  - 2 tryck = nästa stycke.
+  - 3 tryck = förra stycket: inom styckets första 3 sekunder stycket före, annars början av samma stycke.
+  - Låsskärmens ⏮ ⏯ ⏭ gör samma sak.
+  - Förut stegade 2 och 3 tryck en mening i taget.
+- **Play pausar aldrig, Pause spelar aldrig.** Förut var Play, Pause och växla samma tryck, så låsskärmens Pause kunde starta en pausad text. Det händer till exempel när iOS själv skickar Pause för att en AirPod tas ur örat.
+- **Låsskärmen:**
+  - Titeln är styckets rubrik eller första ord.
+  - Under den står "EarMind · Stycke 2 av 6".
+  - Albumet är anteckningarnas namn.
+  - Tiden är styckets egen, förfluten och längd, och klockan går i den valda hastigheten.
+  - Bilden är appens märke.
+- **Avbrott:**
+  - Ett samtal eller Siri pausar.
+  - Texten fortsätter av sig själv bara när iOS säger det. Annars väntar den på ett tryck, och trycket ber först om ljudet igen. Förut gjordes det bara när iOS sa till.
+  - AirPods ur pausar; AirPods i igen startar inget av sig självt.
+  - Om iOS startar om sina ljudtjänster pausar texten och behåller platsen.
+- **Fortsätt där man slutade:**
+  - Platsen sparas vid varje mening och finns kvar när appen har stängts.
+  - En sparad text började förut alltid om från början. Nu finns "Fortsätt vid stycke 3" (`resumePoint`, `sayOn`) och "den senast lyssnade texten" (`lastResumable`).
+- **Hastighet:** en ny hastighet hörs direkt i det som spelas. Förut gällde den först i nästa stycke.
+- **Upprepa stycket:** ett stycke läses om tills man stänger av det eller väljer ett annat.
+- **Låst direkt efter Spela:** medan servern tillfrågas om ljudet håller appen ljudsessionen igång med tystnad (högst 60 s), så att iOS inte lägger appen i vila före första ljudet.
+
+## Vad som fanns och höll
+
+- Ljudsessionen `.playback`, bakgrundsläget `audio`, och tystnaden som spelas under väntan på ljud (D148).
+- Varvet "Spela i 10 min".
+- Paus vid samtal.
+- Sparad mening per text.
+
+## Teknik
+
+- `Lumen/Core/Repetition/ReadingPlayer.swift`:
+  - `ReadingSection`, `ReadingSections.make/title`.
+  - `sections`, `sectionIndex`, `currentSection`, `sectionTime`.
+  - `stepsBySection` (på för Säg i AirPods, av för läsläget) och `previousWindow` 3 s.
+  - `jump(toSection:)`, `setRepeat(section:)`, `repeatingSection`.
+  - `tempo` med `didSet`, så att hastigheten hörs direkt.
+  - `systemLostSound()`.
+- `Lumen/Core/Repetition/RepetitionSession.swift`:
+  - `remote(_:)`: Play/Pause efter vad de är, bara för texter. Prov tar varje kommando som ett tryck som förut (D142).
+  - `reactivations`: ljudsessionen begärs igen vid tryck efter iOS paus.
+  - `mediaServicesReset()`.
+  - `NowPlaying` och `sayingNowPlaying(_:notes:)`; bilden görs utanför huvudtråden.
+  - `read(fromSection:)`, `setTempo`, `setRepeat(section:)`.
+  - `ResumePoint`, `resumePoint(for:)`, `lastResumable(among:)`.
+  - `holdWhileStarting()`/`releaseHold()`.
+- `Lumen/Core/Repetition/RepetitionInput.swift`: `AirPodsRepetitionInput.onCommand`.
+- `Lumen/Core/Repetition/RepetitionModel.swift`:
+  - `sayAgain(..., at:)`, `sayOn`, `resumePoint`, `lastResumable`, `setTempo`.
+  - Hållet medan servern tillfrågas.
+- Texter: "EarMind · Stycke N av M" / "EarMind · Part N of M". Låsskärmens gamla rader ("EarMind · Säg i AirPods", "· varv N") används inte längre.
+- Gränssnittet är skickat till Angela Fable (A171). Inga vyer är ändrade.
+
+## Testresultat
+
+BYGGRAD
+
+- `LumenTests/A172Tests.swift` (`A172Tests` 20 tester, `A172StartTests` 4):
+  - Stycken och titlar.
+  - 2 och 3 tryck, också pausad och i styckets andra fil.
+  - Läsläget stegar fortfarande per mening.
+  - Tryck på ett stycke.
+  - Ett stycke utan ljud väntas in.
+  - Upprepa stycket, på och av.
+  - Hastigheten direkt.
+  - Låsskärmens fält och tid.
+  - Låsskärmens knappar genom `RemoteCommandHub`.
+  - Samtal med och utan `shouldResume`, min egen paus, AirPods ur och i.
+  - Platsen efter att appen stängts (ny session, samma UserDefaults), mitt i ett stycke, läst till slutet, och den senaste av två.
+  - Hållet före första ljudet.
+  - Omstart av ljudtjänsterna.
+  - Modellens Fortsätt och hastighet.
+- **Röda först** (`angela/a172-test-rod`, bara befintligt API, mot main): 2 tryck = nästa stycke, hastigheten direkt, Play som inte pausar.
+- Ändrat test: `A122LockedPhoneTests.theLockScreenSaysSagIAirPods` är borttaget; låsskärmens ord är Ke98:s nu.
+
+## Inte gjort, och risker
+
+- **Låst skärm är inte provad på telefon (D209).** Koden gör det iOS kräver, men bara telefonen visar att det håller i 10–60 minuter.
+- **Stycket byts av en avkänning var 40:e millisekund** (`FileRepetitionPlayer`), inte av systemets egen "klar"-signal. Det har fungerat hittills och är inte ändrat. Om texten stannar mellan två stycken med låst skärm på Arons telefon är det första stället att titta på.
+- **Nedladdningen av nästa stycke stannar medan appen vilar** (pausad och låst länge). Den fortsätter när man trycker spela; då väntar spelaren in ljudet.
+- **Under 0,70 i hastighet** läser rösten i 0,70 utan extra tystnad i texter (prov får tystnaden). Inte ändrat.
+- **Tiden inom meningen sparas inte.** Fortsätt börjar från styckets början, som Kelly ville, och varvets tid kvar sparas inte.
+- **Säg i AirPods har inga rubriker i dag:** varje rad är ett stycke och heter efter sina första ord. Rubriker följer med när A171 märker dem.
+
+## Arons prov på telefon (när A171:s vyer finns)
+
+1. Klistra in anteckningar med flera stycken, tryck Spela och lås telefonen direkt.
+2. Lyssna i minst 10 minuter med låst skärm.
+3. Tryck 2 och 3 gånger på AirPods, och prova låsskärmens knappar.
+4. Ring telefonen mitt i och lägg på.
+5. Stäng appen helt och öppna den igen: "Fortsätt" ska börja i rätt stycke.
