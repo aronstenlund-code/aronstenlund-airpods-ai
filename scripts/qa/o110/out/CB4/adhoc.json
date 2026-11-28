@@ -16,12 +16,12 @@
       },
       "anthropic_request": {
         "model": "claude-haiku-5-5",
-        "max_tokens": 264,
+        "max_tokens": 295,
         "stream": true,
         "system": [
           {
             "type": "text",
-            "text": "You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). No comment before or after it.",
+            "text": "You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). Already short notes (a few words a line, lists, headings) keep about as long: only turn them into plain sentences, never pad them. Mend obvious reading errors from a photo (1 for l, rn for m, a word broken by a hyphen or a space) without changing a fact. Keep formulas, units and symbols as written (a program reads them aloud). No comment before or after it.",
             "cache_control": {
               "type": "ephemeral"
             }
@@ -54,16 +54,17 @@
           "endpoint": "exam-compress",
           "provider": "anthropic",
           "model": "claude-haiku-5-5",
-          "input_tokens": 204,
-          "output_tokens": 66,
+          "input_tokens": 286,
+          "output_tokens": 71,
           "total_ms": 7,
-          "est_cost_usd": 0.000053400000000000004,
+          "est_cost_usd": 0.0000641,
           "status": "ok"
         }
       ],
       "credits": [],
       "json": {
-        "text": "In ecosystems, producers such as plants use photosynthesis, consumers are herbivores, carnivores and omnivores, and decomposers are fungi and bacteria. Energy flows from the sun to producers to consumers, with about 10 % per level."
+        "text": "In an ecosystem, producers are plants that carry out photosynthesis. Consumers are herbivores, carnivores and omnivores. Decomposers are fungi and bacteria. Energy flows from the sun to producers to consumers, with about 10 % passed on per level.",
+        "shorter": false
       }
     }
   ],

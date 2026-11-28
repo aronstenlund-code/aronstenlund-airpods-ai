@@ -16,12 +16,12 @@
    },
    "anthropic_request": {
     "model": "claude-haiku-5-5",
-    "max_tokens": 262,
+    "max_tokens": 293,
     "stream": true,
     "system": [
      {
       "type": "text",
-      "text": "You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). No comment before or after it.",
+      "text": "You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). Already short notes (a few words a line, lists, headings) keep about as long: only turn them into plain sentences, never pad them. Mend obvious reading errors from a photo (1 for l, rn for m, a word broken by a hyphen or a space) without changing a fact. Keep formulas, units and symbols as written (a program reads them aloud). No comment before or after it.",
       "cache_control": {
        "type": "ephemeral"
       }
@@ -54,16 +54,17 @@
      "endpoint": "exam-compress",
      "provider": "anthropic",
      "model": "claude-haiku-5-5",
-     "input_tokens": 203,
-     "output_tokens": 64,
+     "input_tokens": 285,
+     "output_tokens": 68,
      "total_ms": 6,
-     "est_cost_usd": 5.23e-05,
+     "est_cost_usd": 6.25e-05,
      "status": "ok"
     }
    ],
    "credits": [],
    "json": {
-    "text": "Första världskriget pågick 1914–1918 och började med skotten i Sarajevo den 28 juni 1914. Trippelalliansen stod mot Trippelententen och på västfronten blev det skyttegravskrig. USA gick in 1917 och Versaillesfreden kom 1919."
+    "text": "Första världskriget pågick 1914–1918. Det började med skotten i Sarajevo den 28 juni 1914. Allianserna var Trippelalliansen mot Trippelententen. På västfronten fördes skyttegravskrig. USA gick in i kriget 1917. Versaillesfreden kom 1919.",
+    "shorter": false
    }
   }
  ],
