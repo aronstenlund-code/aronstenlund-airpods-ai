@@ -5,7 +5,7 @@
 **Regler:** inga riktiga modellanrop, 0 ElevenLabs.
 **Svit:** 988/988 med `deno task test`.
 **Oscars regressionssvit (334 fall):** körd efter varje rättning. Varje ändrat fall är granskat för sig, och baslinjen är uppdaterad bara för avsiktliga ändringar.
-**Driftsatt:** deploy 403–406 är gröna; 407 (Komprimera) kördes när rapporten skrevs.
+**Driftsatt:** deploy 403–407 är gröna.
 
 ## (1) `/tts` läser aldrig samma sak två gånger hos ElevenLabs (verifierat i test med låtsas-ElevenLabs)
 
@@ -33,7 +33,7 @@
 
 **Säg i AirPods sparar redan ljudet:** anteckningar som sparas som textprov (`/drill save`, `kind: text`) har sedan K70/D144 en fil per stycke med hash-namn. Krediter dras bara för nya filer (D213). Hit hör både vanliga prov och textprov.
 
-## (2) Stycken på servern som i appen (verifierat i test, live-kontroll körd)
+## (2) Stycken på servern som i appen (verifierat i test och **verifierat live 9/9**, Actions 46170621104)
 
 `drill/notes.ts` och `POST /drill {"action":"split_text","text"}` ger `{parts, chars, truncated, rules: 1}`:
 - ingen modell, inga krediter, inget sparas;
