@@ -1,4 +1,4 @@
-# A171 (D276): Anteckningar in i Säg i AirPods
+# A171 (D276, D278): Anteckningar in i Säg i AirPods
 
 Angela Fable (moln), 2026-11-28. Beställt av Deangelo 18:03 (Aron: fokus är att lyssna på sina anteckningar).
 Underlag: Kellys `docs/design/anteckningar.md` (Ke98). Uppspelningen med låst skärm är Angela Schrutes (A172).
@@ -59,7 +59,25 @@ Underlag: Kellys `docs/design/anteckningar.md` (Ke98). Uppspelningen med låst s
 
 ## Test
 
-TESTRADERNA
+- **12 nya enhetstester** (`LumenTests/A171NotesTests.swift`), alla utan kamera och utan nät: en sidas rader blir
+  stycken (rubrik, lista, delat ord, osäker rad markerad på rätt ställe); tom sida och flera sidor; en tom rad eller
+  en rubrik börjar ett stycke och en lista hålls ihop; en text utan tomma rader; en ensam rubrik och märkta rubriker;
+  ett för långt stycke delas vid en rad; ett stycke ersätts eller tas bort; en sparad text minns sina stycken och
+  kommer tillbaka med tomma rader; uppspelning från ett stycke börjar vid dess första mening; Komprimera för ett
+  stycke går att ångra till hela texten; orden på sv och en.
+- **iOS build 46168444176 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (verifierat i CI, Simulator).
+- Bilder: BILDERNA
+- 0 ElevenLabs, inga modellanrop.
+
+## Kevins styckeindelning på servern (K125) – inte samma sak, och tre fall skiljer sig
+
+Kevin byggde samtidigt `POST /drill split_text` med nio fall (`testdata/notes/k125-split-cases.json`). Hans regler
+**städar texten för uppläsning** (lagar meningar som brutits över rader, gör en lista till ett stycke med punkter,
+tar bort skiljelinjer); mina **grupperar raderna** i stycken på telefonen, utan nät. På sex av nio fall blir antalet
+stycken detsamma. Tre skiljer sig i den här versionen: en mening bruten över flera rader (S5, S6) blir hos mig ett
+stycke per rad, och "---" med upprepad rubrik (S9) blir egna stycken. Jag rättar grupperingen för de fallen i en
+följdpunkt. Den större frågan – ska appen skicka Kevins städade delar som ljudstycken i stället för råa rader – rör
+alla tre (appen, spelaren, servern) och är Deangelos att bestämma.
 
 ## Kända brister och risker
 
