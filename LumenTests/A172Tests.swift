@@ -430,3 +430,44 @@ import Testing
         model.end()
     }
 }
+
+/// A172 ↔ A171: the stycken may come from the notes' own split (where each begins, and its title).
+@MainActor
+@Suite struct A172GivenSectionsTests {
+    @Test func styckenFromTheirBeginningsAndTitles() throws {
+        let parts = A172Notes.drill.readingParts // 5 parts: 1, 2, 1, 1, 1 sentences
+        let sections = try #require(ReadingSections.make(parts, starts: [0, 2], titles: ["Fotosyntes", "Resten"]))
+        #expect(sections.map(\.parts) == [0...1, 2...4])
+        #expect(sections.map(\.firstSentence) == [0, 3])
+        #expect(sections.map(\.sentenceCount) == [3, 3])
+        #expect(sections.map(\.title) == ["Fotosyntes", "Resten"])
+        let untitled = try #require(ReadingSections.make(parts, starts: [0, 2]))
+        #expect(untitled.map(\.title) == ["Fotosyntes", "Cellandningen bryter ner sockret och…"], "the first words without a title")
+    }
+
+    @Test func beginningsThatDoNotFitAreRefused() {
+        let parts = A172Notes.drill.readingParts
+        #expect(ReadingSections.make(parts, starts: []) == nil)
+        #expect(ReadingSections.make(parts, starts: [1, 2]) == nil, "the first stycke begins at the first part")
+        #expect(ReadingSections.make(parts, starts: [0, 2, 2]) == nil)
+        #expect(ReadingSections.make(parts, starts: [0, 9]) == nil)
+        #expect(ReadingSections.make([], starts: [0]) == nil)
+    }
+
+    @Test func thePlayerStepsByTheGivenStycken() {
+        let source = A78RepetitionTests.MockSource()
+        let parts = A172Notes.drill.readingParts
+        let player = ReadingPlayer(parts: parts, audio: { A172Notes.audio($0) }, source: source,
+                                   timer: A78RepetitionTests.MockTimer(),
+                                   sections: ReadingSections.make(parts, starts: [0, 2], titles: ["A", "B"]))
+        player.stepsBySection = true
+        player.start()
+        #expect(player.sections.count == 2 && player.currentSection?.title == "A")
+        player.handle(.short)
+        #expect(player.sectionIndex == 1 && source.last.url.lastPathComponent == "n2.mp3")
+        source.last.finish()
+        #expect(player.sectionIndex == 1 && source.last.url.lastPathComponent == "n3.mp3", "the stycke's next line")
+        player.handle(.short)
+        #expect(player.isAtEnd)
+    }
+}

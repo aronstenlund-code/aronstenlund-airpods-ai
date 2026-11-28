@@ -72,7 +72,8 @@ final class RepetitionSession {
         let parts = drill.readingParts
         guard parts.contains(where: { !$0.sentences.isEmpty }) else { return }
         if activatesAudioSession { activatePlayback() }
-        let reader = ReadingPlayer(parts: parts, audio: audio, source: makeSource(), timer: makeTimer(), startAt: sentence)
+        let reader = ReadingPlayer(parts: parts, audio: audio, source: makeSource(), timer: makeTimer(), startAt: sentence,
+                                  sections: ReadingSections.of(drill))
         reader.tempo = tempo
         reader.inPace = saying?.inPace ?? false
         // A172 (D276, Kelly Ke98 §5): one's notes in "Säg i AirPods" are stepped by stycke, as music by track.
@@ -307,7 +308,7 @@ final class RepetitionSession {
 
     func resumePoint(for drill: Drill) -> ResumePoint? {
         guard let saved = ReadingProgress.load(drill.id, defaults), saved.sentence > 0, saved.sentence < drill.sentenceCount else { return nil }
-        let sections = ReadingSections.make(drill.readingParts)
+        let sections = ReadingSections.of(drill)
         guard let index = sections.lastIndex(where: { $0.firstSentence <= saved.sentence }), index > 0 else { return nil }
         return ResumePoint(section: index, sectionCount: sections.count, sentence: sections[index].firstSentence, savedAt: saved.savedAt)
     }

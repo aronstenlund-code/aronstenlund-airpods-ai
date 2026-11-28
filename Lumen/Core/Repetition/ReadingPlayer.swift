@@ -24,6 +24,27 @@ struct ReadingSection: Equatable, Sendable {
 enum ReadingSections {
     static let titleLimit = 40
 
+    /// The stycken of a text whose beginnings are known (A171: `Drill.noteStarts`, the part each stycke begins at,
+    /// and its title from the notes' own split). Nil when the beginnings do not fit the parts.
+    static func make(_ parts: [ReadingParagraph], starts: [Int], titles: [String]? = nil) -> [ReadingSection]? {
+        guard !parts.isEmpty, starts.first == 0, zip(starts, starts.dropFirst()).allSatisfy({ $0 < $1 }),
+              let last = starts.last, last < parts.count else { return nil }
+        var sections: [ReadingSection] = []
+        var sentence = 0
+        for (index, start) in starts.enumerated() {
+            let end = index + 1 < starts.count ? starts[index + 1] : parts.count
+            let group = parts[start..<end]
+            let count = group.reduce(0) { $0 + $1.sentences.count }
+            defer { sentence += count }
+            guard count > 0 else { continue }
+            let named = titles.flatMap { $0.indices.contains(index) && !$0[index].isEmpty ? $0[index] : nil }
+            let first = group.first { !$0.sentences.isEmpty }?.sentences.joined(separator: " ") ?? ""
+            sections.append(ReadingSection(parts: start...(end - 1), firstSentence: sentence, sentenceCount: count,
+                                           title: named ?? title(first), hasHeading: parts[start].isHeading))
+        }
+        return sections
+    }
+
     /// The stycken of a text. Parts without a sentence belong to no stycke.
     static func make(_ parts: [ReadingParagraph]) -> [ReadingSection] {
         var sections: [ReadingSection] = []
@@ -59,6 +80,13 @@ enum ReadingSections {
             cut = String(cut[..<space])
         }
         return cut.trimmingCharacters(in: CharacterSet(charactersIn: " ,;:–-")) + "…"
+    }
+}
+
+extension ReadingSections {
+    /// The stycken of a saved text, the same for the list, the presses, the Lock Screen and "Fortsätt".
+    static func of(_ drill: Drill) -> [ReadingSection] {
+        make(drill.readingParts)
     }
 }
 
@@ -294,12 +322,13 @@ final class ReadingPlayer {
 
     /// `audio` gives a part's file and times, or nil while it is not downloaded; asked each time a part begins.
     init(parts: [ReadingParagraph], audio: @escaping @MainActor (Int) -> ReadingAudio?,
-         source: any RepetitionAudioSource, timer: any RepetitionTimer, startAt: Int = 0) {
+         source: any RepetitionAudioSource, timer: any RepetitionTimer, startAt: Int = 0,
+         sections: [ReadingSection]? = nil) {
         self.parts = parts
         self.positions = parts.enumerated().flatMap { p, part in
             part.sentences.indices.map { Position(part: p, sentence: $0) }
         }
-        self.sections = ReadingSections.make(parts)
+        self.sections = sections ?? ReadingSections.make(parts)
         self.audioAt = audio
         self.source = source
         self.timer = timer
