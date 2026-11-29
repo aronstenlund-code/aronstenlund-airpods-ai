@@ -234,8 +234,13 @@ final class NotesFlowTests: XCTestCase {
             for n in 1...3 { if let skip = wait(["Hoppa över"], 15), skip.isHittable { skip.tap(); log.append("TAP Hoppa över \(n) (no AirPods)") } }
             if let go = find(["Starta ändå", "Starta prov"]), go.isHittable { go.tap() }
         }
+        // 46205264970: a part is about 5 s long, and "Stycke 2 av 3" is also the part's own row. So the card's playing
+        // line is read ("Spelar i AirPods … · Stycke N av M"), the marked row is read the moment part 2 plays, and the
+        // reserv pass then looks a little longer for the K124 line, whatever part plays by then.
         let deadline = Date().addingTimeInterval(75)
         var place: String?
+        var firstPlace: String?
+        var selected: [Int] = []
         var phoneLine: String?
         var offLine: String?
         var reminded = false
@@ -243,52 +248,68 @@ final class NotesFlowTests: XCTestCase {
             if !reminded, let notNow = find(["Inte nu"]), find(["Vill du ha en påminnelse?"]) != nil {
                 notNow.tap(); reminded = true; log.append("TAP Inte nu (reminder question)")
             }
-            place = label(containing: "Stycke 2 av 3")
-            if pass == "reserv", phoneLine == nil {
-                phoneLine = label(containing: "Telefonens röst läser just nu")
-                offLine = offLine ?? label(containing: "Uppläsningen är tillfälligt avstängd")
-            }
-            // Wait a little for the card's K124 line once the part plays, but never past 20 s before the end.
-            if pass == "reserv", place != nil, phoneLine == nil, Date().timeIntervalSince(deadline) < -20 { place = nil; pause(1); continue }
-            if place == nil {
-                if pass == "reserv", offLine != nil, Date().timeIntervalSince(deadline) > -45 { break }
-                if let line = label(containing: "Ljudet kunde inte hämtas") ?? label(containing: "krediter räcker inte") {
-                    log.append("the card says: \(line)")
-                    shoot("spela-fel")
-                    return miss("playing did not start: \(line)")
+            if let playing = playingLine() {
+                firstPlace = firstPlace ?? playing
+                if playing.contains("Stycke 2 av 3") {
+                    place = playing
+                    selected = rows.allElementsBoundByIndex.enumerated().filter { $0.element.isSelected }.map { $0.offset + 1 }
+                    break
                 }
-                pause(1)
             }
-        } while place == nil && Date() < deadline
+            if pass == "reserv" {
+                phoneLine = phoneLine ?? label(containing: "Telefonens röst läser just nu")
+                offLine = offLine ?? label(containing: "Uppläsningen är tillfälligt avstängd")
+                if offLine != nil, Date().timeIntervalSince(deadline) > -45 { break }
+            }
+            if let line = label(containing: "Ljudet kunde inte hämtas") ?? label(containing: "krediter räcker inte") {
+                log.append("the card says: \(line)")
+                shoot("spela-fel")
+                return miss("playing did not start: \(line)")
+            }
+            pause(0.5)
+        } while Date() < deadline
         shoot("spelar-stycke-2")
-        if pass == "reserv" {
+        if pass == "reserv", place != nil {
+            let more = Date().addingTimeInterval(15)
+            while phoneLine == nil, Date() < more {
+                phoneLine = label(containing: "Telefonens röst läser just nu")
+                if phoneLine == nil { pause(0.5) }
+            }
             log.append("the phone's voice: \(phoneLine ?? "-"), the A112 line: \(offLine ?? "-")")
             // 46202673283: the app's log said "the phone's own voice reads (K124)", while the Säg card said "Spelar i
             // AirPods · Adam · Stycke 2 av 3". The fallback is checked in the app's log by t64.sh; the card's line is a
             // finding for Angela Fable, written down but not a red pass.
             if phoneLine == nil {
-                log.append("labels while waiting: \(texts())")
                 note("the Säg card shows no 'Telefonens röst läser just nu.' while the phone's voice reads (K124)")
-                log.append("FINDING: card without the K124 line: \(label(containing: "Spelar i AirPods") ?? "-")")
+                log.append("FINDING: card without the K124 line: \(playingLine() ?? "-")")
             }
         }
         guard let place else {
-            log.append("labels while waiting: \(texts())")
-            return miss("no 'Stycke 2 av 3' on the card within 75 s")
+            log.append("first playing line: \(firstPlace ?? "-"); labels: \(texts())")
+            return miss("no 'Stycke 2 av 3' on the card's playing line within 75 s")
         }
-        log.append("the card: \(place)")
+        log.append("the card: \(place)\(firstPlace != place ? " (first seen: \(firstPlace ?? "-"))" : "")")
         var ok = true
+        if let firstPlace, firstPlace != place { ok = miss("the card played '\(firstPlace)' before part 2") }
         // The part that plays is marked in the list.
-        let all = rows.allElementsBoundByIndex
-        let selected = all.enumerated().filter { $0.element.isSelected }.map { $0.offset + 1 }
-        log.append("marked parts in the list: \(selected)")
+        log.append("marked parts in the list as part 2 played: \(selected)")
         if !selected.isEmpty, selected != [2] { ok = miss("the list marks part(s) \(selected), not 2") }
         if selected.isEmpty { note("no part marked as selected while part 2 plays (list hidden while playing?)") }
         return ok
     }
 
+    /// The Säg card's line while a text plays: "Spelar i AirPods · Adam · Stycke 2 av 3" (A171), never a part's row.
+    private func playingLine() -> String? {
+        let match = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH[c] %@ AND label CONTAINS[c] %@", "Spelar i AirPods", "Stycke ")).firstMatch
+        return match.exists ? match.label : nil
+    }
+
     private func stop() -> Bool {
-        guard let stop = wait(["Stoppa", "Avsluta"], 8) else { return miss("no Stoppa on the card") }
+        guard let stop = wait(["Stoppa", "Avsluta"], 8) else {
+            log.append("labels without Stoppa: \(texts())")
+            return miss("no Stoppa on the card")
+        }
         stop.tap()
         pause(2)
         shoot("stoppad")
