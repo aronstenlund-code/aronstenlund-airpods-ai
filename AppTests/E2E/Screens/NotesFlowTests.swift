@@ -95,7 +95,8 @@ final class NotesFlowTests: XCTestCase {
         var seen: [String] = []
         var page: XCUIElement?
         var photos: [XCUIElement] = []
-        let deadline = Date().addingTimeInterval(45)
+        // 46208302237 (reserv): the library had not loaded ("no photo in the picker"); up to 90 s, as T24/T30 wait 60.
+        let deadline = Date().addingTimeInterval(90)
         var swipes = 0
         repeat {
             photos = app.images.allElementsBoundByIndex.filter { $0.exists && $0.frame.width > 40 && $0.frame.height > 40 }

@@ -19,7 +19,9 @@ final class SettingsLayoutFlowTests: XCTestCase {
         guard let folder = env["LUMEN_T62_OUT"] else { throw XCTSkip("T63 runs from scripts/apptest/t62.sh") }
         continueAfterFailure = true
         app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-settings.showsAdvanced", "NO"]
+        // 46208873230: "-settings.showsAdvanced NO" as a launch argument sits in the argument domain, above what
+        // @AppStorage writes, so the tap on Avancerat could never fold it out. A new installation has it folded in.
+        app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launch()
         defer {
