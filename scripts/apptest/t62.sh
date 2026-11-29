@@ -30,6 +30,19 @@ xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreen
   -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$DD" -resultBundlePath "$OUT/logs/t62-$LABEL.xcresult" \
   -only-testing:"LumenScreenTour/$TEST" CODE_SIGNING_ALLOWED=NO > "$OUT/logs/t62-$LABEL.log" 2>&1
 STATUS=$?
+# 46207511300 (T63 on main): "Timed out while launching application via Xcode" on a just-erased Simulator, before
+# the test did anything (the screen tour has the same first-launch trouble, T58). Once more, and said so; a second
+# timeout stays red.
+if [ $STATUS -ne 0 ] && grep -q "Timed out while launching application" "$OUT/logs/t62-$LABEL.log"; then
+  echo "note: the app did not launch the first time (Timed out while launching); the test runs once more"
+  mv "$OUT/logs/t62-$LABEL.log" "$OUT/logs/t62-$LABEL-first.log"
+  rm -rf "$OUT/logs/t62-$LABEL.xcresult"
+  TEST_RUNNER_LUMEN_T62_OUT="$OUT" TEST_RUNNER_LUMEN_T62_LABEL="$LABEL" \
+  xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreenTour \
+    -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$DD" -resultBundlePath "$OUT/logs/t62-$LABEL.xcresult" \
+    -only-testing:"LumenScreenTour/$TEST" CODE_SIGNING_ALLOWED=NO > "$OUT/logs/t62-$LABEL.log" 2>&1
+  STATUS=$?
+fi
 grep -E "T62 |error:|passed|failed" "$OUT/logs/t62-$LABEL.log" | tail -n 10
 echo "::endgroup::"
 cat "$OUT/launch-$LABEL.json" "$OUT/t63-log.txt" 2>/dev/null
