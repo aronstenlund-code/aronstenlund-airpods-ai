@@ -187,9 +187,19 @@ final class ReminderFlowTests: XCTestCase {
         guard tap(["Inställningar"], "Inställningar") else { return false }
         pause(1.5)
         var toggle: XCUIElement?
+        // D275 (Angela Schrute 2026-11-27): Påminnelse is under Avancerat (`settings.advanced`), shown once it is open
+        // (the choice is kept, so it may be open already).
+        var opened = false
         for _ in 0..<12 {
             let t = app.switches.matching(NSPredicate(format: "label BEGINSWITH[c] 'Påminn mig att plugga'")).firstMatch
             if t.exists, t.isHittable { toggle = t; break }
+            let advanced = app.buttons["settings.advanced"]
+            if !opened, !t.exists, advanced.exists, advanced.isHittable {
+                advanced.tap(); testTaps += 1; opened = true
+                log.append("T30 settings: Avancerat opened")
+                pause(1)
+                continue
+            }
             app.swipeUp()
         }
         screen("installningar-paminnelse", "Settings, Påminnelse")
