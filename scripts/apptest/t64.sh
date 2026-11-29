@@ -62,6 +62,12 @@ for PASS in vision lats reserv; do
     -only-testing:"LumenScreenTour/NotesFlowTests" CODE_SIGNING_ALLOWED=NO \
     > "$OUT/logs/t64-$PASS-test.log" 2>&1
   STATUS=$?
+  sleep 2
+  # K124 in the reserv pass: the phone's own voice must read (the app's log), whatever the card says.
+  if [ "$PASS" = reserv ] && [ $STATUS -eq 0 ] && ! grep -q "the phone's own voice reads (K124)" "$OUT/logs/app-$PASS.log" 2>/dev/null; then
+    echo "reserv: the app's log has no 'the phone's own voice reads (K124)'" | tee -a "$OUT/t64-reserv-log.txt"
+    STATUS=3
+  fi
   [ $STATUS -ne 0 ] && FINAL=1
   echo "$PASS: $STATUS" >> "$OUT/logs/status.txt"
   grep -E "error:|failed|passed|skipped" "$OUT/logs/t64-$PASS-test.log" | tail -n 15
