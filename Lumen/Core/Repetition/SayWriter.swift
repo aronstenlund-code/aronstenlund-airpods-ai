@@ -11,7 +11,7 @@ protocol TextWriting: AnyObject {
     func summarize(_ text: String) async -> Result<String, ShortenFailure>
 }
 
-/// `POST /exam {"action": "write", "topic"}` and `{"action": "summarize", "text"}` → `{"text"}` (K126). Same limits
+/// `POST /exam {"action": "write", "topic"}` and `{"action": "summarize", "text"}` → `{"text"}` (K126, deployed 2026-11-30; no credits are counted for the text, the sound costs when it is read). Same limits
 /// and answers as compress: the server's own words when the credits do not cover it, `provider_*` when its model is
 /// down, 400 until the action is there.
 extension TextShortenClient: TextWriting {
@@ -36,7 +36,8 @@ final class MockTextWriter: TextWriting {
 
 @MainActor
 final class SayWriter {
-    static let maxTopic = 300
+    /// Kevin (K126): the subject is at most 500 characters.
+    static let maxTopic = 500
 
     enum Written: Equatable, Sendable {
         case wrote(String)
