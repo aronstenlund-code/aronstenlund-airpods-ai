@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -43,7 +43,29 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c1"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-write",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 306,
+          "output_tokens": 427,
+          "total_ms": 14,
+          "est_cost_usd": 0.0002441,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Franska revolutionen började år 1789 och är en av de viktigaste händelserna i Europas historia. Här är det viktigaste, kort och i ordning.\n\nFöre revolutionen var Frankrike ett ståndssamhälle med en kung som hade nästan all makt, kung Ludvig den 16:e. Samhället var delat i 3 stånd. Prästerna och adeln hade många privilegier och betalade nästan ingen skatt. Det tredje ståndet, alltså borgare och bönder, var de allra flesta och fick bära skattebördan.\n\nLandet hade enorma skulder, delvis efter krig, och dåliga skördar gjorde att brödet blev dyrt. Samtidigt spred sig upplysningens idéer om frihet och om att alla människor har samma rättigheter.\n\nÅr 1789 kallade kungen in generalständerna för att lösa pengaproblemen. Det tredje ståndet bröt sig loss och utropade sig till nationalförsamling. Den 14 juli 1789 stormade folket i Paris fängelset Bastiljen, och den dagen ses som revolutionens början. Samma år antogs deklarationen om människans och medborgarens rättigheter.\n\nSedan blev revolutionen allt mer radikal. Kungamakten avskaffades, Frankrike blev republik och kungen avrättades år 1793. Därefter kom skräckväldet, då Robespierre och jakobinerna lät avrätta tusentals människor som ansågs vara revolutionens fiender.\n\nÅr 1799 tog generalen Napoleon Bonaparte makten, och det brukar räknas som revolutionens slut.\n\nRevolutionens slagord var frihet, jämlikhet och broderskap. Dess idéer om demokrati och mänskliga rättigheter fick stor betydelse för hela Europa. Lycka till på provet."
+      }
+    }
+  ],
+  "blocked": []
 }

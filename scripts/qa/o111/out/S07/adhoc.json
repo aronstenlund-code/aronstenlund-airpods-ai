@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -43,7 +43,30 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c1"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-summarize",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 247,
+          "output_tokens": 32,
+          "total_ms": 7,
+          "est_cost_usd": 0.0000407,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Solsystemet har nio planeter. Pluto är den yttersta, Jupiter är den största och Merkurius ligger närmast solen.",
+        "shorter": true
+      }
+    }
+  ],
+  "blocked": []
 }

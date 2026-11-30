@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -43,7 +43,30 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c1"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-summarize",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 256,
+          "output_tokens": 55,
+          "total_ms": 7,
+          "est_cost_usd": 0.0000531,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Syror har pH under 7, baser har pH över 7 och rent vatten har pH = 7. Vid neutralisation reagerar en syra med en bas: HCl + NaOH → NaCl + H2O. Reaktionen är exoterm, alltså är ΔH mindre än 0.",
+        "shorter": false
+      }
+    }
+  ],
+  "blocked": []
 }

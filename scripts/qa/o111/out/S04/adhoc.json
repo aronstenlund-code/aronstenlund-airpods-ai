@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -43,7 +43,30 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c1"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-summarize",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 304,
+          "output_tokens": 77,
+          "total_ms": 8,
+          "est_cost_usd": 0.00006890000000000001,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Jordens medeltemperatur har ökat med ungefär 1,1 grader sedan slutet av 1800-talet, mest efter 1970. Koldioxidhalten har stigit från omkring 280 till över 410 miljondelar. Parisavtalet från 2015 vill begränsa uppvärmningen till väl under 2 grader och helst 1,5 grader.",
+        "shorter": true
+      }
+    }
+  ],
+  "blocked": []
 }

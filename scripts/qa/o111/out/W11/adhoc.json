@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -43,7 +43,29 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c1"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-write",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 301,
+          "output_tokens": 338,
+          "total_ms": 12,
+          "est_cost_usd": 0.0001991,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "The Pythagorean theorem is a rule about right-angled triangles, which are triangles with one angle of exactly 90 degrees. It only works for that kind of triangle.\n\nIn a right-angled triangle, the longest side is called the hypotenuse. It is always the side opposite the right angle. The two shorter sides, the ones that meet at the right angle, are called the legs.\n\nThe rule says this: if you take the length of each leg and square it, and then add those two squares together, you get the square of the hypotenuse. If we call the legs a and b and the hypotenuse c, then a squared plus b squared equals c squared.\n\nHere is the classic example. Say one leg is 3 and the other leg is 4. 3 squared is 9, and 4 squared is 16. Add them and you get 25. So c squared is 25, and that means c is the square root of 25, which is 5. The hypotenuse is 5.\n\nYou can also use it backwards to find a missing leg. If the hypotenuse is 10 and one leg is 6, then 10 squared is 100 and 6 squared is 36. Take 100 minus 36 and you get 64. The square root of 64 is 8, so the missing leg is 8.\n\nSo remember: right angle, square the two short sides, add them, and take the square root to find the long side."
+      }
+    }
+  ],
+  "blocked": []
 }

@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -43,7 +43,30 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c1"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-summarize",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 348,
+          "output_tokens": 86,
+          "total_ms": 11,
+          "est_cost_usd": 0.00007780000000000001,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "All living things are made of cells. Animal cells have a membrane, cytoplasm and a nucleus with DNA, while mitochondria release energy and ribosomes make proteins. Plant cells also have a cell wall, a large vacuole and chloroplasts for photosynthesis. Bacteria are single-celled and have no nucleus.",
+        "shorter": true
+      }
+    }
+  ],
+  "blocked": []
 }

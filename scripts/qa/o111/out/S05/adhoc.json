@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -43,7 +43,30 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c1"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-summarize",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 246,
+          "output_tokens": 56,
+          "total_ms": 7,
+          "est_cost_usd": 0.000052600000000000005,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Glosorna för vecka 47 handlar om köket. The kitchen betyder köket, a spoon betyder en sked, a fork betyder en gaffel, a knife betyder en kniv, a plate betyder en tallrik och a cup betyder en kopp.",
+        "shorter": false
+      }
+    }
+  ],
+  "blocked": []
 }
