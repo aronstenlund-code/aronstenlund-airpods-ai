@@ -381,7 +381,7 @@ enum A174 {
         let copy = FileManager.default.temporaryDirectory.appendingPathComponent("picked-\(UUID().uuidString).mov")
         try Data("video".utf8).write(to: copy)
         #expect(await rig.band.addVideo(from: copy) == nil)
-        #expect(rig.band.problem == "Videon har inget ljud." && rig.band.clips.isEmpty && rig.band.videoProgress == nil)
+        #expect(rig.band.problem == "Videon har inget ljud. Välj en annan." && rig.band.clips.isEmpty && rig.band.videoProgress == nil)
         let left = try FileManager.default.contentsOfDirectory(atPath: rig.store.audioFolder.path)
         #expect(left.isEmpty, "nothing left behind")
 

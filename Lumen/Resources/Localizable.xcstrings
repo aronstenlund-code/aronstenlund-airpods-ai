@@ -28602,19 +28602,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Videon har inget ljud.": {
+    "Videon har inget ljud. Välj en annan.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "The video has no sound."
+            "value": "The video has no sound. Pick another one."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Videon har inget ljud."
+            "value": "Videon har inget ljud. Välj en annan."
           }
         }
       },

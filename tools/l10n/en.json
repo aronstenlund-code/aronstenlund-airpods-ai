@@ -1682,11 +1682,11 @@
  "Ditt band": "Your playlist",
  "Dags att lyssna": "Time to listen",
  "Tryck här, så börjar det i dina AirPods.": "Tap here to start it in your AirPods.",
- "Videon har inget ljud.": "The video has no sound.",
  "Det gick inte att ta ut ljudet ur videon. Försök med en annan.": "Couldn't take the sound out of the video. Try another one.",
  "Det gick inte att göra ljudet just nu. Försök igen.": "Couldn't create the audio right now. Try again.",
  "Startar strax": "Starting soon",
  "Startar om \\(minutes) min": "Starts in \\(minutes) min",
  "Väntar på dina AirPods": "Waiting for your AirPods",
- "Det börjar om en timme. Ha dina AirPods i.": "It starts in an hour. Keep your AirPods in."
+ "Det börjar om en timme. Ha dina AirPods i.": "It starts in an hour. Keep your AirPods in.",
+ "Videon har inget ljud. Välj en annan.": "The video has no sound. Pick another one."
 }
