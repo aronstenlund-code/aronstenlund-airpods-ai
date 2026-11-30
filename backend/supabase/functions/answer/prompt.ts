@@ -195,7 +195,10 @@ export function noteText(s: string): string {
 }
 
 export function sanitizeTagged(s: string): string {
-  return s.replace(/[<>]/g, " ").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
+  // Oscar O110 omtest (1): a "<" that could open or close a tag (before a letter, "/", "!" or "?", also after spaces)
+  // becomes "‹", so no text can close or open one of our tags; "pH < 7", "x > 3", "ΔH < 0", "x<3" keep their signs.
+  // A ">" alone cannot start a tag, so it stays.
+  return s.replace(/<(?=\s*[\p{L}\/!?])/gu, "‹").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
 }
 
 /** A short question the assistant asked instead of answering. */

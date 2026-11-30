@@ -16,12 +16,14 @@ import { TEXT_LIMITS } from "./text.ts";
  *  6. A line that starts a block, is shorter than 60 characters and does not end in . ! ? : ; , is a heading when the
  *     next line is blank, the end, a list item, a rule or starts with a capital letter or a digit (a line that goes on
  *     in lower case is a sentence broken by the photo's line end).
- *  7. Any other line joins the paragraph with a space; a word broken by a hyphen at a line end, followed by a lower
+ *  7. A line with a spaced dash ("abundant – riklig") or "=" ("n = m / M") is a sentence of its own (a stop added), so
+ *     the voice pauses after it (rules 2); such a next line also opens a block for rule 6.
+ *  7b. Any other line joins the paragraph with a space; a word broken by a hyphen at a line end, followed by a lower
  *     case line, is mended ("kol-" + "dioxid" = "koldioxid").
  *  8. The same heading twice in a row counts once. A paragraph longer than 1 500 characters is split at sentence ends.
  *  9. At most 150 parts and 40 000 characters; the rest is cut (truncated: true).
  */
-export const NOTES_SPLIT_RULES = 1;
+export const NOTES_SPLIT_RULES = 2; // 2: glossary and formula lines stand alone (Oscar O110 omtest (2), S10–S11)
 
 export interface NotesPart {
   kind: "heading" | "para";
@@ -31,6 +33,8 @@ export interface NotesPart {
 const RULE_LINE = /^([-*_=])(?:\s*\1){2,}$/;
 const ITEM = /^(?:([-•*–▪◦])|(\d{1,2})[.)]|([a-zA-Z])[)])\s+(.+)$/u;
 const END = /[.!?…]["”»)]*$/u;
+/** Rules 2: a glossary pair or a formula line stands alone. */
+const OWN = (l: string) => /\s[–—-]\s|=/.test(l);
 
 export function notesParts(text: string): { parts: NotesPart[]; chars: number; truncated: boolean } {
   const lines = text.replace(/\r\n?/g, "\n").split("\n").map((l) => l.replace(/[\t ]/g, " ").replace(/ {2,}/g, " ").trim());
@@ -60,7 +64,7 @@ export function notesParts(text: string): { parts: NotesPart[]; chars: number; t
     if (h && !(parts.at(-1)?.kind === "heading" && parts.at(-1)!.text === h)) parts.push({ kind: "heading", text: h });
   };
   const opensBlock = (next: string | undefined) =>
-    next === undefined || !next || ITEM.test(next) || RULE_LINE.test(next) || /^#{1,6}\s/.test(next) || /^[\p{Lu}\p{N}"“«(]/u.test(next);
+    next === undefined || !next || ITEM.test(next) || RULE_LINE.test(next) || /^#{1,6}\s/.test(next) || OWN(next) || /^[\p{Lu}\p{N}"“«(]/u.test(next);
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i], next = lines[i + 1];
     if (!line) {
@@ -81,6 +85,11 @@ export function notesParts(text: string): { parts: NotesPart[]; chars: number; t
       const body = item[4].trim();
       const said = item[2] ? `${Number(item[2])}. ${body}` : body;
       para.push(END.test(said) ? said : `${said}.`);
+      continue;
+    }
+    // rule 7: a glossary pair or a formula line is never a heading; it stands alone
+    if (OWN(line)) {
+      para.push(END.test(line) ? line : `${line}.`);
       continue;
     }
     if (line.endsWith(":") && next && ITEM.test(next) && line.length <= TEXT_LIMITS.heading) {
