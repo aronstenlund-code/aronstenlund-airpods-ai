@@ -21,6 +21,9 @@ struct PracticeSummarySheet: View {
         }
         .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
         .presentationDragIndicator(.visible)
+        // Toby (T30 46201069173): the sheet's identifier went on to its buttons and replaced their own. As a
+        // container it keeps to itself.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("practiceSummary.sheet")
         .sensoryFeedback(Feel.quizDone, trigger: shown)
         .onAppear { shown = true }

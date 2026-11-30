@@ -1,0 +1,213 @@
+import Foundation
+import Testing
+@testable import Lumen
+
+/// A173 (D280, Aron 2026-11-30; Kelly Ke99 `docs/design/sag-enkelt.md`): Säg i AirPods so simple that a child
+/// understands it. One question, three big choices, "När?" and "Hur länge?", and one button that says exactly what
+/// happens. "Skriv åt mig" and "Sammanfatta" (Kevin's K126) make the text, so one never has to record anything
+/// oneself. Everything else is one step in.
+/// A pretend server and a pretend phone model only: no model call, no sound, 0 ElevenLabs characters (D180).
+@MainActor
+@Suite struct A173SayStartTests {
+    typealias Phone = A163CompressTests.Phone
+
+    @MainActor final class Server: TextWriting {
+        var written: Result<String, ShortenFailure> = .success("Fotosyntesen\nVäxter gör socker och syre av koldioxid, vatten och ljus.")
+        var summary: Result<String, ShortenFailure> = .success(A163CompressTests.short)
+        private(set) var topics: [String] = []
+        private(set) var texts: [String] = []
+
+        func write(about topic: String) async -> Result<String, ShortenFailure> {
+            topics.append(topic)
+            return written
+        }
+        func summarize(_ text: String) async -> Result<String, ShortenFailure> {
+            texts.append(text)
+            return summary
+        }
+    }
+
+    private func writer(_ server: Server, _ phone: Phone) -> SayWriter {
+        SayWriter(server: server, phone: phone, language: { "sv" })
+    }
+
+    // MARK: The question and the three choices
+
+    @Test func theScreenIsOneQuestionAndThreeChoices() {
+        #expect(SayStartText.question == "Vad vill du höra i örat?")
+        #expect(SayChoice.allCases == [.write, .record, .video])
+        #expect(SayChoice.allCases.map { SayStartText.title($0) } == ["Skriv eller klistra in", "Spela in", "Bifoga en video"])
+        #expect(SayStartText.line(.write) == "Skriv själv, eller låt oss skriva åt dig.")
+        #expect(SayStartText.line(.record) == "Spela in här vad du vill säga.")
+        #expect(SayStartText.line(.video) == "Vi tar ut ljudet och spelar det i dina AirPods.")
+        #expect(SayChoice.allCases.map(\.symbol) == ["square.and.pencil", "mic", "video"])
+        let offered = SayStart.choices(clips: true)
+        #expect(offered == SayChoice.allCases)
+        #expect(SayStart.face(chosen: nil, plays: false, offered: offered) == .choices, "nothing is opened before a choice")
+        #expect(SayStart.face(chosen: .write, plays: false, offered: offered) == .open(.write))
+        #expect(SayStart.face(chosen: .video, plays: false, offered: offered) == .open(.video))
+        #expect(SayStart.face(chosen: .write, plays: true, offered: offered) == .playing, "what plays is always shown")
+        #expect(SayStart.face(chosen: nil, plays: true, offered: offered) == .playing)
+        #expect(SayStart.canClose(offered: offered))
+    }
+
+    /// Until the phone can play clips (A174) there is one choice, and a question with one answer is not asked.
+    @Test func withOnlyTheTextOnOfferTheFieldIsOpenAtOnce() {
+        let offered = SayStart.choices(clips: false)
+        #expect(offered == [.write])
+        #expect(SayStart.face(chosen: nil, plays: false, offered: offered) == .open(.write))
+        #expect(SayStart.face(chosen: .record, plays: false, offered: offered) == .open(.write), "a choice that is not on offer opens nothing")
+        #expect(!SayStart.canClose(offered: offered))
+    }
+
+    // MARK: När? and Hur länge?
+
+    @Test func aTextGoesRoundForAQuarterAndAClipPlaysOnceUnlessOneSaysOtherwise() {
+        #expect(SayHowLong.allCases == [.once, .quarter, .hour])
+        #expect(SayHowLong.once.repeatMinutes == nil && SayHowLong.quarter.repeatMinutes == 15 && SayHowLong.hour.repeatMinutes == 60)
+        #expect(SayHowLong.chosen(stored: SayHowLong.notChosen, for: .write) == .quarter)
+        #expect(SayHowLong.chosen(stored: SayHowLong.notChosen, for: .record) == .once)
+        #expect(SayHowLong.chosen(stored: SayHowLong.notChosen, for: .video) == .once)
+        #expect(SayHowLong.chosen(stored: 60, for: .record) == .hour, "what one chose stands")
+        #expect(SayHowLong.chosen(stored: 0, for: .write) == .once)
+        #expect(SayHowLong.chosen(stored: 10, for: .write) == .quarter, "an old time that is no longer on offer")
+        #expect(SayHowLong.allCases.map { SayStartText.title($0) } == ["En gång", "I en kvart", "I en timme"])
+        #expect(SayWhen.allCases.map { SayStartText.title($0) } == ["Nu", "Om en timme"])
+        #expect(SayStartText.when == "När?" && SayStartText.howLong == "Hur länge?")
+    }
+
+    @Test func theButtonSaysExactlyWhatHappens() {
+        #expect(SayStartText.play(.now, .once) == "Spela nu")
+        #expect(SayStartText.play(.now, .quarter) == "Spela i en kvart")
+        #expect(SayStartText.play(.now, .hour) == "Spela i en timme")
+        #expect(SayStartText.play(.inAnHour, .once) == "Spela om en timme")
+        #expect(SayStartText.play(.inAnHour, .quarter) == "Spela om en timme, i en kvart")
+        #expect(SayStartText.play(.inAnHour, .hour) == "Spela om en timme, i en timme")
+        #expect(SayStartText.cost(0) == "Gratis")
+        #expect(SayStartText.cost(120) == "Kostar 120 krediter. Upprepningar är gratis.")
+        #expect(NoteText.phoneVoice == "Läses med telefonens röst – gratis")
+        // Nothing is promised to begin by itself with the phone locked before it is tried on a phone (Ke99 §9).
+        #expect(SayStartText.laterReminder == "Om en timme får du en påminnelse. Tryck på den, så börjar det.")
+    }
+
+    // MARK: Skriv åt mig (K126)
+
+    @Test func writeForMePutsATextAboutTheSubjectInTheField() async {
+        let server = Server(), phone = Phone()
+        let result = await writer(server, phone).write(about: "  fotosyntesen för åk 8 ")
+        #expect(result == .wrote("Fotosyntesen\nVäxter gör socker och syre av koldioxid, vatten och ljus."))
+        #expect(server.topics == ["fotosyntesen för åk 8"])
+        #expect(phone.asked.isEmpty)
+    }
+
+    /// A text to study from is not written by the phone's small model: when the server cannot, one line says so.
+    @Test func whenTheServerCannotWriteOneLineSaysWhyAndThePhonesModelIsNotAsked() async {
+        let server = Server(), phone = Phone()
+        server.written = .failure(.modelDown)
+        #expect(await writer(server, phone).write(about: "glosor vecka 12") == .failed(SayStartText.writeFailed))
+        server.written = .failure(.notOnServer)
+        #expect(await writer(server, phone).write(about: "glosor vecka 12") == .failed(SayStartText.writeFailed))
+        server.written = .failure(.offline)
+        #expect(await writer(server, phone).write(about: "glosor vecka 12") == .failed(NetworkStatus.noNetworkLine))
+        server.written = .failure(.refused("Det här kostar 40 krediter. Du har 12 kvar."))
+        #expect(await writer(server, phone).write(about: "glosor vecka 12") == .failed("Det här kostar 40 krediter. Du har 12 kvar."))
+        server.written = .success("  \n")
+        #expect(await writer(server, phone).write(about: "glosor vecka 12") == .failed(SayStartText.writeFailed), "an empty answer is nothing")
+        #expect(phone.asked.isEmpty)
+        // Nothing to write about: the server is not asked.
+        let before = server.topics.count
+        #expect(await writer(server, phone).write(about: "   ") == .failed(SayStartText.writeFailed))
+        #expect(server.topics.count == before)
+        #expect(SayStartText.writeFailed == "Det gick inte att skriva just nu. Försök igen om en stund.")
+    }
+
+    // MARK: Sammanfatta (K126)
+
+    @Test func summarizeMakesTheTextShorterAndUndoGivesItBack() async {
+        let server = Server(), phone = Phone()
+        let long = A163CompressTests.long
+        let outcome = await writer(server, phone).summarize(long)
+        #expect(outcome == .shortened(A163CompressTests.short, by: .server))
+        #expect(server.texts == [long] && phone.asked.isEmpty)
+        var field = SayCompression()
+        var text = field.took(outcome, for: long, saying: SayStartText.summarized)
+        #expect(text == A163CompressTests.short && field.canUndo)
+        #expect(field.note == "Kortare nu. Ändra om du vill.", "no counting of characters on the first screen")
+        text = field.undo() ?? text
+        #expect(text == long)
+        #expect(SayCompression.offers(long) && !SayCompression.offers("Kort text."), "Sammanfatta is offered for a long text only")
+    }
+
+    /// As Komprimera (D258): a summary takes only what the text says, so the phone's own model may make it when the
+    /// server cannot. Nothing is counted for the phone's work.
+    @Test func thePhonesModelSummarizesWhenTheServerCannot() async {
+        let server = Server(), phone = Phone()
+        server.summary = .failure(.modelDown)
+        #expect(await writer(server, phone).summarize(A163CompressTests.long) == .shortened("Växter gör socker av koldioxid, vatten och ljus.", by: .phone))
+        #expect(phone.asked.first?.instructions.contains("lägg inte till fakta") == true)
+        phone.languages = []
+        #expect(await writer(server, phone).summarize(A163CompressTests.long) == .failed(SayStartText.summarizeFailed))
+        server.summary = .failure(.offline)
+        #expect(await writer(server, phone).summarize(A163CompressTests.long) == .failed(NetworkStatus.noNetworkLine))
+        server.summary = .failure(.refused("Vänta en stund."))
+        #expect(await writer(server, phone).summarize(A163CompressTests.long) == .failed("Vänta en stund."))
+        server.summary = .success(A163CompressTests.long + " Och mer.")
+        #expect(await writer(server, phone).summarize(A163CompressTests.long) == .failed(SayCompressText.noGain), "a summary that is not shorter is not used")
+    }
+
+    // MARK: The small line under the button, and the card while it plays
+
+    @Test func theLineUnderTheButtonSaysTheCostInPlainWords() {
+        #expect(SayText.buttonCostLine(cost: 120, left: 500, subscription: nil) == "Kostar 120 krediter. Upprepningar är gratis.")
+        #expect(SayText.buttonCostLine(cost: 0, left: 500, subscription: nil) == "Gratis", "the sound is already made")
+        // The credits do not cover it: the line that leads to more of them stands as it was (A134).
+        #expect(SayText.buttonCostLine(cost: 120, left: 88, subscription: nil) == "120 krediter · du har 88")
+    }
+
+    @Test func aTextReadOnceHasNoTimeThatCountsDown() {
+        #expect(SayStartText.playsOnce == "Spelas en gång")
+        #expect(SayText.spokenPlaying(voice: "Astrid", secondsLeft: 0, paused: false, once: true) == "Spelar i AirPods med Astrid, en gång")
+        #expect(SayText.spokenPlaying(voice: "Astrid", secondsLeft: 430, paused: false) == "Spelar i AirPods med Astrid, 7 minuter kvar")
+    }
+
+    /// Toby (T64, K124): while the voice service is out the card said the cloud voice's name. It says who reads.
+    @Test func whileThePhoneReadsTheCardSaysThePhonesVoice() {
+        #expect(SayText.phoneVoiceName == "Telefonens röst")
+        #expect(SayText.playingLine(voice: SayText.phoneVoiceName, part: (2, 3)) == "Spelar i AirPods · Telefonens röst · Stycke 2 av 3")
+    }
+
+    // MARK: One step in
+
+    /// What "Mer" hides is said on its button when it is not as usual, so nothing changes the sound unseen.
+    @Test func moreSaysWhatIsNotAsUsual() {
+        #expect(SayStart.changed(voice: nil, style: "", tempo: nil) == nil)
+        #expect(SayStart.changed(voice: "Astrid", style: "", tempo: nil) == "Astrid")
+        #expect(SayStart.changed(voice: "Astrid", style: "lugn, långsam", tempo: "1,5×") == "Astrid · lugn · 1,5×")
+        #expect(SayStart.changed(voice: nil, style: "viskande", tempo: nil) == "viskande")
+        #expect(SayStartText.more == "Mer")
+    }
+
+    // MARK: The words in English (Ke99 §8)
+
+    @Test func theWordsAreKellysInEnglish() {
+        func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
+        #expect(en("Vad vill du höra i örat?") == "What do you want to hear in your ear?")
+        #expect(en("Skriv eller klistra in") == "Type or paste")
+        #expect(en("Skriv själv, eller låt oss skriva åt dig.") == "Type it yourself, or let us write it for you.")
+        #expect(en("Spela in här vad du vill säga.") == "Record what you want to say here.")
+        #expect(en("Bifoga en video") == "Attach a video")
+        #expect(en("Vi tar ut ljudet och spelar det i dina AirPods.") == "We take out the sound and play it in your AirPods.")
+        #expect(en("Skriv eller klistra in här") == "Type or paste here")
+        #expect(en("Skriv åt mig") == "Write it for me" && en("Sammanfatta") == "Summarize")
+        #expect(en("Vad ska det handla om?") == "What should it be about?")
+        #expect(en("eller fota en sida") == "or snap a page")
+        #expect(en("Nu") == "Now" && en("Om en timme") == "In an hour")
+        #expect(en("En gång") == "Once" && en("I en kvart") == "For 15 minutes" && en("I en timme") == "For an hour")
+        #expect(en("Spela nu") == "Play now" && en("Spela i en kvart") == "Play for 15 minutes" && en("Spela om en timme") == "Play in an hour")
+        #expect(en("Gratis") == "Free")
+        #expect(String(format: en("Kostar %@. Upprepningar är gratis."), "120 credits") == "Costs 120 credits. Repeats are free.")
+        #expect(en("Läses med telefonens röst – gratis") == "Read with the phone's voice – free")
+        #expect(en("Mer") == "More")
+        #expect(en("Telefonens röst") == "The phone's voice")
+    }
+}

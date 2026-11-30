@@ -35,6 +35,11 @@ final class TextShortenClient: TextShortening {
     }
 
     func shorten(_ text: String) async -> Result<String, ShortenFailure> {
+        await ask("compress", ["text": String(text.prefix(Self.maxChars))])
+    }
+
+    /// One action of `/exam` that answers `{"text"}`: compress (A163), and write and summarize (A173, K126).
+    func ask(_ action: String, _ fields: [String: Any]) async -> Result<String, ShortenFailure> {
         let response: HTTPURLResponse
         let data: Data
         do {
@@ -47,11 +52,12 @@ final class TextShortenClient: TextShortening {
             request.markLanguage()
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             request.timeoutInterval = 45
-            let body: [String: Any] = ["action": "compress", "text": String(text.prefix(Self.maxChars))]
+            var body = fields
+            body["action"] = action
             request.httpBody = try JSONSerialization.data(withJSONObject: AppLanguage.stamped(body))
             (response, data) = try await http.data(for: request)
         } catch {
-            Log.repetition.error("compress: \(error.localizedDescription, privacy: .public)")
+            Log.repetition.error("\(action, privacy: .public): \(error.localizedDescription, privacy: .public)")
             return .failure(.offline)
         }
         struct Reply: Decodable { var text: String }
@@ -64,7 +70,7 @@ final class TextShortenClient: TextShortening {
             var error: Inner?
         }
         let fault = (try? JSONDecoder().decode(Fault.self, from: data))?.error
-        Log.repetition.error("compress: HTTP \(response.statusCode, privacy: .public) \(fault?.code ?? "-", privacy: .public)")
+        Log.repetition.error("\(action, privacy: .public): HTTP \(response.statusCode, privacy: .public) \(fault?.code ?? "-", privacy: .public)")
         if ServerTrouble.isProvider(fault?.code) { return .failure(.modelDown) }
         if response.statusCode == 400 || response.statusCode == 404 { return .failure(.notOnServer) }
         if (400..<500).contains(response.statusCode), response.statusCode != 401, let message = fault?.message, !message.isEmpty {
@@ -169,11 +175,12 @@ struct SayCompression: Equatable {
     }
 
     /// The outcome of Komprimera for the text in the field: the text the field should hold now.
-    mutating func took(_ outcome: SayCompressor.Outcome, for text: String) -> String {
+    /// `saying`: another line than Komprimera's own for a text that became shorter (A173: Sammanfatta).
+    mutating func took(_ outcome: SayCompressor.Outcome, for text: String, saying line: String? = nil) -> String {
         switch outcome {
         case .shortened(let shorter, let by):
             original = original ?? text // compressing twice still undoes to the first text
-            note = SayCompressText.note(before: text.count, after: shorter.count, by: by)
+            note = line ?? SayCompressText.note(before: text.count, after: shorter.count, by: by)
             return shorter
         case .failed(let line):
             note = line

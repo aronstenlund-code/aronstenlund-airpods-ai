@@ -231,6 +231,10 @@ final class AppContainer {
         // shortener (no server, no model).
         let shortener: any TextShortening = mock ? MockTextShortener() : TextShortenClient(config: .lumen, auth: auth, http: http)
         repetitionModel.compressor = SayCompressor(server: shortener, phone: OnDeviceGrader.forThisLaunch().model)
+        // A173 (D280, K126): "Skriv åt mig" and "Sammanfatta". The same server call as Komprimera; a pretend writer in
+        // the mock mode.
+        let texts: any TextWriting = mock ? MockTextWriter() : TextShortenClient(config: .lumen, auth: auth, http: http)
+        repetitionModel.writer = SayWriter(server: texts, phone: OnDeviceGrader.forThisLaunch().model)
         if let drillCloud { // A134 (D218, K94), A141 (K98): purchases, welcome credits and invitations
             let shop = CreditShop(front: AppStoreFront(), server: PurchaseClient(config: .lumen, auth: auth, http: http))
             shop.accountID = { await drillCloud.accountID() }

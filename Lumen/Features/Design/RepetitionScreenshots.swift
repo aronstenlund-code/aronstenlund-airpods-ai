@@ -102,6 +102,10 @@ enum RepetitionDemo {
                                       "repNotes", "repNotesCheck", "repNotesNothing",
                                       // … and the same notes while the phone's own voice reads (D270): no cost
                                       "repNotesPhone",
+                                      // A173 (D280, Ke99): Säg i AirPods as one question. The three choices (as
+                                      // they are when the phone can play clips, A174), the opened text with
+                                      // "Hur länge?" and the one button, "Mer" unfolded, and "Skriv åt mig"
+                                      "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe",
                                       // A117 (D205, Ke69): the month's questions, visible
                                       "repCredits", "repHomeCredits"]
 
@@ -531,7 +535,23 @@ enum RepetitionDemo {
         UserDefaults.standard.removeObject(forKey: SayText.mixKey)
         SayText.stagedCompressed = nil
         SayText.stagedPhoneVoice = name == "repNotesPhone"
-        if name == "repNotes" || name == "repNotesPhone" { // A171: notes of three parts in the field
+        SayText.stagedClips = name == "repSayStart"
+        SayText.stagedMore = name == "repSayMore" || name == "repNotes" || name == "repNotesPhone" // the parts are one step in
+        SayText.stagedTopic = name == "repSayWriteForMe" ? demo("fotosyntesen för åk 8", "photosynthesis for grade 8") : nil
+        if name == "repSayStart" { // A173: the question and the three choices, Senaste under them
+            model.store.save(history)
+            model.store.save(drill)
+            for text in [demo("Glosor vecka 12: hund – dog, katt – cat.", "Vocabulary week 12: hund – dog, katt – cat."), notes] {
+                var made = Drill.text(title: SaidText.title(text), summary: DrillSummary(subject: "", grade: "", covers: ""),
+                                      parts: SaidText.parts(text).map { DrillItem.textPart($0, part: .para) })
+                made.said = true
+                model.store.save(made)
+            }
+            SayText.stagedForScreenshots = nil
+            return
+        }
+        if name == "repNotes" || name == "repNotesPhone" || name == "repSaySimple" || name == "repSayMore" || name == "repSayWriteForMe" {
+            // A171: notes of three parts in the field. A173: the same text in the simple card.
             model.store.save(history)
             model.store.save(drill)
             var credits = DrillQuota(used: 264, limit: 1500, per: "month", resets: "2026-12-01")
@@ -846,6 +866,7 @@ enum RepetitionDemo {
                  "repHomeSaid", "repHomeSaidOnly", "repSayOnCard", "repSayUnlimited", "repSayStyle", "repSayVoices", "repSayVoicesUser",
                  "repOwnHome", "repOwnHomeFirst", "repOwnHomeEmpty", "repOwnOffer", "repOwnOfferDown",
                  "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes", "repNotesPhone",
+                 "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",
                  "repSayKeyboard", "repSayKeyboardStyle", "repSayKeyboardShort", "repSayKeyboardNumbers", "repShopShortKeyboard",

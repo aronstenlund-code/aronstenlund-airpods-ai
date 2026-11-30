@@ -855,6 +855,11 @@
   "text": "a field in the request",
   "utan inledning. Svara på svenska om texten är på svenska, annars på textens språk.": "a prompt to the phone's model"
  },
+ "Lumen/Core/Repetition/SayWriter.swift": {
+  "Du sammanfattar en text till det viktigaste att höra, högst en tredjedel så lång. Använd bara det som står i ": "instructions to the phone's own model",
+  "text": "a field of the request",
+  "texten: lägg inte till fakta. Ge bara sammanfattningen, utan inledning. Svara på textens språk.": "instructions to the phone's own model"
+ },
  "Lumen/Core/Repetition/TestPresses.swift": {
   "\\\\n": "an escape"
  },
@@ -1504,6 +1509,7 @@
   "Fysik": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Fysikprovet": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Geometri och historia om talen.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
+  "Glosor vecka 12: hund – dog, katt – cat.": "demo data for the pictures",
   "Gustav": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Göteborgska": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "HISTORIA – 1880–1918\\nNationalism = stark kärlek till den egna nationen.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
@@ -1586,6 +1592,7 @@
   "a i kvadrat plus b i kvadrat är c i kvadrat. Det gäller i en rätvinklig triangel.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "a² + b² = c².": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "a² + b² = c². Det gäller i en rätvinklig triangel.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
+  "fotosyntesen för åk 8": "demo data for the pictures",
   "text": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "year 9": "demo data for the pictures (Debug only), both languages",
   "åk 9": "demo data for the pictures (Debug only); Swedish until the English pictures need it"

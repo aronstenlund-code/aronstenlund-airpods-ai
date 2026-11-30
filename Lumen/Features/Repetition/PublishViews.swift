@@ -260,7 +260,7 @@ struct SchoolExamsView: View {
     var body: some View {
         List {
             if typeSize.isAccessibilitySize {
-                Section { WrappingTitleRow(title: String(localized: "Prov från din skola")) }
+                Section { WrappingTitleRow(title: String(localized: "Skolans prov")) }
             }
             Section {
                 Button { choosingSchool = true } label: {
@@ -319,7 +319,9 @@ struct SchoolExamsView: View {
             if !upcoming.isEmpty { Section("Kommande prov") { ForEach(upcoming) { row($0) } } }
             if !earlier.isEmpty { Section("Tidigare") { ForEach(earlier) { row($0) } } }
         }
-        .navigationTitle("Prov från din skola")
+        // Kelly (A169): the big heading is short enough not to be cut ("School quizzes"); the row on Start keeps
+        // "Prov från din skola".
+        .navigationTitle(String(localized: "Skolans prov"))
         .navigationBarTitleDisplayMode(typeSize.isAccessibilitySize ? .inline : .automatic)
         .refreshable { await load() }
         .task {

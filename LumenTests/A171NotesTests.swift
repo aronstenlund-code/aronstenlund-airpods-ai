@@ -215,7 +215,8 @@ import Testing
         #expect(String(format: en("Stycken · %lld"), 6) == "Parts · 6")
         #expect(String(format: en("Stycke %lld av %lld"), 2, 6) == "Part 2 of 6")
         #expect(en("Skriv, klistra in eller fota dina anteckningar") == "Type, paste or snap your notes")
-        #expect(en("Komprimera allt") == "Compress all")
+        #expect(NoteText.uncertainHint == "Prickade rader var svåra att läsa.") // Kelly: the dots mark lines
+        #expect(en("Prickade rader var svåra att läsa.") == "Dotted lines were hard to read.")
     }
 
     /// Ke98 §4 (D270): while the voice service is out and the phone's own voice reads the text, the card says so
@@ -224,8 +225,8 @@ import Testing
         #expect(RepetitionModel.isReadByPhone(problem: CloudDrillAudio.phoneLine))
         #expect(!RepetitionModel.isReadByPhone(problem: CloudDrillAudio.unavailableLine), "then the text is not read at all")
         #expect(!RepetitionModel.isReadByPhone(problem: nil))
-        #expect(NoteText.phoneVoice == "Läses med telefonens röst · gratis")
-        let en = AppLanguage.en.bundle.localizedString(forKey: "Läses med telefonens röst · gratis", value: "(missing)", table: nil)
-        #expect(en == "Read with the phone's voice · free")
+        #expect(NoteText.phoneVoice == "Läses med telefonens röst – gratis") // Ke99 §5: with a dash
+        let en = AppLanguage.en.bundle.localizedString(forKey: "Läses med telefonens röst – gratis", value: "(missing)", table: nil)
+        #expect(en == "Read with the phone's voice – free")
     }
 }

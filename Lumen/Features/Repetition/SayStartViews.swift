@@ -1,0 +1,179 @@
+import SwiftUI
+
+// A173 (D280, Kelly Ke99 `docs/design/sag-enkelt.md`): the pieces of the simple "Säg i AirPods": the card of a choice,
+// the small questions as buttons side by side, and the sheet of "Skriv åt mig".
+
+/// One of the three big choices: the symbol to the left, the title, and one line under it. The whole width.
+struct SayChoiceCard: View {
+    let choice: SayChoice
+    /// The beginning of a text that is already in the field, said in the place of the line (nothing is lost by
+    /// going back to the choices).
+    var draft: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: choice.symbol)
+                .font(.title2)
+                .foregroundStyle(Color.accentColor)
+                .frame(width: 40)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(verbatim: SayStartText.title(choice))
+                    .font(.headline)
+                    .foregroundStyle(Color.primary)
+                Text(verbatim: draft ?? SayStartText.line(choice))
+                    .font(.subheadline)
+                    .foregroundStyle(LumenColor.secondaryText)
+                    .lineLimit(draft == nil ? nil : 1)
+            }
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 4)
+            if !typeSize.isAccessibilitySize {
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color(.tertiaryLabel))
+                    .accessibilityHidden(true)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, minHeight: 76, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+}
+
+/// A small question with a few answers ("Hur länge?": En gång · I en kvart · I en timme): buttons side by side, the
+/// chosen one filled; under each other when they do not fit (the largest text, a small screen). Nothing is cut.
+/// On the dark card of the field.
+struct SaySegments<Option: Hashable>: View {
+    let options: [Option]
+    let title: (Option) -> String
+    @Binding var selection: Option
+    let identifier: String
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 6) { buttons }
+            VStack(spacing: 6) { buttons }
+        }
+        .sensoryFeedback(.selection, trigger: selection)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(identifier)
+    }
+
+    private var buttons: some View {
+        ForEach(options, id: \.self) { option in
+            let chosen = option == selection
+            Button {
+                selection = option
+            } label: {
+                Text(verbatim: title(option))
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.horizontal, 10)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .foregroundStyle(chosen ? Color.black : SayText.ink)
+                    .background(chosen ? SayText.accent : SayText.ink.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+            .buttonStyle(.pressFeedback)
+            .accessibilityAddTraits(chosen ? .isSelected : [])
+        }
+    }
+}
+
+/// "Skriv åt mig" (Ke99 §2a, Kevin's K126): a small sheet asks what it should be about, and "Skriv" has the text
+/// written. It is put in the field, where it is read and changed; nothing plays until Spela.
+struct WriteForMeSheet: View {
+    let writer: SayWriter
+    var onWritten: (String) -> Void
+
+    @State private var topic = ""
+    @State private var isWriting = false
+    @State private var note: String?
+    @FocusState private var focused: Bool
+    @Environment(\.dismiss) private var dismiss
+
+    private var canWrite: Bool { !topic.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !isWriting }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    TextField("", text: $topic, prompt: Text(verbatim: SayStartText.example), axis: .vertical)
+                        .lineLimit(2...5)
+                        .focused($focused)
+                        .submitLabel(.done)
+                        .padding(14)
+                        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .accessibilityLabel(SayStartText.about)
+                        .accessibilityIdentifier("say.topic")
+                        .onChange(of: topic) { _, new in
+                            note = nil
+                            if new.count > SayWriter.maxTopic { topic = String(new.prefix(SayWriter.maxTopic)) }
+                        }
+                    if let note {
+                        Text(verbatim: note)
+                            .font(.footnote)
+                            .foregroundStyle(LumenColor.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.horizontal, 4)
+                            .accessibilityIdentifier("say.topic.note")
+                    }
+                    Button {
+                        write()
+                    } label: {
+                        HStack(spacing: 8) {
+                            if isWriting { ProgressView().controlSize(.small).accessibilityHidden(true) }
+                            Text(verbatim: isWriting ? SayStartText.writing : SayStartText.write)
+                        }
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 28)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.capsule)
+                    .controlSize(.large)
+                    .disabled(!canWrite)
+                    .accessibilityIdentifier("say.topic.write")
+                }
+                .padding(16)
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle(SayStartText.about)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Avbryt")) { dismiss() } }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .onAppear {
+            #if DEBUG
+            if let staged = SayText.stagedTopic, topic.isEmpty { topic = staged }
+            #endif
+            focused = true
+        }
+        .accessibilityIdentifier("say.topic.sheet")
+    }
+
+    private func write() {
+        guard canWrite else { return }
+        let asked = topic
+        isWriting = true
+        note = nil
+        Task {
+            let result = await writer.write(about: asked)
+            isWriting = false
+            switch result {
+            case .wrote(let text):
+                onWritten(text)
+                dismiss()
+            case .failed(let line):
+                note = line
+                AccessibilityNotification.Announcement(line).post()
+            }
+        }
+    }
+}

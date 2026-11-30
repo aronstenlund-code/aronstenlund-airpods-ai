@@ -256,12 +256,11 @@ enum NoteText {
             : String(localized: "\(parts) stycken · ett varv ca \(minutes) min")
     }
     static func place(_ part: Int, of count: Int) -> String { String(localized: "Stycke \(part) av \(count)") }
-    static var compressAll: String { String(localized: "Komprimera allt") }
     static var compressPart: String { String(localized: "Komprimera stycket") }
     static var deletePart: String { String(localized: "Ta bort stycket") }
     static var playFromHere: String { String(localized: "Spelar från det här stycket") }
     /// Where the cost stands, while the voice service is out and the phone's own voice reads (D270; Ke98 §4).
-    static var phoneVoice: String { String(localized: "Läses med telefonens röst · gratis") }
+    static var phoneVoice: String { String(localized: "Läses med telefonens röst – gratis") }
 
     // Fota anteckningar
     static var snap: String { String(localized: "Fota anteckningar") }
@@ -273,5 +272,6 @@ enum NoteText {
     static var nothingFound: String { String(localized: "Ingen text hittades. Fota rakt ovanifrån i bra ljus.") }
     static var again: String { String(localized: "Fota igen") }
     static var reading: String { String(localized: "Läser texten på telefonen …") }
-    static var uncertainHint: String { String(localized: "Prickade ord var telefonen osäker på.") }
+    /// Kelly (review of A171): the dots mark whole lines, so the words say lines.
+    static var uncertainHint: String { String(localized: "Prickade rader var svåra att läsa.") }
 }

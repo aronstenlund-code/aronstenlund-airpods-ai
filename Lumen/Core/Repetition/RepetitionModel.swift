@@ -162,6 +162,10 @@ final class RepetitionModel {
     /// A163 (D259): Komprimera in Säg i AirPods. Nil in tests and scenes without it: the button is not shown then.
     var compressor: SayCompressor?
 
+    /// A173 (D280, K126): "Skriv åt mig" and "Sammanfatta" in Säg i AirPods. Nil in tests and scenes without it: the
+    /// buttons are not shown then.
+    var writer: SayWriter?
+
     /// A171 (D276): reads the text of photographed notes, on the phone (Apple's text recognition). A pretend reader
     /// in the test builds when asked for (`-NoteScanMock 1`).
     @ObservationIgnored var noteReader: any NoteReading = VisionNoteReader()

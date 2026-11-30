@@ -6481,22 +6481,12 @@
 {
 "comment": "",
 "file": "PublishViews",
-"key": "Prov från din skola"
-},
-{
-"comment": "",
-"file": "PublishViews",
 "key": "Kommande prov"
 },
 {
 "comment": "",
 "file": "PublishViews",
 "key": "Tidigare"
-},
-{
-"comment": "",
-"file": "PublishViews",
-"key": "Prov från din skola"
 },
 {
 "comment": "",
@@ -8311,16 +8301,6 @@
 {
 "comment": "",
 "file": "SayViews",
-"key": "%lld minuter"
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Hur länge, %@"
-},
-{
-"comment": "",
-"file": "SayViews",
 "key": "Tempo, %@"
 },
 {
@@ -8347,11 +8327,6 @@
 "comment": "",
 "file": "SayViews",
 "key": "EarMind får inte använda kameran. Tillåt den i Inställningar, eller välj bilder ur bildbiblioteket."
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Spela i"
 },
 {
 "comment": "",

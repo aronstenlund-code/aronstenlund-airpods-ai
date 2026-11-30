@@ -63,8 +63,12 @@ struct CheckTextSheet: View {
                     ContentUnavailableView {
                         Label(NoteText.nothingFound, systemImage: "text.viewfinder")
                     } actions: {
-                        Button(NoteText.again) { takeAnother() }
-                            .buttonStyle(.borderedProminent)
+                        // Kelly (review of A171): air above it, and toned as "Fota en sida till".
+                        Button { takeAnother() } label: { Label(NoteText.again, systemImage: "camera") }
+                            .buttonStyle(.bordered)
+                            .buttonBorderShape(.capsule)
+                            .tint(.accentColor)
+                            .padding(.top, 16)
                             .accessibilityIdentifier("noteCheck.again")
                     }
                 } else {
@@ -271,24 +275,16 @@ struct NotePartsList: View {
     let onPlay: (NotePart) -> Void
     var onCompress: (NotePart) -> Void = { _ in }
     var onDelete: (NotePart) -> Void = { _ in }
-    var onCompressAll: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(verbatim: NoteText.heading(parts.count))
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(LumenColor.secondaryText)
-                    .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: 8)
-                if canCompress {
-                    Button(NoteText.compressAll, action: onCompressAll)
-                        .font(.footnote)
-                        .disabled(isBusy)
-                        .accessibilityIdentifier("notes.compressAll")
-                }
-            }
-            .padding(.horizontal, 4)
+            // Kelly (review of A171): no "Komprimera allt" here; the card's own Komprimera does that, and one part
+            // is compressed with a long press.
+            Text(verbatim: NoteText.heading(parts.count))
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(LumenColor.secondaryText)
+                .accessibilityAddTraits(.isHeader)
+                .padding(.horizontal, 4)
             VStack(spacing: 0) {
                 ForEach(parts) { part in
                     if part.id > 0 { Divider().padding(.leading, 16) }
@@ -303,7 +299,6 @@ struct NotePartsList: View {
     private func row(_ part: NotePart) -> some View {
         let isCurrent = current == part.id
         let about = NoteText.about(NoteParts.seconds(chars: part.chars, tempo: tempo))
-        let line = part.preview.isEmpty ? about : "\(part.preview) · \(about)"
         return Button { onPlay(part) } label: {
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -311,13 +306,21 @@ struct NotePartsList: View {
                         .fontWeight(.semibold)
                         .foregroundStyle(isCurrent ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.primary))
                         .lineLimit(1)
-                    Text(verbatim: line)
-                        .font(.footnote)
-                        .foregroundStyle(LumenColor.secondaryText)
-                        .lineLimit(1)
-                        .monospacedDigit()
+                    if !part.preview.isEmpty {
+                        Text(verbatim: part.preview)
+                            .font(.footnote)
+                            .foregroundStyle(LumenColor.secondaryText)
+                            .lineLimit(1)
+                    }
                 }
                 Spacer(minLength: 0)
+                // Kelly (review of A171): the length is always seen, to the right in grey; only the words are cut.
+                Text(verbatim: about)
+                    .font(.footnote)
+                    .foregroundStyle(LumenColor.secondaryText)
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .fixedSize()
                 Image(systemName: isCurrent ? "waveform" : "chevron.right")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(isCurrent ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(.tertiaryLabel)))
