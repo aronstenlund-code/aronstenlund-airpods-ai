@@ -1,3 +1,4 @@
+import AVFAudio
 import Foundation
 import Testing
 @testable import Lumen
@@ -77,7 +78,46 @@ enum A174 {
 
     @MainActor final class Clock {
         var date = Date(timeIntervalSince1970: 1_800_000_000)
-        func pass(_ seconds: TimeInterval) { date += seconds }
+    }
+
+    /// What the wait said when it ended.
+    @MainActor final class Box {
+        var over: [Bool] = []
+    }
+
+    /// Every timer the session has made (the wait's silent timer is one of them).
+    @MainActor final class Timers {
+        var made: [MockTimer] = []
+        var last: MockTimer { made[made.count - 1] }
+        func make() -> MockTimer {
+            let timer = MockTimer()
+            made.append(timer)
+            return timer
+        }
+    }
+
+    /// A session with the mock player, its own clock and timers, and headphones in.
+    static func session(_ source: MockSource, _ timers: Timers, _ clock: Clock) -> RepetitionSession {
+        let session = RepetitionSession(inputs: [], makeSource: { source }, makeTimer: { timers.make() },
+                                        defaults: UserDefaults(suiteName: "a174-\(UUID().uuidString)") ?? .standard,
+                                        activatesAudioSession: false)
+        session.now = { clock.date }
+        session.hasHeadphones = { true }
+        return session
+    }
+
+    /// The only way to a voice and to the server for sound: counts every time it is asked for anything.
+    @MainActor final class CountingAudio: DrillAudioProviding {
+        var asked: [String] = []
+        func progress(for drill: Drill) -> (ready: Int, total: Int) { asked.append("progress"); return (0, 0) }
+        func prepare(_ drill: Drill) async { asked.append("prepare") }
+        func tracks(for drill: Drill) -> [RepetitionTrack]? { asked.append("tracks"); return nil }
+        func track(for drill: Drill, at index: Int) -> RepetitionTrack? { asked.append("track"); return nil }
+        func problem(for drill: Drill) -> String? { asked.append("problem"); return nil }
+        func cue(for drill: Drill) -> URL? { asked.append("cue"); return nil }
+        func reading(for drill: Drill, part index: Int) -> ReadingAudio? { asked.append("reading"); return nil }
+        func startAudio(_ drill: Drill) async -> Bool { asked.append("startAudio"); return true }
+        func isStarting(_ drill: Drill) -> Bool { asked.append("isStarting"); return false }
     }
 
     /// The band's model on its own: a pretend player that says what it was asked to play.
@@ -93,6 +133,14 @@ enum A174 {
         var ended = 0
         var answer: SayBandStart = .playing
         var place: (clip: Int, of: Int)?
+        /// The player's wait, pretended: what it was asked to wait for, and the way to end it.
+        var waits: [(until: Date, name: String)] = []
+        var waitOver: (@MainActor (Bool) -> Void)?
+        var waitCancels = 0
+        var waitResumes = 0
+        var prepared: [[SayClip]] = []
+        var prepareAnswer: SayBandStart = .playing
+        var busy = false
 
         init(video: Video = Video(), folder given: URL? = nil) throws {
             let folder = try given ?? A79A81RepetitionTests.folder("a174")
@@ -104,7 +152,6 @@ enum A174 {
             let band = SayBandModel(store: store, recorder: recorder, video: video, reminders: reminders,
                                     makeSource: { source }, activatePlayback: {})
             band.now = { clock.date }
-            band.wait = { _ in try? await Task.sleep(for: .seconds(3_600)) } // never by itself in a test
             self.folder = folder
             self.store = store
             self.recorder = recorder
@@ -118,6 +165,29 @@ enum A174 {
             }
             band.playingPlace = { [unowned self] in self.place }
             band.endPlayback = { [unowned self] in self.ended += 1 }
+            band.prepare = { [unowned self] clips in
+                self.prepared.append(clips)
+                return self.prepareAnswer
+            }
+            band.startWait = { [unowned self] date, name, over in
+                self.waits.append((date, name))
+                self.waitOver = over
+            }
+            band.cancelWait = { [unowned self] in
+                self.waitCancels += 1
+                self.waitOver = nil
+            }
+            band.resumeWait = { [unowned self] in self.waitResumes += 1 }
+            band.isWaiting = { [unowned self] in self.waitOver != nil }
+            band.isBusy = { [unowned self] in self.busy }
+        }
+
+        /// The player says the wait is over, and the band's answer to it has run.
+        func endWait(begins: Bool) async {
+            let over = waitOver
+            waitOver = nil
+            over?(begins)
+            for _ in 0..<50 { await Task.yield() }
         }
     }
 
@@ -132,28 +202,43 @@ enum A174 {
         let store: SayBandStore
         let band: SayBandModel
         let clock: Clock
+        let timers: Timers
+        let reminders: Reminders
 
-        init() throws {
+        init(audio given: (any DrillAudioProviding)? = nil) throws {
             let folder = try A79A81RepetitionTests.folder("a174")
             let drills = DrillStore(url: folder.appendingPathComponent("drills.json"))
             let defaults = UserDefaults(suiteName: "a174-\(UUID().uuidString)") ?? .standard
             let source = MockSource()
             let clock = Clock()
-            let session = RepetitionSession(inputs: [], makeSource: { source }, makeTimer: { MockTimer() }, defaults: defaults,
+            let timers = Timers()
+            let session = RepetitionSession(inputs: [], makeSource: { source }, makeTimer: { timers.make() }, defaults: defaults,
                                             activatesAudioSession: false)
             session.now = { clock.date }
+            session.hasHeadphones = { true }
             let voice = DeviceVoiceDrillAudio(folder: folder, makesSound: false)
-            let model = RepetitionModel(store: drills, session: session, maker: MockDrillMaker(), audio: voice,
+            let model = RepetitionModel(store: drills, session: session, maker: MockDrillMaker(), audio: given ?? voice,
                                         sharing: DrillShareClient(cloud: nil), remote: RemoteCommandHub(), cloud: nil,
                                         defaults: defaults)
             let store = SayBandStore(folder: folder.appendingPathComponent("band"))
-            let band = SayBandModel(store: store, recorder: Recorder(), video: Video(), reminders: Reminders(),
+            let reminders = Reminders()
+            let band = SayBandModel(store: store, recorder: Recorder(), video: Video(), reminders: reminders,
                                     makeSource: { source }, activatePlayback: {})
+            band.now = { clock.date }
             band.player = { [unowned model, unowned store] clips, minutes in
                 await model.playBand(clips, id: store.bandID, repeatMinutes: minutes) { store.url($0) }
             }
             band.playingPlace = { [unowned model] in model.playingBandClip }
+            // As the app wires it (`AppContainer`): the wait is the player's own.
+            band.prepare = { [unowned model] clips in await model.prepareBand(clips) }
+            band.startWait = { [unowned session] date, name, over in session.waitToBegin(until: date, name: name, then: over) }
+            band.cancelWait = { [unowned session] in session.cancelWait() }
+            band.resumeWait = { [unowned session] in session.resumeWait() }
+            band.isWaiting = { [unowned session] in session.isWaiting }
+            band.isBusy = { [unowned session] in session.isActive }
             model.band = band
+            self.timers = timers
+            self.reminders = reminders
             self.folder = folder
             self.drills = drills
             self.source = source
@@ -183,7 +268,10 @@ enum A174 {
         #expect(SayBandText.clock(3_725) == "1:02:05" && SayBandText.clock(0) == "0:00")
         #expect(SayBandText.summary(clips: 3, seconds: 236) == "Ditt band · 3 klipp · ca 4 min")
         #expect(SayBandText.place(2, of: 3) == "Klipp 2 av 3")
-        #expect(SayBandText.laterLine == "Om en timme får du en påminnelse. Tryck på den, så börjar det.")
+        #expect(SayBandText.laterLine == "Det börjar om en timme. Ha dina AirPods i.")
+        #expect(SayBandText.startsIn(59 * 60) == "Startar om 59 min" && SayBandText.startsIn(59 * 60 + 1) == "Startar om 60 min")
+        #expect(SayBandText.startsIn(61) == "Startar om 2 min" && SayBandText.startsIn(60) == "Startar om 1 min")
+        #expect(SayBandText.startsIn(40) == "Startar strax")
     }
 
     @Test func aTextKeepsItsSoundChoice() {
@@ -370,96 +458,146 @@ enum A174 {
     }
 }
 
-/// D281: "Om en timme" is a reminder to tap; with the app open at that time the band begins by itself.
+/// D281: "Om en timme" starts when Spela is pressed, waits in the player with silence playing, and begins by itself.
+/// Here the band's side of it, with the player's wait pretended; the wait itself is in `A174WaitTests`.
 @MainActor
 @Suite struct A174LaterTests {
-    @Test func omEnTimmeSetsAReminder() async throws {
+    @Test func omEnTimmeStartsTheWaitAtOnce() async throws {
         let rig = try A174.Rig()
         #expect(await rig.band.playLater(repeatMinutes: 15) == false, "nothing to play")
         rig.band.addText("Ett")
         #expect(await rig.band.playLater(repeatMinutes: 15))
         let at = rig.clock.date.addingTimeInterval(3_600)
-        #expect(rig.reminders.scheduled == [at])
+        #expect(rig.prepared.count == 1 && rig.prepared[0] == rig.band.clips, "a text's sound is asked for now, not in an hour")
+        #expect(rig.waits.count == 1 && rig.waits[0].until == at && rig.waits[0].name == "Ditt band")
+        #expect(rig.band.later == SayLater(at: at, repeatMinutes: 15) && rig.played.isEmpty, "nothing is heard yet")
+        // The reminder comes a little after the time, so it is only seen if the band did not begin.
+        #expect(rig.reminders.scheduled == [at.addingTimeInterval(SayBandModel.reminderDelay)])
         #expect(rig.reminders.titles == ["Dags att lyssna · Tryck här, så börjar det i dina AirPods."])
-        #expect(rig.band.later == SayLater(at: at, repeatMinutes: 15) && rig.played.isEmpty, "nothing plays now")
-
-        // There after the app was closed.
-        #expect(SayBandStore(folder: rig.folder).later == SayLater(at: at, repeatMinutes: 15))
-        rig.band.cancelLater()
-        #expect(rig.band.later == nil && rig.reminders.cancels == 1 && SayBandStore(folder: rig.folder).later == nil)
+        #expect(SayBandStore(folder: rig.folder).later == SayLater(at: at, repeatMinutes: 15), "there after the app was closed")
     }
 
-    @Test func withoutNotificationsItSaysSo() async throws {
-        let rig = try A174.Rig()
-        rig.band.addText("Ett")
-        rig.reminders.allowed = false
-        #expect(await rig.band.playLater(repeatMinutes: nil) == false)
-        #expect(rig.band.later == nil)
-        #expect(rig.band.problem == "EarMind får inte skicka påminnelser. Slå på dem i Inställningar › EarMind › Aviseringar.")
-    }
-
-    @Test func aTapOnTheReminderPlaysTheBand() async throws {
+    @Test func whenTheTimeComesTheBandBegins() async throws {
         let rig = try A174.Rig()
         rig.band.addText("Ett")
         await rig.band.playLater(repeatMinutes: 60)
-        rig.clock.date += 3_600 + 40 * 60 // tapped 40 minutes late: a tap always plays
-        #expect(await rig.band.reminderCame(tapped: true) == .playing)
-        #expect(rig.played.count == 1 && rig.played[0].minutes == 60)
-        #expect(rig.band.later == nil && rig.store.later == nil)
-        #expect(await rig.band.reminderCame(tapped: false) == .empty && rig.played.count == 1, "only once")
+        rig.clock.date += 3_600
+        await rig.endWait(begins: true)
+        #expect(rig.played.count == 1 && rig.played[0].minutes == 60 && rig.played[0].clips == rig.band.clips)
+        #expect(rig.band.later == nil && rig.store.later == nil && rig.reminders.cancels == 1, "no reminder for what began")
+        #expect(rig.waitCancels == 0, "the wait went over into the band; it was not cancelled")
     }
 
-    @Test func withTheAppOpenItBeginsByItself() async throws {
+    @Test func itWorksWithoutNotifications() async throws {
+        let rig = try A174.Rig()
+        rig.band.addText("Ett")
+        rig.reminders.allowed = false
+        #expect(await rig.band.playLater(repeatMinutes: nil))
+        #expect(rig.waits.count == 1 && rig.band.later != nil && rig.band.problem == nil)
+    }
+
+    @Test func aTextWithoutSoundIsSaidAtOnceNotInAnHour() async throws {
+        let rig = try A174.Rig()
+        rig.band.addText("Ett")
+        rig.prepareAnswer = .refused("Inga krediter kvar.")
+        #expect(await rig.band.playLater(repeatMinutes: nil) == false)
+        #expect(rig.band.problem == "Inga krediter kvar." && rig.waits.isEmpty && rig.band.later == nil)
+    }
+
+    @Test func avbrytEndsTheWait() async throws {
         let rig = try A174.Rig()
         rig.band.addText("Ett")
         await rig.band.playLater(repeatMinutes: nil)
-        #expect(await rig.band.reminderCame(tapped: false) == .empty && rig.played.isEmpty, "not before its time")
-        await rig.band.cameBack()
-        #expect(rig.played.isEmpty)
-        rig.clock.date += 3_600 + 5
-        await rig.band.cameBack()
-        #expect(rig.played.count == 1 && rig.band.later == nil, "the app was open (or opened) as the time came")
+        rig.band.cancelLater()
+        #expect(rig.waitCancels == 1 && rig.reminders.cancels == 1 && rig.band.later == nil && rig.store.later == nil)
+        rig.band.cancelLater()
+        #expect(rig.waitCancels == 1, "nothing to cancel")
     }
 
-    @Test func theWaitInTheAppPlaysWhenTheTimeComes() async throws {
+    @Test func theHiddenTwoMinutesIsOnlyInTheTestMode() async throws {
         let rig = try A174.Rig()
+        #expect(rig.band.testDelay == nil)
+        rig.band.testMode = { true }
+        #expect(rig.band.testDelay == 120)
         rig.band.addText("Ett")
-        let clock = rig.clock
-        rig.band.wait = { seconds in await clock.pass(seconds) }
-        await rig.band.playLater(after: 600, repeatMinutes: 15)
-        for _ in 0..<200 where rig.played.isEmpty { await Task.yield() }
-        try await Task.sleep(for: .milliseconds(50))
-        #expect(rig.played.count == 1 && rig.played[0].minutes == 15 && rig.band.later == nil)
+        await rig.band.playLater(after: 120, repeatMinutes: nil)
+        #expect(rig.waits.last?.until == rig.clock.date.addingTimeInterval(120))
     }
 
-    @Test func longAfterTheTimeNothingBeginsByItself() async throws {
-        let rig = try A174.Rig()
-        rig.band.addText("Ett")
-        await rig.band.playLater(repeatMinutes: 15)
-        rig.clock.date += 3_600 + 16 * 60
-        #expect(rig.band.later == nil, "not shown as waited for any more")
-        await rig.band.cameBack()
-        #expect(rig.played.isEmpty && rig.store.later == nil)
-        // The reminder is still in the list: a tap on it plays, as long as nothing else of the band plays.
-        rig.place = (1, 1)
-        #expect(await rig.band.reminderCame(tapped: true) == .empty)
-        rig.place = nil
-        #expect(await rig.band.reminderCame(tapped: true) == .playing && rig.played.last?.minutes == 15)
-    }
-
-    @Test func spelaNowForgetsATimeThatHasPassed() async throws {
+    @Test func spelaNowLetsTheTimeGo() async throws {
         let rig = try A174.Rig()
         rig.band.addText("Ett")
         await rig.band.playLater(repeatMinutes: nil)
-        await rig.band.play(repeatMinutes: nil)
-        #expect(rig.store.later != nil, "Spela now leaves a coming time alone")
-        rig.clock.date += 3_700
-        await rig.band.play(repeatMinutes: nil)
-        #expect(rig.store.later == nil)
+        #expect(await rig.band.play(repeatMinutes: nil) == .playing)
+        #expect(rig.store.later == nil && rig.waitCancels == 1, "one thing at a time")
         rig.band.addText("Två")
         await rig.band.playLater(repeatMinutes: nil)
         rig.band.clear()
-        #expect(rig.store.later == nil && rig.reminders.cancels >= 1, "no reminder for an empty band")
+        #expect(rig.store.later == nil && rig.waitCancels == 2, "no wait for an empty band")
+    }
+
+    @Test func aWaitThatWasLostIsTakenUpAgainWhenTheAppOpens() async throws {
+        let rig = try A174.Rig()
+        rig.band.addText("Ett")
+        await rig.band.playLater(repeatMinutes: 15)
+        // The app was closed: a new model on the same folder, with no wait in the player.
+        let again = try A174.Rig(folder: rig.folder)
+        #expect(again.band.later?.repeatMinutes == 15 && again.waits.isEmpty)
+        again.busy = true
+        await again.band.cameBack()
+        #expect(again.waits.isEmpty, "not over something that plays")
+        again.busy = false
+        await again.band.cameBack()
+        #expect(again.waits.count == 1 && again.waits[0].until == rig.clock.date.addingTimeInterval(3_600))
+        await again.band.cameBack()
+        #expect(again.waits.count == 1 && again.waitResumes == 1, "a wait that is there only goes on")
+    }
+
+    @Test func openedJustAfterTheTimeItBeginsAndLongAfterItDoesNot() async throws {
+        let rig = try A174.Rig()
+        rig.band.addText("Ett")
+        await rig.band.playLater(repeatMinutes: 15)
+        let late = try A174.Rig(folder: rig.folder)
+        late.clock.date = rig.clock.date.addingTimeInterval(3_600 + 5 * 60)
+        await late.band.cameBack()
+        #expect(late.played.count == 1 && late.played[0].minutes == 15 && late.store.later == nil)
+
+        let other = try A174.Rig()
+        other.band.addText("Ett")
+        await other.band.playLater(repeatMinutes: 15)
+        let longAfter = try A174.Rig(folder: other.folder)
+        longAfter.clock.date = other.clock.date.addingTimeInterval(3_600 + 16 * 60)
+        #expect(longAfter.band.later == nil, "not shown as waited for any more")
+        await longAfter.band.cameBack()
+        #expect(longAfter.played.isEmpty && longAfter.store.later == nil, "nothing begins by itself that late")
+        // The reminder is in the list: a tap on it plays, as long as nothing else of the band plays.
+        longAfter.place = (1, 1)
+        #expect(await longAfter.band.reminderCame(tapped: true) == .empty)
+        longAfter.place = nil
+        #expect(await longAfter.band.reminderCame(tapped: true) == .playing && longAfter.played.last?.minutes == 15)
+    }
+
+    @Test func theWaitGivenUpLeavesTheReminderToTap() async throws {
+        let rig = try A174.Rig()
+        rig.band.addText("Ett")
+        await rig.band.playLater(repeatMinutes: 60)
+        rig.clock.date += 3_600 + 20 * 60
+        await rig.endWait(begins: false) // iOS held the sound past the time (a long call)
+        #expect(rig.played.isEmpty && rig.store.later == nil)
+        #expect(await rig.band.reminderCame(tapped: false) == .empty && rig.played.isEmpty)
+        #expect(await rig.band.reminderCame(tapped: true) == .playing && rig.played.last?.minutes == 60)
+    }
+
+    @Test func aTapOnTheReminderPlaysWhatDidNotBegin() async throws {
+        let rig = try A174.Rig()
+        rig.band.addText("Ett")
+        await rig.band.playLater(repeatMinutes: 60)
+        #expect(await rig.band.reminderCame(tapped: true) == .empty && rig.played.isEmpty, "an old reminder, before the new time")
+        rig.clock.date += 3_600 + 40
+        // iOS had put the app to rest: the wait is still "there" but never fired. The tap plays.
+        #expect(await rig.band.reminderCame(tapped: true) == .playing)
+        #expect(rig.played.count == 1 && rig.played[0].minutes == 60 && rig.waitCancels == 1 && rig.store.later == nil)
+        #expect(await rig.band.reminderCame(tapped: false) == .empty && rig.played.count == 1, "only once")
     }
 
     @Test func aTapBeforeTheAppIsReadyIsKept() {
@@ -479,6 +617,132 @@ enum A174 {
         LumenNotifications.sayLaterCame(tapped: true)
         LumenNotifications.sayLaterCame(tapped: false)
         #expect(came == [true, false])
+    }
+}
+
+/// D281: the wait itself, in the player's own audio session: silence plays, the Lock Screen counts down, an
+/// interruption pauses it while the time goes on, and at the time it goes over into what was asked for.
+@MainActor
+@Suite struct A174WaitTests {
+    typealias MockSource = A78RepetitionTests.MockSource
+
+    private func waiting(_ seconds: TimeInterval = 3_600) -> (RepetitionSession, A174.Timers, A174.Clock, A174.Box) {
+        let timers = A174.Timers()
+        let clock = A174.Clock()
+        let session = A174.session(MockSource(), timers, clock)
+        let box = A174.Box()
+        session.waitToBegin(until: clock.date.addingTimeInterval(seconds), name: "Ditt band") { box.over.append($0) }
+        return (session, timers, clock, box)
+    }
+
+    @Test func silencePlaysWhileItWaitsAndTheLockScreenCountsDown() throws {
+        let (session, timers, clock, box) = waiting()
+        #expect(session.isWaiting && session.waitSecondsLeft == 3_600 && !session.isActive)
+        #expect(timers.made.count == 1 && timers.last.pending?.seconds == RepetitionSession.waitTick,
+                "the timer is the one that plays silence (D148): the app stays awake with the screen locked")
+        var wait = try #require(session.wait)
+        var shown = RepetitionSession.waitingNowPlaying(wait, now: clock.date)
+        #expect(shown.title == "Startar om 60 min" && shown.artist == "EarMind" && shown.album == "Ditt band")
+        #expect(shown.elapsed == 0 && shown.duration == 3_600 && shown.rate == 1, "the Lock Screen's own clock runs")
+
+        clock.date += 61
+        timers.last.fire()
+        wait = try #require(session.wait)
+        shown = RepetitionSession.waitingNowPlaying(wait, now: clock.date)
+        #expect(shown.title == "Startar om 59 min" && shown.elapsed == 61)
+        #expect(timers.made.count == 1 && timers.last.pending != nil && box.over.isEmpty, "the same silence goes on")
+
+        clock.date += 3_600 - 61 - 5
+        timers.last.fire()
+        #expect(timers.last.pending?.seconds == 5, "the last tick ends at the time itself")
+    }
+
+    @Test func atTheTimeItGoesOverWithTheSessionStillOn() throws {
+        let (session, timers, clock, box) = waiting(120)
+        clock.date += 120
+        timers.last.fire()
+        #expect(box.over == [true] && !session.isWaiting)
+        #expect(session.isHolding && timers.last.pending?.seconds == RepetitionSession.holdSeconds,
+                "the silence goes on until the first sound: the audio session is never off in between")
+        // What was asked for starts: the hold ends when it plays.
+        session.startReading(A172Notes.drill, saying: .init(repeatMinutes: nil)) { A172Notes.audio($0) }
+        #expect(!session.isHolding && session.isActive)
+    }
+
+    @Test func anInterruptionPausesTheSilenceAndTheTimeGoesOn() {
+        let (session, timers, clock, box) = waiting()
+        session.interruption(typeRaw: AVAudioSession.InterruptionType.began.rawValue, optionsRaw: 0)
+        #expect(session.waitInterrupted && timers.last.pending == nil && session.isWaiting)
+        clock.date += 600 // a ten-minute call
+        #expect(session.waitSecondsLeft == 3_000, "the countdown is the clock's, not the silence's")
+        session.interruption(typeRaw: AVAudioSession.InterruptionType.ended.rawValue, optionsRaw: 0)
+        #expect(!session.waitInterrupted && session.reactivations == 1 && timers.last.pending != nil,
+                "the silence goes on, also when iOS does not say shouldResume: the user asked for this wait")
+        #expect(box.over.isEmpty)
+    }
+
+    @Test func aCallOverTheTimeBeginsWhenItEnds() {
+        let (session, _, clock, box) = waiting(120)
+        session.interruption(typeRaw: AVAudioSession.InterruptionType.began.rawValue, optionsRaw: 0)
+        clock.date += 300
+        #expect(box.over.isEmpty, "nothing begins during the call")
+        session.interruption(typeRaw: AVAudioSession.InterruptionType.ended.rawValue, optionsRaw: 0)
+        #expect(box.over == [true])
+    }
+
+    @Test func longAfterTheTimeItIsGivenUp() {
+        let (session, _, clock, box) = waiting(120)
+        session.interruption(typeRaw: AVAudioSession.InterruptionType.began.rawValue, optionsRaw: 0)
+        clock.date += 120 + RepetitionSession.waitLateLimit + 1
+        session.resumeWait()
+        #expect(box.over == [false] && !session.isWaiting && !session.isHolding)
+    }
+
+    @Test func itDoesNotBeginOnTheSpeakerWhenItWasAskedForWithAirPods() throws {
+        let (session, timers, clock, box) = waiting(120)
+        session.hasHeadphones = { false } // the AirPods were taken out
+        clock.date += 120
+        timers.last.fire()
+        #expect(box.over.isEmpty && session.isWaiting && session.waitsForHeadphones)
+        let wait = try #require(session.wait)
+        let shown = RepetitionSession.waitingNowPlaying(wait, now: clock.date, waitsForHeadphones: true)
+        #expect(shown.title == "Väntar på dina AirPods" && shown.rate == 0)
+        session.hasHeadphones = { true }
+        clock.date += 40
+        timers.last.fire()
+        #expect(box.over == [true], "it begins when they are back in")
+    }
+
+    @Test func askedForOnTheSpeakerItBeginsOnTheSpeaker() {
+        let timers = A174.Timers()
+        let clock = A174.Clock()
+        let session = A174.session(MockSource(), timers, clock)
+        session.hasHeadphones = { false }
+        let box = A174.Box()
+        session.waitToBegin(until: clock.date.addingTimeInterval(120), name: "Ditt band") { box.over.append($0) }
+        clock.date += 120
+        timers.last.fire()
+        #expect(box.over == [true])
+    }
+
+    @Test func aPressWhileItWaitsDoesNothingAndAvbrytEndsIt() {
+        let (session, timers, _, box) = waiting()
+        session.press(.long)
+        session.remote(.pause)
+        session.remote(.play)
+        #expect(session.isWaiting && timers.last.pending != nil && box.over.isEmpty, "an AirPod taken out sends Pause")
+        session.cancelWait()
+        #expect(!session.isWaiting && timers.last.pending == nil && box.over.isEmpty && !session.isHolding)
+    }
+
+    @Test func startingSomethingElseEndsTheWait() {
+        let (session, _, _, box) = waiting()
+        session.startReading(A172Notes.drill, saying: .init(repeatMinutes: nil)) { A172Notes.audio($0) }
+        #expect(!session.isWaiting && session.isActive && box.over.isEmpty)
+        session.stop()
+        let (other, timers, _, _) = waiting()
+        other.stop()
+        #expect(!other.isWaiting && timers.last.pending == nil)
     }
 }
 
@@ -583,6 +847,56 @@ enum A174 {
         #expect(stage.drills.drills.isEmpty, "nothing saved as a text, nothing asked of the server")
         stage.model.end()
         #expect(stage.band.playing == nil)
+    }
+
+    @Test func omEnTimmeGoesOverIntoTheBandWithTheScreenLocked() async throws {
+        let stage = try A174.Stage()
+        try stage.voiced(["Ett."])
+        await stage.band.startRecording()
+        let recording = try #require(stage.band.stopRecording())
+        stage.band.addText("Ett.")
+        #expect(await stage.band.playLater(after: 120, repeatMinutes: 15))
+        #expect(stage.session.isWaiting && stage.source.made.isEmpty, "silence, and nothing of the band yet")
+        #expect(stage.drills.drills.count == 1, "the text was saved and its sound asked for when Spela was pressed")
+        let silent = stage.timers.last
+        #expect(silent.pending != nil)
+
+        stage.clock.date += 120
+        silent.fire()
+        for _ in 0..<200 where stage.session.reader == nil { await Task.yield() }
+        let reader = try #require(stage.session.reader)
+        #expect(!stage.session.isWaiting && !stage.session.isHolding && stage.session.isActive)
+        #expect(stage.source.last.url.lastPathComponent == recording.file && reader.sections.count == 2)
+        #expect(stage.session.saying?.repeatMinutes == 15 && stage.band.later == nil)
+        #expect(stage.reminders.cancels == 1, "it began, so the reminder is not needed")
+    }
+
+    @Test func aRecordingAndAVideosSoundNeverGoToAVoiceOrTheServer() async throws {
+        let audio = A174.CountingAudio()
+        let stage = try A174.Stage(audio: audio)
+        let before = audio.asked // whatever the model asks of it at its own start
+        await stage.band.startRecording()
+        let recording = try #require(stage.band.stopRecording())
+        let copy = FileManager.default.temporaryDirectory.appendingPathComponent("picked-\(UUID().uuidString).mov")
+        try Data("video".utf8).write(to: copy)
+        let video = try #require(await stage.band.addVideo(from: copy))
+
+        #expect(await stage.band.play(repeatMinutes: 15) == .playing)
+        stage.source.last.finish()
+        stage.source.last.finish() // round two begins
+        #expect(stage.source.made.map(\.url.lastPathComponent) == [recording.file, video.file, recording.file].compactMap { $0 })
+        #expect(audio.asked == before, "nothing was asked of the voice or the server: no /tts, no /drill, no credits")
+        #expect(stage.drills.drills.isEmpty, "and nothing was saved as a text")
+
+        stage.model.end()
+        #expect(await stage.band.playLater(after: 120, repeatMinutes: nil))
+        stage.clock.date += 120
+        stage.timers.last.fire()
+        for _ in 0..<200 where stage.session.reader == nil { await Task.yield() }
+        #expect(stage.session.reader != nil && audio.asked == before, "nor when it is played later")
+        // The files are played as they are: the very files that were recorded and taken out.
+        let plan = SayBandPlan.make(id: stage.store.bandID, clips: stage.band.clips, texts: [:]) { stage.store.url($0) }
+        #expect(plan.pieces.allSatisfy { $0.drillID == nil && $0.file != nil })
     }
 
     #if DEBUG

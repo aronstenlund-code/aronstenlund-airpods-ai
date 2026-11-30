@@ -4,10 +4,12 @@ import Observation
 /// A174 (D280, Kelly Ke99): the band in "Säg i AirPods". What the user wants to hear, one clip after the other: a
 /// text read by a voice, an own recording, the sound of a video. It plays in order through the same player as a said
 /// text (so the AirPods presses, the Lock Screen and the interruptions are A172's), "I en kvart" and "I en timme"
-/// play the whole band again until the time is out, and "Om en timme" sets a reminder to tap (D281).
+/// play the whole band again until the time is out, and "Om en timme" waits with silence playing and begins by
+/// itself, also with the screen locked (D281).
 ///
-/// Recordings and video sound are made and kept on the phone. Only a text's words go to the server, as for any said
-/// text. The views are Angela Fable's (A173).
+/// Recordings and video sound are made and kept on the phone and are played exactly as they are: no voice reads
+/// them, nothing of them goes to the server, and they cost nothing (D281). Only a text's words go to the server, as
+/// for any said text. The views are Angela Fable's (A173).
 @MainActor
 @Observable
 final class SayBandModel {
@@ -26,9 +28,21 @@ final class SayBandModel {
     @ObservationIgnored var endPlayback: (@MainActor () -> Void)?
     /// What a text would cost to play (the app sets it: `RepetitionModel.sayCost`).
     @ObservationIgnored var costOf: (@MainActor (String, SaySound) async -> Int?)?
+    /// D281: makes ready what the band needs to play later: a text's sound is asked for now (the app sets it:
+    /// `RepetitionModel.prepareBand`).
+    @ObservationIgnored var prepare: (@MainActor ([SayClip]) async -> SayBandStart)?
+    /// D281: the wait in the player's own audio session, with silence playing and the countdown on the Lock Screen
+    /// (the app sets these: `RepetitionSession.waitToBegin`, `cancelWait`, `resumeWait`, `isWaiting`). The closure is
+    /// called with true when the time has come, false when the wait was given up long after it.
+    @ObservationIgnored var startWait: (@MainActor (Date, String, @escaping @MainActor (Bool) -> Void) -> Void)?
+    @ObservationIgnored var cancelWait: (@MainActor () -> Void)?
+    @ObservationIgnored var resumeWait: (@MainActor () -> Void)?
+    @ObservationIgnored var isWaiting: (@MainActor () -> Bool)?
+    /// Something else plays in the player now.
+    @ObservationIgnored var isBusy: (@MainActor () -> Bool)?
+    /// The app's test mode is on (the hidden "om 2 minuter").
+    @ObservationIgnored var testMode: @MainActor () -> Bool = { false }
     @ObservationIgnored var now: @MainActor () -> Date = { Date() }
-    /// Waits this many seconds (the tests put their own in its place).
-    @ObservationIgnored var wait: @Sendable (TimeInterval) async -> Void = { try? await Task.sleep(for: .seconds($0)) }
 
     /// Why the last thing asked for did not happen (the microphone, a video without sound, no reminders). Nil when
     /// it went well.
@@ -41,12 +55,11 @@ final class SayBandModel {
 
     @ObservationIgnored private var pendingURL: URL?
     @ObservationIgnored private var previewPlayer: (any RepetitionAudioPlayer)?
-    @ObservationIgnored private var laterTask: Task<Void, Never>?
     /// "Om en timme" that was not played in time keeps how long it was to play, for a late tap on its reminder.
     @ObservationIgnored private var missedRepeat: Int?
 
-    /// D281: the app was opened (or woke) this long after the time, at most, for the band to begin by itself.
-    nonisolated static let lateLimit: TimeInterval = 15 * 60
+    /// D283: the app was opened this long after the time, at most, for the band to begin by itself.
+    nonisolated static let lateLimit: TimeInterval = RepetitionSession.waitLateLimit
 
     init(store: SayBandStore, recorder: (any OwnRecording)? = nil, video: any VideoSoundExtracting = AVVideoSoundExtractor(),
          reminders: any SayReminding = NotificationSayReminder(),
@@ -59,7 +72,6 @@ final class SayBandModel {
         self.makeSource = makeSource
         self.activatePlayback = activatePlayback
         self.recorder.onLimit = { [weak self] in self?.stopRecording() }
-        if store.later != nil { watchLater() }
     }
 
     // MARK: The band
@@ -234,55 +246,91 @@ final class SayBandModel {
 
     // MARK: Spela (Ke99 §4–§6)
 
-    /// Plays the band in order. `repeatMinutes`: nil once, else the whole band again until the time is out.
+    /// Plays the band in order, now. `repeatMinutes`: nil once, else the whole band again until the time is out.
+    /// A time that was waited for is let go: one thing at a time.
     @discardableResult
     func play(repeatMinutes: Int?) async -> SayBandStart {
+        if store.later != nil { cancelLater() }
+        return await begin(repeatMinutes: repeatMinutes)
+    }
+
+    @discardableResult
+    private func begin(repeatMinutes: Int?) async -> SayBandStart {
         stopPreview()
         if isRecording { stopRecording() }
         problem = nil
-        // A time that has passed is not waited for any more.
-        if let later = store.later, later.at <= now() { forgetLater() }
         guard !store.clips.isEmpty, let player else { return .empty }
         let result = await player(store.clips, repeatMinutes)
         if case .refused(let line) = result { problem = line }
         return result
     }
 
-    // MARK: Om en timme (D281)
+    // MARK: Om en timme (D281, D283)
 
     /// What is waited for; nil when nothing is, or when its time passed long ago.
     var later: SayLater? {
         store.later.flatMap { now().timeIntervalSince($0.at) <= Self.lateLimit ? $0 : nil }
     }
 
-    /// Sets a reminder for the band. iOS does not let an app begin to play by itself with the screen locked, so the
-    /// band begins when the reminder is tapped; with the app open at that time it begins by itself. False when
-    /// notifications are not allowed (`problem` says so) or the band is empty.
+    /// The hidden choice for trying "Om en timme" on a phone without waiting an hour: "om 2 minuter". Nil outside
+    /// the test mode.
+    var testDelay: TimeInterval? { testMode() ? Self.shortDelay : nil }
+    nonisolated static let shortDelay: TimeInterval = 120
+
+    /// "Spela om en timme" (D281). It starts now: a text's sound is asked for at once, then the app waits in the
+    /// player's own audio session with silence playing, the Lock Screen counts down, and at the time the band
+    /// begins, also with the screen locked. A reminder a little after the time is the way back if iOS has put the
+    /// app to rest all the same (a long call, another app that plays); it is not needed for the band to begin.
+    /// False when the band is empty or a text could not get its sound (`problem` says why).
     @discardableResult
     func playLater(after seconds: TimeInterval = 3_600, repeatMinutes: Int?) async -> Bool {
+        stopPreview()
+        if isRecording { stopRecording() }
         problem = nil
         guard !store.clips.isEmpty else { return false }
-        let at = now().addingTimeInterval(seconds)
-        guard await reminders.schedule(at: at, title: SayBandText.reminderTitle, body: SayBandText.reminderBody) else {
-            problem = SayBandText.remindersOff
+        if let prepare, case .refused(let line) = await prepare(store.clips) {
+            problem = line
             return false
         }
+        let at = now().addingTimeInterval(seconds)
         missedRepeat = nil
         store.set(later: SayLater(at: at, repeatMinutes: repeatMinutes))
-        watchLater()
+        beginWait()
+        // Not allowed is not a problem: the band begins without it.
+        _ = await reminders.schedule(at: at.addingTimeInterval(Self.reminderDelay), title: SayBandText.reminderTitle,
+                                     body: SayBandText.reminderBody)
         return true
     }
 
+    /// The reminder comes this long after the time, so it is only seen when the band did not begin by itself.
+    nonisolated static let reminderDelay: TimeInterval = 30
+
+    /// "Avbryt": nothing will begin.
     func cancelLater() {
-        guard store.later != nil || laterTask != nil else { return }
+        guard store.later != nil else { return }
+        cancelWait?()
         reminders.cancel()
-        forgetLater()
+        store.set(later: nil)
     }
 
-    private func forgetLater() {
-        laterTask?.cancel()
-        laterTask = nil
+    private func beginWait() {
+        guard let later = store.later, let startWait else { return }
+        startWait(later.at, SayBandText.bandName) { [weak self] begins in
+            Task { await self?.waitEnded(begins: begins) }
+        }
+    }
+
+    /// The player's wait is over: the time has come (`begins`), or it was given up long after the time.
+    private func waitEnded(begins: Bool) async {
+        guard let later = store.later else { return }
         store.set(later: nil)
+        if begins {
+            reminders.cancel()
+            await begin(repeatMinutes: later.repeatMinutes)
+        } else {
+            // The reminder has come by now; a tap on it still plays.
+            missedRepeat = later.repeatMinutes
+        }
     }
 
     /// The reminder came. `tapped`: the user tapped it (then the band plays however late it is); otherwise its time
@@ -293,41 +341,43 @@ final class SayBandModel {
             // A late tap on a reminder whose time the app has already let go; never over something that plays.
             guard tapped, playing == nil, !store.clips.isEmpty else { return .empty }
             reminders.cancel()
-            return await play(repeatMinutes: missedRepeat)
+            return await begin(repeatMinutes: missedRepeat)
         }
-        guard tapped || isDue(later) else { return .empty }
+        if !tapped {
+            // With the app open the wait itself begins the band; the reminder only nudges it.
+            await cameBack()
+            return .empty
+        }
+        guard later.at <= now() else { return .empty } // an old reminder, while a new time is waited for
+        cancelWait?()
         reminders.cancel()
-        forgetLater()
-        return await play(repeatMinutes: later.repeatMinutes)
+        store.set(later: nil)
+        return await begin(repeatMinutes: later.repeatMinutes)
     }
 
-    /// The app became active: a band whose time has just come begins. One that is long late is let go (its reminder
-    /// can still be tapped).
+    /// The app became active. A wait that iOS held goes on. A wait that is gone (the app was closed, or something
+    /// else took the sound) is taken up again. A time that has just come begins; one that is long past is let go.
     func cameBack() async {
-        guard let later = store.later, later.at <= now() else { return }
+        guard let later = store.later else { return }
+        if isWaiting?() == true {
+            resumeWait?()
+            return
+        }
+        if later.at > now() {
+            if isBusy?() != true, !isRecording, previewing == nil { beginWait() }
+            return
+        }
+        store.set(later: nil)
         if isDue(later) {
-            await reminderCame(tapped: false)
+            reminders.cancel()
+            await begin(repeatMinutes: later.repeatMinutes)
         } else {
             missedRepeat = later.repeatMinutes
-            forgetLater()
         }
     }
 
     private func isDue(_ later: SayLater) -> Bool {
         let late = now().timeIntervalSince(later.at)
         return late >= 0 && late <= Self.lateLimit
-    }
-
-    /// With the app open (or awake because something plays), the band begins when the time comes.
-    private func watchLater() {
-        laterTask?.cancel()
-        guard let later = store.later else { return }
-        let seconds = max(0, later.at.timeIntervalSince(now()))
-        let wait = self.wait
-        laterTask = Task { [weak self] in
-            await wait(seconds)
-            guard !Task.isCancelled, let self else { return }
-            await self.cameBack()
-        }
     }
 }

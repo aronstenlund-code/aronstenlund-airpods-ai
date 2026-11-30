@@ -5082,6 +5082,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Det börjar om en timme. Ha dina AirPods i.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "It starts in an hour. Keep your AirPods in."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det börjar om en timme. Ha dina AirPods i."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Det du bifogar i ChatGPT hanteras av ChatGPT, inte av EarMind. ChatGPT är en tjänst från OpenAI.": {
       "extractionState": "manual",
       "localizations": {
@@ -6921,24 +6939,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "EarMind får inte använda taligenkänningen. Tillåt den i Inställningar."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "EarMind får inte skicka påminnelser. Slå på dem i Inställningar › EarMind › Aviseringar.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "EarMind isn't allowed to send reminders. Turn them on in Settings › EarMind › Notifications."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "EarMind får inte skicka påminnelser. Slå på dem i Inställningar › EarMind › Aviseringar."
           }
         }
       },
@@ -18214,24 +18214,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Om en timme får du en påminnelse. Tryck på den, så börjar det.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "In an hour you'll get a reminder. Tap it to start."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Om en timme får du en påminnelse. Tryck på den, så börjar det."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "On: audio goes to ElevenLabs for the best recognition. Off: everything stays on this iPhone, with weaker recognition.": {
       "extractionState": "manual",
       "localizations": {
@@ -24056,6 +24038,42 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Startar om %lld min": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Starts in %lld min"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startar om %lld min"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Startar strax": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Starting soon"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startar strax"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Startar …": {
       "extractionState": "manual",
       "localizations": {
@@ -29238,6 +29256,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vänta"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Väntar på dina AirPods": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Waiting for your AirPods"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Väntar på dina AirPods"
           }
         }
       },

@@ -39,8 +39,8 @@ struct SayClip: Codable, Identifiable, Equatable, Sendable {
     }
 }
 
-/// A174 (D280, D281): "Om en timme". The band is played when the user taps the reminder (or at once, when the app is
-/// open then). Kept with the band, so it is there after the app was closed.
+/// A174 (D280, D281): "Om en timme". The band begins at this time; until then the app waits with silence playing and
+/// the Lock Screen counts down. Kept with the band, so the wait is taken up again if the app was closed.
 struct SayLater: Codable, Equatable, Sendable {
     var at: Date
     var repeatMinutes: Int?
@@ -73,13 +73,17 @@ enum SayBandText {
     static func place(_ clip: Int, of count: Int) -> String { String(localized: "Klipp \(clip) av \(count)") }
     static var bandName: String { String(localized: "Ditt band") }
 
-    /// D281: what "Om en timme" does. iOS does not let an app begin to play by itself with the screen locked.
-    static var laterLine: String { String(localized: "Om en timme får du en påminnelse. Tryck på den, så börjar det.") }
+    /// D281: the Lock Screen's line while the band waits: "Startar om 59 min"; under a minute, "Startar strax".
+    static func startsIn(_ seconds: TimeInterval) -> String {
+        guard seconds >= 60 else { return String(localized: "Startar strax") }
+        let minutes = Int((seconds / 60).rounded(.up))
+        return String(localized: "Startar om \(minutes) min")
+    }
+    static var waitsForAirPods: String { String(localized: "Väntar på dina AirPods") }
+    /// D281: what "Om en timme" does, said before Spela (Kelly Ke99 §3, the first of her two lines).
+    static var laterLine: String { String(localized: "Det börjar om en timme. Ha dina AirPods i.") }
     static var reminderTitle: String { String(localized: "Dags att lyssna") }
     static var reminderBody: String { String(localized: "Tryck här, så börjar det i dina AirPods.") }
-    static var remindersOff: String {
-        String(localized: "EarMind får inte skicka påminnelser. Slå på dem i Inställningar › EarMind › Aviseringar.")
-    }
     static var noSoundInVideo: String { String(localized: "Videon har inget ljud.") }
     static var videoFailed: String { String(localized: "Det gick inte att ta ut ljudet ur videon. Försök med en annan.") }
     static var soundFailed: String { String(localized: "Det gick inte att göra ljudet just nu. Försök igen.") }
