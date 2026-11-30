@@ -1,0 +1,118 @@
+# A173 – Säg i AirPods: en fråga, tre val (D280, D281)
+
+Angela Fable (moln, Fable 5.2), 2026-11-30/12-01. Uppdrag: Deangelo 22:39 ("Säg i AirPods så enkelt att ett barn
+förstår det"), tillägget 22:58 (D281) och nattläget 23:05 (D282). Underlag: Kellys `docs/design/sag-enkelt.md`
+(Ke99). Kärnan för klipp, band och "om en timme" är Angela Schrutes A174 (`model.band`), "Skriv åt mig" och
+"Sammanfatta" är Kevins K126.
+
+## Kort
+
+Säg i AirPods är nu **en fråga, tre stora val, två små frågor och en knapp**:
+
+- Överst: **Vad vill du höra i örat?** och tre kort i hela bredden: **Skriv eller klistra in** · **Spela in**
+  ("Din egen röst, gratis.", D281) · **Bifoga en video**. Under dem Senaste.
+- **Skriv eller klistra in** öppnar fältet. Under det **Skriv åt mig** (ett litet blad frågar "Vad ska det handla
+  om?" och texten läggs i fältet) och, för en lång text, **Sammanfatta** (sedan **Ångra**). Man behöver alltså
+  aldrig spela in något själv. Liten länk: *eller fota en sida* (läses på telefonen, D276).
+- **Spela in**: en stor röd rund knapp, tiden räknar upp, ett tryck till stoppar. Inspelningen spelas precis som
+  den är: ingen gjord röst, inga krediter, ingenting skickas.
+- **Bifoga en video**: bildbiblioteket (bara videor) eller Filer; "Tar ut ljudet …" med en förloppsrad. Videon
+  lämnar inte telefonen.
+- Sedan **När?** (Nu · Om en timme) och **Hur länge?** (En gång · I en kvart · I en timme). **Nu och En gång är
+  förvalda** (D281): ett tryck på Spela räcker.
+- **En knapp** som säger exakt vad som händer ("Spela nu", "Spela om en timme, i en kvart"), och under den en liten
+  rad: "Gratis", "Kostar 120 krediter. Upprepningar är gratis." eller "Läses med telefonens röst – gratis".
+- **Lägg till fler** gör ett band: klippen i ordning ("Ditt band · 3 klipp · ca 4 min"), långt tryck = Flytta upp,
+  Flytta ned, Ta bort (och Spela in igen); en inspelning och ett videoljud har Lyssna på raden.
+- **Om en timme** visar **"Startar om 59 min"** med Avbryt, där valen stod, hela tiden tills det börjar.
+- **Mer** (ett steg in): röst och "Hur ska det låta?", Komprimera, + (Fota anteckningar, Välj bilder, Lägg till
+  fil, Klistra in länk), hastighet, och styckena (D276). Är något där ändrat säger knappen det ("Mer · Astrid ·
+  1,5×"), så att inget ändrar ljudet osynligt.
+
+Allt nedan är **verifierat i CI (enhetstester och Simulatorbilder)** där det står så. **Inget är provat på telefon**:
+inspelning, videoljud, band, "om en timme" och låst skärm är **otestade antaganden** tills Aron provat.
+
+## Vad som är byggt
+
+- `Lumen/Core/Repetition/SayStart.swift` (ny): `SayChoice` (skriv/spela in/video), `SayWhen`, `SayHowLong`
+  (En gång = `repeatMinutes: nil`, 15, 60; förval En gång), `SayStart.face(chosen:plays:offered:)` (valen, ett
+  öppnat val eller det som spelar), `showsBand`, `minutesLeft`, `changed(voice:style:tempo:)`, och orden
+  `SayStartText` (Ke99 §8).
+- `Lumen/Core/Repetition/SayWriter.swift` (ny): `TextWriting` (`write(about:)`, `summarize(_:)`), samma anrop som
+  Komprimera (`TextShortenClient.ask`): `POST /exam {"action":"write","topic"}` och `{"action":"summarize","text"}`
+  → `{text}` (K126, driftsatt). `SayWriter`: Skriv åt mig görs **bara av serverns modell** (en text man ska plugga
+  på får inte komma från telefonens lilla modell som kan hitta på fakta); Sammanfatta kan telefonens egen modell
+  göra när servern inte kan (som Komprimera, D258), och bara en text som verkligen blev kortare läggs i fältet.
+- `Lumen/Features/Repetition/SayStartViews.swift` (ny): `SayChoiceCard`, `SaySegments` (tre knappar bredvid
+  varandra, under varandra när de inte får plats), `WriteForMeSheet`.
+- `Lumen/Features/Repetition/SayBandViews.swift` (ny): `SayRecordCard`, `SayVideoCard`, `SayBandCard`,
+  `SayOpenHeader`, det mörka kortets utseende som en egen modifierare.
+- `Lumen/Features/Repetition/SayViews.swift`: rubriken och valen; det öppnade skrivkortet (fältet, hjälparna,
+  När?, Hur länge?, den stora knappen, kostnadsraden under den, Lägg till fler, Mer); spelkortet säger "Spelas en
+  gång" när inget räknar ned, "Klipp 2 av 3" för ett band och "Telefonens röst" när telefonen läser (Tobys fynd).
+  Den gamla raden med +, timer, tempo och "Spela i 10 min" är borta; tiderna 10–60 min i steg om 5 finns inte
+  längre (Ke99: tre val).
+- **A172:s delar i vyn:** Upprepa stycket (långt tryck på ett stycke medan texten spelar; raden får en
+  upprepa-symbol), ett tryck på ett stycke medan texten spelar går dit i det som spelar
+  (`session.read(fromSection:)`), raden "Tryck 2 gånger för nästa stycke, 3 för förra." första gången, och
+  "Fortsätt vid stycke 3" först under Senaste (`model.lastResumable`, `sayOn`).
+- **Kellys fyra småsaker (A171) och A169:** längden står på varje styckerad (bara orden kapas), "Komprimera allt"
+  är borta, bladets rad säger "Prickade rader var svåra att läsa.", "Fota igen" har luft och är tonad, och den
+  stora rubriken hos skolans prov är "Skolans prov" / "School quizzes".
+- **Tobys två fynd (T64/T30):** kortet säger vems röst som läser när rösttjänsten är slut (K124), och
+  sammanfattningsbladets knappar behåller sina identifierare (`practiceSummary.done`, `.practise`).
+
+## Beslut (se DECISIONS)
+
+BESLUT
+
+## Avvikelser från Kellys underlag (säg till om något ska vara annorlunda)
+
+- **Förvalet för Hur länge är En gång**, också för text (Ke99 §4 sa "I en kvart" för text). D281 (Aron) går före.
+- **Raden under "Spela in" är "Din egen röst, gratis."** (D281); Kellys "Spela in här vad du vill säga." står i
+  inspelningskortet.
+- **Fältet är kvar i det mörka kortet** (Ke69), och de nya korten för inspelning, video och band har samma mörka
+  kort, så att det som öppnas ser ut som en sak. Valen på första skärmen är ljusa kort.
+- **"Mer" fäller ut kortet** i stället för att öppna ett blad eller en `⋯`-meny per klipp. Öppen heter knappen
+  "Mindre".
+- **Egna kommandon** finns inte under Mer. Jag vet inte vad Aron menar ska hamna där (lyssnandets egna
+  nyckelordskommandon, D37, ligger i Inställningar). Fråga till Deangelo nedan.
+- **Efter en inspelning** kommer man till bandet med ett klipp (Lyssna på raden, Spela in igen i långt tryck) i
+  stället för två knappar "Lyssna · Spela in igen" i inspelningskortet. Då står När?, Hur länge? och knappen
+  direkt under.
+- **Videokortet** visar inte videons första bild (kärnan sparar den; raden säger "Video 2:14").
+- **Stycken (D276)** visas under Mer, och alltid medan en text med flera stycken spelar.
+
+## Test
+
+TEST
+
+## Kända brister och risker
+
+- **Inget är provat på telefon.** Mikrofonfrågan, inspelningens ljud i AirPods, videoljudet, bandets ordning och
+  upprepning, "om en timme" och låst skärm går bara att prova där.
+- **"Om en timme":** vyn visar nedräkningen ur `band.later` och raden ur `SayBandText.laterLine`. Vad som verkligen
+  händer när tiden är inne (D281: börja själv med låst skärm) är Angela Schrutes del och **inte provat**.
+- **Tobys E2E-tester mot den gamla raden går sönder** (Spela i 10 min, +-menyn, stycken och Komprimera som nu
+  ligger under Mer). Raden i hans kö säger vad som ändrats (T65).
+- Skärmar som ändrats mycket: största texten och iPhone SE är fotade bara där det står under Bilder.
+
+## Farhågor
+
+- **"Om en timme" (D280/D281).** Något som börjar spela senare får aldrig vänta osynligt. Vyn visar därför
+  "Startar om … min" med Avbryt hela tiden, där valen annars står, och spelkortet visas när det börjar. Jag har
+  inte byggt något som döljer väntan eller uppspelningen. Att hålla ljudsessionen igång med tyst ljud i en timme
+  (D281) är Angela Schrutes del; App Store-risken (2.5.4) står i beslutet.
+- Inga andra. Inspelningar och videoljud stannar på telefonen; mikrofonen används bara medan man spelar in och
+  kortet säger det.
+
+## Frågor till Deangelo
+
+1. **Egna kommandon** "ett steg in": vad ska finnas där – en länk till lyssnandets egna kommandon i
+   Inställningar, eller något nytt för bandet (t.ex. en egen instruktion till "Skriv åt mig")?
+2. **Dolt testval "om 2 minuter"** (D281): mitt förslag är ett långt tryck på "Om en timme" som bara finns i
+   testbyggen. Angela Schrute är tillfrågad; säg till om det ska vara annorlunda.
+
+## Kvar / nästa session
+
+KVAR
