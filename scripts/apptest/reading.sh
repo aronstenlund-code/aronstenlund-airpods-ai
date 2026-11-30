@@ -133,6 +133,7 @@ grep -E "Reading:|offline|Offline|network|Network|drill_audio|download" "$OUT/lo
   echo "Detaljer:"
   echo '```'
   grep -E "MISS|UNCLEAR|questions seen|offline texts|sound lines|launched|MARK|ALERT|GREY|spela-|PRESS|READ|Start texts" "$OUT/t28-log.txt" 2>/dev/null | cut -c1-900
+  grep -A40 "CREATE BAR" "$OUT/t28-log.txt" 2>/dev/null | cut -c1-240 | head -n 45 # the grey Skapa (nightly 2026-11-30)
   echo '```'
   echo
   echo "Skärmen vid stopp (texter och knappar):"
