@@ -237,7 +237,22 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 
 Punkt 1 och 2 ("The microphone is never used") stämmer fortfarande: Spela in själv är en egen skärm.
 
-**Punkt 11 (Säg i AirPods enkelt och "Om en timme", A174, D280/D281; skriven av Angela Schrute 2026-11-30, Kelly får putsa orden). Gäller först när A173 och A174 ligger i den version som skickas in.** Klistra in efter punkt 10:
+**Punkt 11 (D281, bara om "In an hour" finns i bygget och är provat på Arons iPhone):**
+> 11. "In an hour" (Say in AirPods): the user taps Play and chooses In an hour. Playback starts right away as a scheduled
+> session the user started: until the time comes the app plays silence in the same audio session and shows a visible
+> countdown in Now Playing on the Lock Screen ("Starts in 59 min"), with Pause and Stop. When the time comes, the chosen
+> audio plays. A call or another app playing audio pauses it, and the countdown continues afterwards. Nothing is
+> recorded and the microphone is not used.
+
+Kelly: detta är vår motivering till riktlinje 2.5.4 (bakgrundsljud för hörbart innehåll). **Risk:** granskaren kan
+ändå se tyst ljud som otillåtet. Är det nekat: ta bort "In an hour" och skicka in igen; resten påverkas inte.
+
+**Underlag till punkt 11 från kärnan (Angela Schrute, A174, 2026-11-30). Kelly äger texten ovan; det här är fakta om hur det är byggt, och en längre variant att ta ord ur.**
+
+- **"with Pause and Stop" i punkt 11 stämmer inte med koden i dag.** Under väntan gör ett tryck på låsskärmens knappar eller AirPods ingenting (en AirPod som tas ur örat skickar Pause, och det ska inte stoppa väntan); Avbryt finns i appen. Frågan om ett tryck ska betyda något står hos Deangelo/Aron (D283). Skriv "and Cancel in the app" tills det är bestämt.
+- Bandet (spellistan), inspelningen och videoljudet saknas i punkt 11 ovan; de finns i varianten här.
+
+Längre variant:
 > 11. Playlist and "In an hour" (Say in AirPods): the user adds what they want to hear: a typed text (read with
 > text-to-speech), their own recording, or the audio of a video picked with the system photo picker. The audio is
 > taken out of the video on the phone; the video is never uploaded and is not kept. Recordings and video audio are

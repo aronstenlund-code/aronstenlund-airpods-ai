@@ -90,9 +90,12 @@ Läst i Apples dokumentation 2026-11-30 (*verified in docs*).
 
 ## Testresultat
 
-BYGGRAD
+- **iOS build 46522263270 grön** på `angela/a174` (ddfe4519), som är main med A172 plus A174: enhetsbygge med varningar som fel, hela sviten (1 118 gröna testrader, 0 röda; alla fem A174-sviterna gröna), Release-arkivet och Release-kontrollen (`PretendVideoSound` finns i Debug och inte i Release). Det gick igenom på första hela bygget. *Verified in CI.*
+- Main-bygget för A172 (46516914037 på 108e877d) är grönt.
+- Main-bygget för A174 skrivs in i STATUS.
 
-- `LumenTests/A174BandTests.swift`, 42 tester i fem sviter:
+
+- `LumenTests/A174BandTests.swift`, 43 tester i fem sviter:
   - **Klipp och plan:** raderna ("Inspelning 0:42", "Video 2:14"), klockan, "Startar om 59 min", bandet som en text med klippen som stycken, klipp utan fil eller text utelämnas.
   - **Modellen:** bandet finns kvar efter omstart; ljudmappen är utanför iCloud-kopian; inspelning blir ett klipp, för kort eller avbruten sparas inte; nekad mikrofon säger det; videoljud blir ett klipp och appens kopia av videon tas bort; en fil användaren valt tas aldrig bort; video utan ljud säger det; ordningen; lyssna på ett klipp; spela; kostnaden.
   - **Om en timme, bandets sida:** väntan startar direkt och texternas ljud beställs då; vid tiden börjar bandet; det fungerar utan aviseringar; en text utan ljud sägs direkt; Avbryt; testvalet bara i testläget; Spela nu avslutar väntan; en väntan som försvunnit tas upp igen när appen öppnas; strax efter tiden börjar det, långt efter gör det inte; ett tryck på påminnelsen spelar det som inte började.
