@@ -747,7 +747,11 @@ final class RepetitionModel {
         // A107 (D190): Starta prov asks for the sound first; the player then waits for each question's sound.
         if awaitsAudioStart(drill) {
             let asked = Date()
+            // A172: the phone may be locked right after Spela. The playback session is on (with silence) while the
+            // server is asked, so iOS does not suspend the app before the first sound.
+            session.holdWhileStarting()
             let ok = await startAudio(drill)
+            if !ok || stillWanted?() == false { session.releaseHold() }
             Log.repetition.info("Start: the server answered after \(Date().timeIntervalSince(asked), format: .fixed(precision: 1), privacy: .public) s (\(ok ? "started" : "not started", privacy: .public))")
             // A135 (D219.3): the one who asked has stopped waiting (10 s). The sound goes on being made and fetched,
             // but nothing starts to play by itself later.
@@ -1058,11 +1062,14 @@ final class RepetitionModel {
     }
 
     /// A115: Spela on the same text again: the sound that is already made, from the beginning. Costs nothing.
-    func sayAgain(_ drill: Drill, repeatMinutes: Int?, inPace: Bool = false, attempt: Int? = nil, fromLine: Int = 0) async {
+    /// A172: `sentence`, when given, is where it starts (`sayOn` goes on where it was left); else the line's first.
+    func sayAgain(_ drill: Drill, repeatMinutes: Int?, inPace: Bool = false, attempt: Int? = nil, fromLine: Int = 0,
+                  at sentence: Int? = nil) async {
         sayOptions = RepetitionSession.SayOptions(repeatMinutes: repeatMinutes, inPace: inPace)
         let mine = attempt ?? sayAttempt
         let latest = store.drill(drill.id) ?? drill
-        await start(latest, at: Self.firstSentence(ofLine: fromLine, in: latest), stillWanted: { [weak self] in self?.sayAttempt == mine })
+        await start(latest, at: sentence ?? Self.firstSentence(ofLine: fromLine, in: latest),
+                    stillWanted: { [weak self] in self?.sayAttempt == mine })
         sayOptions = nil
     }
 
@@ -1086,6 +1093,28 @@ final class RepetitionModel {
         let parts = drill.noteParts
         guard parts.count > 1, let part = NoteParts.part(ofLine: line, in: parts) else { return nil }
         return (part + 1, parts.count)
+    }
+
+    // MARK: Going on where one stopped, the speed and the stycken (A172, D276, Kelly Ke98 §5–§7)
+
+    /// Where a said text was left, as the stycke to go on from ("Fortsätt vid stycke 3"); nil from the beginning.
+    /// Kept at every sentence, so it is there after the app was closed.
+    func resumePoint(_ drill: Drill) -> RepetitionSession.ResumePoint? { session.resumePoint(for: drill) }
+
+    /// The said text listened to last that has a place to go on from ("Fortsätt där du slutade").
+    var lastResumable: (drill: Drill, point: RepetitionSession.ResumePoint)? { session.lastResumable(among: recentSaid) }
+
+    /// "Fortsätt": the text again from the stycke it was left in (from the beginning when there is no place).
+    func sayOn(_ drill: Drill, repeatMinutes: Int?, inPace: Bool = false) async {
+        sayAttempt += 1
+        await sayAgain(drill, repeatMinutes: repeatMinutes, inPace: inPace, attempt: sayAttempt,
+                       at: resumePoint(drill)?.sentence ?? 0)
+    }
+
+    /// The speed, saved and heard at once in what plays.
+    func setTempo(_ new: Double) {
+        tempo = new
+        session.setTempo(tempo)
     }
 
     /// A135 (D219.3): which press on Spela is being waited for. `giveUpSay` ends the wait: the sound goes on being

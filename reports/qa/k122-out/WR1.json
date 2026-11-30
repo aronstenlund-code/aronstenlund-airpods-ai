@@ -1,0 +1,70 @@
+{
+  "id": "WR1",
+  "status": "done",
+  "prompts": [
+    {
+      "stem": "WR1.t1.c1",
+      "case": "WR1",
+      "turn": 1,
+      "call": 1,
+      "endpoint": "exam",
+      "url": "https://k122-replay.invalid/v1/messages",
+      "client_request": {
+        "action": "write",
+        "topic": "förklara fotosyntesen för ett prov i åk 8"
+      },
+      "anthropic_request": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 900,
+        "stream": true,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write a short text that a student will hear read aloud in their AirPods, so they never have to record anything themselves. You get <topic> (a subject, a question or a request, for example \"förklara fotosyntesen för ett prov\" or \"10 glosor spanska djur\") and <language>. Return ONLY the written text: about 150 to 250 words unless the topic asks for something shorter, written in <language>, as plain sentences for listening (no headings, lists, markdown, quotes or symbols that cannot be said; a word list is said as sentences: \"perro betyder hund.\"). Explain clearly and simply, the way a good teacher would say it, the most important first. Only what you are sure of: never invent a fact, a number, a name or a quotation, and never claim to be a source. Write numbers as digits (a program reads them aloud). No comment before or after it, no greeting, no question back.",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<topic>\nförklara fotosyntesen för ett prov i åk 8\n</topic>\n<language>Swedish</language>"
+          }
+        ],
+        "output_config": {
+          "effort": "low"
+        },
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "reply_hint": "Plain text only, as the system prompt says."
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-WR1",
+          "endpoint": "exam-write",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 303,
+          "output_tokens": 216,
+          "total_ms": 12,
+          "est_cost_usd": 0.0001383,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Fotosyntesen är det sätt som gröna växter gör sin egen mat på. Det sker i bladens kloroplaster, där det gröna ämnet klorofyll fångar solljuset. Växten tar upp vatten genom rötterna och koldioxid ur luften genom små öppningar i bladen, som kallas klyvöppningar. Med energin från ljuset gör växten om vattnet och koldioxiden till druvsocker, glukos, och syre. Det kan skrivas som 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. Glukosen använder växten som energi och som byggmaterial, till exempel till cellulosa i cellväggarna. Syret släpps ut i luften, och det är det syret som vi och andra djur andas. Fotosyntesen är alltså grunden för nästan allt liv på jorden. På provet är det bra att kunna säga vad som går in, vad som kommer ut, var det sker och varför ljuset behövs."
+      }
+    }
+  ],
+  "blocked": []
+}

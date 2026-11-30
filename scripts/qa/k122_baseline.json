@@ -1338,6 +1338,42 @@
     }
    ]
   },
+  "bank/SU1": {
+   "needs": null,
+   "status": "done",
+   "turns": [
+    {
+     "credits": null,
+     "done": null,
+     "error": null,
+     "http": 200,
+     "json": {
+      "shorter": true,
+      "text": "Franska revolutionen började 1789 när statens skulder, dåliga skördar och dyrt bröd gjorde folket missnöjt, och upplysningens idéer om frihet och jämlikhet spreds. Den 14 juli 1789 stormades Bastiljen i Paris. Monarkin avskaffades 1792 och Ludvig XVI avrättades året efter. Under skräckväldet 1793–1794 avrättades tusentals människor. Revolutionen slutade när Napoleon tog makten 1799."
+     },
+     "said": null,
+     "suggestions": null
+    }
+   ]
+  },
+  "bank/SU2": {
+   "needs": null,
+   "status": "done",
+   "turns": [
+    {
+     "credits": null,
+     "done": null,
+     "error": null,
+     "http": 200,
+     "json": {
+      "shorter": true,
+      "text": "The water cycle is how water moves around the Earth. The sun makes water evaporate from oceans, lakes and rivers, and plants give off water vapour through their leaves. The vapour cools and forms clouds, the drops fall as rain, snow, sleet or hail, and the water flows into rivers and seas or into the ground before the cycle starts again."
+     },
+     "said": null,
+     "suggestions": null
+    }
+   ]
+  },
   "bank/T01": {
    "needs": null,
    "status": "done",
@@ -1613,6 +1649,40 @@
      "http": 200,
      "json": null,
      "said": "Erik Thedéen är riksbankschef. Han tillträdde den första januari tvåtusen tjugotre och leder Riksbankens direktion, som bestämmer styrräntan.",
+     "suggestions": null
+    }
+   ]
+  },
+  "bank/WR1": {
+   "needs": null,
+   "status": "done",
+   "turns": [
+    {
+     "credits": null,
+     "done": null,
+     "error": null,
+     "http": 200,
+     "json": {
+      "text": "Fotosyntesen är det sätt som gröna växter gör sin egen mat på. Det sker i bladens kloroplaster, där det gröna ämnet klorofyll fångar solljuset. Växten tar upp vatten genom rötterna och koldioxid ur luften genom små öppningar i bladen, som kallas klyvöppningar. Med energin från ljuset gör växten om vattnet och koldioxiden till druvsocker, glukos, och syre. Det kan skrivas som 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. Glukosen använder växten som energi och som byggmaterial, till exempel till cellulosa i cellväggarna. Syret släpps ut i luften, och det är det syret som vi och andra djur andas. Fotosyntesen är alltså grunden för nästan allt liv på jorden. På provet är det bra att kunna säga vad som går in, vad som kommer ut, var det sker och varför ljuset behövs."
+     },
+     "said": null,
+     "suggestions": null
+    }
+   ]
+  },
+  "bank/WR2": {
+   "needs": null,
+   "status": "done",
+   "turns": [
+    {
+     "credits": null,
+     "done": null,
+     "error": null,
+     "http": 200,
+     "json": {
+      "text": "Here are ten Spanish words for animals. El perro means the dog. El gato means the cat. El caballo means the horse. La vaca means the cow. El cerdo means the pig. El pájaro means the bird. El pez means the fish. El ratón means the mouse. El conejo means the rabbit. La oveja means the sheep. Listen once more and try to say the Spanish word before you hear it."
+     },
+     "said": null,
      "suggestions": null
     }
    ]

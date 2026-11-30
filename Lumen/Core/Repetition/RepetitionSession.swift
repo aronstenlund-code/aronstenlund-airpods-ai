@@ -1,6 +1,7 @@
 import AVFAudio
 import Foundation
 import MediaPlayer
+import UIKit
 
 /// D142 (A78): runs one `RepetitionPlayer` in the background with the screen locked.
 ///
@@ -74,9 +75,12 @@ final class RepetitionSession {
         let parts = drill.readingParts
         guard parts.contains(where: { !$0.sentences.isEmpty }) else { return }
         if activatesAudioSession { activatePlayback() }
-        let reader = ReadingPlayer(parts: parts, audio: audio, source: makeSource(), timer: makeTimer(), startAt: sentence)
+        let reader = ReadingPlayer(parts: parts, audio: audio, source: makeSource(), timer: makeTimer(), startAt: sentence,
+                                  sections: ReadingSections.of(drill))
         reader.tempo = tempo
         reader.inPace = saying?.inPace ?? false
+        // A172 (D276, Kelly Ke98 §5): one's notes in "Säg i AirPods" are stepped by stycke, as music by track.
+        reader.stepsBySection = saying != nil
         let defaults = self.defaults
         let id = drill.id
         reader.onProgress = { [weak self] index in
@@ -103,10 +107,13 @@ final class RepetitionSession {
         self.drill = drill
         for input in inputs {
             input.onEvent = { [weak self] event in self?.press(event) }
+            // A172: a text is a player like any other: the Lock Screen's Play never pauses and its Pause never plays.
+            (input as? AirPodsRepetitionInput)?.onCommand = { [weak self] command in self?.remote(command) }
             input.begin()
         }
         if activatesAudioSession { installObservers() }
         reader.start()
+        releaseHold() // A172: it keeps itself alive from here
         ReadingProgress.save(id, sentence: reader.sentenceIndex, defaults)
         startFollowing()
         updateNowPlaying()
@@ -197,6 +204,7 @@ final class RepetitionSession {
         }
         if activatesAudioSession { installObservers() }
         player.start()
+        releaseHold() // A172
         if remembersPlace { RepetitionProgress(drillID: id, index: player.index, savedAt: Date()).save(defaults) }
         updateNowPlaying()
     }
@@ -209,9 +217,108 @@ final class RepetitionSession {
     }
 
     func press(_ event: RepetitionEvent) {
+        // A172: going on after iOS paused (a call that ended without `shouldResume`, AirPods back in) needs the
+        // audio session active again; the press is what says so.
+        if event == .long, let reader, reader.isPaused, reader.pausedBySystem { reactivate() }
+        if let player, player.isPaused, player.pausedBySystem { reactivate() }
         player?.handle(event)
         reader?.handle(event)
         updateNowPlaying()
+    }
+
+    // MARK: Before the first sound (A172)
+
+    /// Spela was pressed and the server is being asked for the sound. The phone may be locked now: the playback
+    /// session is on and silence plays (as in a waiting player, D148), at most `holdSeconds`, until the text starts.
+    @ObservationIgnored private var hold: (any RepetitionTimer)?
+    static let holdSeconds = 60.0
+    var isHolding: Bool { hold != nil }
+
+    func holdWhileStarting() {
+        guard hold == nil, !isActive else { return }
+        if activatesAudioSession { activatePlayback() }
+        let timer = makeTimer()
+        hold = timer
+        timer.start(seconds: Self.holdSeconds) { [weak self] in self?.releaseHold() }
+        record("holding for the first sound")
+    }
+
+    /// The text started (it plays itself now), or it will not start.
+    func releaseHold() {
+        guard let hold else { return }
+        hold.cancel()
+        self.hold = nil
+        if activatesAudioSession, !isActive {
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
+    }
+
+    /// A172: how many times the audio session was asked for again after iOS had taken it (tests read it).
+    private(set) var reactivations = 0
+
+    private func reactivate() {
+        reactivations += 1
+        if activatesAudioSession { try? AVAudioSession.sharedInstance().setActive(true) }
+        record("audio session asked for again")
+    }
+
+    /// A172: a remote command to a text, by what it is. Play only starts, Pause only pauses (the Lock Screen's two
+    /// buttons, and what the AirPods send when iOS knows what is playing); Toggle is 1 press; Next and Previous step.
+    func remote(_ command: RemoteCommand) {
+        guard let reader else { press(command.repetitionEvent); return }
+        let playing = reader.phase != .atEnd && !reader.isPaused
+        switch command {
+        case .play where playing, .pause where !playing:
+            record("remote \(command.rawValue): already so")
+            updateNowPlaying()
+        default:
+            press(command.repetitionEvent)
+        }
+    }
+
+    // MARK: Stycken, speed and repeat (A172)
+
+    /// A tap on a stycke in the list (A171): reads from its start.
+    func read(fromSection index: Int) {
+        reader?.jump(toSection: index)
+        updateNowPlaying()
+    }
+
+    /// The speed, heard at once in what plays (and kept for the next part).
+    func setTempo(_ tempo: Double) {
+        reader?.tempo = tempo
+        player?.tempo = tempo
+        updateNowPlaying()
+    }
+
+    /// "Upprepa stycket" on or off for stycke `index` (nil = off).
+    func setRepeat(section index: Int?) {
+        reader?.setRepeat(section: index)
+        updateNowPlaying()
+    }
+
+    /// A172 (Kelly Ke98 §7): where a text was left, as the stycke to go on from ("Fortsätt vid stycke 3"). Nil when it
+    /// was never started, was read to its end, or was left in its first stycke. Kept in UserDefaults at every
+    /// sentence, so it is there after the app was closed.
+    struct ResumePoint: Equatable, Sendable {
+        /// 0-based.
+        var section: Int
+        var sectionCount: Int
+        /// The sentence to start from: the stycke's first.
+        var sentence: Int
+        var savedAt: Date
+    }
+
+    func resumePoint(for drill: Drill) -> ResumePoint? {
+        guard let saved = ReadingProgress.load(drill.id, defaults), saved.sentence > 0, saved.sentence < drill.sentenceCount else { return nil }
+        let sections = ReadingSections.of(drill)
+        guard let index = sections.lastIndex(where: { $0.firstSentence <= saved.sentence }), index > 0 else { return nil }
+        return ResumePoint(section: index, sectionCount: sections.count, sentence: sections[index].firstSentence, savedAt: saved.savedAt)
+    }
+
+    /// The text that was listened to last among `drills` and has a place to go on from ("Fortsätt där du slutade").
+    func lastResumable(among drills: [Drill]) -> (drill: Drill, point: ResumePoint)? {
+        drills.compactMap { drill in resumePoint(for: drill).map { (drill, $0) } }.max { $0.1.savedAt < $1.1.savedAt }
     }
 
     /// Avsluta.
@@ -253,7 +360,16 @@ final class RepetitionSession {
     var lastProgress: RepetitionProgress? { RepetitionProgress.load(defaults) }
 
     func stop() {
-        guard player != nil || reader != nil else { return }
+        // A172: a hold for the first sound ends with whatever it waited for.
+        let wasHolding = hold != nil
+        hold?.cancel()
+        hold = nil
+        guard player != nil || reader != nil else {
+            if wasHolding, activatesAudioSession {
+                try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            }
+            return
+        }
         if let player, let drill, reader == nil {
             lastRun = RunSummary(drill: drill, heard: player.heardQuestions.count, laps: player.lap,
                                  asked: player.askedAnswers.sorted())
@@ -271,7 +387,11 @@ final class RepetitionSession {
         reader?.stop()
         reader = nil
         drill = nil
-        for input in inputs { input.end(); input.onEvent = nil }
+        for input in inputs {
+            input.end()
+            input.onEvent = nil
+            (input as? AirPodsRepetitionInput)?.onCommand = nil
+        }
         for observer in observers { NotificationCenter.default.removeObserver(observer) }
         observers = []
         if activatesAudioSession {
@@ -305,6 +425,9 @@ final class RepetitionSession {
             let reasonRaw = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt ?? UInt.max
             MainActor.assumeIsolated { self?.routeChanged(reasonRaw: reasonRaw) }
         })
+        observers.append(center.addObserver(forName: AVAudioSession.mediaServicesWereResetNotification, object: session, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.mediaServicesReset() }
+        })
     }
 
     func interruption(typeRaw: UInt, optionsRaw: UInt) {
@@ -326,6 +449,15 @@ final class RepetitionSession {
         updateNowPlaying()
     }
 
+    /// A172: iOS restarted its sound services (rare). The open file is dead: the text pauses, keeps its place, and a
+    /// press opens the file again.
+    func mediaServicesReset() {
+        reader?.systemLostSound()
+        player?.systemPaused("media services reset")
+        record("media services reset: waits for a press")
+        updateNowPlaying()
+    }
+
     func routeChanged(reasonRaw: UInt) {
         // An AirPod out of the ear and AirPods gone both arrive as oldDeviceUnavailable (untested on device which).
         if AVAudioSession.RouteChangeReason(rawValue: reasonRaw) == .oldDeviceUnavailable {
@@ -342,16 +474,58 @@ final class RepetitionSession {
         return (reader.currentHeading ?? title, String(localized: "EarMind · \(title) · mening \(n) av \(reader.sentenceCount)"))
     }
 
-    /// A122 (D209): "Säg i AirPods" on the Lock Screen. Title = "EarMind · Säg i AirPods"; artist = the text's first
-    /// words, with the lap when it repeats ("Fotosyntes … · varv 2"). It changes only with the lap.
-    static func sayingNowPlaying(title: String, lap: Int, repeats: Bool) -> (title: String, artist: String) {
-        (String(localized: "EarMind · Säg i AirPods"), repeats ? String(localized: "\(title) · varv \(lap)") : title)
+    /// A172 (Kelly Ke98 §6): what the Lock Screen says while one's notes are read. Title = the stycke's heading or
+    /// first words; artist = "EarMind · Stycke 2 av 6"; album = the notes' name; the time is the stycke's own.
+    struct NowPlaying: Equatable, Sendable {
+        var title: String
+        var artist: String
+        var album: String
+        var elapsed: TimeInterval?
+        var duration: TimeInterval?
+        /// 0 while paused or waiting; else the speed, so the Lock Screen's clock runs as the sound does.
+        var rate: Double
+    }
+
+    static func sayingNowPlaying(_ reader: ReadingPlayer, notes: String) -> NowPlaying {
+        let section = reader.currentSection
+        let time = reader.sectionTime
+        let playing = reader.phase == .reading && !reader.isPaused
+        let speed = reader.inPace ? WritingPace.rate : max(RepetitionPlayer.lowestVoiceRate, reader.tempo)
+        let number = reader.sectionIndex + 1
+        let count = max(reader.sections.count, 1)
+        return NowPlaying(title: section?.title ?? notes,
+                          artist: "EarMind · " + NoteText.place(number, of: count),
+                          album: notes, elapsed: time?.elapsed, duration: time?.duration, rate: playing ? speed : 0)
+    }
+
+    /// The app's mark for the Lock Screen (Ke98 §6 "Bild: appens ikon"); made once.
+    private static let artwork: MPMediaItemArtwork? = UIImage(named: "AppMark").map { makeArtwork($0) }
+
+    /// Made outside the main actor: iOS asks for the picture on a queue of its choosing, and a main-actor closure
+    /// would trap there (as the remote command handlers did, 2026-11-07).
+    nonisolated private static func makeArtwork(_ image: UIImage) -> MPMediaItemArtwork {
+        MPMediaItemArtwork(boundsSize: image.size) { _ in image }
     }
 
     private func updateNowPlaying() {
+        if activatesAudioSession, let reader, let drill, saying != nil {
+            let shown = Self.sayingNowPlaying(reader, notes: drill.title)
+            var info: [String: Any] = [
+                MPMediaItemPropertyTitle: shown.title,
+                MPMediaItemPropertyArtist: shown.artist,
+                MPMediaItemPropertyAlbumTitle: shown.album,
+                MPNowPlayingInfoPropertyPlaybackRate: shown.rate,
+            ]
+            if let elapsed = shown.elapsed, let duration = shown.duration, duration > 0 {
+                info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = elapsed
+                info[MPMediaItemPropertyPlaybackDuration] = duration
+            }
+            if let artwork = Self.artwork { info[MPMediaItemPropertyArtwork] = artwork }
+            MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+            return
+        }
         if activatesAudioSession, let reader, let drill {
-            let shown = saying.map { Self.sayingNowPlaying(title: drill.title, lap: readingLap, repeats: $0.repeatMinutes != nil) }
-                ?? Self.readingNowPlaying(reader, title: drill.title)
+            let shown = Self.readingNowPlaying(reader, title: drill.title)
             MPNowPlayingInfoCenter.default().nowPlayingInfo = [
                 MPMediaItemPropertyTitle: shown.title,
                 MPMediaItemPropertyArtist: shown.artist,
