@@ -1,0 +1,425 @@
+// Only in the LumenScreenTour UI-test target (AppTests/E2E/project-e2e.yml sets the flag), like ScreenTourTests.
+#if LUMEN_SCREEN_TOUR
+import UIKit
+import XCTest
+
+/// T65 part A (Toby (moln), Deangelo 2026-11-30 22:43 and 23:02, D280/D281): "Säg i AirPods" made simple, through
+/// Angela Fable's views (A173) on Angela Schrute's core (A174). From a new installation:
+/// - Start asks "Vad vill du höra i örat?" (`say.question`) with three choices (`say.choice.write/.record/.video`).
+/// - Skriv: a text and Spela, with Nu and En gång already chosen ("Spela nu"): playing in at most three taps.
+/// - "Skriv åt mig" opens its sheet (`say.topic.sheet`); Skriv is not pressed here, because the live server would ask
+///   its model (no model calls in the tests; the writing itself is in part B against a pretend server).
+/// - Spela in (`-FakeOwnRecorder 1`, two seconds of silence) → the band; "Lägg till fler" a text and one more
+///   recording → three clips; "I en kvart" → "Spelar i AirPods · Klipp 1 av 3", 2, 3 and 1 again.
+/// - The test mode's "Om 2 minuter (test)" (a long press on När?) → the waiting card (`say.waiting`) → Avbryt.
+/// - Bifoga en video opens the library (`say.video.choose`); the Simulator's library has no video, so its sound is
+///   part B's (`-FakeVideoSound`).
+/// Fake audio from the test server (LUMEN_TEST_HEADER, D180: 0 ElevenLabs). Simulator only, never a device test.
+@MainActor
+final class SayEasyFlowTests: XCTestCase {
+    private var app: XCUIApplication!
+    private var springboard: XCUIApplication!
+    private var out: URL!
+    private var log: [String] = []
+    private var sections: [String] = []
+    private var started = Date()
+    private var shots = 0
+    /// The taps a user makes from Start to playing (the test's own swipes and waits are not counted).
+    private var userTaps = 0
+
+    static let text = "Fotosyntesen gör socker av ljus. Körning \(Int(Date().timeIntervalSince1970) % 1_000_000)."
+
+    func testSayEasy() throws {
+        continueAfterFailure = true
+        let env = ProcessInfo.processInfo.environment
+        guard let folder = env["LUMEN_T65_OUT"] else { throw XCTSkip("T65 runs from scripts/apptest/t65.sh") }
+        out = URL(fileURLWithPath: folder)
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        addTeardownBlock { @MainActor [weak self] in self?.writeLog() }
+        app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE",
+                                "-FakeOwnRecorder", "1", "-FakeVideoSound", "1", "-testMode.enabled", "YES"]
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        app.launch()
+
+        guard section("Första starten till Start", { firstStart() }) else { return }
+        guard section("Start: en fråga och tre val", { question() }) else { return }
+        section("Skriv och Spela nu: högst tre tryck, Nu och En gång förvalda", { writeAndPlay() })
+        section("Skriv åt mig: bladet (Skriv trycks inte, ingen modell)", { writeForMeSheet() })
+        guard section("Spela in → bandet, Lägg till fler → tre klipp", { bandOfThree() }) else { return }
+        section("I en kvart: Klipp 1, 2, 3 och 1 igen", { bandRepeats() })
+        section("Om 2 minuter (test): väntan och Avbryt", { inTwoMinutes() })
+        section("Bifoga en video: biblioteket öppnas", { videoChoice() })
+    }
+
+    // MARK: Sections
+
+    private func firstStart() -> Bool {
+        guard wait(["Välkommen till EarMind"], 30) != nil else { return miss("Välkommen not shown") }
+        tap(["Fortsätt"])
+        if wait(["Senare"], 10) != nil { tap(["Senare"]) }
+        pause(2)
+        systemAlerts()
+        guard element("say.question").waitForExistence(timeout: 30) else { return miss("no say.question on Start") }
+        shoot("start")
+        return true
+    }
+
+    private func question() -> Bool {
+        var ok = true
+        let question = element("say.question")
+        log.append("say.question: '\(question.label)'")
+        if !question.label.contains("Vad vill du höra i örat?") { ok = miss("the question is '\(question.label)'") }
+        for kind in ["write", "record", "video"] {
+            let choice = element("say.choice.\(kind)")
+            log.append("say.choice.\(kind): exists \(choice.exists), hittable \(choice.exists && choice.isHittable), '\(choice.exists ? choice.label : "-")'")
+            if !choice.exists { ok = miss("no say.choice.\(kind)") } else if !choice.isHittable { note("say.choice.\(kind) is not on the first screen") }
+        }
+        return ok
+    }
+
+    private func writeAndPlay() -> Bool {
+        userTaps = 0
+        let write = element("say.choice.write")
+        guard write.exists else { return miss("no say.choice.write") }
+        write.tap(); userTaps += 1; log.append("TAP Skriv (1)")
+        pause(1)
+        guard let field = textField() else { log.append("labels: \(texts())"); return miss("no text field under Skriv") }
+        field.tap(); userTaps += 1; log.append("TAP the field (2)")
+        field.typeText(Self.text)
+        pause(1)
+        var ok = true
+        let now = selected(in: "say.when"), once = selected(in: "say.howLong")
+        log.append("chosen: När '\(now ?? "-")', Hur länge '\(once ?? "-")'")
+        if now != "Nu" { ok = miss("När? is '\(now ?? "-")', not Nu") }
+        if once != "En gång" { ok = miss("Hur länge? is '\(once ?? "-")', not En gång") }
+        let play = element("say.play")
+        if !play.isHittable { keyboardDown() }
+        guard play.waitForExistence(timeout: 5) else { return miss("no say.play") }
+        log.append("say.play: '\(play.label)'")
+        if !play.label.hasPrefix("Spela nu") { ok = miss("the button says '\(play.label)', not 'Spela nu'") }
+        if let cost = label(containing: "Kostar") ?? label(containing: "Gratis") { log.append("cost line: \(cost)") }
+        shoot("skriv-spela-nu")
+        play.tap(); userTaps += 1; log.append("TAP Spela nu (3)")
+        var extra = 0
+        if wait(["Styr med dina AirPods"], 5) != nil {
+            note("the control check 'Styr med dina AirPods' came after Spela (more taps than three)")
+            for _ in 1...3 { if let skip = wait(["Hoppa över"], 10), skip.isHittable { skip.tap(); extra += 1 } }
+            if let go = find(["Starta ändå", "Spela"]), go.isHittable { go.tap(); extra += 1 }
+        }
+        guard let playing = waitLabel(containing: "Spelar i AirPods", 60) else {
+            log.append("labels: \(texts())")
+            return miss("not playing within 60 s after Spela nu")
+        }
+        log.append("the card: \(playing); taps from Start: \(userTaps)\(extra > 0 ? " + \(extra) on the control check" : "")")
+        shoot("spelar")
+        if userTaps + extra > 3 { ok = miss("\(userTaps + extra) taps from Start to playing (at most 3)") }
+        stopPlaying()
+        return ok
+    }
+
+    private func writeForMeSheet() -> Bool {
+        let button = element("say.writeForMe")
+        if !button.exists, element("say.choice.write").exists { element("say.choice.write").tap(); pause(1) }
+        guard button.waitForExistence(timeout: 8) else { log.append("labels: \(texts())"); return miss("no say.writeForMe") }
+        log.append("say.writeForMe: '\(button.label)'")
+        keyboardDown()
+        button.tap()
+        guard element("say.topic.sheet").waitForExistence(timeout: 8) else { return miss("no say.topic.sheet") }
+        let topic = element("say.topic"), write = element("say.topic.write")
+        log.append("the sheet: topic \(topic.exists), write \(write.exists) '\(write.exists ? write.label : "-")'; texts: \(texts())")
+        shoot("skriv-at-mig")
+        if topic.exists { topic.tap(); topic.typeText("fotosyntesen för åk 8") }
+        // Not pressed: the live server would ask its model.
+        app.swipeDown(velocity: .fast)
+        pause(1)
+        if element("say.topic.sheet").exists { tap(["Avbryt", "Stäng", "Cancel"]) }
+        return topic.exists && write.exists || miss("the sheet lacks say.topic or say.topic.write")
+    }
+
+    private func bandOfThree() -> Bool {
+        // Back to the three choices: the text in the field is cleared, so the band begins with a recording.
+        keyboardDown()
+        if let field = textField(), let value = field.value as? String, !value.isEmpty, value != "Skriv eller klistra in här" {
+            field.tap()
+            field.press(forDuration: 1.2)
+            if let selectAll = wait(["Markera allt", "Select All"], 3) { selectAll.tap(); field.typeText(XCUIKeyboardKey.delete.rawValue) }
+            keyboardDown()
+        }
+        if element("say.choice.close").exists { element("say.choice.close").tap(); pause(1) }
+        guard record(from: "say.choice.record") else { return false }
+        guard element("say.band").waitForExistence(timeout: 10) else { return miss("no band (say.band) after the recording") }
+        log.append("band after the recording: \(clipCount()) clip(s)")
+        // + a text
+        guard addMore("write") else { return false }
+        guard let field = textField() else { return miss("no text field after Lägg till fler › Skriv") }
+        field.tap()
+        field.typeText("Klipp två är en text. Den läses med en röst.")
+        keyboardDown()
+        guard let add = button("say.band.addText") else { return miss("no say.band.addText (Lägg till)") }
+        add.tap()
+        pause(1)
+        log.append("band after the text: \(clipCount()) clip(s)")
+        // + one more recording
+        guard addMore("record"), record(from: nil) else { return false }
+        let count = clipCount()
+        log.append("band: \(count) clips: \(app.descendants(matching: .any).matching(identifier: "say.band.clip").allElementsBoundByIndex.map(\.label).joined(separator: " | "))")
+        if let cost = element("say.band.cost").exists ? element("say.band.cost").label : nil { log.append("say.band.cost: \(cost)") }
+        shoot("bandet")
+        return count == 3 || miss("\(count) clips on the band, expected 3")
+    }
+
+    private func bandRepeats() -> Bool {
+        guard choose("I en kvart", in: "say.howLong") else { return miss("no 'I en kvart' under Hur länge?") }
+        let play = element("say.play")
+        guard play.waitForExistence(timeout: 5) else { return miss("no say.play on the band") }
+        log.append("say.play: '\(play.label)'")
+        var ok = play.label.hasPrefix("Spela i en kvart") || miss("the button says '\(play.label)', not 'Spela i en kvart'")
+        play.tap()
+        if wait(["Styr med dina AirPods"], 4) != nil {
+            for _ in 1...3 { if let skip = wait(["Hoppa över"], 10), skip.isHittable { skip.tap() } }
+            if let go = find(["Starta ändå", "Spela"]), go.isHittable { go.tap() }
+        }
+        var order: [Int] = []
+        var of = 0
+        let end = Date().addingTimeInterval(120)
+        while Date() < end {
+            if let line = label(containing: "Klipp "), let place = Self.clip(in: line) {
+                of = place.of
+                if order.last != place.clip { order.append(place.clip); log.append("card: \(line)") }
+                if order.count >= 4, order.prefix(3) == [1, 2, 3], order[3] == 1 { break }
+            }
+            pause(0.4)
+        }
+        log.append("clips in order: \(order), of \(of)")
+        shoot("bandet-spelar")
+        if of != 3 { ok = miss("the card says 'of \(of)', not 3") }
+        if order.prefix(3) != [1, 2, 3] { ok = miss("the clips played as \(order), not 1, 2, 3") }
+        if !(order.count >= 4 && order[3] == 1) { ok = miss("the band did not begin again with Klipp 1 (I en kvart): \(order)") }
+        stopPlaying()
+        return ok
+    }
+
+    private func inTwoMinutes() -> Bool {
+        _ = choose("En gång", in: "say.howLong")
+        let when = element("say.when")
+        guard when.waitForExistence(timeout: 5) else { return miss("no say.when on the band") }
+        when.press(forDuration: 1.5)
+        guard let two = wait(["Om 2 minuter (test)"], 5) else {
+            log.append("labels after the long press: \(texts())")
+            return miss("no 'Om 2 minuter (test)' after a long press on När? (test mode on)")
+        }
+        two.tap()
+        guard element("say.waiting").waitForExistence(timeout: 15) else { log.append("labels: \(texts())"); return miss("no waiting card (say.waiting)") }
+        let later = element("say.later")
+        log.append("say.later: '\(later.exists ? later.label : "-")'; waiting texts: \(texts())")
+        shoot("vantan")
+        var ok = later.exists && (later.label.contains("Startar om") || later.label.contains("Startar strax"))
+            || miss("say.later says '\(later.exists ? later.label : "-")'")
+        guard let cancel = button("say.later.cancel") else { return miss("no say.later.cancel") }
+        cancel.tap()
+        pause(2)
+        if element("say.waiting").exists { ok = miss("the waiting card is still there after Avbryt") }
+        return ok
+    }
+
+    private func videoChoice() -> Bool {
+        guard addMore("video") else { return false }
+        pause(2)
+        systemAlerts()
+        let chooser = element("say.video.choose"), files = element("say.video.files")
+        log.append("video: choose \(chooser.exists), files \(files.exists); texts: \(texts())")
+        shoot("video")
+        // The library opens at once; close it (the Simulator has no video).
+        if let cancel = wait(["Avbryt", "Cancel"], 5) { cancel.tap(); pause(1) }
+        return chooser.exists || files.exists || miss("no say.video.choose or say.video.files")
+    }
+
+    // MARK: Steps
+
+    /// Records with the pretend recorder: the red button, then Stopp. `choice`: the big choice on Start, or nil when
+    /// "Lägg till fler › Spela in" already opened the recorder.
+    private func record(from choice: String?) -> Bool {
+        if let choice {
+            let open = element(choice)
+            guard open.waitForExistence(timeout: 8) else { return miss("no \(choice)") }
+            open.tap(); pause(1)
+        }
+        guard let start = button("say.record") else { log.append("labels: \(texts())"); return miss("no say.record") }
+        start.tap()
+        pause(1)
+        systemAlerts()
+        guard let stop = button("say.record.stop") else { return miss("no say.record.stop") }
+        pause(1)
+        stop.tap()
+        pause(1.5)
+        return true
+    }
+
+    private func addMore(_ kind: String) -> Bool {
+        guard let more = button("say.band.add") else { log.append("labels: \(texts())"); return miss("no say.band.add (Lägg till fler)") }
+        if element("say.band.add.\(kind)").exists == false { more.tap(); pause(1) }
+        guard let choice = button("say.band.add.\(kind)") else { return miss("no say.band.add.\(kind)") }
+        choice.tap()
+        pause(1)
+        return true
+    }
+
+    private func stopPlaying() {
+        if let stop = wait(["Stoppa", "Avsluta"], 8) { stop.tap(); log.append("TAP \(stop.label)"); pause(2) }
+        if let done = wait(["Klar"], 2), element("practiceSummary.sheet").exists { done.tap() }
+    }
+
+    // MARK: Helpers
+
+    private func clipCount() -> Int { app.descendants(matching: .any).matching(identifier: "say.band.clip").count }
+
+    /// "Spelar i AirPods · Klipp 2 av 3" → (2, 3).
+    static func clip(in line: String) -> (clip: Int, of: Int)? {
+        guard let range = line.range(of: "Klipp ") else { return nil }
+        let rest = line[range.upperBound...].split(separator: " ")
+        guard rest.count >= 3, let n = Int(rest[0]), rest[1] == "av", let m = Int(rest[2].prefix { $0.isNumber }) else { return nil }
+        return (n, m)
+    }
+
+    /// The selected answer in a SaySegments group ("Nu", "En gång").
+    private func selected(in id: String) -> String? {
+        let group = element(id)
+        guard group.waitForExistence(timeout: 5) else { return nil }
+        return group.buttons.allElementsBoundByIndex.first { $0.isSelected }?.label
+    }
+
+    private func choose(_ answer: String, in id: String) -> Bool {
+        let group = element(id)
+        guard group.waitForExistence(timeout: 5) else { return false }
+        let button = group.buttons[answer]
+        guard button.exists else { return false }
+        button.tap()
+        pause(0.5)
+        return true
+    }
+
+    private func textField() -> XCUIElement? {
+        let candidates = [app.textViews.firstMatch, app.textFields.firstMatch]
+        for field in candidates where field.waitForExistence(timeout: 3) { return field }
+        return nil
+    }
+
+    private func element(_ id: String, _ index: Int = 0) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: id).element(boundBy: index)
+    }
+
+    private func button(_ id: String) -> XCUIElement? {
+        let button = app.buttons[id]
+        if button.waitForExistence(timeout: 5) { return button }
+        let any = element(id)
+        return any.exists ? any : nil
+    }
+
+    private func label(containing part: String) -> String? {
+        let match = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", part)).firstMatch
+        return match.exists ? match.label : nil
+    }
+
+    private func waitLabel(containing part: String, _ seconds: TimeInterval) -> String? {
+        let deadline = Date().addingTimeInterval(seconds)
+        repeat {
+            if let found = label(containing: part) { return found }
+            pause(0.5)
+        } while Date() < deadline
+        return nil
+    }
+
+    private func keyboardDown() {
+        guard app.keyboards.count > 0 else { return }
+        app.swipeDown(velocity: .slow)
+        pause(0.5)
+        if app.keyboards.count > 0 { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.07)).tap(); pause(0.5) }
+    }
+
+    private func find(_ labels: [String]) -> XCUIElement? {
+        for label in labels {
+            let predicate = label.hasSuffix("*") ? NSPredicate(format: "label BEGINSWITH[c] %@", String(label.dropLast()))
+                : NSPredicate(format: "label ==[c] %@", label)
+            let button = app.buttons.matching(predicate).firstMatch
+            if button.exists { return button }
+            let any = app.descendants(matching: .any).matching(predicate).firstMatch
+            if any.exists { return any }
+        }
+        return nil
+    }
+
+    private func wait(_ labels: [String], _ seconds: TimeInterval) -> XCUIElement? {
+        let deadline = Date().addingTimeInterval(seconds)
+        repeat {
+            if let found = find(labels) { return found }
+            pause(0.3)
+        } while Date() < deadline
+        return nil
+    }
+
+    private func tap(_ labels: [String]) {
+        guard let element = wait(labels, 8) else { log.append("MISS: no \(labels[0]) to tap"); return }
+        element.tap()
+        log.append("TAP \(labels[0])")
+    }
+
+    private func systemAlerts() {
+        for _ in 0..<2 {
+            let alert = springboard.alerts.firstMatch
+            guard alert.waitForExistence(timeout: 2) else { return }
+            log.append("SYSTEM ALERT: \(alert.label)")
+            let allow = ["Tillåt", "Allow", "OK", "Tillåt full åtkomst", "Allow Full Access", "Tillåt när appen används", "Allow While Using App"]
+            if let button = allow.lazy.map({ alert.buttons[$0] }).first(where: { $0.exists }) { button.tap() } else {
+                alert.buttons.element(boundBy: alert.buttons.count - 1).tap()
+            }
+        }
+    }
+
+    private func texts() -> String {
+        app.staticTexts.allElementsBoundByIndex.prefix(40).map(\.label).filter { !$0.isEmpty }.joined(separator: " | ")
+    }
+
+    private func pause(_ seconds: TimeInterval) { RunLoop.current.run(until: Date().addingTimeInterval(seconds)) }
+
+    private func shoot(_ name: String) {
+        shots += 1
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = String(format: "t65-%02d-%@", shots, name)
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        log.append(String(format: "shot %@ at %.0f s", attachment.name ?? name, Date().timeIntervalSince(started)))
+    }
+
+    private func note(_ what: String) { log.append("UNCLEAR: \(what)") }
+
+    @discardableResult
+    private func miss(_ what: String) -> Bool {
+        log.append("MISS: \(what)")
+        return false
+    }
+
+    @discardableResult
+    private func section(_ name: String, _ body: () -> Bool) -> Bool {
+        let t0 = Date()
+        log.append("=== \(name)")
+        let ok = body()
+        let line = String(format: "%@ %@: %.0f s", ok ? "OK " : "FEL", name, Date().timeIntervalSince(t0))
+        sections.append(line)
+        log.append(line)
+        writeLog()
+        if !ok {
+            shoot("fel-\(sections.count)")
+            XCTFail("[t65] \(name)")
+        }
+        return ok
+    }
+
+    private func writeLog() {
+        let title = "T65 Säg i AirPods enkelt through the views (simulator, not a device)"
+        let text = ([title, "", "Sections:"] + sections + ["", "Log:"] + log).joined(separator: "\n")
+        try? text.write(to: out.appending(path: "t65-log.txt"), atomically: true, encoding: .utf8)
+    }
+}
+#endif

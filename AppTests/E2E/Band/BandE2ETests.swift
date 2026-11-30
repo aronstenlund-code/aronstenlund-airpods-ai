@@ -54,6 +54,17 @@ final class BandStub: URLProtocol, @unchecked Sendable {
         Self.lock.lock()
         Self.hits.append("\(request.httpMethod ?? "GET") \(url.path)\(action.isEmpty ? "" : " \(action)")")
         Self.lock.unlock()
+        // K126 through a pretend server: "Skriv åt mig" and "Sammanfatta" get a written text, never a model's.
+        if url.path == "/functions/v1/exam", action == "write" || action == "summarize" {
+            let text = action == "write" ? Self.written : Self.summary
+            let reply = (try? JSONSerialization.data(withJSONObject: ["text": text])) ?? Data()
+            guard let ok = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
+                                           headerFields: ["Content-Type": "application/json"]) else { return }
+            client?.urlProtocol(self, didReceive: ok, cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, didLoad: reply)
+            client?.urlProtocolDidFinishLoading(self)
+            return
+        }
         let body = url.path == "/functions/v1/drill"
             ? #"{"error":{"code":"tts_quota","message":"T65: the voice service's quota is out (test)","fallback":true}}"#
             : #"{"error":{"code":"upstream_unavailable","message":"T65: closed in the test","fallback":true}}"#
@@ -65,6 +76,10 @@ final class BandStub: URLProtocol, @unchecked Sendable {
     }
 
     override func stopLoading() {}
+
+    /// What the pretend server writes ("Skriv åt mig") and summarizes ("Sammanfatta").
+    static let written = "Fotosyntesen\nVäxter gör socker av koldioxid och vatten med hjälp av ljus. Syre blir kvar. (T65 låtsasserver)"
+    static let summary = "Växter gör socker av ljus. (T65 låtsasserver)"
 }
 
 @MainActor
@@ -203,6 +218,44 @@ struct BandE2ETests {
         repetition.end()
         band.clear()
         out.requests = BandStub.snapshot()
+        finish(&out, wrong)
+        #expect(wrong.isEmpty, "\(wrong)")
+    }
+
+    /// "Skriv åt mig" and "Sammanfatta" (A173, K126) against the pretend server; the written text then plays as the
+    /// band's text clip (its sound: /drill, 503 tts_quota → the phone's own voice, K124).
+    @Test func writeForMeAndSummarizeAgainstAPretendServer() async throws {
+        var out = Outcome(id: "band-write-for-me-summarize")
+        var wrong: [String] = []
+        func check(_ ok: Bool, _ what: String) { out.steps.append("\(ok ? "OK " : "FEL") \(what)"); if !ok { wrong.append(what) } }
+
+        let (_, repetition, band) = try await start()
+        let writer = try #require(repetition.writer)
+        band.clear()
+        BandStub.reset()
+        let written = await writer.write(about: "fotosyntesen för åk 8")
+        out.notes.append("Skriv åt mig: \(written)")
+        check(written == .wrote(BandStub.written), "Skriv åt mig puts the pretend server's text in the field")
+        let long = String(repeating: "Växter gör socker av koldioxid och vatten med hjälp av ljus från solen. ", count: 4)
+        let summary = await writer.summarize(long)
+        out.notes.append("Sammanfatta: \(summary)")
+        let requests = BandStub.snapshot()
+        check(requests.contains("POST /functions/v1/exam write"), "write goes to /exam action write (\(requests))")
+        check(requests.contains("POST /functions/v1/exam summarize"), "summarize goes to /exam action summarize")
+
+        if case .wrote(let text) = written { band.addText(text) }
+        check(band.clips.map(\.kind) == [.text], "the written text is the band's clip")
+        BandStub.reset()
+        let started = await band.play(repeatMinutes: nil)
+        check(started == .playing, "Spela nu plays the written text (\(started), problem '\(band.problem ?? "-")')")
+        let on = await waitFor(60) { band.playing != nil }
+        out.notes.append("playing \(on) (\(band.playing.map { "Klipp \($0.clip) av \($0.of)" } ?? "-")), band problem '\(band.problem ?? "-")'")
+        check(on, "the band plays (Klipp 1 av 1)")
+        repetition.end()
+        band.clear()
+        out.requests = BandStub.snapshot()
+        check(!out.requests.contains { $0.contains("/tts") || $0.contains("/answer") || $0.contains("/stt-token") },
+              "no /tts, /answer or /stt-token (D180)")
         finish(&out, wrong)
         #expect(wrong.isEmpty, "\(wrong)")
     }

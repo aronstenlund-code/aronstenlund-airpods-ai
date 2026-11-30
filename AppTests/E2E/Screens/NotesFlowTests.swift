@@ -71,7 +71,22 @@ final class NotesFlowTests: XCTestCase {
     }
 
     private func snap() -> Bool {
-        guard let plus = wait(["Lägg till material"], 10) else { return miss("no + (Lägg till material) on the Säg card") }
+        // A173 (D280, Angela Fable 2026-12-01 00:03): the Säg card asks "Vad vill du höra i örat?" with three choices;
+        // under Skriv (`say.choice.write`) the link `say.snap` photographs a page. The + menu is under Mer now.
+        let write = element("say.choice.write")
+        if write.waitForExistence(timeout: 10) {
+            write.tap()
+            pause(1)
+            let snapLink = element("say.snap")
+            guard snapLink.waitForExistence(timeout: 8) else { return miss("no 'say.snap' under Skriv") }
+            log.append("Skriv › \(snapLink.label)")
+            shoot("skriv-fota")
+            snapLink.tap()
+            pause(2)
+            systemAlerts()
+            return pickPage()
+        }
+        guard let plus = wait(["Lägg till material"], 10) else { return miss("no Skriv (say.choice.write) and no + on the Säg card") }
         plus.tap()
         pause(1)
         let items = app.buttons.allElementsBoundByIndex.map(\.label).filter { !$0.isEmpty }
@@ -169,8 +184,8 @@ final class NotesFlowTests: XCTestCase {
         // Two parts: a blank line between the sections.
         if !read.contains("\n\n") { ok = miss("no blank line between the two sections of the page") }
         if pretend {
-            if find(["Prickade ord var telefonen osäker på."]) == nil { ok = miss("no line about dotted words (the pretend page has one unsure line)") }
-        } else if find(["Prickade ord var telefonen osäker på."]) != nil {
+            if find(["Prickade rader var svåra att läsa.", "Prickade ord var telefonen osäker på."]) == nil { ok = miss("no line about dotted words (the pretend page has one unsure line)") }
+        } else if find(["Prickade rader var svåra att läsa.", "Prickade ord var telefonen osäker på."]) != nil {
             log.append("the phone was unsure of something on the printed page (dotted)")
         }
         return ok
@@ -204,6 +219,11 @@ final class NotesFlowTests: XCTestCase {
         guard element("noteCheck.sheet").waitForNonExistence(timeout: 8) else { return miss("the sheet stayed after Klar") }
         pause(1.5)
         var ok = true
+        // A173: the round line and the parts are under Mer (`say.more`).
+        if !element("say.round").exists, element("say.more").waitForExistence(timeout: 5) {
+            keyboardDown()
+            element("say.more").tap(); pause(1); log.append("TAP Mer")
+        }
         let round = element("say.round")
         if round.waitForExistence(timeout: 8) {
             log.append("say.round: \(round.label)")
