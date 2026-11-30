@@ -102,7 +102,19 @@ final class SayFlowTests: XCTestCase {
         return app.textViews.matching(NSPredicate(format: "label BEGINSWITH[c] 'Säg i AirPods'")).firstMatch
     }
 
+    /// A173 (D280): Start asks "Vad vill du höra i örat?"; the field is under Skriv (`say.choice.write`).
+    private func openWrite() {
+        guard !field.exists else { return }
+        let write = app.descendants(matching: .any).matching(identifier: "say.choice.write").firstMatch
+        if write.waitForExistence(timeout: 5), write.isHittable {
+            write.tap()
+            log.append("TAP Skriv (say.choice.write, A173)")
+            pause(1)
+        }
+    }
+
     private func writeText() -> Bool {
+        openWrite()
         guard field.waitForExistence(timeout: 10) else { return miss("no field 'Säg i AirPods' on Start") }
         if let play = find(Self.playLabels), play.isEnabled { note("Spela is tappable before any text (A115: grey without text)") }
         guard focusField("Säg i AirPods (the field)") else { return miss("the field got no keyboard after 3 taps") }
@@ -127,7 +139,9 @@ final class SayFlowTests: XCTestCase {
     }
 
     /// A132 (D215.6): Spela plays on the card on Start; the player over the whole screen opens only from the text.
-    static let playLabels = ["Spela i*", "Spela"]
+    // A173: the one button says "Spela nu", "Spela i en kvart", "Spela om en timme"; "Spela i 10 min" is gone, and
+    // "Spela in" (the recording choice) must not match.
+    static let playLabels = ["Spela nu*", "Spela i en *", "Spela om en *", "Spela i 10*", "Spela"]
     /// The text on the playing card is a button with the whole text; Senaste's capsule is only its first 23 characters + "…".
     static let cardText = [text, "Klorofyllet i bladen fångar ljuset.*"]
 
@@ -289,6 +303,7 @@ final class SayFlowTests: XCTestCase {
     /// keyboard focus" after one tap. Tap until the keyboard is up, at most 3 times.
     @discardableResult
     private func focusField(_ step: String, counted: Bool = true) -> Bool {
+        openWrite()
         for n in 0..<3 {
             tapElement(field, n == 0 ? step : "\(step), again", counted: counted && n == 0)
             let end = Date().addingTimeInterval(4)
