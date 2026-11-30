@@ -296,10 +296,13 @@ export function createTtsHandler(deps: TtsDeps): (req: Request) => Promise<Respo
         const drillP = sameAsDrill
           ? drillAudioHash(pronounce(text, language), modelId, voiceId).then((h) => deps.cache!.getDrill!(h)).catch(() => null)
           : Promise.resolve(null);
+        let lookupTimer: ReturnType<typeof setTimeout> | undefined; // Oscar O110 omtest (6): cleared after the race
         const [own, drill] = await Promise.race([
           Promise.all([deps.cache!.get(cacheKey, format).catch(() => null), drillP]),
-          new Promise<[null, null]>((r) => setTimeout(() => r([null, null]), deps.cacheLookupMs ?? TTS_CACHE_LOOKUP_MS)),
-        ]);
+          new Promise<[null, null]>((r) => {
+            lookupTimer = setTimeout(() => r([null, null]), deps.cacheLookupMs ?? TTS_CACHE_LOOKUP_MS);
+          }),
+        ]).finally(() => clearTimeout(lookupTimer));
         const hit = own && own.byteLength ? own : drill && drill.byteLength ? drill : null;
         const how = own && own.byteLength ? "hit" : "hit-drill";
         if (hit && hit.byteLength) {
