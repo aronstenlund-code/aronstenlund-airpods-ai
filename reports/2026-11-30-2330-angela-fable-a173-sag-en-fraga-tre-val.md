@@ -24,7 +24,10 @@ Säg i AirPods är nu **en fråga, tre stora val, två små frågor och en knapp
   rad: "Gratis", "Kostar 120 krediter. Upprepningar är gratis." eller "Läses med telefonens röst – gratis".
 - **Lägg till fler** gör ett band: klippen i ordning ("Ditt band · 3 klipp · ca 4 min"), långt tryck = Flytta upp,
   Flytta ned, Ta bort (och Spela in igen); en inspelning och ett videoljud har Lyssna på raden.
-- **Om en timme** visar **"Startar om 59 min"** med Avbryt, där valen stod, hela tiden tills det börjar.
+- **Om en timme** visar **"Startar om 59 min"** med Avbryt, där valen stod, hela tiden tills det börjar (samma
+  ord som låsskärmen, `SayBandText.startsIn`); är tiden inne men AirPods ur står "Väntar på dina AirPods". Raden
+  före Spela är "Det börjar om en timme. Ha dina AirPods i." (A174, D283). I testläget finns "Om 2 minuter (test)"
+  i ett långt tryck på När? (`band.testDelay`), så att Aron kan prova utan att vänta en timme.
 - **Mer** (ett steg in): röst och "Hur ska det låta?", Komprimera, + (Fota anteckningar, Välj bilder, Lägg till
   fil, Klistra in länk), hastighet, och styckena (D276). Är något där ändrat säger knappen det ("Mer · Astrid ·
   1,5×"), så att inget ändrar ljudet osynligt.
@@ -36,8 +39,7 @@ inspelning, videoljud, band, "om en timme" och låst skärm är **otestade antag
 
 - `Lumen/Core/Repetition/SayStart.swift` (ny): `SayChoice` (skriv/spela in/video), `SayWhen`, `SayHowLong`
   (En gång = `repeatMinutes: nil`, 15, 60; förval En gång), `SayStart.face(chosen:plays:offered:)` (valen, ett
-  öppnat val eller det som spelar), `showsBand`, `minutesLeft`, `changed(voice:style:tempo:)`, och orden
-  `SayStartText` (Ke99 §8).
+  öppnat val eller det som spelar), `showsBand`, `changed(voice:style:tempo:)`, och orden `SayStartText` (Ke99 §8).
 - `Lumen/Core/Repetition/SayWriter.swift` (ny): `TextWriting` (`write(about:)`, `summarize(_:)`), samma anrop som
   Komprimera (`TextShortenClient.ask`): `POST /exam {"action":"write","topic"}` och `{"action":"summarize","text"}`
   → `{text}` (K126, driftsatt). `SayWriter`: Skriv åt mig görs **bara av serverns modell** (en text man ska plugga
@@ -110,8 +112,8 @@ TEST
 
 1. **Egna kommandon** "ett steg in": vad ska finnas där – en länk till lyssnandets egna kommandon i
    Inställningar, eller något nytt för bandet (t.ex. en egen instruktion till "Skriv åt mig")?
-2. **Dolt testval "om 2 minuter"** (D281): mitt förslag är ett långt tryck på "Om en timme" som bara finns i
-   testbyggen. Angela Schrute är tillfrågad; säg till om det ska vara annorlunda.
+2. **Kellys "I en kvart" som förval för text** har jag ersatt med En gång (D281). Säg till om text ändå ska gå
+   runt en kvart som förval.
 
 ## Kvar / nästa session
 
