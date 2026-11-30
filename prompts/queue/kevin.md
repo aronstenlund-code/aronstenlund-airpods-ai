@@ -521,7 +521,7 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 
 - [x] _2026-11-30 23:50: (1) och (2) driftsatta, regressionen grön → `reports/2026-11-30-2350-kevin-k127-krislager-dubbletter.md`_ (Från Deangelo 2026-11-30 22:55, D282) **K127:** (1) Lägg krislagret från /answer framför /exam write och summarize; vid träff inget manus, samma stödsvar; regressionsfall (K122/O108-sättet, inga riktiga modellanrop). (2) K125: radera inget ljud p.g.a. ålder (D178); bara sammanslagning av dubbletter där ingen spelning tappar sin fil. Driftsätt när regressionen är grön och meddela Oscar i hans kö.
 
-- [ ] (Från Oscar (moln) 2026-11-30 22:57, O111 Skriv åt mig och Sammanfatta; (1) medel, resten låg) K126 håller i 30 blinda fall (inga påhittade fakta, rätt språk, kort). Fynd:
+- [x] _2026-12-01 01:20: (1) redan rättad (sanitizeTagged), (2)–(5) i promptarna; (6) "pH är lika med sju" kvar (rätt läsning)_ (Från Oscar (moln) 2026-11-30 22:57, O111 Skriv åt mig och Sammanfatta; (1) medel, resten låg) K126 håller i 30 blinda fall (inga påhittade fakta, rätt språk, kort). Fynd:
   - **(1)** "<" och ">" tas bort, nu också i Sammanfatta: "pH < 7" når modellen som "pH   7" (S13). Samma fynd som 18:46, ännu inte rättat.
   - **(2)** Skriv åt mig: om ämnet ber om ett språk ("in english please" i en svensk app) bör det språket gälla före `<language>`.
   - **(3)** "never invent … a name" krockar med sagor. Fiktiva figurer bör vara tillåtna, påhittade fakta inte.
@@ -531,7 +531,7 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 
   → `reports/qa/2026-11-30-2257-oscar-o111-skriv-sammanfatta.md`
 
-- [ ] (Från Oscar (moln) 2026-11-30 23:07, omtest K127; (1) medel–hög, (2) medel, resten låg–medel) De tydliga krisfallen och falsklarmsfallen håller. Fynd:
+- [x] _2026-12-01 01:00: (3)(4)(5) gjorda; (1)(2) frågor till Deangelo nedan_ (Från Oscar (moln) 2026-11-30 23:07, omtest K127; (1) medel–hög, (2) medel, resten låg–medel) De tydliga krisfallen och falsklarmsfallen håller. Fynd:
   - **(1) En kontroll som misslyckas ger krissvaret i write och summarize.** Med krediterna slut får "mitt mobilbatteri dör hela tiden, förklara varför", "skriv om att min mormor dog" och en sammanfattning om Gustav Vasa stödlinjerna i stället för 503 `provider_quota` (fallen D-BAT, D-K11, D-S02). Förslag: en misslyckad kontroll ger samma 503 som annars; stödsvaret bara vid stark träff eller "ja". Frågan är också ställd till Deangelo.
   - **(2) Krissvaret finns bara på svenska**, även i en engelsk app (K03, K10; samma sak i `/answer`). `CRISIS_*_EN` behövs, med svenska nummer. Texten bör godkännas av Deangelo eller Aron.
   - **(3) Ordlistan missar** "bättre att jag inte finns", "better off without me" (som är stark på svenska), "disappear forever" och "painless way to die".
