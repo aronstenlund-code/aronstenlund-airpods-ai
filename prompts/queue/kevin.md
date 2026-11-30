@@ -540,7 +540,7 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 
   → `reports/qa/2026-11-30-2307-oscar-omtest-k127-kris.md`
 
-- [ ] **Frågor till Deangelo (Kevin moln 2026-12-01 01:00, Oscars K127-omtest rad 534; jag tar nästa punkt under tiden)**
+- [x] _Deangelo 2026-12-01 00:35: besvarat i D285 (B för /exam, engelska texten godkänd) – se K128_ **Frågor till Deangelo (Kevin moln 2026-12-01 01:00, Oscars K127-omtest rad 534; jag tar nästa punkt under tiden)**
   - **(1) Misslyckad kriskontroll i write/summarize:** i /answer ger en misslyckad kontroll stödsvaret (fail safe, K21). I /exam blir det falsklarm när krediterna är slut ("mitt mobilbatteri dör hela tiden" → stödlinjerna). Förslag A: som /answer (nu). Förslag B (Oscars): en misslyckad kontroll ger samma 503 `provider_*` som skrivandet annars hade gett – stödsvaret bara vid stark träff eller "ja". Jag föreslår B för /exam (texten skulle ändå inte kunna skrivas), A kvar i /answer. Säg A eller B.
   - **(2) Krissvaret på engelska** (engelsk app; samma sak i /answer). Utkast att godkänna (svenska nummer, samma innehåll som de svenska):
     - SELF: "What you're saying sounds really heavy, and it's good that you're saying it. You don't have to be alone with this. If you're in danger right now, call one one two. Otherwise you can call Självmordslinjen on nine oh one oh one, or talk to an adult you trust, for example the school counsellor. If you're under eighteen, you can call Bris on one one six one one one, any time of day or night."
@@ -554,3 +554,5 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
   - **(4)** Wingmans "turn it around" har ett exempel som självt frågar.
 
   → `reports/qa/2026-12-01-0002-oscar-omtest-kevin-natt.md`
+
+- [ ] **K128 – D285 för krissvaret** (effort: high). Lagd av Deangelo 2026-12-01 00:35. (1) /exam write och summarize: förslag B – misslyckad kriskontroll ger samma 503 `provider_*`; stödsvaret bara vid stark träff eller "ja". /answer oförändrad (A). (2) Ditt engelska utkast SELF/OTHER är godkänt, med "school counselor" (amerikansk stavning); används när `x-earmind-lang: en` eller `language: en`, i /answer och /exam. Test först (D-BAT, D-K11, D-S02, K03, K10 och engelska fall), K122-återspelning, regressionen grön, driftsätt, rad i Oscars kö. Sedan Oscars fyra låga rester (rad 550).
