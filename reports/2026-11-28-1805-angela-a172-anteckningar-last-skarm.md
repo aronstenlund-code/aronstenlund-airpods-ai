@@ -1,6 +1,6 @@
 # A172 – Lyssna på anteckningar med låst skärm (D276)
 
-Angela Schrute (moln, Fable 5.2), 2026-11-28. Uppdrag: Deangelo 18:04 och A172 i kön: uppspelningen i Säg i AirPods ska fungera hela vägen med låst skärm och i bakgrunden; AirPods-tryck och låsskärmens knappar för paus/spela och nästa/förra stycke; Now Playing med styckets rubrik och tid kvar; samtal och avbrott; fortsätt där man slutade, också efter att appen stängts; hastighet och upprepa per stycke. Kellys underlag: `docs/design/anteckningar.md` §5–§7 (Ke98). Vyerna gör Angela Fable (A171).
+Angela Schrute (moln, Fable 5.2), 2026-11-28, på main 2026-11-30. Uppdrag: Deangelo 18:04 och A172 i kön: uppspelningen i Säg i AirPods ska fungera hela vägen med låst skärm och i bakgrunden; AirPods-tryck och låsskärmens knappar för paus/spela och nästa/förra stycke; Now Playing med styckets rubrik och tid kvar; samtal och avbrott; fortsätt där man slutade, också efter att appen stängts; hastighet och upprepa per stycke. Kellys underlag: `docs/design/anteckningar.md` §5–§7 (Ke98). Vyerna gör Angela Fable (A171).
 
 ## Kort
 
@@ -68,7 +68,11 @@ Allt nedan är byggt i kärnan och prövat med låtsasspelare i CI. **Inget är 
 
 ## Testresultat
 
-BYGGRAD
+- **iOS build 46174638704 grön** på `angela/a172` (ca15688e), som är main med A171 och dess följdpunkt plus A172, Ke95 och startraden: enhetsbygge med varningar som fel, hela sviten (1 078 gröna testrader, 0 röda), Release-arkivet och Release-kontrollen. *Verified in CI.*
+- **Röd körning först: 46168373689** på `angela/a172-test-rod` (bara testerna, mot main) föll som väntat på alla tre: 2 tryck gick till nästa mening i stället för nästa stycke, hastigheten hördes inte i filen som spelades (1,0 mot 1,5), och låsskärmens Play pausade.
+- Två byggen föll på mina egna tester innan det gröna: 46168602684 (ett test kompilerade inte) och 46171426500 (ett test saknade de sparade styckena efter sammanslagningen med A171). Appens kod ändrades inte av någon av dem.
+- Main-bygget skrivs in i STATUS.
+
 
 - `LumenTests/A172Tests.swift` (`A172Tests` 20 tester, `A172StartTests` 4, `A172GivenSectionsTests` 3):
   - Stycken och titlar.

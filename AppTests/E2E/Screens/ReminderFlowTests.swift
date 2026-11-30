@@ -129,7 +129,35 @@ final class ReminderFlowTests: XCTestCase {
         _ = notificationAlert("during the lap")
         tap(["Avsluta"], "Avsluta")
         mark("ENDED")
-        guard let sheet = wait(["Vill du ha en påminnelse?"], 6) else {
+        // A168 (Angela Fable 2026-11-27 04:57): after three questions heard, the summary sheet comes first
+        // (`practiceSummary.sheet`); the reminder question comes when it is closed.
+        // Run 46201069173: the sheet came ("Bra jobbat", Klar) but no element had the id `practiceSummary.done` (the
+        // sheet's own id is set on the whole sheet), so its Klar button is taken by label when the id is missing.
+        let done = app.descendants(matching: .any).matching(identifier: "practiceSummary.done").firstMatch
+        let title = app.staticTexts["Bra jobbat"]
+        var summaryUp = false
+        let summaryEnd = Date().addingTimeInterval(8)
+        repeat {
+            summaryUp = done.exists || title.exists
+            if !summaryUp { pause(0.5) }
+        } while !summaryUp && Date() < summaryEnd
+        if summaryUp {
+            screen("sammanfattning", "The summary after Avsluta (A168)")
+            log.append("A168 summary after Avsluta: \(Self.labels(in: app.debugDescription, kind: "StaticText").prefix(8).joined(separator: " | "))")
+            if done.exists {
+                done.tap()
+            } else {
+                log.append("A168: no element with the id practiceSummary.done; Klar by its label")
+                let klar = app.buttons.matching(NSPredicate(format: "label ==[c] 'Klar'")).allElementsBoundByIndex.last { $0.isHittable }
+                    ?? app.buttons["Klar"].firstMatch
+                klar.tap()
+            }
+            testTaps += 1
+            pause(1.5)
+        } else {
+            log.append("A168: no summary sheet after Avsluta")
+        }
+        guard let sheet = wait(["Vill du ha en påminnelse?"], 8) else {
             screen("ingen-fraga", "No reminder question after Avsluta")
             return miss("no 'Vill du ha en påminnelse?' within 6 s of Avsluta")
         }
@@ -159,9 +187,19 @@ final class ReminderFlowTests: XCTestCase {
         guard tap(["Inställningar"], "Inställningar") else { return false }
         pause(1.5)
         var toggle: XCUIElement?
+        // D275 (Angela Schrute 2026-11-27): Påminnelse is under Avancerat (`settings.advanced`), shown once it is open
+        // (the choice is kept, so it may be open already).
+        var opened = false
         for _ in 0..<12 {
             let t = app.switches.matching(NSPredicate(format: "label BEGINSWITH[c] 'Påminn mig att plugga'")).firstMatch
             if t.exists, t.isHittable { toggle = t; break }
+            let advanced = app.buttons["settings.advanced"]
+            if !opened, !t.exists, advanced.exists, advanced.isHittable {
+                advanced.tap(); testTaps += 1; opened = true
+                log.append("T30 settings: Avancerat opened")
+                pause(1)
+                continue
+            }
             app.swipeUp()
         }
         screen("installningar-paminnelse", "Settings, Påminnelse")

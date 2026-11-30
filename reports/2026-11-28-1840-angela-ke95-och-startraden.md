@@ -1,6 +1,6 @@
 # Ke95 (Kellys fyra rader) och Starts lägesrad
 
-Angela Schrute (moln), 2026-11-28. Uppdrag: Deangelo 2026-11-27 05:52 ("Kellys fyra rader till dig från Ke95 … Därefter: Start-skärmen – en tydlig huvudknapp för det man gör oftast (lyssna), resten mindre, och en rad som säger läget") och 2026-11-28 18:04 ("Gör klart Start-skärmen om den inte ligger på main"). Koden skrevs 2026-11-27 på Opus 5.5 och lades på main 2026-11-28.
+Angela Schrute (moln), 2026-11-28. Uppdrag: Deangelo 2026-11-27 05:52 ("Kellys fyra rader till dig från Ke95 … Därefter: Start-skärmen – en tydlig huvudknapp för det man gör oftast (lyssna), resten mindre, och en rad som säger läget") och 2026-11-28 18:04 ("Gör klart Start-skärmen om den inte ligger på main"). Koden skrevs 2026-11-27 på Opus 5.5 och lades på main 2026-11-30.
 
 ## Kort
 
@@ -39,7 +39,11 @@ En stor lyssna-knapp överst på Start gör lyssnandet till appens huvudsak igen
 
 ## Testresultat
 
-BYGGRAD
+- **iOS build 46167600869 grön** på `angela/ke95-main` (b37b951a): enhetsbygge med varningar som fel, hela sviten, Release-arkivet och Release-kontrollen. Samma kod är också grön tillsammans med A171 och A172 i **46174638704** (`angela/a172`, det som lades på main). *Verified in CI.*
+- Grenbyggena före sammanslagningen: 45944085559 (Ke95) och 45944089352 (startraden), båda gröna.
+- Bilder: körning 46167600885, grenen `fable/screens-ke95-start`. Jag har tittat på history, historyDetail, airPodsLostPaused, listeningNoAirPods och startCard på svenska och engelska; de ser ut som beskrivet.
+- Main-bygget skrivs in i STATUS.
+
 
 - `LumenTests/Ke95Tests.swift`: rubrik och grå rad med och utan fråga, och AirPods-kortet utan knapp.
 - `LumenTests/StartStatusTests.swift` (4 tester): raden med alla delar och med bara AirPods; AirPods läses från ljudvägen; ett byte av ljudväg syns direkt; telefonens modell sägs bara när den är redo.

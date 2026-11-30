@@ -121,7 +121,7 @@ final class FullFlowTests: XCTestCase {
         tap(["Starta prov"], "Starta prov")
         if wait(["Styr med dina AirPods"], 10) != nil {
             screen("styr", "Styr med dina AirPods")
-            for n in 1...3 { if let skip = wait(["Hoppa över"], 15) { tapElement(skip, "Hoppa över \(n) (no AirPods)", counted: false) } }
+            for n in 1...3 { if let skip = wait(["Hoppa över"], 15), skip.exists, skip.isHittable { tapElement(skip, "Hoppa över \(n) (no AirPods)", counted: false); pause(0.5) } }
             tap(["Starta ändå", "Starta prov"], "Starta on the control check")
         }
         guard wait(["Tryck på AirPods för svaret", "Tänk", "Avsluta"], 20) != nil else { return miss("no player") }
@@ -250,7 +250,7 @@ final class FullFlowTests: XCTestCase {
         guard waitEnabled(["Starta prov"], 20) else { return }
         tap(["Starta prov"], "Starta prov (before Dela, A110)")
         if wait(["Styr med dina AirPods"], 8) != nil {
-            for n in 1...3 { if let skip = wait(["Hoppa över"], 15) { tapElement(skip, "Hoppa över \(n) (no AirPods)", counted: false) } }
+            for n in 1...3 { if let skip = wait(["Hoppa över"], 15), skip.exists, skip.isHittable { tapElement(skip, "Hoppa över \(n) (no AirPods)", counted: false); pause(0.5) } }
             tap(["Starta ändå", "Starta prov"], "Starta on the control check", quiet: true)
         }
         if wait(["Avsluta"], 20) != nil { pause(4); tap(["Avsluta"], "Avsluta (after starting, A110)") }
@@ -264,7 +264,7 @@ final class FullFlowTests: XCTestCase {
         guard find(["Dela"]) == nil, let start = find(["Starta prov"]), start.isHittable else { return }
         tapElement(start, "Starta prov (on the exam's screen, A110)")
         if wait(["Styr med dina AirPods"], 8) != nil {
-            for n in 1...3 { if let skip = wait(["Hoppa över"], 15) { tapElement(skip, "Hoppa över \(n) (no AirPods)", counted: false) } }
+            for n in 1...3 { if let skip = wait(["Hoppa över"], 15), skip.exists, skip.isHittable { tapElement(skip, "Hoppa över \(n) (no AirPods)", counted: false); pause(0.5) } }
             tap(["Starta ändå", "Starta prov"], "Starta on the control check", quiet: true)
         }
         if wait(["Avsluta"], 20) != nil { pause(4); tap(["Avsluta"], "Avsluta (A110)") }
@@ -393,10 +393,12 @@ final class FullFlowTests: XCTestCase {
                 // A112b (Angela Fable 21:46): Starta prov may open the player without sound (the question and answer as
                 // text, the line, Förra/Nästa fråga). Before A112b it did not open. Either is fine; the line is required.
                 if wait(["Styr med dina AirPods"], 5) != nil {
-                    for n in 1...3 { if let skip = wait(["Hoppa över"], 15) { tapElement(skip, "Hoppa över \(n) (no AirPods)", counted: false) } }
+                    for n in 1...3 { if let skip = wait(["Hoppa över"], 15), skip.exists, skip.isHittable { tapElement(skip, "Hoppa över \(n) (no AirPods)", counted: false); pause(0.5) } }
                     tap(["Starta ändå", "Starta prov"], "Starta on the control check", quiet: true)
                 }
-                let line = wait(["Uppläsningen är tillfälligt avstängd*"], 20) != nil
+                // K124 (D267): with the voice service out the phone's own voice reads now, and says "Telefonens röst läser just nu.";
+                // the A112 line is for an exam that cannot be read at all. Either says what happens.
+                let line = wait(["Uppläsningen är tillfälligt avstängd*", "Telefonens röst läser just nu*"], 20) != nil
                 pause(2)
                 let player = find(["Avsluta"]) != nil
                 let textButtons = find(["Nästa fråga"]) != nil
@@ -409,9 +411,9 @@ final class FullFlowTests: XCTestCase {
                     screen("lage-unavailable-fragor", "unavailable: the question list (A112: whole answer under each question)")
                     goToStart()
                 }
-                if !line { return miss("unavailable: 'Uppläsningen är tillfälligt avstängd' not shown after Starta prov (A112)") }
+                if !line { return miss("unavailable: neither 'Uppläsningen är tillfälligt avstängd' (A112) nor 'Telefonens röst läser just nu.' (K124) after Starta prov") }
             } else if wait(["Styr med dina AirPods"], 8) != nil {
-                for n in 1...3 { if let skip = wait(["Hoppa över"], 15) { tapElement(skip, "Hoppa över \(n) (no AirPods)", counted: false) } }
+                for n in 1...3 { if let skip = wait(["Hoppa över"], 15), skip.exists, skip.isHittable { tapElement(skip, "Hoppa över \(n) (no AirPods)", counted: false); pause(0.5) } }
                 tap(["Starta ändå", "Starta prov"], "Starta on the control check", quiet: true)
             }
             pause(6)

@@ -516,3 +516,5 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
   - **(6)** Timern på 800 ms i /tts (`handler.ts:287`) rensas aldrig.
 
   → `reports/qa/2026-11-28-1846-oscar-omtest-k125-o110.md`
+
+- [ ] **K126 – "Skriv åt mig" och "Sammanfatta" för Säg i AirPods (D280)** (effort: high). Lagd av Deangelo 2026-11-30 22:35. `/exam` (eller befintlig väg) `action: "write"` – från ett ämne eller en fråga ("förklara fotosyntesen för ett prov", "10 glosor spanska djur") skriv en kort text att lyssna på, på användarens språk; `action: "summarize"` – sammanfatta inklistrad text till det viktigaste att höra. Samma kostnad, gränser och `provider_*`-svar som compress; ingen fakta som inte finns i underlaget vid sammanfattning. Test först med låtsasmodell, K122-utskrift + återspelning, driftsätt, en rad till Angela Fable och Oscar. Inga riktiga modellanrop, 0 ElevenLabs. Rapport, push.
