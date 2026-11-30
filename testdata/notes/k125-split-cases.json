@@ -147,6 +147,36 @@
      "text": "Text här."
     }
    ]
+  },
+  {
+   "id": "S10",
+   "why": "a glossary: each line with a spaced dash is a sentence of its own (a stop added), so the voice pauses between the pairs (Oscar O110 omtest (2))",
+   "text": "Glosor vecka 14\nabundant – riklig\nreluctant – motvillig",
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Glosor vecka 14"
+    },
+    {
+     "kind": "para",
+     "text": "abundant – riklig. reluctant – motvillig."
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "why": "formula lines (with '=') are sentences of their own, also when the next line starts in lower case",
+   "text": "Molmassa\nM(H2O) = 18,02 g/mol\nn = m / M",
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Molmassa"
+    },
+    {
+     "kind": "para",
+     "text": "M(H2O) = 18,02 g/mol. n = m / M."
+    }
+   ]
   }
  ]
 }

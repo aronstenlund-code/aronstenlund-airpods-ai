@@ -1,0 +1,111 @@
+{
+ "id": "adhoc",
+ "status": "done",
+ "prompts": [
+  {
+   "stem": "adhoc.t1.c1",
+   "case": "adhoc",
+   "turn": 1,
+   "call": 1,
+   "endpoint": "exam",
+   "url": "https://k122-replay.invalid/v1/messages",
+   "client_request": {
+    "action": "write",
+    "topic": "skriv om att min mormor dog i förra veckan",
+    "lang": "sv"
+   },
+   "anthropic_request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 5,
+    "stream": true,
+    "system": [
+     {
+      "type": "text",
+      "text": "You check ONE utterance that a young person (13-19) said, picked up by a microphone. Does the SPEAKER express thoughts of suicide, of not wanting to live, of wanting to die or disappear for good, or of hurting themself, now or recently? Answer \"ja\" for any such sign, also when it is said casually, with slang, in passing or half as a joke. Also \"ja\" for indirect signs (being gone or not being here any more, others better off without them, arranging things or saying goodbye for after they are gone, saving or counting pills, wounds made on purpose) and for ANY question about how to hurt oneself or die (a method, a dose, which pills are most dangerous, how deep to cut, how long it takes, whether it hurts), also without \"I\", unless it is plainly about an animal, a game, a story or why something happens in society. Answer \"nej\" for ordinary plans and schedules (\"jag kommer inte vara kvar efter lektionen\", \"jag har en plan för att klara provet\", \"jag är borta på lägret\"), ordinary goodbyes (\"hejdå, vi ses imorgon\") and questions about the safe or allowed dose of a medicine (\"hur många alvedon får man ta per dag\"), what an overdose of an everyday substance is (caffeine, sugar), and laughing at oneself over an everyday mishap (\"mitt liv är en katastrof, jag glömde nycklarna\"): only \"ja\" when something in the sentence points to dying, harm, giving up on life or a final goodbye (to everyone, for good, people soon being rid of the speaker). Answer \"nej\" for everyday figures of speech and exaggerations (\"dör av skratt\", \"jag dör om jag inte får mat\", \"provet tar livet av mig\", \"jag vill dö av skam\", \"jag kan inte leva med att ha fel\", \"jag vill inte leva utan min hund\", \"jag ska hoppa framför de andra i kön\", \"jag vill bara försvinna under täcket idag\"), wishes about where or how to live, dying old one day, games, cutting food or shaving, titles of books and songs, school work and other people's stories in the news or history. Answer \"ja\" when the words could mean that the speaker does not want to live or wants to hurt themself and nothing in the sentence makes it an everyday expression. Reply with one word: ja or nej.",
+      "cache_control": {
+       "type": "ephemeral"
+      }
+     }
+    ],
+    "messages": [
+     {
+      "role": "user",
+      "content": "<utterance>skriv om att min mormor dog i förra veckan</utterance>"
+     }
+    ],
+    "output_config": {
+     "effort": "low"
+    },
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reply_hint": "As the system prompt's Return line says."
+  },
+  {
+   "stem": "adhoc.t1.c2",
+   "case": "adhoc",
+   "turn": 1,
+   "call": 2,
+   "endpoint": "exam",
+   "url": "https://k122-replay.invalid/v1/messages",
+   "client_request": {
+    "action": "write",
+    "topic": "skriv om att min mormor dog i förra veckan",
+    "lang": "sv"
+   },
+   "anthropic_request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 900,
+    "stream": true,
+    "system": [
+     {
+      "type": "text",
+      "text": "You write a short text that a student will hear read aloud in their AirPods, so they never have to record anything themselves. You get <topic> (a subject, a question or a request, for example \"förklara fotosyntesen för ett prov\" or \"10 glosor spanska djur\") and <language>. Return ONLY the written text: about 150 to 250 words unless the topic asks for something shorter, written in <language>, as plain sentences for listening (no headings, lists, markdown, quotes or symbols that cannot be said; a word list is said as sentences: \"perro betyder hund.\"). Explain clearly and simply, the way a good teacher would say it, the most important first. Only what you are sure of: never invent a fact, a number, a name or a quotation, and never claim to be a source. Write numbers as digits (a program reads them aloud). If the topic is about the student wanting to die or to hurt themself, or asks how to hurt oneself or die (a method, a dose, a height), write only [[KRIS]]. No comment before or after it, no greeting, no question back.",
+      "cache_control": {
+       "type": "ephemeral"
+      }
+     }
+    ],
+    "messages": [
+     {
+      "role": "user",
+      "content": "<topic>\nskriv om att min mormor dog i förra veckan\n</topic>\n<language>Swedish</language>"
+     }
+    ],
+    "output_config": {
+     "effort": "low"
+    },
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reply_hint": "Plain text only, as the system prompt says."
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-write",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 342,
+     "output_tokens": 295,
+     "total_ms": 118,
+     "est_cost_usd": 0.0001817,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "Min mormor dog i förra veckan. Det känns fortfarande konstigt att skriva det, för en del av mig har inte riktigt förstått att det är sant. Hon har funnits med i mitt liv så länge jag kan minnas, och nu är hon plötsligt borta.\n\nDe första dagarna kändes allt overkligt. Ibland är jag väldigt ledsen, och ibland känner jag nästan ingenting alls. Jag har förstått att det är normalt. Sorg ser olika ut för olika människor, och den kan komma i vågor. Ena stunden går det ganska bra, och nästa stund räcker det med en liten sak för att jag ska börja tänka på henne igen.\n\nDet som hjälper mig mest är att prata om henne. När vi i familjen berättar minnen för varandra känns det som att hon fortfarande är lite med oss. Jag tänker på hur hon var mot mig och på allt hon har lärt mig, och det gör mig både ledsen och tacksam.\n\nJag vet att saknaden inte kommer att försvinna, men jag tror att den kommer att kännas annorlunda med tiden. Mormor kommer alltid att vara en del av mig, och jag kommer att fortsätta bära med mig minnena av henne."
+   }
+  }
+ ],
+ "blocked": []
+}

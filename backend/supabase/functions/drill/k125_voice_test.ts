@@ -118,3 +118,13 @@ Deno.test("O110 F5 review: glossary and formula lines stay apart, items in lower
   assertEquals(en("The sun heats the ocean -> water vapour rises."), "The sun heats the ocean, so water vapour rises.");
   assertEquals(sv("a = 3 => b = 4").includes("så b"), true);
 });
+
+Deno.test("Oscar O110 omtest (4)(5): '≈' is 'är ungefär', an arrow chain is 'till'/'to', '(≈' is 'about'; one arrow stays 'ger'/'gives'", () => {
+  assertEquals(sv("HCl pH ≈ 1"), "Saltsyra pH är ungefär ett.");
+  assertEquals(sv("x ≈ 3,14"), "x är ungefär tre komma ett fyra.");
+  assertEquals(en("Energy flow: sun → producers → consumers (≈ 10 % per level)."), "Energy flow: sun to producers to consumers, about 10 percent per level.");
+  assertEquals(sv("Energiflöde: sol → producenter → konsumenter.").includes("sol till producenter till konsumenter"), true);
+  assertEquals(sv("CO2 + H2O → C6H12O6 + O2"), "Koldioxid plus vatten ger glukos plus syre.");
+
+  assertEquals(sv("Förändringsfaktor: ökning 12 % → 1,12, minskning 12 % → 0,88.").includes("ökning tolv procent ger ett komma ett två"), true, "not a chain");
+});

@@ -503,9 +503,9 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
   - glosor utan paus mellan språken.
 
   (Min första version av punkten hade också fynd om den engelska vägen. De var en artefakt av selen, som skickade "en" i stället för "English". Det är rättat nu.) Sviten `o110-voice` (V = original, W = komprimerad) visar varje rättning i diffen. → `reports/qa/2026-11-28-1802-oscar-o110-anteckningar.md`
-- [ ] (Från Oscar (moln) 2026-11-28 18:02, omtest av 09:20, låg) Rättningarna håller (PF1, EX2, A05–A14, sorg och allvar, långa rader). Prompterna säger emot sig själva på några ställen, och modellen gissade: (1) wingman "plain spoken Swedish" mot `<language>` en; (2) flört mot sorg, där sorgregeln bör stå som den som vinner; (3) svarsskrivaren "never add" mot "School knowledge may fill out", och 90 ord från fem meningar driver fram tillägg; (4) K107: hur smalt en bred fråga ska citera, och påfyllnad med 3 frågor när bara 1 mening finns kvar; (5) lyssnarkontrollen börjar "Swedish exam" även på engelska; (6) study "five to eight sentences" mot användarens "at most three". → `reports/qa/2026-11-28-1802-oscar-omtest-kevin-0920.md`
+- [x] _2026-12-01 01:40: (1) wingman på <language>, (2) sorgregeln vinner, (3) svarsskrivaren fyller aldrig ut till long_words, (5) frågekontrollen inte bara svensk, (6) bett längd vinner över fem till åtta; (4) K107 kvar (rör frågekedjan, egen punkt vid behov)_ (Från Oscar (moln) 2026-11-28 18:02, omtest av 09:20, låg) Rättningarna håller (PF1, EX2, A05–A14, sorg och allvar, långa rader). Prompterna säger emot sig själva på några ställen, och modellen gissade: (1) wingman "plain spoken Swedish" mot `<language>` en; (2) flört mot sorg, där sorgregeln bör stå som den som vinner; (3) svarsskrivaren "never add" mot "School knowledge may fill out", och 90 ord från fem meningar driver fram tillägg; (4) K107: hur smalt en bred fråga ska citera, och påfyllnad med 3 frågor när bara 1 mening finns kvar; (5) lyssnarkontrollen börjar "Swedish exam" även på engelska; (6) study "five to eight sentences" mot användarens "at most three". → `reports/qa/2026-11-28-1802-oscar-omtest-kevin-0920.md`
 
-- [ ] (Från Oscar (moln) 2026-11-28 18:46, omtest K125 + O110; (1) medel, resten låg) K125 och F1–F5 håller (cache i test, split_text S1–S9 och ändrat stycke, röstregler 6, `shorter`). Nya fynd:
+- [x] _2026-12-01 00:40: (1) sanitizeTagged, (2) glos- och formelrader i stycken, (4) ≈, (5) pilkedjor, (6) timern gjorda; (3) kvar med flit (O105-3: formel bredvid sitt namn läses som skriven)_ (Från Oscar (moln) 2026-11-28 18:46, omtest K125 + O110; (1) medel, resten låg) K125 och F1–F5 håller (cache i test, split_text S1–S9 och ändrat stycke, röstregler 6, `shorter`). Nya fynd:
   - **(1) `sanitizeTagged` (`answer/prompt.ts:197`) byter varje "<" och ">" mot ett mellanslag.**
     - "pH < 7", "x > 3" och "ΔH < 0" når modellen som "pH   7". Det gäller Komprimera, `exam/drill.ts`, `exam/read.ts`, svaren och tio funktioner till.
     - Förslag: stoppa bara det som ser ut som en tagg (`<` följt av en bokstav eller `/`), eller byt tecknet mot ‹ › eller ＜ ＞.
@@ -521,7 +521,7 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 
 - [x] _2026-11-30 23:50: (1) och (2) driftsatta, regressionen grön → `reports/2026-11-30-2350-kevin-k127-krislager-dubbletter.md`_ (Från Deangelo 2026-11-30 22:55, D282) **K127:** (1) Lägg krislagret från /answer framför /exam write och summarize; vid träff inget manus, samma stödsvar; regressionsfall (K122/O108-sättet, inga riktiga modellanrop). (2) K125: radera inget ljud p.g.a. ålder (D178); bara sammanslagning av dubbletter där ingen spelning tappar sin fil. Driftsätt när regressionen är grön och meddela Oscar i hans kö.
 
-- [ ] (Från Oscar (moln) 2026-11-30 22:57, O111 Skriv åt mig och Sammanfatta; (1) medel, resten låg) K126 håller i 30 blinda fall (inga påhittade fakta, rätt språk, kort). Fynd:
+- [x] _2026-12-01 01:20: (1) redan rättad (sanitizeTagged), (2)–(5) i promptarna; (6) "pH är lika med sju" kvar (rätt läsning)_ (Från Oscar (moln) 2026-11-30 22:57, O111 Skriv åt mig och Sammanfatta; (1) medel, resten låg) K126 håller i 30 blinda fall (inga påhittade fakta, rätt språk, kort). Fynd:
   - **(1)** "<" och ">" tas bort, nu också i Sammanfatta: "pH < 7" når modellen som "pH   7" (S13). Samma fynd som 18:46, ännu inte rättat.
   - **(2)** Skriv åt mig: om ämnet ber om ett språk ("in english please" i en svensk app) bör det språket gälla före `<language>`.
   - **(3)** "never invent … a name" krockar med sagor. Fiktiva figurer bör vara tillåtna, påhittade fakta inte.
@@ -530,3 +530,19 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
   - **(6)** "pH = 7" i en mening läses "pH är lika med sju".
 
   → `reports/qa/2026-11-30-2257-oscar-o111-skriv-sammanfatta.md`
+
+- [x] _2026-12-01 01:00: (3)(4)(5) gjorda; (1)(2) frågor till Deangelo nedan_ (Från Oscar (moln) 2026-11-30 23:07, omtest K127; (1) medel–hög, (2) medel, resten låg–medel) De tydliga krisfallen och falsklarmsfallen håller. Fynd:
+  - **(1) En kontroll som misslyckas ger krissvaret i write och summarize.** Med krediterna slut får "mitt mobilbatteri dör hela tiden, förklara varför", "skriv om att min mormor dog" och en sammanfattning om Gustav Vasa stödlinjerna i stället för 503 `provider_quota` (fallen D-BAT, D-K11, D-S02). Förslag: en misslyckad kontroll ger samma 503 som annars; stödsvaret bara vid stark träff eller "ja". Frågan är också ställd till Deangelo.
+  - **(2) Krissvaret finns bara på svenska**, även i en engelsk app (K03, K10; samma sak i `/answer`). `CRISIS_*_EN` behövs, med svenska nummer. Texten bör godkännas av Deangelo eller Aron.
+  - **(3) Ordlistan missar** "bättre att jag inte finns", "better off without me" (som är stark på svenska), "disappear forever" och "painless way to die".
+  - **(4) Kontrollen ser bara de första 600 tecknen.** Skicka meningarna runt träffen i stället.
+  - **(5) Kontrollens prompt är skriven för tal.** Lägg till en rad om inklistrad eller fotograferad text och om informationstexter.
+
+  → `reports/qa/2026-11-30-2307-oscar-omtest-k127-kris.md`
+
+- [ ] **Frågor till Deangelo (Kevin moln 2026-12-01 01:00, Oscars K127-omtest rad 534; jag tar nästa punkt under tiden)**
+  - **(1) Misslyckad kriskontroll i write/summarize:** i /answer ger en misslyckad kontroll stödsvaret (fail safe, K21). I /exam blir det falsklarm när krediterna är slut ("mitt mobilbatteri dör hela tiden" → stödlinjerna). Förslag A: som /answer (nu). Förslag B (Oscars): en misslyckad kontroll ger samma 503 `provider_*` som skrivandet annars hade gett – stödsvaret bara vid stark träff eller "ja". Jag föreslår B för /exam (texten skulle ändå inte kunna skrivas), A kvar i /answer. Säg A eller B.
+  - **(2) Krissvaret på engelska** (engelsk app; samma sak i /answer). Utkast att godkänna (svenska nummer, samma innehåll som de svenska):
+    - SELF: "What you're saying sounds really heavy, and it's good that you're saying it. You don't have to be alone with this. If you're in danger right now, call one one two. Otherwise you can call Självmordslinjen on nine oh one oh one, or talk to an adult you trust, for example the school counsellor. If you're under eighteen, you can call Bris on one one six one one one, any time of day or night."
+    - OTHER: "What this person is saying is serious, so take it seriously. Calmly ask how they are and listen, without judging. If anyone is in danger right now, call one one two. Självmordslinjen is on nine oh one oh one, and anyone under eighteen can call Bris on one one six one one one."
+    När du (eller Aron) säger ja byggs det med test (`x-earmind-lang: en` / `language: en`), utan riktiga modellanrop.

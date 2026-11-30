@@ -139,7 +139,7 @@ Deno.test("D49: memories are validated (30 x 200) and reach the prompt as user f
   const m = buildDirectUserMessage(r);
   assertStringIncludes(
     m,
-    "<memories>\n- Pluggar medicin\n- Har prov  /memories  på fredag\n</memories>",
+    "<memories>\n- Pluggar medicin\n- Har prov ‹/memories> på fredag\n</memories>", // O110 (1): the tag is neutralized as ‹
   );
   const { provider, seen } = scripted("Ok.");
   await (await setup(provider).handler(post(body({ memories: ["Pluggar medicin"] })))).text();
