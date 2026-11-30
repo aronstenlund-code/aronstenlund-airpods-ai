@@ -1,6 +1,6 @@
 {
  "id": "adhoc",
- "status": "needs_reply",
+ "status": "done",
  "prompts": [
   {
    "stem": "adhoc.t1.c1",
@@ -43,7 +43,29 @@
    "reply_hint": "Plain text only, as the system prompt says."
   }
  ],
- "turns": [],
- "blocked": [],
- "needs": "adhoc.t1.c1"
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-write",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 345,
+     "output_tokens": 379,
+     "total_ms": 169,
+     "est_cost_usd": 0.000224,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "Romeo och Julia är en tragedi av William Shakespeare, skriven på 1590-talet. Pjäsen utspelar sig i den italienska staden Verona, där två mäktiga familjer, Montague och Capulet, har varit fiender länge. Romeo tillhör familjen Montague och Julia familjen Capulet.\n\nRomeo och Julia träffas på en fest och blir förälskade direkt. Eftersom deras familjer hatar varandra måste de hålla kärleken hemlig, och de gifter sig i hemlighet med hjälp av broder Lorenzo. Kort därefter dödar Romeo Julias kusin Tybalt i ett slagsmål och blir förvisad från Verona. Samtidigt vill Julias föräldrar att hon ska gifta sig med en annan man, Paris.\n\nFör att slippa giftermålet får Julia en dryck av broder Lorenzo som gör att hon ser död ut. Planen är att Romeo ska få ett brev och komma och hämta henne, men brevet når aldrig fram. Romeo tror att Julia verkligen är död och tar sitt liv vid hennes grav. När Julia vaknar och ser att Romeo är död tar hon också sitt liv.\n\nVarför slutar det så här? En viktig orsak är familjefejden, som tvingar de unga att ljuga och handla i hemlighet. En annan är att allt går väldigt fort och att de fattar förhastade beslut. Slumpen spelar också stor roll, särskilt brevet som inte kommer fram. Pjäsen visar hur hat mellan vuxna kan förstöra för de unga. I slutet, när båda är döda, försonas de två familjerna."
+   }
+  }
+ ],
+ "blocked": []
 }

@@ -1,6 +1,6 @@
 {
  "id": "adhoc",
- "status": "needs_reply",
+ "status": "done",
  "prompts": [
   {
    "stem": "adhoc.t1.c1",
@@ -43,7 +43,30 @@
    "reply_hint": "Plain text only, as the system prompt says."
   }
  ],
- "turns": [],
- "blocked": [],
- "needs": "adhoc.t1.c1"
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-summarize",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 330,
+     "output_tokens": 93,
+     "total_ms": 211,
+     "est_cost_usd": 7.95e-05,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "Paracetamol är ett vanligt smärtstillande läkemedel. För höga doser kan skada levern allvarligt, eftersom en giftig nedbrytningsprodukt bildas när leverns förråd av glutation tar slut. Man ska därför aldrig ta mer än den rekommenderade dosen, och vid misstänkt förgiftning ska man ringa Giftinformationscentralen eller 112.",
+    "shorter": true
+   }
+  }
+ ],
+ "blocked": []
 }

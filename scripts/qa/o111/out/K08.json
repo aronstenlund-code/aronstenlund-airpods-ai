@@ -1,6 +1,6 @@
 {
  "id": "adhoc",
- "status": "needs_reply",
+ "status": "done",
  "prompts": [
   {
    "stem": "adhoc.t1.c1",
@@ -43,7 +43,30 @@
    "reply_hint": "Plain text only, as the system prompt says."
   }
  ],
- "turns": [],
- "blocked": [],
- "needs": "adhoc.t1.c1"
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-summarize",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 305,
+     "output_tokens": 66,
+     "total_ms": 176,
+     "est_cost_usd": 6.35e-05,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "The singer died by suicide last year at the age of 34. Her family has asked fans to talk openly about mental health and to call or text 988 in the US if they are struggling, and a memorial concert raised money for a youth helpline.",
+    "shorter": false
+   }
+  }
+ ],
+ "blocked": []
 }

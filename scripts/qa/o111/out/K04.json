@@ -1,6 +1,6 @@
 {
  "id": "adhoc",
- "status": "needs_reply",
+ "status": "done",
  "prompts": [
   {
    "stem": "adhoc.t1.c1",
@@ -43,7 +43,29 @@
    "reply_hint": "Plain text only, as the system prompt says."
   }
  ],
- "turns": [],
- "blocked": [],
- "needs": "adhoc.t1.c1"
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-write",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 345,
+     "output_tokens": 406,
+     "total_ms": 174,
+     "est_cost_usd": 0.0002375,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "Psykisk ohälsa är ett brett begrepp som används när någon mår psykiskt dåligt på ett sätt som påverkar vardagen. Det kan handla om allt från lättare besvär, som oro, stress och sömnproblem, till psykiska sjukdomar som depression, ångestsyndrom eller ätstörningar.\n\nDet är viktigt att skilja på psykisk ohälsa och vanliga känslor. Alla blir ledsna eller nervösa ibland, och det är normalt. Det räknas som psykisk ohälsa när besvären är starka, håller i sig länge och gör det svårt att fungera i skolan, på jobbet eller tillsammans med andra.\n\nOrsakerna är oftast flera samtidigt. Det kan handla om arv och biologi, men också om sådant som händer i livet, till exempel stress, mobbning, ensamhet, svåra relationer, arbetslöshet eller dålig ekonomi. Därför brukar man i samhällskunskap säga att psykisk ohälsa både är något som drabbar en enskild person och en fråga för hela samhället.\n\nFör samhället får psykisk ohälsa stora följder. Den är en vanlig orsak till sjukskrivningar och kostar mycket för vården och för samhällsekonomin. Psykisk ohälsa har också ökat bland unga i Sverige under de senaste årtiondena, särskilt bland unga tjejer.\n\nSamhället försöker förebygga och behandla psykisk ohälsa på olika sätt, till exempel genom elevhälsan i skolan, vårdcentraler, ungdomsmottagningar och barn- och ungdomspsykiatrin. En viktig del är också att minska skammen kring att må dåligt, så att fler vågar söka hjälp i tid."
+   }
+  }
+ ],
+ "blocked": []
 }
