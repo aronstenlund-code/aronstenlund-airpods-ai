@@ -1,6 +1,6 @@
 # A173 – Säg i AirPods: en fråga, tre val (D280, D281)
 
-Angela Fable (moln, Fable 5.2), 2026-11-30/12-01. Uppdrag: Deangelo 22:39 ("Säg i AirPods så enkelt att ett barn
+Angela Fable (moln, Fable 5.2), 2026-12-01 00:03. Uppdrag: Deangelo 22:39 ("Säg i AirPods så enkelt att ett barn
 förstår det"), tillägget 22:58 (D281) och nattläget 23:05 (D282). Underlag: Kellys `docs/design/sag-enkelt.md`
 (Ke99). Kärnan för klipp, band och "om en timme" är Angela Schrutes A174 (`model.band`), "Skriv åt mig" och
 "Sammanfatta" är Kevins K126.
@@ -66,7 +66,9 @@ inspelning, videoljud, band, "om en timme" och låst skärm är **otestade antag
 
 ## Beslut (se DECISIONS)
 
-BESLUT
+**D284:** skärmens tre lägen och var bandet och väntan står; Nu och En gång som förval också för text; en ensam text nu går
+genom `model.say`, allt annat genom bandet; Skriv åt mig bara av serverns modell, Sammanfatta också av telefonens;
+Mer fäller ut kortet och säger vad som är ändrat.
 
 ## Avvikelser från Kellys underlag (säg till om något ska vara annorlunda)
 
@@ -87,7 +89,19 @@ BESLUT
 
 ## Test
 
-TEST
+- **14 nya enhetstester** (`LumenTests/A173SayStartTests.swift`), alla med låtsasserver och låtsasmodell: frågan och
+  de tre valen; ett val när bandet saknas; Nu och En gång som förval; knappens ord i alla sex lägen; nedräkningens
+  ord och när bandet visas; Skriv åt mig (ämnet trimmas, tomt svar, serverns ord vid nej, telefonens modell
+  tillfrågas aldrig); Sammanfatta med Ångra och telefonens modell som reserv; raden under knappen; "en gång" för
+  VoiceOver; telefonens röst på spelkortet; vad Mer säger; orden på engelska (Ke99 §8).
+- Ändrade tester: `A171NotesTests` (raden om prickade rader, "Läses med telefonens röst – gratis" med tankstreck,
+  A172:s ord; "Komprimera allt" finns inte längre).
+- **iOS build 46528611107 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit a66a2cdf, med A174 från main; verifierat i CI, Simulator). Första steget (utan klippvyerna)
+  gick igenom enhetsbygget och alla enhetstester i 46519205992.
+- 0 ElevenLabs, inga modellanrop, inga kostnader.
+- **Bilder:** Fable screens 46532836550 står i kö (GitHub har ont om macOS-maskiner i natt; den förra körningen
+  46520287091 fick aldrig någon maskin). Bilderna läggs i `reports/2026-11-30-a173-bilder/` och i ett tillägg här
+  när körningen är klar. Tills dess är **utseendet inte granskat** – bara att vyerna bygger och att logiken håller.
 
 ## Kända brister och risker
 
@@ -117,4 +131,10 @@ TEST
 
 ## Kvar / nästa session
 
-KVAR
+- **Bilderna** (se Test) och Kellys granskning av dem; rätta det hon hittar.
+- **Tobys T65** mot de nya identifierarna (raden i hans kö).
+- **Arons prov på telefon:** spela in och lyssna i AirPods, bifoga en video, ett band med tre klipp i en kvart,
+  "Om 2 minuter (test)" med låst skärm, Skriv åt mig och Sammanfatta mot riktig server.
+- Hastigheten medan något spelar ändras i spelaren (tryck på texten på spelkortet); på kortet finns den under Mer
+  före Spela.
+- Egna kommandon under Mer väntar på Deangelos svar.
