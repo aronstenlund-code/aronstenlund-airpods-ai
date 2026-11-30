@@ -237,6 +237,32 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 
 Punkt 1 och 2 ("The microphone is never used") stämmer fortfarande: Spela in själv är en egen skärm.
 
+**Punkt 11 (Säg i AirPods enkelt och "Om en timme", A174, D280/D281; skriven av Angela Schrute 2026-11-30, Kelly får putsa orden). Gäller först när A173 och A174 ligger i den version som skickas in.** Klistra in efter punkt 10:
+> 11. Playlist and "In an hour" (Say in AirPods): the user adds what they want to hear: a typed text (read with
+> text-to-speech), their own recording, or the audio of a video picked with the system photo picker. The audio is
+> taken out of the video on the phone; the video is never uploaded and is not kept. Recordings and video audio are
+> played exactly as they are, stay on the phone and use no credits. The clips play in order as a playlist, once or
+> repeated for 15 or 60 minutes.
+> "In an hour" is a scheduled playback that the user starts themselves, for example before a walk or a bus ride, so
+> they do not have to take the phone out again. When the user taps "Play in an hour", EarMind becomes the Now Playing
+> app at once: the Lock Screen and Control Center show "Starts in 59 min" with a running clock, and the playlist
+> starts at that time, also with the screen locked. While it waits, the app keeps its audio session active with
+> silence, in the same session the playlist is then played in. This is the only way iOS lets an app start audio at a
+> time the user chose while the phone is locked. The background audio mode is used for nothing else: the wait is always
+> visible in Now Playing, it ends when the playlist starts, and "Cancel" in the app ends it at once. A phone call or
+> another app's audio pauses it; the playlist then starts when the interruption is over. AlarmKit is not used, because
+> the playlist is the user's own audio in their earbuds, not an alarm sound.
+> To try it: Say in AirPods › type a text › When: In an hour › Play. The shortest wait in the released app is one
+> hour; a screen recording of the whole flow, with the Lock Screen, is attached.
+
+**Punkt 1 måste ändras samtidigt** (den lovar i dag att inget schemaläggs). Byt meningen "There is no delayed or scheduled playback and no hidden mode." mot: "Playback is always started by the user and always visible in the app and in Now Playing; there is no hidden mode. Scheduled playback is described in point 11."
+
+**Före inskickning, till punkt 11 (Aron/Deangelo):**
+- **Risken är riktlinje 2.5.4** ("Multitasking apps may only use background services for their intended purposes: VoIP, audio playback, …"). Tyst ljud för att hålla en app vaken är det granskare brukar avslå. Vårt skäl är att väntan är användarstartad, synlig i Now Playing hela tiden och slutar i hörbart ljud som användaren bett om. Aron har tagit risken i D281. Blir det avslag är reservvägen redan byggd: en påminnelse som man trycker på (D283), och då tas tystnaden bort.
+- **Granskaren kan inte vänta en timme.** Spela in skärmen på Arons iPhone med det dolda valet "om 2 minuter" (testläget) och bifoga filmen. Valet finns inte i Release.
+- **Inget här är provat på telefon än.** Skicka inte in punkt 11 förrän Arons prov med låst skärm har gått igenom.
+- Mikrofonen: punkt 1 säger "The microphone is never used here". Med Spela in på Säg-skärmen (D280) stämmer det inte längre; Kelly rättar punkt 1 när A173 är klar.
+
 **Före inskickning (Aron/Deangelo), inte i texten ovan:**
 - **Krediter för granskaren (O101 G1, hög):** 1 500 räcker för Säg men inte för ett prov (3 frågor ≈ 1 926, servern
   säger "not enough for an exam"; ett prov ≈ 6 000). Punkt 4 är därför rättad (Ke90) och lovar inte längre att ett prov
