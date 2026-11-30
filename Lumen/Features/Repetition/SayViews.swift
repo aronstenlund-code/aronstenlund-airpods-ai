@@ -47,6 +47,8 @@ enum SayText {
     /// A173: the three choices as they are when the phone can play clips (A174), "Mer" unfolded, and the sheet of
     /// "Skriv åt mig", for the screenshots.
     static var stagedClips = false
+    /// A173: one of the choices already opened (Spela in, Bifoga en video), for the screenshots.
+    static var stagedChoice: SayChoice?
     static var stagedMore = false
     static var stagedTopic: String?
     /// A135: the button is "Försök igen" (with a staged line), for the screenshots.
@@ -505,6 +507,9 @@ struct SayInAirPodsField: View {
             else { choice = .write } // A173: a text that came into the field (Senaste, a link) is shown in it
         }
         .onAppear { lookAtClipboard(); setStage() }
+        #if DEBUG
+        .onAppear { stageForScreenshots() }
+        #endif
         .onChange(of: scenePhase) { _, phase in if phase == .active { lookAtClipboard() } }
         .onReceive(NotificationCenter.default.publisher(for: UIPasteboard.changedNotification)) { _ in lookAtClipboard() }
         .onChange(of: isEmpty) { setStage() }
@@ -529,6 +534,32 @@ struct SayInAirPodsField: View {
             Log.repetition.info("Say: Spela \(line, privacy: .public)")
         }
     }
+
+    #if DEBUG
+    /// The screenshots: what a scene has staged is put in place when the screen appears. (At the top of the view,
+    /// not on the card: with the three choices the card is not there until a text is.)
+    private func stageForScreenshots() {
+        if let staged = SayText.stagedForScreenshots, text.isEmpty { text = staged }
+        if let shorter = SayText.stagedCompressed, !compression.canUndo { // A163
+            text = compression.took(.shortened(shorter, by: .server), for: text)
+        }
+        if let line = SayText.stagedRefusal { // after the text's own onChange
+            Task {
+                refused = line
+                canRetry = SayText.stagedRetry
+                if SayText.stagedStarting { isStarting = true }
+            }
+        }
+        if SayText.stagedVoicesSheet { showsVoices = true }
+        // What "Mer" holds is staged in several older scenes (a style, the voices, the keyboard in the style field).
+        if SayText.stagedMore || SayText.stagedStyle != nil || SayText.stagedPicked != nil || SayText.stagedVoicesSheet
+            || SayText.stagedKeyboard == "style" { showsMore = true }
+        if SayText.stagedTopic != nil { askingTopic = true }
+        if let note = SayText.stagedWaitNote { waitNote = note }
+        if let staged = SayText.stagedChoice { choice = staged }
+        if !text.isEmpty, SayText.stagedChoice == nil { choice = .write }
+    }
+    #endif
 
     /// A173: what stands under the question. The three choices (or the band, when it has clips or waits for its
     /// time), one opened choice, or the card of what plays.
@@ -993,27 +1024,6 @@ struct SayInAirPodsField: View {
         .overlay { if scheme == .dark { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.white.opacity(0.12), lineWidth: 0.5) } }
         .clipShape(RoundedRectangle(cornerRadius: 16)) // A150: nothing shows outside the card while it changes
         .environment(\.colorScheme, .dark) // the system's controls are dark inside the field, in light mode too
-        #if DEBUG
-        .onAppear {
-            if let staged = SayText.stagedForScreenshots, text.isEmpty { text = staged }
-            if let shorter = SayText.stagedCompressed, !compression.canUndo { // A163
-                text = compression.took(.shortened(shorter, by: .server), for: text)
-            }
-            if let line = SayText.stagedRefusal { // after the text's own onChange
-                Task {
-                    refused = line
-                    canRetry = SayText.stagedRetry
-                    if SayText.stagedStarting { isStarting = true }
-                }
-            }
-            if SayText.stagedVoicesSheet { showsVoices = true }
-            // What "Mer" holds is staged in several older scenes (a style, the voices, the keyboard in the style field).
-            if SayText.stagedMore || SayText.stagedStyle != nil || SayText.stagedPicked != nil || SayText.stagedVoicesSheet
-                || SayText.stagedKeyboard == "style" { showsMore = true }
-            if SayText.stagedTopic != nil { askingTopic = true }
-            if let note = SayText.stagedWaitNote { waitNote = note }
-        }
-        #endif
         // A116: presented from outside the field's dark colour scheme, so the system's sheets look as usual.
         .sheet(isPresented: $isTakingPhotos, onDismiss: checkTakenPages) { camera.ignoresSafeArea() }
         // A171: the text of the photos, read on the phone, to correct before it goes into the field.

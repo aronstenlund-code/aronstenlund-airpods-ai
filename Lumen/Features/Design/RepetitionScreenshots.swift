@@ -106,6 +106,8 @@ enum RepetitionDemo {
                                       // they are when the phone can play clips, A174), the opened text with
                                       // "Hur länge?" and the one button, "Mer" unfolded, and "Skriv åt mig"
                                       "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe",
+                                      // … Spela in and Bifoga en video opened, and a band of two texts
+                                      "repSayRecord", "repSayVideo", "repSayBand",
                                       // A117 (D205, Ke69): the month's questions, visible
                                       "repCredits", "repHomeCredits"]
 
@@ -291,6 +293,9 @@ enum RepetitionDemo {
 
     /// Once, before the first frame.
     static func seed(_ model: RepetitionModel, for name: String) {
+        // A173: the band is kept on the phone; a scene starts without what an earlier scene put on it.
+        model.band?.clear()
+        SayText.stagedChoice = nil
         for old in model.store.drills { model.store.delete(old.id) } // left by an earlier screen
         // A136: the voice, the style and "Skriv i takt" are staged only in their own scenes.
         UserDefaults.standard.removeObject(forKey: SayText.voiceKey)
@@ -538,6 +543,18 @@ enum RepetitionDemo {
         SayText.stagedClips = name == "repSayStart"
         SayText.stagedMore = name == "repSayMore" || name == "repNotes" || name == "repNotesPhone" // the parts are one step in
         SayText.stagedTopic = name == "repSayWriteForMe" ? demo("fotosyntesen för åk 8", "photosynthesis for grade 8") : nil
+        if name == "repSayRecord" || name == "repSayVideo" || name == "repSayBand" { // A173: the clips (A174's band)
+            model.store.save(history)
+            model.store.save(drill)
+            SayText.stagedForScreenshots = nil
+            if name == "repSayBand" {
+                model.band?.addText(notes)
+                model.band?.addText(demo("Glosor vecka 12: hund – dog, katt – cat.", "Vocabulary week 12: hund – dog, katt – cat."))
+            } else {
+                SayText.stagedChoice = name == "repSayRecord" ? .record : .video
+            }
+            return
+        }
         if name == "repSayStart" { // A173: the question and the three choices, Senaste under them
             model.store.save(history)
             model.store.save(drill)
@@ -866,7 +883,7 @@ enum RepetitionDemo {
                  "repHomeSaid", "repHomeSaidOnly", "repSayOnCard", "repSayUnlimited", "repSayStyle", "repSayVoices", "repSayVoicesUser",
                  "repOwnHome", "repOwnHomeFirst", "repOwnHomeEmpty", "repOwnOffer", "repOwnOfferDown",
                  "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes", "repNotesPhone",
-                 "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe",
+                 "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe", "repSayRecord", "repSayVideo", "repSayBand",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",
                  "repSayKeyboard", "repSayKeyboardStyle", "repSayKeyboardShort", "repSayKeyboardNumbers", "repShopShortKeyboard",

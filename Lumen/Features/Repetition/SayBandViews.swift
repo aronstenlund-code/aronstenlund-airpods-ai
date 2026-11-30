@@ -184,7 +184,12 @@ struct SayVideoCard: View {
             picked = nil
             Task { await fetch(item) }
         }
-        .onAppear { if !isWorking { isPicking = true } } // the choice opens the library at once
+        .onAppear {
+            #if DEBUG
+            if SayText.stagedChoice == .video { return } // the screenshots: the card, not the library over it
+            #endif
+            if !isWorking { isPicking = true } // the choice opens the library at once
+        }
     }
 
     @ViewBuilder
