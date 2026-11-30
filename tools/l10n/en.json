@@ -1674,5 +1674,17 @@
  "Inget nät – telefonens egen modell svarar.": "No network – the phone's own model answers.",
  "AirPods anslutna": "AirPods connected",
  "Inga AirPods – svaren hörs i högtalaren": "No AirPods – answers play on the speaker",
- "Telefonens modell redo": "The phone's model is ready"
+ "Telefonens modell redo": "The phone's model is ready",
+ "Inspelning \\(SayBandText.clock(seconds))": "Recording \\(SayBandText.clock(seconds))",
+ "Video \\(SayBandText.clock(seconds))": "Video \\(SayBandText.clock(seconds))",
+ "Ditt band · \\(clips) klipp · ca \\(minutes) min": "Your playlist · \\(clips) clips · about \\(minutes) min",
+ "Klipp \\(clip) av \\(count)": "Clip \\(clip) of \\(count)",
+ "Ditt band": "Your playlist",
+ "Om en timme får du en påminnelse. Tryck på den, så börjar det.": "In an hour you'll get a reminder. Tap it to start.",
+ "Dags att lyssna": "Time to listen",
+ "Tryck här, så börjar det i dina AirPods.": "Tap here to start it in your AirPods.",
+ "EarMind får inte skicka påminnelser. Slå på dem i Inställningar › EarMind › Aviseringar.": "EarMind isn't allowed to send reminders. Turn them on in Settings › EarMind › Notifications.",
+ "Videon har inget ljud.": "The video has no sound.",
+ "Det gick inte att ta ut ljudet ur videon. Försök med en annan.": "Couldn't take the sound out of the video. Try another one.",
+ "Det gick inte att göra ljudet just nu. Försök igen.": "Couldn't create the audio right now. Try again."
 }

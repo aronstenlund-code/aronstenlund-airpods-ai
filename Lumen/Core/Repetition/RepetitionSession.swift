@@ -75,8 +75,11 @@ final class RepetitionSession {
         let parts = drill.readingParts
         guard parts.contains(where: { !$0.sentences.isEmpty }) else { return }
         if activatesAudioSession { activatePlayback() }
+        // A174: a band's stycken are its clips; a text's are its notes' parts (D278).
+        let sections = saying?.band.flatMap { ReadingSections.make(parts, starts: $0.starts, titles: $0.titles) }
+            ?? ReadingSections.of(drill)
         let reader = ReadingPlayer(parts: parts, audio: audio, source: makeSource(), timer: makeTimer(), startAt: sentence,
-                                  sections: ReadingSections.of(drill))
+                                  sections: sections)
         reader.tempo = tempo
         reader.inPace = saying?.inPace ?? false
         // A172 (D276, Kelly Ke98 §5): one's notes in "Säg i AirPods" are stepped by stycke, as music by track.
@@ -328,6 +331,14 @@ final class RepetitionSession {
         var repeatMinutes: Int?
         /// A136 (D220.1): "Skriv i takt": slower, and a pause after each phrase. Made on the phone, costs nothing.
         var inPace = false
+        /// A174 (D280): a band of clips plays. Its clips are the player's stycken, and the Lock Screen says "Klipp".
+        var band: Band?
+
+        /// Where each clip begins among the parts that are played, and what it is called.
+        struct Band: Equatable, Sendable {
+            var starts: [Int]
+            var titles: [String]
+        }
     }
 
     /// A115: set while a text from "Säg i AirPods" is read (the player then says "Spelar i AirPods" and shows the lap).
@@ -486,7 +497,8 @@ final class RepetitionSession {
         var rate: Double
     }
 
-    static func sayingNowPlaying(_ reader: ReadingPlayer, notes: String) -> NowPlaying {
+    /// A174: `clips`: a band plays, and the line under the title is "EarMind · Klipp 2 av 3".
+    static func sayingNowPlaying(_ reader: ReadingPlayer, notes: String, clips: Bool = false) -> NowPlaying {
         let section = reader.currentSection
         let time = reader.sectionTime
         let playing = reader.phase == .reading && !reader.isPaused
@@ -494,7 +506,7 @@ final class RepetitionSession {
         let number = reader.sectionIndex + 1
         let count = max(reader.sections.count, 1)
         return NowPlaying(title: section?.title ?? notes,
-                          artist: "EarMind · " + NoteText.place(number, of: count),
+                          artist: "EarMind · " + (clips ? SayBandText.place(number, of: count) : NoteText.place(number, of: count)),
                           album: notes, elapsed: time?.elapsed, duration: time?.duration, rate: playing ? speed : 0)
     }
 
@@ -509,7 +521,7 @@ final class RepetitionSession {
 
     private func updateNowPlaying() {
         if activatesAudioSession, let reader, let drill, saying != nil {
-            let shown = Self.sayingNowPlaying(reader, notes: drill.title)
+            let shown = Self.sayingNowPlaying(reader, notes: drill.title, clips: saying?.band != nil)
             var info: [String: Any] = [
                 MPMediaItemPropertyTitle: shown.title,
                 MPMediaItemPropertyArtist: shown.artist,

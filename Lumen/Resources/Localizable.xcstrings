@@ -4595,6 +4595,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Dags att lyssna": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Time to listen"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dags att lyssna"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Dags att plugga": {
       "extractionState": "manual",
       "localizations": {
@@ -5226,6 +5244,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Det gick inte att göra ljudet just nu. Försök igen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couldn't create the audio right now. Try again."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det gick inte att göra ljudet just nu. Försök igen."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Det gick inte att hämta köpen just nu. Försök igen om en stund.": {
       "extractionState": "manual",
       "localizations": {
@@ -5419,6 +5455,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det gick inte att söka just nu."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Det gick inte att ta ut ljudet ur videon. Försök med en annan.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couldn't take the sound out of the video. Try another one."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det gick inte att ta ut ljudet ur videon. Försök med en annan."
           }
         }
       },
@@ -5970,6 +6024,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Distance"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Ditt band": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Your playlist"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditt band"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Ditt band · %@ klipp · ca %lld min": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Your playlist · %@ clips · about %lld min"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditt band · %@ klipp · ca %lld min"
           }
         }
       },
@@ -6831,6 +6921,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "EarMind får inte använda taligenkänningen. Tillåt den i Inställningar."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "EarMind får inte skicka påminnelser. Slå på dem i Inställningar › EarMind › Aviseringar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "EarMind isn't allowed to send reminders. Turn them on in Settings › EarMind › Notifications."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EarMind får inte skicka påminnelser. Slå på dem i Inställningar › EarMind › Aviseringar."
           }
         }
       },
@@ -12552,6 +12660,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Inspelning %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Recording %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspelning %@"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Inspelning finns bara i testbygget.": {
       "extractionState": "manual",
       "localizations": {
@@ -13358,6 +13484,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Klart"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Klipp %@ av %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Clip %@ of %lld"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klipp %@ av %lld"
           }
         }
       },
@@ -18065,6 +18209,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Om dig"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Om en timme får du en påminnelse. Tryck på den, så börjar det.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "In an hour you'll get a reminder. Tap it to start."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om en timme får du en påminnelse. Tryck på den, så börjar det."
           }
         }
       },
@@ -27219,6 +27381,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Tryck här, så börjar det i dina AirPods.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tap here to start it in your AirPods."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryck här, så börjar det i dina AirPods."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Tryck på AirPods för att fortsätta": {
       "extractionState": "manual",
       "localizations": {
@@ -28381,6 +28561,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vi visar hur alla har röstat när fler har hunnit rösta."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Video %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Video %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video %@"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Videon har inget ljud.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The video has no sound."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videon har inget ljud."
           }
         }
       },

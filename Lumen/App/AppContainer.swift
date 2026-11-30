@@ -220,6 +220,33 @@ final class AppContainer {
         let ownDecks = OwnDeckModel(store: ownStore, audio: OwnDeckAudio(store: ownStore, voice: ownVoice), recorder: ownRecorder)
         ownDecks.onWillRecord = { [weak repetitionModel] in repetitionModel?.end() } // one thing at a time
         repetitionModel.ownDecks = ownDecks
+        // A174 (D280): the band in "Säg i AirPods". Recordings and video sound are made and kept on the phone.
+        #if LUMEN_TESTMODE
+        // `-FakeVideoSound 1`: a pretend video (three seconds of silence) for the Simulator and Toby's tests.
+        let bandVideo: any VideoSoundExtracting = PretendVideoSound.isRequested() ? PretendVideoSound() : AVVideoSoundExtractor()
+        let bandRecorder: (any OwnRecording)? = PretendOwnRecorder.isRequested() ? PretendOwnRecorder() : nil
+        #else
+        let bandVideo: any VideoSoundExtracting = AVVideoSoundExtractor()
+        let bandRecorder: (any OwnRecording)? = nil
+        #endif
+        let bandStore = SayBandStore()
+        let band = SayBandModel(store: bandStore, recorder: bandRecorder, video: bandVideo)
+        band.player = { [weak repetitionModel, weak bandStore] clips, minutes in
+            guard let repetitionModel, let bandStore else { return .empty }
+            return await repetitionModel.playBand(clips, id: bandStore.bandID, repeatMinutes: minutes) { bandStore.url($0) }
+        }
+        band.playingPlace = { [weak repetitionModel] in repetitionModel?.playingBandClip }
+        band.endPlayback = { [weak repetitionModel] in repetitionModel?.end() } // one thing at a time
+        band.costOf = { [weak repetitionModel] text, sound in await repetitionModel?.sayCost(text, sound: sound)?.cost }
+        repetitionModel.band = band
+        // D281: "Om en timme". The reminder's tap, or its time with the app open, plays the band.
+        LumenNotifications.playSayLater = { [weak band] tapped in
+            Task { await band?.reminderCame(tapped: tapped) }
+        }
+        if LumenNotifications.sayLaterTapped {
+            LumenNotifications.sayLaterTapped = false
+            Task { await band.reminderCame(tapped: true) }
+        }
         #if LUMEN_TESTMODE
         // A171: a page that is always read the same, for the Simulator (no camera there) and Toby's tests.
         if PretendNoteReader.isRequested() { repetitionModel.noteReader = PretendNoteReader() }

@@ -554,6 +554,8 @@ final class RepetitionModel {
     func appBecameActive() {
         warmServer()
         askForMissingSound()
+        // A174 (D281): "Om en timme" whose time has come begins now that the app is open.
+        if let band { Task { await band.cameBack() } }
     }
 
     /// A147 (D230): the server is woken when the app opens or comes back, at most once per 2 minutes, without waiting.
@@ -1111,6 +1113,93 @@ final class RepetitionModel {
     func setTempo(_ new: Double) {
         tempo = new
         session.setTempo(tempo)
+    }
+
+    // MARK: The band (A174, D280, Kelly Ke99 §6)
+
+    /// The band in "Säg i AirPods": clips played one after the other. Nil only in tests that do not need it.
+    var band: SayBandModel?
+
+    /// The said text for these words and this sound: the one there is, else a new one, saved as any said text but
+    /// with no sound asked for yet (nothing is counted until it is played).
+    func saidText(_ text: String, sound: SaySound = .plain) -> Drill? {
+        let parts = SaidText.parts(text)
+        guard !parts.isEmpty else { return nil }
+        if let same = saidDrill(for: text, sound: sound) { return same }
+        var made = Drill.text(title: SaidText.title(text), summary: DrillSummary(subject: "", grade: "", covers: ""),
+                              parts: parts.map { DrillItem.textPart($0, part: .para) })
+        made.audioStarted = false
+        made.said = true
+        made.noteStarts = Self.noteStarts(text)
+        made.style = sound.style
+        made.voiceID = sound.voiceID
+        made.mixVoices = sound.mix ? true : nil
+        made = Self.withSoundAlreadyHere(made, from: store.drills)
+        return save(made)
+    }
+
+    /// Plays the band: its clips in order, through the reading player, so the AirPods presses, the Lock Screen and
+    /// the interruptions are a said text's (D279), with the clips as its stycken. A text clip is a said text: its
+    /// sound is asked for here as at Spela (sound that exists costs nothing). Recordings and video sound are files on
+    /// the phone. `repeatMinutes`: the whole band again until the time is out.
+    func playBand(_ clips: [SayClip], id: UUID, repeatMinutes: Int?, fileURL: (String) -> URL) async -> SayBandStart {
+        guard !clips.isEmpty else { return .empty }
+        sayAttempt += 1
+        let mine = sayAttempt
+        var texts: [UUID: Drill] = [:]
+        var holds = false
+        for clip in clips where clip.kind == .text {
+            guard let text = clip.text, let drill = saidText(text, sound: clip.sound) else { continue }
+            if awaitsAudioStart(drill), audio.hasAllSound(drill) {
+                // A135 (D219.2): the sound is on the phone already; the server is told without waiting.
+                Task { await startAudio(drill) }
+            } else if awaitsAudioStart(drill) {
+                // A172: the phone may be locked right after Spela; the playback session is held while the server is asked.
+                if !holds { session.holdWhileStarting() }
+                holds = true
+                let ok = await startAudio(drill)
+                // The one who pressed has stopped waiting (`giveUpSay`): nothing begins by itself later.
+                guard sayAttempt == mine else {
+                    session.releaseHold()
+                    return .empty
+                }
+                let latest = store.drill(drill.id) ?? drill
+                guard ok, !isReadingAloudOff(latest) else {
+                    session.releaseHold()
+                    let line = audio.problem(for: latest) ?? SayBandText.soundFailed
+                    // A131 (D212 point 3): the credits did not cover it and the server saved nothing; nor does the phone.
+                    if quotaExceeded(latest), latest.serverID == nil { store.delete(latest.id) }
+                    return .refused(line)
+                }
+            }
+            texts[clip.id] = store.drill(drill.id) ?? drill
+        }
+        let plan = SayBandPlan.make(id: id, clips: clips, texts: texts, fileURL: fileURL)
+        guard !plan.pieces.isEmpty else {
+            session.releaseHold()
+            return .empty
+        }
+        await stopListening?()
+        let audio = self.audio
+        let store = self.store
+        let pieces = plan.pieces
+        let saying = RepetitionSession.SayOptions(repeatMinutes: repeatMinutes,
+                                                  band: .init(starts: plan.starts, titles: plan.titles))
+        session.startReading(plan.drill, tempo: tempo, saying: saying) { part in
+            guard pieces.indices.contains(part) else { return nil }
+            let piece = pieces[part]
+            if let file = piece.file { return ReadingAudio(url: file, times: [0...max(piece.seconds, 0.1)]) }
+            guard let id = piece.drillID, let said = store.drill(id) else { return nil }
+            return audio.reading(for: said, part: piece.part)
+        }
+        showsPlayer = false
+        return .playing
+    }
+
+    /// The clip of the band that plays now, and how many there are ("Klipp 2 av 3"). Nil when no band plays.
+    var playingBandClip: (clip: Int, of: Int)? {
+        guard session.saying?.band != nil, let reader = session.reader, !reader.isAtEnd, !reader.sections.isEmpty else { return nil }
+        return (reader.sectionIndex + 1, reader.sections.count)
     }
 
     /// A135 (D219.3): which press on Spela is being waited for. `giveUpSay` ends the wait: the sound goes on being
