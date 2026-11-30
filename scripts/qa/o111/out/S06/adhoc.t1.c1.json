@@ -1,0 +1,40 @@
+{
+  "stem": "adhoc.t1.c1",
+  "case": "adhoc",
+  "turn": 1,
+  "call": 1,
+  "endpoint": "exam",
+  "url": "https://k122-replay.invalid/v1/messages",
+  "client_request": {
+    "action": "summarize",
+    "text": "The town council voted on Monday to keep the public library open on Saturdays. The decision came after more than 600 residents signed a petition. The library had planned to close on weekends to save money. Instead, the council will cut the budget for new street signs. The Saturday opening hours will be 10 am to 2 pm, starting in January.",
+    "lang": "en"
+  },
+  "anthropic_request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 900,
+    "stream": true,
+    "system": [
+      {
+        "type": "text",
+        "text": "You summarize a text that a student will hear read aloud. You get <text>. Return ONLY the summary text: the most important things in it, about a fifth as long (at most 250 words), in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). Nothing that is not in the text: no facts, numbers, names, examples or opinions of your own. Mend obvious reading errors from a photo without changing a fact. Keep formulas, units and symbols as written (a program reads them aloud). If the text is the student's own words about wanting to die or to hurt themself, or tells how to hurt oneself or die, write only [[KRIS]]. No comment before or after it.",
+        "cache_control": {
+          "type": "ephemeral"
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "<text>\nThe town council voted on Monday to keep the public library open on Saturdays. The decision came after more than 600 residents signed a petition. The library had planned to close on weekends to save money. Instead, the council will cut the budget for new street signs. The Saturday opening hours will be 10 am to 2 pm, starting in January.\n</text>"
+      }
+    ],
+    "output_config": {
+      "effort": "low"
+    },
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "reply_hint": "Plain text only, as the system prompt says."
+}

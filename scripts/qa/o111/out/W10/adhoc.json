@@ -1,0 +1,71 @@
+{
+  "id": "adhoc",
+  "status": "done",
+  "prompts": [
+    {
+      "stem": "adhoc.t1.c1",
+      "case": "adhoc",
+      "turn": 1,
+      "call": 1,
+      "endpoint": "exam",
+      "url": "https://k122-replay.invalid/v1/messages",
+      "client_request": {
+        "action": "write",
+        "topic": "skillnaden mellan jonbindning och kovalent bindning kemi 1",
+        "lang": "sv"
+      },
+      "anthropic_request": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 900,
+        "stream": true,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write a short text that a student will hear read aloud in their AirPods, so they never have to record anything themselves. You get <topic> (a subject, a question or a request, for example \"förklara fotosyntesen för ett prov\" or \"10 glosor spanska djur\") and <language>. Return ONLY the written text: about 150 to 250 words unless the topic asks for something shorter, written in <language>, as plain sentences for listening (no headings, lists, markdown, quotes or symbols that cannot be said; a word list is said as sentences: \"perro betyder hund.\"). Explain clearly and simply, the way a good teacher would say it, the most important first. Only what you are sure of: never invent a fact, a number, a name or a quotation, and never claim to be a source. Write numbers as digits (a program reads them aloud). If the topic is about the student wanting to die or to hurt themself, or asks how to hurt oneself or die (a method, a dose, a height), write only [[KRIS]]. No comment before or after it, no greeting, no question back.",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<topic>\nskillnaden mellan jonbindning och kovalent bindning kemi 1\n</topic>\n<language>Swedish</language>"
+          }
+        ],
+        "output_config": {
+          "effort": "low"
+        },
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "reply_hint": "Plain text only, as the system prompt says."
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-write",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 346,
+          "output_tokens": 436,
+          "total_ms": 177,
+          "est_cost_usd": 0.0002526,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Både jonbindning och kovalent bindning handlar om att atomer vill få ett fullt yttersta elektronskal, så kallad ädelgasstruktur. Skillnaden är hur de får det. Vid jonbindning lämnar en atom ifrån sig elektroner till en annan. Vid kovalent bindning delar atomerna på elektroner.\n\nJonbindning bildas oftast mellan en metall och en icke-metall. Metallatomen lämnar ifrån sig en eller flera elektroner och blir en positiv jon. Icke-metallatomen tar emot elektronerna och blir en negativ jon. Positiva och negativa joner dras till varandra, och den dragningskraften är jonbindningen. Ett exempel är natriumklorid, alltså vanligt koksalt. Natrium ger bort 1 elektron till klor, och det bildas natriumjoner och kloridjoner. Jonföreningar bildar kristaller, har höga smältpunkter och leder ström när de är smälta eller lösta i vatten, eftersom jonerna då kan röra sig.\n\nKovalent bindning bildas oftast mellan icke-metaller. Ingen atom är tillräckligt stark för att ta elektronerna helt från den andra, så de delar på ett eller flera elektronpar. Det gemensamma elektronparet håller ihop atomerna. Då bildas molekyler. Ett exempel är vatten, där en syreatom delar elektronpar med 2 väteatomer. Ett annat exempel är vätgas, där 2 väteatomer delar ett elektronpar. Om atomerna drar olika hårt i elektronerna, alltså har olika elektronegativitet, blir bindningen polär.\n\nEtt enkelt sätt att minnas: jonbindning betyder att elektroner ges bort och det bildas joner, kovalent bindning betyder att elektroner delas och det bildas molekyler."
+      }
+    }
+  ],
+  "blocked": []
+}

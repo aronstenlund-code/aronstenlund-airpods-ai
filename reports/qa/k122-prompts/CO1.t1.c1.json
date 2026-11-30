@@ -35,5 +35,5 @@
       "type": "disabled"
     }
   },
-  "reply_hint": "Plain text: only the shortened text, as the system prompt says."
+  "reply_hint": "Plain text only, as the system prompt says."
 }

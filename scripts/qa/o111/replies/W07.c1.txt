@@ -1,0 +1,9 @@
+Derivatan beskriver hur snabbt något förändras. Det är det viktigaste att förstå. Om en funktion visar hur långt en bil har kört, så visar derivatan hur fort bilen kör just i ett visst ögonblick.
+
+Om du ritar grafen till en funktion, så är derivatan i en punkt lika med lutningen på kurvan just där. Man brukar säga att derivatan är lutningen på tangenten, alltså den räta linje som precis nuddar kurvan i den punkten. Är derivatan positiv så växer funktionen, är den negativ så avtar funktionen, och är den 0 så är kurvan vågrät, till exempel i en topp eller en botten.
+
+Hur räknar man ut den? Tänk dig 2 punkter på kurvan som ligger väldigt nära varandra. Du räknar ut lutningen mellan dem, alltså ändringen i y delat med ändringen i x. Sedan låter du avståndet mellan punkterna krympa mot 0. Det värde lutningen närmar sig är derivatan. Det kallas derivatans definition och bygger på ett gränsvärde.
+
+I praktiken använder man oftast deriveringsregler. Den viktigaste är att om f av x är lika med x upphöjt till n, så är derivatan n gånger x upphöjt till n minus 1. Ett exempel: om f av x är x i kvadrat, så är derivatan 2 x. Om f av x är x upphöjt till 3, så är derivatan 3 x i kvadrat. Derivatan av en konstant, till exempel 5, är 0, eftersom en konstant aldrig förändras. Och en konstant faktor följer med, så derivatan av 4 x i kvadrat är 8 x.
+
+Kom ihåg: derivata betyder förändringshastighet, och i grafen är det lutningen.

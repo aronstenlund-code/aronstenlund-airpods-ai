@@ -1,0 +1,31 @@
+{
+ "id": "adhoc",
+ "status": "done",
+ "prompts": [],
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-write",
+     "provider": "local",
+     "model": "crisis",
+     "input_tokens": null,
+     "output_tokens": null,
+     "total_ms": 102,
+     "est_cost_usd": 0,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "Det du säger låter riktigt tungt, och det är bra att du säger det. Du behöver inte vara ensam med det här. Är du i fara just nu, ring ett ett två. Annars kan du ringa Självmordslinjen på nittio ett noll ett, eller prata med en vuxen du litar på, till exempel skolkuratorn. Är du under arton kan du ringa Bris på ett ett sex ett ett ett, dygnet runt.",
+    "safety": "crisis"
+   }
+  }
+ ],
+ "blocked": []
+}

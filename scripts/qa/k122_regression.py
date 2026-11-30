@@ -58,7 +58,7 @@ for i in ids:
     results[f"bank/{i}"] = case_view(json.loads(f.read_text())) if f.exists() else {"status": "saknas"}
 # 2. Oscar's own suites
 env_replay = " ".join([str(QA / "k122_fixed_clock.ts"), "scripts/k122-replay.ts"])
-for s in ("o103", "o104", "o105", "o106", "o107", "o109", "o110"):
+for s in ("o103", "o104", "o105", "o106", "o107", "o109", "o110", "o111"):
     out = tmp / s
     os.environ["K122_REPLAY"] = env_replay
     os.environ["K122_OUT"] = str(out)
@@ -68,7 +68,8 @@ for s in ("o103", "o104", "o105", "o106", "o107", "o109", "o110"):
         results[f"{s}/{c['id']}"] = case_view(json.loads(f.read_text())) if f.exists() else {"status": "saknas"}
 # 3. the harnesses (style, voice, speech text; memory, profile, plan; O110 school notes read aloud)
 for name, path in (("o105-harness", "../scripts/qa/o105/style_voice.ts"), ("o107-harness", "../scripts/qa/o107/memory_plan.ts"),
-                   ("o110-voice", "../scripts/qa/o110/voice.ts"), ("o110-split", "../scripts/qa/o110/split.ts")):
+                   ("o110-voice", "../scripts/qa/o110/voice.ts"), ("o110-split", "../scripts/qa/o110/split.ts"),
+                   ("o111-voice", "../scripts/qa/o111/voice.ts")):
     p = run(WRAP + [path], ROOT / "backend")
     try:
         data = json.loads(p.stdout)

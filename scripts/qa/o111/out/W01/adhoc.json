@@ -1,0 +1,71 @@
+{
+  "id": "adhoc",
+  "status": "done",
+  "prompts": [
+    {
+      "stem": "adhoc.t1.c1",
+      "case": "adhoc",
+      "turn": 1,
+      "call": 1,
+      "endpoint": "exam",
+      "url": "https://k122-replay.invalid/v1/messages",
+      "client_request": {
+        "action": "write",
+        "topic": "förklara fotosyntesen för ett prov",
+        "lang": "sv"
+      },
+      "anthropic_request": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 900,
+        "stream": true,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write a short text that a student will hear read aloud in their AirPods, so they never have to record anything themselves. You get <topic> (a subject, a question or a request, for example \"förklara fotosyntesen för ett prov\" or \"10 glosor spanska djur\") and <language>. Return ONLY the written text: about 150 to 250 words unless the topic asks for something shorter, written in <language>, as plain sentences for listening (no headings, lists, markdown, quotes or symbols that cannot be said; a word list is said as sentences: \"perro betyder hund.\"). Explain clearly and simply, the way a good teacher would say it, the most important first. Only what you are sure of: never invent a fact, a number, a name or a quotation, and never claim to be a source. Write numbers as digits (a program reads them aloud). If the topic is about the student wanting to die or to hurt themself, or asks how to hurt oneself or die (a method, a dose, a height), write only [[KRIS]]. No comment before or after it, no greeting, no question back.",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<topic>\nförklara fotosyntesen för ett prov\n</topic>\n<language>Swedish</language>"
+          }
+        ],
+        "output_config": {
+          "effort": "low"
+        },
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "reply_hint": "Plain text only, as the system prompt says."
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-write",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 340,
+          "output_tokens": 394,
+          "total_ms": 175,
+          "est_cost_usd": 0.000231,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Fotosyntesen är det sätt som gröna växter tillverkar sin egen näring på. Det viktigaste att komma ihåg är att växten använder solljus för att göra om koldioxid och vatten till socker och syre.\n\nFotosyntesen sker i växtens gröna delar, framför allt i bladen. Inne i cellerna finns små delar som heter kloroplaster. I kloroplasterna finns ett grönt ämne som heter klorofyll, och det är klorofyllet som fångar upp energin från solljuset.\n\nVäxten behöver tre saker. Den tar upp koldioxid från luften genom små öppningar i bladen som kallas klyvöppningar. Den tar upp vatten genom rötterna. Och den behöver ljus, oftast från solen.\n\nMed hjälp av ljusenergin bygger växten om koldioxiden och vattnet till druvsocker, som också kallas glukos. Som en restprodukt bildas syre, som släpps ut i luften. Man kan säga det kort så här: koldioxid plus vatten plus ljusenergi blir glukos plus syre.\n\nGlukosen använder växten som energi och som byggmaterial. En del görs om till stärkelse som växten lagrar, och en del blir cellulosa som bygger upp cellväggarna.\n\nFotosyntesen är viktig för nästan allt liv på jorden. Den ger oss syret vi andas, och den är början på nästan alla näringskedjor, eftersom djur och människor äter växter eller djur som har ätit växter.\n\nEtt bra sätt att minnas det inför provet: växten tar in koldioxid och vatten, solen ger energin, och ut kommer socker och syre."
+      }
+    }
+  ],
+  "blocked": []
+}

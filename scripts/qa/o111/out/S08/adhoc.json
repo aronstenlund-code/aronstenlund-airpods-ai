@@ -1,0 +1,72 @@
+{
+  "id": "adhoc",
+  "status": "done",
+  "prompts": [
+    {
+      "stem": "adhoc.t1.c1",
+      "case": "adhoc",
+      "turn": 1,
+      "call": 1,
+      "endpoint": "exam",
+      "url": "https://k122-replay.invalid/v1/messages",
+      "client_request": {
+        "action": "summarize",
+        "text": "Fotosyn- tesen sker i bladens klorop1aster. Växten tar upp koldi- oxid genorn klyvöppningarna och vatten via rötter- na. Syre bildas sorn restprodukt. Glukos an- vänds som energi.",
+        "lang": "sv"
+      },
+      "anthropic_request": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 900,
+        "stream": true,
+        "system": [
+          {
+            "type": "text",
+            "text": "You summarize a text that a student will hear read aloud. You get <text>. Return ONLY the summary text: the most important things in it, about a fifth as long (at most 250 words), in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). Nothing that is not in the text: no facts, numbers, names, examples or opinions of your own. Mend obvious reading errors from a photo without changing a fact. Keep formulas, units and symbols as written (a program reads them aloud). If the text is the student's own words about wanting to die or to hurt themself, or tells how to hurt oneself or die, write only [[KRIS]]. No comment before or after it.",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<text>\nFotosyn- tesen sker i bladens klorop1aster. Växten tar upp koldi- oxid genorn klyvöppningarna och vatten via rötter- na. Syre bildas sorn restprodukt. Glukos an- vänds som energi.\n</text>"
+          }
+        ],
+        "output_config": {
+          "effort": "low"
+        },
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "reply_hint": "Plain text only, as the system prompt says."
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-summarize",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 293,
+          "output_tokens": 50,
+          "total_ms": 164,
+          "est_cost_usd": 0.0000543,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Fotosyntesen sker i bladens kloroplaster. Växten tar upp koldioxid genom klyvöppningarna och vatten via rötterna. Syre bildas som restprodukt, och glukos används som energi.",
+        "shorter": true
+      }
+    }
+  ],
+  "blocked": []
+}

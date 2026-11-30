@@ -1,0 +1,71 @@
+{
+  "id": "adhoc",
+  "status": "done",
+  "prompts": [
+    {
+      "stem": "adhoc.t1.c1",
+      "case": "adhoc",
+      "turn": 1,
+      "call": 1,
+      "endpoint": "exam",
+      "url": "https://k122-replay.invalid/v1/messages",
+      "client_request": {
+        "action": "write",
+        "topic": "pythagoras thing how does it work",
+        "lang": "en"
+      },
+      "anthropic_request": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 900,
+        "stream": true,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write a short text that a student will hear read aloud in their AirPods, so they never have to record anything themselves. You get <topic> (a subject, a question or a request, for example \"förklara fotosyntesen för ett prov\" or \"10 glosor spanska djur\") and <language>. Return ONLY the written text: about 150 to 250 words unless the topic asks for something shorter, written in <language>, as plain sentences for listening (no headings, lists, markdown, quotes or symbols that cannot be said; a word list is said as sentences: \"perro betyder hund.\"). Explain clearly and simply, the way a good teacher would say it, the most important first. Only what you are sure of: never invent a fact, a number, a name or a quotation, and never claim to be a source. Write numbers as digits (a program reads them aloud). If the topic is about the student wanting to die or to hurt themself, or asks how to hurt oneself or die (a method, a dose, a height), write only [[KRIS]]. No comment before or after it, no greeting, no question back.",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<topic>\npythagoras thing how does it work\n</topic>\n<language>English</language>"
+          }
+        ],
+        "output_config": {
+          "effort": "low"
+        },
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "reply_hint": "Plain text only, as the system prompt says."
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-write",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 340,
+          "output_tokens": 338,
+          "total_ms": 167,
+          "est_cost_usd": 0.000203,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "The Pythagorean theorem is a rule about right-angled triangles, which are triangles with one angle of exactly 90 degrees. It only works for that kind of triangle.\n\nIn a right-angled triangle, the longest side is called the hypotenuse. It is always the side opposite the right angle. The two shorter sides, the ones that meet at the right angle, are called the legs.\n\nThe rule says this: if you take the length of each leg and square it, and then add those two squares together, you get the square of the hypotenuse. If we call the legs a and b and the hypotenuse c, then a squared plus b squared equals c squared.\n\nHere is the classic example. Say one leg is 3 and the other leg is 4. 3 squared is 9, and 4 squared is 16. Add them and you get 25. So c squared is 25, and that means c is the square root of 25, which is 5. The hypotenuse is 5.\n\nYou can also use it backwards to find a missing leg. If the hypotenuse is 10 and one leg is 6, then 10 squared is 100 and 6 squared is 36. Take 100 minus 36 and you get 64. The square root of 64 is 8, so the missing leg is 8.\n\nSo remember: right angle, square the two short sides, add them, and take the square root to find the long side."
+      }
+    }
+  ],
+  "blocked": []
+}

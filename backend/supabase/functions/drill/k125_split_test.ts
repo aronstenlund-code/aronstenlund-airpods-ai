@@ -36,5 +36,5 @@ Deno.test("K125 split: POST /drill split_text answers the parts without a model 
   assertEquals(r.status, 200);
   const j = await r.json();
   assertEquals(j.parts, [{ kind: "heading", text: "Cellen" }, { kind: "para", text: "Kärnan styr. Mitokondrien gör energi." }]);
-  assertEquals([j.chars, j.truncated, j.rules], [43, false, 1]);
+  assertEquals([j.chars, j.truncated, j.rules], [43, false, 2]);
 });

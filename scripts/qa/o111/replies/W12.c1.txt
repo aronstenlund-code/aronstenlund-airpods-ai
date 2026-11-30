@@ -1,0 +1,15 @@
+Här kommer engelska glosor om färger.
+
+Red betyder röd.
+Blue betyder blå.
+Green betyder grön.
+Yellow betyder gul.
+Black betyder svart.
+White betyder vit.
+Brown betyder brun.
+Pink betyder rosa.
+Purple betyder lila.
+Orange betyder orange.
+Grey betyder grå.
+
+Om du vill säga vilken färg något har, kan du säga till exempel: The apple is red. Det betyder äpplet är rött.

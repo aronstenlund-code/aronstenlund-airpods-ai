@@ -114,7 +114,7 @@ Deno.test("K45 drill: summary, notes, questions and both answers; Haiku plans, S
   assertEquals(answerCalls.map((c) => c.model), ["claude-sonnet-5-5"], "5 questions = one batch on Sonnet");
   assert(answerCalls[0].user.includes("<long_words>70</long_words>"));
   assert(answerCalls[0].user.includes("90 procent"), "the answers are written from the notes");
-  assert(llm.calls[2].system.includes("You check Swedish exam questions"), "K52: every question is checked by the cheap model");
+  assert(llm.calls[2].system.includes("You check exam questions"), "K52: every question is checked by the cheap model");
   // K69: step 1 is two calls at the same time, the notes and the questions, on one system prompt
   assert(llm.calls[0].user.includes("<part>notes</part>") && llm.calls[1].user.includes("<part>questions</part>"));
   assertEquals(llm.calls[0].system, llm.calls[1].system);

@@ -83,6 +83,7 @@ final class ReadingFlowTests: XCTestCase {
         pause(1)
         guard waitEnabled(["Skapa uppläsning"], 15), tap(["Skapa uppläsning"], "Skapa uppläsning") else {
             screen("ingen-skapa-upplasning", "Skapa uppläsning not tappable")
+            logCreateBar("T28 Skapa uppläsning")
             return miss("Skapa uppläsning not tappable")
         }
         guard wait(["Ser rätt ut"], 180) != nil else { screen("ingen-stammer", "No Stämmer det här?"); return miss("Stämmer det här? not shown in 180 s") }
@@ -620,5 +621,18 @@ final class ReadingFlowTests: XCTestCase {
         summary.lifetime = .keepAlways
         add(summary)
     }
+
+    /// The tree's lines around the create button and its bar (Disabled, the note under it), so a grey button says why.
+    /// Nightly 2026-11-30 (46409300997): Skapa was grey in T24 and T28 after the relaunch with LUMEN_TEST_MATERIAL.
+    private func logCreateBar(_ why: String) {
+        let lines = app.debugDescription.components(separatedBy: "\n")
+        var picked: [String] = []
+        for (i, line) in lines.enumerated() where line.contains("Skapa") || line.contains("krediter") || line.contains("internet")
+            || line.contains("nere") || line.contains("Lägg till minst") || line.contains("räcker inte") || line.contains("Läs upp texten") {
+            for j in max(0, i - 1)...min(lines.count - 1, i + 1) where !picked.contains(lines[j]) { picked.append(lines[j]) }
+        }
+        log.append("CREATE BAR (\(why)):\n" + picked.prefix(40).map { "  " + $0.trimmingCharacters(in: .whitespaces).prefix(220) }.joined(separator: "\n"))
+    }
+
 }
 #endif

@@ -149,6 +149,14 @@ export interface TtsDeps {
 export interface TtsCache {
   get(key: string, format: string): Promise<Uint8Array | null>;
   put(key: string, bytes: Uint8Array, format: string, contentType: string): Promise<void>;
+  /** K127 (D282): a drill part's own file (drill_audio/xx/<hash>.mp3), read only; never written or deleted here. */
+  getDrill?(hash: string): Promise<Uint8Array | null>;
+}
+/** K127: the name /drill gives a file (drill/handler.ts audioHash): the same text, model and voice, mp3_44100_64. */
+export async function drillAudioHash(text: string, model: string, voiceId: string): Promise<string> {
+  const data = new TextEncoder().encode(JSON.stringify(["drill-audio-v1", text, model, voiceId, "mp3_44100_64"]));
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+  return Array.from(d, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 export const TTS_CACHE_LOOKUP_MS = 800;
 /** The bucket's own limit (drill_audio: 5 MB, audio/mpeg only); a larger file is streamed but not saved. */
@@ -282,10 +290,21 @@ export function createTtsHandler(deps: TtsDeps): (req: Request) => Promise<Respo
         ? await ttsCacheKey({ text: pronounce(text, language), model: modelId, voiceId, format, language, settings: voiceSettings })
         : null;
       if (cacheKey) {
-        const hit = await Promise.race([
-          deps.cache!.get(cacheKey, format).catch(() => null),
-          new Promise<null>((r) => setTimeout(() => r(null), deps.cacheLookupMs ?? TTS_CACHE_LOOKUP_MS)),
-        ]);
+        // K127 (D282): the same audio as a drill part's file (drill: no settings, mp3_44100_64, language_code sv) is
+        // that file, played as it is; no second copy is saved (duplicates merged, nothing deleted, D178)
+        const sameAsDrill = !!deps.cache!.getDrill && format === "mp3_44100_64" && !voiceSettings && language === "sv";
+        const drillP = sameAsDrill
+          ? drillAudioHash(pronounce(text, language), modelId, voiceId).then((h) => deps.cache!.getDrill!(h)).catch(() => null)
+          : Promise.resolve(null);
+        let lookupTimer: ReturnType<typeof setTimeout> | undefined; // Oscar O110 omtest (6): cleared after the race
+        const [own, drill] = await Promise.race([
+          Promise.all([deps.cache!.get(cacheKey, format).catch(() => null), drillP]),
+          new Promise<[null, null]>((r) => {
+            lookupTimer = setTimeout(() => r([null, null]), deps.cacheLookupMs ?? TTS_CACHE_LOOKUP_MS);
+          }),
+        ]).finally(() => clearTimeout(lookupTimer));
+        const hit = own && own.byteLength ? own : drill && drill.byteLength ? drill : null;
+        const how = own && own.byteLength ? "hit" : "hit-drill";
         if (hit && hit.byteLength) {
           await Promise.resolve(deps.recordUsage({
             user_id: user.id, endpoint: "tts", language, provider: "cache", model: modelId, chars: 0,
@@ -293,7 +312,7 @@ export function createTtsHandler(deps: TtsDeps): (req: Request) => Promise<Respo
           })).catch(() => {});
           return new Response(new Uint8Array(hit), {
             status: 200,
-            headers: { "content-type": contentType, "cache-control": "no-store", "x-audio-format": format, "x-tts-model": modelId, "x-tts-cache": "hit", ...CORS_HEADERS },
+            headers: { "content-type": contentType, "cache-control": "no-store", "x-audio-format": format, "x-tts-model": modelId, "x-tts-cache": how, ...CORS_HEADERS },
           });
         }
       }

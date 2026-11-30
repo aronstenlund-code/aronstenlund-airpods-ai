@@ -310,6 +310,14 @@ const UNIT_BOTTOM: Record<string, [string, string]> = {
   år: ["år", "year"], dag: ["dag", "day"], vecka: ["vecka", "week"], person: ["person", "person"],
 };
 export const NOTES_RULES_V6: VoiceRule[] = [
+  // Oscar O110 omtest (5): two or more arrows in one sentence are a chain ("sun → producers → consumers": "to")
+  // only short word groups without digits on every side ("ökning 12 % → 1,12, minskning 12 % → 0,88" is not a chain)
+  { kind: "symbol", lang: "sv", re: /(?<![\p{L}\p{N}])\p{L}+(?: \p{L}+){0,2}(?:\s?→\s?\p{L}+(?: \p{L}+){0,2}){2,}(?![\p{L}\p{N}])/gu, to: (m) => m.replace(/\s?→\s?/gu, " till ") },
+  { kind: "symbol", lang: "en", re: /(?<![\p{L}\p{N}])\p{L}+(?: \p{L}+){0,2}(?:\s?→\s?\p{L}+(?: \p{L}+){0,2}){2,}(?![\p{L}\p{N}])/gu, to: (m) => m.replace(/\s?→\s?/gu, " to ") },
+  // (4): "≈" in Swedish is "är ungefär" ("pH ≈ 1"); "(≈ 10 %)" is "(ungefär 10 %)" / "(about 10 %)"
+  { kind: "symbol", lang: "sv", re: /\(\s?≈\s?/gu, to: "(ungefär " },
+  { kind: "symbol", lang: "en", re: /\(\s?≈\s?/gu, to: "(about " },
+  { kind: "symbol", lang: "sv", re: /\s?≈\s?/gu, to: " är ungefär " },
   // ASCII arrows are arrows ("ocean -> water vapour" was "is greater than")
   { kind: "symbol", lang: "*", re: /\s?-+>\s?/gu, to: " → " },
   { kind: "symbol", lang: "*", re: /\s?=>\s?/gu, to: " ⇒ " },
