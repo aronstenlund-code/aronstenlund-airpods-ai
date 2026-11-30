@@ -34,7 +34,7 @@
    "id": "VK1",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Syror och baser. pH är mindre än sju sur, pH är lika med sju neutral, pH är större än sju basisk. H C L, saltsyra, pH är ungefär lika med ett. N A O H, natriumhydroxid, pH är ungefär lika med fjorton. Neutralisation: saltsyra plus natriumhydroxid ger natriumklorid plus vatten."
+   "spoken": "Syror och baser. pH är mindre än sju sur, pH är lika med sju neutral, pH är större än sju basisk. H C L, saltsyra, pH är ungefär ett. N A O H, natriumhydroxid, pH är ungefär fjorton. Neutralisation: saltsyra plus natriumhydroxid ger natriumklorid plus vatten."
   },
   {
    "id": "VK2",
@@ -46,7 +46,7 @@
    "id": "VK3",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Molmassa. M, vatten, är lika med två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär lika med arton komma noll två gram per mol. n är lika med m delat med M. Till exempel: trettiosex gram vatten ger n är lika med trettiosex delat med arton är lika med två mol."
+   "spoken": "Molmassa. M, vatten, är lika med två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär arton komma noll två gram per mol. n är lika med m delat med M. Till exempel: trettiosex gram vatten ger n är lika med trettiosex delat med arton är lika med två mol."
   },
   {
    "id": "VK4",
@@ -76,7 +76,7 @@
    "id": "VM3",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Procent. Tjugofem procent är lika med noll komma två fem är lika med en fjärdedel. Förändringsfaktor: ökning tolv procent ger ett komma ett två. Minskning tolv procent ger noll komma åtta åtta. Fyrahundrafemtio kronor gånger ett komma ett två är ungefär lika med femhundrafyra kronor."
+   "spoken": "Procent. Tjugofem procent är lika med noll komma två fem är lika med en fjärdedel. Förändringsfaktor: ökning tolv procent ger ett komma ett två. Minskning tolv procent ger noll komma åtta åtta. Fyrahundrafemtio kronor gånger ett komma ett två är ungefär femhundrafyra kronor."
   },
   {
    "id": "VM4",
@@ -142,7 +142,7 @@
    "id": "VB4",
    "lang": "en",
    "rules": 6,
-   "spoken": "Ecosystems. One, Producers, plants, photosynthesis. Two, Consumers, herbivores, carnivores, omnivores. Three, Decomposers, fungi, bacteria. Energy flow: sun, so producers, so consumers, is about 10 percent per level."
+   "spoken": "Ecosystems. One, Producers, plants, photosynthesis. Two, Consumers, herbivores, carnivores, omnivores. Three, Decomposers, fungi, bacteria. Energy flow: sun to producers to consumers, about 10 percent per level."
   },
   {
    "id": "VB5",
@@ -214,7 +214,7 @@
    "id": "WK1",
    "lang": "sv",
    "rules": 6,
-   "spoken": "För syror och baser gäller att pH under sju är surt, pH är lika med sju är neutralt och pH över sju är basiskt. Saltsyra, H C L, har pH är ungefär lika med ett. Natriumhydroxid, N A O H, har pH är ungefär lika med fjorton. Vid neutralisation gäller saltsyra plus natriumhydroxid ger natriumklorid plus vatten."
+   "spoken": "För syror och baser gäller att pH under sju är surt, pH är lika med sju är neutralt och pH över sju är basiskt. Saltsyra, H C L, har pH är ungefär ett. Natriumhydroxid, N A O H, har pH är ungefär fjorton. Vid neutralisation gäller saltsyra plus natriumhydroxid ger natriumklorid plus vatten."
   },
   {
    "id": "WK2",
@@ -226,7 +226,7 @@
    "id": "WK3",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Molmassan för vatten är M, H två O. Är lika med två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär lika med arton komma noll två gram per mol. Formeln är n är lika med m delat med M. Exempel: trettiosex gram vatten ger n är lika med trettiosex delat med arton är lika med två mol."
+   "spoken": "Molmassan för vatten är M, H två O. Är lika med två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär arton komma noll två gram per mol. Formeln är n är lika med m delat med M. Exempel: trettiosex gram vatten ger n är lika med trettiosex delat med arton är lika med två mol."
   },
   {
    "id": "WK4",
@@ -256,7 +256,7 @@
    "id": "WM3",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Tjugofem procent är lika med noll komma två fem är lika med en fjärdedel. Förändringsfaktorn vid en ökning på tolv procent är ett komma ett två och vid en minskning på tolv procent är den noll komma åtta åtta. Till exempel är fyrahundrafemtio kronor gånger ett komma ett två är ungefär lika med femhundrafyra kronor."
+   "spoken": "Tjugofem procent är lika med noll komma två fem är lika med en fjärdedel. Förändringsfaktorn vid en ökning på tolv procent är ett komma ett två och vid en minskning på tolv procent är den noll komma åtta åtta. Till exempel är fyrahundrafemtio kronor gånger ett komma ett två är ungefär femhundrafyra kronor."
   },
   {
    "id": "WM4",

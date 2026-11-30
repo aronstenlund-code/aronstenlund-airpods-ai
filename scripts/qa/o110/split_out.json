@@ -2,7 +2,7 @@
  "out": [
   {
    "id": "SPS1",
-   "rules": 1,
+   "rules": 2,
    "same_as_shared": true,
    "parts": [
     {
@@ -22,7 +22,7 @@
   },
   {
    "id": "SPS2",
-   "rules": 1,
+   "rules": 2,
    "same_as_shared": true,
    "parts": [
     {
@@ -46,7 +46,7 @@
   },
   {
    "id": "SPS3",
-   "rules": 1,
+   "rules": 2,
    "same_as_shared": true,
    "parts": [
     {
@@ -62,7 +62,7 @@
   },
   {
    "id": "SPS4",
-   "rules": 1,
+   "rules": 2,
    "same_as_shared": true,
    "parts": [
     {
@@ -78,7 +78,7 @@
   },
   {
    "id": "SPS5",
-   "rules": 1,
+   "rules": 2,
    "same_as_shared": true,
    "parts": [
     {
@@ -90,7 +90,7 @@
   },
   {
    "id": "SPS6",
-   "rules": 1,
+   "rules": 2,
    "same_as_shared": true,
    "parts": [
     {
@@ -102,7 +102,7 @@
   },
   {
    "id": "SPS7",
-   "rules": 1,
+   "rules": 2,
    "same_as_shared": true,
    "parts": [
     {
@@ -122,7 +122,7 @@
   },
   {
    "id": "SPS8",
-   "rules": 1,
+   "rules": 2,
    "same_as_shared": true,
    "parts": [
     {
@@ -142,7 +142,7 @@
   },
   {
    "id": "SPS9",
-   "rules": 1,
+   "rules": 2,
    "same_as_shared": true,
    "parts": [
     {
@@ -157,9 +157,41 @@
    "truncated": false
   },
   {
+   "id": "SPS10",
+   "rules": 2,
+   "same_as_shared": true,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Glosor vecka 14"
+    },
+    {
+     "kind": "para",
+     "text": "abundant – riklig. reluctant – motvillig."
+    }
+   ],
+   "truncated": false
+  },
+  {
+   "id": "SPS11",
+   "rules": 2,
+   "same_as_shared": true,
+   "parts": [
+    {
+     "kind": "heading",
+     "text": "Molmassa"
+    },
+    {
+     "kind": "para",
+     "text": "M(H2O) = 18,02 g/mol. n = m / M."
+    }
+   ],
+   "truncated": false
+  },
+  {
    "id": "NH1",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 170,
    "truncated": false,
@@ -186,7 +218,7 @@
   {
    "id": "NH2",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 127,
    "truncated": false,
@@ -213,7 +245,7 @@
   {
    "id": "NH3",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 189,
    "truncated": false,
@@ -240,7 +272,7 @@
   {
    "id": "NH4",
    "lang": "en",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 172,
    "truncated": false,
@@ -267,7 +299,7 @@
   {
    "id": "NH5",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 134,
    "truncated": false,
@@ -289,7 +321,7 @@
   {
    "id": "NK1",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 151,
    "truncated": false,
@@ -302,7 +334,7 @@
     {
      "kind": "para",
      "text": "pH < 7 sur, pH = 7 neutral, pH > 7 basisk. HCl (saltsyra) pH ≈ 1. NaOH (natriumhydroxid) pH ≈ 14. Neutralisation: HCl + NaOH → NaCl + H2O.",
-     "spoken": "pH är mindre än sju sur, pH är lika med sju neutral, pH är större än sju basisk. H C L, saltsyra, pH är ungefär lika med ett. N A O H, natriumhydroxid, pH är ungefär lika med fjorton. Neutralisation: saltsyra plus natriumhydroxid ger natriumklorid plus vatten."
+     "spoken": "pH är mindre än sju sur, pH är lika med sju neutral, pH är större än sju basisk. H C L, saltsyra, pH är ungefär ett. N A O H, natriumhydroxid, pH är ungefär fjorton. Neutralisation: saltsyra plus natriumhydroxid ger natriumklorid plus vatten."
     }
    ],
    "edit_last_line": {
@@ -316,7 +348,7 @@
   {
    "id": "NK2",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 102,
    "truncated": false,
@@ -338,9 +370,9 @@
   {
    "id": "NK3",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
-   "chars": 92,
+   "chars": 95,
    "truncated": false,
    "parts": [
     {
@@ -350,8 +382,8 @@
     },
     {
      "kind": "para",
-     "text": "M(H2O) = 2·1,008 + 16,00 ≈ 18,02 g/mol n = m / M Ex: 36 g vatten → n = 36/18 = 2 mol",
-     "spoken": "M, H två O, är lika med två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär lika med arton komma noll två gram per mol n är lika med m delat med M Till exempel. Trettiosex gram vatten ger n är lika med trettiosex delat med arton är lika med två mol."
+     "text": "M(H2O) = 2·1,008 + 16,00 ≈ 18,02 g/mol. n = m / M. Ex: 36 g vatten → n = 36/18 = 2 mol.",
+     "spoken": "M, vatten, är lika med två gånger ett komma noll noll åtta plus sexton komma noll noll är ungefär arton komma noll två gram per mol. n är lika med m delat med M. Till exempel: trettiosex gram vatten ger n är lika med trettiosex delat med arton är lika med två mol."
     }
    ],
    "edit_last_line": {
@@ -365,7 +397,7 @@
   {
    "id": "NK4",
    "lang": "en",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 167,
    "truncated": false,
@@ -392,7 +424,7 @@
   {
    "id": "NK5",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 95,
    "truncated": false,
@@ -414,29 +446,34 @@
   {
    "id": "NM1",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
-   "chars": 99,
+   "chars": 101,
    "truncated": false,
    "parts": [
     {
+     "kind": "heading",
+     "text": "Andragradsekvationer",
+     "spoken": "Andragradsekvationer."
+    },
+    {
      "kind": "para",
-     "text": "Andragradsekvationer x² + px + q = 0 x = −p/2 ± √((p/2)² − q) Ex: x² − 6x + 8 = 0 → x = 2 el. x = 4",
-     "spoken": "Andragradsekvationer x i kvadrat plus px plus q är lika med noll x är lika med minus p delat med två plus minus roten ur (. P delat med två, i kvadrat minus q) Till exempel. X i kvadrat minus sex x plus åtta är lika med noll ger x är lika med två eller x är lika med fyra."
+     "text": "x² + px + q = 0. x = −p/2 ± √((p/2)² − q). Ex: x² − 6x + 8 = 0 → x = 2 el. x = 4.",
+     "spoken": "x i kvadrat plus px plus q är lika med noll. x är lika med minus p delat med två plus minus roten ur (. P delat med två, i kvadrat minus q). Till exempel: x i kvadrat minus sex x plus åtta är lika med noll ger x är lika med två eller x är lika med fyra."
     }
    ],
    "edit_last_line": {
-    "parts_before": 1,
-    "parts_after": 1,
+    "parts_before": 2,
+    "parts_after": 2,
     "changed": [
-     0
+     1
     ]
    }
   },
   {
    "id": "NM2",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 87,
    "truncated": false,
@@ -458,7 +495,7 @@
   {
    "id": "NM3",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 111,
    "truncated": false,
@@ -471,7 +508,7 @@
     {
      "kind": "para",
      "text": "25 % = 0,25 = 1/4. Förändringsfaktor: ökning 12 % → 1,12; minskning 12 % → 0,88. 450 kr × 1,12 ≈ 504 kr.",
-     "spoken": "Tjugofem procent är lika med noll komma två fem är lika med en fjärdedel. Förändringsfaktor: ökning tolv procent ger ett komma ett två. Minskning tolv procent ger noll komma åtta åtta. Fyrahundrafemtio kronor gånger ett komma ett två är ungefär lika med femhundrafyra kronor."
+     "spoken": "Tjugofem procent är lika med noll komma två fem är lika med en fjärdedel. Förändringsfaktor: ökning tolv procent ger ett komma ett två. Minskning tolv procent ger noll komma åtta åtta. Fyrahundrafemtio kronor gånger ett komma ett två är ungefär femhundrafyra kronor."
     }
    ],
    "edit_last_line": {
@@ -485,7 +522,7 @@
   {
    "id": "NM4",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 110,
    "truncated": false,
@@ -507,9 +544,9 @@
   {
    "id": "NM5",
    "lang": "en",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
-   "chars": 101,
+   "chars": 102,
    "truncated": false,
    "parts": [
     {
@@ -519,7 +556,7 @@
     },
     {
      "kind": "para",
-     "text": "Circle: A = πr². Cylinder: V = πr²h. Sphere: V = (4/3)πr³. E.g. r = 2 cm ⇒ A ≈ 12.57 cm²",
+     "text": "Circle: A = πr². Cylinder: V = πr²h. Sphere: V = (4/3)πr³. E.g. r = 2 cm ⇒ A ≈ 12.57 cm².",
      "spoken": "Circle: A equals pi r squared. Cylinder: V equals pi r squared h. Sphere: V equals, 4 over 3, pi r cubed. For example r equals 2 centimetres so A is about 12.57 centimetres squared."
     }
    ],
@@ -534,15 +571,15 @@
   {
    "id": "NE1",
    "lang": "en",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
-   "chars": 126,
+   "chars": 132,
    "truncated": false,
    "parts": [
     {
      "kind": "para",
-     "text": "Vocabulary – week 12 abundant – riklig reluctant – motvillig to cope (with) – klara av thorough – noggrann nevertheless – ändå",
-     "spoken": "Vocabulary, week 12 abundant, riklig reluctant, motvillig to cope, with, klara av thorough, noggrann nevertheless, ändå."
+     "text": "Vocabulary – week 12. abundant – riklig. reluctant – motvillig. to cope (with) – klara av. thorough – noggrann. nevertheless – ändå.",
+     "spoken": "Vocabulary, week 12. abundant, riklig. reluctant, motvillig. to cope, with, klara av. thorough, noggrann. nevertheless, ändå."
     }
    ],
    "edit_last_line": {
@@ -556,7 +593,7 @@
   {
    "id": "NE2",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 140,
    "truncated": false,
@@ -583,7 +620,7 @@
   {
    "id": "NE3",
    "lang": "en",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 98,
    "truncated": false,
@@ -605,7 +642,7 @@
   {
    "id": "NE4",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 126,
    "truncated": false,
@@ -627,7 +664,7 @@
   {
    "id": "NE5",
    "lang": "en",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 109,
    "truncated": false,
@@ -654,7 +691,7 @@
   {
    "id": "NB1",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 187,
    "truncated": false,
@@ -681,7 +718,7 @@
   {
    "id": "NB2",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 127,
    "truncated": false,
@@ -708,7 +745,7 @@
   {
    "id": "NB3",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 142,
    "truncated": false,
@@ -730,7 +767,7 @@
   {
    "id": "NB4",
    "lang": "en",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 192,
    "truncated": false,
@@ -743,7 +780,7 @@
     {
      "kind": "para",
      "text": "1. Producers (plants) – photosynthesis. 2. Consumers – herbivores, carnivores, omnivores. 3. Decomposers – fungi, bacteria. Energy flow: sun → producers → consumers (≈10 % per level)",
-     "spoken": "One, Producers, plants, photosynthesis. Two, Consumers, herbivores, carnivores, omnivores. Three, Decomposers, fungi, bacteria. Energy flow: sun, so producers, so consumers, is about 10 percent per level."
+     "spoken": "One, Producers, plants, photosynthesis. Two, Consumers, herbivores, carnivores, omnivores. Three, Decomposers, fungi, bacteria. Energy flow: sun to producers to consumers, about 10 percent per level."
     }
    ],
    "edit_last_line": {
@@ -757,7 +794,7 @@
   {
    "id": "NB5",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 115,
    "truncated": false,
@@ -779,7 +816,7 @@
   {
    "id": "NO1",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 144,
    "truncated": false,
@@ -801,7 +838,7 @@
   {
    "id": "NO2",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 126,
    "truncated": false,
@@ -823,14 +860,14 @@
   {
    "id": "NO3",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
-   "chars": 126,
+   "chars": 127,
    "truncated": false,
    "parts": [
     {
      "kind": "para",
-     "text": "Newtons lagar 1) Tröghetslagen 2) F = m·a (kraft = massa ggr acceleration) 3) Verkan = motverkan. Enhet: N (newton) = kg·rn/s²",
+     "text": "Newtons lagar 1) Tröghetslagen 2) F = m·a (kraft = massa ggr acceleration) 3) Verkan = motverkan. Enhet: N (newton) = kg·rn/s².",
      "spoken": "Newtons lagar Tröghetslagen F är lika med m gånger a, kraft är lika med massa gånger acceleration, Verkan är lika med motverkan. Enhet: N, newton, är lika med kg gånger rn delat med s i kvadrat."
     }
    ],
@@ -845,7 +882,7 @@
   {
    "id": "NO4",
    "lang": "en",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 133,
    "truncated": false,
@@ -867,7 +904,7 @@
   {
    "id": "NO5",
    "lang": "sv",
-   "rules": 1,
+   "rules": 2,
    "voice_rules": 6,
    "chars": 116,
    "truncated": false,
@@ -903,8 +940,8 @@
   {
    "id": "LM",
    "kind": "a subject as one document, the middle note changed",
-   "parts_before": 7,
-   "parts_after": 7,
+   "parts_before": 8,
+   "parts_after": 8,
    "new_parts": 1
   },
   {
