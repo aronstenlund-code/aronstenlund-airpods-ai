@@ -233,6 +233,8 @@ struct SayVideoCard: View {
 /// when it starts, counts down, and can be called off.
 struct SayBandCard: View {
     let band: SayBandModel
+    /// The player, for the wait's own state (the time has come but the AirPods are out).
+    let session: RepetitionSession
     @Binding var storedHowLong: Int
     /// "Lägg till fler" is unfolded (the parent unfolds it after a first clip was put on the band from the field).
     @Binding var addsMore: Bool
@@ -275,6 +277,12 @@ struct SayBandCard: View {
                 question(SayStartText.when) {
                     SaySegments(options: SayWhen.allCases, title: { (option: SayWhen) in SayStartText.title(option) },
                                 selection: $when, identifier: "say.when")
+                }
+                // D281: in the test mode only, a wait of two minutes, to try on a phone what an hour does.
+                .contextMenu {
+                    if let delay = band.testDelay {
+                        Button(SayStartText.inTwoMinutes, systemImage: "clock") { play(after: delay) }
+                    }
                 }
                 if when == .inAnHour {
                     Text(verbatim: SayBandText.laterLine)
@@ -323,7 +331,8 @@ struct SayBandCard: View {
     private func waiting(_ later: SayLater) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             TimelineView(.periodic(from: .now, by: 15)) { context in
-                Label(SayStartText.startsIn(minutes: SayStart.minutesLeft(until: later.at, now: context.date)), systemImage: "clock")
+                Label(session.waitsForHeadphones ? SayBandText.waitsForAirPods : SayBandText.startsIn(later.at.timeIntervalSince(context.date)),
+                      systemImage: session.waitsForHeadphones ? "airpods" : "clock")
                     .font(.title3.weight(.semibold))
                     .monospacedDigit()
                     .foregroundStyle(SayText.accent)
@@ -472,14 +481,14 @@ struct SayBandCard: View {
         .accessibilityIdentifier("say.play")
     }
 
-    private func play() {
+    private func play(after delay: TimeInterval? = nil) {
         guard !isStarting else { return }
         isStarting = true
         let minutes = howLong.repeatMinutes
-        let later = when == .inAnHour
+        let later = when == .inAnHour || delay != nil
         Task {
             if later {
-                await band.playLater(repeatMinutes: minutes)
+                await band.playLater(after: delay ?? 3_600, repeatMinutes: minutes) // a no is said in `band.problem`
                 when = .now
             } else {
                 await band.play(repeatMinutes: minutes) // a no is said in `band.problem`

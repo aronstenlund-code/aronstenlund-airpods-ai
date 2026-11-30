@@ -93,13 +93,9 @@ import Testing
 
     /// D281: "Om en timme" shows a clear countdown, and what waits is on the screen all the time.
     @Test func whatWaitsForItsTimeIsShownWithACountdown() {
-        let now = Date(timeIntervalSince1970: 1_800_000_000)
-        #expect(SayStart.minutesLeft(until: now.addingTimeInterval(3_600), now: now) == 60)
-        #expect(SayStart.minutesLeft(until: now.addingTimeInterval(3_540), now: now) == 59)
-        #expect(SayStart.minutesLeft(until: now.addingTimeInterval(3_539), now: now) == 59)
-        #expect(SayStart.minutesLeft(until: now.addingTimeInterval(20), now: now) == 1)
-        #expect(SayStart.minutesLeft(until: now.addingTimeInterval(-5), now: now) == 1, "never zero while it still waits")
-        #expect(SayStartText.startsIn(minutes: 59) == "Startar om 59 min")
+        // The card's countdown has the Lock Screen's words (A174).
+        #expect(SayBandText.startsIn(3_540) == "Startar om 59 min")
+        #expect(SayBandText.startsIn(20) == "Startar strax")
         #expect(SayStart.showsBand(clips: 0, waits: false) == false)
         #expect(SayStart.showsBand(clips: 2, waits: false) && SayStart.showsBand(clips: 0, waits: true))
         #expect(SayStartText.playing(clip: 2, of: 3) == "Spelar i AirPods · Klipp 2 av 3")
@@ -211,7 +207,6 @@ import Testing
         #expect(en("Skriv själv, eller låt oss skriva åt dig.") == "Type it yourself, or let us write it for you.")
         #expect(en("Spela in här vad du vill säga.") == "Record what you want to say here.")
         #expect(en("Din egen röst, gratis.") == "Your own voice, free.")
-        #expect(String(format: en("Startar om %lld min"), 59) == "Starts in 59 min")
         #expect(en("Ljudet stannar på din telefon. Det är gratis.") == "The sound stays on your phone. It's free.")
         #expect(en("Vi tar bara ljudet. Videon lämnar inte din telefon. Det är gratis.") == "We only take the sound. The video doesn't leave your phone. It's free.")
         #expect(en("Lägg till fler") == "Add more" && en("Flytta upp") == "Move up" && en("Flytta ned") == "Move down")

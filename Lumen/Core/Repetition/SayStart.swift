@@ -71,11 +71,6 @@ enum SayStart {
     /// what is to be played, and what waits, is always on the screen.
     static func showsBand(clips: Int, waits: Bool) -> Bool { clips > 0 || waits }
 
-    /// D281: "Startar om 59 min". Whole minutes left, never less than one while it waits.
-    static func minutesLeft(until start: Date, now: Date) -> Int {
-        max(1, Int((start.timeIntervalSince(now) / 60).rounded(.up)))
-    }
-
     /// What "Mer" hides that is not as it usually is, so nothing changes the sound unseen: the chosen voice, the
     /// style's first word, another speed. Nil when all of it is as usual.
     static func changed(voice: String?, style: String, tempo: String?) -> String? {
@@ -130,10 +125,10 @@ enum SayStartText {
     static var moveDown: String { String(localized: "Flytta ned") }
     static var remove: String { String(localized: "Ta bort") }
 
-    // Om en timme (D281)
-    /// "Startar om 59 min".
-    static func startsIn(minutes: Int) -> String { String(localized: "Startar om \(minutes) min") }
+    // Om en timme (D281). The countdown's words are the Lock Screen's (`SayBandText.startsIn`).
     static var cancelLater: String { String(localized: "Avbryt") }
+    /// The hidden choice in the test mode, for trying the wait on a phone without waiting an hour.
+    static var inTwoMinutes: String { String(localized: "Om 2 minuter (test)") }
     /// The card while a band plays: "Spelar i AirPods · Klipp 2 av 3".
     static func playing(clip: Int, of count: Int) -> String {
         String(localized: "Spelar i AirPods") + " · " + SayBandText.place(clip, of: count)

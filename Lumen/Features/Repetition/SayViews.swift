@@ -568,7 +568,7 @@ struct SayInAirPodsField: View {
         if face == .choices {
             if let band = model.band, bandIsShown {
                 // A173 (Ke99 §6): what is to be played, or waits for its time, with "Lägg till fler".
-                SayBandCard(band: band, storedHowLong: $storedHowLong, addsMore: $addsMore) { choice = $0 }
+                SayBandCard(band: band, session: model.session, storedHowLong: $storedHowLong, addsMore: $addsMore) { choice = $0 }
                     .transition(SayMotion.appear)
             } else {
                 choiceCards.transition(SayMotion.appear)
@@ -1193,6 +1193,12 @@ struct SayInAirPodsField: View {
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        // D281: in the test mode only, a wait of two minutes, to try on a phone what an hour does.
+        .contextMenu {
+            if let band = model.band, let delay = band.testDelay {
+                Button(SayStartText.inTwoMinutes, systemImage: "clock") { playLater(on: band, after: delay) }
+            }
+        }
     }
 
     /// A173 (Ke99 §2a, Kevin's K126): the two helpers under the field, so one never has to record or even write
@@ -1733,13 +1739,13 @@ struct SayInAirPodsField: View {
     /// "Spela om en timme": the text becomes the band's clip, and the band waits for its time. It is shown where
     /// the choices stood, with its countdown and Avbryt. When the band cannot wait (`band.problem` says why), the
     /// text stays in the field.
-    private func playLater(on band: SayBandModel) {
+    private func playLater(on band: SayBandModel, after delay: TimeInterval = 3_600) {
         guard let clip = band.addText(text, sound: sound) else { return }
         isStarting = true
         refused = nil
         let minutes = howLong.repeatMinutes
         Task {
-            let waits = await band.playLater(repeatMinutes: minutes)
+            let waits = await band.playLater(after: delay, repeatMinutes: minutes)
             isStarting = false
             if waits {
                 text = ""
