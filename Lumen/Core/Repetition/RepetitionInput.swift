@@ -37,6 +37,8 @@ enum RemoteCommand: String, Equatable, Sendable {
 @MainActor
 final class AirPodsRepetitionInput: RepetitionInput {
     var onEvent: (@MainActor (RepetitionEvent) -> Void)?
+    /// A172: when set, the command itself goes here instead of as an event (a text tells Play from Pause).
+    var onCommand: (@MainActor (RemoteCommand) -> Void)?
     private let hub: RemoteCommandHub
 
     init(hub: RemoteCommandHub) {
@@ -46,6 +48,7 @@ final class AirPodsRepetitionInput: RepetitionInput {
     func begin() {
         hub.takeOver { [weak self] command in
             Log.repetition.info("Remote command \(command.rawValue, privacy: .public) → \(command.repetitionEvent.rawValue, privacy: .public)")
+            if let onCommand = self?.onCommand { onCommand(command); return }
             self?.onEvent?(command.repetitionEvent)
         }
     }

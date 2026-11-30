@@ -84,7 +84,7 @@ export function replyHint(endpoint: string, body: unknown): string {
   }
   // O102 P11: the system prompt's own "Return ONLY …" decides (compress returns plain text, the rest JSON)
   const sys = String(JSON.stringify(b?.system ?? ""));
-  if (/Return ONLY the shortened text/i.test(sys)) return "Plain text: only the shortened text, as the system prompt says.";
+  if (/Return ONLY the (?:shortened|written|summary) text/i.test(sys)) return "Plain text only, as the system prompt says."; // K126: write and summarize too
   return /Return ONLY (?:a |one )?JSON|Return ONLY a JSON object|JSON object/i.test(sys)
     ? "A JSON object, exactly as the system prompt's Return line says."
     : "As the system prompt's Return line says.";
