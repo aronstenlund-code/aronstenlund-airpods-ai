@@ -258,6 +258,14 @@ enum NoteText {
     static func place(_ part: Int, of count: Int) -> String { String(localized: "Stycke \(part) av \(count)") }
     static var compressPart: String { String(localized: "Komprimera stycket") }
     static var deletePart: String { String(localized: "Ta bort stycket") }
+    // A172 (Ke98 §3, §5, §7): what the player can do with the parts
+    static var repeatPart: String { String(localized: "Upprepa stycket") }
+    static var stopRepeat: String { String(localized: "Sluta upprepa") }
+    static var repeats: String { String(localized: "Upprepas") }
+    /// Said under the card the first time a text of several parts plays.
+    static var taps: String { String(localized: "Tryck 2 gånger för nästa stycke, 3 för förra.") }
+    /// 1-based: "Fortsätt vid stycke 3".
+    static func continueAt(_ part: Int) -> String { String(localized: "Fortsätt vid stycke \(part)") }
     static var playFromHere: String { String(localized: "Spelar från det här stycket") }
     /// Where the cost stands, while the voice service is out and the phone's own voice reads (D270; Ke98 §4).
     static var phoneVoice: String { String(localized: "Läses med telefonens röst – gratis") }

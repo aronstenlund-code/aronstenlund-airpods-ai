@@ -216,6 +216,12 @@ import Testing
         #expect(String(format: en("Stycke %lld av %lld"), 2, 6) == "Part 2 of 6")
         #expect(en("Skriv, klistra in eller fota dina anteckningar") == "Type, paste or snap your notes")
         #expect(NoteText.uncertainHint == "Prickade rader var svåra att läsa.") // Kelly: the dots mark lines
+        // A172 (Ke98 §8): the words of what the player does with the parts
+        #expect(NoteText.repeatPart == "Upprepa stycket" && en("Upprepa stycket") == "Repeat this part")
+        #expect(NoteText.taps == "Tryck 2 gånger för nästa stycke, 3 för förra.")
+        #expect(en("Tryck 2 gånger för nästa stycke, 3 för förra.") == "Press twice for the next part, three times for the previous one.")
+        #expect(NoteText.continueAt(3) == "Fortsätt vid stycke 3")
+        #expect(String(format: en("Fortsätt vid stycke %lld"), 3) == "Continue at part 3")
         #expect(en("Prickade rader var svåra att läsa.") == "Dotted lines were hard to read.")
     }
 

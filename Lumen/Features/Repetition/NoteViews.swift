@@ -275,6 +275,10 @@ struct NotePartsList: View {
     let onPlay: (NotePart) -> Void
     var onCompress: (NotePart) -> Void = { _ in }
     var onDelete: (NotePart) -> Void = { _ in }
+    /// A172 (Ke98 §3): the part that is read again and again, and the choice that turns it on and off. Nil while the
+    /// text does not play: there is nothing to repeat then.
+    var repeating: Int?
+    var onRepeat: ((NotePart) -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -321,6 +325,12 @@ struct NotePartsList: View {
                     .monospacedDigit()
                     .lineLimit(1)
                     .fixedSize()
+                if repeating == part.id {
+                    Image(systemName: "repeat")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tint)
+                        .accessibilityHidden(true)
+                }
                 Image(systemName: isCurrent ? "waveform" : "chevron.right")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(isCurrent ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(.tertiaryLabel)))
@@ -332,11 +342,15 @@ struct NotePartsList: View {
         }
         .buttonStyle(.pressFeedback)
         .disabled(isBusy)
-        .accessibilityLabel(Text(verbatim: "\(NoteText.place(part.id + 1, of: parts.count)). \(part.title). \(about)"))
+        .accessibilityLabel(Text(verbatim: "\(NoteText.place(part.id + 1, of: parts.count)). \(part.title). \(about)"
+                                 + (repeating == part.id ? ". \(NoteText.repeats)" : "")))
         .accessibilityHint(NoteText.playFromHere)
         .accessibilityAddTraits(isCurrent ? .isSelected : [])
         .accessibilityIdentifier("notes.part")
         .contextMenu {
+            if let onRepeat {
+                Button(repeating == part.id ? NoteText.stopRepeat : NoteText.repeatPart, systemImage: "repeat") { onRepeat(part) }
+            }
             if canCompress, SayCompression.offers(part.text) {
                 Button(NoteText.compressPart, systemImage: "arrow.down.right.and.arrow.up.left") { onCompress(part) }
             }

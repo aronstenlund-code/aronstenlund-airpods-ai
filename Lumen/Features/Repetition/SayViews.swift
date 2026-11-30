@@ -284,6 +284,8 @@ struct SayInAirPodsField: View {
     private var howLong: SayHowLong { SayHowLong.chosen(stored: storedHowLong, for: .write) }
     /// A173 (Ke99 §7): voice, style, speed, Komprimera, the other ways to add text and the parts are one step in.
     @State private var showsMore = false
+    /// A172 (Ke98 §5): the line about the AirPods' presses is said the first time a text of several parts plays.
+    @AppStorage("say.seenTaps") private var seenTaps = false
     /// A173 (K126): "Skriv åt mig" asks what the text should be about; "Sammanfatta" works on the text in the field.
     @State private var askingTopic = false
     @State private var isSummarizing = false
@@ -507,6 +509,7 @@ struct SayInAirPodsField: View {
             setStage()
             // What was counted while it played shows in the capsule when it has stopped.
             if !plays { Task { await model.refreshQuota() } }
+            if !plays, noteParts.count > 1 { seenTaps = true } // A172: the line has been there for one text
             // A text that has played and stopped leaves no press waiting: Spela can be pressed again, whatever became
             // of the answer that press waited for.
             if !plays, isStarting {
@@ -525,7 +528,18 @@ struct SayInAirPodsField: View {
     /// A171 (Ke98 §3): a text of several parts shows them under the card, in the place of Senaste.
     @ViewBuilder
     private var underCard: some View {
-        if showsMore, noteParts.count > 1 { // A173 (Ke99 §7): the parts are one step in
+        // A173 (Ke99 §7): the parts are one step in. While the text plays they are shown: where it is, and a tap
+        // goes to another part.
+        if showsMore || currentPart != nil, noteParts.count > 1 {
+            if currentPart != nil, !seenTaps { // A172 (Ke98 §5): the first time, what the AirPods do here
+                Text(verbatim: NoteText.taps)
+                    .font(.footnote)
+                    .foregroundStyle(LumenColor.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 4)
+                    .accessibilityIdentifier("say.taps")
+                    .transition(SayMotion.appear)
+            }
             partsList.transition(SayMotion.appear)
         } else if playing == nil, !SayStart.canClose(offered: offered) { // with the three choices Senaste stands under them
             recents.transition(SayMotion.appear)
@@ -593,9 +607,16 @@ struct SayInAirPodsField: View {
     private var partsList: some View {
         NotePartsList(parts: noteParts, tempo: inPace ? 0.85 : tempo, current: currentPart,
                       canCompress: model.compressor != nil, isBusy: isCompressing || isStarting,
-                      onPlay: { part in play(fromLine: part.lines.lowerBound) },
+                      onPlay: { part in
+                          // A172: while this text plays a tap goes to the part in what plays; else Spela from it.
+                          if currentPart != nil { model.session.read(fromSection: part.id) } else { play(fromLine: part.lines.lowerBound) }
+                      },
                       onCompress: { part in if let compressor = model.compressor { compress(part, with: compressor) } },
-                      onDelete: { part in deletePart(part) })
+                      onDelete: { part in deletePart(part) },
+                      repeating: currentPart == nil ? nil : playing?.reader.repeatingSection,
+                      onRepeat: currentPart == nil ? nil : { part in
+                          model.session.setRepeat(section: playing?.reader.repeatingSection == part.id ? nil : part.id)
+                      })
     }
 
     private func deletePart(_ part: NotePart) {
@@ -766,6 +787,24 @@ struct SayInAirPodsField: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     Text("Senaste").font(.footnote).foregroundStyle(LumenColor.secondaryText)
+                    // A172 (Ke98 §7): the text listened to last goes on from the part it was left in.
+                    if let resumable = model.lastResumable {
+                        Button {
+                            putBack(resumable.drill)
+                            hasPlayed = true
+                            Task { await model.sayOn(resumable.drill, repeatMinutes: howLong.repeatMinutes, inPace: inPace) }
+                        } label: {
+                            Label(NoteText.continueAt(resumable.point.section + 1), systemImage: "play.fill")
+                                .font(.footnote.weight(.semibold))
+                                .lineLimit(1)
+                        }
+                        .buttonStyle(.bordered) // D215.1: toned, the one filled button on Start is Spela
+                        .buttonBorderShape(.capsule)
+                        .tint(.accentColor)
+                        .accessibilityLabel(Text(verbatim: "\(NoteText.continueAt(resumable.point.section + 1)). \(SayText.capsule(resumable.drill.saidText))"))
+                        .accessibilityIdentifier("say.continue")
+                        .disabled(isStarting)
+                    }
                     ForEach(said) { drill in
                         Button {
                             // A168 (Deangelo 2026-11-27): one tap plays it again. Its sound is on the phone already,
