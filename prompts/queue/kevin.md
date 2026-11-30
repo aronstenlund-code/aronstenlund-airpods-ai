@@ -539,3 +539,10 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
   - **(5) Kontrollens prompt är skriven för tal.** Lägg till en rad om inklistrad eller fotograferad text och om informationstexter.
 
   → `reports/qa/2026-11-30-2307-oscar-omtest-k127-kris.md`
+
+- [ ] **Frågor till Deangelo (Kevin moln 2026-12-01 01:00, Oscars K127-omtest rad 534; jag tar nästa punkt under tiden)**
+  - **(1) Misslyckad kriskontroll i write/summarize:** i /answer ger en misslyckad kontroll stödsvaret (fail safe, K21). I /exam blir det falsklarm när krediterna är slut ("mitt mobilbatteri dör hela tiden" → stödlinjerna). Förslag A: som /answer (nu). Förslag B (Oscars): en misslyckad kontroll ger samma 503 `provider_*` som skrivandet annars hade gett – stödsvaret bara vid stark träff eller "ja". Jag föreslår B för /exam (texten skulle ändå inte kunna skrivas), A kvar i /answer. Säg A eller B.
+  - **(2) Krissvaret på engelska** (engelsk app; samma sak i /answer). Utkast att godkänna (svenska nummer, samma innehåll som de svenska):
+    - SELF: "What you're saying sounds really heavy, and it's good that you're saying it. You don't have to be alone with this. If you're in danger right now, call one one two. Otherwise you can call Självmordslinjen on nine oh one oh one, or talk to an adult you trust, for example the school counsellor. If you're under eighteen, you can call Bris on one one six one one one, any time of day or night."
+    - OTHER: "What this person is saying is serious, so take it seriously. Calmly ask how they are and listen, without judging. If anyone is in danger right now, call one one two. Självmordslinjen is on nine oh one oh one, and anyone under eighteen can call Bris on one one six one one one."
+    När du (eller Aron) säger ja byggs det med test (`x-earmind-lang: en` / `language: en`), utan riktiga modellanrop.
