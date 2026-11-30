@@ -157,6 +157,7 @@ final class SayBandModel {
         guard isRecording, let url = pendingURL else { return nil }
         isRecording = false
         pendingURL = nil
+        defer { retakeWait() }
         guard let seconds = recorder.stop(), seconds >= OwnDeckModel.shortestRecording,
               FileManager.default.fileExists(atPath: url.path) else {
             try? FileManager.default.removeItem(at: url)
@@ -174,6 +175,7 @@ final class SayBandModel {
         recorder.cancel()
         if let pendingURL { try? FileManager.default.removeItem(at: pendingURL) }
         pendingURL = nil
+        retakeWait()
     }
 
     // MARK: Bifoga en video (Ke99 §2c)
@@ -233,15 +235,24 @@ final class SayBandModel {
             guard let self, self.previewing == id else { return }
             self.previewPlayer = nil
             self.previewing = nil
+            self.retakeWait()
         }
         previewPlayer = player
         player.play(until: nil)
     }
 
     func stopPreview() {
+        let wasListening = previewing != nil
         previewPlayer?.stop()
         previewPlayer = nil
         previewing = nil
+        if wasListening { retakeWait() }
+    }
+
+    /// A recording or a listen took the sound from a wait ("Om en timme"): the wait is taken up again after it.
+    private func retakeWait() {
+        guard store.later != nil else { return }
+        Task { await cameBack() }
     }
 
     // MARK: Spela (Ke99 §4–§6)

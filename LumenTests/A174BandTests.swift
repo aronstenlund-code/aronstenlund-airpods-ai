@@ -553,6 +553,18 @@ enum A174 {
         #expect(again.waits.count == 1 && again.waitResumes == 1, "a wait that is there only goes on")
     }
 
+    @Test func aRecordingDuringTheWaitGivesTheWaitBackAfterwards() async throws {
+        let rig = try A174.Rig()
+        rig.band.addText("Ett")
+        await rig.band.playLater(repeatMinutes: nil)
+        await rig.band.startRecording() // takes the sound: the player ends what it does, the wait too
+        #expect(rig.ended == 1)
+        rig.waitOver = nil // as the player does when it is stopped
+        rig.band.stopRecording()
+        for _ in 0..<50 { await Task.yield() }
+        #expect(rig.waits.count == 2 && rig.waits[1].until == rig.waits[0].until, "the same time is waited for again")
+    }
+
     @Test func openedJustAfterTheTimeItBeginsAndLongAfterItDoesNot() async throws {
         let rig = try A174.Rig()
         rig.band.addText("Ett")
