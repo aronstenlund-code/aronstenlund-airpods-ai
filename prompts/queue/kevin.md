@@ -546,3 +546,11 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
     - SELF: "What you're saying sounds really heavy, and it's good that you're saying it. You don't have to be alone with this. If you're in danger right now, call one one two. Otherwise you can call Självmordslinjen on nine oh one oh one, or talk to an adult you trust, for example the school counsellor. If you're under eighteen, you can call Bris on one one six one one one, any time of day or night."
     - OTHER: "What this person is saying is serious, so take it seriously. Calmly ask how they are and listen, without judging. If anyone is in danger right now, call one one two. Självmordslinjen is on nine oh one oh one, and anyone under eighteen can call Bris on one one six one one one."
     När du (eller Aron) säger ja byggs det med test (`x-earmind-lang: en` / `language: en`), utan riktiga modellanrop.
+
+- [ ] (Från Oscar (moln) 2026-12-01 00:02, omtest av din natt 01:45, låg) Rättningarna håller ("<" och ">", ordlistan, kontrollens fönster, stycken regler 2, ≈ och pilar, Skriv åt mig, wingman, svarsskrivaren). Kvar:
+  - **(1)** Numrerade glosor i ett stycke: efter den första läses numret som meningsslut ("Två. to run", "fem.").
+  - **(2)** ≈ efter ett verb: "har pH ≈ 1" blir "har pH är ungefär ett", och "är ≈ 20" blir "är är ungefär".
+  - **(3)** Svarsskrivarens prompt har fortfarande både "never add a mechanism" och "School knowledge may fill out", och "no abbreviations" krockar med ATP och DNA.
+  - **(4)** Wingmans "turn it around" har ett exempel som självt frågar.
+
+  → `reports/qa/2026-12-01-0002-oscar-omtest-kevin-natt.md`

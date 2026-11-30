@@ -1,6 +1,6 @@
 {
  "id": "adhoc",
- "status": "needs_reply",
+ "status": "done",
  "prompts": [
   {
    "stem": "adhoc.t1.c1",
@@ -43,7 +43,29 @@
    "reply_hint": "Plain text only, as the system prompt says."
   }
  ],
- "turns": [],
- "blocked": [],
- "needs": "adhoc.t1.c1"
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-write",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 404,
+     "output_tokens": 340,
+     "total_ms": 169,
+     "est_cost_usd": 0.00021040000000000002,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "Det var en gång en liten katt som hette Smulan. Smulan bodde i ett gult hus vid skogen, och hon älskade att leka hela dagen. Hon jagade löv i trädgården, hon hoppade efter fjärilar och hon rullade runt i det varma gräset. Men nu hade solen gått ner, och himlen hade blivit mörkblå. Det var dags att sova. Smulan gäspade en stor kattgäspning. Först drack hon lite mjölk ur sin skål. Sedan tvättade hon sina små tassar, en i taget, och slickade sin mjuka päls tills den var alldeles blank. Hon gick in i vardagsrummet där hennes korg stod, med en mjuk filt i. Smulan trampade runt, runt, runt på filten, tills den kändes precis lagom. Sedan lade hon sig ner och rullade ihop sig som en liten boll, med svansen över nosen. Genom fönstret tittade månen in, stor och rund och snäll. Ute i skogen sa en uggla hoho, alldeles tyst. Smulan blundade med ena ögat, och sedan med det andra. Hon började spinna, mjukt och lugnt, som en liten motor som gick långsammare och långsammare. Hon tänkte på fjärilarna och på det varma gräset, och på att det skulle bli en ny dag att leka i imorgon. Andas lugnt, som Smulan. In, och ut. Nu sover den lilla katten. Och nu är det din tur att sova också. God natt."
+   }
+  }
+ ],
+ "blocked": []
 }

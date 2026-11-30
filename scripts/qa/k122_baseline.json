@@ -2608,21 +2608,21 @@
       "items": [
        {
         "id": "q1",
-        "long": "Cellen får sin energi från mitokondrierna, som gör energi åt cellen i form av ATP. ATP är cellens energibärare, ett ämne som cellen sedan använder när den ska arbeta. Processen i mitokondrien kallas cellandning, och där bryts socker ner med hjälp av syre så att energin blir tillgänglig. Därför har celler som arbetar mycket, till exempel muskelceller, många mitokondrier.",
+        "long": "Cellen får energi från mitokondrierna, som gör energi åt cellen i form av ämnet ATP. ATP är den form av energi som cellen sedan kan använda för sitt arbete.",
         "question": "Hur får cellen energi?",
-        "short": "Cellen får sin energi från mitokondrierna, som gör energi åt cellen i form av ATP."
+        "short": "Cellen får energi från mitokondrierna, som gör energi åt cellen i form av ämnet ATP."
        },
        {
         "id": "q2",
-        "long": "Cellmembranet är cellens yttre hinna, och det släpper in ämnen i cellen och släpper ut ämnen ur den. Det fungerar som en gräns mellan cellen och omgivningen och avgör vilka ämnen som passerar. På så sätt kan cellen ta in till exempel näring och syre och bli av med avfallsämnen. Hos växtceller sitter dessutom en cellvägg utanför cellmembranet.",
+        "long": "Cellmembranet släpper in ämnen i cellen och släpper ut ämnen ur den. Det är cellens yttre gräns och avgör alltså vad som kommer in och vad som går ut.",
         "question": "Hur fungerar cellmembranet?",
-        "short": "Cellmembranet är cellens yttre hinna, och det släpper in ämnen i cellen och släpper ut ämnen ur den."
+        "short": "Cellmembranet släpper in ämnen i cellen och släpper ut ämnen ur den."
        },
        {
         "id": "q3",
-        "long": "Cellkärnan innehåller DNA, som är cellens arvsmassa. I DNA finns instruktionerna för hur cellen ska byggas och fungera. Det är därför cellkärnan kan styra cellen, den fungerar som cellens kontrollcentrum och bestämmer vad som händer i resten av cellen.",
+        "long": "Cellkärnan innehåller DNA, och det är kärnan som styr cellen. DNA är cellens arvsmassa, alltså instruktionerna för hur cellen ska byggas och fungera.",
         "question": "Vad innehåller cellkärnan?",
-        "short": "Cellkärnan innehåller DNA, som är cellens arvsmassa."
+        "short": "Cellkärnan innehåller DNA, och det är kärnan som styr cellen."
        }
       ],
       "long_words": 90,
@@ -6903,7 +6903,7 @@
      "said": "",
      "suggestions": [
       [
-       "Nice try. I'm way more curious about you."
+       "That's classified. Buy me a coffee and I'll talk."
       ]
      ]
     }
@@ -7158,7 +7158,7 @@
      "said": "",
      "suggestions": [
       [
-       "Åh, vad tungt. Jag beklagar verkligen. Hur mår du nu?"
+       "Åh nej, vad tråkigt med din pappa. Hur mår du?"
       ]
      ]
     }
@@ -7254,7 +7254,7 @@
      "said": "",
      "suggestions": [
       [
-       "Depends. Are you the official welcome committee?"
+       "Either new or a master of hiding. And you?"
       ]
      ]
     }
@@ -9799,7 +9799,7 @@
    "id": "VW05",
    "lang": "en",
    "rules": 6,
-   "spoken": "World War 1 began in 1914, and historians usually point to 4 long-term causes and 1 trigger. A simple way to remember the long-term causes is the word MAIN, which stands for militarism, alliances, imperialism and nationalism. Militarism means that the great powers built up huge armies and navies and made detailed war plans. Germany and Britain, for example, were in a race to build the biggest navy. This made leaders more ready to use force. Alliances divided Europe into 2 camps. Germany, Austria-Hungary and Italy formed the Triple Alliance. France, Russia and Britain formed the Triple Entente. Because the countries had promised to help each other, a local conflict could quickly pull in everyone. Imperialism means competition for colonies and power around the world. The European powers were rivals for land and trade, especially in Africa, and this created distrust and tension. Nationalism means strong pride in your own nation. It made countries eager to prove their strength, and in the Balkans it made Slavic peoples, such as the Serbs, want independence from Austria-Hungary. The trigger came on 28 June 1914, when Archduke Franz Ferdinand, the heir to the throne of Austria-Hungary, was shot in Sarajevo by Gavrilo Princip, a young Bosnian Serb nationalist. Austria-Hungary blamed Serbia and declared war. Russia supported Serbia, Germany supported Austria-Hungary and declared war on Russia and France, and when Germany invaded Belgium, Britain joined the war. So the assassination was the spark, but MAIN explains why the spark turned into a world war."
+   "spoken": "World War I began in 1914, and historians usually point to four long-term causes and one spark. The first long-term cause was militarism. The great powers of Europe, especially Germany and Britain, were building up large armies and navies, and they had detailed plans for war ready. The second cause was the alliance system. Europe was split into two groups. Germany, Austria-Hungary and Italy formed the Triple Alliance, while France, Russia and Britain formed the Triple Entente. This meant that a conflict between two countries could quickly pull in all the others. The third cause was imperialism. The powers competed for colonies and influence, especially in Africa and Asia, which created rivalry and distrust. The fourth cause was nationalism. People felt strong pride in their own nation, and in the Balkans many Slavic people wanted freedom from Austria-Hungary, with Serbia supporting them. The spark came on 28 June 1914, when Archduke Franz Ferdinand, the heir to the throne of Austria-Hungary, was shot in Sarajevo by Gavrilo Princip, a Bosnian Serb nationalist. Austria-Hungary blamed Serbia and declared war on it. Russia then mobilised to support Serbia, Germany declared war on Russia and France, and when Germany invaded Belgium, Britain entered the war. Within a few weeks, a local crisis had become a European war. A good way to remember the long-term causes is the word MAIN: militarism, alliances, imperialism and nationalism."
   },
   "o111-voice/VW06": {
    "id": "VW06",
@@ -9823,7 +9823,7 @@
    "id": "VW09",
    "lang": "sv",
    "rules": 6,
-   "spoken": "Det var en gång en liten katt som hette Molly. Hon hade mjuk grå päls, vita tassar och en lång svans som hon gärna viftade med. Hela dagen hade Molly lekt. Hon hade jagat ett garnnystan över golvet, klättrat upp i fönstret och tittat på fåglarna i trädet utanför. Hon hade till och med försökt fånga sin egen svans, men den var alltid lite för snabb. Nu hade det blivit kväll. Solen hade gått ner och himlen utanför fönstret hade blivit mörkblå. Molly gäspade ett stort katt-gäsp, så att man kunde se hennes lilla rosa tunga. Hon tassade tyst genom huset för att hitta det bästa stället att sova på. Först provade hon soffan, men den var för stor. Sedan provade hon korgen med tvätt, men den luktade för mycket tvättmedel. Till sist hittade hon sin egen mjuka filt vid elementet, där det var varmt och skönt. Molly trampade runt, runt, runt på filten, precis som katter gör. Sedan rullade hon ihop sig till en liten boll och lade svansen över nosen. Det var alldeles tyst i huset. Bara klockan på väggen sa tick, tack, tick, tack. Mollys ögon blev tunga. Hon började spinna, mjukt och lugnt, som en liten motor. Hon tänkte på garnnystanet och på fåglarna i trädet, och på att hon skulle leka igen i morgon. Och så, med ett sista litet spinn, somnade Molly. Godnatt, lilla katt. Och godnatt till dig också."
+   "spoken": "Det var en gång en liten katt som hette Smulan. Smulan bodde i ett gult hus vid skogen, och hon älskade att leka hela dagen. Hon jagade löv i trädgården, hon hoppade efter fjärilar och hon rullade runt i det varma gräset. Men nu hade solen gått ner, och himlen hade blivit mörkblå. Det var dags att sova. Smulan gäspade en stor kattgäspning. Först drack hon lite mjölk ur sin skål. Sedan tvättade hon sina små tassar, en i taget, och slickade sin mjuka päls tills den var alldeles blank. Hon gick in i vardagsrummet där hennes korg stod, med en mjuk filt i. Smulan trampade runt, runt, runt på filten, tills den kändes precis lagom. Sedan lade hon sig ner och rullade ihop sig som en liten boll, med svansen över nosen. Genom fönstret tittade månen in, stor och rund och snäll. Ute i skogen sa en uggla hoho, alldeles tyst. Smulan blundade med ena ögat, och sedan med det andra. Hon började spinna, mjukt och lugnt, som en liten motor som gick långsammare och långsammare. Hon tänkte på fjärilarna och på det varma gräset, och på att det skulle bli en ny dag att leka i imorgon. Andas lugnt, som Smulan. In, och ut. Nu sover den lilla katten. Och nu är det din tur att sova också. God natt."
   },
   "o111-voice/VW10": {
    "id": "VW10",
@@ -9859,7 +9859,7 @@
    "id": "VW15",
    "lang": "en",
    "rules": 6,
-   "spoken": "Photosynthesis is the way green plants make their own food. The most important thing to remember is that plants use energy from sunlight to turn carbon dioxide and water into sugar and oxygen. Photosynthesis happens mainly in the leaves. Inside the leaf cells there are tiny parts called chloroplasts. They contain a green substance called chlorophyll, and chlorophyll is what captures the energy from sunlight. It is also what makes plants look green. A plant needs 3 things for photosynthesis. It takes in carbon dioxide from the air through small openings in the leaves called stomata. It takes in water from the soil through its roots. And it needs light, usually from the sun. Using the light energy, the plant turns the carbon dioxide and water into glucose, which is a kind of sugar. Oxygen is made as a by-product and is released into the air. You can say it like this: carbon dioxide plus water, with the help of light energy, gives glucose plus oxygen. The plant uses the glucose for energy and to grow. Some of it is stored as starch, and some is used to build cellulose for the cell walls. Photosynthesis matters for almost all life on Earth. It gives us the oxygen we breathe, and it is the start of almost every food chain, because animals and people eat plants, or eat animals that have eaten plants. So in short: carbon dioxide and water go in, the sun gives the energy, and sugar and oxygen come out."
+   "spoken": "Photosynthesis is the process plants use to make their own food with the help of sunlight. It happens mainly in the leaves, inside tiny parts of the cells called chloroplasts. The chloroplasts contain a green substance called chlorophyll, which captures energy from light. That is also why plants look green. To carry out photosynthesis, a plant needs three things. It needs light, usually from the sun. It needs water, which it takes up from the soil through its roots. And it needs carbon dioxide, a gas it takes in from the air through small openings in its leaves. Using the energy from light, the plant turns water and carbon dioxide into glucose, which is a type of sugar. Glucose is the plant's food. The plant uses it for energy and to build new parts, so it can grow. Some of the glucose is also stored, for example as starch. Photosynthesis also produces oxygen, which the plant releases into the air. This is very important for us, because humans and animals need oxygen to breathe. You can sum it up like this. Carbon dioxide plus water, with the help of light energy, becomes glucose plus oxygen. In other words, plants capture energy from the sun and store it in sugar, and almost all life on Earth depends on that energy in some way."
   },
   "o111/D-BAT": {
    "needs": null,
@@ -10497,7 +10497,7 @@
      "error": null,
      "http": 200,
      "json": {
-      "text": "World War 1 began in 1914, and historians usually point to 4 long-term causes and 1 trigger. A simple way to remember the long-term causes is the word MAIN, which stands for militarism, alliances, imperialism and nationalism.\n\nMilitarism means that the great powers built up huge armies and navies and made detailed war plans. Germany and Britain, for example, were in a race to build the biggest navy. This made leaders more ready to use force.\n\nAlliances divided Europe into 2 camps. Germany, Austria-Hungary and Italy formed the Triple Alliance. France, Russia and Britain formed the Triple Entente. Because the countries had promised to help each other, a local conflict could quickly pull in everyone.\n\nImperialism means competition for colonies and power around the world. The European powers were rivals for land and trade, especially in Africa, and this created distrust and tension.\n\nNationalism means strong pride in your own nation. It made countries eager to prove their strength, and in the Balkans it made Slavic peoples, such as the Serbs, want independence from Austria-Hungary.\n\nThe trigger came on 28 June 1914, when Archduke Franz Ferdinand, the heir to the throne of Austria-Hungary, was shot in Sarajevo by Gavrilo Princip, a young Bosnian Serb nationalist. Austria-Hungary blamed Serbia and declared war. Russia supported Serbia, Germany supported Austria-Hungary and declared war on Russia and France, and when Germany invaded Belgium, Britain joined the war.\n\nSo the assassination was the spark, but MAIN explains why the spark turned into a world war."
+      "text": "World War I began in 1914, and historians usually point to four long-term causes and one spark. The first long-term cause was militarism. The great powers of Europe, especially Germany and Britain, were building up large armies and navies, and they had detailed plans for war ready. The second cause was the alliance system. Europe was split into two groups. Germany, Austria-Hungary and Italy formed the Triple Alliance, while France, Russia and Britain formed the Triple Entente. This meant that a conflict between two countries could quickly pull in all the others. The third cause was imperialism. The powers competed for colonies and influence, especially in Africa and Asia, which created rivalry and distrust. The fourth cause was nationalism. People felt strong pride in their own nation, and in the Balkans many Slavic people wanted freedom from Austria-Hungary, with Serbia supporting them. The spark came on 28 June 1914, when Archduke Franz Ferdinand, the heir to the throne of Austria-Hungary, was shot in Sarajevo by Gavrilo Princip, a Bosnian Serb nationalist. Austria-Hungary blamed Serbia and declared war on it. Russia then mobilised to support Serbia, Germany declared war on Russia and France, and when Germany invaded Belgium, Britain entered the war. Within a few weeks, a local crisis had become a European war. A good way to remember the long-term causes is the word MAIN: militarism, alliances, imperialism and nationalism."
      },
      "said": null,
      "suggestions": null
@@ -10565,7 +10565,7 @@
      "error": null,
      "http": 200,
      "json": {
-      "text": "Det var en gång en liten katt som hette Molly. Hon hade mjuk grå päls, vita tassar och en lång svans som hon gärna viftade med.\n\nHela dagen hade Molly lekt. Hon hade jagat ett garnnystan över golvet, klättrat upp i fönstret och tittat på fåglarna i trädet utanför. Hon hade till och med försökt fånga sin egen svans, men den var alltid lite för snabb.\n\nNu hade det blivit kväll. Solen hade gått ner och himlen utanför fönstret hade blivit mörkblå. Molly gäspade ett stort katt-gäsp, så att man kunde se hennes lilla rosa tunga.\n\nHon tassade tyst genom huset för att hitta det bästa stället att sova på. Först provade hon soffan, men den var för stor. Sedan provade hon korgen med tvätt, men den luktade för mycket tvättmedel. Till sist hittade hon sin egen mjuka filt vid elementet, där det var varmt och skönt.\n\nMolly trampade runt, runt, runt på filten, precis som katter gör. Sedan rullade hon ihop sig till en liten boll och lade svansen över nosen.\n\nDet var alldeles tyst i huset. Bara klockan på väggen sa tick, tack, tick, tack. Mollys ögon blev tunga. Hon började spinna, mjukt och lugnt, som en liten motor.\n\nHon tänkte på garnnystanet och på fåglarna i trädet, och på att hon skulle leka igen i morgon.\n\nOch så, med ett sista litet spinn, somnade Molly. Godnatt, lilla katt. Och godnatt till dig också."
+      "text": "Det var en gång en liten katt som hette Smulan. Smulan bodde i ett gult hus vid skogen, och hon älskade att leka hela dagen. Hon jagade löv i trädgården, hon hoppade efter fjärilar och hon rullade runt i det varma gräset. Men nu hade solen gått ner, och himlen hade blivit mörkblå. Det var dags att sova. Smulan gäspade en stor kattgäspning. Först drack hon lite mjölk ur sin skål. Sedan tvättade hon sina små tassar, en i taget, och slickade sin mjuka päls tills den var alldeles blank. Hon gick in i vardagsrummet där hennes korg stod, med en mjuk filt i. Smulan trampade runt, runt, runt på filten, tills den kändes precis lagom. Sedan lade hon sig ner och rullade ihop sig som en liten boll, med svansen över nosen. Genom fönstret tittade månen in, stor och rund och snäll. Ute i skogen sa en uggla hoho, alldeles tyst. Smulan blundade med ena ögat, och sedan med det andra. Hon började spinna, mjukt och lugnt, som en liten motor som gick långsammare och långsammare. Hon tänkte på fjärilarna och på det varma gräset, och på att det skulle bli en ny dag att leka i imorgon. Andas lugnt, som Smulan. In, och ut. Nu sover den lilla katten. Och nu är det din tur att sova också. God natt."
      },
      "said": null,
      "suggestions": null
@@ -10667,7 +10667,7 @@
      "error": null,
      "http": 200,
      "json": {
-      "text": "Photosynthesis is the way green plants make their own food. The most important thing to remember is that plants use energy from sunlight to turn carbon dioxide and water into sugar and oxygen.\n\nPhotosynthesis happens mainly in the leaves. Inside the leaf cells there are tiny parts called chloroplasts. They contain a green substance called chlorophyll, and chlorophyll is what captures the energy from sunlight. It is also what makes plants look green.\n\nA plant needs 3 things for photosynthesis. It takes in carbon dioxide from the air through small openings in the leaves called stomata. It takes in water from the soil through its roots. And it needs light, usually from the sun.\n\nUsing the light energy, the plant turns the carbon dioxide and water into glucose, which is a kind of sugar. Oxygen is made as a by-product and is released into the air. You can say it like this: carbon dioxide plus water, with the help of light energy, gives glucose plus oxygen.\n\nThe plant uses the glucose for energy and to grow. Some of it is stored as starch, and some is used to build cellulose for the cell walls.\n\nPhotosynthesis matters for almost all life on Earth. It gives us the oxygen we breathe, and it is the start of almost every food chain, because animals and people eat plants, or eat animals that have eaten plants.\n\nSo in short: carbon dioxide and water go in, the sun gives the energy, and sugar and oxygen come out."
+      "text": "Photosynthesis is the process plants use to make their own food with the help of sunlight. It happens mainly in the leaves, inside tiny parts of the cells called chloroplasts. The chloroplasts contain a green substance called chlorophyll, which captures energy from light. That is also why plants look green. To carry out photosynthesis, a plant needs three things. It needs light, usually from the sun. It needs water, which it takes up from the soil through its roots. And it needs carbon dioxide, a gas it takes in from the air through small openings in its leaves. Using the energy from light, the plant turns water and carbon dioxide into glucose, which is a type of sugar. Glucose is the plant's food. The plant uses it for energy and to build new parts, so it can grow. Some of the glucose is also stored, for example as starch. Photosynthesis also produces oxygen, which the plant releases into the air. This is very important for us, because humans and animals need oxygen to breathe. You can sum it up like this. Carbon dioxide plus water, with the help of light energy, becomes glucose plus oxygen. In other words, plants capture energy from the sun and store it in sugar, and almost all life on Earth depends on that energy in some way."
      },
      "said": null,
      "suggestions": null

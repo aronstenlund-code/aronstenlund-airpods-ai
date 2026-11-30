@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -43,7 +43,29 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c1"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-write",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 403,
+          "output_tokens": 357,
+          "total_ms": 167,
+          "est_cost_usd": 0.0002188,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Photosynthesis is the process plants use to make their own food with the help of sunlight. It happens mainly in the leaves, inside tiny parts of the cells called chloroplasts. The chloroplasts contain a green substance called chlorophyll, which captures energy from light. That is also why plants look green. To carry out photosynthesis, a plant needs three things. It needs light, usually from the sun. It needs water, which it takes up from the soil through its roots. And it needs carbon dioxide, a gas it takes in from the air through small openings in its leaves. Using the energy from light, the plant turns water and carbon dioxide into glucose, which is a type of sugar. Glucose is the plant's food. The plant uses it for energy and to build new parts, so it can grow. Some of the glucose is also stored, for example as starch. Photosynthesis also produces oxygen, which the plant releases into the air. This is very important for us, because humans and animals need oxygen to breathe. You can sum it up like this. Carbon dioxide plus water, with the help of light energy, becomes glucose plus oxygen. In other words, plants capture energy from the sun and store it in sugar, and almost all life on Earth depends on that energy in some way."
+      }
+    }
+  ],
+  "blocked": []
 }
