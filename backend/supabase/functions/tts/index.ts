@@ -39,6 +39,15 @@ const ttsCache = storageBase && serviceKey
       }
       return new Uint8Array(await r.arrayBuffer());
     },
+    // K127 (D282): a drill part's own file, read only (the same audio is never saved twice; nothing is deleted)
+    getDrill: async (hash: string) => {
+      const r = await fetch(`${storageBase}/storage/v1/object/drill_audio/${hash.slice(0, 2)}/${hash}.mp3`, { headers: storageHeaders() });
+      if (!r.ok) {
+        await r.body?.cancel();
+        return null;
+      }
+      return new Uint8Array(await r.arrayBuffer());
+    },
     put: async (key: string, bytes: Uint8Array) => {
       const r = await fetch(`${storageBase}/storage/v1/object/drill_audio/${ttsPath(key)}`, {
         method: "POST",
