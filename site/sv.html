@@ -651,6 +651,16 @@
   .launch div { background: #2346c8; color: #fff; border-radius: 16px; padding: 12px 16px; font-weight: 600; text-align: center; }
   .launch small { display: block; font-weight: 400; opacity: .9; margin-top: 2px; }
   .activate { margin-top: 14px; font-size: 1.0625rem; }
+  /* Ke100 (D280/D281): en fråga och tre val, som i appen (sag-enkelt.md). */
+  .saysec .lead { max-width: 44em; }
+  .choices { display: grid; gap: 12px; margin-top: 20px; }
+  .choice { display: flex; gap: 14px; align-items: flex-start; padding: 18px; }
+  .choice svg { flex: none; width: 28px; height: 28px; color: var(--blue); margin-top: 2px; }
+  .choice h3 { font-size: 1.125rem; line-height: 1.3; }
+  .choice p { margin-top: 4px; color: var(--mut); }
+  .saysec .then { margin-top: 18px; color: var(--mut); max-width: 44em; }
+  .saysec .then b { color: var(--ink); }
+  @media (min-width: 720px) { .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
 </head>
 <body data-view="idle">
@@ -669,7 +679,7 @@
       <h1 id="hero-h">Lyssna på dina anteckningar.</h1>
       <!-- Ke67: samma ord som appens Hem (A86). Huvudläget är repetitionsläget, de lyssnande lägena är Beta. -->
       <!-- Ke82: samma ordning som appen på main (D215): Säg i AirPods först, sedan fota boken. -->
-      <p class="pitch">Skriv, klistra in eller fota dina anteckningar. <span data-app></span> läser upp dem i dina AirPods, om och om igen.</p>
+      <p class="pitch">Skriv det, spela in själv eller bifoga en video. <span data-app></span> spelar det i dina AirPods.</p>
       <p class="pitch-sub">Eller fota boken och få provfrågor med svar. Du styr med tryck på AirPods, utan mikrofon.</p>
       <p class="pitch-cta"><a class="pill" href="/beta">Prova betan</a> <a class="pill quiet" href="#kom-igang">Så fungerar det</a></p>
     </div>
@@ -760,12 +770,18 @@
 
 
   <!-- Ke67: samma flöde och knappnamn som appen i dag (A106–A112). Bilder från appens skärmbildsscener. -->
+  <!-- Ke100 (D280/D281): Säg i AirPods som i appen – en fråga och tre val (docs/design/sag-enkelt.md). -->
+  <section class="start saysec wrap" id="say" aria-labelledby="say-h">
+    <h2 id="say-h">Vad vill du höra i örat?</h2>
+    <p class="lead">Du kan spela in här vad du vill säga, eller så kan du bifoga en video, så tar vi ut ljudet och spelar det i dina AirPods.</p>
+    <ul class="choices"><li class="choice paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><div><h3>Skriv eller klistra in</h3><p>Dina anteckningar, eller vad som helst. Eller tryck <b>Skriv åt mig</b> eller <b>Sammanfatta</b>, så skriver EarMind.</p></div></li><li class="choice paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><div><h3>Spela in själv</h3><p>Din egen röst, uppspelad precis som den är. Gratis, och ljudet stannar på din telefon.</p></div></li><li class="choice paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><div><h3>Bifoga en video</h3><p>Vi tar ut ljudet och spelar det i dina AirPods. Videon stannar på din telefon.</p></div></li></ul>
+    <p class="then">Tryck sedan <b>Spela</b>. Det spelas nu, en gång. Vill du ha det senare eller längre? Välj <b>Om en timme</b>, eller <b>I en kvart</b> eller <b>I en timme</b>. <b>+ Lägg till fler</b> gör ett band.</p>
+  </section>
+
   <section class="start wrap" id="kom-igang" aria-labelledby="start-h">
-    <h2 id="start-h">Så fungerar det</h2>
-    <p class="lead">Lyssna på dina anteckningar, eller fota boken och få ett prov. Du lyssnar i dina AirPods.</p>
+    <h2 id="start-h">Eller plugga inför ett prov</h2>
+    <p class="lead">Fota boken, så gör EarMind provfrågor med svar som läses upp i dina AirPods.</p>
     <ol class="steps">
-      <li class="paper"><h3>Lyssna på dina anteckningar</h3><p>Skriv, klistra in eller fota dina anteckningar och tryck <b>Spela i 10 min</b>. Den läses upp om och om igen, upp till en timme. Lång text? Tryck <b>Komprimera</b>, så blir den kortare med samma innehåll.</p><img class="shot" src="img/app-sag.webp" width="300" height="652" loading="lazy" alt="Första skärmen i appen: ett mörkt fält med en text om fotosyntes, raden Hur ska det låta?, kostnaden 120 krediter och knappen Spela i 10 min."></li>
-      <li class="paper"><h3>Hur ska det låta?</h3><p>Skriv till exempel <b>lugnt, som en lärare</b>, så väljer <span data-app></span> en röst som passar. Eller välj själv bland rösterna och lyssna först. Det kostar inget.</p><img class="shot" src="img/app-stil.webp" width="300" height="652" loading="lazy" alt="Säg-kortet med rösten Gustav vald efter stilen Lugnt, som en lärare, och raden Vald efter stilen: Mörk och tydlig, passar en lärare."></li>
       <li class="paper"><h3>Eller fota boken</h3><p>Tryck <b>Nytt prov</b> och fota sidorna. Välj <b>Frågor</b>, eller <b>Läs upp texten</b> om du vill lyssna på materialet.</p><img class="shot" src="img/app-fota.webp" width="300" height="652" loading="lazy" alt="Skärmen Nytt prov i appen: provets namn, valet Frågor eller Läs upp texten, och Fota sidor, Välj bilder, Skriv text, Lägg till dokument och Klistra in länk."></li>
       <li class="paper"><h3>Starta prov</h3><p>Frågorna läses upp i dina AirPods. Tryck en gång för det långa svaret, två gånger för det korta och tre gånger för paus.</p><img class="shot" src="img/app-prov.webp" width="300" height="652" loading="lazy" alt="Provläget i appen: frågan Vad bildas vid fotosyntesen? med svaret, och raden med de tre trycken."></li>
     </ol>

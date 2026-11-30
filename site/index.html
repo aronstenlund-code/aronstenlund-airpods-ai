@@ -654,6 +654,16 @@
   .launch div { background: #2346c8; color: #fff; border-radius: 16px; padding: 12px 16px; font-weight: 600; text-align: center; }
   .launch small { display: block; font-weight: 400; opacity: .9; margin-top: 2px; }
   .activate { margin-top: 14px; font-size: 1.0625rem; }
+  /* Ke100 (D280/D281): en fråga och tre val, som i appen (sag-enkelt.md). */
+  .saysec .lead { max-width: 44em; }
+  .choices { display: grid; gap: 12px; margin-top: 20px; }
+  .choice { display: flex; gap: 14px; align-items: flex-start; padding: 18px; }
+  .choice svg { flex: none; width: 28px; height: 28px; color: var(--blue); margin-top: 2px; }
+  .choice h3 { font-size: 1.125rem; line-height: 1.3; }
+  .choice p { margin-top: 4px; color: var(--mut); }
+  .saysec .then { margin-top: 18px; color: var(--mut); max-width: 44em; }
+  .saysec .then b { color: var(--ink); }
+  @media (min-width: 720px) { .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -666,7 +676,7 @@
   <section class="hero wrap" aria-labelledby="hero-h">
     <div class="intro">
       <h1 id="hero-h">Listen to your notes.</h1>
-      <p class="pitch">Type, paste or snap your notes. EarMind reads them in your AirPods, again and again.</p>
+      <p class="pitch">Type it, record it yourself or attach a video. EarMind plays it in your AirPods.</p>
       <p class="pitch-sub">Or snap your textbook and get quiz questions with answers. You control it by pressing your AirPods, no microphone.</p>
       <p class="pitch-cta"><a class="pill" href="/beta">Try the beta</a></p>
     </div>
@@ -680,12 +690,18 @@
     <figure class="elias-wrap"><img class="elias-still" src="img/elias-seq/001.webp" width="480" height="700" alt="Elias, 17, with a white wireless earbud. AI-generated figure, not a real person."></figure>
   </section>
 
+  <!-- Ke100 (D280/D281): Säg i AirPods som i appen – en fråga och tre val (docs/design/sag-enkelt.md). -->
+  <section class="start saysec wrap" id="say" aria-labelledby="say-h">
+    <h2 id="say-h">What do you want to hear in your ear?</h2>
+    <p class="lead">You can record what you want to say here, or attach a video, and we'll take out the sound and play it in your AirPods.</p>
+    <ul class="choices"><li class="choice paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><div><h3>Type or paste</h3><p>Your notes, or anything else. Or tap <b>Write it for me</b> or <b>Summarize</b>, and EarMind writes it.</p></div></li><li class="choice paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><div><h3>Record it yourself</h3><p>Your own voice, played just as it is. Free, and the sound stays on your phone.</p></div></li><li class="choice paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><div><h3>Attach a video</h3><p>We take out the sound and play it in your AirPods. The video stays on your phone.</p></div></li></ul>
+    <p class="then">Then tap <b>Play</b>. It plays now, once. Want it later or longer? Choose <b>In an hour</b>, or <b>For 15 minutes</b> or <b>For an hour</b>. <b>+ Add more</b> makes a playlist.</p>
+  </section>
+
   <section class="start wrap" id="how" aria-labelledby="start-h">
-    <h2 id="start-h">How it works</h2>
-    <p class="lead">Listen to your notes, or snap your textbook for a quiz. You listen in your AirPods.</p>
+    <h2 id="start-h">Or study for a quiz</h2>
+    <p class="lead">Snap your textbook and EarMind makes quiz questions with answers, read in your AirPods.</p>
     <ol class="steps">
-      <li class="paper"><h3>Listen to your notes</h3><p>Type, paste or snap your notes and tap <b>Play for 10 min</b>. It repeats for up to an hour. Long text? Tap <b>Compress</b> for a shorter one with the same content.</p><img class="shot" src="img/en/app-sag.webp" width="300" height="652" loading="lazy" alt="The first screen: a dark card with a text about photosynthesis, the cost and the Play button."></li>
-      <li class="paper"><h3>How should it sound?</h3><p>Type something like <b>calm, like a teacher</b> and EarMind picks a voice. Or choose one yourself and preview it for free.</p><img class="shot" src="img/en/app-stil.webp" width="300" height="652" loading="lazy" alt="The Say card with a voice chosen for the style."></li>
       <li class="paper"><h3>Or snap your textbook</h3><p>Tap <b>New quiz</b> and add photos, a document, a link or text. Choose <b>Questions</b> or <b>Read aloud</b>.</p><img class="shot" src="img/en/app-fota.webp" width="300" height="652" loading="lazy" alt="The New quiz screen with Questions or Read aloud and the ways to add material."></li>
       <li class="paper"><h3>Start quiz</h3><p>Questions are read in your AirPods. Press once for the long answer, twice for the short one, three times to pause.</p><img class="shot" src="img/en/app-prov.webp" width="300" height="652" loading="lazy" alt="The quiz screen: the question, the answer and the three taps."></li>
     </ol>

@@ -237,6 +237,16 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 
 Punkt 1 och 2 ("The microphone is never used") stämmer fortfarande: Spela in själv är en egen skärm.
 
+**Punkt 11 (D281, bara om "In an hour" finns i bygget och är provat på Arons iPhone):**
+> 11. "In an hour" (Say in AirPods): the user taps Play and chooses In an hour. Playback starts right away as a scheduled
+> session the user started: until the time comes the app plays silence in the same audio session and shows a visible
+> countdown in Now Playing on the Lock Screen ("Starts in 59 min"), with Pause and Stop. When the time comes, the chosen
+> audio plays. A call or another app playing audio pauses it, and the countdown continues afterwards. Nothing is
+> recorded and the microphone is not used.
+
+Kelly: detta är vår motivering till riktlinje 2.5.4 (bakgrundsljud för hörbart innehåll). **Risk:** granskaren kan
+ändå se tyst ljud som otillåtet. Är det nekat: ta bort "In an hour" och skicka in igen; resten påverkas inte.
+
 **Före inskickning (Aron/Deangelo), inte i texten ovan:**
 - **Krediter för granskaren (O101 G1, hög):** 1 500 räcker för Säg men inte för ett prov (3 frågor ≈ 1 926, servern
   säger "not enough for an exam"; ett prov ≈ 6 000). Punkt 4 är därför rättad (Ke90) och lovar inte längre att ett prov

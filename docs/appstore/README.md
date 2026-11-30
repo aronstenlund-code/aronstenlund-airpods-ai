@@ -34,7 +34,7 @@ Bild 4 heter nu "Voices" / "Röster" (Ke91), och priserna i kr kommer från simu
 |---|---|---|---|
 | Name | 30 | EarMind | 7 |
 | Subtitle | 30 | Listen to your notes | 20 |
-| Promotional text | 170 | Type, paste or snap your notes. EarMind reads them in your earbuds, again and again. Or snap your textbook for quiz questions with answers. | 139 |
+| Promotional text | 170 | What do you want to hear in your ear? Type it, record it yourself or attach a video. EarMind plays it in your earbuds. | 118 |
 | Promotional text, launch week only | 170 | Launch week: 65% off everything in EarMind. Ends soon. *(kan bytas utan ny granskning; byt tillbaka när veckan slutar, D259)* | 54 |
 | Keywords | 100 | `notes,study,exam,quiz,flashcards,read aloud,revision,homework,vocabulary,school,audio,learn,record` | 98 |
 | Support URL | – | https://earmind.vercel.app/support (Ke94; svenska lokaliseringen: /sv/support). **Kontaktadress saknas** – Aron väljer en (TILL-ARON #38) | – |
@@ -47,15 +47,16 @@ Bild 4 heter nu "Voices" / "Röster" (Ke91), och priserna i kr kommer från simu
 "AirPods" står inte i namnet, undertiteln eller nyckelorden (D122, Apples varumärkesregler), bara i beskrivningen.
 Ke78-sidorna är på svenska; en engelsk version behövs innan den engelska sidan skickas in (förslag, Arons ja först).
 
-**Description** (2 583 av 4 000 tecken):
+**Description** (2 724 av 4 000 tecken):
 
 > Listen to your notes in your AirPods. Type, paste or snap your notes, and EarMind reads them in your ear, again and again.
 >
-> LISTEN TO YOUR NOTES (SAY IN AIRPODS)
-> • Type or paste your notes, or snap a photo of them, and tap Play. They repeat from 10 minutes up to an hour.
-> • Describe how it should sound, like "calm, like a teacher", and EarMind picks a voice that fits. Or pick one yourself and listen first.
-> • Long text? Tap Compress for a shorter version with the same content. You can edit it before it's read.
-> • Type along reads slowly with pauses, so you have time to write.
+> WHAT DO YOU WANT TO HEAR IN YOUR EAR?
+> • Type or paste it: your notes, or anything else. Or tap Write it for me or Summarize, and EarMind writes it.
+> • Record it yourself: your own voice, played just as it is. Free, and the sound stays on your phone.
+> • Attach a video: we take out the sound and play it in your AirPods. The video stays on your phone.
+> • Tap Play. It plays now, once. Or choose In an hour, For 15 minutes or For an hour, and tap + Add more to make a playlist.
+> • Want a different voice? Describe how it should sound, like "calm, like a teacher", or pick one yourself and listen first.
 > • You always see that it's playing and how much time is left, and you stop whenever you like.
 >
 > SNAP YOUR TEXTBOOK
@@ -98,21 +99,22 @@ Ke78-sidorna är på svenska; en engelsk version behövs innan den engelska sida
 |---|---|---|---|
 | Namn | 30 | EarMind | 7 |
 | Undertitel | 30 | Lyssna på dina anteckningar | 27 |
-| Reklamtext | 170 | Skriv, klistra in eller fota dina anteckningar. EarMind läser upp dem i dina hörlurar, om och om igen. Eller fota boken och få provfrågor med svar. | 147 |
+| Reklamtext | 170 | Vad vill du höra i örat? Skriv det, spela in själv eller bifoga en video. EarMind spelar det i dina hörlurar. | 109 |
 | Reklamtext, bara lanseringsveckan | 170 | Lanseringsvecka: 65 % rabatt på allt i EarMind. Slutar snart. | 61 |
 | Nyckelord | 100 | `anteckningar,plugga,prov,förhör,glosor,uppläsning,läxor,repetition,provfrågor,skola,gymnasiet,röster` | 100 |
 
 URL:er, kategori och åldersgräns som på engelska.
 
-**Beskrivning** (2 568 av 4 000 tecken):
+**Beskrivning** (2 680 av 4 000 tecken):
 
 > Lyssna på dina anteckningar i AirPods. Skriv, klistra in eller fota dina anteckningar, så läser EarMind upp dem i örat, om och om igen.
 >
-> LYSSNA PÅ DINA ANTECKNINGAR (SÄG I AIRPODS)
-> • Skriv eller klistra in dina anteckningar, eller fota dem, och tryck Spela. De läses upp om och om igen, från 10 minuter upp till en timme.
-> • Skriv hur det ska låta, till exempel "lugnt, som en lärare", så väljer EarMind en röst som passar. Eller välj själv och lyssna först.
-> • Lång text? Tryck Komprimera, så får du en kortare text med samma innehåll. Du kan ändra den innan den läses upp.
-> • Skriv i takt läser långsamt med pauser, så att du hinner skriva.
+> VAD VILL DU HÖRA I ÖRAT?
+> • Skriv eller klistra in: dina anteckningar, eller vad som helst. Eller tryck Skriv åt mig eller Sammanfatta, så skriver EarMind.
+> • Spela in själv: din egen röst, uppspelad precis som den är. Gratis, och ljudet stannar på din telefon.
+> • Bifoga en video: vi tar ut ljudet och spelar det i dina AirPods. Videon stannar på din telefon.
+> • Tryck Spela. Det spelas nu, en gång. Eller välj Om en timme, I en kvart eller I en timme, och tryck + Lägg till fler för ett band.
+> • Vill du ha en annan röst? Skriv hur det ska låta, till exempel "lugnt, som en lärare", eller välj själv och lyssna först.
 > • Du ser hela tiden att det spelas och hur länge det är kvar, och du stoppar när du vill.
 >
 > FOTA BOKEN
@@ -190,6 +192,11 @@ Mot `granskning.md` §1 och dagens main. [V] i koden eller beslut, [S] sett i Si
 | Spela in själv, gratis, ljudet stannar på telefonen (Ke90) | [V] A164/A165 (`OwnDeckStore` på telefonen, `PhoneVoice` = `AVSpeechSynthesizer` för det som inte är inspelat); [S] A165. Inspelning på telefon **[O]** |
 | Historik: söka och spela upp igen, på telefonen (Ke95) | [V] D269/D271; [S] `fable/screens-historik` (sök, ▶, "Saved only on this iPhone") |
 | Anteckningar: skriv, klistra in eller fota och lyssna (Ke98, D276) | [V] Säg-kortets `+` › Fota sidor ("EarMind reads the page's text and puts it in the field"); [S] A116. Stycken, telefonens egen textigenkänning (A171) och låst skärm (A172, D209) **står inte i texten** förrän de är byggda och provade |
+| **Ke100 (D280/D281), måste finnas i bygget som skickas in, annars stryks raden:** "Write it for me" / "Summarize" | Servern [V] K126 (`/exam write`, `summarize`); vyn A173 **inte på main** (2026-11-30) |
+| "Attach a video: we take out the sound … the video stays on your phone" | A174 **inte byggd**; ljudet tas ut på telefonen (D280) |
+| "Record it yourself: your own voice, played just as it is" (i Säg) | D281; A173/A174 **inte byggda**. Spela in själv för prov finns [V] A164/A165 |
+| "In an hour" | D281: tyst ljud och nedräkning på låsskärmen; **[O] Arons prov på telefon** och risk för riktlinje 2.5.4 (granskning.md). Stryk "In an hour" om provet inte är gjort |
+| "For 15 minutes / For an hour", "+ Add more" (band) | A173/A174 **inte byggda** |
 | **Står inte i texten:** låst skärm (D209), "andra hörlurar", att ljudet fungerar utan nät | medvetet utelämnat |
 
 ## Göra om bilderna
