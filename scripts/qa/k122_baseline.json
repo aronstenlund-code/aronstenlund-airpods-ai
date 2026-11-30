@@ -7934,7 +7934,7 @@
     },
     {
      "kind": "para",
-     "spoken": "Ett, dog, hund. Två. to run, ran, run, springa. Tre. cheap, billig. Fyra. although, fast, trots att. fem. to borrow, låna, av någon.",
+     "spoken": "Ett, dog, hund. Två, to run, ran, run, springa. Tre, cheap, billig. Fyra, although, fast, trots att. Fem, to borrow, låna, av någon.",
      "text": "1. dog – hund. 2. to run (ran, run) – springa. 3. cheap – billig. 4. although – fast, trots att. 5. to borrow – låna (av någon)."
     }
    ],
@@ -8965,7 +8965,7 @@
    "id": "WK1",
    "lang": "sv",
    "rules": 6,
-   "spoken": "För syror och baser gäller att pH under sju är surt, pH är lika med sju är neutralt och pH över sju är basiskt. Saltsyra, H C L, har pH är ungefär ett. Natriumhydroxid, N A O H, har pH är ungefär fjorton. Vid neutralisation gäller saltsyra plus natriumhydroxid ger natriumklorid plus vatten."
+   "spoken": "För syror och baser gäller att pH under sju är surt, pH är lika med sju är neutralt och pH över sju är basiskt. Saltsyra, H C L, har pH ungefär ett. Natriumhydroxid, N A O H, har pH ungefär fjorton. Vid neutralisation gäller saltsyra plus natriumhydroxid ger natriumklorid plus vatten."
   },
   "o110-voice/WK2": {
    "id": "WK2",

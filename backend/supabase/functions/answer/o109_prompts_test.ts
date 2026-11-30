@@ -16,3 +16,12 @@ Deno.test("506 (3)(5)(6): the answer writer never pads to reach long_words; the 
   assert(/^You check exam questions \(usually Swedish\)/.test(SYSTEM_PROMPT_DRILL_SHORTEN));
   assert(/unless the student asked for a length/.test(STUDY_STYLE));
 });
+
+Deno.test("Oscar omtest 00:02 (3)(4): the answer writer may explain a mechanism the notes name, never add one; DNA/ATP allowed; the wingman's turn-around example does not ask", async () => {
+  const { SYSTEM_PROMPT_DRILL_ANSWERS } = await import("../exam/drill.ts");
+  const { SYSTEM_PROMPT_RIZZ } = await import("./rizz.ts");
+  assert(!/may fill out a mechanism/.test(SYSTEM_PROMPT_DRILL_ANSWERS));
+  assert(/may explain in plain words a mechanism the notes name/.test(SYSTEM_PROMPT_DRILL_ANSWERS));
+  assert(/abbreviations the notes use as names \(DNA, ATP\) are fine/.test(SYSTEM_PROMPT_DRILL_ANSWERS));
+  assert(/Det är en lång historia/.test(SYSTEM_PROMPT_RIZZ) && !/Jag är mer intresserad av vad du har gjort/.test(SYSTEM_PROMPT_RIZZ));
+});

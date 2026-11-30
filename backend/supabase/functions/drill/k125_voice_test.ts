@@ -128,3 +128,12 @@ Deno.test("Oscar O110 omtest (4)(5): '≈' is 'är ungefär', an arrow chain is 
 
   assertEquals(sv("Förändringsfaktor: ökning 12 % → 1,12, minskning 12 % → 0,88.").includes("ökning tolv procent ger ett komma ett två"), true, "not a chain");
 });
+
+Deno.test("Oscar omtest 00:02 (1)(2): every numbered line in a paragraph says its number; '≈' after a verb is just 'ungefär'", () => {
+  assertEquals(sv("Glosor vecka 14\n1. dog – hund\n2. to run – springa\n3. cheap – billig"), "Glosor vecka fjorton. Ett, dog, hund. Två, to run, springa. Tre, cheap, billig.");
+  assertEquals(sv("1. dog – hund. 2. to run – springa. 3. cheap – billig."), "Ett, dog, hund. Två, to run, springa. Tre, cheap, billig.");
+  assertEquals(sv("Saltsyra har pH ≈ 1."), "Saltsyra har pH ungefär ett.");
+  assertEquals(sv("Temperaturen är ≈ 20 grader."), "Temperaturen är ungefär tjugo grader.");
+  assertEquals(sv("HCl pH ≈ 1"), "Saltsyra pH är ungefär ett.");
+  assertEquals(sv("Läs s. 45–47 och kap. 3. pH 7 är neutralt."), voiceText("Läs s. 45–47 och kap. 3. pH 7 är neutralt.", "", 5), "one number after an abbreviation is still no list");
+});

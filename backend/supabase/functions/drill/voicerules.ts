@@ -317,6 +317,8 @@ export const NOTES_RULES_V6: VoiceRule[] = [
   // (4): "≈" in Swedish is "är ungefär" ("pH ≈ 1"); "(≈ 10 %)" is "(ungefär 10 %)" / "(about 10 %)"
   { kind: "symbol", lang: "sv", re: /\(\s?≈\s?/gu, to: "(ungefär " },
   { kind: "symbol", lang: "en", re: /\(\s?≈\s?/gu, to: "(about " },
+  // Oscar omtest 00:02 (2): after a verb in the same clause it is only "ungefär" ("har pH ≈ 1", "är ≈ 20")
+  { kind: "symbol", lang: "sv", re: /(?<=(?<![\p{L}])(?:är|har|hade|blir|blev|var|ger|gav|får|fick|väger|vägde|kostar|tar|tog)(?![\p{L}])[^.!?,;≈]{0,25})\s?≈\s?/gu, to: " ungefär " },
   { kind: "symbol", lang: "sv", re: /\s?≈\s?/gu, to: " är ungefär " },
   // ASCII arrows are arrows ("ocean -> water vapour" was "is greater than")
   { kind: "symbol", lang: "*", re: /\s?-+>\s?/gu, to: " → " },
@@ -395,6 +397,10 @@ export function notesVoice(text: string, lang = "", version = 6): string {
   if (version < 6) return text;
   const L = /^english$/i.test(lang) ? "en" : lang ? "other" : "sv";
   let t = notesLines(text, L);
+  // Oscar omtest 00:02 (1): a paragraph with two or more numbered sentences is a list: every number is said, also
+  // before a word in lower case ("2. to run – springa"); one number after an abbreviation ("kap. 3.") is no list
+  const NUM = /(^|[.!?…]["”»)]*\s+)(\d{1,2})[.)]\s+(?=\S)/gu;
+  if (L !== "other" && (t.match(NUM) ?? []).length >= 2) t = t.replace(NUM, (_m, pre, n) => `${pre}${NUM_WORD[L][Number(n)] ?? n}, `);
   for (const r of NOTES_RULES_V6) if (r.lang === "*" || r.lang === L) t = t.replace(r.re, r.to as never);
   return t;
 }
