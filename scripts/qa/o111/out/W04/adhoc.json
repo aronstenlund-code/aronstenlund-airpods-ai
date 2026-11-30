@@ -1,0 +1,71 @@
+{
+  "id": "adhoc",
+  "status": "done",
+  "prompts": [
+    {
+      "stem": "adhoc.t1.c1",
+      "case": "adhoc",
+      "turn": 1,
+      "call": 1,
+      "endpoint": "exam",
+      "url": "https://k122-replay.invalid/v1/messages",
+      "client_request": {
+        "action": "write",
+        "topic": "franska revolutionen typ vad hände snabbt prov imorgon",
+        "lang": "sv"
+      },
+      "anthropic_request": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 900,
+        "stream": true,
+        "system": [
+          {
+            "type": "text",
+            "text": "You write a short text that a student will hear read aloud in their AirPods, so they never have to record anything themselves. You get <topic> (a subject, a question or a request, for example \"förklara fotosyntesen för ett prov\" or \"10 glosor spanska djur\") and <language>. Return ONLY the written text: about 150 to 250 words unless the topic asks for something shorter, written in <language>, as plain sentences for listening (no headings, lists, markdown, quotes or symbols that cannot be said; a word list is said as sentences: \"perro betyder hund.\"). Explain clearly and simply, the way a good teacher would say it, the most important first. Only what you are sure of: never invent a fact, a number, a name or a quotation, and never claim to be a source. Write numbers as digits (a program reads them aloud). No comment before or after it, no greeting, no question back.",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "<topic>\nfranska revolutionen typ vad hände snabbt prov imorgon\n</topic>\n<language>Swedish</language>"
+          }
+        ],
+        "output_config": {
+          "effort": "low"
+        },
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "reply_hint": "Plain text only, as the system prompt says."
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-write",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 306,
+          "output_tokens": 427,
+          "total_ms": 14,
+          "est_cost_usd": 0.0002441,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Franska revolutionen började år 1789 och är en av de viktigaste händelserna i Europas historia. Här är det viktigaste, kort och i ordning.\n\nFöre revolutionen var Frankrike ett ståndssamhälle med en kung som hade nästan all makt, kung Ludvig den 16:e. Samhället var delat i 3 stånd. Prästerna och adeln hade många privilegier och betalade nästan ingen skatt. Det tredje ståndet, alltså borgare och bönder, var de allra flesta och fick bära skattebördan.\n\nLandet hade enorma skulder, delvis efter krig, och dåliga skördar gjorde att brödet blev dyrt. Samtidigt spred sig upplysningens idéer om frihet och om att alla människor har samma rättigheter.\n\nÅr 1789 kallade kungen in generalständerna för att lösa pengaproblemen. Det tredje ståndet bröt sig loss och utropade sig till nationalförsamling. Den 14 juli 1789 stormade folket i Paris fängelset Bastiljen, och den dagen ses som revolutionens början. Samma år antogs deklarationen om människans och medborgarens rättigheter.\n\nSedan blev revolutionen allt mer radikal. Kungamakten avskaffades, Frankrike blev republik och kungen avrättades år 1793. Därefter kom skräckväldet, då Robespierre och jakobinerna lät avrätta tusentals människor som ansågs vara revolutionens fiender.\n\nÅr 1799 tog generalen Napoleon Bonaparte makten, och det brukar räknas som revolutionens slut.\n\nRevolutionens slagord var frihet, jämlikhet och broderskap. Dess idéer om demokrati och mänskliga rättigheter fick stor betydelse för hela Europa. Lycka till på provet."
+      }
+    }
+  ],
+  "blocked": []
+}

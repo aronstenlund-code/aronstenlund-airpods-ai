@@ -112,6 +112,7 @@ for P in $PHASES; do
     echo "Detaljer (MISS, UNCLEAR, larm):"
     echo '```'
     grep -E "MISS|UNCLEAR|ALERT|launched|goToStart|^mode |tagged" "$OUT/t24-$P-log.txt" 2>/dev/null | cut -c1-400 | head -n 60
+    grep -A40 "CREATE BAR" "$OUT/t24-$P-log.txt" 2>/dev/null | cut -c1-240 | head -n 45 # the grey Skapa (nightly 2026-11-30)
     echo '```'
     echo
     echo "Skärmen vid fel (texter och knappar):"

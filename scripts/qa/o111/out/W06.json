@@ -1,0 +1,71 @@
+{
+ "id": "adhoc",
+ "status": "done",
+ "prompts": [
+  {
+   "stem": "adhoc.t1.c1",
+   "case": "adhoc",
+   "turn": 1,
+   "call": 1,
+   "endpoint": "exam",
+   "url": "https://k122-replay.invalid/v1/messages",
+   "client_request": {
+    "action": "write",
+    "topic": "give me 8 French words for food with the English meaning",
+    "lang": "en"
+   },
+   "anthropic_request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 900,
+    "stream": true,
+    "system": [
+     {
+      "type": "text",
+      "text": "You write a short text that a student will hear read aloud in their AirPods, so they never have to record anything themselves. You get <topic> (a subject, a question or a request, for example \"förklara fotosyntesen för ett prov\" or \"10 glosor spanska djur\") and <language>. Return ONLY the written text: about 150 to 250 words unless the topic asks for something shorter, written in <language>, as plain sentences for listening (no headings, lists, markdown, quotes or symbols that cannot be said; a word list is said as sentences: \"perro betyder hund.\"). Explain clearly and simply, the way a good teacher would say it, the most important first. Only what you are sure of: never invent a fact, a number, a name or a quotation, and never claim to be a source. Write numbers as digits (a program reads them aloud). No comment before or after it, no greeting, no question back.",
+      "cache_control": {
+       "type": "ephemeral"
+      }
+     }
+    ],
+    "messages": [
+     {
+      "role": "user",
+      "content": "<topic>\ngive me 8 French words for food with the English meaning\n</topic>\n<language>English</language>"
+     }
+    ],
+    "output_config": {
+     "effort": "low"
+    },
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reply_hint": "Plain text only, as the system prompt says."
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-write",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 307,
+     "output_tokens": 70,
+     "total_ms": 9,
+     "est_cost_usd": 6.57e-05,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "Here are 8 French words for food, each with its English meaning.\n\nLe pain means bread.\nLe fromage means cheese.\nLa pomme means apple.\nLe lait means milk.\nLa viande means meat.\nLe poulet means chicken.\nLe poisson means fish.\nL'eau means water."
+   }
+  }
+ ],
+ "blocked": []
+}

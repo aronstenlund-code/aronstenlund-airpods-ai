@@ -1,5 +1,5 @@
-"""O111: bygger cases.json från requests.json när K126 finns. Kroppens form antas lika compress
-({"action": ..., "text": ..., "lang": ...} mot /exam, språket också i x-earmind-lang); justera BODY när Kevins rapport anger fälten."""
+"""O111: bygger cases.json från requests.json. K126 (deploy 408): POST /exam {"action":"write","topic",lang} och
+{"action":"summarize","text",lang}; språket också i x-earmind-lang (appens språk)."""
 import json, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 ENDPOINT = "exam"
@@ -7,7 +7,7 @@ ENDPOINT = "exam"
 
 def body(r):
     lang = "en" if r["lang"].startswith("en") else "sv"
-    return {"action": r["action"], "text": r["input"], "lang": lang}
+    return {"action": r["action"], ("topic" if r["action"] == "write" else "text"): r["input"], "lang": lang}
 
 
 def headers(r):

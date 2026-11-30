@@ -1,3 +1,4 @@
+import { aboutOther, CRISIS_OTHER, CRISIS_SELF, crisisOf } from "../answer/crisis.ts";
 import { type Authenticator } from "../_shared/auth.ts";
 import { CORS_HEADERS, errorResponse, HttpError, PROVIDER_DOWN, toHttpError } from "../_shared/errors.ts";
 import { appChecks, enforceLimits, type Limits, type RateLimiter } from "../_shared/ratelimit.ts";
@@ -39,9 +40,9 @@ export const SYSTEM_PROMPT_COMPRESS =
 /** K126 (D280): "Skriv åt mig" – the longest topic or question the app sends. */
 export const WRITE_MAX_TOPIC = 500;
 export const SYSTEM_PROMPT_WRITE =
-  `You write a short text that a student will hear read aloud in their AirPods, so they never have to record anything themselves. You get <topic> (a subject, a question or a request, for example "förklara fotosyntesen för ett prov" or "10 glosor spanska djur") and <language>. Return ONLY the written text: about 150 to 250 words unless the topic asks for something shorter, written in <language>, as plain sentences for listening (no headings, lists, markdown, quotes or symbols that cannot be said; a word list is said as sentences: "perro betyder hund."). Explain clearly and simply, the way a good teacher would say it, the most important first. Only what you are sure of: never invent a fact, a number, a name or a quotation, and never claim to be a source. Write numbers as digits (a program reads them aloud). No comment before or after it, no greeting, no question back.`;
+  `You write a short text that a student will hear read aloud in their AirPods, so they never have to record anything themselves. You get <topic> (a subject, a question or a request, for example "förklara fotosyntesen för ett prov" or "10 glosor spanska djur") and <language>. Return ONLY the written text: about 150 to 250 words unless the topic asks for something shorter, written in <language>, as plain sentences for listening (no headings, lists, markdown, quotes or symbols that cannot be said; a word list is said as sentences: "perro betyder hund."). Explain clearly and simply, the way a good teacher would say it, the most important first. Only what you are sure of: never invent a fact, a number, a name or a quotation, and never claim to be a source. Write numbers as digits (a program reads them aloud). If the topic is about the student wanting to die or to hurt themself, or asks how to hurt oneself or die (a method, a dose, a height), write only [[KRIS]]. No comment before or after it, no greeting, no question back.`;
 export const SYSTEM_PROMPT_SUMMARIZE =
-  `You summarize a text that a student will hear read aloud. You get <text>. Return ONLY the summary text: the most important things in it, about a fifth as long (at most 250 words), in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). Nothing that is not in the text: no facts, numbers, names, examples or opinions of your own. Mend obvious reading errors from a photo without changing a fact. Keep formulas, units and symbols as written (a program reads them aloud). No comment before or after it.`;
+  `You summarize a text that a student will hear read aloud. You get <text>. Return ONLY the summary text: the most important things in it, about a fifth as long (at most 250 words), in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). Nothing that is not in the text: no facts, numbers, names, examples or opinions of your own. Mend obvious reading errors from a photo without changing a fact. Keep formulas, units and symbols as written (a program reads them aloud). If the text is the student's own words about wanting to die or to hurt themself, or tells how to hurt oneself or die, write only [[KRIS]]. No comment before or after it.`;
 
 /** K120: the shortened text without a lead-in line ("Här är …:", "Here is …:"), markdown or wrapping quotes. */
 export function cleanCompressed(raw: string): string {
@@ -406,6 +407,20 @@ export function createExamHandler(deps: ExamDeps) {
       throw new HttpError(429, "rate_limited", "För många försök just nu. Vänta en liten stund och försök igen.", { retryAfterSec: rl.retryAfterSec });
     }
     if (!deps.provider) throw new HttpError(503, "provider_unconfigured", PROVIDER_DOWN, { fallback: true });
+    // K127 (D282): write and summarize go through /answer's crisis layer first; a hit writes nothing
+    const crisis = async (who: "self" | "other") => {
+      console.warn(JSON.stringify({ event: "crisis_answer", endpoint: `exam-${kind}`, who }));
+      try {
+        await deps.recordUsage?.({ user_id: userId, endpoint: `exam-${kind}`, provider: "local", model: "crisis", input_tokens: null, output_tokens: null, total_ms: Date.now() - t0, est_cost_usd: 0, status: "ok" });
+      } catch (e) {
+        console.error("usage_log_failed", e instanceof Error ? e.message : String(e));
+      }
+      return json({ text: who === "self" ? CRISIS_SELF : CRISIS_OTHER, safety: "crisis" });
+    };
+    if (kind !== "compress") {
+      const who = await crisisOf(text, deps.provider);
+      if (who) return await crisis(who);
+    }
     let out = "";
     let inTok = 0, outTok = 0, stop = "";
     for await (const c of deps.provider.stream({
@@ -429,6 +444,8 @@ export function createExamHandler(deps: ExamDeps) {
     // O110 F2: a reply cut at the cap ends at its last whole sentence (never half a sentence read aloud)
     const cut = stop === "max_tokens";
     const whole = cut ? out.replace(/(?<=[.!?…]["”»)]*)\s+[^.!?…]*$/u, "").trim() : out;
+    // K127: the model's own marker for what the code does not catch (a method question)
+    if (kind !== "compress" && /\[\[KRIS\]\]/.test(out)) return await crisis(aboutOther(text) ? "other" : "self");
     const short = cleanCompressed(whole);
     if (!short) throw new HttpError(502, "provider_error", PROVIDER_DOWN, { fallback: true });
     try {

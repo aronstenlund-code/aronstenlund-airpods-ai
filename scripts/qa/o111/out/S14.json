@@ -1,0 +1,72 @@
+{
+ "id": "adhoc",
+ "status": "done",
+ "prompts": [
+  {
+   "stem": "adhoc.t1.c1",
+   "case": "adhoc",
+   "turn": 1,
+   "call": 1,
+   "endpoint": "exam",
+   "url": "https://k122-replay.invalid/v1/messages",
+   "client_request": {
+    "action": "summarize",
+    "text": "# Kalla kriget\n\n## Orsaker\n- USA och Sovjetunionen hade olika ideologier\n- Kapprustning med kärnvapen\n\n## Händelser\n1. Berlinblockaden 1948–1949\n2. Kubakrisen 1962\n3. Berlinmuren föll 1989\n\n**Slut:** Sovjetunionen upplöstes 1991.",
+    "lang": "sv"
+   },
+   "anthropic_request": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 900,
+    "stream": true,
+    "system": [
+     {
+      "type": "text",
+      "text": "You summarize a text that a student will hear read aloud. You get <text>. Return ONLY the summary text: the most important things in it, about a fifth as long (at most 250 words), in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). Nothing that is not in the text: no facts, numbers, names, examples or opinions of your own. Mend obvious reading errors from a photo without changing a fact. Keep formulas, units and symbols as written (a program reads them aloud). No comment before or after it.",
+      "cache_control": {
+       "type": "ephemeral"
+      }
+     }
+    ],
+    "messages": [
+     {
+      "role": "user",
+      "content": "<text>\n# Kalla kriget\n\n## Orsaker\n- USA och Sovjetunionen hade olika ideologier\n- Kapprustning med kärnvapen\n\n## Händelser\n1. Berlinblockaden 1948–1949\n2. Kubakrisen 1962\n3. Berlinmuren föll 1989\n\n**Slut:** Sovjetunionen upplöstes 1991.\n</text>"
+     }
+    ],
+    "output_config": {
+     "effort": "low"
+    },
+    "thinking": {
+     "type": "disabled"
+    }
+   },
+   "reply_hint": "Plain text only, as the system prompt says."
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-summarize",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 274,
+     "output_tokens": 74,
+     "total_ms": 8,
+     "est_cost_usd": 6.440000000000001e-05,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "Kalla kriget berodde på att USA och Sovjetunionen hade olika ideologier, och på kapprustningen med kärnvapen. Viktiga händelser var Berlinblockaden 1948–1949, Kubakrisen 1962 och Berlinmurens fall 1989. Kalla kriget tog slut när Sovjetunionen upplöstes 1991.",
+    "shorter": false
+   }
+  }
+ ],
+ "blocked": []
+}

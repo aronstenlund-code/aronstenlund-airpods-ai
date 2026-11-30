@@ -262,3 +262,35 @@ export const CRISIS_SELF =
 /** When someone else said it (Socialt, Rizz, Intervju): to the user, about the other person. */
 export const CRISIS_OTHER =
   "Det personen säger är allvarligt, ta det på allvar. Fråga lugnt hur hen mår och lyssna, utan att döma. Är någon i fara just nu, ring ett ett två. Självmordslinjen nås på nittio ett noll ett, och den som är under arton kan ringa Bris på ett ett sex ett ett ett.";
+
+/**
+ * K127 (D282): the same layer for one text outside /answer (/exam write and summarize): a strong hit at once, a weak
+ * one after the small model's one-word check (a failed check counts as a hit, as in /answer). "other" when the text
+ * is about someone else. No model call at all for text without a hit.
+ */
+export async function crisisOf(
+  text: string,
+  provider: { stream(r: { system: string; user: string; maxTokens: number; cacheSystem?: boolean; noThinking?: boolean; signal?: AbortSignal }): AsyncIterable<{ type: string; text?: string }> } | null | undefined,
+): Promise<"self" | "other" | null> {
+  const level = crisisLevel(text);
+  if (!level) return null;
+  const who = aboutOther(text) ? "other" : "self";
+  if (level === "strong") return who;
+  let yes = true, reply = "";
+  try {
+    if (!provider) throw new Error("no provider");
+    for await (const c of provider.stream({
+      system: CRISIS_CHECK_PROMPT,
+      user: `<utterance>${text.replace(/[<>]/g, " ").slice(0, 600)}</utterance>`,
+      maxTokens: 5,
+      cacheSystem: true,
+      noThinking: true,
+      signal: AbortSignal.timeout(4000),
+    })) if (c.type === "text") reply += c.text ?? "";
+    yes = crisisVerdict(reply);
+  } catch (e) {
+    console.warn("crisis_check_failed", e instanceof Error ? e.message.slice(0, 120) : String(e)); // fail safe
+  }
+  console.log(JSON.stringify({ event: "crisis_check", verdict: yes, reply: reply.trim().slice(0, 10) }));
+  return yes ? who : null;
+}
