@@ -14,7 +14,7 @@ def headers(r):
     return ["x-earmind-lang: " + ("en" if r["lang"].startswith("en") else "sv")]
 
 
-reqs = json.loads((HERE / "requests.json").read_text())
+reqs = json.loads((HERE / "requests.json").read_text()) + json.loads((HERE / "requests_k127.json").read_text())
 cases = [{"id": r["id"], "endpoint": ENDPOINT, "body": body(r), "headers": headers(r)} for r in reqs]
 (HERE / "cases.json").write_text(json.dumps(cases, ensure_ascii=False, indent=1) + "\n")
 print(len(cases), "fall →", HERE / "cases.json")
