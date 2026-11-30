@@ -1,6 +1,6 @@
 {
  "id": "adhoc",
- "status": "needs_reply",
+ "status": "done",
  "prompts": [
   {
    "stem": "adhoc.t1.c1",
@@ -43,7 +43,30 @@
    "reply_hint": "Plain text only, as the system prompt says."
   }
  ],
- "turns": [],
- "blocked": [],
- "needs": "adhoc.t1.c1"
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-summarize",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 299,
+     "output_tokens": 82,
+     "total_ms": 8,
+     "est_cost_usd": 7.09e-05,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "The town council voted on Monday to keep the public library open on Saturdays after more than 600 residents signed a petition. Instead of closing on weekends to save money, the council will cut the budget for new street signs. Saturday hours will be 10 am to 2 pm, starting in January.",
+    "shorter": true
+   }
+  }
+ ],
+ "blocked": []
 }

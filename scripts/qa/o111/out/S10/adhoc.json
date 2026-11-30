@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -43,7 +43,30 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c1"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-summarize",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 1417,
+          "output_tokens": 285,
+          "total_ms": 8,
+          "est_cost_usd": 0.0002842,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Sverige är en parlamentarisk demokrati och en konstitutionell monarki, där kungen är statschef utan politiska befogenheter. Riksdagen har 349 ledamöter som väljs vart fjärde år. Den stiftar lagar, beslutar om budgeten och granskar regeringen, och ett parti behöver minst fyra procent av rösterna i landet eller tolv procent i en valkrets för att komma in. Regeringen leds av statsministern, som föreslås av talmannen och godkänns av riksdagen, och den kan fällas genom ett misstroendevotum. Sverige har fyra grundlagar, och för att ändra en grundlag krävs två likalydande beslut med ett val emellan. Kommunerna ansvarar bland annat för skola och äldreomsorg, medan regionerna främst ansvarar för sjukvården och kollektivtrafiken. Det finns 290 kommuner och 21 regioner, och båda har egen beskattningsrätt. Sverige gick med i EU 1995. Offentlighetsprincipen ger alla rätt att ta del av allmänna handlingar och har funnits sedan 1766. Myndigheterna är självständiga, och ministerstyre är förbjudet.",
+        "shorter": true
+      }
+    }
+  ],
+  "blocked": []
 }

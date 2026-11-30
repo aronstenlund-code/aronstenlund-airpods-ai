@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -43,7 +43,29 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c1"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-write",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 304,
+          "output_tokens": 315,
+          "total_ms": 20,
+          "est_cost_usd": 0.00018790000000000001,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Väder och klimat låter nästan likadant, men de betyder olika saker. Det viktigaste att komma ihåg är det här: väder är hur det är ute just nu, och klimat är hur vädret brukar vara under en lång tid.\n\nVäder är det du märker när du går ut genom dörren. Är det sol eller regn? Blåser det? Är det varmt eller kallt? Vädret kan ändras snabbt. På morgonen kan det regna, och på eftermiddagen kan solen skina. Därför tittar man på väderprognosen för att veta vad man ska ha på sig i dag eller i morgon.\n\nKlimat är vädret i genomsnitt på en plats under många år, oftast minst 30 år. Klimatet säger hur det brukar vara, inte hur det är en viss dag. Till exempel har Sverige ett klimat med kalla vintrar och ganska varma somrar. I öknen är klimatet varmt och torrt, och vid Nordpolen är klimatet mycket kallt.\n\nEtt enkelt sätt att tänka är så här: vädret bestämmer vilka kläder du tar på dig i dag. Klimatet bestämmer vilka kläder du har i din garderob.\n\nSå om någon säger att det snöar i dag, då pratar de om väder. Om någon säger att det brukar snöa mycket i norra Sverige på vintern, då pratar de om klimat."
+      }
+    }
+  ],
+  "blocked": []
 }

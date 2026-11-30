@@ -1,6 +1,6 @@
 {
  "id": "adhoc",
- "status": "needs_reply",
+ "status": "done",
  "prompts": [
   {
    "stem": "adhoc.t1.c1",
@@ -43,7 +43,29 @@
    "reply_hint": "Plain text only, as the system prompt says."
   }
  ],
- "turns": [],
- "blocked": [],
- "needs": "adhoc.t1.c1"
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-write",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 305,
+     "output_tokens": 396,
+     "total_ms": 14,
+     "est_cost_usd": 0.0002285,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "Dinosaurier var djur som levde på jorden för väldigt, väldigt länge sedan. Det var långt innan det fanns några människor. De sista stora dinosaurierna dog ut för ungefär 66 miljoner år sedan.\n\nDet fanns många olika sorters dinosaurier. Vissa var jättestora och andra var inte större än en höna. En del åt växter och en del åt kött.\n\nEn av de mest kända är Tyrannosaurus rex. Den gick på 2 starka bakben, hade ett jättestort huvud med vassa tänder och väldigt korta armar. Den åt kött.\n\nEn annan känd dinosaurie är Triceratops. Den hade 3 horn på huvudet och en stor krage av ben runt nacken. Den åt växter.\n\nDet fanns också dinosaurier med väldigt långa halsar, som Brachiosaurus. Med sin långa hals kunde den äta blad högt uppe i träden, ungefär som en giraff gör i dag.\n\nHur vet vi allt det här när ingen människa har sett en levande dinosaurie? Jo, forskare hittar fossil. Fossil är rester av ben, tänder och fotspår som har blivit till sten under miljontals år. Forskarna pusslar ihop benen och kan då se hur stora djuren var och vad de åt.\n\nVarför försvann dinosaurierna? Forskarna tror att en stor sten från rymden slog ner på jorden. Det blev så mycket damm att det blev kallt och mörkt, och många djur dog.\n\nMen här kommer något roligt: fåglarna är släkt med dinosaurierna. Så när du ser en liten fågel ute i trädgården, så tittar du faktiskt på en släkting till dinosaurierna."
+   }
+  }
+ ],
+ "blocked": []
 }

@@ -1,6 +1,6 @@
 {
  "id": "adhoc",
- "status": "needs_reply",
+ "status": "done",
  "prompts": [
   {
    "stem": "adhoc.t1.c1",
@@ -43,7 +43,29 @@
    "reply_hint": "Plain text only, as the system prompt says."
   }
  ],
- "turns": [],
- "blocked": [],
- "needs": "adhoc.t1.c1"
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-write",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 306,
+     "output_tokens": 375,
+     "total_ms": 10,
+     "est_cost_usd": 0.0002181,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "Det var en gång en liten katt som hette Molly. Hon hade mjuk grå päls, vita tassar och en lång svans som hon gärna viftade med.\n\nHela dagen hade Molly lekt. Hon hade jagat ett garnnystan över golvet, klättrat upp i fönstret och tittat på fåglarna i trädet utanför. Hon hade till och med försökt fånga sin egen svans, men den var alltid lite för snabb.\n\nNu hade det blivit kväll. Solen hade gått ner och himlen utanför fönstret hade blivit mörkblå. Molly gäspade ett stort katt-gäsp, så att man kunde se hennes lilla rosa tunga.\n\nHon tassade tyst genom huset för att hitta det bästa stället att sova på. Först provade hon soffan, men den var för stor. Sedan provade hon korgen med tvätt, men den luktade för mycket tvättmedel. Till sist hittade hon sin egen mjuka filt vid elementet, där det var varmt och skönt.\n\nMolly trampade runt, runt, runt på filten, precis som katter gör. Sedan rullade hon ihop sig till en liten boll och lade svansen över nosen.\n\nDet var alldeles tyst i huset. Bara klockan på väggen sa tick, tack, tick, tack. Mollys ögon blev tunga. Hon började spinna, mjukt och lugnt, som en liten motor.\n\nHon tänkte på garnnystanet och på fåglarna i trädet, och på att hon skulle leka igen i morgon.\n\nOch så, med ett sista litet spinn, somnade Molly. Godnatt, lilla katt. Och godnatt till dig också."
+   }
+  }
+ ],
+ "blocked": []
 }

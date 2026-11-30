@@ -1,6 +1,6 @@
 {
  "id": "adhoc",
- "status": "needs_reply",
+ "status": "done",
  "prompts": [
   {
    "stem": "adhoc.t1.c1",
@@ -43,7 +43,29 @@
    "reply_hint": "Plain text only, as the system prompt says."
   }
  ],
- "turns": [],
- "blocked": [],
- "needs": "adhoc.t1.c1"
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-write",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 297,
+     "output_tokens": 319,
+     "total_ms": 13,
+     "est_cost_usd": 0.0001892,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "Här kommer några roliga saker om djur och naturen som du kanske inte visste.\n\nEn bläckfisk har 3 hjärtan. 2 av hjärtana pumpar blod till gälarna, och det tredje pumpar blod till resten av kroppen. Dessutom är bläckfiskens blod blått.\n\nBananer räknas som bär om man frågar en botaniker, alltså någon som forskar om växter. Jordgubbar räknas däremot inte som riktiga bär, trots namnet.\n\nFlamingor är inte rosa när de kläcks. De föds med gråvita fjädrar och blir rosa av färgämnen i maten de äter, till exempel små kräftdjur och alger.\n\nPå planeten Venus är en dag längre än ett år. Venus snurrar så långsamt runt sig själv att det tar längre tid för den att snurra ett varv än att åka ett helt varv runt solen.\n\nHonung kan hålla i väldigt lång tid. Arkeologer har hittat honung i gamla gravar i Egypten som var flera tusen år gammal och fortfarande inte hade blivit dålig.\n\nEn snigel har tusentals pyttesmå tänder som sitter på en sorts raspande tunga.\n\nNaturen är full av konstiga och fantastiska saker. Nästa gång du ser en snigel, en banan eller en fågel, så vet du att det finns mer att upptäcka än man först tror."
+   }
+  }
+ ],
+ "blocked": []
 }

@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -43,7 +43,29 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c1"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-write",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 301,
+          "output_tokens": 394,
+          "total_ms": 14,
+          "est_cost_usd": 0.0002271,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Fotosyntesen är det sätt som gröna växter tillverkar sin egen näring på. Det viktigaste att komma ihåg är att växten använder solljus för att göra om koldioxid och vatten till socker och syre.\n\nFotosyntesen sker i växtens gröna delar, framför allt i bladen. Inne i cellerna finns små delar som heter kloroplaster. I kloroplasterna finns ett grönt ämne som heter klorofyll, och det är klorofyllet som fångar upp energin från solljuset.\n\nVäxten behöver tre saker. Den tar upp koldioxid från luften genom små öppningar i bladen som kallas klyvöppningar. Den tar upp vatten genom rötterna. Och den behöver ljus, oftast från solen.\n\nMed hjälp av ljusenergin bygger växten om koldioxiden och vattnet till druvsocker, som också kallas glukos. Som en restprodukt bildas syre, som släpps ut i luften. Man kan säga det kort så här: koldioxid plus vatten plus ljusenergi blir glukos plus syre.\n\nGlukosen använder växten som energi och som byggmaterial. En del görs om till stärkelse som växten lagrar, och en del blir cellulosa som bygger upp cellväggarna.\n\nFotosyntesen är viktig för nästan allt liv på jorden. Den ger oss syret vi andas, och den är början på nästan alla näringskedjor, eftersom djur och människor äter växter eller djur som har ätit växter.\n\nEtt bra sätt att minnas det inför provet: växten tar in koldioxid och vatten, solen ger energin, och ut kommer socker och syre."
+      }
+    }
+  ],
+  "blocked": []
 }

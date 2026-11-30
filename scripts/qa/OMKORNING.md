@@ -46,6 +46,7 @@ python3 scripts/qa/o105/run.py $DENO --only <ID,ID>
 | Komprimera-prompten (`SYSTEM_PROMPT_COMPRESS`, `cleanCompressed`) | o110: CH1–CO5, spela om svaren om prompten ändras (`python3 scripts/qa/o110/run.py $DENO`) |
 | voiceText / `VOICE_RULES_VERSION` (anteckningar) | o110-voice: V* (original) och W* (komprimerad), körs av `scripts/qa/o110/voice.ts`; en rättning syns som ändrad rad, uppdatera med `--update` |
 | Styckeindelningen (`drill/notes.ts`, `NOTES_SPLIT_RULES`, `testdata/notes/k125-split-cases.json`) | o110-split: SP* (de delade fallen S1–S9, `same_as_shared`), N* (30 anteckningar, delade och lästa stycke för stycke som i appen), L* (bara det ändrade stycket blir nytt), körs av `scripts/qa/o110/split.ts` |
+| "Skriv åt mig" och "Sammanfatta" (`SYSTEM_PROMPT_WRITE`, `SYSTEM_PROMPT_SUMMARIZE`, K126) | o111: W01–W15, S01–S15 (`python3 scripts/qa/o111/run.py $DENO`, kontroll `python3 scripts/qa/o111/check.py`); spela om svaren om prompten ändras; o111-voice läser resultaten med röstreglerna |
 | Socialt, Rizz, intervju | bank: O01 RZ1 RZ1s I01 |
 
 Livetester som inte går genom K122:

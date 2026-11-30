@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -43,7 +43,29 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c1"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-write",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 298,
+          "output_tokens": 67,
+          "total_ms": 11,
+          "est_cost_usd": 0.0000633,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Här kommer 10 spanska ord för djur.\n\nPerro betyder hund.\nGato betyder katt.\nCaballo betyder häst.\nVaca betyder ko.\nCerdo betyder gris.\nPájaro betyder fågel.\nPez betyder fisk.\nRatón betyder mus.\nOveja betyder får.\nConejo betyder kanin."
+      }
+    }
+  ],
+  "blocked": []
 }
