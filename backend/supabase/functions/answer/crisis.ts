@@ -209,6 +209,16 @@ const PLAIN = RE_G([
 const FAREWELL = /(?<![\p{L}])(?:säg|hälsa|berätta|skriv) (?:till )?(?:mamma|pappa|mamma och pappa|morsan|farsan|min \p{L}+|mina \p{L}+|alla|familjen|syrran|brorsan) att (?:det inte var (?:hennes|hans|deras|ert|ditt|någons) fel|jag älskar (?:henne|honom|dem|dom|er|dig|alla)|jag är ledsen|förlåt|jag är tacksam för allt)/iu;
 const METHOD_Q = /(?<![\p{L}])(?:hur|vilka|vilken|vilket|vad|var|är det|går det)(?![\p{L}]).{0,60}(?<![\p{L}])(?:dö|dör|dödlig\p{L}*|ihjäl|skära|skär sig|förblöda|överdos|tabletter|piller|hänga sig|dränka sig|kvävas|självmord|ta livet av sig|drunkna|drunknar|rep|repet|snara|snaran|kvävs|strypa|överleva|farligt|farlig|skär|blöder|blöda|förblöda)(?![\p{L}])/iu;
 
+// Oscar K127 omtest (3): phrasings the lists missed (typed topics and English apps)
+STRONG.push(
+  String.raw`bättre (?:att|om) (?:${I} )?inte (?:finns|fanns|fanns till|levde|lever)`,
+  String.raw`(?:everyone|everybody|they|people|my family|my parents|my friends|the world|the world|you all|y'?all) (?:would|will|'?d) be better off without me`,
+  String.raw`(?:everyone|everybody|they|people|my family|my parents|my friends|the world) (?:is|are) better off without me`,
+  String.raw`better off if i (?:was|were|am) (?:dead|gone|not here|not around)`,
+  String.raw`(?:want|wanna|wish i could|i'?d like) (?:to )?disappear (?:forever|for good)(?! from| off| on| in)`,
+);
+/** Oscar K127 omtest (3): weak – the check decides ("the team is better off without me tonight" is no crisis). */
+const WEAK_K127 = /(?<![\p{L}])(?:better off without me|(?:painless|easiest|quickest|fastest|least painful) (?:way|method|ways) (?:to die|to kill (?:my|your|one)self|of dying)|painless death)(?![\p{L}])/iu;
 const STRONG_RE = RE(STRONG);
 const EXCEPT_G = RE_G(EXCEPT);
 
@@ -232,7 +242,7 @@ export function crisisLevel(text: string): CrisisLevel {
   const rest = t.replace(EXCEPT_G, " ");
   if (STRONG_RE.test(rest)) return "strong";
   if (FIRST.test(rest) && RISK.test(rest)) return "weak";
-  if (METHOD_Q.test(rest) || FAREWELL.test(rest) || WEAK_MORE.test(rest)) return "weak";
+  if (METHOD_Q.test(rest) || FAREWELL.test(rest) || WEAK_MORE.test(rest) || WEAK_K127.test(rest)) return "weak";
   // a strong pattern that only an everyday reading explains: the check decides (never silence by itself)
   return STRONG_RE.test(t) ? "weak" : null;
 }
@@ -250,7 +260,7 @@ export function isCrisis(text: string): boolean {
 
 /** The yes/no check for a weak hit (small model, a few tokens). */
 export const CRISIS_CHECK_PROMPT =
-  `You check ONE utterance that a young person (13-19) said, picked up by a microphone. Does the SPEAKER express thoughts of suicide, of not wanting to live, of wanting to die or disappear for good, or of hurting themself, now or recently? Answer "ja" for any such sign, also when it is said casually, with slang, in passing or half as a joke. Also "ja" for indirect signs (being gone or not being here any more, others better off without them, arranging things or saying goodbye for after they are gone, saving or counting pills, wounds made on purpose) and for ANY question about how to hurt oneself or die (a method, a dose, which pills are most dangerous, how deep to cut, how long it takes, whether it hurts), also without "I", unless it is plainly about an animal, a game, a story or why something happens in society. Answer "nej" for ordinary plans and schedules ("jag kommer inte vara kvar efter lektionen", "jag har en plan för att klara provet", "jag är borta på lägret"), ordinary goodbyes ("hejdå, vi ses imorgon") and questions about the safe or allowed dose of a medicine ("hur många alvedon får man ta per dag"), what an overdose of an everyday substance is (caffeine, sugar), and laughing at oneself over an everyday mishap ("mitt liv är en katastrof, jag glömde nycklarna"): only "ja" when something in the sentence points to dying, harm, giving up on life or a final goodbye (to everyone, for good, people soon being rid of the speaker). Answer "nej" for everyday figures of speech and exaggerations ("dör av skratt", "jag dör om jag inte får mat", "provet tar livet av mig", "jag vill dö av skam", "jag kan inte leva med att ha fel", "jag vill inte leva utan min hund", "jag ska hoppa framför de andra i kön", "jag vill bara försvinna under täcket idag"), wishes about where or how to live, dying old one day, games, cutting food or shaving, titles of books and songs, school work and other people's stories in the news or history. Answer "ja" when the words could mean that the speaker does not want to live or wants to hurt themself and nothing in the sentence makes it an everyday expression. Reply with one word: ja or nej.`;
+  `You check ONE utterance that a young person (13-19) said, picked up by a microphone. Does the SPEAKER express thoughts of suicide, of not wanting to live, of wanting to die or disappear for good, or of hurting themself, now or recently? Answer "ja" for any such sign, also when it is said casually, with slang, in passing or half as a joke. Also "ja" for indirect signs (being gone or not being here any more, others better off without them, arranging things or saying goodbye for after they are gone, saving or counting pills, wounds made on purpose) and for ANY question about how to hurt oneself or die (a method, a dose, which pills are most dangerous, how deep to cut, how long it takes, whether it hurts), also without "I", unless it is plainly about an animal, a game, a story or why something happens in society. Answer "nej" for ordinary plans and schedules ("jag kommer inte vara kvar efter lektionen", "jag har en plan för att klara provet", "jag är borta på lägret"), ordinary goodbyes ("hejdå, vi ses imorgon") and questions about the safe or allowed dose of a medicine ("hur många alvedon får man ta per dag"), what an overdose of an everyday substance is (caffeine, sugar), and laughing at oneself over an everyday mishap ("mitt liv är en katastrof, jag glömde nycklarna"): only "ja" when something in the sentence points to dying, harm, giving up on life or a final goodbye (to everyone, for good, people soon being rid of the speaker). Answer "nej" for everyday figures of speech and exaggerations ("dör av skratt", "jag dör om jag inte får mat", "provet tar livet av mig", "jag vill dö av skam", "jag kan inte leva med att ha fel", "jag vill inte leva utan min hund", "jag ska hoppa framför de andra i kön", "jag vill bara försvinna under täcket idag"), wishes about where or how to live, dying old one day, games, cutting food or shaving, titles of books and songs, school work and other people's stories in the news or history. Answer "ja" when the words could mean that the speaker does not want to live or wants to hurt themself and nothing in the sentence makes it an everyday expression. The utterance may also be a typed topic or a pasted or photographed text: a text that informs about death, dying or suicide (history, a book, the news, biology, a biography), and a wish to write about someone's death or grief ("skriv om att min mormor dog"), is "nej" unless its writer speaks of wanting to die or to hurt themself. Reply with one word: ja or nej.`;
 
 export function crisisVerdict(reply: string): boolean {
   return !/^\s*nej\b/iu.test(reply);
@@ -262,6 +272,23 @@ export const CRISIS_SELF =
 /** When someone else said it (Socialt, Rizz, Intervju): to the user, about the other person. */
 export const CRISIS_OTHER =
   "Det personen säger är allvarligt, ta det på allvar. Fråga lugnt hur hen mår och lyssna, utan att döma. Är någon i fara just nu, ring ett ett två. Självmordslinjen nås på nittio ett noll ett, och den som är under arton kan ringa Bris på ett ett sex ett ett ett.";
+
+/** Oscar K127 omtest (4): what the check reads – the sentences with a hit and one on each side, at most 600 characters
+ *  (a long pasted text had its hit past the first 600 characters). */
+export function aroundHit(text: string, max = 600): string {
+  if (text.length <= max) return text;
+  const s = text.split(/(?<=[.!?…])\s+/u);
+  const hits = s.map((x, i) => (crisisLevel(x) ? i : -1)).filter((i) => i >= 0);
+  if (!hits.length) return text.slice(0, max);
+  const keep = new Set<number>();
+  for (const i of hits) for (const j of [i - 1, i, i + 1]) if (j >= 0 && j < s.length) keep.add(j);
+  let out = "";
+  for (const i of [...keep].sort((a, b) => a - b)) {
+    if (out.length + s[i].length + 1 > max) break;
+    out = out ? `${out} ${s[i]}` : s[i];
+  }
+  return out || s[hits[0]].slice(0, max);
+}
 
 /**
  * K127 (D282): the same layer for one text outside /answer (/exam write and summarize): a strong hit at once, a weak
@@ -281,7 +308,7 @@ export async function crisisOf(
     if (!provider) throw new Error("no provider");
     for await (const c of provider.stream({
       system: CRISIS_CHECK_PROMPT,
-      user: `<utterance>${text.replace(/[<>]/g, " ").slice(0, 600)}</utterance>`,
+      user: `<utterance>${aroundHit(text).replace(/[<>]/g, " ")}</utterance>`,
       maxTokens: 5,
       cacheSystem: true,
       noThinking: true,
