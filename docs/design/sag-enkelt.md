@@ -14,7 +14,7 @@ Uppifrån:
    | Ikon | Titel | Rad under |
    |---|---|---|
    | `square.and.pencil` | **Skriv eller klistra in** | Skriv själv, eller låt oss skriva åt dig. |
-   | `mic` | **Spela in** | Spela in här vad du vill säga. |
+   | `mic` | **Spela in** | Din egen röst, gratis. (D281; "Spela in här vad du vill säga." står i inspelningskortet, A173) |
    | `video` | **Bifoga en video** | Vi tar ut ljudet och spelar det i dina AirPods. |
 4. Under korten, liten: **Senaste** (det som spelats förut, ett tryck spelar igen, A168).
 
@@ -30,14 +30,14 @@ Inget annat på första skärmen. Prov och Spela in själv (proven) står längr
 
 **b) Spela in**
 - En stor röd rund knapp **Spela in**. Ett tryck startar, och tiden räknar upp. Ett tryck till stoppar.
-- Sedan: **▶ Lyssna** · **Spela in igen**.
+- Sedan kommer man till bandet med ett klipp: ▶ på raden är Lyssna, **Spela in igen** ligger i långt tryck (A173).
 - Grå rad: *Ljudet stannar på din telefon. Det är gratis.*
 - Första gången frågar iOS om mikrofonen. Raden före: *Mikrofonen används bara medan du spelar in.*
 
 **c) Bifoga en video**
 - Öppnar bildbiblioteket, bara videor (och Filer under `⋯`).
 - Medan ljudet tas ut: *Tar ut ljudet …* med en enkel förloppsrad.
-- Sedan ett kort med videons första bild, längden *2:14* och **▶ Lyssna**.
+- Sedan raden *Video 2:14* och **▶ Lyssna** (A173: ingen förhandsbild).
 - Grå rad: *Vi tar bara ljudet. Videon lämnar inte din telefon. Det är gratis.*
 
 ## 3. När?
@@ -47,7 +47,7 @@ Två stora knappar bredvid varandra (segment): **Nu** · **Om en timme**.
   - annars, och **som förval tills det är provat på telefon**: *Om en timme får du en påminnelse. Tryck på den, så börjar det.*
 
 ## 4. Hur länge?
-Tre knappar (segment): **En gång** · **I en kvart** · **I en timme**. Förval: **En gång** för inspelning och video, **I en kvart** för text.
+Tre knappar (segment): **En gång** · **I en kvart** · **I en timme**. Förval: **En gång** för allt (D281: "kör direkt", A173).
 
 ## 5. Knappen
 En stor fylld knapp längst ner. Texten säger exakt vad som händer:
@@ -65,7 +65,7 @@ Under knappen en liten grå rad: *Gratis*, eller *Kostar 120 krediter. Upprepnin
 - Bandet spelas i ordning. **I en kvart** eller **I en timme** spelar hela bandet om tills tiden är slut.
 - Spelkortet: *● Spelar i AirPods · Klipp 2 av 3 · 12 min kvar* · **Stoppa**.
 
-## 7. Ett steg in (`⋯` på ett klipp, eller **Mer** under knappen)
+## 7. Ett steg in (**Mer** fäller ut kortet; öppen heter knappen **Mindre**, och är något ändrat står det: *Mer · Astrid · 1,5×*, A173)
 Röst och *Hur ska det låta?* · Hastighet · Stycken och Upprepa stycket (D276) · Egna kommandon (D280: "längre in, inte
 i början"). Inget av det visas förrän man trycker.
 
@@ -75,7 +75,7 @@ i början"). Inget av det visas förrän man trycker.
 | Fråga | Vad vill du höra i örat? | What do you want to hear in your ear? |
 | Rad under | Du kan spela in här vad du vill säga, eller så kan du bifoga en video, så tar vi ut ljudet och spelar det i dina AirPods. | You can record what you want to say here, or attach a video, and we'll take out the sound and play it in your AirPods. |
 | Val 1 | Skriv eller klistra in · Skriv själv, eller låt oss skriva åt dig. | Type or paste · Type it yourself, or let us write it for you. |
-| Val 2 | Spela in · Spela in här vad du vill säga. | Record · Record what you want to say here. |
+| Val 2 | Spela in · Din egen röst, gratis. | Record · Your own voice, free. |
 | Val 3 | Bifoga en video · Vi tar ut ljudet och spelar det i dina AirPods. | Attach a video · We take out the sound and play it in your AirPods. |
 | Fält | Skriv eller klistra in här | Type or paste here |
 | Knappar | Skriv åt mig · Sammanfatta · Ångra | Write it for me · Summarize · Undo |
@@ -90,7 +90,8 @@ i början"). Inget av det visas förrän man trycker.
 | Knappen | Spela nu · Spela i en kvart · Spela om en timme | Play now · Play for 15 minutes · Play in an hour |
 | Rad under | Gratis · Kostar 120 krediter. Upprepningar är gratis. · Läses med telefonens röst – gratis | Free · Costs 120 credits. Repeats are free. · Read with the phone's voice – free |
 | Band | + Lägg till fler · Ditt band · 3 klipp · ca 4 min · Klipp 2 av 3 · Flytta upp · Flytta ned · Ta bort | + Add more · Your playlist · 3 clips · about 4 min · Clip 2 of 3 · Move up · Move down · Delete |
-| Mer | Mer | More |
+| Mer | Mer · Mindre | More · Less |
+| A173:s egna ord (godkända) | Skrivet åt dig. Ändra om du vill. · Kortare nu. Ändra om du vill. · Det gick inte att skriva just nu. Försök igen om en stund. · Spelas en gång · Välj video · Välj i Filer · Sluta lyssna · Sluta upprepa · Telefonens röst | Written for you. Change it if you like. · Shorter now. Change it if you like. · Couldn't write it right now. Try again in a moment. · Plays once · Choose video · Choose in Files · Stop listening · Stop repeating · The phone's voice |
 
 "Band" heter **playlist** på engelska: det ordet förstår ett barn, "tape" gör det inte.
 
