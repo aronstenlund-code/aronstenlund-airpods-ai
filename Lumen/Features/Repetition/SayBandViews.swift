@@ -227,14 +227,52 @@ struct SayVideoCard: View {
     }
 }
 
+/// D281: a band that waits for its time ("Om en timme"). What waits is always on the screen, whatever else is open:
+/// a clear countdown in the Lock Screen's words, what will happen, and the way to call it off. (A press on the
+/// AirPods does nothing during the wait, so Avbryt here is the way.)
+struct SayWaitingCard: View {
+    let band: SayBandModel
+    /// The player, for the wait's own state (the time has come but the AirPods are out).
+    let session: RepetitionSession
+    let later: SayLater
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            TimelineView(.periodic(from: .now, by: 15)) { context in
+                Label(session.waitsForHeadphones ? SayBandText.waitsForAirPods : SayBandText.startsIn(later.at.timeIntervalSince(context.date)),
+                      systemImage: session.waitsForHeadphones ? "airpods" : "clock")
+                    .font(.title3.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(SayText.accent)
+                    .accessibilityIdentifier("say.later")
+            }
+            Text(verbatim: SayBandText.laterLine)
+                .font(.footnote)
+                .opacity(0.7)
+                .fixedSize(horizontal: false, vertical: true)
+            Button {
+                band.cancelLater()
+            } label: {
+                Text(verbatim: SayStartText.cancelLater).lineLimit(1).frame(minHeight: 28)
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+            .tint(SayText.accent)
+            .accessibilityIdentifier("say.later.cancel")
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .sayDarkCard()
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("say.waiting")
+    }
+}
+
 /// Ke99 §3–§6, D281: the band. Its clips in order (a long press moves or removes one; a recording and a video can be
 /// listened to here), "Lägg till fler" with the three choices in a smaller size, and then the two small questions
 /// and the one button. One press on Spela is enough: now and once are chosen. A band that waits for its time says
 /// when it starts, counts down, and can be called off.
 struct SayBandCard: View {
     let band: SayBandModel
-    /// The player, for the wait's own state (the time has come but the AirPods are out).
-    let session: RepetitionSession
     @Binding var storedHowLong: Int
     /// "Lägg till fler" is unfolded (the parent unfolds it after a first clip was put on the band from the field).
     @Binding var addsMore: Bool
@@ -252,7 +290,6 @@ struct SayBandCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if let later = band.later { waiting(later) }
             if band.clips.count > 1 {
                 Text(verbatim: SayBandText.summary(clips: band.clips.count, seconds: band.seconds))
                     .font(.footnote.weight(.semibold))
@@ -309,7 +346,6 @@ struct SayBandCard: View {
         .animation(SayMotion.change(reduceMotion), value: band.clips)
         .animation(SayMotion.change(reduceMotion), value: when)
         .animation(SayMotion.change(reduceMotion), value: addsMore)
-        .animation(SayMotion.change(reduceMotion), value: band.later)
         .sayDarkCard()
         .task(id: band.clips) { cost = await band.cost() }
         .onDisappear { band.stopPreview() }
@@ -325,34 +361,6 @@ struct SayBandCard: View {
                 .accessibilityAddTraits(.isHeader)
             answers()
         }
-    }
-
-    /// D281: what waits is said, with a clear countdown and the way to call it off.
-    private func waiting(_ later: SayLater) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            TimelineView(.periodic(from: .now, by: 15)) { context in
-                Label(session.waitsForHeadphones ? SayBandText.waitsForAirPods : SayBandText.startsIn(later.at.timeIntervalSince(context.date)),
-                      systemImage: session.waitsForHeadphones ? "airpods" : "clock")
-                    .font(.title3.weight(.semibold))
-                    .monospacedDigit()
-                    .foregroundStyle(SayText.accent)
-                    .accessibilityIdentifier("say.later")
-            }
-            Text(verbatim: SayBandText.laterLine)
-                .font(.footnote)
-                .opacity(0.7)
-                .fixedSize(horizontal: false, vertical: true)
-            Button {
-                band.cancelLater()
-            } label: {
-                Text(verbatim: SayStartText.cancelLater).lineLimit(1).frame(minHeight: 28)
-            }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
-            .tint(SayText.accent)
-            .accessibilityIdentifier("say.later.cancel")
-        }
-        .transition(SayMotion.appear)
     }
 
     private func symbol(_ kind: SayClip.Kind) -> String {

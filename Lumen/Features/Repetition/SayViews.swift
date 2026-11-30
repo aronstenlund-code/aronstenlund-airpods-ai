@@ -443,8 +443,13 @@ struct SayInAirPodsField: View {
             if SayText.stagedKeyboardNumbers { Text(verbatim: keyboardNumbers).font(.caption2.monospaced()) }
             #endif
             heading
+            // D281: what waits for its time is always on the screen, whatever else is open, with Avbryt.
+            if let band = model.band, let later = band.later {
+                SayWaitingCard(band: band, session: model.session, later: later).transition(SayMotion.appear)
+            }
             faces
         }
+        .animation(SayMotion.change(reduceMotion), value: model.band?.later)
         .animation(SayMotion.change(reduceMotion), value: bandIsShown)
         .animation(SayMotion.change(reduceMotion), value: face)
         .animation(SayMotion.change(reduceMotion), value: noteParts.count > 1)
@@ -568,7 +573,7 @@ struct SayInAirPodsField: View {
         if face == .choices {
             if let band = model.band, bandIsShown {
                 // A173 (Ke99 §6): what is to be played, or waits for its time, with "Lägg till fler".
-                SayBandCard(band: band, session: model.session, storedHowLong: $storedHowLong, addsMore: $addsMore) { choice = $0 }
+                SayBandCard(band: band, storedHowLong: $storedHowLong, addsMore: $addsMore) { choice = $0 }
                     .transition(SayMotion.appear)
             } else {
                 choiceCards.transition(SayMotion.appear)
