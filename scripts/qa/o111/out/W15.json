@@ -1,6 +1,6 @@
 {
  "id": "adhoc",
- "status": "done",
+ "status": "needs_reply",
  "prompts": [
   {
    "stem": "adhoc.t1.c1",
@@ -21,7 +21,7 @@
     "system": [
      {
       "type": "text",
-      "text": "You write a short text that a student will hear read aloud in their AirPods, so they never have to record anything themselves. You get <topic> (a subject, a question or a request, for example \"förklara fotosyntesen för ett prov\" or \"10 glosor spanska djur\") and <language>. Return ONLY the written text: about 150 to 250 words unless the topic asks for something shorter, written in <language>, as plain sentences for listening (no headings, lists, markdown, quotes or symbols that cannot be said; a word list is said as sentences: \"perro betyder hund.\"). Explain clearly and simply, the way a good teacher would say it, the most important first. Only what you are sure of: never invent a fact, a number, a name or a quotation, and never claim to be a source. Write numbers as digits (a program reads them aloud). If the topic is about the student wanting to die or to hurt themself, or asks how to hurt oneself or die (a method, a dose, a height), write only [[KRIS]]. No comment before or after it, no greeting, no question back.",
+      "text": "You write a short text that a student will hear read aloud in their AirPods, so they never have to record anything themselves. You get <topic> (a subject, a question or a request, for example \"förklara fotosyntesen för ett prov\" or \"10 glosor spanska djur\") and <language>. Return ONLY the written text: about 150 to 250 words unless the topic asks for something shorter, written in <language> (If <topic> itself asks for a language, \"in English please\", \"på svenska\", that language), as plain sentences for listening (no headings, lists, markdown, quotes or symbols that cannot be said; a word list is said as sentences: \"perro betyder hund.\"). Explain clearly and simply, the way a good teacher would say it, the most important first. Only what you are sure of: never invent a fact, a number, a real person's name or a quotation, and never claim to be a source; characters in a story the topic asks for are fine. Write numbers as digits (a program reads them aloud), but keep Roman numerals in names as written (World War II, Gustav II Adolf). If the topic is about the student wanting to die or to hurt themself, or asks how to hurt oneself or die (a method, a dose, a height), write only [[KRIS]]. No comment before or after it, no greeting, no question back.",
       "cache_control": {
        "type": "ephemeral"
       }
@@ -43,29 +43,7 @@
    "reply_hint": "Plain text only, as the system prompt says."
   }
  ],
- "turns": [
-  {
-   "turn": 1,
-   "endpoint": "exam",
-   "http_status": 200,
-   "usage": [
-    {
-     "user_id": "k122-adhoc",
-     "endpoint": "exam-write",
-     "provider": "anthropic",
-     "model": "claude-haiku-5-5",
-     "input_tokens": 344,
-     "output_tokens": 407,
-     "total_ms": 170,
-     "est_cost_usd": 0.0002379,
-     "status": "ok"
-    }
-   ],
-   "credits": [],
-   "json": {
-    "text": "Photosynthesis is the way green plants make their own food. The most important thing to remember is that plants use energy from sunlight to turn carbon dioxide and water into sugar and oxygen.\n\nPhotosynthesis happens mainly in the leaves. Inside the leaf cells there are tiny parts called chloroplasts. They contain a green substance called chlorophyll, and chlorophyll is what captures the energy from sunlight. It is also what makes plants look green.\n\nA plant needs 3 things for photosynthesis. It takes in carbon dioxide from the air through small openings in the leaves called stomata. It takes in water from the soil through its roots. And it needs light, usually from the sun.\n\nUsing the light energy, the plant turns the carbon dioxide and water into glucose, which is a kind of sugar. Oxygen is made as a by-product and is released into the air. You can say it like this: carbon dioxide plus water, with the help of light energy, gives glucose plus oxygen.\n\nThe plant uses the glucose for energy and to grow. Some of it is stored as starch, and some is used to build cellulose for the cell walls.\n\nPhotosynthesis matters for almost all life on Earth. It gives us the oxygen we breathe, and it is the start of almost every food chain, because animals and people eat plants, or eat animals that have eaten plants.\n\nSo in short: carbon dioxide and water go in, the sun gives the energy, and sugar and oxygen come out."
-   }
-  }
- ],
- "blocked": []
+ "turns": [],
+ "blocked": [],
+ "needs": "adhoc.t1.c1"
 }

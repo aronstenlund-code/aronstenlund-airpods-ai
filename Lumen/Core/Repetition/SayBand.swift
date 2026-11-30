@@ -84,7 +84,7 @@ enum SayBandText {
     static var laterLine: String { String(localized: "Det börjar om en timme. Ha dina AirPods i.") }
     static var reminderTitle: String { String(localized: "Dags att lyssna") }
     static var reminderBody: String { String(localized: "Tryck här, så börjar det i dina AirPods.") }
-    static var noSoundInVideo: String { String(localized: "Videon har inget ljud.") }
+    static var noSoundInVideo: String { String(localized: "Videon har inget ljud. Välj en annan.") }
     static var videoFailed: String { String(localized: "Det gick inte att ta ut ljudet ur videon. Försök med en annan.") }
     static var soundFailed: String { String(localized: "Det gick inte att göra ljudet just nu. Försök igen.") }
 }

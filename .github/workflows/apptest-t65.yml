@@ -1,0 +1,86 @@
+name: Apptest Säg enkelt (T65)
+
+# T65 (Toby, D280/D281/D283): Säg i AirPods made simple. Part B in the test process (A174's band: three clips that
+# repeat, next/previous per clip, recordings and video sound never to the server, "om 2 minuter" begins by itself);
+# part A through the views (A173) once its test is there. Fake audio and a pretend server only (D180: 0 ElevenLabs,
+# no model calls). One macOS machine (D217). Simulator only: never a device test.
+on:
+  workflow_dispatch:
+    inputs:
+      app_ref:
+        description: "The app to test (branch or commit); the tests are this run's"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apptest-t65-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  t65:
+    name: T65 Säg enkelt (Simulator)
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: The app from app_ref (tests from this run)
+        if: ${{ inputs.app_ref != '' }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "${{ inputs.app_ref }}"
+          git checkout FETCH_HEAD -- Lumen project.yml
+          git log -1 --format='app from %h %s' FETCH_HEAD
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE_APP"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: The band in the test process (part B)
+        id: inproc
+        continue-on-error: true
+        run: |
+          set +e
+          bash scripts/apptest/t65b.sh
+          STATUS=$?
+          cat apptest-out/t65b/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $STATUS
+
+      - name: Säg through the views (part A)
+        id: views
+        if: ${{ hashFiles('scripts/apptest/t65.sh') != '' }}
+        continue-on-error: true
+        run: |
+          set +e
+          bash scripts/apptest/t65.sh
+          STATUS=$?
+          cat apptest-out/t65/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $STATUS
+
+      - name: Result
+        run: |
+          echo "in-process: ${{ steps.inproc.outcome }}, views: ${{ steps.views.outcome }}"
+          [ "${{ steps.inproc.outcome }}" = success ] && [ "${{ steps.views.outcome }}" != failure ]
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: apptest-t65
+          path: |
+            apptest-out/t65
+            apptest-out/t65b
+            !apptest-out/t65/logs/*.xcresult
+            !apptest-out/t65b/logs/*.xcresult
