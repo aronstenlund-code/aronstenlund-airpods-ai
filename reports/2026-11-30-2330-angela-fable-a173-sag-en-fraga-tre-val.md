@@ -138,3 +138,24 @@ Mer fäller ut kortet och säger vad som är ändrat.
 - Hastigheten medan något spelar ändras i spelaren (tryck på texten på spelkortet); på kortet finns den under Mer
   före Spela.
 - Egna kommandon under Mer väntar på Deangelos svar.
+
+## Tillägg 2026-12-01 00:36 – bilderna
+
+Fable screens 46532836550 (commit a66a2cdf, iPhone 17 Pro, Simulator, sv/en, ljust/mörkt; alla 56 på grenen
+`fable/screens-a173`). Tre översikter i `reports/2026-11-30-a173-bilder/`:
+
+- `a173-1-valen-skriv-mer-skriv-at-mig.jpg`: frågan och de tre valen med Senaste under; Skriv eller klistra in
+  öppnat (Skriv åt mig, Sammanfatta, eller fota en sida, När?, Hur länge?, Spela nu, Lägg till fler, Mer); Mer
+  utfällt; bladet "Vad ska det handla om?".
+- `a173-2-spela-in-video-band-engelska.jpg`: Spela in (den röda knappen), Bifoga en video, bandet med två klipp,
+  och valen på engelska i mörkt.
+- `a173-3-engelska-start-spelar-mer.jpg`: det öppnade skrivkortet på engelska, Start med prov under valen, kortet
+  medan en text spelar, och Mer utfällt.
+
+**Granskat av mig i bilderna (verifierat i CI, Simulator):** inget klipps eller bryts fel på iPhone 17 Pro, på
+svenska eller engelska; de tre knapparna för Hur länge ryms på en rad också på engelska. **Två fel hittade, rättas
+i nästa bygge:** (1) bandkortet lämnar en tom rad under Spela nu när texternas kostnad inte är känd; (2) bilden
+av skrivkortet visar ingen kostnadsrad (scenen hade ingen kostnad iscensatt; i appen kommer den när servern
+svarat). **Inte fotat än:** iPhone SE och största texten, väntan ("Startar om 59 min"), och "Mer · Astrid · 1,5×"
+på SE som Kelly bad om.
+
