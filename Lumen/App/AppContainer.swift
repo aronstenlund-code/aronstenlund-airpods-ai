@@ -220,6 +220,49 @@ final class AppContainer {
         let ownDecks = OwnDeckModel(store: ownStore, audio: OwnDeckAudio(store: ownStore, voice: ownVoice), recorder: ownRecorder)
         ownDecks.onWillRecord = { [weak repetitionModel] in repetitionModel?.end() } // one thing at a time
         repetitionModel.ownDecks = ownDecks
+        // A174 (D280): the band in "Säg i AirPods". Recordings and video sound are made and kept on the phone.
+        #if LUMEN_TESTMODE
+        // `-FakeVideoSound 1`: a pretend video (three seconds of silence) for the Simulator and Toby's tests.
+        let bandVideo: any VideoSoundExtracting = PretendVideoSound.isRequested() ? PretendVideoSound() : AVVideoSoundExtractor()
+        let bandRecorder: (any OwnRecording)? = PretendOwnRecorder.isRequested() ? PretendOwnRecorder() : nil
+        #else
+        let bandVideo: any VideoSoundExtracting = AVVideoSoundExtractor()
+        let bandRecorder: (any OwnRecording)? = nil
+        #endif
+        let bandStore = SayBandStore()
+        let band = SayBandModel(store: bandStore, recorder: bandRecorder, video: bandVideo)
+        band.player = { [weak repetitionModel, weak bandStore] clips, minutes in
+            guard let repetitionModel, let bandStore else { return .empty }
+            return await repetitionModel.playBand(clips, id: bandStore.bandID, repeatMinutes: minutes) { bandStore.url($0) }
+        }
+        band.playingPlace = { [weak repetitionModel] in repetitionModel?.playingBandClip }
+        band.endPlayback = { [weak repetitionModel] in repetitionModel?.end() } // one thing at a time
+        band.costOf = { [weak repetitionModel] text, sound in await repetitionModel?.sayCost(text, sound: sound)?.cost }
+        // D281: "Om en timme" waits in the player's own audio session, with silence playing and the countdown on
+        // the Lock Screen, and begins by itself when the time comes.
+        band.prepare = { [weak repetitionModel] clips in await repetitionModel?.prepareBand(clips) ?? .empty }
+        band.startWait = { [weak repetitionSession] date, name, over in
+            repetitionSession?.waitToBegin(until: date, name: name, then: over)
+        }
+        band.cancelWait = { [weak repetitionSession] in repetitionSession?.cancelWait() }
+        band.resumeWait = { [weak repetitionSession] in repetitionSession?.resumeWait() }
+        band.isWaiting = { [weak repetitionSession] in repetitionSession?.isWaiting ?? false }
+        band.isBusy = { [weak repetitionSession] in repetitionSession?.isActive ?? false }
+        #if LUMEN_TESTMODE
+        // D281: the hidden "om 2 minuter", for trying the wait on a phone; only with the test mode switched on.
+        band.testMode = { [weak listening] in listening?.testMode?.isEnabled ?? false }
+        #endif
+        repetitionModel.band = band
+        // The reminder a little after the time is the way back if iOS put the app to rest all the same.
+        LumenNotifications.playSayLater = { [weak band] tapped in
+            Task { await band?.reminderCame(tapped: tapped) }
+        }
+        if LumenNotifications.sayLaterTapped {
+            LumenNotifications.sayLaterTapped = false
+            Task { await band.reminderCame(tapped: true) }
+        }
+        // A plan from before the app was closed: its wait is taken up again, or it begins if its time has just come.
+        Task { await band.cameBack() }
         #if LUMEN_TESTMODE
         // A171: a page that is always read the same, for the Simulator (no camera there) and Toby's tests.
         if PretendNoteReader.isRequested() { repetitionModel.noteReader = PretendNoteReader() }

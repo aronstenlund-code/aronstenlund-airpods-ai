@@ -64,7 +64,7 @@ final class RepetitionSession {
     /// it reads is used; a part without sound yet is waited for.
     func startReading(_ drill: Drill, at sentence: Int = 0, tempo: Double = 1, saying: SayOptions? = nil,
                       audio: @escaping @MainActor (Int) -> ReadingAudio?) {
-        stop()
+        stop(startingNext: true)
         // A115 (D203): "Säg i AirPods". The text goes round until the time is out; nothing is scheduled, and it only
         // ever plays with the player on the screen.
         self.saying = saying
@@ -75,8 +75,11 @@ final class RepetitionSession {
         let parts = drill.readingParts
         guard parts.contains(where: { !$0.sentences.isEmpty }) else { return }
         if activatesAudioSession { activatePlayback() }
+        // A174: a band's stycken are its clips; a text's are its notes' parts (D278).
+        let sections = saying?.band.flatMap { ReadingSections.make(parts, starts: $0.starts, titles: $0.titles) }
+            ?? ReadingSections.of(drill)
         let reader = ReadingPlayer(parts: parts, audio: audio, source: makeSource(), timer: makeTimer(), startAt: sentence,
-                                  sections: ReadingSections.of(drill))
+                                  sections: sections)
         reader.tempo = tempo
         reader.inPace = saying?.inPace ?? false
         // A172 (D276, Kelly Ke98 §5): one's notes in "Säg i AirPods" are stepped by stycke, as music by track.
@@ -176,7 +179,7 @@ final class RepetitionSession {
                firstLap: Bool = false, cue: URL? = nil, tempo: Double = 1,
                pauseMusic: (any RepetitionPauseMusic)? = nil, remembersPlace: Bool = true,
                track: @escaping @MainActor (Int) -> RepetitionTrack?) {
-        stop()
+        stop(startingNext: true)
         guard count > 0 else { return }
         if activatesAudioSession { activatePlayback() }
         let thinking = ThinkingTime.seconds(questionCount: count, defaults: defaults)
@@ -224,6 +227,153 @@ final class RepetitionSession {
         player?.handle(event)
         reader?.handle(event)
         updateNowPlaying()
+    }
+
+    // MARK: Waiting to begin (A174, D281)
+
+    /// "Om en timme" (D281): Spela was pressed, and what was asked for begins at `until`. Until then the playback
+    /// session is on and silence plays in it (as in a waiting player, D148), so iOS keeps the app awake with the
+    /// screen locked, and the Lock Screen counts down ("Startar om 59 min"). The user started it, sees it, and can
+    /// stop it in the app; nothing plays hidden.
+    struct Wait: Equatable, Sendable {
+        var began: Date
+        var until: Date
+        /// What will play ("Ditt band"): the Lock Screen's album line.
+        var name: String
+        /// Headphones were in when it was asked for: then it does not begin on the phone's speaker.
+        var wantsHeadphones: Bool
+    }
+
+    private(set) var wait: Wait?
+    /// iOS has taken the sound (a call, another app that plays): the silence is paused. The time goes on.
+    private(set) var waitInterrupted = false
+    @ObservationIgnored private var waitTimer: (any RepetitionTimer)?
+    @ObservationIgnored private var waitOver: (@MainActor (Bool) -> Void)?
+    /// How often the wait looks at the clock (the Lock Screen's line is written again then).
+    nonisolated static let waitTick = 20.0
+    /// The time came while iOS held the sound, or with the headphones out: it still begins when that is over, at
+    /// most this long after. Later than that nothing begins by itself.
+    nonisolated static let waitLateLimit: TimeInterval = 15 * 60
+    /// Whether the sound goes to headphones now (AirPods, other Bluetooth, a cord, the car). The tests set their own.
+    @ObservationIgnored var hasHeadphones: @MainActor () -> Bool = { RepetitionSession.soundGoesToHeadphones() }
+
+    var isWaiting: Bool { wait != nil }
+    var waitSecondsLeft: TimeInterval { wait.map { max(0, $0.until.timeIntervalSince(now())) } ?? 0 }
+    /// The time has come, but the headphones it was asked for with are not in.
+    var waitsForHeadphones: Bool {
+        guard let wait, now() >= wait.until else { return false }
+        return wait.wantsHeadphones && !hasHeadphones()
+    }
+
+    nonisolated static func soundGoesToHeadphones() -> Bool {
+        let privatePorts: Set<AVAudioSession.Port> = [.headphones, .bluetoothA2DP, .bluetoothHFP, .bluetoothLE, .usbAudio, .carAudio]
+        return AVAudioSession.sharedInstance().currentRoute.outputs.contains { privatePorts.contains($0.portType) }
+    }
+
+    /// Waits until `date` with silence playing, then calls `over(true)`: what was asked for begins, and the silence
+    /// goes on until its first sound (the hold, A172). `over(false)`: the wait was given up, long after the time.
+    /// It is not called when the wait is cancelled (`cancelWait`, `stop`, or something else is started).
+    func waitToBegin(until date: Date, name: String, then over: @escaping @MainActor (Bool) -> Void) {
+        stop()
+        wait = Wait(began: now(), until: date, name: name, wantsHeadphones: hasHeadphones())
+        waitOver = over
+        waitInterrupted = false
+        if activatesAudioSession {
+            activatePlayback()
+            installObservers()
+        }
+        // The AirPods and the Lock Screen's buttons are the app's while it waits, so the countdown is shown there.
+        // A press does nothing: it neither begins early nor stops the wait (an AirPod taken out sends Pause).
+        for input in inputs {
+            input.onEvent = { [weak self] _ in self?.pressedWhileWaiting() }
+            (input as? AirPodsRepetitionInput)?.onCommand = { [weak self] _ in self?.pressedWhileWaiting() }
+            input.begin()
+        }
+        record("waiting to begin in \(Int(date.timeIntervalSince(now()))) s")
+        tickWait()
+    }
+
+    /// "Avbryt": nothing will begin.
+    func cancelWait() {
+        guard wait != nil else { return }
+        record("wait cancelled")
+        endWait(begins: false)
+    }
+
+    /// An interruption is over, or the app is open again: the silence goes on, and a time that has come begins.
+    func resumeWait(_ why: String = "the app is open") {
+        guard wait != nil else { return }
+        if waitInterrupted {
+            waitInterrupted = false
+            reactivate()
+            record("wait: \(why), goes on")
+        }
+        tickWait()
+    }
+
+    private func pressedWhileWaiting() {
+        record("press while waiting: nothing happens")
+        updateNowPlaying()
+    }
+
+    private func tickWait() {
+        guard let wait, !waitInterrupted else { return }
+        let late = now().timeIntervalSince(wait.until)
+        if late >= 0 {
+            if late > Self.waitLateLimit {
+                record("wait given up, \(Int(late)) s after the time")
+                let over = waitOver
+                endWait(begins: false)
+                over?(false)
+                return
+            }
+            if !waitsForHeadphones {
+                record("the wait is over: it begins")
+                let over = waitOver
+                endWait(begins: true)
+                over?(true)
+                return
+            }
+        }
+        let timer = waitTimer ?? makeTimer()
+        waitTimer = timer
+        timer.start(seconds: late >= 0 ? Self.waitTick : min(max(-late, 0.05), Self.waitTick)) { [weak self] in self?.tickWait() }
+        updateNowPlaying()
+    }
+
+    /// `begins`: the silence goes on as the hold for the first sound, and the audio session stays on.
+    private func endWait(begins: Bool) {
+        guard wait != nil else { return }
+        wait = nil
+        waitOver = nil
+        waitInterrupted = false
+        for input in inputs {
+            input.end()
+            input.onEvent = nil
+            (input as? AirPodsRepetitionInput)?.onCommand = nil
+        }
+        for observer in observers { NotificationCenter.default.removeObserver(observer) }
+        observers = []
+        if activatesAudioSession { MPNowPlayingInfoCenter.default().nowPlayingInfo = nil }
+        if begins, let timer = waitTimer {
+            hold = timer
+            timer.start(seconds: Self.holdSeconds) { [weak self] in self?.releaseHold() }
+        } else {
+            waitTimer?.cancel()
+            if activatesAudioSession, !begins {
+                try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            }
+        }
+        waitTimer = nil
+    }
+
+    /// What the Lock Screen says while it waits (D281): "Startar om 59 min", with the time running under it.
+    static func waitingNowPlaying(_ wait: Wait, now: Date, held: Bool = false, waitsForHeadphones: Bool = false) -> NowPlaying {
+        let total = max(wait.until.timeIntervalSince(wait.began), 1)
+        let elapsed = min(max(now.timeIntervalSince(wait.began), 0), total)
+        let title = waitsForHeadphones ? SayBandText.waitsForAirPods : SayBandText.startsIn(total - elapsed)
+        return NowPlaying(title: title, artist: "EarMind", album: wait.name, elapsed: elapsed, duration: total,
+                          rate: held || waitsForHeadphones ? 0 : 1)
     }
 
     // MARK: Before the first sound (A172)
@@ -328,6 +478,14 @@ final class RepetitionSession {
         var repeatMinutes: Int?
         /// A136 (D220.1): "Skriv i takt": slower, and a pause after each phrase. Made on the phone, costs nothing.
         var inPace = false
+        /// A174 (D280): a band of clips plays. Its clips are the player's stycken, and the Lock Screen says "Klipp".
+        var band: Band?
+
+        /// Where each clip begins among the parts that are played, and what it is called.
+        struct Band: Equatable, Sendable {
+            var starts: [Int]
+            var titles: [String]
+        }
     }
 
     /// A115: set while a text from "Säg i AirPods" is read (the player then says "Spelar i AirPods" and shows the lap).
@@ -359,13 +517,22 @@ final class RepetitionSession {
     /// A168: the quiz played last and when (one is remembered, for "Fortsätt" and for the order on Start).
     var lastProgress: RepetitionProgress? { RepetitionProgress.load(defaults) }
 
-    func stop() {
+    func stop() { stop(startingNext: false) }
+
+    /// `startingNext`: something is started right after (the start calls this first). A hold for the first sound
+    /// then goes on until that sound plays (`releaseHold`), so the audio session is never off in between: after a
+    /// wait with the screen locked (D281), iOS may not let the app turn it on again.
+    private func stop(startingNext: Bool) {
+        // A174: a wait to begin ends when something else takes the player; its plan is the band's to keep.
+        if wait != nil { endWait(begins: false) }
         // A172: a hold for the first sound ends with whatever it waited for.
         let wasHolding = hold != nil
-        hold?.cancel()
-        hold = nil
+        if !startingNext {
+            hold?.cancel()
+            hold = nil
+        }
         guard player != nil || reader != nil else {
-            if wasHolding, activatesAudioSession {
+            if wasHolding, !startingNext, activatesAudioSession {
                 try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
             }
             return
@@ -433,9 +600,16 @@ final class RepetitionSession {
     func interruption(typeRaw: UInt, optionsRaw: UInt) {
         switch AVAudioSession.InterruptionType(rawValue: typeRaw) {
         case .began?:
+            if wait != nil {
+                // D281: iOS has taken the sound (a call, another app that plays). The silence is paused; the time goes on.
+                waitInterrupted = true
+                waitTimer?.cancel()
+                record("wait: interrupted, the time goes on")
+            }
             player?.systemPaused("interruption")
             reader?.systemPaused("interruption")
         case .ended?:
+            if wait != nil { resumeWait("interruption ended") }
             if AVAudioSession.InterruptionOptions(rawValue: optionsRaw).contains(.shouldResume) {
                 if activatesAudioSession { try? AVAudioSession.sharedInstance().setActive(true) }
                 player?.systemResumed("interruption ended")
@@ -452,6 +626,14 @@ final class RepetitionSession {
     /// A172: iOS restarted its sound services (rare). The open file is dead: the text pauses, keeps its place, and a
     /// press opens the file again.
     func mediaServicesReset() {
+        if wait != nil {
+            // The silent player is dead: a new one, and the session asked for again.
+            waitTimer?.cancel()
+            waitTimer = nil
+            waitInterrupted = false
+            if activatesAudioSession { activatePlayback() }
+            tickWait()
+        }
         reader?.systemLostSound()
         player?.systemPaused("media services reset")
         record("media services reset: waits for a press")
@@ -486,7 +668,8 @@ final class RepetitionSession {
         var rate: Double
     }
 
-    static func sayingNowPlaying(_ reader: ReadingPlayer, notes: String) -> NowPlaying {
+    /// A174: `clips`: a band plays, and the line under the title is "EarMind · Klipp 2 av 3".
+    static func sayingNowPlaying(_ reader: ReadingPlayer, notes: String, clips: Bool = false) -> NowPlaying {
         let section = reader.currentSection
         let time = reader.sectionTime
         let playing = reader.phase == .reading && !reader.isPaused
@@ -494,7 +677,7 @@ final class RepetitionSession {
         let number = reader.sectionIndex + 1
         let count = max(reader.sections.count, 1)
         return NowPlaying(title: section?.title ?? notes,
-                          artist: "EarMind · " + NoteText.place(number, of: count),
+                          artist: "EarMind · " + (clips ? SayBandText.place(number, of: count) : NoteText.place(number, of: count)),
                           album: notes, elapsed: time?.elapsed, duration: time?.duration, rate: playing ? speed : 0)
     }
 
@@ -508,8 +691,25 @@ final class RepetitionSession {
     }
 
     private func updateNowPlaying() {
+        if let wait {
+            guard activatesAudioSession else { return }
+            let shown = Self.waitingNowPlaying(wait, now: now(), held: waitInterrupted, waitsForHeadphones: waitsForHeadphones)
+            var info: [String: Any] = [
+                MPMediaItemPropertyTitle: shown.title,
+                MPMediaItemPropertyArtist: shown.artist,
+                MPMediaItemPropertyAlbumTitle: shown.album,
+                MPNowPlayingInfoPropertyPlaybackRate: shown.rate,
+            ]
+            if let elapsed = shown.elapsed, let duration = shown.duration {
+                info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = elapsed
+                info[MPMediaItemPropertyPlaybackDuration] = duration
+            }
+            if let artwork = Self.artwork { info[MPMediaItemPropertyArtwork] = artwork }
+            MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+            return
+        }
         if activatesAudioSession, let reader, let drill, saying != nil {
-            let shown = Self.sayingNowPlaying(reader, notes: drill.title)
+            let shown = Self.sayingNowPlaying(reader, notes: drill.title, clips: saying?.band != nil)
             var info: [String: Any] = [
                 MPMediaItemPropertyTitle: shown.title,
                 MPMediaItemPropertyArtist: shown.artist,

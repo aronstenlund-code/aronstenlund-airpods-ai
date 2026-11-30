@@ -281,10 +281,20 @@ final class LumenNotifications: NSObject, UNUserNotificationCenterDelegate, Send
 
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
-        [.banner, .list]
+        // A174 (D281): "Om en timme" with the app open: it begins by itself, so there is nothing to tap.
+        if notification.request.identifier == Self.sayLaterID {
+            await MainActor.run { LumenNotifications.sayLaterCame(tapped: false) }
+            return []
+        }
+        return [.banner, .list]
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        // A174 (D281): the tap on "Om en timme"'s reminder plays the band.
+        if response.notification.request.identifier == Self.sayLaterID {
+            await MainActor.run { LumenNotifications.sayLaterCame(tapped: true) }
+            return
+        }
         let info = response.notification.request.content.userInfo
         if let id = (info[Self.drillKey] as? String).flatMap(UUID.init(uuidString:)) {
             // A108 (D194): the practice reminder opens the latest exam.

@@ -203,7 +203,7 @@ final class OwnDeckModel {
         }
     }
 
-    private static func words(for error: OwnRecordingError) -> String {
+    static func words(for error: OwnRecordingError) -> String {
         switch error {
         case .microphoneDenied:
             String(localized: "EarMind får inte använda mikrofonen. Slå på den i Inställningar › EarMind › Mikrofon.")
