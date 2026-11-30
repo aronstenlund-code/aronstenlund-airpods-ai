@@ -135,7 +135,9 @@ final class A107FlowTests: XCTestCase {
         guard tap(["Starta prov"], "Starta prov") else { return false }
         mark("STARTED")
         if wait(["Styr med dina AirPods"], 8) != nil {
-            for n in 1...3 { if let skip = wait(["Hoppa över"], 15) { tapElement(skip, "Hoppa över \(n) (no AirPods)", counted: false) } }
+            // Nightly 2026-11-28 (46133805756): the control check moved on between the look and the tap ("No matches found"),
+            // so the tap is made only on a button that is still there.
+            for n in 1...3 { if let skip = wait(["Hoppa över"], 15), skip.exists, skip.isHittable { tapElement(skip, "Hoppa över \(n) (no AirPods)", counted: false); pause(0.5) } }
             tap(["Starta ändå", "Starta prov"], "Starta on the control check", quiet: true)
         }
         var progress: [String] = []
