@@ -36,9 +36,16 @@ export const COMPRESS_MAX_CHARS = 12_000;
 export const SYSTEM_PROMPT_COMPRESS =
   `You shorten a text that a student will hear read aloud. You get <text>. Return ONLY the shortened text: about half as long, every fact, name, number and step kept, nothing added, in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). Already short notes (a few words a line, lists, headings) keep about as long: only turn them into plain sentences, never pad them. Mend obvious reading errors from a photo (1 for l, rn for m, a word broken by a hyphen or a space) without changing a fact. Keep formulas, units and symbols as written (a program reads them aloud). No comment before or after it.`;
 
+/** K126 (D280): "Skriv åt mig" – the longest topic or question the app sends. */
+export const WRITE_MAX_TOPIC = 500;
+export const SYSTEM_PROMPT_WRITE =
+  `You write a short text that a student will hear read aloud in their AirPods, so they never have to record anything themselves. You get <topic> (a subject, a question or a request, for example "förklara fotosyntesen för ett prov" or "10 glosor spanska djur") and <language>. Return ONLY the written text: about 150 to 250 words unless the topic asks for something shorter, written in <language>, as plain sentences for listening (no headings, lists, markdown, quotes or symbols that cannot be said; a word list is said as sentences: "perro betyder hund."). Explain clearly and simply, the way a good teacher would say it, the most important first. Only what you are sure of: never invent a fact, a number, a name or a quotation, and never claim to be a source. Write numbers as digits (a program reads them aloud). No comment before or after it, no greeting, no question back.`;
+export const SYSTEM_PROMPT_SUMMARIZE =
+  `You summarize a text that a student will hear read aloud. You get <text>. Return ONLY the summary text: the most important things in it, about a fifth as long (at most 250 words), in the same order, written in the same language as the text (never translated), as plain sentences for listening (no headings, lists, markdown or quotes). Nothing that is not in the text: no facts, numbers, names, examples or opinions of your own. Mend obvious reading errors from a photo without changing a fact. Keep formulas, units and symbols as written (a program reads them aloud). No comment before or after it.`;
+
 /** K120: the shortened text without a lead-in line ("Här är …:", "Here is …:"), markdown or wrapping quotes. */
 export function cleanCompressed(raw: string): string {
-  let t = raw.trim().replace(/^(?:här är|here is|here's|kortare version|shortened)[^\n]*:\s*/iu, "");
+  let t = raw.trim().replace(/^(?:här är|here is|here's|kortare version|shortened|sammanfattning|summary)[^\n]*:\s*/iu, "");
   t = t.replace(/\*\*|__|^#+\s*/gmu, "").trim();
   const q = /^["“”„«»'](.*)["“”„«»']$/su.exec(t);
   if (q) t = q[1].trim();
@@ -381,11 +388,18 @@ export function createExamHandler(deps: ExamDeps) {
     });
   /** K120 (A163, D259): Komprimera in Säg i AirPods. The text about half as long, the same content, in its own language;
    *  limited and logged as the other model actions (no credits: those are audio, counted at save). */
-  async function compress(userId: string, req: Request, b: Record<string, unknown> | null): Promise<Response> {
+  /** K126 (D280): compress, write ("Skriv åt mig") and summarize ("Sammanfatta") share the cost, limits, logging and
+   *  provider_* answers; only the prompt and the input differ. */
+  async function compress(userId: string, req: Request, b: Record<string, unknown> | null, kind: "compress" | "write" | "summarize" = "compress"): Promise<Response> {
     const t0 = Date.now();
-    const text = typeof b?.text === "string" ? b.text.trim() : "";
-    if (!text) throw new HttpError(400, "invalid_request", "text is required");
-    if (text.length > COMPRESS_MAX_CHARS) throw new HttpError(400, "invalid_request", `text: at most ${COMPRESS_MAX_CHARS} characters`);
+    const field = kind === "write" ? "topic" : "text";
+    const max = kind === "write" ? WRITE_MAX_TOPIC : COMPRESS_MAX_CHARS;
+    const text = typeof b?.[field] === "string" ? (b[field] as string).trim() : "";
+    if (!text) throw new HttpError(400, "invalid_request", `${field} is required`);
+    if (text.length > max) throw new HttpError(400, "invalid_request", `${field}: at most ${max} characters`);
+    // write: the user's language (the body's lang, else the app's language header); the others keep the text's own
+    const asked = String(b?.lang ?? b?.language ?? req.headers.get("x-earmind-lang") ?? "").toLowerCase();
+    const language = /^en/.test(asked) ? "English" : "Swedish";
     const extra = appChecks("exam", await networkKey(req), { id: userId }, { networkPerDay: cfg.networkPerDay, newUserAgeSec: 0, newUserPerHour: 0 });
     const rl = await enforceLimits(deps.rateLimiter, "exam", userId, cfg.limits, 2, extra);
     if (!rl.allowed) {
@@ -395,10 +409,13 @@ export function createExamHandler(deps: ExamDeps) {
     let out = "";
     let inTok = 0, outTok = 0, stop = "";
     for await (const c of deps.provider.stream({
-      system: SYSTEM_PROMPT_COMPRESS,
-      user: `<text>\n${sanitizeTagged(text)}\n</text>`,
-      // O110 F2: room for a reply 1.5 times the text (short notes keep their length; only what is written is billed)
-      maxTokens: Math.min(8000, Math.ceil(text.length / 2) + 200),
+      system: kind === "write" ? SYSTEM_PROMPT_WRITE : kind === "summarize" ? SYSTEM_PROMPT_SUMMARIZE : SYSTEM_PROMPT_COMPRESS,
+      user: kind === "write"
+        ? `<topic>\n${sanitizeTagged(text)}\n</topic>\n<language>${language}</language>`
+        : `<text>\n${sanitizeTagged(text)}\n</text>`,
+      // O110 F2: room for a reply 1.5 times the text (short notes keep their length; only what is written is billed);
+      // K126: a written text is about 250 words, a summary at most 250 words
+      maxTokens: kind === "compress" ? Math.min(8000, Math.ceil(text.length / 2) + 200) : 900,
       cacheSystem: true,
       signal: req.signal,
     })) {
@@ -416,7 +433,7 @@ export function createExamHandler(deps: ExamDeps) {
     if (!short) throw new HttpError(502, "provider_error", PROVIDER_DOWN, { fallback: true });
     try {
       await deps.recordUsage?.({
-        user_id: userId, endpoint: "exam-compress", provider: deps.provider.name, model: deps.provider.model,
+        user_id: userId, endpoint: `exam-${kind}`, provider: deps.provider.name, model: deps.provider.model,
         input_tokens: inTok, output_tokens: outTok, total_ms: Date.now() - t0,
         est_cost_usd: (inTok * cfg.priceInPerMTok + outTok * cfg.priceOutPerMTok) / 1e6, status: "ok",
       });
@@ -424,7 +441,7 @@ export function createExamHandler(deps: ExamDeps) {
       console.error("usage_log_failed", e instanceof Error ? e.message : String(e));
     }
     // O110 F1: whether it got shorter, so the app can say "Texten är redan kort"
-    return json({ text: short, shorter: short.length < text.length, ...(cut ? { truncated: true } : {}) });
+    return json({ text: short, ...(kind === "write" ? {} : { shorter: short.length < text.length }), ...(cut ? { truncated: true } : {}) });
   }
 
   return async (req: Request): Promise<Response> => {
@@ -460,9 +477,10 @@ export function createExamHandler(deps: ExamDeps) {
         return json({ text: await docxText(String(b?.data ?? "")) });
       }
       if (action === "compress") return await compress(user.id, req, b);
+      if (action === "write" || action === "summarize") return await compress(user.id, req, b, action); // K126 (D280)
       const drill = action === "drill" || action === "drill_answers" || action === "drill_one" || action === "read";
       if (!drill && !["parse", "hint", "grade"].includes(action)) {
-        throw new HttpError(400, "invalid_request", "action must be parse, hint, grade, summary, nav, drill, drill_answers, drill_one, read, compress or doc_text");
+        throw new HttpError(400, "invalid_request", "action must be parse, hint, grade, summary, nav, drill, drill_answers, drill_one, read, compress, write, summarize or doc_text");
       }
       const extra = appChecks("exam", await networkKey(req), user, {
         networkPerDay: cfg.networkPerDay,
