@@ -196,8 +196,10 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 >
 > 1. Say in AirPods (first screen): type or paste a text and tap "Play for 10 min". The text is spoken with
 > text-to-speech and repeats for the chosen time (10–60 minutes). Playback is always visible: the card shows "Playing in
-> AirPods", the time left, Pause and Stop, and the system Now Playing controls are used. There is no delayed or scheduled
-> playback and no hidden mode. The microphone is never used here. "How should it sound?" lets the user describe a style;
+> AirPods", the time left, Pause and Stop, and the system Now Playing controls are used. Playback is always started by
+> the user and always visible in the app and in Now Playing; there is no hidden mode (for "In an hour", see 11). The
+> microphone is used only when the user taps Record (Record it yourself), after iOS asks; typed text never uses it.
+> "How should it sound?" lets the user describe a style;
 > the app suggests a voice, or the user picks one from the voice sheet (previews are free).
 >
 > 2. Start quiz: photos, documents, a link or text become quiz questions with answers (Claude by Anthropic). Answers are
@@ -235,24 +237,14 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 > are never uploaded. Practice plays them back like a saved quiz and uses no credits; anything not recorded is read by
 > the phone's built-in voice (AVSpeechSynthesizer), also on the phone.
 
-Punkt 1 och 2 ("The microphone is never used") stämmer fortfarande: Spela in själv är en egen skärm.
+Punkt 2 ("The microphone is never used") stämmer fortfarande. Punkt 1 är ändrad 2026-11-30: med Spela in på Säg-skärmen (D280) används mikrofonen där, men bara när användaren trycker Spela in.
 
-**Punkt 11 (D281, bara om "In an hour" finns i bygget och är provat på Arons iPhone):**
-> 11. "In an hour" (Say in AirPods): the user taps Play and chooses In an hour. Playback starts right away as a scheduled
-> session the user started: until the time comes the app plays silence in the same audio session and shows a visible
-> countdown in Now Playing on the Lock Screen ("Starts in 59 min"), with Pause and Stop. When the time comes, the chosen
-> audio plays. A call or another app playing audio pauses it, and the countdown continues afterwards. Nothing is
-> recorded and the microphone is not used.
+**Punkt 11 (D281/A174, bara om bandet och "In an hour" finns i bygget och "In an hour" är provat på Arons iPhone).**
+Ke100/Kelly 2026-11-30: Angela Schrutes text nedan (ur koden, A174) är den som gäller; min kortare text lovade "Pause and
+Stop" under väntan, vilket inte stämmer (under väntan gör trycken ingenting; Avbryt finns i appen). Punkt 1 är ändrad
+samtidigt. Risken med 2.5.4 står kvar nedan.
 
-Kelly: detta är vår motivering till riktlinje 2.5.4 (bakgrundsljud för hörbart innehåll). **Risk:** granskaren kan
-ändå se tyst ljud som otillåtet. Är det nekat: ta bort "In an hour" och skicka in igen; resten påverkas inte.
-
-**Underlag till punkt 11 från kärnan (Angela Schrute, A174, 2026-11-30). Kelly äger texten ovan; det här är fakta om hur det är byggt, och en längre variant att ta ord ur.**
-
-- **"with Pause and Stop" i punkt 11 stämmer inte med koden i dag.** Under väntan gör ett tryck på låsskärmens knappar eller AirPods ingenting (en AirPod som tas ur örat skickar Pause, och det ska inte stoppa väntan); Avbryt finns i appen. Frågan om ett tryck ska betyda något står hos Deangelo/Aron (D283). Skriv "and Cancel in the app" tills det är bestämt.
-- Bandet (spellistan), inspelningen och videoljudet saknas i punkt 11 ovan; de finns i varianten här.
-
-Längre variant:
+**Punkt 11, att klistra in:**
 > 11. Playlist and "In an hour" (Say in AirPods): the user adds what they want to hear: a typed text (read with
 > text-to-speech), their own recording, or the audio of a video picked with the system photo picker. The audio is
 > taken out of the video on the phone; the video is never uploaded and is not kept. Recordings and video audio are
@@ -270,13 +262,13 @@ Längre variant:
 > To try it: Say in AirPods › type a text › When: In an hour › Play. The shortest wait in the released app is one
 > hour; a screen recording of the whole flow, with the Lock Screen, is attached.
 
-**Punkt 1 måste ändras samtidigt** (den lovar i dag att inget schemaläggs). Byt meningen "There is no delayed or scheduled playback and no hidden mode." mot: "Playback is always started by the user and always visible in the app and in Now Playing; there is no hidden mode. Scheduled playback is described in point 11."
+~~**Punkt 1 måste ändras samtidigt**~~ **Gjort (Kelly, 2026-11-30):** punkt 1 säger nu "Playback is always started by the user and always visible …; there is no hidden mode (for "In an hour", see 11)".
 
 **Före inskickning, till punkt 11 (Aron/Deangelo):**
 - **Risken är riktlinje 2.5.4** ("Multitasking apps may only use background services for their intended purposes: VoIP, audio playback, …"). Tyst ljud för att hålla en app vaken är det granskare brukar avslå. Vårt skäl är att väntan är användarstartad, synlig i Now Playing hela tiden och slutar i hörbart ljud som användaren bett om. Aron har tagit risken i D281. Blir det avslag är reservvägen redan byggd: en påminnelse som man trycker på (D283), och då tas tystnaden bort.
 - **Granskaren kan inte vänta en timme.** Spela in skärmen på Arons iPhone med det dolda valet "om 2 minuter" (testläget) och bifoga filmen. Valet finns inte i Release.
 - **Inget här är provat på telefon än.** Skicka inte in punkt 11 förrän Arons prov med låst skärm har gått igenom.
-- Mikrofonen: punkt 1 säger "The microphone is never used here". Med Spela in på Säg-skärmen (D280) stämmer det inte längre; Kelly rättar punkt 1 när A173 är klar.
+- ~~Mikrofonen i punkt 1~~ **Rättat (Kelly, 2026-11-30):** punkt 1 säger nu att mikrofonen bara används när användaren trycker Spela in, och att uppspelningen alltid startas av användaren och syns.
 
 **Före inskickning (Aron/Deangelo), inte i texten ovan:**
 - **Krediter för granskaren (O101 G1, hög):** 1 500 räcker för Säg men inte för ett prov (3 frågor ≈ 1 926, servern
