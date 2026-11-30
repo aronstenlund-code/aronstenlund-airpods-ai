@@ -42,6 +42,8 @@ enum SayText {
     static var stagedVoicesSheet = false
     /// A140: the voice the server chose from the style, for the screenshots (no server there).
     static var stagedPicked: (voiceID: String, reason: String?)?
+    /// A171: the phone's own voice reads (D270), for the screenshots.
+    static var stagedPhoneVoice = false
     /// A135: the button is "Försök igen" (with a staged line), for the screenshots.
     static var stagedRetry = false
     /// A144: Spela still waits (the spinner), for the screenshots of the 8 s line.
@@ -342,6 +344,13 @@ struct SayInAirPodsField: View {
         return nil
     }
     private var readingAloudOff: Bool { sameAsMade.map(model.isReadingAloudOff) ?? false }
+    /// D270: the phone's own voice reads the text that is in the field (the voice service is out).
+    private var readByPhone: Bool {
+        #if DEBUG
+        if SayText.stagedPhoneVoice { return !isEmpty }
+        #endif
+        return sameAsMade.map(model.isReadByPhone) ?? false
+    }
     /// The month does not cover the text (only a new text counts; the same sound again is free).
     private var tooMany: Bool {
         if let credits { return credits.cost > credits.left } // A131
@@ -1073,6 +1082,15 @@ struct SayInAirPodsField: View {
             }
         } else if readingAloudOff {
             Text(verbatim: CloudDrillAudio.unavailableLine).font(.footnote).opacity(0.7).fixedSize(horizontal: false, vertical: true)
+        } else if readByPhone {
+            // A171 (Ke98 §4, D270): no cost to show: the phone reads, and nothing is counted.
+            Text(verbatim: NoteText.phoneVoice)
+                .font(.footnote)
+                .opacity(0.7)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: typeSize.isAccessibilitySize ? .leading : .trailing)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                .accessibilityIdentifier("say.phoneVoice")
         } else if let credits {
             let short = credits.cost > credits.left
             let line = SayText.costLine(cost: credits.cost, left: credits.left, subscription: model.quota?.subscription)

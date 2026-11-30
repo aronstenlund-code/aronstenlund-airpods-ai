@@ -114,3 +114,14 @@ Inga nya. Kameran öppnas bara på ett tryck, bilden lämnar inte telefonen, och
   har lämnat det så – i listan är det tydligare att rubriken står kvar.
 - **iOS build 46171347995 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester,
   App Store-arkivet)** (verifierat i CI, Simulator). 0 ElevenLabs, inga modellanrop.
+
+## Tillägg 2026-11-30 22:40 – raden när telefonens röst läser (Ke98 §4, D270)
+
+- När rösttjänsten är slut och telefonens egen röst läser texten i fältet står "Läses med telefonens röst · gratis" /
+  "Read with the phone's voice · free" där kostnaden annars står (`say.phoneVoice`, `RepetitionModel.isReadByPhone`).
+  Test i `LumenTests/A171NotesTests.swift`. Bild: `reports/2026-11-28-a171-bilder/a171-telefonens-rost.jpg`
+  (scenen `repNotesPhone`, Fable screens 46174836351, Simulator).
+- **iOS build 46174772422 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester,
+  App Store-arkivet)** (verifierat i CI). 0 ElevenLabs.
+- Kortet medan det spelar säger fortfarande molnröstens namn (Tobys fynd T64); det rättas i A173.
+
