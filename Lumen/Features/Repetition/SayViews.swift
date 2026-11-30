@@ -49,6 +49,8 @@ enum SayText {
     static var stagedClips = false
     /// A173: one of the choices already opened (Spela in, Bifoga en video), for the screenshots.
     static var stagedChoice: SayChoice?
+    /// A173 (D281): the band waits for its time ("Startar om 59 min"), for the screenshots (no silence is played).
+    static var stagedLater = false
     static var stagedMore = false
     static var stagedTopic: String?
     /// A135: the button is "Försök igen" (with a staged line), for the screenshots.
@@ -364,9 +366,16 @@ struct SayInAirPodsField: View {
         #endif
         return SayStart.choices(clips: model.band != nil)
     }
+    /// D281: what waits for its time, if something does.
+    private var waiting: SayLater? {
+        #if DEBUG
+        if SayText.stagedLater { return SayLater(at: Date().addingTimeInterval(3_570), repeatMinutes: nil) }
+        #endif
+        return model.band?.later
+    }
     /// The band has clips, or waits for its time: it stands where the three choices stood.
     private var bandIsShown: Bool {
-        model.band.map { SayStart.showsBand(clips: $0.clips.count, waits: $0.later != nil) } ?? false
+        model.band.map { SayStart.showsBand(clips: $0.clips.count, waits: waiting != nil) } ?? false
     }
     private var bandHasClips: Bool { !(model.band?.clips.isEmpty ?? true) }
     private var face: SayStart.Face { SayStart.face(chosen: choice, plays: playing != nil, offered: offered) }
@@ -444,12 +453,12 @@ struct SayInAirPodsField: View {
             #endif
             heading
             // D281: what waits for its time is always on the screen, whatever else is open, with Avbryt.
-            if let band = model.band, let later = band.later {
+            if let band = model.band, let later = waiting {
                 SayWaitingCard(band: band, session: model.session, later: later).transition(SayMotion.appear)
             }
             faces
         }
-        .animation(SayMotion.change(reduceMotion), value: model.band?.later)
+        .animation(SayMotion.change(reduceMotion), value: waiting != nil)
         .animation(SayMotion.change(reduceMotion), value: bandIsShown)
         .animation(SayMotion.change(reduceMotion), value: face)
         .animation(SayMotion.change(reduceMotion), value: noteParts.count > 1)
@@ -573,7 +582,7 @@ struct SayInAirPodsField: View {
         if face == .choices {
             if let band = model.band, bandIsShown {
                 // A173 (Ke99 §6): what is to be played, or waits for its time, with "Lägg till fler".
-                SayBandCard(band: band, storedHowLong: $storedHowLong, addsMore: $addsMore) { choice = $0 }
+                SayBandCard(band: band, waits: waiting != nil, storedHowLong: $storedHowLong, addsMore: $addsMore) { choice = $0 }
                     .transition(SayMotion.appear)
             } else {
                 choiceCards.transition(SayMotion.appear)

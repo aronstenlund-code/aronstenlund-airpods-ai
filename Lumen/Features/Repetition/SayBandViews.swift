@@ -273,6 +273,8 @@ struct SayWaitingCard: View {
 /// when it starts, counts down, and can be called off.
 struct SayBandCard: View {
     let band: SayBandModel
+    /// The band waits for its time (the card above says when): then there is nothing to choose or press here.
+    var waits = false
     @Binding var storedHowLong: Int
     /// "Lägg till fler" is unfolded (the parent unfolds it after a first clip was put on the band from the field).
     @Binding var addsMore: Bool
@@ -310,7 +312,7 @@ struct SayBandCard: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("say.band.problem")
             }
-            if band.later == nil, !band.clips.isEmpty {
+            if !waits, !band.clips.isEmpty {
                 question(SayStartText.when) {
                     SaySegments(options: SayWhen.allCases, title: { (option: SayWhen) in SayStartText.title(option) },
                                 selection: $when, identifier: "say.when")
@@ -334,12 +336,15 @@ struct SayBandCard: View {
                                 identifier: "say.howLong")
                 }
                 playButton
-                Text(verbatim: hasText ? cost.map { SayStartText.cost($0) } ?? "" : SayStartText.free)
-                    .font(.footnote)
-                    .opacity(0.7)
-                    .monospacedDigit()
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .accessibilityIdentifier("say.band.cost")
+                // One's own sound is free; the texts' cost is said when it is known (no empty row meanwhile).
+                if let line = hasText ? cost.map({ SayStartText.cost($0) }) : SayStartText.free {
+                    Text(verbatim: line)
+                        .font(.footnote)
+                        .opacity(0.7)
+                        .monospacedDigit()
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .accessibilityIdentifier("say.band.cost")
+                }
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
