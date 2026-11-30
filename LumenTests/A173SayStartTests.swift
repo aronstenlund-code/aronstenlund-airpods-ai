@@ -38,7 +38,8 @@ import Testing
         #expect(SayChoice.allCases == [.write, .record, .video])
         #expect(SayChoice.allCases.map { SayStartText.title($0) } == ["Skriv eller klistra in", "Spela in", "Bifoga en video"])
         #expect(SayStartText.line(.write) == "Skriv själv, eller låt oss skriva åt dig.")
-        #expect(SayStartText.line(.record) == "Spela in här vad du vill säga.")
+        #expect(SayStartText.line(.record) == "Din egen röst, gratis.", "D281: no made voice and no credits")
+        #expect(SayStartText.recordPrompt == "Spela in här vad du vill säga.")
         #expect(SayStartText.line(.video) == "Vi tar ut ljudet och spelar det i dina AirPods.")
         #expect(SayChoice.allCases.map(\.symbol) == ["square.and.pencil", "mic", "video"])
         let offered = SayStart.choices(clips: true)
@@ -62,15 +63,15 @@ import Testing
 
     // MARK: När? and Hur länge?
 
-    @Test func aTextGoesRoundForAQuarterAndAClipPlaysOnceUnlessOneSaysOtherwise() {
+    /// D281 (Aron 2026-11-30): one press on Spela is enough. Now and once are chosen until one says otherwise.
+    @Test func itPlaysNowAndOnceUnlessOneSaysOtherwise() {
         #expect(SayHowLong.allCases == [.once, .quarter, .hour])
         #expect(SayHowLong.once.repeatMinutes == nil && SayHowLong.quarter.repeatMinutes == 15 && SayHowLong.hour.repeatMinutes == 60)
-        #expect(SayHowLong.chosen(stored: SayHowLong.notChosen, for: .write) == .quarter)
-        #expect(SayHowLong.chosen(stored: SayHowLong.notChosen, for: .record) == .once)
-        #expect(SayHowLong.chosen(stored: SayHowLong.notChosen, for: .video) == .once)
-        #expect(SayHowLong.chosen(stored: 60, for: .record) == .hour, "what one chose stands")
-        #expect(SayHowLong.chosen(stored: 0, for: .write) == .once)
-        #expect(SayHowLong.chosen(stored: 10, for: .write) == .quarter, "an old time that is no longer on offer")
+        #expect(SayHowLong.chosen(stored: SayHowLong.notChosen) == .once)
+        #expect(SayHowLong.chosen(stored: 60) == .hour, "what one chose stands")
+        #expect(SayHowLong.chosen(stored: 15) == .quarter)
+        #expect(SayHowLong.chosen(stored: 10) == .once, "an old time that is no longer on offer")
+        #expect(SayWhen.allCases.first == .now)
         #expect(SayHowLong.allCases.map { SayStartText.title($0) } == ["En gång", "I en kvart", "I en timme"])
         #expect(SayWhen.allCases.map { SayStartText.title($0) } == ["Nu", "Om en timme"])
         #expect(SayStartText.when == "När?" && SayStartText.howLong == "Hur länge?")
@@ -88,6 +89,20 @@ import Testing
         #expect(NoteText.phoneVoice == "Läses med telefonens röst – gratis")
         // Nothing is promised to begin by itself with the phone locked before it is tried on a phone (Ke99 §9).
         #expect(SayStartText.laterReminder == "Om en timme får du en påminnelse. Tryck på den, så börjar det.")
+    }
+
+    /// D281: "Om en timme" shows a clear countdown, and what waits is on the screen all the time.
+    @Test func whatWaitsForItsTimeIsShownWithACountdown() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        #expect(SayStart.minutesLeft(until: now.addingTimeInterval(3_600), now: now) == 60)
+        #expect(SayStart.minutesLeft(until: now.addingTimeInterval(3_540), now: now) == 59)
+        #expect(SayStart.minutesLeft(until: now.addingTimeInterval(3_539), now: now) == 59)
+        #expect(SayStart.minutesLeft(until: now.addingTimeInterval(20), now: now) == 1)
+        #expect(SayStart.minutesLeft(until: now.addingTimeInterval(-5), now: now) == 1, "never zero while it still waits")
+        #expect(SayStartText.startsIn(minutes: 59) == "Startar om 59 min")
+        #expect(SayStart.showsBand(clips: 0, waits: false) == false)
+        #expect(SayStart.showsBand(clips: 2, waits: false) && SayStart.showsBand(clips: 0, waits: true))
+        #expect(SayStartText.playing(clip: 2, of: 3) == "Spelar i AirPods · Klipp 2 av 3")
     }
 
     // MARK: Skriv åt mig (K126)
@@ -195,6 +210,11 @@ import Testing
         #expect(en("Skriv eller klistra in") == "Type or paste")
         #expect(en("Skriv själv, eller låt oss skriva åt dig.") == "Type it yourself, or let us write it for you.")
         #expect(en("Spela in här vad du vill säga.") == "Record what you want to say here.")
+        #expect(en("Din egen röst, gratis.") == "Your own voice, free.")
+        #expect(String(format: en("Startar om %lld min"), 59) == "Starts in 59 min")
+        #expect(en("Ljudet stannar på din telefon. Det är gratis.") == "The sound stays on your phone. It's free.")
+        #expect(en("Vi tar bara ljudet. Videon lämnar inte din telefon. Det är gratis.") == "We only take the sound. The video doesn't leave your phone. It's free.")
+        #expect(en("Lägg till fler") == "Add more" && en("Flytta upp") == "Move up" && en("Flytta ned") == "Move down")
         #expect(en("Bifoga en video") == "Attach a video")
         #expect(en("Vi tar ut ljudet och spelar det i dina AirPods.") == "We take out the sound and play it in your AirPods.")
         #expect(en("Skriv eller klistra in här") == "Type or paste here")

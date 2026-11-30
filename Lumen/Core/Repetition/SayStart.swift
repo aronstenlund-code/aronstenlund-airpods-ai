@@ -33,16 +33,14 @@ enum SayHowLong: Int, CaseIterable, Sendable {
     case hour = 60
 
     static let key = "say.howLong"
-    /// Stored while nothing is chosen: then the kind of clip decides.
+    /// Stored while nothing is chosen.
     static let notChosen = -1
 
     /// Nil = read once (`RepetitionSession.SayOptions`).
     var repeatMinutes: Int? { self == .once ? nil : rawValue }
 
-    /// Ke99 §4: a text goes round for a quarter unless one says otherwise; a recording and a video play once.
-    static func chosen(stored: Int, for choice: SayChoice) -> SayHowLong {
-        SayHowLong(rawValue: stored) ?? (choice == .write ? .quarter : .once)
-    }
+    /// D281 (Aron 2026-11-30): one press on Spela is enough. Until one says otherwise it plays once, now.
+    static func chosen(stored: Int) -> SayHowLong { SayHowLong(rawValue: stored) ?? .once }
 }
 
 enum SayStart {
@@ -68,6 +66,15 @@ enum SayStart {
 
     /// An opened choice is closed (back to the three) only when there are others to choose.
     static func canClose(offered: [SayChoice]) -> Bool { offered.count > 1 }
+
+    /// With clips on the band, or a band that waits for its time, the band stands where the three choices stood:
+    /// what is to be played, and what waits, is always on the screen.
+    static func showsBand(clips: Int, waits: Bool) -> Bool { clips > 0 || waits }
+
+    /// D281: "Startar om 59 min". Whole minutes left, never less than one while it waits.
+    static func minutesLeft(until start: Date, now: Date) -> Int {
+        max(1, Int((start.timeIntervalSince(now) / 60).rounded(.up)))
+    }
 
     /// What "Mer" hides that is not as it usually is, so nothing changes the sound unseen: the chosen voice, the
     /// style's first word, another speed. Nil when all of it is as usual.
@@ -96,9 +103,40 @@ enum SayStartText {
     static func line(_ choice: SayChoice) -> String {
         switch choice {
         case .write: String(localized: "Skriv själv, eller låt oss skriva åt dig.")
-        case .record: String(localized: "Spela in här vad du vill säga.")
+        // D281 (Aron): what one records is played just as it is: no made voice and no credits.
+        case .record: String(localized: "Din egen röst, gratis.")
         case .video: String(localized: "Vi tar ut ljudet och spelar det i dina AirPods.")
         }
+    }
+
+    // Spela in (Ke99 §2b)
+    static var recordPrompt: String { String(localized: "Spela in här vad du vill säga.") }
+    static var listen: String { String(localized: "Lyssna") }
+    static var stopListening: String { String(localized: "Sluta lyssna") }
+    static var recordAgain: String { String(localized: "Spela in igen") }
+    static var recordStays: String { String(localized: "Ljudet stannar på din telefon. Det är gratis.") }
+    static var microphoneOnly: String { String(localized: "Mikrofonen används bara medan du spelar in.") }
+
+    // Bifoga en video (Ke99 §2c)
+    static var chooseVideo: String { String(localized: "Välj video") }
+    static var fromFiles: String { String(localized: "Välj i Filer") }
+    static var takingOut: String { String(localized: "Tar ut ljudet …") }
+    static var videoStays: String { String(localized: "Vi tar bara ljudet. Videon lämnar inte din telefon. Det är gratis.") }
+
+    // Lägg till fler (Ke99 §6)
+    static var addMore: String { String(localized: "Lägg till fler") }
+    static var addToBand: String { String(localized: "Lägg till") }
+    static var moveUp: String { String(localized: "Flytta upp") }
+    static var moveDown: String { String(localized: "Flytta ned") }
+    static var remove: String { String(localized: "Ta bort") }
+
+    // Om en timme (D281)
+    /// "Startar om 59 min".
+    static func startsIn(minutes: Int) -> String { String(localized: "Startar om \(minutes) min") }
+    static var cancelLater: String { String(localized: "Avbryt") }
+    /// The card while a band plays: "Spelar i AirPods · Klipp 2 av 3".
+    static func playing(clip: Int, of count: Int) -> String {
+        String(localized: "Spelar i AirPods") + " · " + SayBandText.place(clip, of: count)
     }
 
     // Skriv eller klistra in

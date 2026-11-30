@@ -279,9 +279,9 @@ struct SayInAirPodsField: View {
     @Environment(\.scenePhase) private var scenePhase
     /// A173 (D280, Ke99): which of the three choices is open; nil = the question and the choices.
     @State private var choice: SayChoice?
-    /// A173 (Ke99 §4): "Hur länge?", kept to the next time. Until one has chosen, a text goes round for a quarter.
+    /// A173 (Ke99 §4): "Hur länge?", kept to the next time. Until one has chosen it plays once (D281).
     @AppStorage(SayHowLong.key) private var storedHowLong = SayHowLong.notChosen
-    private var howLong: SayHowLong { SayHowLong.chosen(stored: storedHowLong, for: .write) }
+    private var howLong: SayHowLong { SayHowLong.chosen(stored: storedHowLong) }
     /// A173 (Ke99 §7): voice, style, speed, Komprimera, the other ways to add text and the parts are one step in.
     @State private var showsMore = false
     /// A172 (Ke98 §5): the line about the AirPods' presses is said the first time a text of several parts plays.
@@ -289,6 +289,10 @@ struct SayInAirPodsField: View {
     /// A173 (K126): "Skriv åt mig" asks what the text should be about; "Sammanfatta" works on the text in the field.
     @State private var askingTopic = false
     @State private var isSummarizing = false
+    /// A173 (Ke99 §3, D281): "När?" for the text in the field. Now, until one says otherwise.
+    @State private var when: SayWhen = .now
+    /// A173 (Ke99 §6): "Lägg till fler" on the band is unfolded.
+    @State private var addsMore = false
     @AppStorage(RepetitionModel.tempoKey) private var tempo: Double = 1
     // A116 (D204, Ke69 `material.png`): "+" takes photos, pictures, a file or a link. What is read from the material is
     // put in the field, so one sees what will be read aloud.
@@ -350,14 +354,19 @@ struct SayInAirPodsField: View {
                  more: showsMore, canUndo: compression.canUndo)
     }
 
-    /// A173: a recording and a video are clips, played by the phone's clip player (A174). Until it is there the
-    /// text is the one choice, and the field is open at once.
+    /// A173: a recording and a video are clips, played by the band (A174, `model.band`). Without it (tests and
+    /// scenes that do not have it) the text is the one choice, and the field is open at once.
     private var offered: [SayChoice] {
         #if DEBUG
         if SayText.stagedClips { return SayStart.choices(clips: true) }
         #endif
-        return SayStart.choices(clips: false)
+        return SayStart.choices(clips: model.band != nil)
     }
+    /// The band has clips, or waits for its time: it stands where the three choices stood.
+    private var bandIsShown: Bool {
+        model.band.map { SayStart.showsBand(clips: $0.clips.count, waits: $0.later != nil) } ?? false
+    }
+    private var bandHasClips: Bool { !(model.band?.clips.isEmpty ?? true) }
     private var face: SayStart.Face { SayStart.face(chosen: choice, plays: playing != nil, offered: offered) }
 
     private var chars: Int { SaidText.chars(text) }
@@ -432,14 +441,9 @@ struct SayInAirPodsField: View {
             if SayText.stagedKeyboardNumbers { Text(verbatim: keyboardNumbers).font(.caption2.monospaced()) }
             #endif
             heading
-            if face == .choices {
-                choiceCards.transition(SayMotion.appear)
-                recents.transition(SayMotion.appear)
-            } else {
-                card
-                underCard
-            }
+            faces
         }
+        .animation(SayMotion.change(reduceMotion), value: bandIsShown)
         .animation(SayMotion.change(reduceMotion), value: face)
         .animation(SayMotion.change(reduceMotion), value: noteParts.count > 1)
         .animation(SayMotion.change(reduceMotion), value: showsMore)
@@ -504,6 +508,7 @@ struct SayInAirPodsField: View {
         .onChange(of: scenePhase) { _, phase in if phase == .active { lookAtClipboard() } }
         .onReceive(NotificationCenter.default.publisher(for: UIPasteboard.changedNotification)) { _ in lookAtClipboard() }
         .onChange(of: isEmpty) { setStage() }
+        .onChange(of: bandHasClips) { setStage() }
         .onChange(of: tooMany) { setStage() }
         .onChange(of: model.isSayingOnCard) { _, plays in
             setStage()
@@ -522,6 +527,31 @@ struct SayInAirPodsField: View {
         .onChange(of: blocked) { _, why in
             let line = why.map { "cannot be pressed (" + $0 + ")" } ?? "can be pressed"
             Log.repetition.info("Say: Spela \(line, privacy: .public)")
+        }
+    }
+
+    /// A173: what stands under the question. The three choices (or the band, when it has clips or waits for its
+    /// time), one opened choice, or the card of what plays.
+    @ViewBuilder
+    private var faces: some View {
+        if face == .choices {
+            if let band = model.band, bandIsShown {
+                // A173 (Ke99 §6): what is to be played, or waits for its time, with "Lägg till fler".
+                SayBandCard(band: band, storedHowLong: $storedHowLong, addsMore: $addsMore) { choice = $0 }
+                    .transition(SayMotion.appear)
+            } else {
+                choiceCards.transition(SayMotion.appear)
+                recents.transition(SayMotion.appear)
+            }
+        } else if face == .open(.record), let band = model.band {
+            SayRecordCard(band: band, onDone: { choice = nil }, onClose: { choice = nil })
+                .transition(SayMotion.appear)
+        } else if face == .open(.video), let band = model.band {
+            SayVideoCard(band: band, onDone: { choice = nil }, onClose: { choice = nil })
+                .transition(SayMotion.appear)
+        } else {
+            card
+            underCard
         }
     }
 
@@ -556,7 +586,7 @@ struct SayInAirPodsField: View {
             .padding(.horizontal, 4)
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("say.question")
-        if face == .choices {
+        if face == .choices, !bandIsShown {
             Text(verbatim: SayStartText.intro)
                 .font(.subheadline)
                 .foregroundStyle(LumenColor.secondaryText)
@@ -579,29 +609,6 @@ struct SayInAirPodsField: View {
                 .accessibilityIdentifier("say.choice.\(kind.rawValue)")
             }
         }
-    }
-
-    /// The opened choice says which it is, and closes back to the three.
-    private func openHeader(_ kind: SayChoice) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: kind.symbol).foregroundStyle(SayText.accent).accessibilityHidden(true)
-            Text(verbatim: SayStartText.title(kind)).font(.subheadline.weight(.semibold))
-            Spacer(minLength: 8)
-            Button {
-                focused = false
-                styleFocused = false
-                choice = nil
-            } label: {
-                Image(systemName: "xmark")
-                    .font(.footnote.weight(.bold))
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.pressFeedback)
-            .accessibilityLabel(SayStartText.close)
-            .accessibilityIdentifier("say.choice.close")
-        }
-        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
     private var partsList: some View {
@@ -767,7 +774,7 @@ struct SayInAirPodsField: View {
 
     /// D215.1: at most one filled button on Start. Spela is filled when there is a text that can be played (or one
     /// plays); then Starta prov is toned down.
-    private func setStage() { model.sayHoldsTheStage = model.isSayingOnCard || (!isEmpty && !tooMany) }
+    private func setStage() { model.sayHoldsTheStage = model.isSayingOnCard || (!isEmpty && !tooMany) || bandHasClips }
 
     /// A132 (D215.3, Kelly Ke72): "Senaste". The three latest said texts as capsules in a row under the card. A168: a
     /// tap plays the text again; a long press puts it back in the field (to change it first) or removes it. They are not exams: they are never
@@ -866,7 +873,9 @@ struct SayInAirPodsField: View {
             HStack(spacing: 6) {
                 Circle().fill(SayText.accent).frame(width: 8, height: 8).accessibilityHidden(true)
                 // A140 (D223): which voice speaks now (the part's own when they are mixed).
-                Text(verbatim: waiting ? String(localized: "Gör ljudet …") : SayText.playingLine(voice: speaker(drill, reader), part: model.sayingPart))
+                Text(verbatim: waiting ? String(localized: "Gör ljudet …")
+                     : model.playingBandClip.map { SayStartText.playing(clip: $0.clip, of: $0.of) } // A173: "Klipp 2 av 3"
+                     ?? SayText.playingLine(voice: speaker(drill, reader), part: model.sayingPart))
                     .font(.footnote.weight(.semibold))
             }
             .foregroundStyle(SayText.accent)
@@ -889,7 +898,8 @@ struct SayInAirPodsField: View {
             Log.repetition.info("Say: the text on the card pressed (the player opens)")
             model.showsPlayer = true
         } label: {
-            Text(verbatim: drill.saidText)
+            // A173: while a band plays, the clip that is heard now (its first words, "Inspelning 0:42").
+            Text(verbatim: model.playingBandClip != nil ? reader.currentSection?.title ?? drill.saidText : drill.saidText)
                 .font(.body.monospaced())
                 .lineLimit(3)
                 .multilineTextAlignment(.leading)
@@ -1050,7 +1060,13 @@ struct SayInAirPodsField: View {
     /// says what happens, and the cost in a small line under it. The rest is under "Mer".
     @ViewBuilder
     private var writingCard: some View {
-        if SayStart.canClose(offered: offered) { openHeader(.write) }
+        if SayStart.canClose(offered: offered) {
+            SayOpenHeader(choice: .write) {
+                focused = false
+                styleFocused = false
+                choice = nil
+            }
+        }
         HStack(alignment: .top, spacing: 8) { // the empty field keeps three rows: the mark stands at the first
             Text(verbatim: "›").foregroundStyle(SayText.accent).accessibilityHidden(true)
             TextField("", text: $text, prompt: Text(typeSize.isAccessibilitySize ? String(localized: "Skriv här") : SayStartText.fieldPrompt).foregroundStyle(SayText.ink.opacity(SayText.promptOpacity)),
@@ -1090,15 +1106,83 @@ struct SayInAirPodsField: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .transition(SayMotion.appear)
         }
-        if !isEmpty {
+        if !isEmpty, let band = model.band, bandHasClips {
+            // A173 (Ke99 §6): the band already has clips; the text is one more. When and how long are the band's.
+            addToBandButton(band).transition(SayMotion.appear)
+        } else if !isEmpty {
             Group {
+                if model.band != nil { whenRow }
                 howLongRow
                 mainButton
                 costRow
             }
             .transition(SayMotion.appear)
         }
+        if !isEmpty, let band = model.band, !bandHasClips {
+            // A173 (Ke99 §6): "+ Lägg till fler" makes a band: the text is its first clip, and the choices come back.
+            Button {
+                putOnBand(band, addsMore: true)
+            } label: {
+                Label(SayStartText.addMore, systemImage: "plus")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity, minHeight: 36)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.pressFeedback)
+            .foregroundStyle(SayText.accent)
+            .disabled(isStarting)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+            .accessibilityIdentifier("say.band.add")
+        }
         moreButton
+    }
+
+    /// The text in the field becomes a clip on the band (read by a voice when the band plays), and the field is
+    /// empty for the next one.
+    private func putOnBand(_ band: SayBandModel, addsMore unfolds: Bool) {
+        guard band.addText(text, sound: sound) != nil else { return }
+        focused = false
+        styleFocused = false
+        text = ""
+        addsMore = unfolds
+        choice = nil
+    }
+
+    private func addToBandButton(_ band: SayBandModel) -> some View {
+        Button {
+            putOnBand(band, addsMore: false)
+        } label: {
+            Label(SayStartText.addToBand, systemImage: "plus")
+                .font(.headline)
+                .frame(maxWidth: .infinity, minHeight: 28)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
+        .tint(SayText.accent)
+        .foregroundStyle(Color.black)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .accessibilityIdentifier("say.band.addText")
+    }
+
+    /// A173 (Ke99 §3, D281): "När?": now, or in an hour (then the line says what happens).
+    @ViewBuilder
+    private var whenRow: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(verbatim: SayStartText.when)
+                .font(.footnote.weight(.semibold))
+                .opacity(0.7)
+                .accessibilityAddTraits(.isHeader)
+            SaySegments(options: SayWhen.allCases, title: { (option: SayWhen) in SayStartText.title(option) },
+                        selection: $when, identifier: "say.when")
+            if when == .inAnHour {
+                Text(verbatim: SayBandText.laterLine)
+                    .font(.footnote)
+                    .opacity(0.7)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
     /// A173 (Ke99 §2a, Kevin's K126): the two helpers under the field, so one never has to record or even write
@@ -1488,7 +1572,7 @@ struct SayInAirPodsField: View {
 
     /// What the button says: exactly what happens ("Spela nu", "Spela i en kvart"); after a Spela that gave up,
     /// "Försök igen".
-    private var playTitle: String { canRetry ? String(localized: "Försök igen") : SayStartText.play(.now, howLong) }
+    private var playTitle: String { canRetry ? String(localized: "Försök igen") : SayStartText.play(when, howLong) }
 
     /// A173 (Ke99 §5; D215.1): the one big filled button, the whole width, there when there is a text to play.
     private var mainButton: some View {
@@ -1636,12 +1720,38 @@ struct SayInAirPodsField: View {
         text = String(joined.prefix(SaidText.maxChars))
     }
 
+    /// "Spela om en timme": the text becomes the band's clip, and the band waits for its time. It is shown where
+    /// the choices stood, with its countdown and Avbryt. When the band cannot wait (`band.problem` says why), the
+    /// text stays in the field.
+    private func playLater(on band: SayBandModel) {
+        guard let clip = band.addText(text, sound: sound) else { return }
+        isStarting = true
+        refused = nil
+        let minutes = howLong.repeatMinutes
+        Task {
+            let waits = await band.playLater(repeatMinutes: minutes)
+            isStarting = false
+            if waits {
+                text = ""
+                when = .now
+                choice = nil
+            } else {
+                refused = band.problem
+                band.remove(clip.id)
+            }
+        }
+    }
+
     /// Spela: the same text again plays the sound that is already made; a new text is saved and started (counted
     /// then, D185). Either way the reading player comes up, and that is where it plays.
     private func play(fromLine: Int = 0) {
         focused = false
         styleFocused = false
         hasPlayed = true
+        if when == .inAnHour, let band = model.band { // A173 (D281): the text waits on the band for its time
+            playLater(on: band)
+            return
+        }
         isStarting = true
         let text = self.text
         let minutes: Int? = howLong.repeatMinutes // A173: once, or round for a quarter or an hour

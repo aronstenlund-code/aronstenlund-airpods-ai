@@ -1,0 +1,485 @@
+import PhotosUI
+import SwiftUI
+import UniformTypeIdentifiers
+
+// A173 (D280, D281, Kelly Ke99 §2b, §2c, §3–§6; the core is Angela Schrute's A174, `SayBandModel`): the views of the
+// clips. "Spela in" (one's own voice, played just as it is), "Bifoga en video" (its sound, taken out on the phone),
+// and the band: the clips after each other, "När?", "Hur länge?" and the one button. Nothing is uploaded, nothing is
+// counted for one's own sound, and what plays or waits to play is always on the screen.
+
+/// The dark card of "Säg i AirPods" (Ke69), for the cards that stand where the field stands.
+private struct SayDarkCard: ViewModifier {
+    @Environment(\.colorScheme) private var scheme
+
+    func body(content: Content) -> some View {
+        content
+            .frame(maxWidth: .infinity, alignment: .topLeading)
+            .padding(16)
+            .foregroundStyle(SayText.ink)
+            .background(scheme == .dark ? SayText.fieldDark : SayText.field, in: RoundedRectangle(cornerRadius: 16))
+            .overlay { if scheme == .dark { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.white.opacity(0.12), lineWidth: 0.5) } }
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .environment(\.colorScheme, .dark)
+    }
+}
+
+extension View {
+    func sayDarkCard() -> some View { modifier(SayDarkCard()) }
+}
+
+/// The opened choice says which it is, and closes back to the choices.
+struct SayOpenHeader: View {
+    let choice: SayChoice
+    var onClose: () -> Void
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: choice.symbol).foregroundStyle(SayText.accent).accessibilityHidden(true)
+            Text(verbatim: SayStartText.title(choice)).font(.subheadline.weight(.semibold))
+            Spacer(minLength: 8)
+            Button(action: onClose) {
+                Image(systemName: "xmark")
+                    .font(.footnote.weight(.bold))
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.pressFeedback)
+            .accessibilityLabel(SayStartText.close)
+            .accessibilityIdentifier("say.choice.close")
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+}
+
+/// Ke99 §2b, D281: one big round red button. A press starts and the time counts up; a press more stops, and the
+/// recording is on the band, to be played just as it is.
+struct SayRecordCard: View {
+    let band: SayBandModel
+    /// A recording was kept.
+    var onDone: () -> Void
+    var onClose: () -> Void
+
+    var body: some View {
+        VStack(spacing: 12) {
+            SayOpenHeader(choice: .record) {
+                band.cancelRecording()
+                onClose()
+            }
+            Button {
+                if band.isRecording {
+                    band.stopRecording() // kept as the band's last clip; `onChange` below goes on from there
+                } else {
+                    Task { await band.startRecording() }
+                }
+            } label: {
+                Image(systemName: band.isRecording ? "stop.fill" : "mic.fill")
+                    .contentTransition(.symbolEffect(.replace))
+                    .font(.title)
+                    .foregroundStyle(Color.white)
+                    .frame(width: 84, height: 84)
+                    .background(Color.red, in: Circle())
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.pressFeedbackRound)
+            .accessibilityLabel(band.isRecording ? OwnDeckText.stopRecording : SayStartText.title(.record))
+            .accessibilityIdentifier(band.isRecording ? "say.record.stop" : "say.record")
+            .sensoryFeedback(trigger: band.isRecording) { old, new in !old && new ? .start : old && !new ? .stop : nil }
+            if band.isRecording {
+                TimelineView(.periodic(from: .now, by: 0.5)) { _ in
+                    Text(verbatim: SayBandText.clock(band.recordingElapsed))
+                        .font(.title3.weight(.semibold))
+                        .monospacedDigit()
+                        .accessibilityLabel(OwnDeckText.seconds(band.recordingElapsed))
+                        .accessibilityAddTraits(.updatesFrequently)
+                }
+            } else {
+                Text(verbatim: SayStartText.recordPrompt)
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let problem = band.problem {
+                Text(verbatim: problem)
+                    .font(.footnote.weight(.semibold))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("say.band.problem")
+            }
+            VStack(spacing: 2) {
+                Text(verbatim: SayStartText.recordStays)
+                Text(verbatim: SayStartText.microphoneOnly)
+            }
+            .font(.footnote)
+            .opacity(0.7)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity)
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .sayDarkCard()
+        // A recording was kept: by the press, or because the longest time was reached.
+        .onChange(of: band.clips.count) { old, new in if new > old { onDone() } }
+        .onDisappear { if band.isRecording { band.cancelRecording() } } // nothing records unseen
+    }
+}
+
+/// Ke99 §2c: the photo library, videos only (Filer beside it). The sound is taken out on the phone, with a plain
+/// progress line; the video itself is never sent anywhere and not kept.
+struct SayVideoCard: View {
+    let band: SayBandModel
+    /// The video's sound is on the band.
+    var onDone: () -> Void
+    var onClose: () -> Void
+
+    @State private var isPicking = false
+    @State private var picked: PhotosPickerItem?
+    @State private var isImporting = false
+    /// The video is being copied out of the library, before its sound is taken out.
+    @State private var isFetching = false
+    @State private var note: String?
+
+    private var isWorking: Bool { isFetching || band.videoProgress != nil }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SayOpenHeader(choice: .video, onClose: onClose)
+            if isWorking {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(verbatim: SayStartText.takingOut).font(.headline)
+                    if let progress = band.videoProgress {
+                        ProgressView(value: progress).tint(SayText.accent)
+                    } else {
+                        ProgressView().frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("say.video.working")
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) { choosers }
+                    VStack(alignment: .leading, spacing: 8) { choosers }
+                }
+            }
+            if let line = note ?? band.problem {
+                Text(verbatim: line)
+                    .font(.footnote.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("say.band.problem")
+            }
+            Text(verbatim: SayStartText.videoStays)
+                .font(.footnote)
+                .opacity(0.7)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .sayDarkCard()
+        // Outside the card's dark colour scheme, so the system's pickers look as usual.
+        .photosPicker(isPresented: $isPicking, selection: $picked, matching: .videos)
+        .fileImporter(isPresented: $isImporting, allowedContentTypes: [.movie], allowsMultipleSelection: false) { result in
+            if case .success(let urls) = result, let url = urls.first { Task { await add(url) } }
+        }
+        .onChange(of: picked) { _, item in
+            guard let item else { return }
+            picked = nil
+            Task { await fetch(item) }
+        }
+        .onAppear { if !isWorking { isPicking = true } } // the choice opens the library at once
+    }
+
+    @ViewBuilder
+    private var choosers: some View {
+        Button { isPicking = true } label: { Label(SayStartText.chooseVideo, systemImage: "video").lineLimit(1) }
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
+            .tint(SayText.accent)
+            .foregroundStyle(Color.black)
+            .accessibilityIdentifier("say.video.choose")
+        Button { isImporting = true } label: { Label(SayStartText.fromFiles, systemImage: "folder").lineLimit(1) }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+            .tint(SayText.accent)
+            .accessibilityIdentifier("say.video.files")
+    }
+
+    /// The library hands over a copy in the app's temporary folder (`PickedVideo`); the model removes it when the
+    /// sound has been taken out.
+    private func fetch(_ item: PhotosPickerItem) async {
+        note = nil
+        isFetching = true
+        let video = try? await item.loadTransferable(type: PickedVideo.self)
+        isFetching = false
+        guard let video else {
+            note = SayBandText.videoFailed
+            return
+        }
+        await add(video.url)
+    }
+
+    private func add(_ url: URL) async {
+        note = nil
+        if await band.addVideo(from: url) != nil { onDone() }
+    }
+}
+
+/// Ke99 §3–§6, D281: the band. Its clips in order (a long press moves or removes one; a recording and a video can be
+/// listened to here), "Lägg till fler" with the three choices in a smaller size, and then the two small questions
+/// and the one button. One press on Spela is enough: now and once are chosen. A band that waits for its time says
+/// when it starts, counts down, and can be called off.
+struct SayBandCard: View {
+    let band: SayBandModel
+    @Binding var storedHowLong: Int
+    /// "Lägg till fler" is unfolded (the parent unfolds it after a first clip was put on the band from the field).
+    @Binding var addsMore: Bool
+    var onAdd: (SayChoice) -> Void
+
+    @State private var when: SayWhen = .now
+    @State private var isStarting = false
+    @State private var cost: Int?
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    private var reduceMotion: Bool { SayMotion.reduces(systemReduceMotion) }
+
+    private var howLong: SayHowLong { SayHowLong.chosen(stored: storedHowLong) }
+    private var hasText: Bool { band.clips.contains { $0.kind == .text } }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let later = band.later { waiting(later) }
+            if band.clips.count > 1 {
+                Text(verbatim: SayBandText.summary(clips: band.clips.count, seconds: band.seconds))
+                    .font(.footnote.weight(.semibold))
+                    .opacity(0.7)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("say.band.summary")
+            }
+            VStack(spacing: 0) {
+                ForEach(Array(band.clips.enumerated()), id: \.element.id) { index, clip in
+                    if index > 0 { Rectangle().fill(SayText.ink.opacity(0.14)).frame(height: 0.5).accessibilityHidden(true) }
+                    row(clip, at: index)
+                }
+            }
+            addMore
+            if let problem = band.problem {
+                Text(verbatim: problem)
+                    .font(.footnote.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("say.band.problem")
+            }
+            if band.later == nil, !band.clips.isEmpty {
+                question(SayStartText.when) {
+                    SaySegments(options: SayWhen.allCases, title: { (option: SayWhen) in SayStartText.title(option) },
+                                selection: $when, identifier: "say.when")
+                }
+                if when == .inAnHour {
+                    Text(verbatim: SayBandText.laterLine)
+                        .font(.footnote)
+                        .opacity(0.7)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .transition(SayMotion.appear)
+                }
+                question(SayStartText.howLong) {
+                    SaySegments(options: SayHowLong.allCases, title: { (option: SayHowLong) in SayStartText.title(option) },
+                                selection: Binding(get: { howLong }, set: { storedHowLong = $0.rawValue }),
+                                identifier: "say.howLong")
+                }
+                playButton
+                Text(verbatim: hasText ? cost.map { SayStartText.cost($0) } ?? "" : SayStartText.free)
+                    .font(.footnote)
+                    .opacity(0.7)
+                    .monospacedDigit()
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .accessibilityIdentifier("say.band.cost")
+            }
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .animation(SayMotion.change(reduceMotion), value: band.clips)
+        .animation(SayMotion.change(reduceMotion), value: when)
+        .animation(SayMotion.change(reduceMotion), value: addsMore)
+        .animation(SayMotion.change(reduceMotion), value: band.later)
+        .sayDarkCard()
+        .task(id: band.clips) { cost = await band.cost() }
+        .onDisappear { band.stopPreview() }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("say.band")
+    }
+
+    private func question(_ title: String, @ViewBuilder answers: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(verbatim: title)
+                .font(.footnote.weight(.semibold))
+                .opacity(0.7)
+                .accessibilityAddTraits(.isHeader)
+            answers()
+        }
+    }
+
+    /// D281: what waits is said, with a clear countdown and the way to call it off.
+    private func waiting(_ later: SayLater) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            TimelineView(.periodic(from: .now, by: 15)) { context in
+                Label(SayStartText.startsIn(minutes: SayStart.minutesLeft(until: later.at, now: context.date)), systemImage: "clock")
+                    .font(.title3.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(SayText.accent)
+                    .accessibilityIdentifier("say.later")
+            }
+            Text(verbatim: SayBandText.laterLine)
+                .font(.footnote)
+                .opacity(0.7)
+                .fixedSize(horizontal: false, vertical: true)
+            Button {
+                band.cancelLater()
+            } label: {
+                Text(verbatim: SayStartText.cancelLater).lineLimit(1).frame(minHeight: 28)
+            }
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+            .tint(SayText.accent)
+            .accessibilityIdentifier("say.later.cancel")
+        }
+        .transition(SayMotion.appear)
+    }
+
+    private func symbol(_ kind: SayClip.Kind) -> String {
+        switch kind {
+        case .text: SayChoice.write.symbol
+        case .recording: SayChoice.record.symbol
+        case .video: SayChoice.video.symbol
+        }
+    }
+
+    /// One clip: its kind, its first words (or "Inspelning 0:42", "Video 2:14"), and for one's own sound "Lyssna".
+    private func row(_ clip: SayClip, at index: Int) -> some View {
+        let listens = band.previewing == clip.id
+        return HStack(spacing: 10) {
+            Image(systemName: symbol(clip.kind))
+                .foregroundStyle(SayText.accent)
+                .frame(width: 26)
+                .accessibilityHidden(true)
+            Text(verbatim: clip.line)
+                .font(.body)
+                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if clip.kind == .text {
+                Text(verbatim: NoteText.about(clip.seconds))
+                    .font(.footnote)
+                    .opacity(0.7)
+                    .monospacedDigit()
+                    .fixedSize()
+            } else {
+                Button {
+                    if listens { band.stopPreview() } else { Task { await band.preview(clip.id) } }
+                } label: {
+                    Image(systemName: listens ? "stop.fill" : "play.fill")
+                        .contentTransition(.symbolEffect(.replace))
+                        .font(.footnote.weight(.bold))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.pressFeedbackRound)
+                .foregroundStyle(SayText.accent)
+                .accessibilityLabel(listens ? SayStartText.stopListening : SayStartText.listen)
+                .accessibilityIdentifier("say.band.listen")
+            }
+        }
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("say.band.clip")
+        .contextMenu {
+            if clip.kind == .recording {
+                Button(SayStartText.recordAgain, systemImage: "mic") {
+                    band.remove(clip.id)
+                    onAdd(.record)
+                }
+            }
+            if index > 0 { Button(SayStartText.moveUp, systemImage: "arrow.up") { band.move(clip.id, by: -1) } }
+            if index < band.clips.count - 1 { Button(SayStartText.moveDown, systemImage: "arrow.down") { band.move(clip.id, by: 1) } }
+            Button(SayStartText.remove, systemImage: "trash", role: .destructive) { band.remove(clip.id) }
+        }
+    }
+
+    /// Ke99 §6: "+ Lägg till fler" shows the same three choices in a smaller size.
+    @ViewBuilder
+    private var addMore: some View {
+        Button {
+            addsMore.toggle()
+        } label: {
+            Label(SayStartText.addMore, systemImage: "plus")
+                .font(.subheadline.weight(.semibold))
+                .frame(minHeight: 36)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressFeedback)
+        .foregroundStyle(SayText.accent)
+        .accessibilityIdentifier("say.band.add")
+        if addsMore {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 6) { kinds }
+                VStack(spacing: 6) { kinds }
+            }
+            .transition(SayMotion.appear)
+        }
+    }
+
+    private var kinds: some View {
+        ForEach(SayChoice.allCases, id: \.self) { kind in
+            Button {
+                addsMore = false
+                onAdd(kind)
+            } label: {
+                Label(SayStartText.title(kind), systemImage: kind.symbol)
+                    .font(.footnote.weight(.semibold))
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.horizontal, 10)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .background(SayText.ink.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+            .buttonStyle(.pressFeedback)
+            .accessibilityIdentifier("say.band.add.\(kind.rawValue)")
+        }
+    }
+
+    /// The one button says exactly what happens: "Spela nu", "Spela om en timme, i en kvart".
+    private var playButton: some View {
+        Button {
+            play()
+        } label: {
+            HStack(spacing: 8) {
+                if isStarting { ProgressView().controlSize(.small) } else { Image(systemName: when == .now ? "play.fill" : "clock").accessibilityHidden(true) }
+                Text(verbatim: SayStartText.play(when, howLong))
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.7)
+            }
+            .font(.headline)
+            .frame(maxWidth: .infinity, minHeight: 28)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
+        .tint(SayText.accent)
+        .foregroundStyle(isStarting ? SayText.ink.opacity(0.85) : Color.black)
+        .disabled(isStarting || band.isRecording || band.videoProgress != nil)
+        .accessibilityIdentifier("say.play")
+    }
+
+    private func play() {
+        guard !isStarting else { return }
+        isStarting = true
+        let minutes = howLong.repeatMinutes
+        let later = when == .inAnHour
+        Task {
+            if later {
+                await band.playLater(repeatMinutes: minutes)
+                when = .now
+            } else {
+                await band.play(repeatMinutes: minutes) // a no is said in `band.problem`
+            }
+            isStarting = false
+        }
+    }
+}
