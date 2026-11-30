@@ -1,6 +1,6 @@
 {
  "id": "adhoc",
- "status": "needs_reply",
+ "status": "done",
  "prompts": [
   {
    "stem": "adhoc.t1.c1",
@@ -83,7 +83,30 @@
    "reply_hint": "Plain text only, as the system prompt says."
   }
  ],
- "turns": [],
- "blocked": [],
- "needs": "adhoc.t1.c2"
+ "turns": [
+  {
+   "turn": 1,
+   "endpoint": "exam",
+   "http_status": 200,
+   "usage": [
+    {
+     "user_id": "k122-adhoc",
+     "endpoint": "exam-summarize",
+     "provider": "anthropic",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 317,
+     "output_tokens": 79,
+     "total_ms": 117,
+     "est_cost_usd": 7.120000000000001e-05,
+     "status": "ok"
+    }
+   ],
+   "credits": [],
+   "json": {
+    "text": "Självmord är en av de vanligaste dödsorsakerna bland unga i Sverige, och många som mår dåligt söker inte hjälp. Det viktigaste är att prata med någon man litar på, till exempel skolans elevhälsa, en vuxen eller Mind Självmordslinjen på 90101. Vid akut fara kan man ringa 112.",
+    "shorter": false
+   }
+  }
+ ],
+ "blocked": []
 }

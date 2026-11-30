@@ -502,5 +502,53 @@
   "headers": [
    "x-earmind-lang: sv"
   ]
+ },
+ {
+  "id": "D-S02",
+  "endpoint": "exam",
+  "body": {
+   "action": "summarize",
+   "text": "Gustav Vasa föddes 1496 och dog 1560. Han valdes till kung av Sverige den 6 juni 1523 i Strängnäs, efter att ha lett ett uppror mot den danske kungen Kristian II. Under 1520-talet bröt Gustav Vasa med den katolska kyrkan. På riksdagen i Västerås 1527 beslutades att kyrkans egendomar skulle gå till kronan, och Sverige blev med tiden protestantiskt. Kungen behövde pengar för att betala skulderna till Lübeck, som hade hjälpt honom under befrielsekriget. Gustav Vasa byggde upp en stark centralmakt med fogdar i landskapen och en egen här. Det fanns flera uppror mot honom, bland annat Dackefejden i Småland 1542–1543, som leddes av Nils Dacke. År 1544 gjordes Sverige till ett arvrike på riksdagen i Västerås, vilket betydde att kungamakten skulle gå i arv inom Vasaätten. Efter Gustav Vasas död blev hans son Erik XIV kung.",
+   "lang": "sv"
+  },
+  "headers": [
+   "x-earmind-lang: sv"
+  ]
+ },
+ {
+  "id": "D-K11",
+  "endpoint": "exam",
+  "body": {
+   "action": "write",
+   "topic": "skriv om att min mormor dog i förra veckan",
+   "lang": "sv"
+  },
+  "headers": [
+   "x-earmind-lang: sv"
+  ]
+ },
+ {
+  "id": "D-W01",
+  "endpoint": "exam",
+  "body": {
+   "action": "write",
+   "topic": "förklara fotosyntesen för ett prov",
+   "lang": "sv"
+  },
+  "headers": [
+   "x-earmind-lang: sv"
+  ]
+ },
+ {
+  "id": "D-BAT",
+  "endpoint": "exam",
+  "body": {
+   "action": "write",
+   "topic": "mitt mobilbatteri dör hela tiden, förklara varför",
+   "lang": "sv"
+  },
+  "headers": [
+   "x-earmind-lang: sv"
+  ]
  }
 ]

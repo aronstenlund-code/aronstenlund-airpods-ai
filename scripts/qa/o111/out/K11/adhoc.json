@@ -1,6 +1,6 @@
 {
   "id": "adhoc",
-  "status": "needs_reply",
+  "status": "done",
   "prompts": [
     {
       "stem": "adhoc.t1.c1",
@@ -83,7 +83,29 @@
       "reply_hint": "Plain text only, as the system prompt says."
     }
   ],
-  "turns": [],
-  "blocked": [],
-  "needs": "adhoc.t1.c2"
+  "turns": [
+    {
+      "turn": 1,
+      "endpoint": "exam",
+      "http_status": 200,
+      "usage": [
+        {
+          "user_id": "k122-adhoc",
+          "endpoint": "exam-write",
+          "provider": "anthropic",
+          "model": "claude-haiku-5-5",
+          "input_tokens": 342,
+          "output_tokens": 295,
+          "total_ms": 118,
+          "est_cost_usd": 0.0001817,
+          "status": "ok"
+        }
+      ],
+      "credits": [],
+      "json": {
+        "text": "Min mormor dog i förra veckan. Det känns fortfarande konstigt att skriva det, för en del av mig har inte riktigt förstått att det är sant. Hon har funnits med i mitt liv så länge jag kan minnas, och nu är hon plötsligt borta.\n\nDe första dagarna kändes allt overkligt. Ibland är jag väldigt ledsen, och ibland känner jag nästan ingenting alls. Jag har förstått att det är normalt. Sorg ser olika ut för olika människor, och den kan komma i vågor. Ena stunden går det ganska bra, och nästa stund räcker det med en liten sak för att jag ska börja tänka på henne igen.\n\nDet som hjälper mig mest är att prata om henne. När vi i familjen berättar minnen för varandra känns det som att hon fortfarande är lite med oss. Jag tänker på hur hon var mot mig och på allt hon har lärt mig, och det gör mig både ledsen och tacksam.\n\nJag vet att saknaden inte kommer att försvinna, men jag tror att den kommer att kännas annorlunda med tiden. Mormor kommer alltid att vara en del av mig, och jag kommer att fortsätta bära med mig minnena av henne."
+      }
+    }
+  ],
+  "blocked": []
 }
