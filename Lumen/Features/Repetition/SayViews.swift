@@ -1088,6 +1088,7 @@ struct SayInAirPodsField: View {
             refused = nil
             canRetry = false
             compression.edited(new) // A163: an emptied field forgets the original
+            model.writer?.clearNote() // A175: the line about who wrote it belongs to the text as it was written
         }
         .padding(16)
         .foregroundStyle(SayText.ink)
@@ -1114,8 +1115,10 @@ struct SayInAirPodsField: View {
                 WriteForMeSheet(writer: writer) { written in
                     let before = text.trimmingCharacters(in: .whitespacesAndNewlines)
                     text = String((before.isEmpty ? written : before + "\n\n" + written).prefix(SaidText.maxChars))
-                    materialNote = SayStartText.written
-                    AccessibilityNotification.Announcement(SayStartText.written).post()
+                    // A175 (D286): when the phone's own model wrote (the server's was down), the line says so.
+                    let line = writer.note ?? SayStartText.written
+                    materialNote = line
+                    AccessibilityNotification.Announcement(line).post()
                 }
             }
         }
@@ -1393,7 +1396,7 @@ struct SayInAirPodsField: View {
             isCompressing = false
             isSummarizing = false
             guard text == asked else { return } // the text was changed meanwhile: it stays
-            text = compression.took(outcome, for: asked, saying: SayStartText.summarized)
+            text = compression.took(outcome, for: asked, saying: writer.note ?? SayStartText.summarized) // A175: who made it
             if let note = compression.note { AccessibilityNotification.Announcement(note).post() }
         }
     }
