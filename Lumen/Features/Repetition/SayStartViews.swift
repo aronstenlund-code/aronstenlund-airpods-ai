@@ -24,13 +24,19 @@ struct SayChoiceCard: View {
                 Text(verbatim: SayStartText.title(choice))
                     .font(.headline)
                     .foregroundStyle(Color.primary)
-                Text(verbatim: draft ?? SayStartText.line(choice))
-                    .font(.subheadline)
-                    .foregroundStyle(LumenColor.secondaryText)
-                    .lineLimit(draft == nil ? nil : 1)
+                // At the largest text sizes the line is left out, so the three choices are in sight together; it is
+                // still read out (the label below). A draft is always shown: it says the text is still there.
+                if SayStart.showsChoiceLine(largeText: typeSize.isAccessibilitySize, hasDraft: draft != nil) {
+                    Text(verbatim: draft ?? SayStartText.line(choice))
+                        .font(.subheadline)
+                        .foregroundStyle(LumenColor.secondaryText)
+                        .lineLimit(draft == nil ? nil : 1)
+                }
             }
             .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: SayStartText.title(choice) + ", " + (draft ?? SayStartText.line(choice))))
             Spacer(minLength: 4)
             if !typeSize.isAccessibilitySize {
                 Image(systemName: "chevron.right")

@@ -187,6 +187,10 @@ enum SayStart {
     /// screens the rows stand as they are.
     static func foldsAnswers(lowScreen: Bool, unfolded: Bool) -> Bool { lowScreen && !unfolded }
 
+    /// At the largest text sizes a choice says its title only, so the three choices are in sight together (pictures
+    /// of 2026-12-01: one and a half choice fit the screen). A draft is always said: the text is still there.
+    static func showsChoiceLine(largeText: Bool, hasDraft: Bool) -> Bool { hasDraft || !largeText }
+
     /// D289 (Deangelo 2026-12-01, after Kelly's Ke102): the row "Egna kommandon" under Mer is not shown until one's
     /// own words steer the band (Angela Schrute's A179). Today the commands are heard only in the listening modes, and
     /// "Säg i AirPods" has no microphone while something plays, so the row would promise what does not happen.

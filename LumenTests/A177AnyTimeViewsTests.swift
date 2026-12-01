@@ -78,6 +78,14 @@ import Testing
         #expect(SayStartText.change == "Ändra")
     }
 
+    /// Pictures at the largest text (2026-12-01): one and a half choice fit the first screen. There a choice says its
+    /// title only; a text that is already written is always said.
+    @Test func atTheLargestTextAChoiceSaysItsTitleOnly() {
+        #expect(SayStart.showsChoiceLine(largeText: false, hasDraft: false))
+        #expect(!SayStart.showsChoiceLine(largeText: true, hasDraft: false))
+        #expect(SayStart.showsChoiceLine(largeText: true, hasDraft: true) && SayStart.showsChoiceLine(largeText: false, hasDraft: true))
+    }
+
     /// Kelly (2026-12-01 21:40): with a clock time and a length chosen the button broke on two rows. The button
     /// then says the time only, and the length stands in the line above it, before the battery's words.
     @Test func withAChosenTimeTheButtonSaysTheTimeAndTheLineTheLength() {
