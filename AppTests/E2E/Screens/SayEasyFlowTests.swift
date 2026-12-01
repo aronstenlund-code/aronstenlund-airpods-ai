@@ -26,6 +26,7 @@ final class SayEasyFlowTests: XCTestCase {
     private var shots = 0
     /// The taps a user makes from Start to playing (the test's own swipes and waits are not counted).
     private var userTaps = 0
+    private var logName = "t65-log.txt"
 
     static let text = "Fotosyntesen gör socker av ljus. Körning \(Int(Date().timeIntervalSince1970) % 1_000_000)."
 
@@ -51,6 +52,116 @@ final class SayEasyFlowTests: XCTestCase {
         section("I en kvart: Klipp 1, 2, 3 och 1 igen", { bandRepeats() })
         section("Om 2 minuter (test): väntan och Avbryt", { inTwoMinutes() })
         section("Bifoga en video: biblioteket öppnas", { videoChoice() })
+    }
+
+    /// T67 (Deangelo 2026-12-01 09:45, Aron 09:31: after Ta bort a new recording could not be made; Angela Fable's
+    /// A178 asks what the screen shows at each step). Spela in → the band → a long press on the clip, Ta bort → the
+    /// question and the three choices again? → spela in a new one → Spela nu; and Nytt prov's "Spela in själv".
+    func testRecordDeleteRecordAgain() throws {
+        continueAfterFailure = true
+        let env = ProcessInfo.processInfo.environment
+        guard let folder = env["LUMEN_T65_OUT"] else { throw XCTSkip("T65 runs from scripts/apptest/t65.sh") }
+        out = URL(fileURLWithPath: folder)
+        logName = "t67-log.txt"
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        addTeardownBlock { @MainActor [weak self] in self?.writeLog() }
+        app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-FakeOwnRecorder", "1"]
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        app.launch()
+
+        guard section("Första starten till Start", { firstStart() }) else { return }
+        guard section("(1) Spela in → bandet och klippet", { recordFirst() }) else { return }
+        guard section("(2) Långt tryck på klippet → Ta bort → frågan och de tre valen", { deleteClip() }) else { return }
+        guard section("(3) Spela in igen → klippet", { recordAgain() }) else { return }
+        section("Spela nu med den nya inspelningen", { playTheNewOne() })
+        section("Nytt prov: Spela in själv", { newExamOwnDeck() })
+    }
+
+    private func screenState(_ step: String) {
+        let ids = ["say.question", "say.choice.write", "say.choice.record", "say.choice.video", "say.band", "say.band.clip",
+                   "say.band.add", "say.band.add.record", "say.band.clip.more", "say.band.problem", "say.record", "say.record.stop", "say.play"]
+        let seen = ids.map { id -> String in
+            let e = element(id)
+            return "\(id) \(e.exists ? (e.isHittable ? "hittable" : "exists") : "-")\(id == "say.band.clip" ? " ×\(clipCount())" : "")"
+        }
+        log.append("STATE \(step): " + seen.joined(separator: ", "))
+        if element("say.band.problem").exists { log.append("  say.band.problem: '\(element("say.band.problem").label)'") }
+        log.append("  texts: \(texts())")
+    }
+
+    private func recordFirst() -> Bool {
+        guard record(from: "say.choice.record") else { screenState("after (1) failed"); return false }
+        screenState("after the first recording")
+        shoot("t67-1-bandet")
+        return element("say.band").exists && clipCount() == 1 || miss("no band with one clip after the recording")
+    }
+
+    private func deleteClip() -> Bool {
+        let clip = element("say.band.clip")
+        guard clip.waitForExistence(timeout: 5) else { return miss("no say.band.clip") }
+        clip.press(forDuration: 1.5)
+        pause(1)
+        let menu = app.collectionViews.buttons.allElementsBoundByIndex.map(\.label) + app.buttons.allElementsBoundByIndex.map(\.label).filter { ["Ta bort", "Flytta upp", "Flytta ned", "Lyssna"].contains($0) }
+        log.append("the clip's menu: \(menu)")
+        shoot("t67-2-menyn")
+        guard let remove = wait(["Ta bort"], 5) else {
+            if element("say.band.clip.more").exists { note("no menu on a long press; say.band.clip.more exists") }
+            return miss("no 'Ta bort' after a long press on the clip")
+        }
+        remove.tap()
+        pause(1.5)
+        if let confirm = wait(["Ta bort"], 2), confirm.isHittable { confirm.tap(); log.append("TAP Ta bort (confirm)"); pause(1) }
+        screenState("after Ta bort")
+        shoot("t67-2-borttaget")
+        var ok = clipCount() == 0 || miss("\(clipCount()) clip(s) left after Ta bort")
+        let question = element("say.question"), record = element("say.choice.record")
+        if !question.exists { ok = miss("the question (say.question) does not come back after Ta bort") }
+        if !(record.exists && record.isHittable) { ok = miss("say.choice.record is not there to tap after Ta bort") }
+        return ok
+    }
+
+    private func recordAgain() -> Bool {
+        let fromChoices = element("say.choice.record").exists && element("say.choice.record").isHittable
+        log.append("record again from: \(fromChoices ? "say.choice.record" : "Lägg till fler › Spela in")")
+        if fromChoices {
+            guard record(from: "say.choice.record") else { screenState("after (3) failed"); return false }
+        } else {
+            guard addMore("record"), record(from: nil) else { screenState("after (3) failed"); return false }
+        }
+        screenState("after the second recording")
+        shoot("t67-3-igen")
+        if element("say.band.problem").exists { return miss("say.band.problem: '\(element("say.band.problem").label)'") }
+        return clipCount() == 1 || miss("\(clipCount()) clip(s) after recording again, expected 1")
+    }
+
+    private func playTheNewOne() -> Bool {
+        let play = element("say.play")
+        guard play.waitForExistence(timeout: 5) else { return miss("no say.play") }
+        log.append("say.play: '\(play.label)'")
+        play.tap()
+        if wait(["Styr med dina AirPods"], 4) != nil {
+            for _ in 1...3 { if let skip = wait(["Hoppa över"], 10), skip.isHittable { skip.tap() } }
+            if let go = find(["Starta ändå", "Spela"]), go.isHittable { go.tap() }
+        }
+        guard let playing = waitLabel(containing: "Spelar i AirPods", 30) else { screenState("not playing"); return miss("the new recording does not play") }
+        log.append("the card: \(playing)")
+        stopPlaying()
+        return true
+    }
+
+    private func newExamOwnDeck() -> Bool {
+        guard let open = wait(["Nytt prov"], 8) else { return miss("no Nytt prov") }
+        open.tap()
+        pause(1.5)
+        let own = element("newDrill.ownDecks")
+        let byLabel = find(["Spela in själv*"])
+        log.append("Nytt prov: newDrill.ownDecks \(own.exists), 'Spela in själv' \(byLabel?.label ?? "-")")
+        shoot("t67-nytt-prov")
+        let ok = own.exists || miss("Nytt prov has no newDrill.ownDecks (A178)")
+        tap(["Avbryt", "Stäng"])
+        return ok
     }
 
     // MARK: Sections
@@ -417,9 +528,9 @@ final class SayEasyFlowTests: XCTestCase {
     }
 
     private func writeLog() {
-        let title = "T65 Säg i AirPods enkelt through the views (simulator, not a device)"
+        let title = logName.hasPrefix("t67") ? "T67 Ta bort och spela in igen (simulator, not a device)" : "T65 Säg i AirPods enkelt through the views (simulator, not a device)"
         let text = ([title, "", "Sections:"] + sections + ["", "Log:"] + log).joined(separator: "\n")
-        try? text.write(to: out.appending(path: "t65-log.txt"), atomically: true, encoding: .utf8)
+        try? text.write(to: out.appending(path: logName), atomically: true, encoding: .utf8)
     }
 }
 #endif
