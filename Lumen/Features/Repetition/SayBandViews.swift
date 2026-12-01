@@ -284,12 +284,15 @@ struct SayBandCard: View {
     let band: SayBandModel
     /// The band waits for its time (the card above says when): then there is nothing to choose or press here.
     var waits = false
+    /// A low screen: the answers are a little lower, so Spela is nearer.
+    var compact = false
     @Binding var storedHowLong: Int
     var onAdd: (SayChoice) -> Void
 
     @State private var when: SayWhen = .now
     @State private var askingTime = false
     @State private var askingLength = false
+    @State private var answersUnfolded = false
     @State private var isStarting = false
     @State private var cost: Int?
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -321,36 +324,41 @@ struct SayBandCard: View {
                     .accessibilityIdentifier("say.band.problem")
             }
             if !waits, !band.clips.isEmpty {
-                question(SayStartText.when) {
-                    SaySegments(options: SayWhen.allCases, title: { (option: SayWhen) in SayStartText.title(option) },
-                                selection: $when, identifier: "say.when", firstRow: 2,
-                                choose: (SayStartText.pickTime, { askingTime = true }))
-                }
-                // D281: in the test mode only, a wait of two minutes, to try on a phone what an hour does.
-                .contextMenu {
-                    if let delay = band.testDelay {
-                        Button(SayStartText.inTwoMinutes, systemImage: "clock") { play(after: delay) }
+                if SayStart.foldsAnswers(lowScreen: compact, unfolded: answersUnfolded) {
+                    // Kelly (2026-12-01 19:32): on a low screen the two questions are one row, so Spela is in sight.
+                    SayAnswersRow(words: SayStartText.answers(when, howLong)) { answersUnfolded = true }
+                } else {
+                    question(SayStartText.when) {
+                        SaySegments(options: SayWhen.allCases, title: { (option: SayWhen) in SayStartText.title(option) },
+                                    selection: $when, identifier: "say.when", firstRow: 2,
+                                    choose: (SayStartText.pickTime, { askingTime = true }), compact: compact)
                     }
-                }
-                if let line = SayBandText.laterLine(when, now: Date()) {
-                    Text(verbatim: line)
-                        .font(.footnote)
-                        .foregroundStyle(SayText.dim)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .transition(SayMotion.appear)
-                }
-                question(SayStartText.howLong) {
-                    SaySegments(options: SayHowLong.offered, title: { (option: SayHowLong) in SayStartText.title(option) },
-                                selection: Binding(get: { howLong }, set: { storedHowLong = $0.rawValue }),
-                                identifier: "say.howLong", firstRow: 3,
-                                choose: (SayStartText.pickLength, { askingLength = true }))
-                }
-                if SayBandText.saysBattery(when, howLong, now: Date()) {
-                    Text(verbatim: SayBandText.battery)
-                        .font(.footnote)
-                        .foregroundStyle(SayText.dim)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("say.battery")
+                    // D281: in the test mode only, a wait of two minutes, to try on a phone what an hour does.
+                    .contextMenu {
+                        if let delay = band.testDelay {
+                            Button(SayStartText.inTwoMinutes, systemImage: "clock") { play(after: delay) }
+                        }
+                    }
+                    if let line = SayBandText.laterLine(when, now: Date()) {
+                        Text(verbatim: line)
+                            .font(.footnote)
+                            .foregroundStyle(SayText.dim)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .transition(SayMotion.appear)
+                    }
+                    question(SayStartText.howLong) {
+                        SaySegments(options: SayHowLong.offered, title: { (option: SayHowLong) in SayStartText.title(option) },
+                                    selection: Binding(get: { howLong }, set: { storedHowLong = $0.rawValue }),
+                                    identifier: "say.howLong", firstRow: 3,
+                                    choose: (SayStartText.pickLength, { askingLength = true }), compact: compact)
+                    }
+                    if SayBandText.saysBattery(when, howLong, now: Date()) {
+                        Text(verbatim: SayBandText.battery)
+                            .font(.footnote)
+                            .foregroundStyle(SayText.dim)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("say.battery")
+                    }
                 }
                 playButton
                 // One's own sound is free; the texts' cost is said when it is known (no empty row meanwhile).
@@ -367,6 +375,7 @@ struct SayBandCard: View {
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .animation(SayMotion.change(reduceMotion), value: band.clips)
         .animation(SayMotion.change(reduceMotion), value: when)
+        .animation(SayMotion.change(reduceMotion), value: answersUnfolded)
         .sayDarkCard()
         .modifier(SayWheels(askingTime: $askingTime, askingLength: $askingLength, when: $when, storedHowLong: $storedHowLong))
         .task(id: band.clips) { cost = await band.cost() }

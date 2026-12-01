@@ -176,6 +176,17 @@ enum SayStart {
         return Front(band: band, bigChoices: !band, addRow: clips > 0)
     }
 
+    /// Kelly Ke104 (part 2): on a low screen (an iPhone SE, 667 points) Spela must be in sight without scrolling when
+    /// a choice is open. There the card is a little tighter: the field shows two rows while it is not written in,
+    /// and the answers and the small rows are lower. (An iPhone mini is 812 points and has the room.)
+    static func isLow(screenHeight: Double?) -> Bool { screenHeight.map { $0 < 700 } ?? false }
+
+    /// Kelly (A177/Ke104, 2026-12-01 19:32): with "Tills jag stoppar" and "Välj längd…" the answers take a row more,
+    /// and on a low screen Spela went under the edge again. There "När?" and "Hur länge?" are one row that says what
+    /// is chosen ("Nu · En gång") with "Ändra"; a press unfolds the two rows, and they stay unfolded. On other
+    /// screens the rows stand as they are.
+    static func foldsAnswers(lowScreen: Bool, unfolded: Bool) -> Bool { lowScreen && !unfolded }
+
     /// D289 (Deangelo 2026-12-01, after Kelly's Ke102): the row "Egna kommandon" under Mer is not shown until one's
     /// own words steer the band (Angela Schrute's A179). Today the commands are heard only in the listening modes, and
     /// "Säg i AirPods" has no microphone while something plays, so the row would promise what does not happen.
@@ -368,6 +379,14 @@ enum SayStartText {
     static var whenStart: String { String(localized: "När ska det börja?") }
     static var hoursUnit: String { String(localized: "tim") }
     static var minutesUnit: String { String(localized: "min") }
+    /// The two answers as one row on a low screen: "Nu · En gång", "07:00 · Tills jag stoppar".
+    static func answers(_ when: SayWhen, _ howLong: SayHowLong, now: Date = Date()) -> String {
+        "\(title(when, now: now)) · \(title(howLong))"
+    }
+    /// The button that unfolds the two questions. Kelly (2026-12-01): in English it is "Change" ("Edit", which the
+    /// catalog has for "Ändra", sounds like editing the text; here one changes the time and the length). The
+    /// catalog's keys are the Swedish words, and "Ändra" is one key, so the English stands here.
+    static var change: String { AppLanguage.current == .en ? "Change" : String(localized: "Ändra") }
     /// The waiting card, under the time it starts.
     static var keepAirPodsIn: String { String(localized: "Ha dina AirPods i.") }
 }

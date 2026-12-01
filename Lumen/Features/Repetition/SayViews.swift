@@ -347,6 +347,10 @@ struct SayInAirPodsField: View {
     @State private var showsCommands = false
     /// A173 (Ke99 §3, D281): "När?" for the text in the field. Now, until one says otherwise.
     @State private var when: SayWhen = .now
+    /// Ke104 (part 2): a low screen (an iPhone SE). The card is a little tighter there, so Spela is in sight.
+    @State private var isLowScreen = false
+    /// A low screen: "När?" and "Hur länge?" are one row until "Ändra" is pressed.
+    @State private var answersUnfolded = false
     /// A177 (D287): the wheels of "Välj tid…" and "Välj längd…".
     @State private var askingTime = false
     @State private var askingLength = false
@@ -401,6 +405,7 @@ struct SayInAirPodsField: View {
         var waitsForSound: Bool
         var more = false
         var canUndo = false
+        var answers = false
     }
 
     private var shape: CardLook {
@@ -408,7 +413,7 @@ struct SayInAirPodsField: View {
               waitNote: waitNote, picked: picked?.voiceID, materialNote: materialNote, hasPlayed: hasPlayed,
               canRetry: canRetry, isStarting: isStarting, isReading: isReadingMaterial, hasVoices: !model.sayVoices.isEmpty,
                  waitsForSound: playing.map { $0.reader.phase == .waitingForAudio && !$0.reader.hasSounded } ?? false,
-                 more: showsMore, canUndo: compression.canUndo)
+                 more: showsMore, canUndo: compression.canUndo, answers: answersUnfolded)
     }
 
     /// A173: a recording and a video are clips, played by the band (A174, `model.band`). Without it (tests and
@@ -435,6 +440,8 @@ struct SayInAirPodsField: View {
 
     /// Ke104 (4): the text is shown cut to three rows with "…" over the field while it is not written in.
     private var showsCutText: Bool { !focused && !isEmpty }
+    /// The field's rows while it is not written in: three; two on a low screen and at the largest text.
+    private var restingRows: Int { isLowScreen || typeSize.isAccessibilitySize ? 2 : 3 }
     private var chars: Int { SaidText.chars(text) }
     private var counts: Int { SaidText.countsAs(text, perQuestion: model.quota?.prices?.read?.chars_per_question) }
     private var isEmpty: Bool { chars == 0 }
@@ -576,6 +583,10 @@ struct SayInAirPodsField: View {
             else { choice = .write } // A173: a text that came into the field (Senaste, a link) is shown in it
         }
         .onAppear { lookAtClipboard(); setStage() }
+        .onAppear {
+            let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+            isLowScreen = SayStart.isLow(screenHeight: scene.map { Double($0.screen.bounds.height) })
+        }
         #if DEBUG
         .onAppear { stageForScreenshots() }
         #endif
@@ -640,7 +651,7 @@ struct SayInAirPodsField: View {
         if face == .choices {
             if let band = model.band, bandIsShown {
                 // A173 (Ke99 §6): what is to be played, or waits for its time, with "Lägg till fler".
-                SayBandCard(band: band, waits: waiting != nil, storedHowLong: $storedHowLong) { choice = $0 }
+                SayBandCard(band: band, waits: waiting != nil, compact: isLowScreen, storedHowLong: $storedHowLong) { choice = $0 }
                     .transition(SayMotion.appear)
             } else {
                 choiceCards.transition(SayMotion.appear)
@@ -1167,7 +1178,7 @@ struct SayInAirPodsField: View {
             TextField("", text: $text, prompt: Text(typeSize.isAccessibilitySize ? String(localized: "Skriv här") : SayStartText.fieldPrompt).foregroundStyle(SayText.ink.opacity(SayText.promptOpacity)),
                       axis: .vertical)
                 // A132 (D215.4): at most 5 rows, then it scrolls inside; 3 rows when it is not being written in.
-                .lineLimit(focused ? (typeSize.isAccessibilitySize ? 2...5 : 3...5) : (typeSize.isAccessibilitySize ? 2...3 : 3...3))
+                .lineLimit(focused ? (typeSize.isAccessibilitySize ? 2...5 : 3...5) : restingRows...restingRows)
                 .focused($focused)
                 .tint(SayText.accent)
                 // Kelly Ke104 (4): while it is not written in, the text is shown sharp, at most three rows and then
@@ -1177,7 +1188,7 @@ struct SayInAirPodsField: View {
                 .overlay(alignment: .topLeading) {
                     if showsCutText {
                         Text(verbatim: text)
-                            .lineLimit(3)
+                            .lineLimit(restingRows)
                             .truncationMode(.tail)
                             .multilineTextAlignment(.leading)
                             .frame(maxWidth: .infinity, alignment: .topLeading)
@@ -1212,8 +1223,14 @@ struct SayInAirPodsField: View {
             addToBandButton(band).transition(SayMotion.appear)
         } else if !isEmpty {
             Group {
-                if model.band != nil { whenRow }
-                howLongRow
+                if SayStart.foldsAnswers(lowScreen: isLowScreen, unfolded: answersUnfolded) {
+                    SayAnswersRow(words: model.band != nil ? SayStartText.answers(when, howLong) : SayStartText.title(howLong)) {
+                        answersUnfolded = true
+                    }
+                } else {
+                    if model.band != nil { whenRow }
+                    howLongRow
+                }
                 mainButton
                 costRow
             }
@@ -1279,7 +1296,7 @@ struct SayInAirPodsField: View {
                 .accessibilityAddTraits(.isHeader)
             SaySegments(options: SayWhen.allCases, title: { (option: SayWhen) in SayStartText.title(option) },
                         selection: $when, identifier: "say.when", firstRow: 2,
-                        choose: (SayStartText.pickTime, { askingTime = true }))
+                        choose: (SayStartText.pickTime, { askingTime = true }), compact: isLowScreen)
             if let line = SayBandText.laterLine(when, now: Date()) {
                 Text(verbatim: line)
                     .font(.footnote)
@@ -1324,7 +1341,7 @@ struct SayInAirPodsField: View {
             Label(SayStartText.orSnap, systemImage: "camera")
                 .font(.subheadline)
                 .lineLimit(1)
-                .frame(minHeight: 44)
+                .frame(minHeight: isLowScreen ? 36 : 44)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.pressFeedback)
@@ -1497,7 +1514,7 @@ struct SayInAirPodsField: View {
             SaySegments(options: SayHowLong.offered, title: { (option: SayHowLong) in SayStartText.title(option) },
                         selection: Binding(get: { howLong }, set: { storedHowLong = $0.rawValue }),
                         identifier: "say.howLong", firstRow: 3,
-                        choose: (SayStartText.pickLength, { askingLength = true }))
+                        choose: (SayStartText.pickLength, { askingLength = true }), compact: isLowScreen)
             if SayBandText.saysBattery(when, howLong, now: Date()) {
                 Text(verbatim: SayBandText.battery)
                     .font(.footnote)

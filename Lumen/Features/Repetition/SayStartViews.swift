@@ -102,6 +102,8 @@ struct SaySegments<Option: Hashable>: View {
     var firstRow: Int?
     /// "Välj tid…": the words while no free answer is chosen, and what a press does.
     var choose: (title: String, action: () -> Void)?
+    /// A low screen: the answers are a little lower (still a finger high), so Spela is in sight.
+    var compact = false
 
     /// The chosen answer is not one of the fixed ones.
     private var isFree: Bool { !options.contains(selection) }
@@ -177,7 +179,7 @@ struct SaySegments<Option: Hashable>: View {
             .lineLimit(1)
             .fixedSize(horizontal: true, vertical: false)
             .padding(.horizontal, 10)
-            .frame(maxWidth: .infinity, minHeight: 48)
+            .frame(maxWidth: .infinity, minHeight: compact ? 44 : 48)
             .foregroundStyle(SayText.ink)
             // A178: solid surfaces with an edge, so each answer is seen to be a button (not a see-through shade on
             // the card). Kelly Ke104 (1): the chosen answer is toned with a 2 pt edge in the accent colour, not
@@ -188,6 +190,32 @@ struct SaySegments<Option: Hashable>: View {
                     .strokeBorder(chosen ? SayText.accent : SayText.edge, lineWidth: chosen ? 2 : 1)
             }
             .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+}
+
+/// Kelly (A177/Ke104, 2026-12-01 19:32): "När?" and "Hur länge?" as one row on a low screen: what is chosen ("Nu · En
+/// gång") and "Ändra", which unfolds the two rows. So Spela is in sight without scrolling on an iPhone SE.
+struct SayAnswersRow: View {
+    let words: String
+    var onChange: () -> Void
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(verbatim: words)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("say.answers.words")
+            Button(action: onChange) {
+                Text(verbatim: SayStartText.change).lineLimit(1).fixedSize()
+            }
+            .buttonStyle(SayCapsuleStyle())
+            .accessibilityIdentifier("say.answers.change")
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("say.answers")
     }
 }
 
