@@ -113,11 +113,15 @@ enum SayBandText {
 
     /// A clock time as the phone shows time: "07:00", or "7:00 AM" where the phone says so.
     static func clock(_ date: Date, calendar: Calendar = .current, locale: Locale = .current) -> String {
-        var style = Date.FormatStyle(date: .omitted, time: .shortened)
-        style.locale = locale
-        style.calendar = calendar
-        style.timeZone = calendar.timeZone
-        return date.formatted(style)
+        // The locale's own short time, as the Lock Screen's clock writes it: Swedish "07:00" (the newer format style
+        // writes "7:00"), and the phone's own choice of 12 or 24 hours.
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        formatter.calendar = calendar
+        formatter.timeZone = calendar.timeZone
+        formatter.dateStyle = .none
+        formatter.timeStyle = .short
+        return formatter.string(from: date)
     }
 
     /// A chosen time as its choice says it: "07:00" today, "I morgon 07:00" tomorrow.
