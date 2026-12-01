@@ -231,9 +231,10 @@ final class AppContainer {
         #endif
         let bandStore = SayBandStore()
         let band = SayBandModel(store: bandStore, recorder: bandRecorder, video: bandVideo)
-        band.player = { [weak repetitionModel, weak bandStore] clips, minutes in
+        band.player = { [weak repetitionModel, weak bandStore] clips, howLong in
             guard let repetitionModel, let bandStore else { return .empty }
-            return await repetitionModel.playBand(clips, id: bandStore.bandID, repeatMinutes: minutes) { bandStore.url($0) }
+            return await repetitionModel.playBand(clips, id: bandStore.bandID, repeatMinutes: howLong.repeatMinutes,
+                                                  untilStopped: howLong.isUntilStopped) { bandStore.url($0) }
         }
         band.playingPlace = { [weak repetitionModel] in repetitionModel?.playingBandClip }
         band.endPlayback = { [weak repetitionModel] in repetitionModel?.end() } // one thing at a time

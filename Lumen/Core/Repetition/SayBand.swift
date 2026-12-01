@@ -44,6 +44,20 @@ struct SayClip: Codable, Identifiable, Equatable, Sendable {
 struct SayLater: Codable, Equatable, Sendable {
     var at: Date
     var repeatMinutes: Int?
+    /// D287: again and again until Stoppa. Nil in plans from before.
+    var untilStopped: Bool?
+
+    var howLong: SayHowLong { SayHowLong(repeatMinutes: repeatMinutes, untilStopped: untilStopped == true) }
+
+    init(at: Date, repeatMinutes: Int? = nil, untilStopped: Bool? = nil) {
+        self.at = at
+        self.repeatMinutes = repeatMinutes
+        self.untilStopped = untilStopped
+    }
+
+    init(at: Date, howLong: SayHowLong) {
+        self.init(at: at, repeatMinutes: howLong.repeatMinutes, untilStopped: howLong.isUntilStopped ? true : nil)
+    }
 }
 
 enum SayBandStart: Equatable, Sendable {
@@ -79,6 +93,27 @@ enum SayBandText {
         let minutes = Int((seconds / 60).rounded(.up))
         return String(localized: "Startar om \(minutes) min")
     }
+    /// D287: the wait's line for any time. Under an hour it counts the minutes ("Startar om 12 min"); a time further
+    /// off is said as the clock time ("Startar kl. 07:00", "Startar i morgon kl. 07:00").
+    static func starts(at date: Date, now: Date, calendar: Calendar = .current, locale: Locale = .current) -> String {
+        let left = date.timeIntervalSince(now)
+        guard left > 3_600 else { return startsIn(left) }
+        return String(localized: "Startar \(clockWords(date, now: now, calendar: calendar, locale: locale))")
+    }
+
+    /// "kl. 07:00" today, "i morgon kl. 07:00" tomorrow.
+    static func clockWords(_ date: Date, now: Date, calendar: Calendar = .current, locale: Locale = .current) -> String {
+        var style = Date.FormatStyle(date: .omitted, time: .shortened)
+        style.locale = locale
+        style.calendar = calendar
+        style.timeZone = calendar.timeZone
+        let clock = date.formatted(style)
+        return calendar.isDate(date, inSameDayAs: now) ? String(localized: "kl. \(clock)") : String(localized: "i morgon kl. \(clock)")
+    }
+
+    /// The first letter in upper case, for a row's title ("Kl. 07:00").
+    static func capitalized(_ words: String) -> String { words.prefix(1).uppercased() + words.dropFirst() }
+
     static var waitsForAirPods: String { String(localized: "Väntar på dina AirPods") }
     /// D281: what "Om en timme" does, said before Spela (Kelly Ke99 §3, the first of her two lines).
     static var laterLine: String { String(localized: "Det börjar om en timme. Ha dina AirPods i.") }

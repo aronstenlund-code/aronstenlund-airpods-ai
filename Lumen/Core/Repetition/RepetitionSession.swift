@@ -100,7 +100,8 @@ final class RepetitionSession {
             self?.onFinished?(id)
             // A115 (D203): "Upprepa i 10 min": the text starts over while time is left. The lap that is being read
             // when the time runs out is read to its end, and then it stops.
-            if let self, let reader, self.repeatSecondsLeft > 0 {
+            // A176 (D287): "Tills jag stoppar" starts over every time, until Stoppa.
+            if let self, let reader, self.saying?.untilStopped == true || self.repeatSecondsLeft > 0 {
                 self.readingLap += 1
                 self.record("Saying: lap \(self.readingLap)")
                 reader.startOver()
@@ -371,7 +372,8 @@ final class RepetitionSession {
     static func waitingNowPlaying(_ wait: Wait, now: Date, held: Bool = false, waitsForHeadphones: Bool = false) -> NowPlaying {
         let total = max(wait.until.timeIntervalSince(wait.began), 1)
         let elapsed = min(max(now.timeIntervalSince(wait.began), 0), total)
-        let title = waitsForHeadphones ? SayBandText.waitsForAirPods : SayBandText.startsIn(total - elapsed)
+        // A176 (D287): a time more than an hour off is said as the clock time.
+        let title = waitsForHeadphones ? SayBandText.waitsForAirPods : SayBandText.starts(at: wait.until, now: now)
         return NowPlaying(title: title, artist: "EarMind", album: wait.name, elapsed: elapsed, duration: total,
                           rate: held || waitsForHeadphones ? 0 : 1)
     }
@@ -480,6 +482,8 @@ final class RepetitionSession {
         var inPace = false
         /// A174 (D280): a band of clips plays. Its clips are the player's stycken, and the Lock Screen says "Klipp".
         var band: Band?
+        /// A176 (D287): "Tills jag stoppar". It starts over every time it ends, with no end, until Stoppa.
+        var untilStopped = false
 
         /// Where each clip begins among the parts that are played, and what it is called.
         struct Band: Equatable, Sendable {

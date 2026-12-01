@@ -130,6 +130,7 @@ enum A174 {
         let clock: Clock
         let band: SayBandModel
         var played: [(clips: [SayClip], minutes: Int?)] = []
+        var playedHowLong: [SayHowLong] = []
         var ended = 0
         var answer: SayBandStart = .playing
         var place: (clip: Int, of: Int)?
@@ -159,8 +160,9 @@ enum A174 {
             self.source = source
             self.clock = clock
             self.band = band
-            band.player = { [unowned self] clips, minutes in
-                self.played.append((clips, minutes))
+            band.player = { [unowned self] clips, howLong in
+                self.played.append((clips, howLong.repeatMinutes))
+                self.playedHowLong.append(howLong)
                 return self.answer
             }
             band.playingPlace = { [unowned self] in self.place }
@@ -225,8 +227,9 @@ enum A174 {
             let band = SayBandModel(store: store, recorder: Recorder(), video: Video(), reminders: reminders,
                                     makeSource: { source }, activatePlayback: {})
             band.now = { clock.date }
-            band.player = { [unowned model, unowned store] clips, minutes in
-                await model.playBand(clips, id: store.bandID, repeatMinutes: minutes) { store.url($0) }
+            band.player = { [unowned model, unowned store] clips, howLong in
+                await model.playBand(clips, id: store.bandID, repeatMinutes: howLong.repeatMinutes,
+                                     untilStopped: howLong.isUntilStopped) { store.url($0) }
             }
             band.playingPlace = { [unowned model] in model.playingBandClip }
             // As the app wires it (`AppContainer`): the wait is the player's own.

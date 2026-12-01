@@ -1750,5 +1750,21 @@
  "”Lumen, jag har prov i engelska på onsdag”": "”Lumen, jag har prov i engelska på onsdag”",
  "”Säg mina svar” är av i Inställningar. EarMind svarar själv tills du sätter på det.": "“Say my answers” is off in Settings. EarMind answers by itself until you turn it on.",
  "−\\(percent) %": "−\\(percent)%",
- "✓ Tillåtet": "✓ Allowed"
+ "✓ Tillåtet": "✓ Allowed",
+ "I \\(length(minutes))": "For \\(length(minutes))",
+ "Tills jag stoppar": "Until I stop it",
+ "\\(hours) timmar": "\\(hours) hours",
+ "\\(hours) h \\(rest) min": "\\(hours) h \\(rest) min",
+ "om en timme": "in an hour",
+ "i en kvart": "for 15 minutes",
+ "i en timme": "for an hour",
+ "i \\(Self.length(minutes))": "for \\(Self.length(minutes))",
+ "tills jag stoppar": "until I stop it",
+ "Spela \\(start), \\(length)": "Play \\(start), \\(length)",
+ "Spela \\(start)": "Play \\(start)",
+ "Spela \\(length)": "Play \\(length)",
+ "Upprepas tills du stoppar": "Repeats until you stop it",
+ "Startar \\(clockWords(date, now: now, calendar: calendar, locale: locale))": "Starts \\(clockWords(date, now: now, calendar: calendar, locale: locale))",
+ "kl. \\(clock)": "at \\(clock)",
+ "i morgon kl. \\(clock)": "tomorrow at \\(clock)"
 }

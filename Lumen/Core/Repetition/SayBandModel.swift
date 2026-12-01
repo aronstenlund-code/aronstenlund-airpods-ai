@@ -20,8 +20,8 @@ final class SayBandModel {
     @ObservationIgnored private let makeSource: @MainActor () -> any RepetitionAudioSource
     @ObservationIgnored private let activatePlayback: @MainActor () -> Void
 
-    /// Plays these clips (the app sets it: `RepetitionModel.playBand`).
-    @ObservationIgnored var player: (@MainActor ([SayClip], Int?) async -> SayBandStart)?
+    /// Plays these clips: once, for some minutes, or until Stoppa (the app sets it: `RepetitionModel.playBand`).
+    @ObservationIgnored var player: (@MainActor ([SayClip], SayHowLong) async -> SayBandStart)?
     /// The clip that plays now and how many there are (the app sets it, from the player).
     @ObservationIgnored var playingPlace: (@MainActor () -> (clip: Int, of: Int)?)?
     /// One thing at a time: called before a recording or a listen starts, to end what plays.
@@ -56,7 +56,7 @@ final class SayBandModel {
     @ObservationIgnored private var pendingURL: URL?
     @ObservationIgnored private var previewPlayer: (any RepetitionAudioPlayer)?
     /// "Om en timme" that was not played in time keeps how long it was to play, for a late tap on its reminder.
-    @ObservationIgnored private var missedRepeat: Int?
+    @ObservationIgnored private var missed: SayHowLong?
 
     /// D283: the app was opened this long after the time, at most, for the band to begin by itself.
     nonisolated static let lateLimit: TimeInterval = RepetitionSession.waitLateLimit
@@ -261,17 +261,23 @@ final class SayBandModel {
     /// A time that was waited for is let go: one thing at a time.
     @discardableResult
     func play(repeatMinutes: Int?) async -> SayBandStart {
+        await play(SayHowLong(repeatMinutes: repeatMinutes))
+    }
+
+    /// A176 (D287): once, for any number of minutes, or the whole band again and again until Stoppa.
+    @discardableResult
+    func play(_ howLong: SayHowLong) async -> SayBandStart {
         if store.later != nil { cancelLater() }
-        return await begin(repeatMinutes: repeatMinutes)
+        return await begin(howLong)
     }
 
     @discardableResult
-    private func begin(repeatMinutes: Int?) async -> SayBandStart {
+    private func begin(_ howLong: SayHowLong) async -> SayBandStart {
         stopPreview()
         if isRecording { stopRecording() }
         problem = nil
         guard !store.clips.isEmpty, let player else { return .empty }
-        let result = await player(store.clips, repeatMinutes)
+        let result = await player(store.clips, howLong)
         if case .refused(let line) = result { problem = line }
         return result
     }
@@ -295,6 +301,19 @@ final class SayBandModel {
     /// False when the band is empty or a text could not get its sound (`problem` says why).
     @discardableResult
     func playLater(after seconds: TimeInterval = 3_600, repeatMinutes: Int?) async -> Bool {
+        await playLater(at: now().addingTimeInterval(seconds), SayHowLong(repeatMinutes: repeatMinutes))
+    }
+
+    /// A176 (D287): at any time (now + an hour, or a clock time today or tomorrow) and for any length. `.now` plays
+    /// at once.
+    @discardableResult
+    func playLater(_ when: SayWhen, _ howLong: SayHowLong) async -> Bool {
+        guard let date = when.date(from: now()) else { return await play(howLong) == .playing }
+        return await playLater(at: date, howLong)
+    }
+
+    @discardableResult
+    func playLater(at date: Date, _ howLong: SayHowLong) async -> Bool {
         stopPreview()
         if isRecording { stopRecording() }
         problem = nil
@@ -303,9 +322,9 @@ final class SayBandModel {
             problem = line
             return false
         }
-        let at = now().addingTimeInterval(seconds)
-        missedRepeat = nil
-        store.set(later: SayLater(at: at, repeatMinutes: repeatMinutes))
+        let at = max(date, now())
+        missed = nil
+        store.set(later: SayLater(at: at, howLong: howLong))
         beginWait()
         // Not allowed is not a problem: the band begins without it.
         _ = await reminders.schedule(at: at.addingTimeInterval(Self.reminderDelay), title: SayBandText.reminderTitle,
@@ -337,10 +356,10 @@ final class SayBandModel {
         store.set(later: nil)
         if begins {
             reminders.cancel()
-            await begin(repeatMinutes: later.repeatMinutes)
+            await begin(later.howLong)
         } else {
             // The reminder has come by now; a tap on it still plays.
-            missedRepeat = later.repeatMinutes
+            missed = later.howLong
         }
     }
 
@@ -352,7 +371,7 @@ final class SayBandModel {
             // A late tap on a reminder whose time the app has already let go; never over something that plays.
             guard tapped, playing == nil, !store.clips.isEmpty else { return .empty }
             reminders.cancel()
-            return await begin(repeatMinutes: missedRepeat)
+            return await begin(missed ?? .once)
         }
         if !tapped {
             // With the app open the wait itself begins the band; the reminder only nudges it.
@@ -363,7 +382,7 @@ final class SayBandModel {
         cancelWait?()
         reminders.cancel()
         store.set(later: nil)
-        return await begin(repeatMinutes: later.repeatMinutes)
+        return await begin(later.howLong)
     }
 
     /// The app became active. A wait that iOS held goes on. A wait that is gone (the app was closed, or something
@@ -381,9 +400,9 @@ final class SayBandModel {
         store.set(later: nil)
         if isDue(later) {
             reminders.cancel()
-            await begin(repeatMinutes: later.repeatMinutes)
+            await begin(later.howLong)
         } else {
-            missedRepeat = later.repeatMinutes
+            missed = later.howLong
         }
     }
 
