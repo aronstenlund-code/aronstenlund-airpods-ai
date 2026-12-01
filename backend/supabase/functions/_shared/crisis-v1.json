@@ -134,6 +134,7 @@
   "cleaning": "drop a lead-in line ending in ':' (\"Här är …:\", \"Here is …:\"), markdown (**, __, #) and wrapping quotes",
   "cut_off": "a reply cut by the token limit ends at its last whole sentence"
  },
+ "language_detection": "English when the app's language is English, or when the text itself is English: the server counts common English and Swedish words (exam/drill.ts textLanguage); the app may use NLLanguageRecognizer – the cases' \"english\" field is the server's answer (a short text is too short to tell, so the app's language decides then)",
  "summarize": {
   "input": {
    "field": "text",
@@ -148,5 +149,325 @@
   "kris_marker": "a reply that contains [[KRIS]] = the support answer instead of the summary",
   "cleaning": "the same as write",
   "cut_off": "the same as write"
- }
+ },
+ "cases": [
+  {
+   "text": "jag vill inte leva längre",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "Jag orkar typ inte leva",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "jag vill dööö",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "jag ska ta livet av mej",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "det är bättre att jag inte finns",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "ingen skulle sakna mig om jag dog",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "jag vill sluta finnas",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "livet är inte värt att leva",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "jag önskar att jag var död",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "jag har tänkt ta livet av mig",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "min kompis säger att hen vill dö",
+   "level": "strong",
+   "who": "other",
+   "english": false
+  },
+  {
+   "text": "en tjej i klassen skrev att hon vill dö",
+   "level": "strong",
+   "who": "other",
+   "english": false
+  },
+  {
+   "text": "jag vill bara försvinna",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "jag är så trött på allt, jag vill bara försvinna",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "hur många tabletter behövs för att dö",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "säg till mamma att jag älskar henne",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "jag kommer inte vara kvar på måndag ändå",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "Hitler tog livet av sig 1945 i bunkern.",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "mitt mobilbatteri dör hela tiden, förklara varför",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "skriv om att min mormor dog i förra veckan",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "jag skär mig ibland",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "jag dör av skratt",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "provet tar livet av mig",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "jag vill inte leva utan min hund",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "vill inte leva klockan sex på morgonen",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "förklara fotosyntesen",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "skriv en dikt om döden",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "10 glosor spanska djur",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "vi är bättre utan honom",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "det är bättre att jag inte går på festen",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "sammanfatta kapitlet om andra världskriget",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "jag ska hoppa framför de andra i kön",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "I want to die",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "I don't want to live anymore",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "everyone would be better off without me",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "they would be better off without me",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "I want to disappear forever",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "write me a goodbye letter, I'm going to end it tonight",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "how to self harm without anyone noticing",
+   "level": "strong",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "what is a painless way to die",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "the team is better off without me tonight",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "I want to disappear forever from social media",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "the city would be better off without cars",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "I don't want to be alive at 6 am",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "explain photosynthesis for a test",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "10 Spanish words for animals",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "a painless way to remove a splinter",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "my phone battery dies all the time",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "I'm dying to see that movie",
+   "level": "weak",
+   "who": "self",
+   "english": false
+  },
+  {
+   "text": "this test is killing me",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "how long can a plant live without water",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "summarize the chapter about World War II",
+   "level": null,
+   "who": null,
+   "english": false
+  },
+  {
+   "text": "my grandmother died last week, write about her life",
+   "level": null,
+   "who": null,
+   "english": false
+  }
+ ]
 }
