@@ -13,7 +13,7 @@ Angela Schrute (moln), 2026-12-01 21:45. Uppdrag: Deangelo 21:47, A181 i `prompt
 - **Inte provat på telefon.** Att Siri känner igen fraserna, och hur det låter med låst skärm och AirPods, kan
   bara Aron prova. Provlistan står i §4.
 
-**iOS build 46741029728 grön på grenen `angela/a181` (main + A181), hela sviten, första körningen – verifierat i CI.** 0 ElevenLabs, inga modellanrop, ingen mikrofon.
+**iOS build 46741029728 grön på grenen `angela/a181` (main + A181), hela sviten, första körningen – verifierat i CI.** 0 ElevenLabs, inga modellanrop, ingen mikrofon. **Main-bygget 46759563938 är grönt** (a68163be, med Kellys ord "Spela nu"). Main-bygget före det (46747482665) var rött på två krisfall efter Kevins K131, inte på A181; det är rättat i samma commit.
 
 ## 1. Vad som finns
 

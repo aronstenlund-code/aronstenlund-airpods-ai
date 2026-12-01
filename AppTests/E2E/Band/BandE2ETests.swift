@@ -189,7 +189,9 @@ struct BandE2ETests {
         var wrong: [String] = []
         func check(_ ok: Bool, _ what: String) { out.steps.append("\(ok ? "OK " : "FEL") \(what)"); if !ok { wrong.append(what) } }
 
-        let (_, repetition, band) = try await start()
+        // 46759101059: with the container thrown away, the band's test mode (a weak link to listening, AppContainer) read
+        // as off and testDelay was nil; the container is kept to the end now.
+        let (container, repetition, band) = try await start()
         band.clear()
         await band.startRecording()
         try await Task.sleep(for: .milliseconds(300))
@@ -260,6 +262,7 @@ struct BandE2ETests {
         check(!out.requests.contains { $0.contains("/tts") || $0.contains("/answer") || $0.contains("/stt-token") },
               "no /tts, /answer or /stt-token (D180)")
         finish(&out, wrong)
+        withExtendedLifetime(container) {}
         #expect(wrong.isEmpty, "\(wrong)")
     }
 
