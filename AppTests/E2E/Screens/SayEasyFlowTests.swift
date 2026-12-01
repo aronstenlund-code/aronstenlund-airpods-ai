@@ -79,6 +79,33 @@ final class SayEasyFlowTests: XCTestCase {
         section("Nytt prov: Spela in själv", { newExamOwnDeck() })
     }
 
+    /// T66 (Deangelo 2026-12-01 09:35, D287; A176 core, A177 views): "När som helst och hur länge som helst". On a
+    /// band of two pretend recordings: Nu and En gång still chosen from the start; Välj tid… with a time that has
+    /// passed today → "I morgon HH:MM"; Välj tid… a few minutes ahead → the waiting card says "Startar HH:MM" and the
+    /// band begins by itself; Tills jag stoppar → at least three laps, then Stoppa; Välj längd… 1 tim 30 min.
+    func testAnyTime() throws {
+        continueAfterFailure = true
+        let env = ProcessInfo.processInfo.environment
+        guard let folder = env["LUMEN_T65_OUT"] else { throw XCTSkip("T66 runs from scripts/apptest/t66.sh") }
+        out = URL(fileURLWithPath: folder)
+        logName = "t66-log.txt"
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        addTeardownBlock { @MainActor [weak self] in self?.writeLog() }
+        app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-FakeOwnRecorder", "1", "-testMode.enabled", "YES"]
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        app.launch()
+
+        guard section("Första starten till Start", { firstStart() }) else { return }
+        guard section("Ett band med två inspelningar", { bandOfTwo() }) else { return }
+        section("Förvalen: Nu och En gång, Välj tid… och Välj längd…", { defaultsStill() })
+        section("Välj tid…: ett klockslag som passerat blir i morgon", { passedTime() })
+        section("Välj tid…: om ett par minuter, Startar HH:MM, börjar av sig själv", { timeAhead() })
+        section("Tills jag stoppar: minst tre varv, sedan Stoppa", { untilStopped() })
+        section("Välj längd…: 1 tim 30 min", { chosenLength() })
+    }
+
     private func screenState(_ step: String) {
         let ids = ["say.question", "say.choice.write", "say.choice.record", "say.choice.video", "say.band", "say.band.clip",
                    "say.band.add", "say.band.add.record", "say.band.clip.more", "say.band.problem", "say.record", "say.record.stop", "say.play"]
@@ -362,6 +389,232 @@ final class SayEasyFlowTests: XCTestCase {
         return chooser.exists || files.exists || miss("no say.video.choose or say.video.files")
     }
 
+    // MARK: T66
+
+    private static let clockFormat: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "sv_SE")
+        formatter.dateStyle = .none
+        formatter.timeStyle = .short
+        return formatter
+    }()
+
+    private func bandOfTwo() -> Bool {
+        guard record(from: "say.choice.record") else { screenState("first recording failed"); return false }
+        guard element("say.band").waitForExistence(timeout: 10) else { return miss("no band (say.band) after the recording") }
+        guard addMore("record"), record(from: nil) else { screenState("second recording failed"); return false }
+        screenState("band of two")
+        shoot("bandet")
+        return clipCount() == 2 || miss("\(clipCount()) clips on the band, expected 2")
+    }
+
+    private func defaultsStill() -> Bool {
+        let now = selected(in: "say.when"), once = selected(in: "say.howLong")
+        let pickTime = element("say.when.choose"), pickLength = element("say.howLong.choose")
+        log.append("chosen: När '\(now ?? "-")', Hur länge '\(once ?? "-")'; say.when.choose '\(pickTime.exists ? pickTime.label : "-")', say.howLong.choose '\(pickLength.exists ? pickLength.label : "-")'")
+        log.append("Hur länge? answers: \(element("say.howLong").buttons.allElementsBoundByIndex.map(\.label))")
+        var ok = now == "Nu" || miss("När? is '\(now ?? "-")', not Nu")
+        if once != "En gång" { ok = miss("Hur länge? is '\(once ?? "-")', not En gång") }
+        if !(pickTime.exists && pickTime.label.hasPrefix("Välj tid")) { ok = miss("no 'Välj tid…' (say.when.choose)") }
+        if !(pickLength.exists && pickLength.label.hasPrefix("Välj längd")) { ok = miss("no 'Välj längd…' (say.howLong.choose)") }
+        if !element("say.howLong").buttons["Tills jag stoppar"].exists { ok = miss("no 'Tills jag stoppar' under Hur länge?") }
+        let play = element("say.play")
+        log.append("say.play: '\(play.exists ? play.label : "-")'")
+        if !(play.exists && play.label.hasPrefix("Spela nu")) { ok = miss("say.play says '\(play.exists ? play.label : "-")', not 'Spela nu'") }
+        shoot("forval")
+        return ok
+    }
+
+    /// Opens "Välj tid…", turns the wheel to `time` (hour and minute) and presses Klar.
+    private func chooseTime(_ time: Date) -> Bool {
+        guard let open = button("say.when.choose") else { return miss("no say.when.choose") }
+        scrollTo(open)
+        open.tap()
+        guard element("say.when.sheet").waitForExistence(timeout: 8) || element("say.when.wheel").waitForExistence(timeout: 2) else {
+            log.append("texts: \(texts())"); return miss("no say.when.sheet after Välj tid…")
+        }
+        pause(1)
+        let picker = app.datePickers["say.when.wheel"].exists ? app.datePickers["say.when.wheel"] : app.datePickers.firstMatch
+        let wheels = picker.pickerWheels.allElementsBoundByIndex
+        log.append("the time wheels: \(wheels.map { ($0.value as? String) ?? "?" })")
+        guard wheels.count >= 2 else { return miss("\(wheels.count) wheels under say.when.wheel, expected hour and minute") }
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: time)
+        let hourOK = turn(wheels[0], to: parts.hour ?? 0)
+        let minuteOK = turn(wheels[1], to: parts.minute ?? 0)
+        log.append("the wheels now: \(picker.pickerWheels.allElementsBoundByIndex.map { ($0.value as? String) ?? "?" }) (wanted \(Self.clockFormat.string(from: time)))")
+        shoot("valj-tid")
+        guard let done = button("say.when.done") else { return miss("no say.when.done (Klar)") }
+        done.tap()
+        pause(1)
+        return (hourOK && minuteOK) || miss("the wheel could not be turned to \(Self.clockFormat.string(from: time))")
+    }
+
+    /// Turns a picker wheel to a number ("07", "7", "7 tim", "30 min"); the words a wheel is written in are not known
+    /// beforehand, so the ways that do not match are expected failures (not the test's).
+    private func turn(_ wheel: XCUIElement, to number: Int, unit: String? = nil) -> Bool {
+        let tries = unit.map { ["\(number) \($0)"] } ?? [String(format: "%02d", number), "\(number)"]
+        let options = XCTExpectedFailure.Options()
+        options.isStrict = false
+        for value in tries {
+            if Self.number(in: (wheel.value as? String) ?? "") == number { return true }
+            XCTExpectFailure("the wheel may write its values another way", options: options) {
+                wheel.adjust(toPickerWheelValue: value)
+            }
+            pause(0.4)
+        }
+        let now = (wheel.value as? String) ?? ""
+        if Self.number(in: now) != number { log.append("the wheel says '\(now)', not \(number)") }
+        return Self.number(in: now) == number
+    }
+
+    static func number(in value: String) -> Int? { Int(value.prefix { $0.isNumber }) }
+
+    private func passedTime() -> Bool {
+        var now = Date()
+        // A time five minutes ago, the same day (just after midnight it waits).
+        while !Calendar.current.isDate(now.addingTimeInterval(-300), inSameDayAs: now) { pause(30); now = Date() }
+        let passed = now.addingTimeInterval(-300)
+        guard chooseTime(passed) else { return false }
+        let clock = Self.clockFormat.string(from: passed)
+        let chosen = element("say.when.choose"), play = element("say.play")
+        log.append("say.when.choose: '\(chosen.exists ? chosen.label : "-")' selected \(chosen.exists && chosen.isSelected); say.play '\(play.exists ? play.label : "-")'")
+        if let line = label(containing: "Det börjar") { log.append("the line: \(line)") }
+        shoot("i-morgon")
+        var ok = chosen.exists && chosen.label == "I morgon \(clock)" || miss("say.when.choose says '\(chosen.exists ? chosen.label : "-")', not 'I morgon \(clock)'")
+        if !(chosen.exists && chosen.isSelected) { ok = miss("the chosen time is not the selected answer") }
+        if !(play.exists && play.label.hasPrefix("Spela i morgon \(clock)")) { ok = miss("say.play says '\(play.exists ? play.label : "-")', not 'Spela i morgon \(clock)'") }
+        return ok
+    }
+
+    private func timeAhead() -> Bool {
+        var now = Date()
+        // Three minutes ahead on the wheel (it begins 2–3 minutes from now, at second 0), the same day.
+        while !Calendar.current.isDate(now.addingTimeInterval(240), inSameDayAs: now) { pause(30); now = Date() }
+        let start = now.addingTimeInterval(180)
+        guard chooseTime(start) else { return false }
+        let clock = Self.clockFormat.string(from: start)
+        let chosen = element("say.when.choose")
+        log.append("say.when.choose: '\(chosen.exists ? chosen.label : "-")'")
+        var ok = chosen.exists && chosen.label == clock || miss("say.when.choose says '\(chosen.exists ? chosen.label : "-")', not '\(clock)'")
+        let play = element("say.play")
+        guard play.waitForExistence(timeout: 5) else { return miss("no say.play") }
+        scrollTo(play)
+        log.append("say.play: '\(play.label)'")
+        if !play.label.hasPrefix("Spela \(clock)") { ok = miss("say.play says '\(play.label)', not 'Spela \(clock)'") }
+        play.tap()
+        passControlCheck()
+        systemAlerts()
+        guard element("say.waiting").waitForExistence(timeout: 15) else { log.append("texts: \(texts())"); return miss("no waiting card (say.waiting)") }
+        let later = element("say.later")
+        log.append("say.later: '\(later.exists ? later.label : "-")'; texts: \(texts())")
+        shoot("startar-klockslag")
+        let says = later.exists ? later.label : ""
+        if !(says.contains("Startar \(clock)") || says.contains("Startar strax")) { ok = miss("say.later says '\(says)', not 'Startar \(clock)'") }
+        // It begins by itself, at the time (the wait plays silence; D281).
+        let deadline = start.addingTimeInterval(90)
+        var playing: String?
+        while Date() < deadline {
+            if let line = label(containing: "Spelar i AirPods") { playing = line; break }
+            if springboard.alerts.firstMatch.exists { systemAlerts() }
+            pause(1)
+        }
+        guard let playing else {
+            log.append("texts at \(Self.clockFormat.string(from: Date())): \(texts())")
+            shoot("borjade-inte")
+            return miss("the band did not begin by itself at \(clock) (waited until 90 s after)")
+        }
+        let late = Date().timeIntervalSince(start)
+        log.append(String(format: "began by itself: '%@', %.0f s after %@ (the wheel's time, second 0 of the minute before)", playing, late, clock))
+        shoot("borjade-sjalv")
+        stopPlaying()
+        return ok
+    }
+
+    private func untilStopped() -> Bool {
+        _ = choose("Nu", in: "say.when")
+        guard choose("Tills jag stoppar", in: "say.howLong") else { return miss("no 'Tills jag stoppar' to choose") }
+        let play = element("say.play")
+        guard play.waitForExistence(timeout: 5) else { return miss("no say.play") }
+        scrollTo(play)
+        log.append("say.play: '\(play.label)'")
+        var ok = play.label == "Spela nu, tills jag stoppar" || miss("say.play says '\(play.label)', not 'Spela nu, tills jag stoppar'")
+        play.tap()
+        passControlCheck()
+        var order: [Int] = []
+        let end = Date().addingTimeInterval(150)
+        var laps = 0
+        while Date() < end {
+            if let line = label(containing: "Klipp "), let place = Self.clip(in: line), order.last != place.clip {
+                if place.clip == 1, !order.isEmpty { laps += 1 }
+                order.append(place.clip)
+                if laps >= 3 { break }
+            }
+            pause(0.15)
+        }
+        let noEnd = label(containing: "Upprepas tills du stoppar")
+        log.append("clips in order: \(order); laps begun again: \(laps); 'Upprepas tills du stoppar': \(noEnd != nil)")
+        shoot("tills-jag-stoppar")
+        if laps < 3 { ok = miss("\(laps) laps in 150 s (Tills jag stoppar), at least 3") }
+        if noEnd == nil { ok = miss("the card does not say 'Upprepas tills du stoppar'") }
+        stopPlaying()
+        pause(2)
+        if let still = label(containing: "Spelar i AirPods") { ok = miss("still playing after Stoppa: '\(still)'") }
+        return ok
+    }
+
+    private func chosenLength() -> Bool {
+        guard let open = button("say.howLong.choose") else { return miss("no say.howLong.choose") }
+        scrollTo(open)
+        open.tap()
+        guard element("say.howLong.sheet").waitForExistence(timeout: 8) || element("say.howLong.hours").waitForExistence(timeout: 2) else {
+            log.append("texts: \(texts())"); return miss("no say.howLong.sheet after Välj längd…")
+        }
+        pause(1)
+        let hours = wheel("say.howLong.hours"), minutes = wheel("say.howLong.minutes")
+        log.append("the length wheels: '\((hours.value as? String) ?? "?")', '\((minutes.value as? String) ?? "?")'")
+        let turned = turn(hours, to: 1, unit: "tim") && turn(minutes, to: 30, unit: "min")
+        shoot("valj-langd")
+        guard let done = button("say.howLong.done") else { return miss("no say.howLong.done (Klar)") }
+        done.tap()
+        pause(1)
+        let chosen = element("say.howLong.choose"), play = element("say.play")
+        log.append("say.howLong.choose: '\(chosen.exists ? chosen.label : "-")' selected \(chosen.exists && chosen.isSelected); say.play '\(play.exists ? play.label : "-")'")
+        var ok = turned || miss("the length wheels could not be turned to 1 tim 30 min")
+        if !(chosen.exists && chosen.label == "1 tim 30 min") { ok = miss("say.howLong.choose says '\(chosen.exists ? chosen.label : "-")', not '1 tim 30 min'") }
+        if !(chosen.exists && chosen.isSelected) { ok = miss("the chosen length is not the selected answer") }
+        if !(play.exists && play.label == "Spela nu, i 1 tim 30 min") { ok = miss("say.play says '\(play.exists ? play.label : "-")', not 'Spela nu, i 1 tim 30 min'") }
+        guard play.exists else { return false }
+        scrollTo(play)
+        play.tap()
+        passControlCheck()
+        guard let playing = waitLabel(containing: "Spelar i AirPods", 30) else { log.append("texts: \(texts())"); return miss("not playing after 'Spela nu, i 1 tim 30 min'") }
+        pause(2)
+        log.append("the card: \(playing); texts: \(texts())")
+        shoot("langd-spelar")
+        stopPlaying()
+        return ok
+    }
+
+    private func wheel(_ id: String) -> XCUIElement {
+        let found = element(id)
+        if found.exists, found.elementType == .pickerWheel { return found }
+        let inner = found.pickerWheels.firstMatch
+        return inner.exists ? inner : found
+    }
+
+    private func scrollTo(_ target: XCUIElement) {
+        keyboardDown()
+        for _ in 0..<4 where target.exists && !target.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+    }
+
+    private func passControlCheck() {
+        if wait(["Styr med dina AirPods"], 4) != nil {
+            note("the control check 'Styr med dina AirPods' came after Spela")
+            for _ in 1...3 { if let skip = wait(["Hoppa över"], 10), skip.isHittable { skip.tap() } }
+            if let go = find(["Starta ändå", "Spela"]), go.isHittable { go.tap() }
+        }
+    }
+
     // MARK: Steps
 
     /// Records with the pretend recorder: the red button, then Stopp. `choice`: the big choice on Start, or nil when
@@ -515,7 +768,7 @@ final class SayEasyFlowTests: XCTestCase {
     private func shoot(_ name: String) {
         shots += 1
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        attachment.name = String(format: "t65-%02d-%@", shots, name)
+        attachment.name = String(format: "%@-%02d-%@", logName.hasPrefix("t66") ? "t66" : "t65", shots, name)
         attachment.lifetime = .keepAlways
         add(attachment)
         log.append(String(format: "shot %@ at %.0f s", attachment.name ?? name, Date().timeIntervalSince(started)))
@@ -540,13 +793,15 @@ final class SayEasyFlowTests: XCTestCase {
         writeLog()
         if !ok {
             shoot("fel-\(sections.count)")
-            XCTFail("[t65] \(name)")
+            XCTFail("[\(logName.prefix(3))] \(name)")
         }
         return ok
     }
 
     private func writeLog() {
-        let title = logName.hasPrefix("t67") ? "T67 Ta bort och spela in igen (simulator, not a device)" : "T65 Säg i AirPods enkelt through the views (simulator, not a device)"
+        let title = logName.hasPrefix("t67") ? "T67 Ta bort och spela in igen (simulator, not a device)"
+            : logName.hasPrefix("t66") ? "T66 När som helst och hur länge som helst (simulator, not a device)"
+            : "T65 Säg i AirPods enkelt through the views (simulator, not a device)"
         let text = ([title, "", "Sections:"] + sections + ["", "Log:"] + log).joined(separator: "\n")
         try? text.write(to: out.appending(path: logName), atomically: true, encoding: .utf8)
     }
