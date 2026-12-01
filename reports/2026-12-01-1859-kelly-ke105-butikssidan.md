@@ -1,0 +1,17 @@
+# Ke105: butikssidan – texter, bilder, support och listan till App Store Connect (Kelly (moln))
+
+## Gjort
+- **Skärmbilderna efter nya Säg i AirPods** (9 per språk, `docs/appstore/en/` och `sv/`): frågan, Skriv eller klistra in, Spela in själv, Bifoga en video, bandet, uppspelningen, "Om en timme", provet och krediterna.
+  De är ett **utkast** från main `3a619eb8`, före Fables Ke104-ändringar, och tas om när de är byggda. Bild 7 ("Om en timme") gäller bara om Arons prov på telefon går igenom.
+- **App Store-texterna** (sv/en) har frågan och de tre valen sedan Ke100. Kontrolltabellen säger vad som ska strykas om det inte finns i bygget.
+- **Åldersgränsen:** förslaget 13+ står kvar (README §4). Aron svarar i formuläret.
+- **Supportsidan `/support`:** svaret om Säg i AirPods beskriver nu den nya skärmen (frågan, tre val, Spela nu, Om en timme, band).
+  **Platsen för mejladressen:** när `site/support-email.txt` har en rad visas "Email us" / "Mejla oss" med en länk på båda sidorna; utan rad visas ingenting. Den är provad lokalt med en testadress, som sedan togs bort. **Ingen adress är påhittad.** TILL-ARON #38 är uppdaterad.
+- **`docs/appstore/connect-lista.md`:** varje fält i App Store Connect med värdet, var texten finns och vad som väntar på Aron. Det gäller kontaktuppgifter till granskaren, copyright-namnet, innehållsrättigheterna, integritetssidan (Ke78), support-mejlet och provet på telefon.
+- **Fel i appen till Fable:** "Ditt band · 2 klipp" står på svenska i den engelska appen.
+
+## Inte gjort, med avsikt
+- Ke78 (integritet och villkor) är inte publicerad, eftersom Aron inte har sagt ja.
+- `/support` är inte publicerad med den nya texten än. Den kommer med i nästa Vercel-bygge från main; live-kontrollen följer.
+
+0 ElevenLabs. Ingen appkod är ändrad.
