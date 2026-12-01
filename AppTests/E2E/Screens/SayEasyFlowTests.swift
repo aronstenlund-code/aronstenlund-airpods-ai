@@ -369,8 +369,11 @@ final class SayEasyFlowTests: XCTestCase {
     }
 
     private func addMore(_ kind: String) -> Bool {
-        guard let more = button("say.band.add") else { log.append("labels: \(texts())"); return miss("no say.band.add (Lägg till fler)") }
-        if element("say.band.add.\(kind)").exists == false { more.tap(); pause(1) }
+        // A178: the three choices always stand on the band; before it, "Lägg till fler" unfolded them.
+        if !element("say.band.add.\(kind)").exists {
+            guard let more = button("say.band.add") else { log.append("labels: \(texts())"); return miss("no say.band.add (Lägg till fler)") }
+            more.tap(); pause(1)
+        }
         guard let choice = button("say.band.add.\(kind)") else { return miss("no say.band.add.\(kind)") }
         choice.tap()
         pause(1)
