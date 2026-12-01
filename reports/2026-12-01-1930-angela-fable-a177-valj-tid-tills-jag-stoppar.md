@@ -105,3 +105,19 @@ Inga nya. Det som väntar på sin tid står hela tiden på skärmen med klocksla
   0 tim 30 min) i stället för det som redan är valt. De får nu sitt startvärde från början.
 - A179:s kärna ligger på main, men orden hörs inte medan bandet spelar (D294), så Egna kommandon är fortsatt dold.
 
+## Tillägg 2026-12-01 21:45 – hjulen öppnas på det som är valt, bilder från iPhone 17 Pro
+
+- **Rättat:** tidshjulet och längdhjulet öppnas på det som redan är valt (07:00, 1 tim 30 min) i stället för
+  klockan just nu och 0 tim 30 min. Orsaken var att hjulen fick sitt värde i `.onAppear`, och ett hjul bryr sig
+  inte om ett värde som sätts då; nu får `SayTimeSheet` och `SayLengthSheet` startvärdet i `init`.
+- **iOS build 46729075679 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit 893c6daf; verifierat i CI). Sedan dess har main bara fått dokument.
+- **Bilder, iPhone 17 Pro** (Fable screens 46729133845, commit 893c6daf; alla 48 på grenen
+  `fable/screens-a177-17pro`): `reports/2026-12-01-a178-bilder/a177-17pro-hjulen-oppnas-pa-det-valda.jpg`
+  (förvalen, valt klockslag och längd, tidshjulet på 07:00 på svenska och engelska, längdhjulet på 1 tim 30 min)
+  och `a177-17pro-valen-band-tills-jag-stoppar-vantan.jpg` (de tre valen, bandet på svenska och engelska,
+  "Play now, until I stop", väntekortet). **Verifierat i CI-bilderna, inte på telefon.**
+- **En bild blev tom:** den ljusa svenska bilden av tidshjulet är helt vit (3,5 kB). De tre andra av samma scen
+  (mörk svensk, ljus och mörk engelsk) visar hjulet på 07:00. Jag tror att bilden togs innan skärmen hunnit
+  ritas (**otestat antagande**); scenen tas om i körningen med största text.
+- D295 (Deangelo): bandet styrs med tryck och Siri, och raden Egna kommandon förblir dold. Inget att göra hos mig.
+- Kvar: bilder i största text (17 Pro och SE), en körning i taget.

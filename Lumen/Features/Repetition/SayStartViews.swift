@@ -245,11 +245,17 @@ struct SayWheels: ViewModifier {
 /// A177 (D287, Ke103 §11): "Välj tid…". A wheel as in the Clock's alarm; "Klar" gives the hour and the minute. A time
 /// that has already been today is tomorrow's (the one who asked says so in the answer: "I morgon 07:00").
 struct SayTimeSheet: View {
-    var start: Date = Date()
     var onDone: (_ hour: Int, _ minute: Int) -> Void
 
-    @State private var time = Date()
+    @State private var time: Date
     @Environment(\.dismiss) private var dismiss
+
+    /// `start`: where the wheel stands when it opens (the time that is chosen, else now). Given to the wheel from
+    /// the beginning: set when the sheet had appeared, the wheel stayed at "now" (seen in the pictures 2026-12-01).
+    init(start: Date = Date(), onDone: @escaping (_ hour: Int, _ minute: Int) -> Void) {
+        self.onDone = onDone
+        _time = State(initialValue: start)
+    }
 
     var body: some View {
         NavigationStack {
@@ -274,7 +280,6 @@ struct SayTimeSheet: View {
                 }
         }
         .presentationDetents([.height(320), .medium])
-        .onAppear { time = start }
         .accessibilityIdentifier("say.when.sheet")
     }
 }
@@ -282,13 +287,21 @@ struct SayTimeSheet: View {
 /// A177 (D287, Ke103 §11): "Välj längd…". Two wheels, hours and minutes; "Klar" gives the minutes (at least one, at
 /// most a day).
 struct SayLengthSheet: View {
-    var start: Int = 30
-    var longest: Int = 24 * 60
+    var longest: Int
     var onDone: (_ minutes: Int) -> Void
 
-    @State private var hours = 0
-    @State private var minutes = 30
+    @State private var hours: Int
+    @State private var minutes: Int
     @Environment(\.dismiss) private var dismiss
+
+    /// `start`: the length the wheels stand at when they open (the chosen one, else half an hour), from the beginning.
+    init(start: Int = 30, longest: Int = 24 * 60, onDone: @escaping (_ minutes: Int) -> Void) {
+        self.longest = longest
+        self.onDone = onDone
+        let from = min(max(start, 1), longest)
+        _hours = State(initialValue: from / 60)
+        _minutes = State(initialValue: from % 60)
+    }
 
     /// The wheels' answer as minutes: never nothing, never more than the longest.
     static func total(hours: Int, minutes: Int, longest: Int = 24 * 60) -> Int {
@@ -323,11 +336,6 @@ struct SayLengthSheet: View {
             }
         }
         .presentationDetents([.height(320), .medium])
-        .onAppear {
-            let from = min(max(start, 1), longest)
-            hours = from / 60
-            minutes = from % 60
-        }
         .accessibilityIdentifier("say.howLong.sheet")
     }
 }

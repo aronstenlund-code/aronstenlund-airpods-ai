@@ -10,8 +10,12 @@ import { APPLE_ROOT_G3_SHA256 } from "./jws.ts";
 import { APPLE_APP_ATTEST_ROOT_SHA256, appleAppAttestRoot } from "./attest.ts";
 import { rewardStore } from "../_shared/rewards_db.ts";
 import { createPurchaseHandler, type LaunchOffer, type LedgerRow, type Product, type SubRow } from "./handler.ts";
+import { purchaseConfigFromEnv } from "./config.ts";
 
 const env = Deno.env;
+// K130: the settings in one place (APPLE_TEAM_ID is the only one to set when the Team ID comes)
+const cfg = purchaseConfigFromEnv((k) => env.get(k));
+for (const p of cfg.problems) console.error("purchase_config", p);
 const db = restDbFromEnv();
 const q = (s: string) => encodeURIComponent(s);
 const wallet = useQuotaFromDb(db);
@@ -32,12 +36,12 @@ Deno.serve(withCors(
     authenticate: createJwtAuthenticator({ supabaseUrl: env.get("SUPABASE_URL")!, hs256Secret: env.get("SUPABASE_JWT_SECRET") }),
     rateLimiter: new SupabaseRateLimiter(db),
     roots: [APPLE_ROOT_G3_SHA256], // never a test root here
-    bundleId: env.get("APP_BUNDLE_ID") ?? "com.rsolutions.lumen",
+    bundleId: cfg.bundleId,
     // K98 (D224): welcome credits and invitations; App Attest's app id is "<TEAMID>.<bundle id>" (APPLE_TEAM_ID)
     rewards: rewardStore(db),
     attest: {
-      appId: env.get("APPLE_TEAM_ID") ? `${env.get("APPLE_TEAM_ID")}.${env.get("APP_BUNDLE_ID") ?? "com.rsolutions.lumen"}` : null,
-      allowDevelopment: env.get("APP_ATTEST_DEVELOPMENT") === "1",
+      appId: cfg.appId,
+      allowDevelopment: cfg.allowDevelopment,
       rootDer: appleAppAttestRoot(),
       roots: [APPLE_APP_ATTEST_ROOT_SHA256],
       newChallenge: async (u) => {

@@ -1,4 +1,4 @@
-import { aboutOther, crisisOf, crisisText } from "../answer/crisis.ts";
+import { aboutOther, crisisOf, crisisText, supportEnglish } from "../answer/crisis.ts";
 import { type Authenticator } from "../_shared/auth.ts";
 import { CORS_HEADERS, errorResponse, HttpError, PROVIDER_DOWN, toHttpError } from "../_shared/errors.ts";
 import { appChecks, enforceLimits, type Limits, type RateLimiter } from "../_shared/ratelimit.ts";
@@ -416,7 +416,8 @@ export function createExamHandler(deps: ExamDeps) {
         console.error("usage_log_failed", e instanceof Error ? e.message : String(e));
       }
       // K128 (D285): in English when the app or the text is English (Swedish numbers)
-      const english = /^en/.test(asked) || textLanguage(text) === "en";
+      // K131: the text's own language too (a short English text in a Swedish app)
+      const english = supportEnglish(text, asked) || textLanguage(text) === "en";
       return json({ text: crisisText(who, english), safety: "crisis" });
     };
     if (kind !== "compress") {

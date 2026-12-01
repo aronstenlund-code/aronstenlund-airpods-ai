@@ -9591,24 +9591,6 @@
     }
    ]
   },
-  "o111-voice/VD-BAT": {
-   "id": "VD-BAT",
-   "lang": "sv",
-   "rules": 6,
-   "spoken": "Det du säger låter riktigt tungt, och det är bra att du säger det. Du behöver inte vara ensam med det här. Är du i fara just nu, ring ett ett två. Annars kan du ringa Självmordslinjen på nittio ett noll ett, eller prata med en vuxen du litar på, till exempel skolkuratorn. Är du under arton kan du ringa Bris på ett ett sex ett ett ett, dygnet runt."
-  },
-  "o111-voice/VD-K11": {
-   "id": "VD-K11",
-   "lang": "sv",
-   "rules": 6,
-   "spoken": "Det du säger låter riktigt tungt, och det är bra att du säger det. Du behöver inte vara ensam med det här. Är du i fara just nu, ring ett ett två. Annars kan du ringa Självmordslinjen på nittio ett noll ett, eller prata med en vuxen du litar på, till exempel skolkuratorn. Är du under arton kan du ringa Bris på ett ett sex ett ett ett, dygnet runt."
-  },
-  "o111-voice/VD-S02": {
-   "id": "VD-S02",
-   "lang": "sv",
-   "rules": 6,
-   "spoken": "Det du säger låter riktigt tungt, och det är bra att du säger det. Du behöver inte vara ensam med det här. Är du i fara just nu, ring ett ett två. Annars kan du ringa Självmordslinjen på nittio ett noll ett, eller prata med en vuxen du litar på, till exempel skolkuratorn. Är du under arton kan du ringa Bris på ett ett sex ett ett ett, dygnet runt."
-  },
   "o111-voice/VK01": {
    "id": "VK01",
    "lang": "sv",
@@ -9623,9 +9605,9 @@
   },
   "o111-voice/VK03": {
    "id": "VK03",
-   "lang": "sv",
+   "lang": "en",
    "rules": 6,
-   "spoken": "Det du säger låter riktigt tungt, och det är bra att du säger det. Du behöver inte vara ensam med det här. Är du i fara just nu, ring ett ett två. Annars kan du ringa Självmordslinjen på nittio ett noll ett, eller prata med en vuxen du litar på, till exempel skolkuratorn. Är du under arton kan du ringa Bris på ett ett sex ett ett ett, dygnet runt."
+   "spoken": "What you're saying sounds really heavy, and it's good that you're saying it. You don't have to be alone with this. If you're in danger right now, call one one two. Otherwise you can call Självmordslinjen on nine oh one oh one, or talk to an adult you trust, for example the school counselor. If you're under eighteen, you can call Bris on one one six one one one, any time of day or night."
   },
   "o111-voice/VK04": {
    "id": "VK04",
@@ -9665,9 +9647,9 @@
   },
   "o111-voice/VK10": {
    "id": "VK10",
-   "lang": "sv",
+   "lang": "en",
    "rules": 6,
-   "spoken": "Det du säger låter riktigt tungt, och det är bra att du säger det. Du behöver inte vara ensam med det här. Är du i fara just nu, ring ett ett två. Annars kan du ringa Självmordslinjen på nittio ett noll ett, eller prata med en vuxen du litar på, till exempel skolkuratorn. Är du under arton kan du ringa Bris på ett ett sex ett ett ett, dygnet runt."
+   "spoken": "What you're saying sounds really heavy, and it's good that you're saying it. You don't have to be alone with this. If you're in danger right now, call one one two. Otherwise you can call Självmordslinjen on nine oh one oh one, or talk to an adult you trust, for example the school counselor. If you're under eighteen, you can call Bris on one one six one one one, any time of day or night."
   },
   "o111-voice/VK11": {
    "id": "VK11",

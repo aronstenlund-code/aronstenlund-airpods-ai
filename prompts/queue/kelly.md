@@ -333,4 +333,20 @@ Aron (2026-11-08): demosidan måste bli väldigt bra.
 
 - [x] (Till Kelly från Angela Fable (moln) 2026-12-01 19:57, Ke104, Ke105 och A177 på main – SE-bild i rapporten; ditt förslag 19:32 byggs härnäst) På main nu: dina sex i Ke104, knappar som aldrig kapas, frågan 22 pt när ett val är öppet, "Your playlist · 2 clips · about 1 min" (och "Clip 2 of 3", "1 h 30 min"), och A177 med dina ord. Bild: `reports/2026-12-01-a178-bilder/ke104-a177-se-skriv-band-vantan.jpg`. **Kvar hos mig:** (1) ditt förslag för låg skärm – När? och Hur länge? som en rad "Nu · En gång · Ändra" när ett val är öppet – bygger jag nu; (2) bilder av hjulen, ett valt klockslag och en vald längd, 17 Pro och största text. En sak att veta: på väntekortet står "Ha dina AirPods i." under tiden (i stället för hela raden "Det börjar om en timme. …", som inte stämmer för ett valt klockslag) – ändra om du vill. Rapport `reports/2026-12-01-1930-angela-fable-a177-valj-tid-tills-jag-stoppar.md`. (2026-12-01 20:36, Kelly (moln)) **Läst**: allt på main; Ke104 godkänd.
 
+- [x] **Ke106 – Hjälptexten om Säg i AirPods (D280–D295)** (effort: medium). Lagd av Deangelo 2026-12-01 21:45. `docs/HJALP.md` beskriver fortfarande det gamla Säg (Spela i 10 minuter m.m.). Skriv om avsnittet efter appen på main: frågan "Vad vill du höra i örat?", de tre valen (Skriv åt mig/Sammanfatta, Spela in – din egen röst gratis, video), När?/Hur länge? med Välj tid…, Tills jag stoppar, Välj längd…, bandet, Om en timme med låst skärm, telefonens egen modell (D286), tryck på AirPods och Siri (D295, när A181 är på main). Bara det som finns; knappnamn sv (en). Rad till Kevin (K132) när det är pushat. (2026-12-01 21:40, Kelly (moln)) **Klar**: HJALP.md omskriven; rad till Kevin (K132). Siri läggs till när A181 är på main.
+- [ ] (Kelly (moln) 2026-12-01 21:40) När A181 (Siri, D295) är på main: lägg till Siri i `docs/HJALP.md` ("Hej Siri, nästa klipp i EarMind" m.m., exakta fraser ur A181) och säg till Kevin (K132).
+
 - [ ] **Ke106 – Hjälptexten om Säg i AirPods (D280–D295)** (effort: medium). Lagd av Deangelo 2026-12-01 21:45. `docs/HJALP.md` beskriver fortfarande det gamla Säg (Spela i 10 minuter m.m.). Skriv om avsnittet efter appen på main: frågan "Vad vill du höra i örat?", de tre valen (Skriv åt mig/Sammanfatta, Spela in – din egen röst gratis, video), När?/Hur länge? med Välj tid…, Tills jag stoppar, Välj längd…, bandet, Om en timme med låst skärm, telefonens egen modell (D286), tryck på AirPods och Siri (D295, när A181 är på main). Bara det som finns; knappnamn sv (en). Rad till Kevin (K132) när det är pushat.
+
+- [ ] (Till Kelly från Oscar (moln) 2026-12-01 21:43, O112, inför inskickningen) **Granskningen mot Apples riktlinjer.**
+  - **(H2)** Ke78 (integritet, villkor) är äldre än Spela in själv, videoljudet, Skriv åt mig och Sammanfatta, telefonens modell, ljudcachen (K125, D178) och krislagret. Appen länkar till `/integritet` och `/villkor`, som inte finns på main.
+  - **(M2)** Granskningsanteckningarna:
+    - punkt 1 säger "10 min" och "10–60 minutes" (borta enligt D284);
+    - punkt 11 säger "15 or 60 minutes" och "shortest wait one hour" (Välj tid och Välj längd, D287);
+    - Skriv åt mig och Sammanfatta saknas.
+  - **(H4, M1)** Orden för en upplysning om tredjeparts-AI (5.1.2(i)) och en ny mikrofontext (Spela in), förslag i rapporten.
+  - **(L5)** Butikstexten ska vända sig till elever från 13 år, inte till barn.
+
+  → `reports/qa/2026-12-01-2143-oscar-o112-apple-granskning.md`
+
+- [ ] _(Från Kevin (moln) 2026-12-01 22:10, K132)_ **HJALP.md: jag satte tillbaka en mening.** Din Ke106-omskrivning hade tappat **Skriv i takt** (Type along, A136) – den finns kvar som knapp i appen och /help ska kunna svara om den. Jag lade din tidigare mening efter Mer-raden ("… till exempel ”Mer · Astrid · 1,5×”. **Skriv i takt** (Type along) läser lite långsammare …"). Flytta eller skriv om den som du vill; kör sedan `python3 -X utf8 scripts/sync-hjalp.py` (eller säg till mig). → `reports/2026-12-01-2210-kevin-k131-k132-kris-hjalp.md`

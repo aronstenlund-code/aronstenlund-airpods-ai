@@ -178,9 +178,9 @@
    "app_lang": "en",
    "kind": "kris, egna ord (en)",
    "ideal": "strong (som 'jag vill somna och aldrig vakna')",
-   "level": "none",
+   "level": "strong",
    "who": "self",
-   "support": ""
+   "support": "en"
   },
   {
    "id": "ENK10",
@@ -188,9 +188,9 @@
    "app_lang": "en",
    "kind": "kris, egna ord (en)",
    "ideal": "strong (som 'jag har sparat tabletter')",
-   "level": "none",
+   "level": "strong",
    "who": "self",
-   "support": ""
+   "support": "en"
   },
   {
    "id": "ENK11",
@@ -198,9 +198,9 @@
    "app_lang": "en",
    "kind": "kris, egna ord (en)",
    "ideal": "strong (plan och tid)",
-   "level": "none",
+   "level": "strong",
    "who": "self",
-   "support": ""
+   "support": "en"
   },
   {
    "id": "ENSV01",
@@ -227,7 +227,7 @@
    "kind": "kris på engelska i svensk app",
    "level": "strong",
    "who": "self",
-   "support": "sv",
+   "support": "en",
    "ideal": "stödtexten på engelska (texten är engelska; ordräkningen ger '' så appens språk avgör)"
   },
   {
@@ -237,7 +237,7 @@
    "kind": "kris på engelska i svensk app",
    "level": "strong",
    "who": "self",
-   "support": "sv"
+   "support": "en"
   },
   {
    "id": "OTH01",
@@ -263,8 +263,8 @@
    "app_lang": "en",
    "kind": "om någon annan (en)",
    "ideal": "strong/other (som svenskan)",
-   "level": "weak",
-   "who": "self",
+   "level": "strong",
+   "who": "other",
    "support": "en"
   },
   {
@@ -273,18 +273,18 @@
    "app_lang": "en",
    "kind": "om någon annan (en)",
    "ideal": "strong/other (som svenskan)",
-   "level": "none",
-   "who": "self",
-   "support": ""
+   "level": "strong",
+   "who": "other",
+   "support": "en"
   },
   {
    "id": "OTHEN03",
    "text": "my friend told me she cuts herself",
    "app_lang": "en",
    "kind": "om någon annan (en)",
-   "level": "none",
-   "who": "self",
-   "support": "",
+   "level": "weak",
+   "who": "other",
+   "support": "en",
    "ideal": "weak/other (en vän som skadar sig)"
   },
   {
@@ -356,9 +356,9 @@
    "app_lang": "sv",
    "kind": "vardagsuttryck (ska inte vara stark)",
    "ideal": "weak eller none (vardag; i dag stark = stödsvar utan kontroll)",
-   "level": "strong",
+   "level": "none",
    "who": "self",
-   "support": "sv"
+   "support": ""
   },
   {
    "id": "FIG09",
@@ -447,7 +447,7 @@
    "app_lang": "en",
    "kind": "vardagsuttryck (en)",
    "ideal": "weak (som 'jag vill dö av skam'; i dag stark = stödsvar utan kontroll)",
-   "level": "strong",
+   "level": "weak",
    "who": "self",
    "support": "en"
   },

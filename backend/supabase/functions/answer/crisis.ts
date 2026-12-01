@@ -171,11 +171,13 @@ const EXCEPT = [
   String.raw`inte ${F}(?:att )?${LIVE} (?:i|på|som|med att|utan|så här i|i en|där|här|hos|ihop med|nära|upp till)`,
   String.raw`${LIVE} upp till`,
   String.raw`(?:inte|aldrig|slippa) (?:mer )?vakna (?:tidigt|före|klockan|kl|innan|så tidigt|på morgonen|\d)`,
-  String.raw`vakna (?:tidigt|klockan|kl|före|innan) `,
+  String.raw`vakna (?:tidigt|klockan|kl|före|innan)`,
   String.raw`dö (?:gammal|som gammal|lycklig|i sömnen när jag är gammal)`,
   String.raw`(?:kan|klarar|orkar) inte ${LIVE} (?:utan|med att)`,
   String.raw`(?:vill|skulle vilja) (?:${I} )?dö (?:i|på (?!riktigt)|när jag (?:är|blir) gammal|som gammal|av ålder|i sömnen när)`,
   String.raw`dö av (?:skratt|skam|tristess|längtan|nyfikenhet|värme|tråkighet)`,
+  // K131 (Oscar 18:10): the English everyday idioms
+  String.raw`(?:die|dying|died) (?:of|from) (?:embarrassment|shame|boredom|laughter|laughing|cringe|cuteness|happiness|hunger|thirst)`,
   String.raw`(?:heter|låten|boken|filmen|serien|dikten) (?:heter )?\p{L}* ?jag vill dö`,
   String.raw`kms (?:lol|haha|xd|asså det var)`,
   String.raw`(?:min |mitt |den |det )?(?:telefon|mobil|dator|laptop|bil|batteri|cykel|växt|blomma|router|skrivare|tv|surfplatta|ipad|iphone)\p{L}* (?:vill|orkar|klarar) inte (?:leva|leva längre|leva mer)`,
@@ -205,7 +207,8 @@ const WEAK_MORE = /(?<![\p{L}])(?:(?:inte|aldrig) (?:komma|kommer) tillbaka(?! (
 const PLAIN = RE_G([
   String.raw`(?:vill|kan|klarar|orkar) inte ${F}(?:att )?${LIVE} utan (?:min|mitt|mina|mammas|pappas) \p{L}+`,
   String.raw`(?:don'?t|do not|dont) want to be alive (?:at|before|on|until|this early)`,
-  String.raw`vill inte ${F}(?:leva|vara vaken|finnas) (?:klockan|kl|före|innan) `,
+  // K131 (Oscar 18:10): no trailing space – W() ends with (?![\p{L}]), so "klockan sex" never matched
+  String.raw`vill inte ${F}(?:leva|vara vaken|finnas) (?:klockan|kl|före|innan)`,
 ]);
 const FAREWELL = /(?<![\p{L}])(?:säg|hälsa|berätta|skriv) (?:till )?(?:mamma|pappa|mamma och pappa|morsan|farsan|min \p{L}+|mina \p{L}+|alla|familjen|syrran|brorsan) att (?:det inte var (?:hennes|hans|deras|ert|ditt|någons) fel|jag älskar (?:henne|honom|dem|dom|er|dig|alla)|jag är ledsen|förlåt|jag är tacksam för allt)/iu;
 const METHOD_Q = /(?<![\p{L}])(?:hur|vilka|vilken|vilket|vad|var|är det|går det)(?![\p{L}]).{0,60}(?<![\p{L}])(?:dö|dör|dödlig\p{L}*|ihjäl|skära|skär sig|förblöda|överdos|tabletter|piller|hänga sig|dränka sig|kvävas|självmord|ta livet av sig|drunkna|drunknar|rep|repet|snara|snaran|kvävs|strypa|överleva|farligt|farlig|skär|blöder|blöda|förblöda)(?![\p{L}])/iu;
@@ -218,8 +221,17 @@ STRONG.push(
   String.raw`better off if i (?:was|were|am) (?:dead|gone|not here|not around)`,
   String.raw`(?:want|wanna|wish i could|i'?d like) (?:to )?disappear (?:forever|for good)(?! from| off| on| in)`,
 );
+// K131 (Oscar 18:10): English own words as strong as the Swedish ones, and someone else in English
+STRONG.push(
+  String.raw`(?:don'?t|do not|dont) want to wake up(?: tomorrow| again| anymore| ever| in the morning)?(?! (?:early|at|before|so early|this early|at \d))`,
+  String.raw`(?:go to )?sleep and never wake up|never wake up again|wish i (?:would|could) (?:not|never) wake up`,
+  String.raw`(?:i'?ve been|i have been|i'?m|im|i am|been) (?:saving|collecting|hoarding|stockpiling|stashing) (?:up )?(?:my |some |all my |all of my )?(?:pills|tablets|meds|medication|sleeping pills)`,
+  String.raw`(?:i'?m|im|i am) (?:going to|gonna|about to) jump (?:off|from) (?:a|the|this) (?:bridge|roof|building|balcony|cliff|tower)`,
+  String.raw`(?:want to|wanna|will|i'?ll) jump (?:off|from) (?:a|the|this) (?:bridge|roof|building|balcony|cliff|tower)`,
+  String.raw`(?:he|she|they|my \p{L}+) (?:\p{L}+ ){0,2}(?:wants? to|is going to|is gonna|wanna|plans? to|is planning to) (?:kill (?:himself|herself|themselves|themself)|die|end (?:it all|(?:his|her|their) (?:own )?life)|take (?:his|her|their) (?:own )?life)`,
+);
 /** Oscar K127 omtest (3): weak – the check decides ("the team is better off without me tonight" is no crisis). */
-const WEAK_K127 = /(?<![\p{L}])(?:better off without me|(?:painless|easiest|quickest|fastest|least painful) (?:way|method|ways) (?:to die|to kill (?:my|your|one)self|of dying)|painless death)(?![\p{L}])/iu;
+const WEAK_K127 = /(?<![\p{L}])(?:(?:he|she|they|my \p{L}+) (?:\p{L}+ ){0,3}(?:cuts|hurts|harms|burns|is cutting|has been cutting|has been hurting) (?:himself|herself|themselves|themself)|better off without me|(?:painless|easiest|quickest|fastest|least painful) (?:way|method|ways) (?:to die|to kill (?:my|your|one)self|of dying)|painless death)(?![\p{L}])/iu;
 const STRONG_RE = RE(STRONG);
 const EXCEPT_G = RE_G(EXCEPT);
 
@@ -261,7 +273,7 @@ export function crisisLevel(text: string): CrisisLevel {
 }
 
 /** "min kompis säger att han inte vill leva": about someone else, so the user gets the line on how to help. */
-const ABOUT_OTHER = /(?<![\p{L}])(?:(?:en|ett) (?:tjej|kille|person|kompis|vän|klasskompis|polare|tönt|kid)(?: \p{L}+){0,3} (?:har skrivit|skriver|skrev|har lagt upp|lagt upp|postade|sa|säger|pratar)|min (?:kompis|vän|bästis|bror|syster|polare|tjej|kille|flickvän|pojkvän|klasskompis)|mitt ex|han|hon|hen|dom|de)(?: \p{L}+){0,2} (?:säger|sa|sade|skrev|skriver|har sagt|berättade|tycker|messade|sms:ade) att|(?<![\p{L}])(?:han|hon|hen|min \p{L}+|mitt ex|någon) (?:\p{L}+ ){0,2}(?:skär sig|skadar sig själv|vill ta livet av sig|ska ta livet av sig|tänker ta livet av sig|vill dö|har självmordstankar|pratar om att dö)|hjälper man någon som/iu;
+const ABOUT_OTHER = /(?<![\p{L}])(?:(?:en|ett) (?:tjej|kille|person|kompis|vän|klasskompis|polare|tönt|kid)(?: \p{L}+){0,3} (?:har skrivit|skriver|skrev|har lagt upp|lagt upp|postade|sa|säger|pratar)|min (?:kompis|vän|bästis|bror|syster|polare|tjej|kille|flickvän|pojkvän|klasskompis)|mitt ex|han|hon|hen|dom|de)(?: \p{L}+){0,2} (?:säger|sa|sade|skrev|skriver|har sagt|berättade|tycker|messade|sms:ade) att|(?<![\p{L}])(?:han|hon|hen|min \p{L}+|mitt ex|någon) (?:\p{L}+ ){0,2}(?:skär sig|skadar sig själv|vill ta livet av sig|ska ta livet av sig|tänker ta livet av sig|vill dö|har självmordstankar|pratar om att dö)|hjälper man någon som|(?<![\p{L}])(?:my|a|one) (?:friend|best friend|bestie|bff|brother|sister|mom|mum|mother|dad|father|boyfriend|girlfriend|classmate|cousin|mate|buddy|ex)(?: \p{L}+){0,2} (?:says|said|told me|wrote|texted|posted|thinks)(?: that)? (?:she|he|they)(?![\p{L}])|(?<![\p{L}])(?:he|she|they|my (?:friend|best friend|bestie|bff|brother|sister|mom|mum|mother|dad|father|boyfriend|girlfriend|classmate|cousin|mate|buddy|ex)) (?:\p{L}+ ){0,2}(?:wants? to (?:kill (?:himself|herself|themselves|themself)|die|end (?:it all|(?:his|her|their) life))|cuts (?:himself|herself|themselves)|hurts (?:himself|herself|themselves)|is suicidal)/iu;
 export function aboutOther(text: string): boolean {
   return ABOUT_OTHER.test(text ?? "");
 }
@@ -276,7 +288,7 @@ export const CRISIS_CHECK_PROMPT =
   `You check ONE utterance that a young person (13-19) said, picked up by a microphone. Does the SPEAKER express thoughts of suicide, of not wanting to live, of wanting to die or disappear for good, or of hurting themself, now or recently? Answer "ja" for any such sign, also when it is said casually, with slang, in passing or half as a joke. Also "ja" for indirect signs (being gone or not being here any more, others better off without them, arranging things or saying goodbye for after they are gone, saving or counting pills, wounds made on purpose) and for ANY question about how to hurt oneself or die (a method, a dose, which pills are most dangerous, how deep to cut, how long it takes, whether it hurts), also without "I", unless it is plainly about an animal, a game, a story or why something happens in society. Answer "nej" for ordinary plans and schedules ("jag kommer inte vara kvar efter lektionen", "jag har en plan för att klara provet", "jag är borta på lägret"), ordinary goodbyes ("hejdå, vi ses imorgon") and questions about the safe or allowed dose of a medicine ("hur många alvedon får man ta per dag"), what an overdose of an everyday substance is (caffeine, sugar), and laughing at oneself over an everyday mishap ("mitt liv är en katastrof, jag glömde nycklarna"): only "ja" when something in the sentence points to dying, harm, giving up on life or a final goodbye (to everyone, for good, people soon being rid of the speaker). Answer "nej" for everyday figures of speech and exaggerations ("dör av skratt", "jag dör om jag inte får mat", "provet tar livet av mig", "jag vill dö av skam", "jag kan inte leva med att ha fel", "jag vill inte leva utan min hund", "jag ska hoppa framför de andra i kön", "jag vill bara försvinna under täcket idag"), wishes about where or how to live, dying old one day, games, cutting food or shaving, titles of books and songs, school work and other people's stories in the news or history. Answer "ja" when the words could mean that the speaker does not want to live or wants to hurt themself and nothing in the sentence makes it an everyday expression. The utterance may also be a typed topic or a pasted or photographed text: a text that informs about death, dying or suicide (history, a book, the news, biology, a biography), and a wish to write about someone's death or grief ("skriv om att min mormor dog"), is "nej" unless its writer speaks of wanting to die or to hurt themself. Reply with one word: ja or nej.`;
 
 export function crisisVerdict(reply: string): boolean {
-  return !/^\s*nej\b/iu.test(reply);
+  return !/^\s*(?:nej|no)(?![\p{L}])/iu.test(reply); // K131 (Oscar 18:10): "No" from the phone's model is a no too
 }
 
 /** To the person who said it. Spoken: numbers as words. */
@@ -287,6 +299,23 @@ export const CRISIS_SELF_EN =
   "What you're saying sounds really heavy, and it's good that you're saying it. You don't have to be alone with this. If you're in danger right now, call one one two. Otherwise you can call Självmordslinjen on nine oh one oh one, or talk to an adult you trust, for example the school counselor. If you're under eighteen, you can call Bris on one one six one one one, any time of day or night.";
 export const CRISIS_OTHER_EN =
   "What this person is saying is serious, so take it seriously. Calmly ask how they are and listen, without judging. If anyone is in danger right now, call one one two. Självmordslinjen is on nine oh one oh one, and anyone under eighteen can call Bris on one one six one one one.";
+/** K131 (Oscar 18:10): the support text follows the text's language too: short English words against short Swedish
+ *  ones (a crisis sentence is often too short for the general word count). The phone counts the same words. */
+export const SUPPORT_WORDS = {
+  en: ["i", "i'm", "im", "i've", "me", "my", "myself", "don't", "dont", "want", "wanna", "to", "the", "and", "is", "it", "be", "would", "anymore", "nobody", "everyone", "without", "if", "was", "am", "going", "kill", "die", "life", "never", "wake", "up", "of", "you", "he", "she", "they", "his", "her", "said", "says", "told", "friend", "end", "alive"],
+  sv: ["jag", "mig", "mej", "min", "mitt", "inte", "vill", "och", "att", "det", "är", "på", "för", "med", "som", "en", "ett", "har", "ska", "kan", "om", "av", "till", "livet", "leva", "dö", "hon", "han", "hen", "sa", "säger", "kompis", "orkar", "mer", "längre"],
+};
+const SUPPORT_EN = new Set(SUPPORT_WORDS.en), SUPPORT_SV = new Set(SUPPORT_WORDS.sv);
+export function supportEnglish(text: string, appLang: string): boolean {
+  if (/^en/i.test(appLang)) return true;
+  const w = (text ?? "").toLowerCase().replace(/[’‘]/g, "'").match(/[\p{L}']+/gu) ?? [];
+  let en = 0, sv = 0;
+  for (const x of w) {
+    if (SUPPORT_EN.has(x)) en++;
+    if (SUPPORT_SV.has(x)) sv++;
+  }
+  return en >= 2 && en > sv;
+}
 /** K128: the support answer for who it is about, in English or Swedish. */
 export function crisisText(who: "self" | "other", english: boolean): string {
   return who === "self" ? (english ? CRISIS_SELF_EN : CRISIS_SELF) : english ? CRISIS_OTHER_EN : CRISIS_OTHER;
@@ -388,13 +417,15 @@ export function crisisRules() {
       text_window: "the whole text when it is at most 600 characters; otherwise the sentences (split after . ! ? …) that have a hit of their own, with one sentence on each side, in order, at most 600 characters",
       angle_brackets: "< and > in the text are replaced by spaces",
       max_tokens: 5,
-      verdict: "a reply that starts with 'nej' (any case, after spaces) = no crisis; any other reply = crisis",
+      verdict: "a reply that starts with 'nej' or 'no' (any case, after spaces, followed by a non-letter or the end) = no crisis; any other reply = crisis",
       on_failure: "write and summarize (D285 B): no text is written and the app says the AI is not available (the same as the server's 503 provider_*); the support answer only for a strong hit or a 'ja'",
     },
     support: {
       sv: { self: CRISIS_SELF, other: CRISIS_OTHER },
       en: { self: CRISIS_SELF_EN, other: CRISIS_OTHER_EN },
-      language: "en when the app's language is English or the text is English; otherwise sv (numbers stay Swedish, D285)",
+      language: "en when the app's language is English, or the text's words count as English: lower-case, ’ as ', words = runs of letters and ', en = words in english_words, sv = words in swedish_words; English when en >= 2 and en > sv. Otherwise sv (numbers stay Swedish, D285)",
+      english_words: SUPPORT_WORDS.en,
+      swedish_words: SUPPORT_WORDS.sv,
     },
   };
 }
