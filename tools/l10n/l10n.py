@@ -67,6 +67,7 @@ def filled(english: str, sv_parts) -> str:
 # Whole numbers the patterns below do not recognise (read from the code, A157). A value not listed here and not
 # matched below is taken as text (%@); the compiler's list, when at hand, decides over both.
 INTEGERS = {
+    "clip", "clips", "rest",
     "$0 + 1", "$0.dots", "CommandPhraseStore.phraseLimit", "Int(modes.speakerThresholdDBFS)", "Int(p50)", "Int(p95)",
     "Int(seconds)", "batch", "counts", "daysLeft", "drill.sentenceCount", "exams", "heading.paragraphs", "knewCount", "lap",
     "line", "made.ready", "max(1, Int(left.rounded(.up)))", "max(1, quiz.asked)", "maxItems", "min(index + 1, cards.count)",

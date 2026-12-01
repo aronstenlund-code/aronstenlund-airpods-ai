@@ -58,4 +58,15 @@ import Testing
         #expect(SayStartText.keepAirPodsIn == "Ha dina AirPods i." && en("Ha dina AirPods i.") == "Keep your AirPods in.")
         #expect(SayBandText.battery == "Det drar batteri. Ladda gärna telefonen.")
     }
+
+    /// Kelly Ke105 (2026-12-01): the band's heading stood in Swedish in the English app. The catalog had the numbers
+    /// as text ("%@") where the compiler asks for whole numbers ("%lld"), so the English was never found. The same
+    /// for "Klipp 2 av 3" and a chosen length.
+    @Test func theBandsWordsAreFoundInEnglish() {
+        func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
+        #expect(String(format: en("Ditt band · %lld klipp · ca %lld min"), 2, 1) == "Your playlist · 2 clips · about 1 min")
+        #expect(String(format: en("Klipp %lld av %lld"), 2, 3) == "Clip 2 of 3")
+        #expect(String(format: en("%lld tim %lld min"), 1, 30) == "1 h 30 min")
+        #expect(SayBandText.summary(clips: 2, seconds: 60) == "Ditt band · 2 klipp · ca 1 min")
+    }
 }
