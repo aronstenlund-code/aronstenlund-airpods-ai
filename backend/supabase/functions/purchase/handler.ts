@@ -227,6 +227,14 @@ export function createPurchaseHandler(deps: PurchaseDeps) {
       if (b && "signedPayload" in b) return await notify(b.signedPayload);
       const user = await deps.authenticate(req);
       // ---------- K98 (D224): welcome credits and invitations ----------
+      // K130: what is on, for the agents after a setting (no secrets: the app id is in every copy of the app)
+      if (b?.action === "status") {
+        return json({
+          attest: { configured: !!deps.attest?.appId, app_id: deps.attest?.appId ?? null, development: !!deps.attest?.allowDevelopment },
+          bundle_id: deps.bundleId,
+          purchase_root: deps.roots.length ? "Apple Root CA - G3 (pinned)" : "none",
+        });
+      }
       if (b?.action === "attest_challenge") {
         // K109 (Oscar O90): no App ID (Team ID) yet = 503 here too, so the app keeps its three welcome tries
         if (!deps.attest || !deps.attest.appId) throw new HttpError(503, "attest_unconfigured", "Välkomstkrediterna är inte på än.");
