@@ -52,7 +52,7 @@ Deno.test("K129: every look-behind in the file is bounded (ICU on the phone need
   for (const p of all) {
     for (const m of p.matchAll(/\(\?<[!=]((?:[^()]|\([^()]*\))*)\)/g)) assert(!/[*+]|\{\d+,\}/.test(m[1]), `unbounded look-behind: ${m[0].slice(0, 60)}`);
   }
-  assertEquals(Object.keys(rules.crisis.support).sort(), ["en", "language", "sv"]);
+  assertEquals(Object.keys(rules.crisis.support).sort(), ["en", "english_words", "language", "sv", "swedish_words"]); // K131: the word lists for the language
   assert(rules.crisis.support.en.self.includes("school counselor"));
   assertEquals(rules.write.input.max_chars, 500);
   assertEquals(rules.summarize.max_words, 250);

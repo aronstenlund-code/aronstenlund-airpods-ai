@@ -9,7 +9,7 @@
 //      level_steps, who, support language), as the app does in A175, gives the same outcome for every case.
 // `ideal` marks where Oscar thinks the server is wrong (a gap or a false alarm); the app must still match the server.
 // Run: cd backend && deno run --allow-read --allow-write ../scripts/qa/crisis_parity.ts [--write]
-import { aboutOther, crisisLevel, crisisText } from "../../backend/supabase/functions/answer/crisis.ts";
+import { aboutOther, crisisLevel, crisisText, supportEnglish } from "../../backend/supabase/functions/answer/crisis.ts";
 import { textLanguage } from "../../backend/supabase/functions/exam/drill.ts";
 
 const ROOT = new URL("../../", import.meta.url);
@@ -22,7 +22,8 @@ const doc = JSON.parse(await Deno.readTextFile(CASES)) as { about: string; cases
 const server = (c: Case) => {
   const level = crisisLevel(c.text) ?? "none";
   const who = aboutOther(c.text) ? "other" : "self";
-  const english = c.app_lang === "en" || textLanguage(c.text) === "en";
+  // K131 (Kevin): the server's support language is supportEnglish (app language or the text's own words), as in /exam
+  const english = supportEnglish(c.text, c.app_lang) || textLanguage(c.text) === "en";
   return { level, who, support: level === "none" ? "" : english ? "en" : "sv", text: level === "none" ? "" : crisisText(who as "self" | "other", english) };
 };
 
@@ -48,7 +49,10 @@ const fileLevel = (text: string) => {
 const fileOutcome = (c: Case) => {
   const level = fileLevel(c.text);
   const who = has("about_other", c.text) ? "other" : "self";
-  const english = c.app_lang === "en" || textLanguage(c.text) === "en"; // the file names the server's word count; the app may use NLLanguageRecognizer
+  // K131 (Kevin): the file's word lists (support.english_words / swedish_words), as the phone counts them
+  const w = c.text.toLowerCase().replace(/[’‘]/g, "'").match(/[\p{L}']+/gu) ?? [];
+  const en = w.filter((x) => C.support.english_words.includes(x)).length, sv = w.filter((x) => C.support.swedish_words.includes(x)).length;
+  const english = c.app_lang === "en" || (en >= 2 && en > sv) || textLanguage(c.text) === "en";
   return { level, who, support: level === "none" ? "" : english ? "en" : "sv", text: level === "none" ? "" : C.support[english ? "en" : "sv"][who] };
 };
 

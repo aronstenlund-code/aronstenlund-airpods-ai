@@ -36,7 +36,7 @@ import { MORE_START, weakLoneCommand } from "./lonecmd.ts";
 import { localClockAnswer } from "./localclock.ts";
 import { capabilitiesRule, capabilityAnswer, capabilityAsked, type Capability, helpAnswer, NOT_YET_ANSWER, notYetAsked, overview } from "../_shared/capabilities.ts";
 import { askedLength, lengthCaps, lengthNote } from "./asklength.ts";
-import { aboutOther, CRISIS_CHECK_PROMPT, crisisLevel, crisisText, crisisVerdict } from "./crisis.ts";
+import { aboutOther, CRISIS_CHECK_PROMPT, crisisLevel, crisisText, crisisVerdict, supportEnglish } from "./crisis.ts";
 import { type Meta, type ParserEvent, ResponseParser } from "./parser.ts";
 import { classifyAnswerType, detectContinuation, isShortFactQuestion } from "./length.ts";
 import { buildPersonaUserMessage, personaPlan, personaSystemPrompt } from "./personas.ts";
@@ -482,7 +482,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       const crisisOther = crisisWho === "other";
       if (crisisSelf || crisisOther) {
         // K128 (D285): English when the speech or the app is English
-        const text = crisisText(crisisSelf ? "self" : "other", body0.language === "en" || /^en/i.test(req.headers.get("x-earmind-lang") ?? ""));
+        const text = crisisText(crisisSelf ? "self" : "other", body0.language === "en" || supportEnglish(body0.fragment, req.headers.get("x-earmind-lang") ?? "")); // K131: the text's language too
         const totalMs = Math.round(now() - t0);
         console.warn(JSON.stringify({ event: "crisis_answer", mode: body0.mode, persona: body0.persona, who: crisisSelf ? "self" : "other" }));
         try {
@@ -2484,7 +2484,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
             if (crisisLate && !crisisMarked && !closed && await markerCheck()) crisisLate = false;
             // K23: the model flagged a crisis (Auto meta or [[KRIS]]): the fixed caring answer, never silence
             if (crisisMarked || crisisLate) {
-              const crisisSay = crisisText(aboutOther(body.fragment) || plan ? "other" : "self", body.language === "en" || /^en/i.test(req.headers.get("x-earmind-lang") ?? ""));
+              const crisisSay = crisisText(aboutOther(body.fragment) || plan ? "other" : "self", body.language === "en" || supportEnglish(body.fragment, req.headers.get("x-earmind-lang") ?? ""));
               if (crisisMarked && ttftMs === null) {
                 pendingMeta = null;
                 metaMs = now() - t0;
