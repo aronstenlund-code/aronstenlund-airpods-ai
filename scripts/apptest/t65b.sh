@@ -21,6 +21,9 @@ xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl privacy "$UDID" grant microphone com.rsolutions.lumen || true
 
 echo "::group::Band (T65 part B)"
+# 46603543056 hung here for an hour without a line: the progress is shown as it comes, and a watchdog stops it.
+( sleep 2100; echo "::warning::T65 part B: stopped after 35 min"; pkill -f "xcodebuild test" ) &
+DOG=$!
 TEST_RUNNER_LUMEN_E2E_BAND=1 \
 TEST_RUNNER_LUMEN_E2E_OUT="$OUT" \
 xcodebuild test \
@@ -33,8 +36,9 @@ xcodebuild test \
   -testLanguage sv -testRegion SE \
   -parallel-testing-enabled NO \
   CODE_SIGNING_ALLOWED=NO \
-  > "$OUT/logs/t65b-test.log" 2>&1
-STATUS=$?
+  2>&1 | tee "$OUT/logs/t65b-test.log" | grep --line-buffered -E "◇|✔|✘|error:|Test run|BUILD|band-" | cut -c1-300
+STATUS=${PIPESTATUS[0]}
+kill "$DOG" 2>/dev/null
 grep -E "error:|✘|✔|Test run|T65 " "$OUT/logs/t65b-test.log" | cut -c1-500 | tail -n 60
 echo "::endgroup::"
 
