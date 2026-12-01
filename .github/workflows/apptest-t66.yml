@@ -1,0 +1,69 @@
+name: Apptest När och hur länge (T66)
+
+# T66 (Toby, D287): Välj tid…, Tills jag stoppar and Välj längd… through the views (A176 core, A177 views), on a
+# band of pretend recordings. Fake audio from the test server only (D180: 0 ElevenLabs, no model calls). One macOS
+# machine (D217). Simulator only: never a device test.
+on:
+  workflow_dispatch:
+    inputs:
+      app_ref:
+        description: "The app to test (branch or commit); the tests are this run's"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apptest-t66-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  t66:
+    name: T66 När och hur länge (Simulator)
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: The app from app_ref (tests from this run)
+        if: ${{ inputs.app_ref != '' }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "${{ inputs.app_ref }}"
+          git checkout FETCH_HEAD -- Lumen project.yml
+          # The app's project can name files outside Lumen/ (A175: testdata/crisis); take them from the app too.
+          for extra in testdata LumenTests LumenWidget; do
+            if git cat-file -e "FETCH_HEAD:$extra" 2>/dev/null; then git checkout FETCH_HEAD -- "$extra"; fi
+          done
+          git log -1 --format='app from %h %s' FETCH_HEAD
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE_APP"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: T66 through the views
+        run: |
+          set +e
+          bash scripts/apptest/t66.sh
+          STATUS=$?
+          cat apptest-out/t66/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $STATUS
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: apptest-t66
+          path: |
+            apptest-out/t66
+            !apptest-out/t66/logs/*.xcresult

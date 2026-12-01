@@ -142,6 +142,38 @@ enum A175 {
         #expect(cases.contains { $0.level == "strong" } && cases.contains { $0.level == "weak" } && cases.contains { $0.level == nil })
     }
 
+    /// Oscar's sentences (`testdata/crisis/oscar-crisis-cases.json`, 61 in Swedish and English: crisis, about someone
+    /// else, everyday expressions, school). The level, who it is about and the language of the support answer are
+    /// the server's verdicts (his `scripts/qa/crisis_parity.ts` writes them); the phone's pattern engine gives the
+    /// same, sentence by sentence.
+    @Test func oscarsSentencesGetTheServersVerdictsOnThePhone() throws {
+        struct Cases: Decodable {
+            struct One: Decodable {
+                var id: String
+                var text: String
+                var app_lang: String
+                var level: String
+                var who: String
+                var support: String
+            }
+            var cases: [One]
+        }
+        let url = try #require(Bundle(for: A175CaseFile.self).url(forResource: "oscar-crisis-cases", withExtension: "json"))
+        let cases = try JSONDecoder().decode(Cases.self, from: Data(contentsOf: url)).cases
+        let carried = try #require(CrisisCheck.bundled, "the crisis file is in the app")
+        #expect(cases.count >= 61)
+        for one in cases {
+            let level = carried.level(one.text)
+            #expect((level?.rawValue ?? "none") == one.level, "\(one.id): \(one.text)")
+            guard level != nil else { continue } // no hit: no support answer, so no one it is about and no language
+            #expect(carried.isAboutOther(one.text) == (one.who == "other"), "\(one.id): \(one.text)")
+            let voices = one.support == "en" ? carried.file.crisis.support.en : carried.file.crisis.support.sv
+            let answer = one.who == "other" ? voices.other : voices.own
+            #expect(carried.support(for: one.text, appLanguage: one.app_lang) == answer, "\(one.id): \(one.text)")
+        }
+        #expect(cases.contains { $0.support == "en" } && cases.contains { $0.who == "other" && $0.level == "strong" })
+    }
+
     /// The language of the support answer is chosen as the server chooses it.
     @Test func aTextIsTakenForEnglishAsTheServerTakesIt() {
         #expect(!CrisisCheck.isEnglish("I want to die"), "too short to tell: the app's language decides")
@@ -374,3 +406,6 @@ enum A175 {
         #expect(http.requests.count == 2, "one question to the server for the summary too")
     }
 }
+
+/// Only to find the test bundle, where Oscar's cases lie.
+private final class A175CaseFile {}

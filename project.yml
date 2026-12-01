@@ -133,6 +133,9 @@ targets:
       # A96/K60: the import cases Kevin's import_text test reads too.
       - path: testdata/import/o58-cases.json
         buildPhase: resources
+      # A175/O: Oscar's crisis sentences with the server's verdicts; the app's test gives the same on the phone.
+      - path: testdata/crisis/oscar-crisis-cases.json
+        buildPhase: resources
     dependencies:
       - target: Lumen
     settings:

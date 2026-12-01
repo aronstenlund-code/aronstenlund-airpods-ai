@@ -17,3 +17,11 @@
 0 ElevenLabs. Ingen appkod är ändrad.
 
 **Live** (kelly-site-check 46709649018, 18:00 UTC): `/support` svarar 200 med 13 985 byte och `/sv/support` 200 med 14 035 byte, med nya Säg-texten. Ingen mejladress och 0 platshållare, som det ska vara. Alla sju sidor svarar 200, och ingen rullar i sidled vid 393 px. **Verifierat i Actions.**
+
+## Tillägg: slutliga bilder (Ke105 klar)
+Bilderna i `docs/appstore/en/` och `sv/` är tagna om från main `a75bdb17` (körning 46721086791), efter Fables Ke104, A177 och rättningen av "Your playlist". De visar:
+- en fylld knapp ("Play now" / "Spela nu") och kantade val;
+- "Pick a time…" / "Välj tid…" och "Until I stop" / "Tills jag stoppar";
+- "Your playlist · 2 clips" på engelska.
+
+Villkoret för bild 7 står kvar: den används bara om Arons prov med låst skärm går igenom.

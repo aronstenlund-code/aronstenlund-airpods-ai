@@ -46,7 +46,7 @@ Väljs A behöver tre saker ändras samtidigt, och de är inte mina: Kellys rad 
 
 ## Testresultat
 
-BYGGRAD
+**iOS build 46713432040 grön på grenen `angela/a179` (main + A179), hela sviten – verifierat i CI.** Första körningen (46700065819) var röd på en av mina egna förväntningar: "igen" på klippet som spelas öppnar inte filen på nytt utan flyttar tillbaka i den öppna filen. Testet säger nu det som är sant (samma fil, tiden tillbaka till början, spelar). Inget är provat på telefon.
 
 - `LumenTests/A179BandCommandTests.swift`, 4 tester:
   - vilka instruktioner som är band-kommandon, på svenska och engelska, och att en instruktion för svar inte är det;

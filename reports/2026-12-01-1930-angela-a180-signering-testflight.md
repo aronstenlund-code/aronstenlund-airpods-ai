@@ -72,7 +72,7 @@ artefakt (repot är publikt).
 | Utan miljön `testflight` stoppar körningen före signeringen, och Sign-jobbet startar inte | **verifierat i CI** (körning 46712475733: "Miljön 'testflight' finns inte ännu … Inget signeras") |
 | Steget som kontrollerar hemligheterna: saknade namn listas, fel form på Team ID och på nyckeln hittas, nyckeln godtas som text och som base64 | provat i min behållare med påhittade värden (Linux, inte på byggmaskinen) |
 | Exportinställningarna blir en giltig plist för både export och upload | provat i min behållare |
-| Arkivet byggs osignerat och ad hoc-signeringen sätter rättigheterna | provet (körning 46712500152, Release) väntar på en byggmaskin; resultatet skrivs här |
+| Arkivet byggs osignerat och ad hoc-signeringen sätter rättigheterna | **verifierat i CI** för Release (körning 46712500152): `SpotifyiOS.framework`, widgeten och appen ad hoc-signerade; i signaturen finns appgruppen, `application-identifier`, teamets identitet och App Attest = production; version 1.0.0, bygge = körningens id; inget testläge. Beta (körning 46720040790) likaså: appen med `Entitlements/Lumen.entitlements`, appgruppen och identiteterna i signaturen, testläget i bygget |
 | Exporten signerar med molncertifikatet och bygget laddas upp | **oprövat antagande**: kan bara köras med Apple-kontot |
 | Ready-jobbet läser granskarna när miljön finns | **oprövat antagande**: bara fallet "miljön saknas" är kört. Går det inte att läsa stoppar körningen (fel åt det säkra hållet) |
 
