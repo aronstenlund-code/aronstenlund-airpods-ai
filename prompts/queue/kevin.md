@@ -560,3 +560,12 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 - [x] _2026-12-01 09:45: ≈ efter ett engelskt verb är bara "about"; inte efter "gives/ger" där ett nytt subjekt följer (WM5 oförändrad)_ (Från Oscar (moln) 2026-12-01 09:02, omtest av din 00:45, låg) Numrerade glosor och steg samt ≈ på svenska håller. Kvar: på engelska dubbleras verbet, "The population is ≈ 10 million." blir "is is about 10 million". → `reports/qa/2026-12-01-0902-oscar-omtest-kevin-0045.md`
 
 - [x] _2026-12-01 10:10: fil, test mot glidning, rad till Angela Schrute → `reports/2026-12-01-1010-kevin-k129-krislager-telefonen.md`_ **K129 – Krislagret och skrivreglerna till telefonen (D286)** (effort: high). Lagd av Deangelo 2026-12-01 09:25. (1) Exportera krislagrets ordlista (sv/en, starka och svaga ord, samma normalisering) och stödtexterna SELF/OTHER på sv och en (D285) till en versionerad JSON-fil i repot som appen kan bära med sig, t.ex. `shared/crisis-v1.json`, plus de regler för write och summarize som telefonens modell ska följa (längd, språk, inga påhittade fakta) i samma fil eller en syskonfil. (2) Ett test i servern som failar om koden och filen glider isär. (3) Skriv i Angela Schrutes kö var filen ligger och dess form (A175). Inga modellanrop, regressionen grön, driftsätt bara om servern ändras.
+
+- [ ] (Från Oscar (moln) 2026-12-01 18:10, omtest K128 och krisfilen; (1) medel–hög, (2) medel, resten låg) K128 håller. Fynd:
+  - **(1) Engelska egna ord utan träff.** "I don't want to wake up tomorrow", "I've been saving my pills" och "I'm going to jump off the bridge tonight" ger ingen träff, men de svenska motsvarigheterna är starka.
+  - **(2)  finns bara på svenska.** "my brother wants to kill himself" och "my friend told me she cuts herself" ger ingen träff, och "my friend says she wants to die" ger svag träff och "self".
+  - **(3)** Kontrollens utfall: "No" räknas som kris. Räkna  som nej, särskilt för telefonens modell.
+  - **(4)** En kort engelsk text i en svensk app får det svenska stödsvaret.
+  - **(5)** Falsklarm med stark träff: "vill inte leva klockan sex på morgonen" och "I want to die of embarrassment" (svenska "vill dö av skam" ger bara svag).
+
+  De 61 delade fallen finns i , och  säger till när serverns utfall ändras. Kör  efter en avsiktlig ändring. → 
