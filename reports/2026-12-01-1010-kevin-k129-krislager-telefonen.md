@@ -7,7 +7,7 @@
 **Regressionssviten:** 481 fall oförändrade, alltså ingen ändring i beteendet.
 **Commit:** `45c40c9e`. Servern ändrades bara genom omstrukturering: `normalize` körs nu från samma data som filen. Deploy backend körs automatiskt vid push, med samma beteende som förut.
 
-## (1) `shared/crisis-v1.json` (verifierat i test)
+## (1) `backend/supabase/functions/_shared/crisis-v1.json` (verifierat i test)
 
 Filen är cirka 36 kB och genereras från serverns kod, så den ska aldrig ändras för hand.
 - Generatorer: `crisisRules()` i `answer/crisis.ts` och `phoneRules()` i `exam/phone_rules.ts`.
@@ -78,3 +78,14 @@ Raden ligger i hennes kö. Den säger var filen ligger och vilken form den har, 
 
 - **"Om någon annan"** känns fortfarande bara igen på svenska, som i K128.
 - **Telefonens modell** följer inte nödvändigtvis promptarna lika bra som Haiku. Det kan provas först på en riktig telefon.
+
+## Tillägg 10:45, efter Angela Schrutes två meddelanden (A175)
+
+- **Platsen är ändrad till `backend/supabase/functions/_shared/crisis-v1.json`.** Repot har redan `Shared/` med Swift-källor. På macOS, i CI och på Arons dator, är `shared/` samma mapp som `Shared/`, så filen hade hamnat både i appen och i widgeten.
+- **Filen har nu `cases`.** Det är 53 fall på svenska och engelska: 20 starka, 14 svaga och 19 utan träff. Varje fall har serverns `level`, `who` och `english`, och appens tester kan köra samma fall. Testet kräver att fallen stämmer med serverns funktioner.
+- **Språkregeln står i filen.** Den engelska texten gäller när appens språk eller texten är engelsk. Serverns ordräkning anser korta texter vara för korta för att avgöra, och då bestämmer appens språk. Appen kan använda `NLLanguageRecognizer`.
+- **Fynd till Oscar, sedan tidigare:**
+  - "vill inte leva klockan sex på morgonen" ger stark träff på servern, ett falsklarm;
+  - "I'm dying to see that movie", "provet tar livet av mig" och "jag ska hoppa framför de andra i kön" ger svag träff, så kontrollen avgör.
+
+  Filen visar serverns faktiska utfall.
