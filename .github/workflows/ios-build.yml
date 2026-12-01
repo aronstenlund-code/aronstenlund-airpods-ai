@@ -37,6 +37,8 @@ on:
       - ".github/workflows/kelly-*.yml"
       - ".github/workflows/storage-report.yml"
       - ".github/workflows/testmode-check.yml"
+      # A180: the signed build is its own manual workflow and never changes the app.
+      - ".github/workflows/testflight.yml"
       - "AppTests/**"
       - ".github/workflows/apptest-*.yml"
       - "**/*.md"
@@ -70,6 +72,8 @@ on:
       - ".github/workflows/kelly-*.yml"
       - ".github/workflows/storage-report.yml"
       - ".github/workflows/testmode-check.yml"
+      # A180: the signed build is its own manual workflow and never changes the app.
+      - ".github/workflows/testflight.yml"
       - "AppTests/**"
       - ".github/workflows/apptest-*.yml"
       - "**/*.md"

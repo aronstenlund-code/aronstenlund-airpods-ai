@@ -1,0 +1,239 @@
+name: TestFlight (signed build)
+
+# A180 (D292, docs/LANSERINGSPLAN.md): the signed build, and the upload to TestFlight. It never runs by itself: only
+# from "Run workflow", and it signs nothing until Aron has approved the run.
+#
+# How the approval works. The four secrets (APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8) are secrets of the
+# environment "testflight", and that environment has Aron as required reviewer. GitHub then hands the secrets to a job
+# only after he has pressed "Approve and deploy" on that run, whatever this file says. The job "Ready to sign?" stops
+# the run before that if the environment is missing or has no reviewer, so a run can never sign unseen.
+#
+# No value of a secret is in the repository, and none is written to a log or an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: "Beta = TestFlight och testare (med testläget). Release = App Store-bygget."
+        type: choice
+        options:
+          - Beta
+          - Release
+        default: Beta
+      upload:
+        description: "Ladda upp till TestFlight (annars bara signering). Bara från main, bara efter Arons ja."
+        type: boolean
+        default: false
+      internal_only:
+        description: "Bara interna testare: bygget kan inte gå till externa testare eller App Store."
+        type: boolean
+        default: true
+      rehearsal:
+        description: "Prov utan Apple-konto: arkiv och ad hoc-signering. Ingen export, ingen uppladdning, inga hemligheter."
+        type: boolean
+        default: false
+
+run-name: >-
+  ${{ inputs.rehearsal && 'Prov utan Apple-konto' || (inputs.upload && 'LADDAR UPP till TestFlight' || 'Signerar, laddar inte upp') }}
+  · ${{ inputs.configuration }}${{ (inputs.upload && !inputs.rehearsal && !inputs.internal_only) && ' · även externa testare' || '' }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  # No Apple account, no secret: shows that the archive builds and that the ad hoc signing puts the entitlements
+  # where the export reads them. Everything before the export, which only runs with the key.
+  rehearsal:
+    name: Rehearsal (no Apple account)
+    if: ${{ inputs.rehearsal }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Xcode 26 and the project
+        run: bash tools/ci/store-archive.sh setup
+      - name: Archive unsigned, sign ad hoc with the entitlements, check
+        run: |
+          set -euo pipefail
+          # Ten characters in the place of the Team ID: the checks read it back from the signature.
+          bash tools/ci/store-archive.sh archive "${{ inputs.configuration }}" "REHEARSAL0"
+          {
+            echo "### Prov utan Apple-konto (${{ inputs.configuration }})"
+            echo "Arkivet byggdes osignerat och ad hoc-signerades med rättigheterna (appgrupp, App Attest i Release). Inget skickades till Apple, ingen hemlighet lästes. Exporten och uppladdningen kan bara köras med nyckeln."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the build log
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: testflight-rehearsal-log
+          path: build-logs/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Reads no secret. Stops the run when signing would not wait for Aron.
+  ready:
+    name: Ready to sign?
+    if: ${{ !inputs.rehearsal }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    steps:
+      - name: Aron approves every run (environment testflight)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          if ! BODY="$(gh api "repos/${GITHUB_REPOSITORY}/environments/testflight" 2>&1)"; then
+            echo "$BODY"
+            echo "::error::Miljön 'testflight' finns inte ännu (eller kan inte läsas). Inget signeras. Se reports/2026-12-01-1930-angela-a180-signering-testflight.md: Settings → Environments → New environment → testflight, Required reviewers = Aron, och de fyra hemligheterna i miljön."
+            exit 1
+          fi
+          REVIEWERS="$(echo "$BODY" | jq -r '[.protection_rules[]? | select(.type == "required_reviewers") | .reviewers[]?.reviewer.login] | join(" ")')"
+          echo "Required reviewers of 'testflight': ${REVIEWERS:-none}"
+          case " $REVIEWERS " in
+            *" $OWNER "*) echo "Signing waits for $OWNER's approval." ;;
+            *) echo "::error::Miljön 'testflight' har inte $OWNER som granskare (Required reviewers). Inget signeras utan Arons ja."; exit 1 ;;
+          esac
+      - name: An upload is only made from main
+        if: ${{ inputs.upload }}
+        run: |
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "::error::Uppladdning till TestFlight görs bara från main (det här är $GITHUB_REF_NAME)."; exit 1; }
+
+  sign:
+    # A plain name: GitHub shows an expression as it is written when the job is skipped.
+    name: Sign (and upload when asked)
+    needs: ready
+    runs-on: macos-26
+    timeout-minutes: 80
+    # The secrets live here, and Aron approves before the job gets them.
+    environment: testflight
+    env:
+      CONFIG: ${{ inputs.configuration }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: The four secrets are there (names only, never a value)
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          MISSING=""
+          for NAME in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+            [ -n "${!NAME:-}" ] || MISSING="$MISSING $NAME"
+          done
+          [ -z "$MISSING" ] || { echo "::error::Hemligheter saknas i miljön testflight:$MISSING. Inget signeras."; exit 1; }
+          # The shape only, so a value pasted into the wrong box is found here and not as an odd error from Apple.
+          [[ "$APPLE_TEAM_ID" =~ ^[A-Z0-9]{10}$ ]] || { echo "::error::APPLE_TEAM_ID ser inte ut som ett Team ID (tio tecken, A–Z och 0–9)."; exit 1; }
+          [[ "$ASC_KEY_ID" =~ ^[A-Z0-9]{10}$ ]] || { echo "::error::ASC_KEY_ID ser inte ut som ett nyckel-id (tio tecken, A–Z och 0–9)."; exit 1; }
+          [[ "$ASC_ISSUER_ID" =~ ^[0-9a-fA-F-]{36}$ ]] || { echo "::error::ASC_ISSUER_ID ser inte ut som ett Issuer ID (36 tecken med bindestreck)."; exit 1; }
+          # The key as the downloaded file's text, or the same in base64.
+          KEY="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          if printf '%s' "$ASC_KEY_P8" | grep -q "BEGIN PRIVATE KEY"; then
+            printf '%s\n' "$ASC_KEY_P8" > "$KEY"
+          else
+            printf '%s' "$ASC_KEY_P8" | base64 -D > "$KEY" 2>/dev/null || true
+          fi
+          chmod 600 "$KEY"
+          grep -q "BEGIN PRIVATE KEY" "$KEY" && grep -q "END PRIVATE KEY" "$KEY" \
+            || { rm -f "$KEY"; echo "::error::ASC_KEY_P8 är inte innehållet i .p8-filen (ska börja med -----BEGIN PRIVATE KEY-----)."; exit 1; }
+          echo "ASC_KEY_PATH=$KEY" >> "$GITHUB_ENV"
+          echo "All four are there and have the right shape."
+
+      - name: Xcode 26 and the project
+        run: bash tools/ci/store-archive.sh setup
+
+      # Unsigned, then ad hoc with the entitlements: see tools/ci/store-archive.sh for why Xcode does not sign here.
+      - name: Archive
+        env:
+          # A6.3: Spotify's Client ID (a public identifier). Empty until Aron adds the repository secret.
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+        run: bash tools/ci/store-archive.sh archive "$CONFIG" "$APPLE_TEAM_ID"
+
+      # The key signs here and only here: Apple keeps the distribution certificate (cloud signing), so no certificate
+      # and no private key of the team is on this machine, before or after. The key needs the Admin role for that.
+      - name: Sign for the App Store (export, nothing is uploaded)
+        run: |
+          set -euo pipefail
+          options() {
+            cat > "$RUNNER_TEMP/ExportOptions-$1.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyLists-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>$1</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+            <key>testFlightInternalTestingOnly</key><${{ inputs.internal_only && 'true' || 'false' }}/>
+          </dict>
+          </plist>
+          PLIST
+            plutil -lint "$RUNNER_TEMP/ExportOptions-$1.plist"
+          }
+          options export
+          options upload
+          xcodebuild -exportArchive \
+            -archivePath build/Lumen-store.xcarchive \
+            -exportPath build/export \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions-export.plist" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          IPA="$(ls build/export/*.ipa | head -n 1)"
+          test -f "$IPA"
+          mkdir -p build/signed
+          unzip -q "$IPA" -d build/signed
+          codesign --verify --deep --strict build/signed/Payload/Lumen.app
+          bash tools/ci/store-archive.sh check build/signed/Payload/Lumen.app "$CONFIG" "$APPLE_TEAM_ID" store
+          {
+            echo "### Signerat bygge ($CONFIG)"
+            echo "Version 1.0.0, bygge ${GITHUB_RUN_ID}, commit \`${GITHUB_SHA::7}\`, $(du -h "$IPA" | cut -f1). Signerat för App Store med teamets certifikat hos Apple."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload to TestFlight
+        if: ${{ inputs.upload }}
+        run: |
+          set -euo pipefail
+          xcodebuild -exportArchive \
+            -archivePath build/Lumen-store.xcarchive \
+            -exportPath build/upload \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions-upload.plist" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          {
+            echo "### Uppladdat till TestFlight"
+            echo "Bygge ${GITHUB_RUN_ID} ($CONFIG) är skickat till App Store Connect${{ inputs.internal_only && ', bara för interna testare' || '' }}. Apple behandlar det i några minuter innan det syns under TestFlight."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Not uploaded
+        if: ${{ !inputs.upload }}
+        run: echo "Inget laddades upp (upload var inte valt)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the key from the machine
+        if: always()
+        run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8 "$RUNNER_TEMP"/ExportOptions-*.plist
+
+      # Only the archive's own build log: the export's output stays in the job log, where GitHub hides the secrets.
+      - name: Upload the build log
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: testflight-build-log
+          path: build-logs/xcodebuild-store.log
+          retention-days: 7
+          if-no-files-found: ignore
