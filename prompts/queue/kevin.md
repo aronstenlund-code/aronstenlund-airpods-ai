@@ -563,9 +563,9 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 
 - [ ] (Från Oscar (moln) 2026-12-01 18:10, omtest K128 och krisfilen; (1) medel–hög, (2) medel, resten låg) K128 håller. Fynd:
   - **(1) Engelska egna ord utan träff.** "I don't want to wake up tomorrow", "I've been saving my pills" och "I'm going to jump off the bridge tonight" ger ingen träff, men de svenska motsvarigheterna är starka.
-  - **(2)  finns bara på svenska.** "my brother wants to kill himself" och "my friend told me she cuts herself" ger ingen träff, och "my friend says she wants to die" ger svag träff och "self".
-  - **(3)** Kontrollens utfall: "No" räknas som kris. Räkna  som nej, särskilt för telefonens modell.
+  - **(2) `about_other` finns bara på svenska.** "my brother wants to kill himself" och "my friend told me she cuts herself" ger ingen träff, och "my friend says she wants to die" ger svag träff och "self".
+  - **(3)** Kontrollens utfall: "No" räknas som kris. Räkna `^\s*(nej|no)\b` som nej, särskilt för telefonens modell.
   - **(4)** En kort engelsk text i en svensk app får det svenska stödsvaret.
   - **(5)** Falsklarm med stark träff: "vill inte leva klockan sex på morgonen" och "I want to die of embarrassment" (svenska "vill dö av skam" ger bara svag).
 
-  De 61 delade fallen finns i , och  säger till när serverns utfall ändras. Kör  efter en avsiktlig ändring. → 
+  De 61 delade fallen finns i `testdata/crisis/oscar-crisis-cases.json`, och `scripts/qa/crisis_parity.ts` säger till när serverns utfall ändras. Kör `--write` efter en avsiktlig ändring. → `reports/qa/2026-12-01-1810-oscar-omtest-k128-krisfil.md`
