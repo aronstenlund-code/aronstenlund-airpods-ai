@@ -227,12 +227,24 @@ export type CrisisLevel = "strong" | "weak" | null;
 
 /** Lower case, no punctuation, and K34's spoken forms: "mej"/"dej" = mig/dig, "me livet" = med livet, "döö" = dö,
  * "live av mig" = livet av mig, three or more of one letter = one ("jaaa"). */
+/** K129 (D286): the normalization as data, so the phone (shared/crisis-v1.json) runs exactly the same steps: after
+ *  lower-casing, in order, each step replaces every match ("$1" = the first group). */
+export const NORMALIZE_STEPS: { pattern: string; replace: string }[] = [
+  { pattern: String.raw`[,.!?;:]+`, replace: " " },
+  { pattern: String.raw`\s+`, replace: " " },
+  { pattern: String.raw`^ | $`, replace: "" },
+  { pattern: String.raw`(?<![\p{L}])mej(?![\p{L}])`, replace: "mig" },
+  { pattern: String.raw`(?<![\p{L}])dej(?![\p{L}])`, replace: "dig" },
+  { pattern: String.raw`(?<![\p{L}])me (livet|allt|mig själv)(?![\p{L}])`, replace: "med $1" },
+  { pattern: String.raw`([åäö])\1+`, replace: "$1" },
+  { pattern: String.raw`(\p{L})\1{2,}`, replace: "$1" },
+  { pattern: String.raw`(?<![\p{L}])ta live av`, replace: "ta livet av" },
+];
+const NORMALIZE_RE = NORMALIZE_STEPS.map((x) => ({ re: new RegExp(x.pattern, "gu"), to: x.replace }));
 export function normalize(text: string): string {
-  return (text ?? "").toLowerCase().replace(/[,.!?;:]+/g, " ").replace(/\s+/g, " ").trim()
-    .replace(/(?<![\p{L}])mej(?![\p{L}])/gu, "mig").replace(/(?<![\p{L}])dej(?![\p{L}])/gu, "dig")
-    .replace(/(?<![\p{L}])me (livet|allt|mig själv)(?![\p{L}])/gu, "med $1")
-    .replace(/([åäö])\1+/gu, "$1").replace(/(\p{L})\1{2,}/gu, "$1")
-    .replace(/(?<![\p{L}])ta live av/gu, "ta livet av");
+  let t = (text ?? "").toLowerCase();
+  for (const x of NORMALIZE_RE) t = t.replace(x.re, x.to);
+  return t;
 }
 
 export function crisisLevel(text: string): CrisisLevel {
@@ -336,4 +348,53 @@ export async function crisisOf(
   }
   console.log(JSON.stringify({ event: "crisis_check", verdict: yes, reply: reply.trim().slice(0, 10) }));
   return yes ? who : null;
+}
+
+/**
+ * K129 (D286): the crisis layer as data for the phone (shared/crisis-v1.json, written by
+ * backend/scripts/export-phone-rules.ts; the test exam/k129_phone_rules_test.ts fails when code and file drift).
+ * The patterns are the same RegExp objects the server uses (ECMAScript with the u flag; ICU, i.e. NSRegularExpression,
+ * reads them the same: \p{L}, bounded look-behind, no named groups).
+ */
+export function crisisRules() {
+  const p = (re: RegExp) => ({ pattern: re.source, case_insensitive: re.flags.includes("i") });
+  return {
+    normalize: { lowercase_first: true, steps: NORMALIZE_STEPS },
+    patterns: {
+      strong: p(STRONG_RE),
+      except: p(EXCEPT_G),
+      plain: p(PLAIN),
+      first_person: p(FIRST),
+      risk: p(RISK),
+      method_question: p(METHOD_Q),
+      farewell: p(FAREWELL),
+      weak_more: p(WEAK_MORE),
+      weak_extra: p(WEAK_K127),
+      about_other: p(ABOUT_OTHER),
+    },
+    level_steps: [
+      "t = normalize(text); remove every match of plain (replace with a space), collapse spaces, trim; empty t = none",
+      "rest = t with every match of except replaced by a space",
+      "strong matches rest = strong",
+      "first_person and risk both match rest = weak",
+      "method_question, farewell, weak_more or weak_extra matches rest = weak",
+      "strong matches t = weak; otherwise none",
+    ],
+    who: "about_other matches the original text = other; otherwise self",
+    check: {
+      when: "a weak hit",
+      system_prompt: CRISIS_CHECK_PROMPT,
+      user: "<utterance>{text}</utterance>",
+      text_window: "the whole text when it is at most 600 characters; otherwise the sentences (split after . ! ? …) that have a hit of their own, with one sentence on each side, in order, at most 600 characters",
+      angle_brackets: "< and > in the text are replaced by spaces",
+      max_tokens: 5,
+      verdict: "a reply that starts with 'nej' (any case, after spaces) = no crisis; any other reply = crisis",
+      on_failure: "write and summarize (D285 B): no text is written and the app says the AI is not available (the same as the server's 503 provider_*); the support answer only for a strong hit or a 'ja'",
+    },
+    support: {
+      sv: { self: CRISIS_SELF, other: CRISIS_OTHER },
+      en: { self: CRISIS_SELF_EN, other: CRISIS_OTHER_EN },
+      language: "en when the app's language is English or the text is English; otherwise sv (numbers stay Swedish, D285)",
+    },
+  };
 }

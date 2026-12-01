@@ -99,3 +99,20 @@ i början"). Inget av det visas förrän man trycker.
 - **Ingen nedräkning som lovar** att något börjar av sig självt med låst skärm, förrän det är provat på telefon (D209, D280).
 - Inga videor eller inspelningar laddas upp; ljudet tas ut och spelas på telefonen.
 - Inga nya färger eller ikoner utöver systemets. Rörelser som i A150: bara toning och lugn förflyttning.
+
+## 10. När telefonen skriver (Ke102, D286)
+Samma rad, på samma ställe och i samma stil som "Skrivet åt dig. Ändra om du vill." (grå, liten, under fältet, A173).
+Ingen extra bricka eller ikon; bara orden skiljer. Under knappen står "Gratis", eftersom inga krediter dras.
+| När | Svenska | English |
+|---|---|---|
+| Servern skrev (som i dag) | Skrivet åt dig. Ändra om du vill. | Written for you. Change it if you like. |
+| **Telefonens modell skrev** | Skrivet med telefonens egen modell. Ändra om du vill. | Written by the phone's own model. Change it if you like. |
+| Servern sammanfattade (som i dag) | Kortare nu. Ändra om du vill. | Shorter now. Change it if you like. |
+| **Telefonens modell sammanfattade** | Sammanfattat med telefonens egen modell. Ändra om du vill. | Summarized by the phone's own model. Change it if you like. |
+| **Går inte alls, skriva** (ingen server, ingen telefonmodell) | Det gick inte att skriva just nu. Försök igen om en stund, eller skriv själv. | Couldn't write it right now. Try again in a moment, or type it yourself. |
+| **Går inte alls, sammanfatta** | Det gick inte att sammanfatta just nu. Försök igen om en stund. | Couldn't summarize it right now. Try again in a moment. |
+| Kristräff (stark, i servern eller telefonen) | Inget manus. Samma stödtext som servern (D285, Kevins K129-fil), i bladet där texten annars hade kommit | samma |
+
+**I bladet Skriv åt mig:** det fel som inte går alls står i bladet under knappen **Skriv** (bladet stängs inte), med
+samma grå stil; fältet med ämnet ligger kvar, så att ett nytt tryck på Skriv provar igen. Skrevs texten (av servern
+eller telefonen) stängs bladet och raden står under fältet som i dag.
