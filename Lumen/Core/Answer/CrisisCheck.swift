@@ -52,6 +52,9 @@ struct CrisisFile: Decodable, Sendable {
     struct Support: Decodable, Sendable {
         var sv: Voices
         var en: Voices
+        /// K131: the short words the language of the support answer is told by. Nil in an older file.
+        var englishWords: [String]?
+        var swedishWords: [String]?
     }
 
     struct Crisis: Decodable, Sendable {
@@ -178,8 +181,25 @@ struct CrisisCheck: Sendable {
 
     /// The support answer, the server's own words. In English when the app or the text is in English (as the server).
     func support(for text: String, appLanguage: String) -> String {
-        let voices = appLanguage.hasPrefix("en") || Self.isEnglish(text) ? file.crisis.support.en : file.crisis.support.sv
+        let voices = answersInEnglish(text, appLanguage: appLanguage) ? file.crisis.support.en : file.crisis.support.sv
         return isAboutOther(text) ? voices.other : voices.own
+    }
+
+    /// As the server's `supportEnglish` (K131): English when the app is in English, or when the text has at least
+    /// two of the file's short English words and more of them than of its Swedish ones. A crisis sentence is often
+    /// too short for the general word count (`isEnglish`), which an older file without the words still falls back on.
+    func answersInEnglish(_ text: String, appLanguage: String) -> Bool {
+        if appLanguage.lowercased().hasPrefix("en") { return true }
+        guard let english = file.crisis.support.englishWords, let swedish = file.crisis.support.swedishWords else {
+            return Self.isEnglish(text)
+        }
+        let englishWords = Set(english), swedishWords = Set(swedish)
+        // Words are runs of letters and apostrophes; a curly apostrophe counts as a straight one.
+        let plain = text.lowercased().replacingOccurrences(of: "\u{2019}", with: "'").replacingOccurrences(of: "\u{2018}", with: "'")
+        let words = plain.split(whereSeparator: { !($0.isLetter || $0 == "'") }).map(String.init)
+        let englishCount = words.filter { englishWords.contains($0) }.count
+        let swedishCount = words.filter { swedishWords.contains($0) }.count
+        return englishCount >= 2 && englishCount > swedishCount
     }
 
     /// As the server's `textLanguage`: at least six words, at least three of the commonest English words, and
@@ -257,9 +277,14 @@ struct CrisisCheck: Sendable {
         file.crisis.check.user.replacingOccurrences(of: "{text}", with: Self.plain(around(text)))
     }
 
-    /// The verdict: a reply that starts with "nej" is no crisis; any other reply is one.
+    /// The verdict (K131): a reply that starts with "nej" or "no", followed by something that is not a letter or by
+    /// nothing, is no crisis; any other reply is one ("Not sure" is one).
     static func isCrisis(reply: String) -> Bool {
-        !reply.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().hasPrefix("nej")
+        let start = reply.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        for no in ["nej", "no"] where start.hasPrefix(no) {
+            if start.dropFirst(no.count).first?.isLetter != true { return false }
+        }
+        return true
     }
 
     // MARK: What the phone's model is asked
