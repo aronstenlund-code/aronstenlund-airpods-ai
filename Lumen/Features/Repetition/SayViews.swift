@@ -1164,7 +1164,6 @@ struct SayInAirPodsField: View {
             .accessibilityElement(children: .combine)
         }
         helpRow
-        if showsMore { Group { moreRows }.transition(SayMotion.appear) }
         if !hasPlayed, SayText.saysLockLine { // D215.2: said until Spela has been pressed once, then never
             Text(verbatim: SayText.lockLine)
                 .font(.footnote)
@@ -1201,6 +1200,9 @@ struct SayInAirPodsField: View {
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             .accessibilityIdentifier("say.band.add")
         }
+        // What "Mer" unfolds stands right above its button, under Spela: the button that was pressed stays where
+        // the finger is, and Spela does not move away (seen in the pictures of an iPhone SE, 2026-12-01).
+        if showsMore { Group { moreRows }.transition(SayMotion.appear) }
         moreButton
     }
 
