@@ -5496,19 +5496,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Det gick inte att skriva just nu. Försök igen om en stund.": {
+    "Det gick inte att skriva just nu. Försök igen om en stund, eller skriv själv.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Couldn't write it right now. Try again in a moment."
+            "value": "Couldn't write it right now. Try again in a moment, or type it yourself."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Det gick inte att skriva just nu. Försök igen om en stund."
+            "value": "Det gick inte att skriva just nu. Försök igen om en stund, eller skriv själv."
           }
         }
       },
@@ -21647,6 +21647,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Sammanfattat med telefonens egen modell. Ändra om du vill.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Summarized by the phone's own model. Change it if you like."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammanfattat med telefonens egen modell. Ändra om du vill."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Sammanfattning": {
       "extractionState": "manual",
       "localizations": {
@@ -22840,6 +22858,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skriver …"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Skrivet med telefonens egen modell. Ändra om du vill.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Written by the phone's own model. Change it if you like."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrivet med telefonens egen modell. Ändra om du vill."
           }
         }
       },
