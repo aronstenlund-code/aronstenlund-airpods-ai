@@ -24,7 +24,7 @@ Tryck sedan **Spela nu** (Play now). Knappen säger vad som händer, till exempe
 - **Om en timme och Välj tid…:** EarMind ska börja själv när tiden kommer, också med låst skärm. Låsskärmen visar till exempel ”Startar om 59 min”. Ha dina AirPods i. Tar du ur dem väntar EarMind på dem i stället för att spela i högtalaren. Ett samtal pausar väntan. Med **Avbryt** (Cancel) i appen slutar väntan. Börjar det inte får du en påminnelse, ”Dags att lyssna”; tryck på den, så börjar det.
 - **Tryck på AirPods medan det spelar:** 1 tryck = paus och spela, 2 tryck = nästa stycke eller klipp, 3 tryck = förra.
 - **Kostnad:** text som läses upp kostar lika många krediter som den har tecken som behöver nytt ljud. Appen visar det innan, till exempel ”Kostar 120 krediter. Upprepningar är gratis.” Egna inspelningar och videoljud kostar inget.
-- **Mer** (More): **Hur ska det låta?** (How should it sound?) och röst, **Komprimera** (Compress), **Lägg till fil** (Add file), **Hastighet** (Speed) och stycken. Är något där ändrat står det på knappen, till exempel ”Mer · Astrid · 1,5×”.
+- **Mer** (More): **Hur ska det låta?** (How should it sound?) och röst, **Komprimera** (Compress), **Lägg till fil** (Add file), **Hastighet** (Speed) och stycken. Är något där ändrat står det på knappen, till exempel ”Mer · Astrid · 1,5×”. **Skriv i takt** (Type along) läser lite långsammare med en paus efter varje fras, så att du hinner skriva. Orden i din text ändras aldrig.
 - **Stycken:** har texten tomma rader eller rubriker delas den i stycken. Du kan trycka på ett stycke för att spela därifrån.
 - **Rösten:** se Ljud och röst.
 
