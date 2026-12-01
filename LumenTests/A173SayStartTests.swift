@@ -231,6 +231,11 @@ import Testing
         #expect(String(format: en, "1.0×") == "Speed 1.0×")
     }
 
+    /// D289: the row "Egna kommandon" under Mer is hidden until one's own words steer the band (A179).
+    @Test func ownCommandsAreNotOfferedInSayUntilTheySteerTheBand() {
+        #expect(SayStart.showsOwnCommands == false)
+    }
+
     // MARK: One step in
 
     /// What "Mer" hides is said on its button when it is not as usual, so nothing changes the sound unseen.

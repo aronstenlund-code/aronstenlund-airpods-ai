@@ -190,6 +190,21 @@
 },
 {
 "comment": "",
+"file": "ActivationWordsField",
+"key": "Fråga du inte är beredd på? Säg [ … ] så aktiveras vår AI."
+},
+{
+"comment": "",
+"file": "ActivationWordsField",
+"key": "Aktiveringsord"
+},
+{
+"comment": "",
+"file": "ActivationWordsField",
+"key": "t.ex. Hjälp mig"
+},
+{
+"comment": "",
 "file": "AddExamView",
 "key": "Åk 6"
 },
@@ -771,6 +786,11 @@
 {
 "comment": "",
 "file": "ChatGPTImportView",
+"key": "Klistra in i ChatGPT"
+},
+{
+"comment": "",
+"file": "ChatGPTImportView",
 "key": "Bifoga dina filer, till exempel foton av sidorna eller en PDF, och skicka."
 },
 {
@@ -877,11 +897,6 @@
 "comment": "",
 "file": "ChatGPTImportView",
 "key": "Ljudet görs som vanligt när frågorna är sparade."
-},
-{
-"comment": "",
-"file": "ChatGPTImportView",
-"key": "Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 %@."
 },
 {
 "comment": "",
@@ -1226,6 +1241,31 @@
 {
 "comment": "",
 "file": "ConsentView",
+"key": "Ta tillbaka samtycket"
+},
+{
+"comment": "",
+"file": "ConsentView",
+"key": "Ta tillbaka samtycket?"
+},
+{
+"comment": "",
+"file": "ConsentView",
+"key": "Integritet och samtycke"
+},
+{
+"comment": "",
+"file": "ConsentView",
+"key": "Läs mer"
+},
+{
+"comment": "",
+"file": "ConsentView",
+"key": ""
+},
+{
+"comment": "",
+"file": "ConsentView",
 "key": "Samtycke givet %@"
 },
 {
@@ -1307,31 +1347,6 @@
 "comment": "",
 "file": "ConsentView",
 "key": "Ett tryck stoppar mikrofonen. Du kan ta tillbaka samtycket under Integritet och samtycke, och då visas den här sidan igen."
-},
-{
-"comment": "",
-"file": "ConsentView",
-"key": "Ta tillbaka samtycket"
-},
-{
-"comment": "",
-"file": "ConsentView",
-"key": "Ta tillbaka samtycket?"
-},
-{
-"comment": "",
-"file": "ConsentView",
-"key": "Integritet och samtycke"
-},
-{
-"comment": "",
-"file": "ConsentView",
-"key": "Läs mer"
-},
-{
-"comment": "",
-"file": "ConsentView",
-"key": ""
 },
 {
 "comment": "",
@@ -2091,6 +2106,26 @@
 {
 "comment": "",
 "file": "Drill",
+"key": "Du har inga krediter kvar. Nya krediter kommer den 1 %@."
+},
+{
+"comment": "",
+"file": "Drill",
+"key": "Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 %@."
+},
+{
+"comment": "",
+"file": "Drill",
+"key": "Inga krediter kvar."
+},
+{
+"comment": "",
+"file": "Drill",
+"key": "Inga frågor kvar den här månaden."
+},
+{
+"comment": "",
+"file": "Drill",
 "key": "%@k"
 },
 {
@@ -2251,6 +2286,16 @@
 {
 "comment": "",
 "file": "DrillCloud",
+"key": "Telefonens röst läser just nu."
+},
+{
+"comment": "",
+"file": "DrillCloud",
+"key": "Uppläsningen är tillfälligt avstängd. Texten fungerar som vanligt."
+},
+{
+"comment": "",
+"file": "DrillCloud",
 "key": "Telefonen har inte plats för ljudet. Frigör lite lagring, så laddas resten ner."
 },
 {
@@ -2266,17 +2311,12 @@
 {
 "comment": "",
 "file": "DrillCloud",
-"key": "Uppläsningen är tillfälligt avstängd. Texten fungerar som vanligt."
+"key": "Dagens gräns för nytt ljud är nådd. Resten görs i morgon. Frågorna som har ljud kan du plugga på redan nu."
 },
 {
 "comment": "",
 "file": "DrillCloud",
 "key": "Ljudet för %@ kunde inte göras. EarMind försöker igen av sig själv."
-},
-{
-"comment": "",
-"file": "DrillCloud",
-"key": "Dagens gräns för nytt ljud är nådd. Resten görs i morgon. Frågorna som har ljud kan du plugga på redan nu."
 },
 {
 "comment": "",
@@ -2292,6 +2332,16 @@
 "comment": "",
 "file": "DrillServices",
 "key": "Text"
+},
+{
+"comment": "",
+"file": "DrillServices",
+"key": "Kan inte skapa prov just nu"
+},
+{
+"comment": "",
+"file": "DrillServices",
+"key": "Sparade prov går att öva. Försök igen om en stund."
 },
 {
 "comment": "",
@@ -2881,6 +2931,11 @@
 {
 "comment": "",
 "file": "ErrorCard",
+"key": "AirPods kopplades bort"
+},
+{
+"comment": "",
+"file": "ErrorCard",
 "key": "EarMind kan inte svara just nu"
 },
 {
@@ -2911,7 +2966,12 @@
 {
 "comment": "",
 "file": "ErrorCard",
-"key": "Försök igen om en stund."
+"key": "Sätt i dem igen, eller tryck Lyssna igen för att lyssna vidare i högtalaren."
+},
+{
+"comment": "",
+"file": "ErrorCard",
+"key": "Vår server är upptagen."
 },
 {
 "comment": "",
@@ -2927,6 +2987,11 @@
 "comment": "",
 "file": "ErrorCard",
 "key": "Öppna Inställningar"
+},
+{
+"comment": "",
+"file": "ErrorCard",
+"key": "Försök igen"
 },
 {
 "comment": "",
@@ -3247,6 +3312,11 @@
 "comment": "",
 "file": "FeedbackView",
 "key": "Share history"
+},
+{
+"comment": "",
+"file": "FirstStartView",
+"key": "Senare"
 },
 {
 "comment": "",
@@ -3666,11 +3736,6 @@
 {
 "comment": "",
 "file": "HelpChatView",
-"key": "Inga frågor kvar den här månaden."
-},
-{
-"comment": "",
-"file": "HelpChatView",
 "key": "Spara som prov"
 },
 {
@@ -3740,6 +3805,16 @@
 },
 {
 "comment": "",
+"file": "HistoryStore",
+"key": "I dag"
+},
+{
+"comment": "",
+"file": "HistoryStore",
+"key": "I går"
+},
+{
+"comment": "",
 "file": "HistoryView",
 "key": "Historik"
 },
@@ -3776,12 +3851,32 @@
 {
 "comment": "",
 "file": "HistoryView",
-"key": "You"
+"key": "Svar"
 },
 {
 "comment": "",
 "file": "HistoryView",
-"key": "EarMind"
+"key": "Stoppa"
+},
+{
+"comment": "",
+"file": "HistoryView",
+"key": "Spela upp igen"
+},
+{
+"comment": "",
+"file": "HistoryView",
+"key": "Stoppa"
+},
+{
+"comment": "",
+"file": "HistoryView",
+"key": "Spela upp i AirPods"
+},
+{
+"comment": "",
+"file": "HistoryView",
+"key": "Svar"
 },
 {
 "comment": "",
@@ -4100,6 +4195,76 @@
 },
 {
 "comment": "",
+"file": "LaunchOfferText",
+"key": "Lanseringsrabatt"
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "Se paketen"
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "Inte nu"
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "−%lld %%"
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "%lld %% rabatt på allt den här veckan."
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "%lld %% rabatt på första veckan med veckokortet."
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "%lld %% rabatt på alla kreditpaket den här veckan."
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "%lld tim"
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "%lld min"
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "1 dag"
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "%lld dagar"
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "under en minut"
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "Slutar om %@"
+},
+{
+"comment": "",
+"file": "LaunchOfferText",
+"key": "Köp %@ för %@, ordinarie pris %@"
+},
+{
+"comment": "",
 "file": "ListeningActivity",
 "key": "Avsluta EarMind"
 },
@@ -4117,6 +4282,31 @@
 "comment": "",
 "file": "ListeningActivity",
 "key": "Pause or resume EarMind"
+},
+{
+"comment": "",
+"file": "ListeningConditions",
+"key": "Inga AirPods – svaren spelas i högtalaren."
+},
+{
+"comment": "",
+"file": "ListeningConditions",
+"key": "Inget nät – telefonens egen modell svarar."
+},
+{
+"comment": "",
+"file": "ListeningConditions",
+"key": "Inget nät. EarMind lyssnar vidare och svarar när du är uppkopplad igen."
+},
+{
+"comment": "",
+"file": "ListeningConditions",
+"key": "Batteriet är på %@. Sätt telefonen på laddning så att EarMind kan lyssna vidare."
+},
+{
+"comment": "",
+"file": "ListeningConditions",
+"key": "Lågenergiläge är på. EarMind lyssnar som vanligt, men svaren kan dröja lite."
 },
 {
 "comment": "",
@@ -4226,6 +4416,11 @@
 {
 "comment": "",
 "file": "ListeningScreen",
+"key": "Hör: %@"
+},
+{
+"comment": "",
+"file": "ListeningScreen",
 "key": "Tillbaka till start"
 },
 {
@@ -4242,6 +4437,11 @@
 "comment": "",
 "file": "ListeningScreen",
 "key": "Kommandon"
+},
+{
+"comment": "",
+"file": "ListeningScreen",
+"key": "Historik"
 },
 {
 "comment": "",
@@ -4567,6 +4767,11 @@
 "comment": "",
 "file": "ListeningScreen",
 "key": ", kan kräva skolkonto"
+},
+{
+"comment": "",
+"file": "ListeningView",
+"key": "Klar"
 },
 {
 "comment": "",
@@ -5546,11 +5751,6 @@
 {
 "comment": "",
 "file": "NewDrillView",
-"key": "Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 %@."
-},
-{
-"comment": "",
-"file": "NewDrillView",
 "key": "Ingen internetanslutning. Du kan lägga till material nu och skapa frågorna när du är uppkopplad."
 },
 {
@@ -5732,11 +5932,6 @@
 "comment": "",
 "file": "NewDrillView",
 "key": "Skapa frågor"
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "Inga frågor kvar den här månaden."
 },
 {
 "comment": "",
@@ -6070,6 +6265,151 @@
 },
 {
 "comment": "",
+"file": "NoteParts",
+"key": "Stycken · %lld"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "ca %lld s"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "ca %lld min"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "1 stycke · ett varv ca %lld min"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "%lld stycken · ett varv ca %lld min"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Stycke %lld av %lld"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Komprimera stycket"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Ta bort stycket"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Upprepa stycket"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Sluta upprepa"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Upprepas"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Tryck 2 gånger för nästa stycke, 3 för förra."
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Fortsätt vid stycke %lld"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Spelar från det här stycket"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Läses med telefonens röst – gratis"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Fota anteckningar"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Skriv, klistra in eller fota dina anteckningar"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Kolla texten"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Läst på telefonen. Bilden sparas inte."
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Fota en sida till"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "1 sida"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "%lld sidor"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Ingen text hittades. Fota rakt ovanifrån i bra ljus."
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Fota igen"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Läser texten på telefonen …"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Prickade rader var svåra att läsa."
+},
+{
+"comment": "",
+"file": "NoteViews",
+"key": "Avbryt"
+},
+{
+"comment": "",
+"file": "NoteViews",
+"key": "Klar"
+},
+{
+"comment": "",
+"file": "NoteViews",
+"key": "EarMind får inte använda kameran. Tillåt den i Inställningar, eller välj bilder ur bildbiblioteket."
+},
+{
+"comment": "",
 "file": "NotesStore",
 "key": "Anteckning"
 },
@@ -6100,6 +6440,231 @@
 },
 {
 "comment": "",
+"file": "OwnDeck",
+"key": "Mina frågor"
+},
+{
+"comment": "",
+"file": "OwnDeckModel",
+"key": "EarMind får inte använda mikrofonen. Slå på den i Inställningar › EarMind › Mikrofon."
+},
+{
+"comment": "",
+"file": "OwnDeckModel",
+"key": "Det gick inte att spela in just nu. Försök igen."
+},
+{
+"comment": "",
+"file": "OwnDeckViews",
+"key": "Klar"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Mina frågor"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spela in själv"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Helt gratis"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spela in själv – helt gratis"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Skriv frågor och svar och läs in dem med din röst."
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Egen inspelning · %@"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Egen inspelning"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Namn"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "T.ex. Glosor vecka 12"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Fråga"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Svar"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Fråga %lld"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Svar %lld"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spela in"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spela in igen"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Inte inspelad"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Inte inspelad · läses av telefonen"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Stoppa"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Lägg till fråga"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Ta bort"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Öva"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Helt gratis. Ljudet stannar på din telefon."
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Mikrofonen används bara medan du spelar in."
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Skriv frågan och svaret. Tryck Spela in och läs upp dem. Tryck sedan Öva."
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spela in frågan"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spela in svaret"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spela in frågan igen"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spela in svaret igen"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spela upp frågan, %lld sekunder"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spela upp svaret, %lld sekunder"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Stoppa inspelningen"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "1 sekund"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "%lld sekunder"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spelar in frågan"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spelar in svaret"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Klar, frågan är inspelad"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Klar, svaret är inspelat"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Slut på krediter?"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Kan inte skapa prov just nu?"
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Spela in dina egna frågor och svar – helt gratis."
+},
+{
+"comment": "",
+"file": "OwnDecks",
+"key": "Inte nu"
+},
+{
+"comment": "",
 "file": "PagePhotoController",
 "key": "Läser sidan …"
 },
@@ -6117,6 +6682,116 @@
 "comment": "",
 "file": "PracticeRun",
 "key": "Fråga %lld av %lld"
+},
+{
+"comment": "",
+"file": "PracticeSummaryViews",
+"key": "Bra jobbat"
+},
+{
+"comment": "",
+"file": "PracticeSummaryViews",
+"key": "%@ · du hörde %@"
+},
+{
+"comment": "",
+"file": "PracticeSummaryViews",
+"key": "Du bad inte om något svar. Spela provet igen när du vill."
+},
+{
+"comment": "",
+"file": "PracticeSummaryViews",
+"key": "Du bad om svaret på 1 fråga"
+},
+{
+"comment": "",
+"file": "PracticeSummaryViews",
+"key": "Du bad om svaret på %lld frågor"
+},
+{
+"comment": "",
+"file": "PracticeSummaryViews",
+"key": "och %lld till"
+},
+{
+"comment": "",
+"file": "PracticeSummaryViews",
+"key": "Öva den igen"
+},
+{
+"comment": "",
+"file": "PracticeSummaryViews",
+"key": "Öva de %lld igen"
+},
+{
+"comment": "",
+"file": "PracticeSummaryViews",
+"key": "Klar"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Fortsätt öva"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Det du höll på med sist, ett tryck bort."
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Fortsätt öva"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Spela din senaste text igen"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Fråga %lld av %lld"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Mening %lld av %lld"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Inte startat än"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Säg i AirPods"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Spela"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Starta"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Fortsätt"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Inget att öva på än"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Skapa ett prov eller spela in själv i EarMind."
 },
 {
 "comment": "",
@@ -6481,12 +7156,27 @@
 {
 "comment": "",
 "file": "PublishViews",
+"key": "Skolans prov"
+},
+{
+"comment": "",
+"file": "PublishViews",
+"key": "Hämtar proven"
+},
+{
+"comment": "",
+"file": "PublishViews",
 "key": "Kommande prov"
 },
 {
 "comment": "",
 "file": "PublishViews",
 "key": "Tidigare"
+},
+{
+"comment": "",
+"file": "PublishViews",
+"key": "Skolans prov"
 },
 {
 "comment": "",
@@ -6536,7 +7226,12 @@
 {
 "comment": "",
 "file": "PublishViews",
-"key": "Publicera ditt nästa prov, så kan klasskompisarna plugga på samma frågor."
+"key": "Inga prov i %@ här än"
+},
+{
+"comment": "",
+"file": "PublishViews",
+"key": "Visa alla"
 },
 {
 "comment": "",
@@ -6546,12 +7241,12 @@
 {
 "comment": "",
 "file": "PublishViews",
-"key": "Inga prov i %@ här än"
+"key": "Publicera ditt nästa prov, så kan klasskompisarna plugga på samma frågor."
 },
 {
 "comment": "",
 "file": "PublishViews",
-"key": "Visa alla"
+"key": "Hämta igen"
 },
 {
 "comment": "",
@@ -6876,6 +7571,11 @@
 {
 "comment": "",
 "file": "Purchases",
+"key": "Bjud in"
+},
+{
+"comment": "",
+"file": "Purchases",
 "key": "Fyll på"
 },
 {
@@ -6907,6 +7607,21 @@
 "comment": "",
 "file": "Purchases",
 "key": "%@ i veckan"
+},
+{
+"comment": "",
+"file": "Purchases",
+"key": "Första veckan %@, sedan %@ i veckan"
+},
+{
+"comment": "",
+"file": "Purchases",
+"key": "Första veckan kostar %@. Sedan kostar veckokortet %@ i veckan och förnyas automatiskt tills du säger upp det, senast 24 timmar före nästa vecka. "
+},
+{
+"comment": "",
+"file": "Purchases",
+"key": "Säg upp i Inställningar › ditt namn › Prenumerationer."
 },
 {
 "comment": "",
@@ -7401,7 +8116,22 @@
 {
 "comment": "",
 "file": "RepetitionHomeSection",
-"key": "I natt: %@"
+"key": "Prov från din skola"
+},
+{
+"comment": "",
+"file": "RepetitionHomeSection",
+"key": "Öppna länk"
+},
+{
+"comment": "",
+"file": "RepetitionHomeSection",
+"key": "Öppnar ett prov som någon har delat med dig"
+},
+{
+"comment": "",
+"file": "RepetitionHomeSection",
+"key": "I natt"
 },
 {
 "comment": "",
@@ -7436,26 +8166,6 @@
 {
 "comment": "",
 "file": "RepetitionHomeSection",
-"key": "Text · cirka %lld min"
-},
-{
-"comment": "",
-"file": "RepetitionHomeSection",
-"key": "%@ · ljud klart"
-},
-{
-"comment": "",
-"file": "RepetitionHomeSection",
-"key": "%@ · Ljudet hämtas när du startar"
-},
-{
-"comment": "",
-"file": "RepetitionHomeSection",
-"key": "Andra prov"
-},
-{
-"comment": "",
-"file": "RepetitionHomeSection",
 "key": "Prov från din skola"
 },
 {
@@ -7482,6 +8192,26 @@
 "comment": "",
 "file": "RepetitionHomeSection",
 "key": "Beta. Lägen som lyssnar på vad du säger"
+},
+{
+"comment": "",
+"file": "RepetitionHomeSection",
+"key": "Text · cirka %lld min"
+},
+{
+"comment": "",
+"file": "RepetitionHomeSection",
+"key": "%@ · ljud klart"
+},
+{
+"comment": "",
+"file": "RepetitionHomeSection",
+"key": "%@ · Ljudet hämtas när du startar"
+},
+{
+"comment": "",
+"file": "RepetitionHomeSection",
+"key": "Andra prov"
 },
 {
 "comment": "",
@@ -7597,6 +8327,16 @@
 "comment": "",
 "file": "RepetitionHomeSection",
 "key": "Öppnar provet"
+},
+{
+"comment": "",
+"file": "RepetitionHomeSection",
+"key": "Starta %@"
+},
+{
+"comment": "",
+"file": "RepetitionHomeSection",
+"key": "Öppnar samlingen"
 },
 {
 "comment": "",
@@ -7980,6 +8720,521 @@
 },
 {
 "comment": "",
+"file": "SayBand",
+"key": "Inspelning %@"
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Video %@"
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Ditt band · %lld klipp · ca %lld min"
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Klipp %lld av %lld"
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Ditt band"
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Startar om %lld min"
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Startar strax"
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Väntar på dina AirPods"
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Det börjar om en timme. Ha dina AirPods i."
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Dags att lyssna"
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Tryck här, så börjar det i dina AirPods."
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Videon har inget ljud. Välj en annan."
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Det gick inte att ta ut ljudet ur videon. Försök med en annan."
+},
+{
+"comment": "",
+"file": "SayBand",
+"key": "Det gick inte att göra ljudet just nu. Försök igen."
+},
+{
+"comment": "",
+"file": "SayCompress",
+"key": "Det gick inte att komprimera just nu."
+},
+{
+"comment": "",
+"file": "SayCompress",
+"key": "Texten blev inte kortare."
+},
+{
+"comment": "",
+"file": "SayCompress",
+"key": "Kortad av telefonens modell från %lld till %lld tecken. Ändra om du vill."
+},
+{
+"comment": "",
+"file": "SayCompress",
+"key": "Kortad från %lld till %lld tecken. Ändra om du vill."
+},
+{
+"comment": "",
+"file": "SayCompress",
+"key": "Komprimera"
+},
+{
+"comment": "",
+"file": "SayCompress",
+"key": "Komprimerar …"
+},
+{
+"comment": "",
+"file": "SayCompress",
+"key": "Ångra"
+},
+{
+"comment": "",
+"file": "SayCompress",
+"key": "Gör texten kortare med samma innehåll. Inget spelas förrän du trycker Spela."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Vad vill du höra i örat?"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Du kan spela in här vad du vill säga, eller så kan du bifoga en video, så tar vi ut ljudet och spelar det i dina AirPods."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Skriv eller klistra in"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spela in"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Bifoga en video"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Skriv själv, eller låt oss skriva åt dig."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Din egen röst, gratis."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Vi tar ut ljudet och spelar det i dina AirPods."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spela in här vad du vill säga."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Lyssna"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Sluta lyssna"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spela in igen"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Ljudet stannar på din telefon. Det är gratis."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Mikrofonen används bara medan du spelar in."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Välj video"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Välj i Filer"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Tar ut ljudet …"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Vi tar bara ljudet. Videon lämnar inte din telefon. Det är gratis."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Skriv"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spela in"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Video"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Mer om klippet"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Lägg till fler"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Lägg till"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Flytta upp"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Flytta ned"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Ta bort"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Avbryt"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Om 2 minuter (test)"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spelar i AirPods"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Skriv eller klistra in här"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Skriv åt mig"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Skriver …"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Sammanfatta"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Sammanfattar …"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Vad ska det handla om?"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "T.ex. glosor vecka 12, eller fotosyntesen för åk 8"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Skriv"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "eller fota en sida"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Skrivet åt dig. Ändra om du vill."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Kortare nu. Ändra om du vill."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Det gick inte att sammanfatta just nu. Försök igen om en stund."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Skriver en kort text om det du ber om. Inget spelas förrän du trycker Spela."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Gör texten kortare med det viktigaste. Inget spelas förrän du trycker Spela."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "När?"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Nu"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Om en timme"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Om en timme får du en påminnelse. Tryck på den, så börjar det."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Det börjar om en timme. Ha dina AirPods i."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Hur länge?"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "En gång"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "I en kvart"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "I en timme"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spela nu"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spela i en kvart"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spela i en timme"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spela om en timme"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spela om en timme, i en kvart"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spela om en timme, i en timme"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Gratis"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Kostar %@. Upprepningar är gratis."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Lägg till fil"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Hastighet %@"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Mer"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Mindre"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Röst, hastighet och fler sätt att lägga till text"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Tillbaka till valen"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spelas en gång"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Välj tid…"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "När ska det börja?"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Välj längd…"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "tim"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "min"
+},
+{
+"comment": "",
+"file": "SayStartViews",
+"key": ""
+},
+{
+"comment": "",
+"file": "SayStartViews",
+"key": "Avbryt"
+},
+{
+"comment": "",
+"file": "SayStartViews",
+"key": "Klar"
+},
+{
+"comment": "",
+"file": "SayStartViews",
+"key": "Avbryt"
+},
+{
+"comment": "",
+"file": "SayStartViews",
+"key": "Klar"
+},
+{
+"comment": "",
+"file": "SayStartViews",
+"key": "Klar"
+},
+{
+"comment": "",
+"file": "SayStartViews",
+"key": ""
+},
+{
+"comment": "",
+"file": "SayStartViews",
+"key": "Avbryt"
+},
+{
+"comment": "",
 "file": "SayViews",
 "key": "1 timme"
 },
@@ -8046,6 +9301,11 @@
 {
 "comment": "",
 "file": "SayViews",
+"key": "Telefonens röst"
+},
+{
+"comment": "",
+"file": "SayViews",
 "key": "Spelar i AirPods · %@"
 },
 {
@@ -8082,6 +9342,11 @@
 "comment": "",
 "file": "SayViews",
 "key": "Tempo, %@"
+},
+{
+"comment": "",
+"file": "SayViews",
+"key": "en gång"
 },
 {
 "comment": "",
@@ -8131,11 +9396,6 @@
 {
 "comment": "",
 "file": "SayViews",
-"key": "Klistra in länk"
-},
-{
-"comment": "",
-"file": "SayViews",
 "key": "Fotosyntes: koldioxid + vatten + ljus blir socker och syre."
 },
 {
@@ -8146,17 +9406,32 @@
 {
 "comment": "",
 "file": "SayViews",
-"key": "Försök igen"
-},
-{
-"comment": "",
-"file": "SayViews",
 "key": "%@, krediterna räcker inte"
 },
 {
 "comment": "",
 "file": "SayViews",
+"key": "Klistra in länk"
+},
+{
+"comment": "",
+"file": "SayViews",
+"key": "Försök igen"
+},
+{
+"comment": "",
+"file": "SayViews",
 "key": "Senaste"
+},
+{
+"comment": "",
+"file": "SayViews",
+"key": "Spelar texten igen i dina AirPods"
+},
+{
+"comment": "",
+"file": "SayViews",
+"key": "Lägg i fältet"
 },
 {
 "comment": "",
@@ -8266,6 +9541,26 @@
 {
 "comment": "",
 "file": "SayViews",
+"key": "EarMind får inte använda kameran. Tillåt den i Inställningar, eller välj bilder ur bildbiblioteket."
+},
+{
+"comment": "",
+"file": "SayViews",
+"key": "Klistra in"
+},
+{
+"comment": "",
+"file": "SayViews",
+"key": "Lägg till material"
+},
+{
+"comment": "",
+"file": "SayViews",
+"key": "Tempo, %@"
+},
+{
+"comment": "",
+"file": "SayViews",
 "key": "Röst, %@"
 },
 {
@@ -8277,26 +9572,6 @@
 "comment": "",
 "file": "SayViews",
 "key": "%@. %@"
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Lägg till material"
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "1 timme"
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Tempo, %@"
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Fota sidor"
 },
 {
 "comment": "",
@@ -8316,22 +9591,7 @@
 {
 "comment": "",
 "file": "SayViews",
-"key": "EarMind får inte använda kameran. Tillåt den i Inställningar, eller välj bilder ur bildbiblioteket."
-},
-{
-"comment": "",
-"file": "SayViews",
 "key": "Tempo"
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Klistra in"
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Försök igen"
 },
 {
 "comment": "",
@@ -8425,6 +9685,221 @@
 },
 {
 "comment": "",
+"file": "ServerTrouble",
+"key": "EarMind kan inte svara just nu. Försök igen om en stund."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Språk"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Aktiveringsord"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Röst"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Krediter"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Historik"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Integritet och samtycke"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Konto"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Fråga om EarMind"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Feedback och förslag"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Om appen"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Påminnelser"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Svarslängd"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Röstkommandon"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Minne"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Utseende"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Språk du pratar"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Anteckningar"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Studiekort"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Förberedelser"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Egna kommandon"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Provfrågor"
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Gäller appens texter och EarMinds svar."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "När orden hörs svarar EarMind på frågan som just ställdes."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Rösten som läser upp svaren, eller tyst."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Vad du har kvar, vad saker kostar och fyll på."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Dina frågor och svar: sök och spela upp igen."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Vad som skickas och sparas, och hur du tar tillbaka samtycket."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Radera ditt konto och allt som hör till det."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Ställ en fråga om appen och få svar direkt."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Berätta vad som är fel eller vad du saknar."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Version, licenser och hur EarMind fungerar."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "En påminnelse om dagen att plugga."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Hur långa svaren är när du lyssnar."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Det du kan säga efter ”Lumen”."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Det EarMind kommer ihåg om dig, och dina regler."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Ljust, mörkt eller som iPhonen."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Språket EarMind lyssnar efter."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Samtal du har sparat."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Vändkort från dina frågor."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Ord och ämnen EarMind ska kunna inför ett prov."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Dina egna ord för det EarMind gör."
+},
+{
+"comment": "",
+"file": "SettingsRows",
+"key": "Bli förhörd på frågor från ett prov."
+},
+{
+"comment": "",
 "file": "SettingsView",
 "key": "Inställningar"
 },
@@ -8432,11 +9907,6 @@
 "comment": "",
 "file": "SettingsView",
 "key": "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har pluggat."
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Mer"
 },
 {
 "comment": "",
@@ -8451,12 +9921,12 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Röst"
+"key": "Avancerat"
 },
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Svarslängd"
+"key": "Påminnelser, svarslängd, röstkommandon, minne, utseende, mikrofon och taligenkänning."
 },
 {
 "comment": "",
@@ -8476,22 +9946,7 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Röstkommandon"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Minne"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Språk du pratar"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Integritet och samtycke"
+"key": "Svarslängd"
 },
 {
 "comment": "",
@@ -8501,47 +9956,7 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Anteckningar"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Historik"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Studiekort"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Förberedelser"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Egna kommandon"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Provfrågor"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Fråga om EarMind"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Feedback och förslag"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Om appen"
+"key": "Språk du pratar"
 },
 {
 "comment": "",
@@ -8562,16 +9977,6 @@
 "comment": "",
 "file": "SettingsView",
 "key": "Hur fort frågor och svar läses upp. Gäller nästa gång du startar ett prov."
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Avancerat"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Påminnelser, svarslängd, röstkommandon, minne, utseende, mikrofon och taligenkänning."
 },
 {
 "comment": "",
@@ -8631,6 +10036,11 @@
 {
 "comment": "",
 "file": "SettingsView",
+"key": "Ett tomt fält stänger av det."
+},
+{
+"comment": "",
+"file": "SettingsView",
 "key": "Påminn mig varje dag"
 },
 {
@@ -8662,16 +10072,6 @@
 "comment": "",
 "file": "SettingsView",
 "key": "Språk"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Språk"
-},
-{
-"comment": "",
-"file": "SettingsView",
-"key": "Gäller appens texter och EarMinds svar."
 },
 {
 "comment": "",
@@ -10336,6 +11736,76 @@
 "comment": "",
 "file": "LumenControls",
 "key": "Avsluta"
+},
+{
+"comment": "",
+"file": "PracticeWidget",
+"key": "Biologiprovet"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Fortsätt öva"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Det du höll på med sist, ett tryck bort."
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Fortsätt öva"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Spela din senaste text igen"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Fråga %lld av %lld"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Mening %lld av %lld"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Inte startat än"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Säg i AirPods"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Spela"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Starta"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Fortsätt"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Inget att öva på än"
+},
+{
+"comment": "",
+"file": "PracticeWidgetShared",
+"key": "Skapa ett prov eller spela in själv i EarMind."
 }
 ]
 }
