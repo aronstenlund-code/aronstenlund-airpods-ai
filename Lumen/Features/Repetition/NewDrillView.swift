@@ -290,11 +290,10 @@ struct NewDrillView: View {
             // here too, beside the two. It closes Nytt prov and opens a new deck of one's own, as the row on Start.
             if !isFirstStart, model.ownDecks != nil {
                 Section {
-                    OwnDeckEntryRow {
+                    OwnDeckEntryRow(identifier: "newDrill.ownDecks") {
                         model.ownOffer.opensDecks = true
                         dismiss()
                     }
-                    .accessibilityIdentifier("newDrill.ownDecks")
                 }
             }
 

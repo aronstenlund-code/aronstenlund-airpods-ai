@@ -22,6 +22,9 @@ struct OwnFreeCapsule: View {
 
 /// The way in on Start (Ke89 §1): `mic` · Spela in själv · the capsule Helt gratis · ›, and one line under it.
 struct OwnDeckEntryRow: View {
+    /// Toby (T67, 2026-12-01): an identifier set from outside did not reach the tree (the one set in here is the one
+    /// that is seen), so the row in Nytt prov was called as the row on Start. The place that shows the row names it.
+    var identifier = "home.ownDecks"
     let action: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -57,7 +60,7 @@ struct OwnDeckEntryRow: View {
         .accessibilityLabel(OwnDeckText.entry)
         .accessibilityHint(OwnDeckText.entryLine)
         .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier("home.ownDecks")
+        .accessibilityIdentifier(identifier)
     }
 }
 
