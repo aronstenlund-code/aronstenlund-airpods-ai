@@ -28,7 +28,8 @@ import Testing
     }
 
     private func writer(_ server: Server, _ phone: Phone) -> SayWriter {
-        SayWriter(server: server, phone: phone, language: { "sv" })
+        // D286 (A175): the phone's own model is only asked after the crisis check; a small file in K129's form.
+        SayWriter(server: server, phone: phone, crisis: A175.crisis, language: { "sv" })
     }
 
     // MARK: The question and the three choices
@@ -111,11 +112,10 @@ import Testing
         #expect(phone.asked.isEmpty)
     }
 
-    /// A text to study from is not written by the phone's small model: when the server cannot, one line says so.
+    /// When the server cannot write, one line says so. D286 (A175): only when its model is down (503 `provider_*`)
+    /// does the phone's own model write instead; that is tested in `A175PhoneWriterTests`.
     @Test func whenTheServerCannotWriteOneLineSaysWhyAndThePhonesModelIsNotAsked() async {
         let server = Server(), phone = Phone()
-        server.written = .failure(.modelDown)
-        #expect(await writer(server, phone).write(about: "glosor vecka 12") == .failed(SayStartText.writeFailed))
         server.written = .failure(.notOnServer)
         #expect(await writer(server, phone).write(about: "glosor vecka 12") == .failed(SayStartText.writeFailed))
         server.written = .failure(.offline)

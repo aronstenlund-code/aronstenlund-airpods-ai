@@ -59,6 +59,9 @@
   "Det här är ett testsvar på frågan \\\"\\(request.fragment)\\\". Riktiga svar kommer från Claude via servern.": "spoken: follows the language listened for, not the texts' language",
   "POST": "language data, a log line or a technical string, not a text on the screen"
  },
+ "Lumen/Core/Answer/CrisisCheck.swift": {
+  "en": "a language code"
+ },
  "Lumen/Core/Answer/OnDeviceAnswerProvider.swift": {
   "Du är EarMind, en pluggkompis för en skolelev. Svara på svenska, kort och korrekt: en eller två meningar som går att läsa upp. Inga listor och ingen markdown. Vet du inte säkert, säg det kort i stället för att gissa.": "instructions to the phone's own model, never on the screen (A159)",
   "Du är Lumen, en pluggkompis för en skolelev i Sverige. Svara på svenska, kort och korrekt: en eller två meningar som går att läsa upp. Inga listor och ingen markdown. Vet du inte säkert, säg det kort i stället för att gissa.": "the on-device model's instructions (Swedish, as the answers)",
@@ -856,9 +859,14 @@
   "utan inledning. Svara på svenska om texten är på svenska, annars på textens språk.": "a prompt to the phone's model"
  },
  "Lumen/Core/Repetition/SayWriter.swift": {
+  "250 ord om det, i hela meningar att lyssna på: inga rubriker, listor eller tecken. Skriv bara det du är säker ": "a prompt to the phone's model",
   "Du sammanfattar en text till det viktigaste att höra, högst en tredjedel så lång. Använd bara det som står i ": "instructions to the phone's own model",
+  "Du skriver en kort text som en elev ska höra uppläst. Du får ett ämne, en fråga eller en önskan. Skriv 150 till ": "a prompt to the phone's model",
+  "^(?:här är|here is|here's|sammanfattning|summary)[^\\\\n]*:\\\\s*": "a pattern for the model's lead-in line",
+  "på och hitta inte på fakta, namn eller årtal. Ge bara texten, utan inledning. Svara på svenska. Handlar ": "a prompt to the phone's model",
   "text": "a field of the request",
-  "texten: lägg inte till fakta. Ge bara sammanfattningen, utan inledning. Svara på textens språk.": "instructions to the phone's own model"
+  "texten: lägg inte till fakta. Ge bara sammanfattningen, utan inledning. Svara på textens språk.": "instructions to the phone's own model",
+  "ämnet om att skada sig själv eller någon annan, svara bara \\(crisisMark).": "a prompt to the phone's model"
  },
  "Lumen/Core/Repetition/TestPresses.swift": {
   "\\\\n": "an escape"
