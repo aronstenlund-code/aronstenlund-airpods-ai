@@ -1,0 +1,98 @@
+# Provlista för TestFlight (första gången, ca 25 min)
+
+För Aron och testare som installerar EarMind från TestFlight. Skriven av Toby (apptestare) 2026-12-01 (T68,
+LANSERINGSPLAN). Varje steg säger vad du gör, vad som ska hända och vad du skickar. Det som står under "Ska hända" kommer från
+appens kod och från simulatortesterna i CI (T64–T67). Inget av det är provat på telefon från TestFlight än. Det är
+därför listan finns.
+
+**Du behöver:** en iPhone med iOS 26, AirPods (helst AirPods Pro eller AirPods 4), internet och ett tyst rum.
+TestFlight-bygget är **Beta**: det har testläget, och köp kostar inga pengar (Apples sandlåda).
+
+**Så rapporterar du:** skicka stegets nummer och **J** (det blev som det ska) eller **N** och vad som hände. Exempel:
+`4c N – Spela nu syntes inte`. Ta en skärmbild när något ser fel ut. I TestFlight skickar du den genom att ta
+skärmbilden och trycka **Dela beta-feedback**. Skriv alltid din telefonmodell, iOS-version och AirPods-modell
+en gång överst.
+
+---
+
+## 1. Installera (3 min)
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 1a | Öppna inbjudan (mejl eller länk) på telefonen. Installera **TestFlight** från App Store om den saknas. | TestFlight visar EarMind med knappen **Installera**. | J/N |
+| 1b | Tryck **Installera** och sedan **Öppna**. | EarMind startar. Den orangea TestFlight-pricken syns vid namnet på hemskärmen. | J/N + byggnumret som TestFlight visar |
+
+## 2. Första starten och samtycket (3 min)
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 2a | Läs första sidan. | Det står **Välkommen till EarMind** och vad som skickas till servern. Det står att inget konto behövs. | J/N |
+| 2b | Tryck **Läs mer** och läs. Gå tillbaka och tryck **Fortsätt**. | Du kommer till Start. Ingen mikrofonfråga ännu: Start lyssnar inte. | J/N |
+| 2c | Kommer en fråga om aviseringar, tryck **Tillåt**. Kommer något annat, skriv vad det var. | Högst en fråga från iOS. | J/N + vilka frågor som kom |
+
+## 3. Lyssna och fråga (4 min)
+
+Sätt i AirPods.
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 3a | Tryck **Fler lägen** och välj ett läge som lyssnar, till exempel **Bara fråga**. | Först visas sidan **Innan du börjar** med punkterna om mikrofonen. Knappen heter **Jag förstår, starta EarMind**. | J/N |
+| 3b | Tryck **Jag förstår, starta EarMind**. Svara **Tillåt** på iOS fråga om mikrofonen. | Det syns tydligt att appen lyssnar, och den orangea mikrofonpricken syns högst upp. | J/N + skärmbild |
+| 3c | Säg högt: "Vad är fotosyntes?" | Ett kort svar hörs i AirPods inom några sekunder. | J/N + ungefär hur många sekunder |
+| 3d | Tryck **Avsluta**. | Lyssningen slutar. Mikrofonpricken försvinner. | J/N |
+
+## 4. Säg i AirPods: de tre valen (8 min)
+
+Gå till Start. Har du redan något i Säg i AirPods, ta bort det först (håll fingret på klippet och välj **Ta bort**).
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 4a | Titta på Start. | Frågan **Vad vill du höra i örat?** och tre val: **Skriv**, **Spela in** och **Video**. | J/N |
+| 4b | Tryck **Skriv**, skriv två meningar och tryck **Spela nu**. | **Nu** och **En gång** är redan valda. Det börjar spela i AirPods efter högst tre tryck från Start, och kortet säger **Spelar i AirPods**. En text kostar krediter. Kostnaden står före Spela. | J/N + hur många tryck det blev |
+| 4c | Tryck **Stoppa**. Tryck **Skriv åt mig**, skriv ett ämne, till exempel "fotosyntesen för åk 8", och tryck **Skriv**. | En text om ämnet kommer i fältet. | J/N |
+| 4d | Töm fältet. Tryck **Spela in**, säg en mening och tryck **Stopp**. | Inspelningen blir ett klipp på bandet. Det står att den är gratis: din egen röst använder inga krediter. | J/N |
+| 4e | Tryck på **Spela** och lyssna. | Du hör din egen röst i AirPods. | J/N |
+| 4f | Under bandet: tryck **Video** och välj en kort video med ljud från ditt bibliotek. | Bara ljudet läggs till som klipp. Det står att videon inte lämnar telefonen. | J/N |
+| 4g | Välj **I en kvart** under **Hur länge?** och tryck Spela. | Klippen spelas i tur och ordning, och kortet säger **Klipp 1 av 3**, 2 av 3, 3 av 3 och sedan 1 av 3 igen. | J/N |
+| 4h | Under spelningen: tryck **en gång** på AirPods (klämma på skaftet), och sedan en gång till. | Det pausar och fortsätter. | J/N |
+| 4i | Tryck **Stoppa**. Håll fingret på ett klipp och välj **Ta bort**. Spela in ett nytt. | Det nya klippet läggs till och går att spela. Det här var Arons fel 09:31 (T67). | J/N |
+
+## 5. Om en timme och när som helst (5 min att starta, sedan väntan)
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 5a | Välj **Om en timme** under **När?** och tryck Spela. **Lås telefonen.** | Kortet och låsskärmen säger **Startar om 59 min**. | J/N + skärmbild av låsskärmen |
+| 5b | Testläget: håll fingret länge på **När?** och välj **Om 2 minuter (test)**. Lås telefonen och vänta. | Efter två minuter börjar det spela i AirPods av sig självt, eller så kommer en påminnelse. Trycker du på påminnelsen börjar det. | J/N + vilket av dem som hände |
+| 5c | Tryck **Välj tid…** och välj en tid som redan har varit i dag. | Valet säger **I morgon** och klockslaget. | J/N |
+| 5d | Välj **Tills jag stoppar** och tryck Spela. Låt det gå tre varv. | Kortet säger **Upprepas tills du stoppar**. Det slutar bara när du trycker **Stoppa**. | J/N |
+| 5e | Tryck **Välj längd…**, välj 1 tim 30 min och tryck **Klar**. | Valet säger **1 tim 30 min** och knappen **Spela nu, i 1 tim 30 min**. | J/N |
+
+## 6. Spela in själv i ett prov (2 min)
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 6a | Tryck **Nytt prov**. | Valet **Spela in själv** finns. | J/N |
+| 6b | Tryck **Spela in själv** och spela in en fråga och ett svar. | Kortet sparas och går att spela upp med din egen röst. | J/N |
+
+## 7. Köpbladet i sandlådan (3 min)
+
+Köp i TestFlight görs i Apples sandlåda: du betalar inget, även om priset står i kronor.
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 7a | Öppna köpbladet (**Fyll på**). | Fyra produkter med pris från App Store: 100, 500 och 2 000 krediter och veckoabonnemanget. **Villkor**, **Integritet** och **Återställ köp** finns. | J/N + skärmbild |
+| 7b | Köp **100 krediter**. | Apples ruta säger att det är sandlådan och att du inte debiteras. Efteråt syns 100 krediter mer. | J/N + saldot före och efter |
+| 7c | Tryck **Återställ köp**. | Inget fel. Saldot ändras inte, eftersom krediter inte återställs. | J/N |
+| 7d | Avbryt ett köp i Apples ruta. | Inget dras och inget felmeddelande som skrämmer. | J/N |
+
+## 8. Till sist (1 min)
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 8a | **Inställningar** → ta bort allt. | Samtyckessidan visas igen nästa gång ett läge som lyssnar startas. | J/N |
+| 8b | Något som kändes fel, långsamt eller oklart? | – | Fritt, en rad per sak |
+
+---
+
+**Inte på listan:** röstkommandon, Sömnläget och de långa proven. De finns i `docs/DEVICE-TEST-QUICK.md` och
+`docs/DEVICE-TEST-CHECKLIST.md`.
