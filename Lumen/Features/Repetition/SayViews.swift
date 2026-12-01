@@ -49,6 +49,8 @@ enum SayText {
     static var stagedClips = false
     /// A173: one of the choices already opened (Spela in, Bifoga en video), for the screenshots.
     static var stagedChoice: SayChoice?
+    /// A173 (D281): the band waits for its time ("Startar om 59 min"), for the screenshots (no silence is played).
+    static var stagedLater = false
     static var stagedMore = false
     static var stagedTopic: String?
     /// A135: the button is "Försök igen" (with a staged line), for the screenshots.
@@ -238,6 +240,13 @@ enum SayText {
         return flat.count > 24 ? String(flat.prefix(23)).trimmingCharacters(in: .whitespaces) + "…" : flat
     }
 
+    /// Kelly (review of A173): what a text is called under Senaste and on the band: its first line only (a heading
+    /// stands alone, not run together with what follows), cut as a capsule.
+    static func name(_ text: String) -> String {
+        let first = text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.first { !$0.isEmpty } ?? ""
+        return capsule(first)
+    }
+
     static func costLine(counts: Int, left: Int?, readingAloudOff: Bool) -> String {
         if readingAloudOff { return CloudDrillAudio.unavailableLine }
         if let left, counts > left {
@@ -246,6 +255,37 @@ enum SayText {
         }
         return String(localized: "Räknas som \(DrillText.questions(counts)). Upprepningar kostar inget.")
     }
+}
+
+/// From when the wait after Spela is counted. Toby (T64, 2026-12-01 00:40) and Angela Schrute: the server answered
+/// Starta after 23 s, the card then waited for the first sound on a clock that had counted from the press, and gave
+/// up 12 s before the phone's own voice (K124) had made its sound. Each thing that is waited for has its own time:
+/// the server's answer from the press, the first sound from when the card began to wait for it, and the phone's
+/// voice from when it took over. While the phone makes the sound nothing is said to take longer than usual.
+struct SayWaitClock: Equatable {
+    private(set) var started: ContinuousClock.Instant
+    private(set) var isOnCard = false
+    private(set) var phoneReads = false
+
+    init(pressed: ContinuousClock.Instant) { started = pressed }
+
+    /// Looked at once a second. `onCard`: the server has answered and the card waits for the first sound.
+    /// `phoneReads`: the voice service is out and the phone's own voice makes the sound.
+    mutating func look(onCard: Bool, phoneReads reads: Bool, now: ContinuousClock.Instant) {
+        if onCard, !isOnCard {
+            isOnCard = true
+            started = now
+        }
+        if reads, !phoneReads {
+            phoneReads = true
+            started = now
+        }
+    }
+
+    func elapsed(at now: ContinuousClock.Instant) -> Duration { now - started }
+
+    /// "Det tar längre tid än vanligt." is not said while the phone makes the sound: it needs its seconds.
+    func says(_ wait: SayText.Wait) -> SayText.Wait { phoneReads && wait == .slow ? .quiet : wait }
 }
 
 /// Ke69 `prov-tom.png` and `prov-text.png`: the field with its controls.
@@ -291,6 +331,8 @@ struct SayInAirPodsField: View {
     /// A173 (K126): "Skriv åt mig" asks what the text should be about; "Sammanfatta" works on the text in the field.
     @State private var askingTopic = false
     @State private var isSummarizing = false
+    /// D285: "Egna kommandon" under Mer opens the same setting as Inställningar (D37).
+    @State private var showsCommands = false
     /// A173 (Ke99 §3, D281): "När?" for the text in the field. Now, until one says otherwise.
     @State private var when: SayWhen = .now
     /// A173 (Ke99 §6): "Lägg till fler" on the band is unfolded.
@@ -364,9 +406,16 @@ struct SayInAirPodsField: View {
         #endif
         return SayStart.choices(clips: model.band != nil)
     }
+    /// D281: what waits for its time, if something does.
+    private var waiting: SayLater? {
+        #if DEBUG
+        if SayText.stagedLater { return SayLater(at: Date().addingTimeInterval(3_570), repeatMinutes: nil) }
+        #endif
+        return model.band?.later
+    }
     /// The band has clips, or waits for its time: it stands where the three choices stood.
     private var bandIsShown: Bool {
-        model.band.map { SayStart.showsBand(clips: $0.clips.count, waits: $0.later != nil) } ?? false
+        model.band.map { SayStart.showsBand(clips: $0.clips.count, waits: waiting != nil) } ?? false
     }
     private var bandHasClips: Bool { !(model.band?.clips.isEmpty ?? true) }
     private var face: SayStart.Face { SayStart.face(chosen: choice, plays: playing != nil, offered: offered) }
@@ -444,12 +493,12 @@ struct SayInAirPodsField: View {
             #endif
             heading
             // D281: what waits for its time is always on the screen, whatever else is open, with Avbryt.
-            if let band = model.band, let later = band.later {
+            if let band = model.band, let later = waiting {
                 SayWaitingCard(band: band, session: model.session, later: later).transition(SayMotion.appear)
             }
             faces
         }
-        .animation(SayMotion.change(reduceMotion), value: model.band?.later)
+        .animation(SayMotion.change(reduceMotion), value: waiting != nil)
         .animation(SayMotion.change(reduceMotion), value: bandIsShown)
         .animation(SayMotion.change(reduceMotion), value: face)
         .animation(SayMotion.change(reduceMotion), value: noteParts.count > 1)
@@ -573,7 +622,7 @@ struct SayInAirPodsField: View {
         if face == .choices {
             if let band = model.band, bandIsShown {
                 // A173 (Ke99 §6): what is to be played, or waits for its time, with "Lägg till fler".
-                SayBandCard(band: band, storedHowLong: $storedHowLong, addsMore: $addsMore) { choice = $0 }
+                SayBandCard(band: band, waits: waiting != nil, storedHowLong: $storedHowLong, addsMore: $addsMore) { choice = $0 }
                     .transition(SayMotion.appear)
             } else {
                 choiceCards.transition(SayMotion.appear)
@@ -639,7 +688,7 @@ struct SayInAirPodsField: View {
                 Button {
                     choice = kind
                 } label: {
-                    SayChoiceCard(choice: kind, draft: kind == .write && !isEmpty ? SayText.capsule(text) : nil)
+                    SayChoiceCard(choice: kind, draft: kind == .write && !isEmpty ? SayText.name(text) : nil)
                 }
                 .buttonStyle(.pressFeedback)
                 .accessibilityIdentifier("say.choice.\(kind.rawValue)")
@@ -844,7 +893,7 @@ struct SayInAirPodsField: View {
                         .buttonStyle(.bordered) // D215.1: toned, the one filled button on Start is Spela
                         .buttonBorderShape(.capsule)
                         .tint(.accentColor)
-                        .accessibilityLabel(Text(verbatim: "\(NoteText.continueAt(resumable.point.section + 1)). \(SayText.capsule(resumable.drill.saidText))"))
+                        .accessibilityLabel(Text(verbatim: "\(NoteText.continueAt(resumable.point.section + 1)). \(SayText.name(resumable.drill.saidText))"))
                         .accessibilityIdentifier("say.continue")
                         .disabled(isStarting)
                     }
@@ -860,7 +909,7 @@ struct SayInAirPodsField: View {
                         } label: {
                             // Kelly (review of A136): the text is cut first; what tells two sounds apart stays.
                             HStack(spacing: 4) {
-                                Text(verbatim: SayText.capsule(drill.saidText))
+                                Text(verbatim: SayText.name(drill.saidText))
                                 if let mark = SayText.soundMark(drill, voices: model.sayVoices, defaultName: model.sayDefaultVoice) {
                                     Text(verbatim: "· \(mark)").foregroundStyle(LumenColor.secondaryText)
                                 }
@@ -1037,6 +1086,9 @@ struct SayInAirPodsField: View {
         }
         .sheet(isPresented: $showsVoices) { SayVoicesSheet(model: model, chosen: $storedVoice, mix: $mixVoices) }
         .sheet(isPresented: $showsCredits) { CreditsSheet(model: model) }
+        .sheet(isPresented: $showsCommands) {
+            if let commands = model.ownCommands { OwnCommandsSheet(store: commands) }
+        }
         // A173 (K126): "Skriv åt mig". What comes back is put in the field, to read and change before Spela.
         .sheet(isPresented: $askingTopic) {
             if let writer = model.writer {
@@ -1268,19 +1320,14 @@ struct SayInAirPodsField: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         }
+        // Kelly (review of A173): a toned row with the camera, as "Fota en sida till"; not an underlined link.
         Button {
             takePhotos()
         } label: {
-            Text(verbatim: SayStartText.orSnap)
-                .font(.footnote)
-                .underline()
-                .frame(minHeight: 36)
-                .contentShape(Rectangle())
+            Label(SayStartText.orSnap, systemImage: "camera").lineLimit(1)
         }
-        .buttonStyle(.pressFeedback)
-        .foregroundStyle(SayText.accent)
+        .helpSayControl()
         .disabled(isReadingMaterial)
-        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .accessibilityIdentifier("say.snap")
     }
 
@@ -1300,20 +1347,44 @@ struct SayInAirPodsField: View {
         }
     }
 
-    /// A173 (Ke99 §7): one step in. How it sounds (the voice and "Hur ska det låta?"), Komprimera, the other ways
-    /// to add text (+) and the speed; and for a text of several parts, how many and how long one round is (the parts
+    /// A173 (Ke99 §7): one step in. How it sounds (the voice and "Hur ska det låta?"), the other ways to add text
+    /// (+), the speed and the own commands; and for a text of several parts, how many and how long one round is (the parts
     /// themselves stand under the card).
     @ViewBuilder
     private var moreRows: some View {
         if !isEmpty { styleRow }
-        if let compressor = model.compressor, !isEmpty, !compression.canUndo,
-           (isCompressing && !isSummarizing) || SayCompression.offers(text) {
-            compressRow(compressor)
+        // Kelly (review of A173): no Komprimera here: Sammanfatta under the field is the one way to make the whole
+        // text shorter. One part is still compressed with a long press on it.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                addMenu
+                tempoMenu
+                Spacer(minLength: 0)
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                addMenu
+                tempoMenu
+            }
         }
-        HStack(spacing: 8) {
-            addMenu
-            tempoMenu
-            Spacer(minLength: 0)
+        if model.ownCommands != nil {
+            // D285 (Deangelo): "Egna kommandon" is one step in, and it is the same setting as in Inställningar (D37).
+            Button {
+                focused = false
+                styleFocused = false
+                showsCommands = true
+            } label: {
+                HStack(spacing: 4) {
+                    Text(verbatim: SettingsRow.customCommands.title).lineLimit(1)
+                    Image(systemName: "chevron.right").font(.caption2.weight(.semibold)).accessibilityHidden(true)
+                }
+                .font(.footnote.weight(.semibold))
+                .frame(minHeight: 36)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.pressFeedback)
+            .foregroundStyle(SayText.accent)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+            .accessibilityIdentifier("say.commands")
         }
         if noteParts.count > 1 {
             // A171 (Ke98 §4): how many parts and about how long one round is.
@@ -1368,35 +1439,6 @@ struct SayInAirPodsField: View {
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
-    /// A163 (D259, Aron): Komprimera makes the text shorter with the same content and puts it in the field, where it
-    /// can be changed; nothing is played until Spela. After it the button is Ångra, which gives the original back.
-    /// One small button and one line; with the largest text the line stands under the button.
-    @ViewBuilder
-    private func compressRow(_ compressor: SayCompressor) -> some View {
-        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 10))
-        layout {
-            Button {
-                if compression.canUndo {
-                    if let original = compression.undo() { text = original }
-                } else {
-                    compress(with: compressor)
-                }
-            } label: {
-                HStack(spacing: 6) {
-                    if isCompressing { ProgressView().controlSize(.small).accessibilityHidden(true) }
-                    Text(verbatim: isCompressing ? SayCompressText.working
-                         : compression.canUndo ? SayCompressText.undo : SayCompressText.compress)
-                        .lineLimit(1)
-                }
-            }
-            .smallSayControl()
-            .disabled(isCompressing || isStarting)
-            .accessibilityHint(compression.canUndo ? "" : SayCompressText.hint)
-            .accessibilityIdentifier("say.compress")
-        }
-        // A173: the line that says what became of the text stands under the field's helpers (`helpRow`).
-    }
-
     /// A171 (Ke98 §3): Komprimera for one part. The shorter part takes its place; Ångra gives the whole text back.
     private func compress(_ part: NotePart, with compressor: SayCompressor) {
         guard !isCompressing else { return }
@@ -1407,19 +1449,6 @@ struct SayInAirPodsField: View {
             isCompressing = false
             guard text == asked else { return } // the text was changed meanwhile: it stays
             text = compression.took(outcome, forPart: part.id, in: asked)
-            if let note = compression.note { AccessibilityNotification.Announcement(note).post() }
-        }
-    }
-
-    private func compress(with compressor: SayCompressor) {
-        guard !isCompressing else { return }
-        let asked = text
-        isCompressing = true
-        Task {
-            let outcome = await compressor.shorten(asked)
-            isCompressing = false
-            guard text == asked else { return } // the text was changed while it was being shortened: it stays
-            text = compression.took(outcome, for: asked)
             if let note = compression.note { AccessibilityNotification.Announcement(note).post() }
         }
     }
@@ -1562,7 +1591,8 @@ struct SayInAirPodsField: View {
                 askingLink = true
             }
         } label: {
-            Image(systemName: "plus")
+            // Kelly (review of A173): a "+" alone says nothing to a child.
+            Label(SayStartText.addFile, systemImage: "plus").lineLimit(1)
         }
         .accessibilityLabel("Lägg till material")
         .disabled(isReadingMaterial)
@@ -1582,7 +1612,8 @@ struct SayInAirPodsField: View {
                 ForEach(SayText.tempos, id: \.self) { Text(verbatim: SayText.tempo($0)).tag($0) }
             }
         } label: {
-            Text(verbatim: inPace ? SayText.paceCapsule : SayText.tempo(tempo)).monospacedDigit().lineLimit(1).fixedSize()
+            // Kelly (review of A173): the number with its word, "Hastighet 1,0×".
+            Text(verbatim: inPace ? SayText.paceCapsule : SayStartText.speed(SayText.tempo(tempo))).monospacedDigit().lineLimit(1).fixedSize()
         }
         .accessibilityLabel(inPace ? String(localized: "Tempo, \(SayText.paceTitle)") : SayText.spokenTempo(tempo)) // Ke79
         .smallSayControl()
@@ -1812,7 +1843,7 @@ struct SayInAirPodsField: View {
             // Toby (T36 after K100): the server answers fast now, and the card turns to "Gör ljudet …" before there
             // is any sound. The same clock goes on there until the first sound is heard; a text that plays is left
             // alone, and so is the player with the text on the screen.
-            let started = ContinuousClock.now
+            var clock = SayWaitClock(pressed: ContinuousClock.now)
             let firstPart = SaidText.parts(text).first?.count ?? 0
             var saidSlow = false
             waitNote = nil
@@ -1831,7 +1862,16 @@ struct SayInAirPodsField: View {
                 }
                 let online = NetworkStatus.shared.isOnline
                 let limit = onCard ? SayText.giveUpAfter(waitingForChars: firstPart) : SayText.giveUpAfter
-                switch SayText.wait(after: ContinuousClock.now - started, online: online, giveUpAfter: limit) {
+                // Toby (T64): the first sound is waited for from when the server answered, and the phone's own
+                // voice from when it took over; not from the press.
+                let phoneReads = onCard && (model.session.drill.map(model.isReadByPhone) ?? false)
+                let before = clock
+                clock.look(onCard: onCard, phoneReads: phoneReads, now: ContinuousClock.now)
+                if clock != before {
+                    waitNote = nil
+                    Log.repetition.info("Say: the wait counts from now (on the card \(onCard, privacy: .public), the phone reads \(phoneReads, privacy: .public))")
+                }
+                switch clock.says(SayText.wait(after: clock.elapsed(at: ContinuousClock.now), online: online, giveUpAfter: limit)) {
                 case .quiet:
                     continue
                 case .slow:

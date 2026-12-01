@@ -231,9 +231,10 @@ final class AppContainer {
         #endif
         let bandStore = SayBandStore()
         let band = SayBandModel(store: bandStore, recorder: bandRecorder, video: bandVideo)
-        band.player = { [weak repetitionModel, weak bandStore] clips, minutes in
+        band.player = { [weak repetitionModel, weak bandStore] clips, howLong in
             guard let repetitionModel, let bandStore else { return .empty }
-            return await repetitionModel.playBand(clips, id: bandStore.bandID, repeatMinutes: minutes) { bandStore.url($0) }
+            return await repetitionModel.playBand(clips, id: bandStore.bandID, repeatMinutes: howLong.repeatMinutes,
+                                                  untilStopped: howLong.isUntilStopped) { bandStore.url($0) }
         }
         band.playingPlace = { [weak repetitionModel] in repetitionModel?.playingBandClip }
         band.endPlayback = { [weak repetitionModel] in repetitionModel?.end() } // one thing at a time
@@ -241,8 +242,8 @@ final class AppContainer {
         // D281: "Om en timme" waits in the player's own audio session, with silence playing and the countdown on
         // the Lock Screen, and begins by itself when the time comes.
         band.prepare = { [weak repetitionModel] clips in await repetitionModel?.prepareBand(clips) ?? .empty }
-        band.startWait = { [weak repetitionSession] date, name, over in
-            repetitionSession?.waitToBegin(until: date, name: name, then: over)
+        band.startWait = { [weak repetitionSession] date, name, showsClock, over in
+            repetitionSession?.waitToBegin(until: date, name: name, showsClock: showsClock, then: over)
         }
         band.cancelWait = { [weak repetitionSession] in repetitionSession?.cancelWait() }
         band.resumeWait = { [weak repetitionSession] in repetitionSession?.resumeWait() }
@@ -278,6 +279,7 @@ final class AppContainer {
         // the mock mode.
         let texts: any TextWriting = mock ? MockTextWriter() : TextShortenClient(config: .lumen, auth: auth, http: http)
         repetitionModel.writer = SayWriter(server: texts, phone: OnDeviceGrader.forThisLaunch().model)
+        repetitionModel.ownCommands = listening.commands // D285: "Egna kommandon" under Mer is the same setting (D37)
         if let drillCloud { // A134 (D218, K94), A141 (K98): purchases, welcome credits and invitations
             let shop = CreditShop(front: AppStoreFront(), server: PurchaseClient(config: .lumen, auth: auth, http: http))
             shop.accountID = { await drillCloud.accountID() }

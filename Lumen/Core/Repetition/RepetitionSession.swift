@@ -100,7 +100,8 @@ final class RepetitionSession {
             self?.onFinished?(id)
             // A115 (D203): "Upprepa i 10 min": the text starts over while time is left. The lap that is being read
             // when the time runs out is read to its end, and then it stops.
-            if let self, let reader, self.repeatSecondsLeft > 0 {
+            // A176 (D287): "Tills jag stoppar" starts over every time, until Stoppa.
+            if let self, let reader, self.saying?.untilStopped == true || self.repeatSecondsLeft > 0 {
                 self.readingLap += 1
                 self.record("Saying: lap \(self.readingLap)")
                 reader.startOver()
@@ -242,6 +243,8 @@ final class RepetitionSession {
         var name: String
         /// Headphones were in when it was asked for: then it does not begin on the phone's speaker.
         var wantsHeadphones: Bool
+        /// A176 (D287, Ke103): a clock time was chosen: the Lock Screen says it ("Startar 07:00"), not the minutes.
+        var showsClock = false
     }
 
     private(set) var wait: Wait?
@@ -273,9 +276,9 @@ final class RepetitionSession {
     /// Waits until `date` with silence playing, then calls `over(true)`: what was asked for begins, and the silence
     /// goes on until its first sound (the hold, A172). `over(false)`: the wait was given up, long after the time.
     /// It is not called when the wait is cancelled (`cancelWait`, `stop`, or something else is started).
-    func waitToBegin(until date: Date, name: String, then over: @escaping @MainActor (Bool) -> Void) {
+    func waitToBegin(until date: Date, name: String, showsClock: Bool = false, then over: @escaping @MainActor (Bool) -> Void) {
         stop()
-        wait = Wait(began: now(), until: date, name: name, wantsHeadphones: hasHeadphones())
+        wait = Wait(began: now(), until: date, name: name, wantsHeadphones: hasHeadphones(), showsClock: showsClock)
         waitOver = over
         waitInterrupted = false
         if activatesAudioSession {
@@ -371,7 +374,9 @@ final class RepetitionSession {
     static func waitingNowPlaying(_ wait: Wait, now: Date, held: Bool = false, waitsForHeadphones: Bool = false) -> NowPlaying {
         let total = max(wait.until.timeIntervalSince(wait.began), 1)
         let elapsed = min(max(now.timeIntervalSince(wait.began), 0), total)
-        let title = waitsForHeadphones ? SayBandText.waitsForAirPods : SayBandText.startsIn(total - elapsed)
+        // A176 (D287, Ke103): a chosen clock time is said as the clock time; the last minute is "Startar strax".
+        let title = waitsForHeadphones ? SayBandText.waitsForAirPods
+            : SayBandText.starts(at: wait.until, now: now, clock: wait.showsClock)
         return NowPlaying(title: title, artist: "EarMind", album: wait.name, elapsed: elapsed, duration: total,
                           rate: held || waitsForHeadphones ? 0 : 1)
     }
@@ -480,6 +485,8 @@ final class RepetitionSession {
         var inPace = false
         /// A174 (D280): a band of clips plays. Its clips are the player's stycken, and the Lock Screen says "Klipp".
         var band: Band?
+        /// A176 (D287): "Tills jag stoppar". It starts over every time it ends, with no end, until Stoppa.
+        var untilStopped = false
 
         /// Where each clip begins among the parts that are played, and what it is called.
         struct Band: Equatable, Sendable {

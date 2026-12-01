@@ -71,7 +71,8 @@ import Testing
         #expect(SayHowLong.chosen(stored: SayHowLong.notChosen) == .once)
         #expect(SayHowLong.chosen(stored: 60) == .hour, "what one chose stands")
         #expect(SayHowLong.chosen(stored: 15) == .quarter)
-        #expect(SayHowLong.chosen(stored: 10) == .once, "an old time that is no longer on offer")
+        #expect(SayHowLong.chosen(stored: 10) == .minutes(10), "D287: any length can be chosen")
+        #expect(SayHowLong.chosen(stored: 100_000) == .once, "nothing that long is on offer")
         #expect(SayWhen.allCases.first == .now)
         #expect(SayHowLong.allCases.map { SayStartText.title($0) } == ["En gång", "I en kvart", "I en timme"])
         #expect(SayWhen.allCases.map { SayStartText.title($0) } == ["Nu", "Om en timme"])
@@ -185,6 +186,49 @@ import Testing
     @Test func whileThePhoneReadsTheCardSaysThePhonesVoice() {
         #expect(SayText.phoneVoiceName == "Telefonens röst")
         #expect(SayText.playingLine(voice: SayText.phoneVoiceName, part: (2, 3)) == "Spelar i AirPods · Telefonens röst · Stycke 2 av 3")
+    }
+
+    // MARK: The wait after Spela (Toby's T64 finding, 2026-12-01)
+
+    /// The server answered Starta after 23 s; the card then gave up 12 s before the phone's own voice had made the
+    /// sound, because the wait for the first sound was counted from the press. Each wait has its own time.
+    @Test func theFirstSoundIsWaitedForFromWhenTheServerAnsweredAndThePhonesVoiceFromWhenItTookOver() {
+        let pressed = ContinuousClock.now
+        var clock = SayWaitClock(pressed: pressed)
+        // The server has not answered: the time counts from the press.
+        clock.look(onCard: false, phoneReads: false, now: pressed.advanced(by: .seconds(20)))
+        #expect(clock.elapsed(at: pressed.advanced(by: .seconds(20))) == .seconds(20))
+        // It answers after 23 s and the card waits for the first sound: that wait begins now.
+        clock.look(onCard: true, phoneReads: false, now: pressed.advanced(by: .seconds(23)))
+        #expect(clock.elapsed(at: pressed.advanced(by: .seconds(30))) == .seconds(7))
+        #expect(SayText.wait(after: clock.elapsed(at: pressed.advanced(by: .seconds(43))), online: true) == .slow, "20 s of waiting for sound, not 43")
+        // Looked at again: the clock does not begin once more.
+        clock.look(onCard: true, phoneReads: false, now: pressed.advanced(by: .seconds(40)))
+        #expect(clock.elapsed(at: pressed.advanced(by: .seconds(43))) == .seconds(20))
+        // The voice service is out and the phone's own voice takes over 55 s after the press: it gets its own time,
+        // and nothing is said to take longer than usual meanwhile.
+        clock.look(onCard: true, phoneReads: true, now: pressed.advanced(by: .seconds(55)))
+        #expect(clock.elapsed(at: pressed.advanced(by: .seconds(65))) == .seconds(10))
+        #expect(clock.says(.slow) == .quiet && clock.says(.gaveUp) == .gaveUp && clock.says(.quiet) == .quiet)
+        // Without the phone's voice the line is said as before.
+        #expect(SayWaitClock(pressed: pressed).says(.slow) == .slow)
+    }
+
+    // MARK: Kelly's review of the pictures (2026-12-01)
+
+    /// A text is called by its first line under Senaste and on the band: a heading stands alone.
+    @Test func aTextIsCalledByItsFirstLine() {
+        #expect(SayText.name("Fotosyntesen\nVäxter gör socker och syre av koldioxid.") == "Fotosyntesen")
+        #expect(SayText.name("\n  Glosor vecka 12  \nhund – dog") == "Glosor vecka 12")
+        #expect(SayText.name("En enda lång rad som inte får plats i en kapsel alls") == "En enda lång rad som in…")
+        #expect(SayText.name("") == "")
+    }
+
+    @Test func theSmallButtonsUnderMerHaveWords() {
+        #expect(SayStartText.addFile == "Lägg till fil")
+        #expect(SayStartText.speed("1,0×") == "Hastighet 1,0×")
+        let en = AppLanguage.en.bundle.localizedString(forKey: "Hastighet %@", value: "(missing)", table: nil)
+        #expect(String(format: en, "1.0×") == "Speed 1.0×")
     }
 
     // MARK: One step in

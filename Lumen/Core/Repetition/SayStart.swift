@@ -20,24 +20,112 @@ enum SayChoice: String, CaseIterable, Sendable {
     }
 }
 
-/// "När?"
-enum SayWhen: String, CaseIterable, Sendable {
+/// "När?" D287 (Aron 2026-12-01: "när som helst, inte bara om en timma"): now, in an hour, or at a clock time today
+/// or tomorrow. The wait is the same for all of them (D281): silence plays and the Lock Screen counts down.
+enum SayWhen: Hashable, Sendable, CaseIterable, RawRepresentable {
     case now
     case inAnHour
+    /// A clock time. One that has passed is the same time the next day.
+    case at(Date)
+
+    /// The choices that stand on the row by themselves; a chosen time is one more (A177).
+    static var allCases: [SayWhen] { [.now, .inAnHour] }
+
+    var rawValue: String {
+        switch self {
+        case .now: "now"
+        case .inAnHour: "inAnHour"
+        case .at(let date): "at:\(Int(date.timeIntervalSince1970))"
+        }
+    }
+
+    init?(rawValue: String) {
+        switch rawValue {
+        case "now": self = .now
+        case "inAnHour": self = .inAnHour
+        default:
+            guard rawValue.hasPrefix("at:"), let seconds = TimeInterval(rawValue.dropFirst(3)) else { return nil }
+            self = .at(Date(timeIntervalSince1970: seconds))
+        }
+    }
+
+    var isLater: Bool { self != .now }
+
+    /// The clock time `hour:minute` as the next time it comes: today when it is still ahead, else tomorrow.
+    static func time(hour: Int, minute: Int, after now: Date, calendar: Calendar = .current) -> SayWhen {
+        .at(next(hour: hour, minute: minute, after: now, calendar: calendar))
+    }
+
+    static func next(hour: Int, minute: Int, after now: Date, calendar: Calendar = .current) -> Date {
+        let time = DateComponents(hour: min(max(hour, 0), 23), minute: min(max(minute, 0), 59), second: 0)
+        return calendar.nextDate(after: now, matching: time, matchingPolicy: .nextTime) ?? now.addingTimeInterval(24 * 3_600)
+    }
+
+    /// The moment it begins; nil for now. A clock time that has passed is taken as the next day's.
+    func date(from now: Date, calendar: Calendar = .current) -> Date? {
+        switch self {
+        case .now:
+            return nil
+        case .inAnHour:
+            return now.addingTimeInterval(3_600)
+        case .at(let date):
+            guard date <= now else { return date }
+            let time = calendar.dateComponents([.hour, .minute], from: date)
+            return Self.next(hour: time.hour ?? 0, minute: time.minute ?? 0, after: now, calendar: calendar)
+        }
+    }
 }
 
-/// "Hur länge?"
-enum SayHowLong: Int, CaseIterable, Sendable {
-    case once = 0
-    case quarter = 15
-    case hour = 60
+/// "Hur länge?" D287 (Aron: "upprepa hur länge som helst"): once, for some minutes, or until Stoppa.
+enum SayHowLong: Hashable, Sendable, CaseIterable, RawRepresentable {
+    case once
+    /// The whole of it again until this many minutes have passed.
+    case minutes(Int)
+    /// "Tills jag stoppar": again and again, with no end, until Stoppa.
+    case untilStopped
+
+    static let quarter = SayHowLong.minutes(15)
+    static let hour = SayHowLong.minutes(60)
+    /// The three that have stood on the row since D281.
+    static var allCases: [SayHowLong] { [.once, .quarter, .hour] }
+    /// D287: the row with "Tills jag stoppar"; "Välj längd…" gives `.minutes` of any length (A177).
+    static var offered: [SayHowLong] { [.once, .quarter, .hour, .untilStopped] }
 
     static let key = "say.howLong"
     /// Stored while nothing is chosen.
     static let notChosen = -1
+    static let storedUntilStopped = -2
+    /// "Välj längd…": at most a day.
+    static let longest = 24 * 60
 
-    /// Nil = read once (`RepetitionSession.SayOptions`).
-    var repeatMinutes: Int? { self == .once ? nil : rawValue }
+    var rawValue: Int {
+        switch self {
+        case .once: 0
+        case .minutes(let minutes): minutes
+        case .untilStopped: Self.storedUntilStopped
+        }
+    }
+
+    init?(rawValue: Int) {
+        switch rawValue {
+        case 0: self = .once
+        case Self.storedUntilStopped: self = .untilStopped
+        case 1...Self.longest: self = .minutes(rawValue)
+        default: return nil
+        }
+    }
+
+    /// Nil = read once, or with no end (`RepetitionSession.SayOptions`).
+    var repeatMinutes: Int? {
+        if case .minutes(let minutes) = self { return minutes }
+        return nil
+    }
+
+    var isUntilStopped: Bool { self == .untilStopped }
+
+    init(repeatMinutes: Int?, untilStopped: Bool = false) {
+        self = untilStopped ? .untilStopped : (repeatMinutes.map { SayHowLong.minutes($0) } ?? .once)
+    }
 
     /// D281 (Aron 2026-11-30): one press on Spela is enough. Until one says otherwise it plays once, now.
     static func chosen(stored: Int) -> SayHowLong { SayHowLong(rawValue: stored) ?? .once }
@@ -154,12 +242,17 @@ enum SayStartText {
 
     // När? and Hur länge?
     static var when: String { String(localized: "När?") }
-    static func title(_ when: SayWhen) -> String {
+    static func title(_ when: SayWhen, now: Date = Date(), calendar: Calendar = .current, locale: Locale = .current) -> String {
         switch when {
         case .now: String(localized: "Nu")
         case .inAnHour: String(localized: "Om en timme")
+        // D287 (Ke103): the chosen time as the choice says it: "07:00", "I morgon 07:00".
+        case .at: SayBandText.clockTitle(when.date(from: now, calendar: calendar) ?? now, now: now, calendar: calendar, locale: locale)
         }
     }
+    /// D287 (Ke103): the choice that opens the wheel.
+    static var pickTime: String { String(localized: "Välj tid…") }
+    static var pickLength: String { String(localized: "Välj längd…") }
     /// Until it is tried on a phone that the app can begin by itself with the screen locked, the reminder's line is
     /// the true one (Ke99 §3 and §9, D209).
     static var laterReminder: String { String(localized: "Om en timme får du en påminnelse. Tryck på den, så börjar det.") }
@@ -169,22 +262,55 @@ enum SayStartText {
     static func title(_ howLong: SayHowLong) -> String {
         switch howLong {
         case .once: String(localized: "En gång")
-        case .quarter: String(localized: "I en kvart")
-        case .hour: String(localized: "I en timme")
+        case .minutes(15): String(localized: "I en kvart")
+        case .minutes(60): String(localized: "I en timme")
+        case .minutes(let minutes): length(minutes) // D287: a chosen length, as its choice says it: "1 tim 30 min"
+        case .untilStopped: String(localized: "Tills jag stoppar")
         }
     }
 
-    /// The one button says exactly what happens (Ke99 §5).
-    static func play(_ when: SayWhen, _ howLong: SayHowLong) -> String {
-        switch (when, howLong) {
-        case (.now, .once): String(localized: "Spela nu")
-        case (.now, .quarter): String(localized: "Spela i en kvart")
-        case (.now, .hour): String(localized: "Spela i en timme")
-        case (.inAnHour, .once): String(localized: "Spela om en timme")
-        case (.inAnHour, .quarter): String(localized: "Spela om en timme, i en kvart")
-        case (.inAnHour, .hour): String(localized: "Spela om en timme, i en timme")
-        }
+    /// D287 (Ke103): a length chosen freely: "45 min", "2 tim", "1 tim 30 min".
+    static func length(_ minutes: Int) -> String {
+        let (hours, rest) = (minutes / 60, minutes % 60)
+        if hours == 0 { return String(localized: "\(minutes) min") }
+        return rest == 0 ? String(localized: "\(hours) tim") : String(localized: "\(hours) tim \(rest) min")
     }
+
+    /// The one button says exactly what happens (Ke99 §5; Ke103 for a chosen time, a chosen length and no end:
+    /// "Spela 07:00", "Spela i morgon 07:00, i en timme", "Spela nu, tills jag stoppar", "Spela nu, i 1 tim 30 min").
+    static func play(_ when: SayWhen, _ howLong: SayHowLong, now: Date = Date(), calendar: Calendar = .current,
+                     locale: Locale = .current) -> String {
+        switch (when, howLong) {
+        case (.now, .minutes(15)): return String(localized: "Spela i en kvart")
+        case (.now, .minutes(60)): return String(localized: "Spela i en timme")
+        case (.inAnHour, .minutes(15)): return String(localized: "Spela om en timme, i en kvart")
+        case (.inAnHour, .minutes(60)): return String(localized: "Spela om en timme, i en timme")
+        default: break
+        }
+        let start: String
+        switch when {
+        case .now:
+            start = String(localized: "Spela nu")
+        case .inAnHour:
+            start = String(localized: "Spela om en timme")
+        case .at:
+            let date = when.date(from: now, calendar: calendar) ?? now
+            let clock = SayBandText.clock(date, calendar: calendar, locale: locale)
+            start = calendar.isDate(date, inSameDayAs: now) ? String(localized: "Spela \(clock)") : String(localized: "Spela i morgon \(clock)")
+        }
+        let length: String
+        switch howLong {
+        case .once: return start
+        case .minutes(15): length = String(localized: "i en kvart")
+        case .minutes(60): length = String(localized: "i en timme")
+        case .minutes(let minutes): length = String(localized: "i \(Self.length(minutes))")
+        case .untilStopped: length = String(localized: "tills jag stoppar")
+        }
+        return String(localized: "\(start), \(length)")
+    }
+
+    /// D287: the card while it repeats with no end.
+    static var untilStopped: String { String(localized: "Upprepas tills du stoppar") }
 
     // The small line under the button
     static var free: String { String(localized: "Gratis") }
@@ -194,6 +320,9 @@ enum SayStartText {
     }
 
     // Mer
+    /// Kelly (review of A173): the two small buttons under Mer have words: "+ Lägg till fil", "Hastighet 1,0×".
+    static var addFile: String { String(localized: "Lägg till fil") }
+    static func speed(_ tempo: String) -> String { String(localized: "Hastighet \(tempo)") }
     static var more: String { String(localized: "Mer") }
     static var less: String { String(localized: "Mindre") }
     static var moreHint: String { String(localized: "Röst, hastighet och fler sätt att lägga till text") }

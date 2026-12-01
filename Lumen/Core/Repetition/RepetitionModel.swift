@@ -166,6 +166,10 @@ final class RepetitionModel {
     /// buttons are not shown then.
     var writer: SayWriter?
 
+    /// D285: the user's own keyword commands (D37), for "Egna kommandon" under Mer in Säg i AirPods. The store is
+    /// the listening's own; nil in tests and scenes without it: the row is not shown then.
+    @ObservationIgnored var ownCommands: CommandStore?
+
     /// A171 (D276): reads the text of photographed notes, on the phone (Apple's text recognition). A pretend reader
     /// in the test builds when asked for (`-NoteScanMock 1`).
     @ObservationIgnored var noteReader: any NoteReading = VisionNoteReader()
@@ -1015,8 +1019,9 @@ final class RepetitionModel {
     /// counted (D200). Always with the player on the screen; nothing is scheduled and nothing plays hidden.
     @discardableResult
     /// A171 (Ke98 §3): `fromLine` is the piece (line) to begin at, for a tap on a part in the list.
+    /// A176 (D287): `untilStopped`: round and round with no end, until Stoppa.
     func say(_ text: String, repeatMinutes: Int?, sound: SaySound = .plain, inPace: Bool = false,
-             picked: (voiceID: String, reason: String?)? = nil, fromLine: Int = 0) async -> Drill? {
+             picked: (voiceID: String, reason: String?)? = nil, fromLine: Int = 0, untilStopped: Bool = false) async -> Drill? {
         let parts = SaidText.parts(text)
         guard !parts.isEmpty else { return nil }
         sayAttempt += 1
@@ -1030,7 +1035,7 @@ final class RepetitionModel {
                 known.noteStarts = Self.noteStarts(text)
                 store.save(known)
             }
-            await sayAgain(same, repeatMinutes: repeatMinutes, inPace: inPace, attempt: mine, fromLine: fromLine)
+            await sayAgain(same, repeatMinutes: repeatMinutes, inPace: inPace, attempt: mine, fromLine: fromLine, untilStopped: untilStopped)
             return store.drill(same.id) ?? same
         }
         var made = Drill.text(title: SaidText.title(text), summary: DrillSummary(subject: "", grade: "", covers: ""),
@@ -1050,7 +1055,7 @@ final class RepetitionModel {
         made = Self.withSoundAlreadyHere(made, from: store.drills) // A135 (D219.1)
         let drill = save(made)
         lastSaid = (text, sound, drill.id)
-        sayOptions = RepetitionSession.SayOptions(repeatMinutes: repeatMinutes, inPace: inPace)
+        sayOptions = RepetitionSession.SayOptions(repeatMinutes: repeatMinutes, inPace: inPace, untilStopped: untilStopped)
         await start(drill, at: Self.firstSentence(ofLine: fromLine, in: drill), stillWanted: { [weak self] in self?.sayAttempt == mine })
         sayOptions = nil
         // A131 (D212 point 3, K90): the credits did not cover it, so the server saved nothing. The phone keeps nothing
@@ -1066,8 +1071,8 @@ final class RepetitionModel {
     /// A115: Spela on the same text again: the sound that is already made, from the beginning. Costs nothing.
     /// A172: `sentence`, when given, is where it starts (`sayOn` goes on where it was left); else the line's first.
     func sayAgain(_ drill: Drill, repeatMinutes: Int?, inPace: Bool = false, attempt: Int? = nil, fromLine: Int = 0,
-                  at sentence: Int? = nil) async {
-        sayOptions = RepetitionSession.SayOptions(repeatMinutes: repeatMinutes, inPace: inPace)
+                  at sentence: Int? = nil, untilStopped: Bool = false) async {
+        sayOptions = RepetitionSession.SayOptions(repeatMinutes: repeatMinutes, inPace: inPace, untilStopped: untilStopped)
         let mine = attempt ?? sayAttempt
         let latest = store.drill(drill.id) ?? drill
         await start(latest, at: sentence ?? Self.firstSentence(ofLine: fromLine, in: latest),
@@ -1107,10 +1112,10 @@ final class RepetitionModel {
     var lastResumable: (drill: Drill, point: RepetitionSession.ResumePoint)? { session.lastResumable(among: recentSaid) }
 
     /// "Fortsätt": the text again from the stycke it was left in (from the beginning when there is no place).
-    func sayOn(_ drill: Drill, repeatMinutes: Int?, inPace: Bool = false) async {
+    func sayOn(_ drill: Drill, repeatMinutes: Int?, inPace: Bool = false, untilStopped: Bool = false) async {
         sayAttempt += 1
         await sayAgain(drill, repeatMinutes: repeatMinutes, inPace: inPace, attempt: sayAttempt,
-                       at: resumePoint(drill)?.sentence ?? 0)
+                       at: resumePoint(drill)?.sentence ?? 0, untilStopped: untilStopped)
     }
 
     /// The speed, saved and heard at once in what plays.
@@ -1184,7 +1189,9 @@ final class RepetitionModel {
     /// the interruptions are a said text's (D279), with the clips as its stycken. A text clip is a said text: its
     /// sound is asked for here as at Spela. A recording and a video's sound are files on the phone and are played
     /// exactly as they are (D281). `repeatMinutes`: the whole band again until the time is out.
-    func playBand(_ clips: [SayClip], id: UUID, repeatMinutes: Int?, fileURL: (String) -> URL) async -> SayBandStart {
+    /// A176 (D287): `untilStopped`: the whole band again with no end, until Stoppa.
+    func playBand(_ clips: [SayClip], id: UUID, repeatMinutes: Int?, untilStopped: Bool = false,
+                  fileURL: (String) -> URL) async -> SayBandStart {
         guard !clips.isEmpty else { return .empty }
         sayAttempt += 1
         let made = await bandTexts(clips, attempt: sayAttempt)
@@ -1202,7 +1209,8 @@ final class RepetitionModel {
         let store = self.store
         let pieces = plan.pieces
         let saying = RepetitionSession.SayOptions(repeatMinutes: repeatMinutes,
-                                                  band: .init(starts: plan.starts, titles: plan.titles))
+                                                  band: .init(starts: plan.starts, titles: plan.titles),
+                                                  untilStopped: untilStopped)
         session.startReading(plan.drill, tempo: tempo, saying: saying) { part in
             guard pieces.indices.contains(part) else { return nil }
             let piece = pieces[part]
