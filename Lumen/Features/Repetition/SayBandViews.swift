@@ -352,8 +352,9 @@ struct SayBandCard: View {
                                     identifier: "say.howLong", firstRow: 3,
                                     choose: (SayStartText.pickLength, { askingLength = true }), compact: compact)
                     }
-                    if SayBandText.saysBattery(when, howLong, now: Date()) {
-                        Text(verbatim: SayBandText.battery)
+                    // Kelly (2026-12-01 21:40): the length, where the button says the time only, and the battery's words.
+                    if let line = SayStartText.underLine(when, howLong) {
+                        Text(verbatim: line)
                             .font(.footnote)
                             .foregroundStyle(SayText.dim)
                             .fixedSize(horizontal: false, vertical: true)
@@ -515,7 +516,7 @@ struct SayBandCard: View {
         } label: {
             HStack(spacing: 8) {
                 if isStarting { ProgressView().controlSize(.small) } else { Image(systemName: when == .now ? "play.fill" : "clock").accessibilityHidden(true) }
-                Text(verbatim: SayStartText.play(when, howLong))
+                Text(verbatim: SayStartText.button(when, howLong))
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)

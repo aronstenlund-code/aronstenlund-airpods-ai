@@ -1515,8 +1515,9 @@ struct SayInAirPodsField: View {
                         selection: Binding(get: { howLong }, set: { storedHowLong = $0.rawValue }),
                         identifier: "say.howLong", firstRow: 3,
                         choose: (SayStartText.pickLength, { askingLength = true }), compact: isLowScreen)
-            if SayBandText.saysBattery(when, howLong, now: Date()) {
-                Text(verbatim: SayBandText.battery)
+            // Kelly (2026-12-01 21:40): the length, where the button says the time only, and the battery's words.
+            if let line = SayStartText.underLine(when, howLong) {
+                Text(verbatim: line)
                     .font(.footnote)
                     .foregroundStyle(SayText.dim)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1711,7 +1712,7 @@ struct SayInAirPodsField: View {
 
     /// What the button says: exactly what happens ("Spela nu", "Spela i en kvart"); after a Spela that gave up,
     /// "Försök igen".
-    private var playTitle: String { canRetry ? String(localized: "Försök igen") : SayStartText.play(when, howLong) }
+    private var playTitle: String { canRetry ? String(localized: "Försök igen") : SayStartText.button(when, howLong) }
 
     /// A173 (Ke99 §5; D215.1): the one big filled button, the whole width, there when there is a text to play.
     private var mainButton: some View {

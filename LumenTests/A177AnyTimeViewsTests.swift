@@ -78,6 +78,36 @@ import Testing
         #expect(SayStartText.change == "Ändra")
     }
 
+    /// Kelly (2026-12-01 21:40): with a clock time and a length chosen the button broke on two rows. The button
+    /// then says the time only, and the length stands in the line above it, before the battery's words.
+    @Test func withAChosenTimeTheButtonSaysTheTimeAndTheLineTheLength() {
+        let now = A176.date(1, 22, 0), calendar = A176.calendar, sv = A176.swedish
+        let morning = SayWhen.at(A176.date(2, 7, 0)), tonight = SayWhen.at(A176.date(1, 23, 30))
+        func button(_ when: SayWhen, _ howLong: SayHowLong) -> String {
+            SayStartText.button(when, howLong, now: now, calendar: calendar, locale: sv)
+        }
+        func line(_ when: SayWhen, _ howLong: SayHowLong) -> String? {
+            SayStartText.underLine(when, howLong, now: now, calendar: calendar)
+        }
+        #expect(button(morning, .minutes(90)) == "Spela i morgon 07:00")
+        #expect(line(morning, .minutes(90)) == "I 1 tim 30 min. Det drar batteri. Ladda gärna telefonen.")
+        #expect(button(tonight, .hour) == "Spela 23:30" && line(tonight, .hour) == "I en timme.")
+        #expect(line(tonight, .quarter) == "I en kvart.")
+        #expect(button(tonight, .untilStopped) == "Spela 23:30")
+        #expect(line(tonight, .untilStopped) == "Tills du stoppar. Det drar batteri. Ladda gärna telefonen.")
+        // Once: the button says all there is; only a long wait has a line.
+        #expect(button(tonight, .once) == "Spela 23:30" && line(tonight, .once) == nil)
+        #expect(line(morning, .once) == "Det drar batteri. Ladda gärna telefonen.")
+        // Nu and Om en timme are as before: the length is in the button.
+        #expect(button(.now, .once) == "Spela nu" && line(.now, .once) == nil)
+        #expect(button(.now, .minutes(90)) == "Spela nu, i 1 tim 30 min" && line(.now, .minutes(90)) == nil)
+        #expect(button(.inAnHour, .quarter) == "Spela om en timme, i en kvart" && line(.inAnHour, .quarter) == nil)
+        #expect(button(.now, .untilStopped) == "Spela nu, tills jag stoppar")
+        #expect(line(.now, .untilStopped) == "Det drar batteri. Ladda gärna telefonen.")
+        func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
+        #expect(String(format: en("I %@."), "1 h 30 min") == "For 1 h 30 min." && en("Tills du stoppar.") == "Until you stop.")
+    }
+
     /// Kelly Ke105 (2026-12-01): the band's heading stood in Swedish in the English app. The catalog had the numbers
     /// as text ("%@") where the compiler asks for whole numbers ("%lld"), so the English was never found. The same
     /// for "Klipp 2 av 3" and a chosen length.
