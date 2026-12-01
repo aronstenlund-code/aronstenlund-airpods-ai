@@ -674,8 +674,10 @@ struct SayInAirPodsField: View {
     @ViewBuilder
     private var heading: some View {
         // Kelly Ke104 (3): the screen's one question is its big heading (Large Title, bold), with a little air under.
+        // Once a choice is open (or the band stands there) the question is answered: it is smaller then, so that
+        // Spela is in sight on a small phone too (on an iPhone SE the big heading pushed it under the edge).
         Text(verbatim: SayStartText.question)
-            .font(.largeTitle.bold())
+            .font(face == .choices && !bandIsShown ? .largeTitle.bold() : .title2.bold())
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 4)
             .padding(.bottom, 2)
@@ -1281,53 +1283,11 @@ struct SayInAirPodsField: View {
     /// happened to the text, and the small link to the camera (D276: read on the phone).
     @ViewBuilder
     private var helpRow: some View {
-        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
-        layout {
-            if model.writer != nil {
-                Button {
-                    focused = false
-                    styleFocused = false
-                    askingTopic = true
-                } label: {
-                    Label(SayStartText.writeForMe, systemImage: "sparkles").lineLimit(1)
-                }
-                .helpSayControl()
-                .disabled(isCompressing || isStarting || isReadingMaterial)
-                .accessibilityHint(SayStartText.writeHint)
-                .accessibilityIdentifier("say.writeForMe")
-            }
-            if isEmpty, clipboardHasText {
-                Button {
-                    if let pasted = UIPasteboard.general.string { text = String(pasted.prefix(SaidText.maxChars)) }
-                } label: {
-                    Text("Klistra in").lineLimit(1)
-                }
-                .helpSayControl()
-                .accessibilityIdentifier("say.paste")
-            }
-            if compression.canUndo {
-                Button {
-                    if let original = compression.undo() { text = original }
-                } label: {
-                    Text(verbatim: SayCompressText.undo).lineLimit(1)
-                }
-                .helpSayControl()
-                .disabled(isCompressing || isStarting)
-                .accessibilityIdentifier("say.undo")
-            } else if let writer = model.writer, isSummarizing || SayCompression.offers(text) {
-                Button {
-                    summarize(with: writer)
-                } label: {
-                    HStack(spacing: 6) {
-                        if isSummarizing { ProgressView().controlSize(.small).accessibilityHidden(true) }
-                        Text(verbatim: isSummarizing ? SayStartText.summarizing : SayStartText.summarize).lineLimit(1)
-                    }
-                }
-                .helpSayControl()
-                .disabled(isCompressing || isStarting)
-                .accessibilityHint(SayStartText.summarizeHint)
-                .accessibilityIdentifier("say.summarize")
-            }
+        // Side by side when they fit, else under each other. Their words are never cut (on an iPhone SE "Skriv åt
+        // mig" was "Skriv åt…" beside Sammanfatta, seen in the pictures of 2026-12-01).
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { helpers }
+            VStack(alignment: .leading, spacing: 8) { helpers }
         }
         .animation(SayMotion.change(reduceMotion), value: compression)
         if let note = compression.note, !isCompressing {
@@ -1353,6 +1313,57 @@ struct SayInAirPodsField: View {
         .disabled(isReadingMaterial)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .accessibilityIdentifier("say.snap")
+    }
+
+    /// The helpers themselves: "Skriv åt mig", "Klistra in" (an empty field and text on the clipboard), and
+    /// "Sammanfatta" or, after it, "Ångra".
+    @ViewBuilder
+    private var helpers: some View {
+            if model.writer != nil {
+                Button {
+                    focused = false
+                    styleFocused = false
+                    askingTopic = true
+                } label: {
+                    Label(SayStartText.writeForMe, systemImage: "sparkles").lineLimit(1).fixedSize()
+                }
+                .helpSayControl()
+                .disabled(isCompressing || isStarting || isReadingMaterial)
+                .accessibilityHint(SayStartText.writeHint)
+                .accessibilityIdentifier("say.writeForMe")
+            }
+            if isEmpty, clipboardHasText {
+                Button {
+                    if let pasted = UIPasteboard.general.string { text = String(pasted.prefix(SaidText.maxChars)) }
+                } label: {
+                    Text("Klistra in").lineLimit(1).fixedSize()
+                }
+                .helpSayControl()
+                .accessibilityIdentifier("say.paste")
+            }
+            if compression.canUndo {
+                Button {
+                    if let original = compression.undo() { text = original }
+                } label: {
+                    Text(verbatim: SayCompressText.undo).lineLimit(1).fixedSize()
+                }
+                .helpSayControl()
+                .disabled(isCompressing || isStarting)
+                .accessibilityIdentifier("say.undo")
+            } else if let writer = model.writer, isSummarizing || SayCompression.offers(text) {
+                Button {
+                    summarize(with: writer)
+                } label: {
+                    HStack(spacing: 6) {
+                        if isSummarizing { ProgressView().controlSize(.small).accessibilityHidden(true) }
+                        Text(verbatim: isSummarizing ? SayStartText.summarizing : SayStartText.summarize).lineLimit(1).fixedSize()
+                    }
+                }
+                .helpSayControl()
+                .disabled(isCompressing || isStarting)
+                .accessibilityHint(SayStartText.summarizeHint)
+                .accessibilityIdentifier("say.summarize")
+            }
     }
 
     /// A173 (K126): the text made shorter with what matters most, in the field; Ångra gives the original back.
@@ -1390,8 +1401,9 @@ struct SayInAirPodsField: View {
                 tempoMenu
             }
         }
-        if model.ownCommands != nil {
+        if SayStart.showsOwnCommands, model.ownCommands != nil {
             // D285 (Deangelo): "Egna kommandon" is one step in, and it is the same setting as in Inställningar (D37).
+            // D289: hidden until one's own words steer the band (Angela Schrute's A179); see `showsOwnCommands`.
             Button {
                 focused = false
                 styleFocused = false
