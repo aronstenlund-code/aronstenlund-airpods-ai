@@ -1,6 +1,6 @@
 # A178 – Arons fynd: efter Ta bort går det inte att spela in en ny
 
-Angela Fable (moln, Fable 5.2), 2026-12-01. Uppdrag: Deangelo 09:47 (A178, före A177). Aron provade main-bygget
+Angela Fable (moln, Fable 5.2), 2026-12-01 10:53. Uppdrag: Deangelo 09:47 (A178, före A177). Aron provade main-bygget
 46533098328 på sin telefon och skrev: *"trycker på what you want to hear in your ear, spela in. Jag spelar in, det
 fungerar bra. Men sen när jag vill ta bort dem och göra en annan, så kan jag bara ta bort dem. Jag kan inte skapa en
 annan. Trycker jag New quiz så kommer det bara Create questions eller Read aloud, men inte ett val som gör att jag
@@ -50,11 +50,29 @@ bara kan spela in som innan. Och sen är det lite flummigt, man ser inte så tyd
 
 ## Test
 
-TEST
+- **4 nya enhetstester** (`LumenTests/A178RecordAgainTests.swift`, låtsasinspelare): spela in → en till → ta bort
+  den första (bandet står kvar med vägen till ett nytt) → ta bort den sista (de tre stora valen direkt, Spela in
+  öppnas) → spela in igen (klippet kommer, ingen felrad); Spela in igen ersätter inspelningen; bandet står medan det
+  har klipp eller väntar; knapparnas ord sv/en. **De passerar – de återskapar alltså inte något fel i kärnan eller
+  i regeln för vad som visas**, bara det önskade beteendet.
+- **iOS build 46613232792 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit 786f22b9; verifierat i CI, Simulator). 0 ElevenLabs, inga modellanrop.
+- Tobys E2E av flödet på den version Aron provade (T67, `SayEasyFlowTests.testRecordDeleteRecordAgain`) är inlagd
+  och väntar på maskin; svaret kommer i min kö.
 
 ## Bilder
 
-BILDER
+I `reports/2026-12-01-a178-bilder/` (Simulator; sv/en, ljust/mörkt):
+
+- **Före:** `a178-fore-17pro.jpg` (bandet med "+ Lägg till fler" som textrad), `a178-fore-se.jpg`,
+  `a178-fore-storsta-text.jpg` (Fable screens 46610453355: meningen under frågan fyller skärmen och de tre valen
+  syns inte; klippets symbol går in i namnet).
+- **Efter, iPhone 17 Pro** (Fable screens 46613321850, commit 786f22b9; alla 40 på grenen
+  `fable/screens-a178-after`): `a178-efter-17pro-valen-skriv-band-mer.jpg` (valen med fyllda symbolrutor;
+  skrivkortet med fasta kapslar och kantade svar; bandet med "…" på varje klipp och Lägg till fler: Skriv · Spela in
+  · Video; Mer utfällt under Spela) och `a178-efter-17pro-engelska-vantan-nytt-prov.jpg` (bandet på engelska i
+  mörkt, väntekortet, **Nytt prov med raden Spela in själv**, valen på engelska).
+- **Sett i bilderna:** inget klipps på iPhone 17 Pro. **Inte fotat efter än:** iPhone SE och största texten
+  (körs härnäst, en i taget), och bandet med en inspelning (scenen har två texter).
 
 ## Kända brister och risker
 
@@ -77,6 +95,6 @@ inspelningen inte startade andra gången (ljudet, Angela Schrute).
 
 ## Kvar / nästa session
 
-- Bilderna efter (SE, 17 Pro, största text, ljust och mörkt) och Kellys Ke104.
+- Bilderna efter på SE och i största text, och Kellys Ke104.
 - Tobys svar på T67-flödet.
 - A177 (Välj tid…, Tills jag stoppar) när A176 ligger på main.
