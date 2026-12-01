@@ -133,9 +133,6 @@ targets:
       # A96/K60: the import cases Kevin's import_text test reads too.
       - path: testdata/import/o58-cases.json
         buildPhase: resources
-      # A175 (K129): the sentences of Kevin's server test with the file's own verdicts (tools/crisis/cases.mjs).
-      - path: testdata/crisis/k129-sentences.json
-        buildPhase: resources
     dependencies:
       - target: Lumen
     settings:

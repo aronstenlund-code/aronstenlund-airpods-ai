@@ -1,5 +1,4 @@
 import Foundation
-import NaturalLanguage
 
 /// A175 (D286, Kevin K129): the server's crisis layer and its rules for writing and summarizing, as the file the app
 /// carries (`backend/supabase/functions/_shared/crisis-v1.json`, generated from the server's code and never changed by hand). The words, the order
@@ -70,10 +69,23 @@ struct CrisisFile: Decodable, Sendable {
         var user: String
     }
 
+    /// The server's own verdicts, sentence by sentence. The server's test and the app's test both run them, so the
+    /// two cannot drift apart without a red build on one side.
+    struct Case: Decodable, Sendable {
+        var text: String
+        /// "strong", "weak" or nil.
+        var level: String?
+        /// "self" or "other", for a hit.
+        var who: String?
+        /// The server takes the text for English (and answers in English whatever the app's language is).
+        var english: Bool?
+    }
+
     var version: Int
     var crisis: Crisis
     var write: Rules
     var summarize: Rules
+    var cases: [Case]?
 }
 
 /// The crisis check on the phone. Strong: the support answer at once. Weak: a second look by a model, with the
@@ -170,12 +182,21 @@ struct CrisisCheck: Sendable {
         return isAboutOther(text) ? voices.other : voices.own
     }
 
+    /// As the server's `textLanguage`: at least six words, at least three of the commonest English words, and
+    /// clearly more of them than of the Swedish ones (å, ä and ö count for Swedish). A short text is too short to
+    /// tell, so the app's language decides then.
     static func isEnglish(_ text: String) -> Bool {
-        let recognizer = NLLanguageRecognizer()
-        recognizer.languageConstraints = [.swedish, .english]
-        recognizer.processString(text)
-        return recognizer.dominantLanguage == .english
+        let words = text.lowercased().split(whereSeparator: { !$0.isLetter })
+        guard words.count >= 6 else { return false }
+        let english = Double(words.filter { englishWords.contains($0) }.count)
+        let swedish = Double(words.filter { swedishWords.contains($0) }.count)
+            + Double(text.filter { swedishLetters.contains($0) }.count) / 4
+        return english >= 3 && english > swedish * 1.5
     }
+
+    private static let swedishWords = Set("och att det är som en ett på av för med den till inte har från när där eller också".split(separator: " "))
+    private static let englishWords = Set("the and is of to in that it for with are as from this by which or an be they".split(separator: " "))
+    private static let swedishLetters = Set("åäöÅÄÖ")
 
     // MARK: Patterns
 

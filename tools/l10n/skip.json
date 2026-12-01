@@ -61,7 +61,9 @@
  },
  "Lumen/Core/Answer/CrisisCheck.swift": {
   "en": "a language code",
-  "nej": "the model's one-word verdict (the server's check)"
+  "nej": "the model's one-word verdict (the server's check)",
+  "och att det är som en ett på av för med den till inte har från när där eller också": "the commonest Swedish words, for telling the text's language (the server's list)",
+  "åäöÅÄÖ": "the Swedish letters, for telling the text's language"
  },
  "Lumen/Core/Answer/OnDeviceAnswerProvider.swift": {
   "Du är EarMind, en pluggkompis för en skolelev. Svara på svenska, kort och korrekt: en eller två meningar som går att läsa upp. Inga listor och ingen markdown. Vet du inte säkert, säg det kort i stället för att gissa.": "instructions to the phone's own model, never on the screen (A159)",

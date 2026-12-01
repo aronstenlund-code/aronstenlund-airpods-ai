@@ -126,31 +126,29 @@ enum A175 {
                 "a word that is not a pattern: no check at all, never half a check")
     }
 
-    /// K129: the file the app carries is the server's (`backend/supabase/functions/_shared/crisis-v1.json`). The sentences of Kevin's server test
-    /// are read here with the phone's own pattern engine (ICU) and must give the verdicts the file gives when the
-    /// server's engine reads it (`testdata/crisis/k129-sentences.json`, made by `tools/crisis/cases.mjs`). So a pattern
-    /// that the phone reads differently, or a file that changed without its cases, is a red build.
+    /// K129: the file the app carries is the server's (`backend/supabase/functions/_shared/crisis-v1.json`, made from
+    /// the server's code). Its own cases are the server's verdicts; the server's test runs them against its code, and
+    /// this test runs them with the phone's pattern engine (ICU). So a pattern the phone reads differently, or a file
+    /// that changed without its cases, is a red build on one side.
     @Test func theFileTheAppCarriesGivesTheServersVerdicts() throws {
-        struct Sentences: Decodable {
-            struct One: Decodable {
-                var text: String
-                var normalized: String
-                var level: String?
-                var other: Bool
-            }
-            var version: Int
-            var cases: [One]
-        }
         let carried = try #require(CrisisCheck.bundled, "the crisis file is in the app")
-        let url = try #require(Bundle(for: FixtureToken.self).url(forResource: "k129-sentences", withExtension: "json"))
-        let expected = try JSONDecoder().decode(Sentences.self, from: Data(contentsOf: url))
-        #expect(expected.version == carried.file.version, "the cases were made from this version of the file")
-        #expect(expected.cases.count >= 30)
-        for one in expected.cases {
-            #expect(carried.normalize(one.text) == one.normalized, "\(one.text)")
+        let cases = try #require(carried.file.cases)
+        #expect(cases.count >= 50, "the server's cases come with the file")
+        for one in cases {
             #expect(carried.level(one.text)?.rawValue == one.level, "\(one.text)")
-            #expect(carried.isAboutOther(one.text) == one.other, "\(one.text)")
+            if let who = one.who { #expect(carried.isAboutOther(one.text) == (who == "other"), "\(one.text)") }
+            if let english = one.english { #expect(CrisisCheck.isEnglish(one.text) == english, "\(one.text)") }
         }
+        #expect(cases.contains { $0.level == "strong" } && cases.contains { $0.level == "weak" } && cases.contains { $0.level == nil })
+    }
+
+    /// The language of the support answer is chosen as the server chooses it.
+    @Test func aTextIsTakenForEnglishAsTheServerTakesIt() {
+        #expect(!CrisisCheck.isEnglish("I want to die"), "too short to tell: the app's language decides")
+        #expect(CrisisCheck.isEnglish("I can't do this anymore and I really want to die tonight"))
+        #expect(CrisisCheck.isEnglish("This is the story of the war and of the people in it"))
+        #expect(!CrisisCheck.isEnglish("Det här är en text om kriget och om människorna som levde då"))
+        #expect(!CrisisCheck.isEnglish("the and is"), "fewer than six words")
     }
 
     @Test func theFileTheAppCarriesHasTheSupportAnswersAndTheRules() throws {
