@@ -237,6 +237,8 @@ final class AppContainer {
                                                   untilStopped: howLong.isUntilStopped) { bandStore.url($0) }
         }
         band.playingPlace = { [weak repetitionModel] in repetitionModel?.playingBandClip }
+        // A181 (D295): Siri and Genvägar steer what plays, the same way as the presses.
+        BandRemote.current = .make(model: repetitionModel, band: band)
         band.endPlayback = { [weak repetitionModel] in repetitionModel?.end() } // one thing at a time
         band.costOf = { [weak repetitionModel] text, sound in await repetitionModel?.sayCost(text, sound: sound)?.cost }
         // D281: "Om en timme" waits in the player's own audio session, with silence playing and the countdown on
