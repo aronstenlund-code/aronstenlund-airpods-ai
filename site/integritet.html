@@ -8,25 +8,32 @@ header img{width:28px;height:28px;border-radius:7px}a{color:var(--blue)}h1{font-
 p,li{color:var(--ink)}.meta{color:var(--mut);font-size:.9375rem}nav.lang{font-size:.9375rem;margin:8px 0 0}
 mark.o{background:var(--warn);color:inherit;padding:0 3px;border-radius:3px}.o-box{background:var(--warn);border-radius:10px;padding:12px 14px;margin:16px 0;font-size:.9375rem}
 hr{border:0;border-top:1px solid var(--line);margin:40px 0}</style></head><body><header><img src="img/ikon-64.webp" alt=""><a href="./" style="color:inherit;text-decoration:none">EarMind</a></header>
-<main><div class="o-box"><strong>Utkast, inte publicerat.</strong> 8 punkter är gulmarkerade: de är inte verifierade och ska kontrolleras eller strykas innan sidan publiceras.</div><h1>Integritet</h1>
-<p>Senast ändrad den 17 november 2026. <a href="#in-english">In English</a></p>
+<main><div class="o-box"><strong>Utkast, inte publicerat.</strong> 10 punkter är gulmarkerade: de är inte verifierade och ska kontrolleras eller strykas innan sidan publiceras.</div><h1>Integritet</h1>
+<p>Senast ändrad den 1 december 2026. <a href="#in-english">In English</a></p>
 <h2 id="kort">Kort</h2>
 <ul>
 <li>Du behöver inget konto med namn eller e-post. Appen skapar ett anonymt konto på din telefon.</li>
 <li>Det du skriver eller fotar skickas till oss och till våra AI-leverantörer för att göra ljud, frågor och svar.</li>
 <li>Foton och dokument sparas inte. Texter, frågor, svar och ljud sparas på ditt konto så att du kan spela dem igen.</li>
-<li>Starta prov och Säg i AirPods använder aldrig mikrofonen.</li>
+<li>Mikrofonen används bara när du spelar in din egen röst och i lägena som lyssnar. Uppläsning av text och Starta prov använder den aldrig.</li>
+<li>Din egen inspelning, ljudet från en video och det du fotar med Fota anteckningar stannar på telefonen.</li>
 <li>Lägena som lyssnar (Fler lägen, beta) frågar först, visar hela tiden att de lyssnar, och vi sparar inget ljud.</li>
 <li>Vi säljer inga uppgifter och har ingen reklam och ingen spårning.</li>
 </ul>
 <h2 id="vem-som-ansvarar">Vem som ansvarar</h2>
-<p>EarMind görs av Rothman Solutions AB <mark class="o">Overifierat: organisationsnummer och postadress saknas</mark>. Frågor om dina uppgifter: <a href="mailto:stenlundaron@gmail.com">stenlundaron@gmail.com</a>.</p>
+<p>EarMind görs av Rothman Solutions AB <mark class="o">Overifierat: organisationsnummer och postadress saknas</mark>. Frågor om dina uppgifter: <a href="mailto:stenlundaron@gmail.com">stenlundaron@gmail.com</a> <mark class="o">Overifierat: byts mot supportadressen när Aron har valt den (TILL-ARON #38)</mark>.</p>
 <h2 id="ditt-konto">Ditt konto</h2>
 <p>När du öppnar appen första gången skapas ett anonymt konto hos vår databasleverantör Supabase. Kontot har ett id men inget namn, ingen e-post och inget telefonnummer. Id:t knyter dina prov, texter, ljud och krediter till din telefon.</p>
 <h2 id="det-du-skriver-fotar-och-l-gger-till">Det du skriver, fotar och lägger till</h2>
 <ul>
-<li><strong>Säg i AirPods och Läs upp texten:</strong> texten skickas till vår server. Ljudet görs av ElevenLabs. Texten och ljudet sparas på ditt konto och på telefonen. Samma text som redan har ljud återanvänds.</li>
-<li><strong>Frågor och svar:</strong> foton, dokument, länkar och text skickas till vår server och till Anthropic (Claude), som läser materialet och skriver frågor och svar. Fotona och dokumenten används en gång. De raderas direkt när frågorna är gjorda, också om det misslyckas, och det som ändå blir kvar tas bort inom en timme.</li>
+<li><strong>Säg i AirPods och Läs upp texten:</strong> texten du skriver eller klistrar in skickas till vår server. Ljudet görs av ElevenLabs. Texten och ljudet sparas på ditt konto och på telefonen. Samma text som redan har ljud återanvänds <mark class="o">Overifierat: om ljud för samma text delas mellan konton, och hur länge ljudet sparas hos oss (D178)</mark>.</li>
+<li><strong>Skriv åt mig, Sammanfatta och Komprimera:</strong> ämnet eller texten skickas till vår server och till Anthropic (Claude), som skriver eller kortar texten. Först kontrolleras texten efter tecken på att någon mår mycket dåligt; då får du en stödtext med telefonnummer i stället. Kan servern inte svara gör telefonens egen modell (Apple) det, och då lämnar texten inte telefonen.</li>
+<li><strong>Fota anteckningar och "eller fota en sida":</strong> texten läses på telefonen med Apples textigenkänning. Bilden skickas inte och sparas inte.</li>
+<li><strong>Spela in och Spela in själv:</strong> din inspelning sparas bara på telefonen och skickas aldrig till oss.</li>
+<li><strong>Bifoga en video:</strong> ljudet tas ut på telefonen. Videon skickas aldrig och sparas inte; ljudet sparas på telefonen.</li>
+<li><strong>Telefonens röst:</strong> kan ElevenLabs inte läsa upp läser telefonens egen röst, på telefonen.</li>
+<li><strong>Siri:</strong> säger du till exempel "Hej Siri, nästa klipp i EarMind" hanteras det av Apple. EarMind använder inte mikrofonen för det.</li>
+<li><strong>Frågor och svar (Nytt prov):</strong> foton, dokument, länkar och text skickas till vår server och till Anthropic (Claude), som läser materialet och skriver frågor och svar. Fotona och dokumenten används en gång. De raderas direkt när frågorna är gjorda, också om det misslyckas, och det som ändå blir kvar tas bort inom en timme.</li>
 <li><strong>Hur ska det låta?:</strong> texten du skriver där skickas till Anthropic, som lägger till tecken för hur rösten ska låta. Själva texten ändras inte.</li>
 <li><strong>Publicera och dela:</strong> ett prov du delar eller publicerar kan ses av andra. Foton och dokument följer aldrig med. Ditt användarnamn visas bara om du själv slår på det.</li>
 </ul>
@@ -78,12 +85,15 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0}</style></head><body>
 <p>Ändras något viktigt säger vi det i appen.</p>
 <hr>
 <h2 id="in-english">In English</h2>
-<p>Last updated 17 November 2026.</p>
+<p>Last updated 1 December 2026.</p>
 <ul>
 <li><strong>Account:</strong> the app creates an anonymous account on your phone, with no name, email or phone number.</li>
 <li><strong>What you type, snap or add</strong> is sent to our server and to our AI providers to make audio (ElevenLabs) and questions and answers (Anthropic, Claude). Photos and documents are used once and deleted right after; anything left over is removed within an hour. Texts, questions, answers and audio are stored on your account so you can play them again.</li>
 <li><strong>Analysis:</strong> quiz questions and answers are not sent for analysis unless you turn on Share history (then new and edited ones are kept up to 14 days, not linked to your account). In listening modes, with your consent, questions and answers are kept up to 14 days, not linked to your account. Reports you send are kept up to 90 days, shared history (only if you turn it on) up to 12 months. Photos, documents and Say texts are never sent for analysis.</li>
-<li><strong>Start quiz and Say in AirPods never use the microphone.</strong></li>
+<li><strong>The microphone</strong> is only used when you record your own voice and in the listening modes. Reading text aloud and Start quiz never use it.</li>
+<li><strong>Stays on your phone:</strong> your own recordings, the sound taken from a video (the video is never uploaded), and notes you snap with Snap your notes (read on the phone with Apple's text recognition).</li>
+<li><strong>Write it for me, Summarize and Compress:</strong> the topic or text goes to our server and to Anthropic (Claude). It is first checked for signs that someone is in crisis; then you get a support message with helplines instead. If the server can't, the phone's own model (Apple) does it and nothing leaves the phone.</li>
+<li><strong>Siri:</strong> "Hey Siri, next clip in EarMind" is handled by Apple; EarMind does not use the microphone for it.</li>
 <li><strong>Calendar and contacts (listening modes only):</strong> when you ask what is in your calendar, the events you ask about (up to 20) are sent to our server to write the answer; if several contacts match a name, up to four names are sent so the app can ask which one. Phone numbers are never sent.</li>
 <li><strong>Listening modes (More modes, beta)</strong> ask for permission first and always show a bar while listening. Audio is streamed to ElevenLabs for speech recognition and is not stored by EarMind; ElevenLabs may keep it under its own terms.</li>
 <li><strong>Purchases</strong> are handled by Apple. We receive the purchase details needed to give you credits or the weekly pass, never your card or name.</li>
