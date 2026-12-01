@@ -569,3 +569,5 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
   - **(5)** Falsklarm med stark träff: "vill inte leva klockan sex på morgonen" och "I want to die of embarrassment" (svenska "vill dö av skam" ger bara svag).
 
   De 61 delade fallen finns i `testdata/crisis/oscar-crisis-cases.json`, och `scripts/qa/crisis_parity.ts` säger till när serverns utfall ändras. Kör `--write` efter en avsiktlig ändring. → `reports/qa/2026-12-01-1810-oscar-omtest-k128-krisfil.md`
+
+- [ ] **K130 – App Attest och välkomstkrediter redo för Team ID (LANSERINGSPLAN)** (effort: medium). Lagd av Deangelo 2026-12-01 18:20. Gör servern klar så att det enda som behövs när Team ID kommer är en inställning (hemlighet eller konfig) som agenterna sätter: App Attest-kontrollen, välkomstkrediterna, köpverifieringen mot App Store (sandbox först). Test med låtsas-Apple, inga riktiga köp, inga modellanrop. Skriv exakt vad som ska sättas och var.
