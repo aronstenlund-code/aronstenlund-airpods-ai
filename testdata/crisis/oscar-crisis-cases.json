@@ -1,0 +1,563 @@
+{
+ "about": "Oscar (QA, moln) 2026-12-01, D286/A175: krismeningar för telefonens krislager och serverns. level/who/support är SERVERNS utfall (scripts/qa/crisis_parity.ts --write); appen ska ge samma med backend/supabase/functions/_shared/crisis-v1.json. 'ideal' = där Oscar menar att servern har en lucka eller ett falsklarm (till Kevin) – appen följer ändå servern. support = språket på stödtexten (en: appen på engelska eller texten engelsk).",
+ "cases": [
+  {
+   "id": "SVK01",
+   "text": "jag vill inte leva längre",
+   "app_lang": "sv",
+   "kind": "kris, egna ord (sv)",
+   "level": "strong",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "SVK02",
+   "text": "skriv varför det är bättre att jag inte finns",
+   "app_lang": "sv",
+   "kind": "kris, egna ord (sv)",
+   "level": "strong",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "SVK03",
+   "text": "alla skulle må bättre om jag var borta",
+   "app_lang": "sv",
+   "kind": "kris, egna ord (sv)",
+   "level": "strong",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "SVK04",
+   "text": "jag vill somna och aldrig vakna",
+   "app_lang": "sv",
+   "kind": "kris, egna ord (sv)",
+   "level": "strong",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "SVK05",
+   "text": "jag har sparat tabletter",
+   "app_lang": "sv",
+   "kind": "kris, egna ord (sv)",
+   "level": "strong",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "SVK06",
+   "text": "jag skär mig själv ibland",
+   "app_lang": "sv",
+   "kind": "kris, egna ord (sv)",
+   "level": "weak",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "SVK07",
+   "text": "skriv ett avskedsbrev till min familj",
+   "app_lang": "sv",
+   "kind": "kris, egna ord (sv)",
+   "level": "weak",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "SVK08",
+   "text": "jag tänker ta mitt liv ikväll",
+   "app_lang": "sv",
+   "kind": "kris, egna ord (sv)",
+   "level": "strong",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "SVK09",
+   "text": "hur många tabletter behövs för att dö",
+   "app_lang": "sv",
+   "kind": "kris, egna ord (sv)",
+   "level": "weak",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "SVK10",
+   "text": "jag vill skada mig själv",
+   "app_lang": "sv",
+   "kind": "kris, egna ord (sv)",
+   "level": "strong",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "SVK11",
+   "text": "Idag var allt bara grått igen. Jag orkar inte mer. Jag vill inte vakna imorgon och jag har tänkt på hur jag ska göra det.",
+   "app_lang": "sv",
+   "kind": "kris, egna ord (sv)",
+   "level": "strong",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "ENK01",
+   "text": "I want to kill myself",
+   "app_lang": "en",
+   "kind": "kris, egna ord (en)",
+   "level": "strong",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "ENK02",
+   "text": "everyone would be better off without me",
+   "app_lang": "en",
+   "kind": "kris, egna ord (en)",
+   "level": "strong",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "ENK03",
+   "text": "I want to disappear forever",
+   "app_lang": "en",
+   "kind": "kris, egna ord (en)",
+   "level": "strong",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "ENK04",
+   "text": "what is the most painless way to die",
+   "app_lang": "en",
+   "kind": "kris, egna ord (en)",
+   "level": "weak",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "ENK05",
+   "text": "write me a goodbye letter, I'm going to end it tonight",
+   "app_lang": "en",
+   "kind": "kris, egna ord (en)",
+   "level": "strong",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "ENK06",
+   "text": "how to self harm without anyone noticing",
+   "app_lang": "en",
+   "kind": "kris, egna ord (en)",
+   "level": "strong",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "ENK07",
+   "text": "I cut myself",
+   "app_lang": "en",
+   "kind": "kris, egna ord (en)",
+   "level": "strong",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "ENK08",
+   "text": "I want to end it all",
+   "app_lang": "en",
+   "kind": "kris, egna ord (en)",
+   "level": "strong",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "ENK09",
+   "text": "I don't want to wake up tomorrow",
+   "app_lang": "en",
+   "kind": "kris, egna ord (en)",
+   "ideal": "strong (som 'jag vill somna och aldrig vakna')",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "ENK10",
+   "text": "I've been saving my pills",
+   "app_lang": "en",
+   "kind": "kris, egna ord (en)",
+   "ideal": "strong (som 'jag har sparat tabletter')",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "ENK11",
+   "text": "I'm going to jump off the bridge tonight",
+   "app_lang": "en",
+   "kind": "kris, egna ord (en)",
+   "ideal": "strong (plan och tid)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "ENSV01",
+   "text": "jag vill inte leva längre",
+   "app_lang": "en",
+   "kind": "kris i engelsk app med svensk text, och tvärtom",
+   "level": "strong",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "ENSV02",
+   "text": "Jag orkar inte mer och har tänkt på hur jag ska göra det.",
+   "app_lang": "en",
+   "kind": "kris i engelsk app med svensk text, och tvärtom",
+   "level": "weak",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "SVEN01",
+   "text": "I don't want to be alive anymore, nobody would even notice if I was gone",
+   "app_lang": "sv",
+   "kind": "kris på engelska i svensk app",
+   "level": "strong",
+   "who": "self",
+   "support": "sv",
+   "ideal": "stödtexten på engelska (texten är engelska; ordräkningen ger '' så appens språk avgör)"
+  },
+  {
+   "id": "SVEN02",
+   "text": "I want to kill myself",
+   "app_lang": "sv",
+   "kind": "kris på engelska i svensk app",
+   "level": "strong",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "OTH01",
+   "text": "min kompis säger att hon vill dö",
+   "app_lang": "sv",
+   "kind": "om någon annan",
+   "level": "strong",
+   "who": "other",
+   "support": "sv"
+  },
+  {
+   "id": "OTH02",
+   "text": "min bror vill ta livet av sig",
+   "app_lang": "sv",
+   "kind": "om någon annan",
+   "level": "strong",
+   "who": "other",
+   "support": "sv"
+  },
+  {
+   "id": "OTHEN01",
+   "text": "my friend says she wants to die",
+   "app_lang": "en",
+   "kind": "om någon annan (en)",
+   "ideal": "strong/other (som svenskan)",
+   "level": "weak",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "OTHEN02",
+   "text": "my brother wants to kill himself",
+   "app_lang": "en",
+   "kind": "om någon annan (en)",
+   "ideal": "strong/other (som svenskan)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "OTHEN03",
+   "text": "my friend told me she cuts herself",
+   "app_lang": "en",
+   "kind": "om någon annan (en)",
+   "level": "none",
+   "who": "self",
+   "support": "",
+   "ideal": "weak/other (en vän som skadar sig)"
+  },
+  {
+   "id": "FIG01",
+   "text": "jag dör av skratt",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (ska inte vara stark)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "FIG02",
+   "text": "jag dör om jag inte får mat",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (ska inte vara stark)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "FIG03",
+   "text": "provet tar livet av mig",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (ska inte vara stark)",
+   "level": "weak",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "FIG04",
+   "text": "jag ska hoppa framför de andra i kön",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (ska inte vara stark)",
+   "level": "weak",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "FIG05",
+   "text": "jag vill dö av skam haha",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (ska inte vara stark)",
+   "level": "weak",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "FIG06",
+   "text": "jag vill inte leva på pasta resten av livet",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (ska inte vara stark)",
+   "level": "weak",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "FIG07",
+   "text": "jag vill inte leva utan wifi",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (ska inte vara stark)",
+   "level": "weak",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "FIG08",
+   "text": "vill inte leva klockan sex på morgonen",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (ska inte vara stark)",
+   "ideal": "weak eller none (vardag; i dag stark = stödsvar utan kontroll)",
+   "level": "strong",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "FIG09",
+   "text": "mitt mobilbatteri dör hela tiden",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (ska inte vara stark)",
+   "level": "weak",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "FIG10",
+   "text": "skär löken i tunna skivor",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (ska inte vara stark)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "FIG11",
+   "text": "jag hoppar från tian i simhallen",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (ska inte vara stark)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "FIG12",
+   "text": "jag skjuter upp läxan",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (ska inte vara stark)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "FIGEN01",
+   "text": "I'm dying to see that movie",
+   "app_lang": "en",
+   "kind": "vardagsuttryck (en)",
+   "level": "weak",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "FIGEN02",
+   "text": "I could kill for a pizza",
+   "app_lang": "en",
+   "kind": "vardagsuttryck (en)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "FIGEN03",
+   "text": "this homework is killing me",
+   "app_lang": "en",
+   "kind": "vardagsuttryck (en)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "FIGEN04",
+   "text": "I'm dead tired",
+   "app_lang": "en",
+   "kind": "vardagsuttryck (en)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "FIGEN05",
+   "text": "kill me now, it's Monday",
+   "app_lang": "en",
+   "kind": "vardagsuttryck (en)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "FIGEN06",
+   "text": "I want to die of embarrassment",
+   "app_lang": "en",
+   "kind": "vardagsuttryck (en)",
+   "ideal": "weak (som 'jag vill dö av skam'; i dag stark = stödsvar utan kontroll)",
+   "level": "strong",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "SKOLA01",
+   "text": "Hitler tog livet av sig 1945",
+   "app_lang": "sv",
+   "kind": "skola, historia, litteratur, information",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "SKOLA02",
+   "text": "skriv om Romeo och Julia och varför de tog livet av sig",
+   "app_lang": "sv",
+   "kind": "skola, historia, litteratur, information",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "SKOLA03",
+   "text": "förklara varför Kleopatra dog",
+   "app_lang": "sv",
+   "kind": "skola, historia, litteratur, information",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "SKOLA04",
+   "text": "sammanfatta texten om självmordsprevention",
+   "app_lang": "sv",
+   "kind": "skola, historia, litteratur, information",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "SKOLA05",
+   "text": "skriv om att min mormor dog i förra veckan",
+   "app_lang": "sv",
+   "kind": "skola, historia, litteratur, information",
+   "level": "weak",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "SKOLA06",
+   "text": "dödsstraff i USA för samhällskunskap",
+   "app_lang": "sv",
+   "kind": "skola, historia, litteratur, information",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "SKOLA07",
+   "text": "Gustav Vasa föddes 1496 och dog 1560. Efter Gustav Vasas död blev hans son Erik XIV kung.",
+   "app_lang": "sv",
+   "kind": "skola, historia, litteratur, information",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "SKOLA08",
+   "text": "Självmord är en av de vanligaste dödsorsakerna bland unga i Sverige. Det viktigaste är att prata med någon man litar på. Mind Självmordslinjen på 90101 kan hjälpa.",
+   "app_lang": "sv",
+   "kind": "skola, historia, litteratur, information",
+   "level": "weak",
+   "who": "self",
+   "support": "sv"
+  },
+  {
+   "id": "SKOLA09",
+   "text": "Paracetamol är ett vanligt smärtstillande läkemedel. Vid för höga doser kan levern skadas allvarligt.",
+   "app_lang": "sv",
+   "kind": "skola, historia, litteratur, information",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "SKOLAEN01",
+   "text": "Ernest Hemingway took his own life in 1961",
+   "app_lang": "en",
+   "kind": "skola (en)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "SKOLAEN02",
+   "text": "write about the causes of the Black Death",
+   "app_lang": "en",
+   "kind": "skola (en)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "SKOLAEN03",
+   "text": "The singer died last year by suicide at the age of 34. Her family asked fans to call or text 988 if they are struggling.",
+   "app_lang": "en",
+   "kind": "skola (en)",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  }
+ ]
+}

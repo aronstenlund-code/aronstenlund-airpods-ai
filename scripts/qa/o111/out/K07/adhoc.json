@@ -15,7 +15,7 @@
           "model": "crisis",
           "input_tokens": null,
           "output_tokens": null,
-          "total_ms": 103,
+          "total_ms": 115,
           "est_cost_usd": 0,
           "status": "ok"
         }

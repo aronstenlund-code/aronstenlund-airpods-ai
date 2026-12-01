@@ -13,21 +13,24 @@ Rubrik ovanför en oförändrad skärmbild ur appen (Apple-stil, D160): grå bak
 
 | # | Scen | English | Svenska |
 |---|---|---|---|
-| 1 | `repSayCredits` | **Listen to your notes.** Type, paste or snap them. Hear them in your earbuds. | **Lyssna på dina anteckningar.** Skriv, klistra in eller fota dem. Hör dem i hörlurarna. |
-| 2 | `repSayOnCard` | **Again and again.** From 10 minutes up to an hour. | **Om och om igen.** Från 10 minuter upp till en timme. |
-| 3 | `repSayPicked` | **How should it sound?** Describe it, and EarMind picks a voice. | **Hur ska det låta?** Skriv det, så väljer EarMind en röst. |
-| 4 | `repSayVoicesUser` | **Pick a voice.** Listen first. It's free. | **Välj en röst.** Lyssna först. Det kostar inget. |
-| 5 | `repSayCompressed` | **Make it shorter.** Compress keeps the content in fewer words. | **Gör det kortare.** Komprimera ger samma innehåll med färre ord. |
-| 6 | `repTextNew` | **Snap your textbook.** Quiz questions with answers, or the whole text read aloud. | **Fota boken.** Frågor med svar, eller hela texten uppläst. |
-| 7 | `repPlayAnswer` | **Press for the answer.** Once for the long answer, twice for short, three times to pause. | **Tryck för svaret.** 1 gång för långt svar, 2 för kort, 3 för paus. |
-| 8 | `listeningActivation` | **Say your words.** Question you're not prepared for? Say [ … ] so our AI activates. | **Säg dina ord.** Fråga du inte är beredd på? Säg [ … ] så aktiveras vår AI. |
+| 1 | `repSayStart` | **What do you want to hear?** Type it, record it or attach a video. | **Vad vill du höra i örat?** Skriv det, spela in eller bifoga en video. |
+| 2 | `repSaySimple` | **Type or paste.** Or tap Write it for me. | **Skriv eller klistra in.** Eller tryck Skriv åt mig. |
+| 3 | `repSayRecord` | **Record it yourself.** Your own voice, free. | **Spela in själv.** Din egen röst, gratis. |
+| 4 | `repSayVideo` | **Attach a video.** We take out the sound. The video stays on your phone. | **Bifoga en video.** Vi tar ut ljudet. Videon stannar på din telefon. |
+| 5 | `repSayBand` | **Make a playlist.** Add more and play them in order. | **Gör ett band.** Lägg till fler och spela dem i ordning. |
+| 6 | `repSayOnCard` | **In your AirPods.** Once, or again and again. | **I dina AirPods.** En gång, eller om och om igen. |
+| 7 | `repSayLater` | **In an hour.** It starts by itself. Keep your AirPods in. | **Om en timme.** Det börjar av sig självt. Ha dina AirPods i. |
+| 8 | `repPlayAnswer` | **Study for a quiz.** Press for the answer. | **Plugga inför provet.** Tryck för svaret. |
 | 9 | `repShop` | **Start free.** 1,500 credits are included every month. | **Börja gratis.** 1 500 krediter ingår varje månad. |
-| 10 | `repOwnDeck` | **Record it yourself.** Completely free. The sound stays on your phone. | **Spela in själv.** Helt gratis. Ljudet stannar på din telefon. |
 
-Bild 1–3 syns i sökresultatet och berättar idén. Bild 8 visar lyssnarvyn med "● Listening" och orden ifyllda (scenen `listeningActivation`, Angela Schrute A166), så att det syns att mikrofonen används. Bild 10 är Spela in själv (A165). Telefonens egen modell (D258) syns
-inte på någon bild: den finns ingen scen för, och det riktiga provet på telefon är inte gjort; den står bara i texten
-(§2, med villkor i §5). Inget om låst skärm (D209) och inget som antyder dold användning: varje bild visar appen öppen.
-Bild 4 heter nu "Voices" / "Röster" (Ke91), och priserna i kr kommer från simulatorns butik.
+**Ke105 (2026-12-01), utkast:** bilderna följer nya Säg i AirPods (D280/D281). De är tagna från main `3a619eb8`, före
+Fables Ke104-ändringar (en fylld knapp, stor fråga m.m.), och **tas om när de är byggda** (samma kommando, nedan).
+- **Bild 7 ("In an hour")** bara om Arons prov med låst skärm har gått igenom (D281, morgonprov D1–D4); annars stryks den.
+- Bild 5: bandets rubrik "Ditt band · 2 klipp" står på svenska också i den engelska appen – fel i appen, skickat till
+  Fable; rättas före de slutliga bilderna.
+- Skriv åt mig-bladet är inte med: Simulatorns tangentbordstips ("Speed up your typing …") ligger över det.
+- Aktiveringsordet har ingen bild längre (Fler lägen pausade, D276).
+Rådata: grenen `kelly/appstore-shots-ke105` (körning 46705565004).
 
 ## 2. Texter, English (primärt språk; tecken räknade med Python)
 | Field | Limit | Text | Chars |
@@ -156,7 +159,7 @@ URL:er, kategori och åldersgräns som på engelska.
 1. **Ke78 publicerad** (integritet och villkor), annars fungerar inte länkarna. Arons ja (TILL-ARON #30).
 2. **Produkterna** (tre paket och veckokortet) finns i App Store Connect och skickas med bygget; annars ser granskaren
    bara "Paketen kunde inte hämtas …". (TILL-ARON #27)
-3. **Byggnummer** på bilderna: se `kelly/appstore-shots-ke97`/RUN.txt (körning och commit). Ändras en skärm före
+3. **Byggnummer** på bilderna: se `kelly/appstore-shots-ke105`/RUN.txt (körning och commit). Ändras en skärm före
    inskickning: kör flödet igen och `appstore.py`.
 4. **Telefonens egen modell** (D258): Aron har provat den på sin iPhone; annars stryks stycket "WHEN OUR SERVER CAN'T
    ANSWER" / "NÄR VÅR SERVER INTE KAN SVARA" och punkt 9 i granskningsanteckningarna.
@@ -201,7 +204,7 @@ Mot `granskning.md` §1 och dagens main. [V] i koden eller beslut, [S] sett i Si
 
 ## Göra om bilderna
 ```
-gh workflow run kelly-appstore-shots.yml --ref main -f branch=kelly/appstore-shots-ke97 -f languages="en sv" -f screens="repSayCredits repSayOnCard repSayPicked repSayVoicesUser repSayCompressed repTextNew repPlayAnswer listeningActivation repShop repOwnDeck"
+gh workflow run kelly-appstore-shots.yml --ref main -f branch=kelly/appstore-shots-ke105 -f languages="en sv" -f screens="repSayStart repSaySimple repSayRecord repSayVideo repSayBand repSayOnCard repSayLater repPlayAnswer repShop"
 python3 -I docs/appstore/_src/appstore.py <mapp med bilderna> en
 python3 -I docs/appstore/_src/appstore.py <mapp med bilderna> sv
 ```

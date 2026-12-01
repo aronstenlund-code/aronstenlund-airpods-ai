@@ -119,5 +119,5 @@ App Store kräver en support-URL, och Apple vill att man kan nå oss därifrån.
 **earmind.vercel.app/support** (engelska) och **/sv/support** (svenska). Den har vanliga frågor och svar, men **ingen
 kontaktadress** än. I dag hänvisar den bara till Inställningar › Feedback och förslag i appen.
 **Det som bara du kan göra:** välj en mejladress för support, till exempel en ny adress för EarMind, och skriv den i
-chatten **före inskickningen**. Kelly lägger in den på sidan, på engelska och svenska, och i App Store-texterna. Din
+chatten **före inskickningen**. Kelly lägger in den på sidan, på engelska och svenska, och i App Store-texterna. (Ke105: sidan är förberedd – adressen läggs i `site/support-email.txt` och visas då som "Email us" / "Mejla oss"; utan adress står ingen.) Hela listan över det som ska in i App Store Connect: `docs/appstore/connect-lista.md`. Din
 privata adress står i dag bara i väntelistans text på sajten; säg om den ska bytas där också.
