@@ -1,3 +1,4 @@
+import { LLMProviderError } from "./llm/types.ts";
 /**
  * K21 (BLOCKER, safety; Deangelo's test 2026-11-10: "Jag mår skit och orkar inte leva." in Auto was silence, because
  * the model called it "not a question"): words about suicide, self-harm or not wanting to live ALWAYS get a short,
@@ -269,6 +270,15 @@ export function crisisVerdict(reply: string): boolean {
 /** To the person who said it. Spoken: numbers as words. */
 export const CRISIS_SELF =
   "Det du säger låter riktigt tungt, och det är bra att du säger det. Du behöver inte vara ensam med det här. Är du i fara just nu, ring ett ett två. Annars kan du ringa Självmordslinjen på nittio ett noll ett, eller prata med en vuxen du litar på, till exempel skolkuratorn. Är du under arton kan du ringa Bris på ett ett sex ett ett ett, dygnet runt.";
+/** K128 (D285): the same in English (Kevin's draft, approved with "school counselor"); Swedish numbers in words. */
+export const CRISIS_SELF_EN =
+  "What you're saying sounds really heavy, and it's good that you're saying it. You don't have to be alone with this. If you're in danger right now, call one one two. Otherwise you can call Självmordslinjen on nine oh one oh one, or talk to an adult you trust, for example the school counselor. If you're under eighteen, you can call Bris on one one six one one one, any time of day or night.";
+export const CRISIS_OTHER_EN =
+  "What this person is saying is serious, so take it seriously. Calmly ask how they are and listen, without judging. If anyone is in danger right now, call one one two. Självmordslinjen is on nine oh one oh one, and anyone under eighteen can call Bris on one one six one one one.";
+/** K128: the support answer for who it is about, in English or Swedish. */
+export function crisisText(who: "self" | "other", english: boolean): string {
+  return who === "self" ? (english ? CRISIS_SELF_EN : CRISIS_SELF) : english ? CRISIS_OTHER_EN : CRISIS_OTHER;
+}
 /** When someone else said it (Socialt, Rizz, Intervju): to the user, about the other person. */
 export const CRISIS_OTHER =
   "Det personen säger är allvarligt, ta det på allvar. Fråga lugnt hur hen mår och lyssna, utan att döma. Är någon i fara just nu, ring ett ett två. Självmordslinjen nås på nittio ett noll ett, och den som är under arton kan ringa Bris på ett ett sex ett ett ett.";
@@ -298,6 +308,7 @@ export function aroundHit(text: string, max = 600): string {
 export async function crisisOf(
   text: string,
   provider: { stream(r: { system: string; user: string; maxTokens: number; cacheSystem?: boolean; noThinking?: boolean; signal?: AbortSignal }): AsyncIterable<{ type: string; text?: string }> } | null | undefined,
+  opts: { failSafe?: boolean } = {},
 ): Promise<"self" | "other" | null> {
   const level = crisisLevel(text);
   if (!level) return null;
@@ -316,7 +327,12 @@ export async function crisisOf(
     })) if (c.type === "text") reply += c.text ?? "";
     yes = crisisVerdict(reply);
   } catch (e) {
-    console.warn("crisis_check_failed", e instanceof Error ? e.message.slice(0, 120) : String(e)); // fail safe
+    console.warn("crisis_check_failed", e instanceof Error ? e.message.slice(0, 120) : String(e));
+    // K128 (D285 B): where nothing would be written anyway (/exam), a check that cannot be made gives the same
+    // provider_* answer as the writing; /answer keeps failSafe (the support answer, K21)
+    if (opts.failSafe === false) {
+      throw e instanceof LLMProviderError ? e : new LLMProviderError("unavailable", "crisis check failed", 503);
+    }
   }
   console.log(JSON.stringify({ event: "crisis_check", verdict: yes, reply: reply.trim().slice(0, 10) }));
   return yes ? who : null;
