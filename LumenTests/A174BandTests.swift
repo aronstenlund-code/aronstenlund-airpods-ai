@@ -912,6 +912,18 @@ enum A174 {
     }
 
     #if DEBUG
+    /// Toby (T64): the slow server on demand is only what the launch argument says, and never longer than two minutes.
+    @Test func theSlowServerOnDemandIsOffWithoutItsArgument() throws {
+        let defaults = try #require(UserDefaults(suiteName: "a174-\(UUID().uuidString)"))
+        #expect(SayServerDelay.seconds(defaults) == 0)
+        defaults.set(22, forKey: SayServerDelay.argument)
+        #expect(SayServerDelay.seconds(defaults) == 22)
+        defaults.set(900, forKey: SayServerDelay.argument)
+        #expect(SayServerDelay.seconds(defaults) == 120)
+        defaults.set(-5, forKey: SayServerDelay.argument)
+        #expect(SayServerDelay.seconds(defaults) == 0)
+    }
+
     @Test func thePretendVideoWritesThreeSecondsOfSilence() async throws {
         let folder = try A79A81RepetitionTests.folder("a174")
         let sound = folder.appendingPathComponent("s.wav")

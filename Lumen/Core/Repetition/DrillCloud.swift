@@ -1231,6 +1231,12 @@ final class CloudDrillAudio: DrillAudioProviding {
         let holds = preparing.insert(drill.id).inserted
         defer { if holds { preparing.remove(drill.id) } }
         guard var current = store.drill(drill.id) else { return false }
+        #if LUMEN_TESTMODE
+        // Toby (T64): `-SayServerDelay 22` makes the answer to save and start wait that many seconds, so the race
+        // between Spela giving up and the phone's own voice taking over (K124) can be tried every time.
+        let testDelay = SayServerDelay.seconds()
+        if testDelay > 0 { try? await Task.sleep(for: .seconds(testDelay)) }
+        #endif
         do throws(DrillCloudError) {
             // K100 (D225): a new text from "Säg i AirPods" is saved and started in one call (about 1,5 s instead of
             // two calls of 4–6 s each, which is what made Spela give up after ten seconds).
@@ -1302,3 +1308,16 @@ final class CloudDrillAudio: DrillAudioProviding {
         return ReadingAudio(url: fileURL(name), times: item.sentenceTimes ?? [], words: item.wordTimes ?? [])
     }
 }
+
+#if LUMEN_TESTMODE
+/// Toby (T64): a slow server on demand, for the tests of what Spela does while it waits. `-SayServerDelay 22` at
+/// launch: the app waits that many seconds before it asks the server to save and start a text's sound. Only in the
+/// test builds (Debug and Beta), never in Release.
+enum SayServerDelay {
+    static let argument = "SayServerDelay"
+    /// At most two minutes; 0 without the argument.
+    static func seconds(_ defaults: UserDefaults = .standard) -> Double {
+        min(max(defaults.double(forKey: argument), 0), 120)
+    }
+}
+#endif
