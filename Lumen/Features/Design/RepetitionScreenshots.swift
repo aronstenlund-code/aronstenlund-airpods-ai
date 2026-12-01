@@ -108,6 +108,9 @@ enum RepetitionDemo {
                                       "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe",
                                       // … Spela in and Bifoga en video opened, and a band of two texts
                                       "repSayRecord", "repSayVideo", "repSayBand",
+                                      // … the band while it waits for its time (D281), and "Mer" folded with a
+                                      // chosen voice and another speed ("Mer · Astrid · 1,5×")
+                                      "repSayLater", "repSayChanged",
                                       // A117 (D205, Ke69): the month's questions, visible
                                       "repCredits", "repHomeCredits"]
 
@@ -296,6 +299,8 @@ enum RepetitionDemo {
         // A173: the band is kept on the phone; a scene starts without what an earlier scene put on it.
         model.band?.clear()
         SayText.stagedChoice = nil
+        SayText.stagedLater = false
+        UserDefaults.standard.removeObject(forKey: RepetitionModel.tempoKey) // another speed is staged only in its own scene
         for old in model.store.drills { model.store.delete(old.id) } // left by an earlier screen
         // A136: the voice, the style and "Skriv i takt" are staged only in their own scenes.
         UserDefaults.standard.removeObject(forKey: SayText.voiceKey)
@@ -543,11 +548,12 @@ enum RepetitionDemo {
         SayText.stagedClips = name == "repSayStart"
         SayText.stagedMore = name == "repSayMore" || name == "repNotes" || name == "repNotesPhone" // the parts are one step in
         SayText.stagedTopic = name == "repSayWriteForMe" ? demo("fotosyntesen för åk 8", "photosynthesis for grade 8") : nil
-        if name == "repSayRecord" || name == "repSayVideo" || name == "repSayBand" { // A173: the clips (A174's band)
+        if name == "repSayRecord" || name == "repSayVideo" || name == "repSayBand" || name == "repSayLater" { // A173: the clips (A174's band)
             model.store.save(history)
             model.store.save(drill)
             SayText.stagedForScreenshots = nil
-            if name == "repSayBand" {
+            SayText.stagedLater = name == "repSayLater"
+            if name == "repSayBand" || name == "repSayLater" {
                 model.band?.addText(notes)
                 model.band?.addText(demo("Glosor vecka 12: hund – dog, katt – cat.", "Vocabulary week 12: hund – dog, katt – cat."))
             } else {
@@ -567,7 +573,14 @@ enum RepetitionDemo {
             SayText.stagedForScreenshots = nil
             return
         }
-        if name == "repNotes" || name == "repNotesPhone" || name == "repSaySimple" || name == "repSayMore" || name == "repSayWriteForMe" {
+        if name == "repSayChanged" { // A173: what "Mer" hides is said on its button
+            model.stageSayVoices([SayVoice(voice_id: "astrid0000000001", name: "Astrid")], defaultName: "Nils")
+            UserDefaults.standard.set("astrid0000000001", forKey: SayText.voiceKey)
+            UserDefaults.standard.set(1.5, forKey: RepetitionModel.tempoKey)
+        }
+        if name == "repSaySimple" || name == "repSayChanged" { SayText.stagedCost = 120 } // the line under the button
+        if name == "repNotes" || name == "repNotesPhone" || name == "repSaySimple" || name == "repSayMore" || name == "repSayWriteForMe"
+            || name == "repSayChanged" {
             // A171: notes of three parts in the field. A173: the same text in the simple card.
             model.store.save(history)
             model.store.save(drill)
@@ -884,6 +897,7 @@ enum RepetitionDemo {
                  "repOwnHome", "repOwnHomeFirst", "repOwnHomeEmpty", "repOwnOffer", "repOwnOfferDown",
                  "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes", "repNotesPhone",
                  "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe", "repSayRecord", "repSayVideo", "repSayBand",
+                 "repSayLater", "repSayChanged",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",
                  "repSayKeyboard", "repSayKeyboardStyle", "repSayKeyboardShort", "repSayKeyboardNumbers", "repShopShortKeyboard",

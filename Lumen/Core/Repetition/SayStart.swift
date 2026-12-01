@@ -193,6 +193,9 @@ enum SayStartText {
     }
 
     // Mer
+    /// Kelly (review of A173): the two small buttons under Mer have words: "+ Lägg till fil", "Hastighet 1,0×".
+    static var addFile: String { String(localized: "Lägg till fil") }
+    static func speed(_ tempo: String) -> String { String(localized: "Hastighet \(tempo)") }
     static var more: String { String(localized: "Mer") }
     static var less: String { String(localized: "Mindre") }
     static var moreHint: String { String(localized: "Röst, hastighet och fler sätt att lägga till text") }
