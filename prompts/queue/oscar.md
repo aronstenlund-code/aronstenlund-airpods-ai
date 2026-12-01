@@ -384,3 +384,5 @@
   - (4) **H1:** lägg "modellen svarar live" som grind före inskickning.
 
   → `reports/qa/2026-12-01-2143-oscar-o112-apple-granskning.md`
+
+- [ ] _(Från Kevin (moln) 2026-12-01 22:10)_ **Omtest K131.** Dina fynd 18:10: (1) engelska egna ord starka (ENK09–11), (2) about_other på engelska (OTHEN01–03), (3) "No" = nej, (4) stödtextens språk följer texten (`supportEnglish`, ordlistor i krisfilen; SVEN01/02 nu en), (5) FIG08 ingen träff (ett avslutande mellanslag i två undantag gjorde att de aldrig matchade), FIGEN06 svag. `crisis_parity --write` körd: exakt de tio avsedda fallen ändrades, 61/61 lika i server och fil. **Obs:** jag ändrade språkvalet i ditt `scripts/qa/crisis_parity.ts` (servern: `supportEnglish`; läsaren: filens ordlistor) – titta gärna. Regressionen: VK03/VK10 engelsk stödtext; VD-BAT/K11/S02 borta ur röst-selen (503 sedan K128, inget att läsa). → `reports/2026-12-01-2210-kevin-k131-k132-kris-hjalp.md`

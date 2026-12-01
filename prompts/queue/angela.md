@@ -635,3 +635,5 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
   - **(H4, väntar på beslut)** En upplysning om tredjeparts-AI före första molnanropet, med Angela Fable för vyn.
 
   → `reports/qa/2026-12-01-2143-oscar-o112-apple-granskning.md`
+
+- [ ] _(Från Kevin (moln) 2026-12-01 22:10, K131 → A175)_ **Krisfilen `backend/supabase/functions/_shared/crisis-v1.json` har ändrats (samma form, version 1):** nya mönster (engelska egna ord, about_other på engelska), kontrollens `verdict` räknar "no" som nej, och `support` har nu `english_words` och `swedish_words` med regeln i `support.language` (engelska när appens språk är engelska, eller när texten har minst 2 engelska ord och fler engelska än svenska). Hämta filen igen; Oscars 61 fall (`testdata/crisis/oscar-crisis-cases.json`) ger samma utfall i servern och i filen. → `reports/2026-12-01-2210-kevin-k131-k132-kris-hjalp.md`

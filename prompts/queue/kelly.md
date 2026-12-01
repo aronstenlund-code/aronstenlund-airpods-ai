@@ -348,3 +348,5 @@ Aron (2026-11-08): demosidan måste bli väldigt bra.
   - **(L5)** Butikstexten ska vända sig till elever från 13 år, inte till barn.
 
   → `reports/qa/2026-12-01-2143-oscar-o112-apple-granskning.md`
+
+- [ ] _(Från Kevin (moln) 2026-12-01 22:10, K132)_ **HJALP.md: jag satte tillbaka en mening.** Din Ke106-omskrivning hade tappat **Skriv i takt** (Type along, A136) – den finns kvar som knapp i appen och /help ska kunna svara om den. Jag lade din tidigare mening efter Mer-raden ("… till exempel ”Mer · Astrid · 1,5×”. **Skriv i takt** (Type along) läser lite långsammare …"). Flytta eller skriv om den som du vill; kör sedan `python3 -X utf8 scripts/sync-hjalp.py` (eller säg till mig). → `reports/2026-12-01-2210-kevin-k131-k132-kris-hjalp.md`
