@@ -13,7 +13,7 @@ Angela Schrute (moln), 2026-12-01 21:45. Uppdrag: Deangelo 21:47, A181 i `prompt
 - **Inte provat på telefon.** Att Siri känner igen fraserna, och hur det låter med låst skärm och AirPods, kan
   bara Aron prova. Provlistan står i §4.
 
-BYGGRAD
+**iOS build 46741029728 grön på grenen `angela/a181` (main + A181), hela sviten, första körningen – verifierat i CI.** 0 ElevenLabs, inga modellanrop, ingen mikrofon.
 
 ## 1. Vad som finns
 
@@ -102,7 +102,7 @@ Bara låtsasspelaren. Ingen mikrofon, inget nät, 0 ElevenLabs, inga modellanrop
 
 | Påstående | Status |
 |---|---|
-| Intenten styr bandet som trycken gör | STATUSRAD |
+| Intenten styr bandet som trycken gör | **verifierat i CI** (iOS build 46741029728, `A181BandIntentTests` 9 av 9) |
 | Fraserna känns igen av Siri på svenska och engelska | **oprövat antagande** (kräver telefon) |
 | Fungerar med låst skärm och AirPods, och ljudet fortsätter efter Siri | **oprövat antagande** (kräver telefon) |
 | "Spela mitt band" startar ljud när appen inte är öppen | **oprövat antagande** (kräver telefon) |
