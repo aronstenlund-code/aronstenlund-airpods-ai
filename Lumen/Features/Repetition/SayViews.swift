@@ -1846,7 +1846,7 @@ struct SayInAirPodsField: View {
             isStarting = false
             if waits {
                 text = ""
-                when = .now
+                self.when = .now
                 choice = nil
             } else {
                 refused = band.problem
