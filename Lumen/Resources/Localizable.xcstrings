@@ -5748,19 +5748,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Det kostar %lld krediter att spela bandet. Öppna EarMind och tryck på Spela.": {
+    "Det kostar %lld krediter att spela bandet. Öppna EarMind och tryck på Spela nu.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Playing your playlist costs %lld credits. Open EarMind and tap Play."
+            "value": "Playing your playlist costs %lld credits. Open EarMind and tap Play now."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Det kostar %lld krediter att spela bandet. Öppna EarMind och tryck på Spela."
+            "value": "Det kostar %lld krediter att spela bandet. Öppna EarMind och tryck på Spela nu."
           }
         }
       },

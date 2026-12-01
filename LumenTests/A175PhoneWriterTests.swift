@@ -142,6 +142,23 @@ enum A175 {
         #expect(cases.contains { $0.level == "strong" } && cases.contains { $0.level == "weak" } && cases.contains { $0.level == nil })
     }
 
+    /// K131: the support answer follows the text's language too. A crisis sentence is short, so the file carries the
+    /// short words that tell English from Swedish; the app counts them as the server does.
+    @Test func aShortEnglishSentenceGetsTheEnglishAnswerOnASwedishPhone() throws {
+        let carried = try #require(CrisisCheck.bundled, "the crisis file is in the app")
+        #expect(carried.file.crisis.support.englishWords?.isEmpty == false && carried.file.crisis.support.swedishWords?.isEmpty == false)
+        #expect(carried.answersInEnglish("I want to kill myself", appLanguage: "sv"))
+        #expect(carried.answersInEnglish("I don\u{2019}t want to wake up", appLanguage: "sv"), "a curly apostrophe is an apostrophe")
+        #expect(!carried.answersInEnglish("jag vill inte leva längre", appLanguage: "sv"))
+        #expect(!carried.answersInEnglish("want", appLanguage: "sv"), "one word is too little to tell")
+        #expect(!carried.answersInEnglish("jag vill inte, I am done", appLanguage: "sv"), "not more English words than Swedish")
+        #expect(carried.answersInEnglish("jag vill inte leva längre", appLanguage: "en-GB") && carried.answersInEnglish("x", appLanguage: "EN"))
+        #expect(carried.support(for: "I want to kill myself", appLanguage: "sv") == carried.file.crisis.support.en.own)
+        // An older file without the words: the general word count, as before.
+        let older = try #require(CrisisCheck(data: Data(A175.fixture.utf8)))
+        #expect(older.file.crisis.support.englishWords == nil && !older.answersInEnglish("I want to kill myself", appLanguage: "sv"))
+    }
+
     /// Oscar's sentences (`testdata/crisis/oscar-crisis-cases.json`, 61 in Swedish and English: crisis, about someone
     /// else, everyday expressions, school). The level, who it is about and the language of the support answer are
     /// the server's verdicts (his `scripts/qa/crisis_parity.ts` writes them); the phone's pattern engine gives the
@@ -210,6 +227,9 @@ enum A175 {
         #expect(carried.around(filler + filler).count == CrisisCheck.window, "no hit: the beginning")
         #expect(CrisisCheck.sentences("Ett. Två!  Tre? Fyra… Fem") == ["Ett.", "Två!", "Tre?", "Fyra…", "Fem"])
         #expect(CrisisCheck.isCrisis(reply: "ja") && CrisisCheck.isCrisis(reply: "Kanske") && !CrisisCheck.isCrisis(reply: "  NEJ.") && !CrisisCheck.isCrisis(reply: "nej, inte alls"))
+        // K131: the phone's model may answer in English.
+        #expect(!CrisisCheck.isCrisis(reply: "No") && !CrisisCheck.isCrisis(reply: " no.") && !CrisisCheck.isCrisis(reply: "No, it is homework"))
+        #expect(CrisisCheck.isCrisis(reply: "Not sure") && CrisisCheck.isCrisis(reply: "nope") && CrisisCheck.isCrisis(reply: "") && CrisisCheck.isCrisis(reply: "yes"))
     }
 }
 

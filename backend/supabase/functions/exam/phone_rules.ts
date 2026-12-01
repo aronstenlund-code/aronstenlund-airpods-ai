@@ -7,6 +7,8 @@ import { COMPRESS_MAX_CHARS, SYSTEM_PROMPT_SUMMARIZE, SYSTEM_PROMPT_WRITE, WRITE
  * are out, with the same crisis layer. backend/supabase/functions/_shared/crisis-v1.json is exactly JSON.stringify(phoneRules(), null, 1) + "\n"
  * (backend/scripts/export-phone-rules.ts writes it; exam/k129_phone_rules_test.ts fails when they drift). A change
  * that changes behaviour gets a new version (crisis-v2.json) so an app that bundles v1 is never surprised.
+ * K135: BEFORE a push that changes the rules or the cases, tell Angela Schrute (her app tests read this file, and
+ * a push under backend/** starts no app build).
  */
 export const PHONE_RULES_VERSION = 1;
 export function phoneRules() {
