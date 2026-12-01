@@ -1,4 +1,4 @@
-# Provlista för TestFlight (första gången, ca 25 min)
+# Provlista för TestFlight (första gången, ca 30 min)
 
 För Aron och testare som installerar EarMind från TestFlight. Skriven av Toby (apptestare) 2026-12-01 (T68,
 LANSERINGSPLAN). Varje steg säger vad du gör, vad som ska hända och vad du skickar. Det som står under "Ska hända" kommer från
@@ -66,6 +66,24 @@ Gå till Start. Har du redan något i Säg i AirPods, ta bort det först (håll 
 | 5c | Tryck **Välj tid…** och välj en tid som redan har varit i dag. | Valet säger **I morgon** och klockslaget. | J/N |
 | 5d | Välj **Tills jag stoppar** och tryck Spela. Låt det gå tre varv. | Kortet säger **Upprepas tills du stoppar**. Det slutar bara när du trycker **Stoppa**. | J/N |
 | 5e | Tryck **Välj längd…**, välj 1 tim 30 min och tryck **Klar**. | Valet säger **1 tim 30 min** och knappen **Spela nu, i 1 tim 30 min**. | J/N |
+
+## 5b. Bandet med Siri, låst skärm (5 min, A181)
+
+Angela Schrutes åtta steg, i kortform (det långa står i `reports/2026-12-01-2145-angela-a181-bandet-med-siri.md` §4).
+Gör ett band med tre egna inspelningar. Välj **Tills jag stoppar**, tryck **Spela nu**, lås telefonen och ha AirPods i.
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 5f | "Hej Siri, nästa klipp i EarMind" | Klipp 2 börjar. | J/N + fortsatte ljudet av sig självt efter Siri, eller blev det tyst? |
+| 5g | "Hej Siri, spela klippet igen i EarMind" | Samma klipp från början. | J/N |
+| 5h | "Hej Siri, stoppa EarMind" | Tyst. Låsskärmens spelare försvinner. | J/N |
+| 5i | "Hej Siri, nästa klipp i EarMind" igen | Siri säger "Inget spelas i EarMind just nu." | J/N |
+| 5j | "Hej Siri, spela mitt band i EarMind" (låst skärm) | Bandet spelas en gång från klipp 1. | J/N |
+| 5k | Svep bort appen och säg samma sak. | Bandet spelas ändå. | J/N + om Siri bad dig låsa upp eller öppna appen |
+| 5l | Lägg till en ny text som inte har spelats, och säg "spela mitt band i EarMind". | Siri säger vad det kostar och spelar inte. | J/N |
+| 5m | Öppna Genvägar och sök på EarMind. | Nästa klipp, Klippet igen, Stoppa och Spela ditt band finns. | J/N |
+
+Skriv också vilka fraser Siri inte förstod.
 
 ## 6. Spela in själv i ett prov (2 min)
 
