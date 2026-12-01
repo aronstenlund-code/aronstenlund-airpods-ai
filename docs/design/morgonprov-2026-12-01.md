@@ -31,6 +31,8 @@ Allt görs i rutan **Vad vill du höra i örat?** överst i appen.
 2. **Håll fingret** på **Nu / Om en timme** tills en meny kommer. Välj **Om 2 minuter (test)**.
 3. Lås telefonen och lägg ifrån dig den.
 - **D1 Vänta:** låsskärmen ska visa "Startar om 2 min" och en klocka som går. Efter två minuter ska det höras i AirPods utan att du rör telefonen.
-- **D2 AirPods ur:** gör om, men ta ur båda AirPods före tiden. Inget ska höras i telefonens högtalare. Sätt i dem, så ska det börja.
+- **D2 AirPods ur:** gör om, men ta ur båda AirPods före tiden. Inget ska höras i telefonens högtalare, och appen ska säga "Väntar på dina AirPods". Sätt i dem, så ska det börja.
+- **D4 Ett tryck under väntan:** tryck på en AirPod eller på låsskärmens knapp medan det väntar. Det ska inte hända något; väntan fortsätter. (Avbryt finns i appen.)
 - **D3 Samtal:** gör om och be någon ringa dig under väntan. Svara och lägg på. Det ska börja när samtalet är slut. Har tiden redan gått ska det börja direkt efteråt.
-- **Skriv om:** D1 låsskärmen inte visar nedräkningen, eller inget hörs efter 2 minuter · D2 det börjar i högtalaren, eller inte när du sätter i dem · D3 det inte börjar efter samtalet. Kommer en avisering "Dags att lyssna" i stället, skriv det också.
+- **Skriv om:** D1 låsskärmen inte visar nedräkningen, eller inget hörs efter 2 minuter · D2 det börjar i högtalaren, eller inte när du sätter i dem · D3 det inte börjar efter samtalet · D4 ett tryck startar eller stoppar något.
+- **Kommer en avisering "Dags att lyssna"** ungefär en halv minut efter tiden betyder det att iPhone lade appen i vila. Tryck på den, så ska det börja. Skriv till oss vilket prov det hände i (D1, D2 eller D3).
