@@ -85,3 +85,23 @@ Inga nya. Det som väntar på sin tid står hela tiden på skärmen med klocksla
 - Följdrättningen för låg skärm, bilderna (hjulen, 17 Pro, största text) och Kellys godkännande av Ke104.
 - Visa Egna kommandon igen när A179 är grön på main (D289).
 - Arons prov på telefon och svaret på frågan i A178-rapporten.
+
+## Tillägg 2026-12-01 20:40 – låg skärm: "Nu · En gång · Ändra" (Kellys förslag), och Ke104 godkänd
+
+- **På en låg skärm (iPhone SE)** står När? och Hur länge? som **en rad** med det som är valt – "Nu · En gång",
+  "I morgon 07:00 · 1 tim 30 min" – och knappen **Ändra** (engelska "Change"), som fäller ut de två raderna; de
+  står sedan kvar utfällda. På större skärmar står raderna som förut. Fältet visar två rader där, och svaren är
+  något lägre. Så syns Spela nu utan att rulla, på skrivkortet och på bandet (`SayStart.isLow`, `foldsAnswers`,
+  `SayAnswersRow`; identifierare `say.answers`, `say.answers.change`).
+- "Change" och inte katalogens "Edit": katalogens nycklar är de svenska orden och "Ändra" är en nyckel, så
+  knappens engelska står i koden (`SayStartText.change`).
+- **iOS build 46721304524 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit 2341827f; verifierat i CI). Nya tester i `A177AnyTimeViewsTests` (låg skärm, raden).
+- **Bilder, iPhone SE** (Fable screens 46721336636, commit 2341827f; alla 36 på grenen `fable/screens-a177-se2`):
+  `reports/2026-12-01-a178-bilder/a177-se-en-rad-andra-valt-klockslag.jpg` (raden med förvalen, med valt
+  klockslag och längd, "Now · Until I stop · Change", bandet) och `a177-se-hjulen-engelska-vantan.jpg` (de två
+  hjulen, engelska, väntekortet).
+- **Kelly har godkänt Ke104** efter de här bilderna (20:36). Kvar från henne: bilder i största text.
+- **Ett fel sett i bilderna, rättat i nästa bygge:** hjulen öppnades på förvalda värden (klockan just nu,
+  0 tim 30 min) i stället för det som redan är valt. De får nu sitt startvärde från början.
+- A179:s kärna ligger på main, men orden hörs inte medan bandet spelar (D294), så Egna kommandon är fortsatt dold.
+
