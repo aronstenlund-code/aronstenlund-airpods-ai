@@ -111,6 +111,10 @@ enum RepetitionDemo {
                                       // … the band while it waits for its time (D281), and "Mer" folded with a
                                       // chosen voice and another speed ("Mer · Astrid · 1,5×")
                                       "repSayLater", "repSayChanged",
+                                      // A177 (D287, Ke103): a time and a length of one's own on the rows ("07:00",
+                                      // "1 tim 30 min"), no end ("Tills jag stoppar", with the line about the
+                                      // battery), and the two wheels
+                                      "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
                                       // A117 (D205, Ke69): the month's questions, visible
                                       "repCredits", "repHomeCredits"]
 
@@ -300,6 +304,9 @@ enum RepetitionDemo {
         model.band?.clear()
         SayText.stagedChoice = nil
         SayText.stagedLater = false
+        SayText.stagedTime = false
+        SayText.stagedWheel = nil
+        UserDefaults.standard.removeObject(forKey: SayHowLong.key) // a chosen length is staged only in its own scene
         UserDefaults.standard.removeObject(forKey: RepetitionModel.tempoKey) // another speed is staged only in its own scene
         for old in model.store.drills { model.store.delete(old.id) } // left by an earlier screen
         // A136: the voice, the style and "Skriv i takt" are staged only in their own scenes.
@@ -579,8 +586,15 @@ enum RepetitionDemo {
             UserDefaults.standard.set(1.5, forKey: RepetitionModel.tempoKey)
         }
         if name == "repSaySimple" || name == "repSayChanged" { SayText.stagedCost = 120 } // the line under the button
+        if name == "repSayTime" || name == "repSayTimeWheel" || name == "repSayLengthWheel" { // A177
+            SayText.stagedTime = name != "repSayLengthWheel"
+            UserDefaults.standard.set(SayHowLong.minutes(90).rawValue, forKey: SayHowLong.key)
+            SayText.stagedWheel = name == "repSayTimeWheel" ? "time" : name == "repSayLengthWheel" ? "length" : nil
+        }
+        if name == "repSayNoEnd" { UserDefaults.standard.set(SayHowLong.untilStopped.rawValue, forKey: SayHowLong.key) }
         if name == "repNotes" || name == "repNotesPhone" || name == "repSaySimple" || name == "repSayMore" || name == "repSayWriteForMe"
-            || name == "repSayChanged" {
+            || name == "repSayChanged" || name == "repSayTime" || name == "repSayNoEnd" || name == "repSayTimeWheel"
+            || name == "repSayLengthWheel" {
             // A171: notes of three parts in the field. A173: the same text in the simple card.
             model.store.save(history)
             model.store.save(drill)
@@ -897,7 +911,7 @@ enum RepetitionDemo {
                  "repOwnHome", "repOwnHomeFirst", "repOwnHomeEmpty", "repOwnOffer", "repOwnOfferDown",
                  "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes", "repNotesPhone",
                  "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe", "repSayRecord", "repSayVideo", "repSayBand",
-                 "repSayLater", "repSayChanged",
+                 "repSayLater", "repSayChanged", "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",
                  "repSayKeyboard", "repSayKeyboardStyle", "repSayKeyboardShort", "repSayKeyboardNumbers", "repShopShortKeyboard",
