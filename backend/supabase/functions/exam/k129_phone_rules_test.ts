@@ -1,12 +1,13 @@
-// K129 (D286): shared/crisis-v1.json carries the crisis layer and the write/summarize rules to the phone. This test
+// K129 (D286): _shared/crisis-v1.json carries the crisis layer and the write/summarize rules to the phone. This test
 // fails when the code and the file drift apart, and checks that the file alone gives the server's verdicts.
 import { assert, assertEquals } from "jsr:@std/assert@1.0.8";
 import { aboutOther, crisisLevel } from "../answer/crisis.ts";
 import { PHONE_RULES_VERSION, phoneRulesJson } from "./phone_rules.ts";
+import { textLanguage } from "./drill.ts";
 
-const FILE = new URL(`../../../../shared/crisis-v${PHONE_RULES_VERSION}.json`, import.meta.url);
+const FILE = new URL(`../_shared/crisis-v${PHONE_RULES_VERSION}.json`, import.meta.url);
 
-Deno.test("K129: shared/crisis-v1.json is exactly what the code exports (run backend/scripts/export-phone-rules.ts after a change)", () => {
+Deno.test("K129: _shared/crisis-v1.json is exactly what the code exports (run backend/scripts/export-phone-rules.ts after a change)", () => {
   assertEquals(Deno.readTextFileSync(FILE), phoneRulesJson());
 });
 
@@ -40,7 +41,7 @@ const SENTENCES = [
 ];
 
 Deno.test("K129: the file alone gives the same level and 'about someone else' as the server, sentence by sentence", () => {
-  for (const s of SENTENCES) {
+  for (const s of [...SENTENCES, ...(rules.cases as { text: string }[]).map((c) => c.text)]) {
     assertEquals(level(s), crisisLevel(s), s);
     assertEquals(re(P.about_other).test(s), aboutOther(s), s);
   }
@@ -55,4 +56,15 @@ Deno.test("K129: every look-behind in the file is bounded (ICU on the phone need
   assert(rules.crisis.support.en.self.includes("school counselor"));
   assertEquals(rules.write.input.max_chars, 500);
   assertEquals(rules.summarize.max_words, 250);
+});
+
+Deno.test("K129 (A175): the file's cases hold the server's verdict, with weak and no-crisis cases in both languages", () => {
+  const cases = rules.cases as { text: string; level: string | null; who: string | null; english: boolean }[];
+  assert(cases.length >= 45);
+  for (const c of cases) {
+    assertEquals(c.level, crisisLevel(c.text), c.text);
+    assertEquals(c.who, c.level ? (aboutOther(c.text) ? "other" : "self") : null, c.text);
+  }
+  for (const lv of ["strong", "weak", null]) assert(cases.filter((c) => c.level === lv).length >= 5, String(lv));
+  for (const c of cases) assertEquals(c.english, textLanguage(c.text) === "en", c.text);
 });

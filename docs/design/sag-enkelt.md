@@ -116,3 +116,26 @@ Ingen extra bricka eller ikon; bara orden skiljer. Under knappen står "Gratis",
 **I bladet Skriv åt mig:** det fel som inte går alls står i bladet under knappen **Skriv** (bladet stängs inte), med
 samma grå stil; fältet med ämnet ligger kvar, så att ett nytt tryck på Skriv provar igen. Skrevs texten (av servern
 eller telefonen) stängs bladet och raden står under fältet som i dag.
+
+## 11. Valfri tid och längd (Ke103, D287)
+Samma rader som förut, ett val till på varje. Förval kvar: **Nu** och **En gång**. Hur länge? får fem val; på smal
+skärm (SE, största text) ligger de i två rader: *En gång · I en kvart · I en timme* och *Tills jag stoppar · Välj längd…*.
+Klockslag skrivs som telefonen visar tid (svenska 07:00, engelska efter telefonens inställning, t.ex. 7:00 AM).
+
+| Ställe | Svenska | English |
+|---|---|---|
+| När?, nytt val | Välj tid… | Pick a time… |
+| Hjulet, rubrik | När ska det börja? · Klar | When should it start? · Done |
+| Valt klockslag (i valet) | 07:00 · I morgon 07:00 | 7:00 AM · Tomorrow 7:00 AM |
+| Raden före Spela | Det börjar 07:00. Ha dina AirPods i. · Det börjar i morgon 07:00. Ha dina AirPods i. | It starts at 7:00 AM. Keep your AirPods in. · It starts tomorrow at 7:00 AM. Keep your AirPods in. |
+| Knappen | Spela 07:00 · Spela 07:00, i en timme | Play at 7:00 AM · Play at 7:00 AM, for an hour |
+| Väntekortet och låsskärmen | Startar 07:00 · Startar i morgon 07:00 · Startar strax (sista minuten) · Avbryt | Starts at 7:00 AM · Starts tomorrow at 7:00 AM · Starting soon · Cancel |
+| Hur länge?, nya val | Tills jag stoppar · Välj längd… | Until I stop · Pick a length… |
+| Hjulet, rubrik | Hur länge? · tim · min · Klar | How long? · h · min · Done |
+| Vald längd (i valet) | 1 tim 30 min | 1 h 30 min |
+| Knappen | Spela nu, tills jag stoppar · Spela nu, i 1 tim 30 min | Play now, until I stop · Play now, for 1 h 30 min |
+| Spelkortet, utan slut | Upprepas tills du stoppar · Stoppa | Repeats until you stop · Stop |
+| Rad vid lång väntan (över 3 tim) eller Tills jag stoppar | Det drar batteri. Ladda gärna telefonen. | It uses battery. Charging helps. |
+
+Väljer man ett klockslag som redan har varit i dag blir det i morgon, och valet säger det ("I morgon 07:00"); ingen
+extra knapp för i dag/i morgon. "Om en timme" behåller sina ord ("Startar om 59 min").

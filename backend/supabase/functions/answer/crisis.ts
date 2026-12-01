@@ -227,7 +227,7 @@ export type CrisisLevel = "strong" | "weak" | null;
 
 /** Lower case, no punctuation, and K34's spoken forms: "mej"/"dej" = mig/dig, "me livet" = med livet, "döö" = dö,
  * "live av mig" = livet av mig, three or more of one letter = one ("jaaa"). */
-/** K129 (D286): the normalization as data, so the phone (shared/crisis-v1.json) runs exactly the same steps: after
+/** K129 (D286): the normalization as data, so the phone (_shared/crisis-v1.json) runs exactly the same steps: after
  *  lower-casing, in order, each step replaces every match ("$1" = the first group). */
 export const NORMALIZE_STEPS: { pattern: string; replace: string }[] = [
   { pattern: String.raw`[,.!?;:]+`, replace: " " },
@@ -351,7 +351,7 @@ export async function crisisOf(
 }
 
 /**
- * K129 (D286): the crisis layer as data for the phone (shared/crisis-v1.json, written by
+ * K129 (D286): the crisis layer as data for the phone (backend/supabase/functions/_shared/crisis-v1.json, written by
  * backend/scripts/export-phone-rules.ts; the test exam/k129_phone_rules_test.ts fails when code and file drift).
  * The patterns are the same RegExp objects the server uses (ECMAScript with the u flag; ICU, i.e. NSRegularExpression,
  * reads them the same: \p{L}, bounded look-behind, no named groups).
