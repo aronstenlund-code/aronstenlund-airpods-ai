@@ -124,10 +124,28 @@ Läst i Apples dokumentation 2026-11-30 (*verified in docs*).
 - Angela Fable (A173): vyerna på det här gränssnittet (raden i hennes kö är uppdaterad).
 - Kelly: orden är mina förslag ("Startar om 59 min" / "Starts in 59 min", "Startar strax" / "Starting soon", "Väntar på dina AirPods" / "Waiting for your AirPods", "Dags att lyssna" / "Time to listen"). Granskningsanteckningens punkt 11 är skriven; punkt 1 behöver ändras.
 - Toby (T65): `-FakeVideoSound 1` och `-FakeOwnRecorder 1` finns för E2E.
-- **Aron på telefon med AirPods, när vyerna finns (testläget på):**
-  1. Lägg in en text och en inspelning, välj "Om 2 minuter", tryck Spela och lås telefonen.
-  2. Låsskärmen ska visa "Startar om 2 min" och en klocka som går.
-  3. Efter två minuter ska bandet höras i AirPods utan att du rör telefonen.
-  4. Gör om det och ring telefonen under väntan: bandet ska börja när samtalet är slut.
-  5. Gör om det och ta ur AirPods före tiden: inget ska höras i högtalaren; sätt i dem, så börjar det.
-  6. Prova sedan "Om en timme" på riktigt.
+- Arons telefonprov: listan står sist i rapporten.
+
+## Tillägg 2026-12-01: D285 och provlista för Arons telefonprov
+
+- **D285 (Deangelo 00:35):** mina tre förval för "Om en timme" är godkända som de är. Ett tryck gör ingenting under väntan, det som beställts med AirPods spelas aldrig i högtalaren (högst 15 min väntan på AirPods), och påminnelsen 30 s efter tiden är kvar som reservväg.
+- **Start-kortet från 27 nov är borttaget ur koden** (D285 punkt 4): `StartListeningCard`, `StartStatus`, bildscenen `startCard`, testerna och de tre texterna.
+- A173 (vyerna) ligger på main, och main-bygget 46533098328 med A173 och A174 är grönt. Aron provar det bygget.
+
+### Provlista: "Om en timme" på Arons iPhone
+
+Förutsättningar: bygget med A173 och A174, testläget på (då finns valet "Om 2 minuter (test)" med ett långt tryck på När?), AirPods i öronen, ljudet uppskruvat. Kelly gör en barnenkel version av listan (Ke101).
+
+| # | Gör så här | Det ska hända | Om det inte händer |
+|---|---|---|---|
+| 1 | Säg i AirPods › Spela in, säg några ord, stoppa. Välj "Om 2 minuter (test)" och tryck Spela. | Kortet visar "Startar om 2 min" och Avbryt. iOS frågar om aviseringar första gången. | Skriv vad kortet säger. |
+| 2 | Lås telefonen direkt. Titta på låsskärmen. | "Startar om 2 min", "EarMind", "Ditt band" och en klocka som går. | Ingen spelare på låsskärmen: väntan är inte igång. |
+| 3 | Vänta två minuter utan att röra telefonen. | Inspelningen hörs i AirPods av sig själv. Låsskärmen visar "Inspelning 0:0x" och "EarMind · Klipp 1 av 1". | Kommer i stället påminnelsen "Dags att lyssna" efter 30 s har iOS lagt appen i vila. Skriv det; ett tryck på den ska spela. |
+| 4 | Gör om 1–2. Tryck en gång på AirPods under väntan, och på paus på låsskärmen. | Inget händer. Klockan går vidare och bandet börjar som vanligt. | Börjar eller stannar något: skriv vilket. |
+| 5 | Gör om 1–2. Ta ur båda AirPods före tiden och vänta tills tiden är inne. | Inget hörs i telefonens högtalare. Låsskärmen säger "Väntar på dina AirPods". Sätt i dem: bandet börjar inom ungefär 20 s. | Hörs det i högtalaren är det ett fel. |
+| 6 | Gör om 1–2. Ring telefonen från en annan telefon under väntan, svara, och lägg på efter tiden. | Inget hörs under samtalet. Bandet börjar strax efter att du lagt på. | Börjar det inte: vänta 30 s på påminnelsen och skriv vad som hände. |
+| 7 | Gör om 1–2. Öppna appen under väntan och tryck Avbryt. | Kortet är tillbaka som vanligt, låsskärmens spelare försvinner, inget spelas vid tiden och ingen påminnelse kommer. | Kommer något ändå: skriv vad. |
+| 8 | Gör ett band med en text, en inspelning och en video. Välj "Om 2 minuter (test)" och "I en kvart". Lås telefonen. | Texten läses av rösten, inspelningen och videoljudet låter som de är, och bandet går om tills kvarten är slut. 2 tryck = nästa klipp, 3 = förra. | Skriv vilket klipp som inte kom. |
+| 9 | Sist: prova "Om en timme" på riktigt, med telefonen i fickan. | Som 2–3, efter en timme. | Skriv när det slutade, om det gjorde det. |
+
+Det här avgör om raden "Det börjar om en timme. Ha dina AirPods i." får stå kvar, och om punkt 11 i granskningsanteckningen kan skickas in. Skriv också hur mycket batteri en timmes väntan drog (punkt 9).
