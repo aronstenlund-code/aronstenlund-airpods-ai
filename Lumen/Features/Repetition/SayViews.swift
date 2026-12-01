@@ -59,6 +59,9 @@ enum SayText {
     static var stagedChoice: SayChoice?
     /// A173 (D281): the band waits for its time ("Startar om 59 min"), for the screenshots (no silence is played).
     static var stagedLater = false
+    /// A177 (D287): a chosen time (07:00), and one of the wheels open ("time" or "length"), for the screenshots.
+    static var stagedTime = false
+    static var stagedWheel: String?
     static var stagedMore = false
     static var stagedTopic: String?
     /// A135: the button is "Försök igen" (with a staged line), for the screenshots.
@@ -623,6 +626,9 @@ struct SayInAirPodsField: View {
         if SayText.stagedTopic != nil { askingTopic = true }
         if let note = SayText.stagedWaitNote { waitNote = note }
         if let staged = SayText.stagedChoice { choice = staged }
+        if SayText.stagedTime { when = SayWhen.time(hour: 7, minute: 0, after: Date()) } // A177
+        if SayText.stagedWheel == "time" { askingTime = true }
+        if SayText.stagedWheel == "length" { askingLength = true }
         if !text.isEmpty, SayText.stagedChoice == nil { choice = .write }
     }
     #endif
