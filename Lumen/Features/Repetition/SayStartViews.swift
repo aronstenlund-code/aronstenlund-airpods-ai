@@ -66,6 +66,25 @@ struct SayCapsuleStyle: ButtonStyle {
     }
 }
 
+/// Kelly Ke104 (6): a capsule under "Senaste" on Start's own ground: white with an edge in light mode (it was grey
+/// on grey), the system's raised surface in dark mode.
+struct SayRecentCapsuleStyle: ButtonStyle {
+    var accent = false
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(accent ? Color.accentColor : Color.primary)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 34)
+            .background(Color(.secondarySystemGroupedBackground), in: Capsule())
+            .overlay { Capsule().strokeBorder(Color(.systemGray4), lineWidth: 1) }
+            .contentShape(Capsule())
+            .opacity(configuration.isPressed || !isEnabled ? 0.6 : 1)
+            .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
+    }
+}
+
 /// A small question with a few answers ("Hur länge?": En gång · I en kvart · I en timme): buttons side by side, the
 /// chosen one filled; under each other when they do not fit (the largest text, a small screen). Nothing is cut.
 /// On the dark card of the field.
@@ -159,12 +178,14 @@ struct SaySegments<Option: Hashable>: View {
             .fixedSize(horizontal: true, vertical: false)
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity, minHeight: 48)
-            .foregroundStyle(chosen ? Color.black : SayText.ink)
+            .foregroundStyle(SayText.ink)
             // A178: solid surfaces with an edge, so each answer is seen to be a button (not a see-through shade on
-            // the card).
-            .background(chosen ? SayText.accent : SayText.raised, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            // the card). Kelly Ke104 (1): the chosen answer is toned with a 2 pt edge in the accent colour, not
+            // filled: the one filled thing on the card is Spela, so the eye knows where to press.
+            .background(chosen ? SayText.chosen : SayText.raised, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             .overlay {
-                if !chosen { RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(SayText.edge, lineWidth: 1) }
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(chosen ? SayText.accent : SayText.edge, lineWidth: chosen ? 2 : 1)
             }
             .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     }

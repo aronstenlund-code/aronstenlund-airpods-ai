@@ -490,7 +490,7 @@ struct SayBandCard: View {
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)
             }
-            .font(.headline)
+            .font(.title3.weight(.semibold)) // Ke104 (1): as the card's own Spela
             .frame(maxWidth: .infinity, minHeight: 34)
         }
         .buttonStyle(.borderedProminent)

@@ -23,6 +23,8 @@ enum SayText {
     static let raised = Color(red: 0x24 / 255, green: 0x29 / 255, blue: 0x36 / 255)
     static let edge = Color(red: 0x3A / 255, green: 0x41 / 255, blue: 0x52 / 255)
     static let dim = Color(red: 0xB8 / 255, green: 0xBD / 255, blue: 0xCA / 255)
+    /// Kelly Ke104 (1): the surface of a chosen answer (with a 2 pt edge in the accent colour). Not filled.
+    static let chosen = Color(red: 0x2A / 255, green: 0x33 / 255, blue: 0x50 / 255)
     /// A148: the fields' placeholders. 0.45 was 3.8:1 on the card ("Contrast failed" in the audit); 0.6 is 6:1 and
     /// still clearly lighter than a written text.
     static let promptOpacity = 0.6
@@ -424,6 +426,8 @@ struct SayInAirPodsField: View {
     private var bandHasClips: Bool { !(model.band?.clips.isEmpty ?? true) }
     private var face: SayStart.Face { SayStart.face(chosen: choice, plays: playing != nil, offered: offered) }
 
+    /// Ke104 (4): the text is shown cut to three rows with "…" over the field while it is not written in.
+    private var showsCutText: Bool { !focused && !isEmpty }
     private var chars: Int { SaidText.chars(text) }
     private var counts: Int { SaidText.countsAs(text, perQuestion: model.quota?.prices?.read?.chars_per_question) }
     private var isEmpty: Bool { chars == 0 }
@@ -669,10 +673,13 @@ struct SayInAirPodsField: View {
 
     @ViewBuilder
     private var heading: some View {
+        // Kelly Ke104 (3): the screen's one question is its big heading (Large Title, bold), with a little air under.
         Text(verbatim: SayStartText.question)
-            .font(.title2.bold())
+            .font(.largeTitle.bold())
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 4)
+            .padding(.bottom, 2)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1) // at the largest text it must not fill the screen
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("say.question")
         // A178 (the pictures at the largest text, 2026-12-01): there the sentence filled the screen and pushed the
@@ -896,9 +903,7 @@ struct SayInAirPodsField: View {
                                 .font(.footnote.weight(.semibold))
                                 .lineLimit(1)
                         }
-                        .buttonStyle(.bordered) // D215.1: toned, the one filled button on Start is Spela
-                        .buttonBorderShape(.capsule)
-                        .tint(.accentColor)
+                        .buttonStyle(SayRecentCapsuleStyle(accent: true)) // D215.1: toned, the one filled button on Start is Spela
                         .accessibilityLabel(Text(verbatim: "\(NoteText.continueAt(resumable.point.section + 1)). \(SayText.name(resumable.drill.saidText))"))
                         .accessibilityIdentifier("say.continue")
                         .disabled(isStarting)
@@ -923,9 +928,7 @@ struct SayInAirPodsField: View {
                             .font(.footnote)
                             .lineLimit(1)
                         }
-                        .buttonStyle(.bordered)
-                        .buttonBorderShape(.capsule)
-                        .tint(.primary)
+                        .buttonStyle(SayRecentCapsuleStyle()) // Ke104 (6): white with an edge, not grey on grey
                         // Ke79: the whole text and its style or voice, not the cut one with "…".
                         .accessibilityLabel(SayText.spokenCapsule(drill.saidText, mark: SayText.soundMark(drill, voices: model.sayVoices, defaultName: model.sayDefaultVoice)))
                         .accessibilityHint(String(localized: "Spelar texten igen i dina AirPods"))
@@ -1148,18 +1151,25 @@ struct SayInAirPodsField: View {
                 .lineLimit(focused ? (typeSize.isAccessibilitySize ? 2...5 : 3...5) : (typeSize.isAccessibilitySize ? 2...3 : 3...3))
                 .focused($focused)
                 .tint(SayText.accent)
+                // Kelly Ke104 (4): while it is not written in, the text is shown sharp, at most three rows and then
+                // "…" (the rows faded downwards before, and that was the most unclear thing on the card). The field
+                // itself is there under it all the time, so a tap writes in it.
+                .foregroundStyle(showsCutText ? Color.clear : SayText.ink)
+                .overlay(alignment: .topLeading) {
+                    if showsCutText {
+                        Text(verbatim: text)
+                            .lineLimit(3)
+                            .truncationMode(.tail)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .topLeading)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
                 .accessibilityLabel("Säg i AirPods") // Ke79: VoiceOver says "textfält" itself
         }
         .font(.body.monospaced())
         .dynamicTypeSize(...DynamicTypeSize.accessibility3) // the field stays a field on a small screen
-        // Ke72 §2: without focus the three rows fade downwards, so a longer text is seen to go on.
-        .mask {
-            // A150: one gradient whose last stop fades, so the change with the focus is a fade and not a jump.
-            LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.62),
-                                   .init(color: .black.opacity(focused || isEmpty ? 1 : 0.25), location: 1)],
-                           startPoint: .top, endPoint: .bottom)
-        }
-        .animation(SayMotion.change(reduceMotion), value: focused)
         if isReadingMaterial || materialNote != nil {
             HStack(spacing: 8) {
                 if isReadingMaterial { ProgressView().controlSize(.small) }
@@ -1195,9 +1205,14 @@ struct SayInAirPodsField: View {
             Button {
                 putOnBand(band)
             } label: {
-                Label(SayStartText.addMore, systemImage: "plus").frame(maxWidth: .infinity)
+                // Kelly Ke104 (2): a text button, so Spela is the one big thing on the card.
+                Label(SayStartText.addMore, systemImage: "plus")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
             }
-            .buttonStyle(SayCapsuleStyle())
+            .buttonStyle(.pressFeedback)
+            .foregroundStyle(SayText.accent)
             .disabled(isStarting)
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             .accessibilityIdentifier("say.band.add")
@@ -1322,14 +1337,21 @@ struct SayInAirPodsField: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         }
-        // Kelly (review of A173): a toned row with the camera, as "Fota en sida till"; not an underlined link.
+        // Kelly Ke104 (5): less weight than the two helpers: the camera and the words in the accent colour, no
+        // capsule, on a row of its own. (Still a finger high.)
         Button {
             takePhotos()
         } label: {
-            Label(SayStartText.orSnap, systemImage: "camera").lineLimit(1)
+            Label(SayStartText.orSnap, systemImage: "camera")
+                .font(.subheadline)
+                .lineLimit(1)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
         }
-        .helpSayControl()
+        .buttonStyle(.pressFeedback)
+        .foregroundStyle(SayText.accent)
         .disabled(isReadingMaterial)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .accessibilityIdentifier("say.snap")
     }
 
@@ -1640,7 +1662,7 @@ struct SayInAirPodsField: View {
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)
             }
-            .font(.headline)
+            .font(.title3.weight(.semibold)) // Ke104 (1): the one filled button, and the biggest words on the card
             .frame(maxWidth: .infinity, minHeight: 34)
         }
         .buttonStyle(.borderedProminent)
