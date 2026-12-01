@@ -20,6 +20,26 @@
 "comment": null,
 "file": "ExtractedAppShortcutsMetadata",
 "key": "Pausa ${applicationName}"
+},
+{
+"comment": null,
+"file": "ExtractedAppShortcutsMetadata",
+"key": "Nästa klipp i ${applicationName}"
+},
+{
+"comment": null,
+"file": "ExtractedAppShortcutsMetadata",
+"key": "Spela klippet igen i ${applicationName}"
+},
+{
+"comment": null,
+"file": "ExtractedAppShortcutsMetadata",
+"key": "Stoppa ${applicationName}"
+},
+{
+"comment": null,
+"file": "ExtractedAppShortcutsMetadata",
+"key": "Spela mitt band i ${applicationName}"
 }
 ],
 "Localizable": [
@@ -11567,6 +11587,66 @@
 "comment": "",
 "file": "WelcomeView",
 "key": "Klar"
+},
+{
+"comment": "",
+"file": "BandShortcuts",
+"key": "Inget spelas i EarMind just nu."
+},
+{
+"comment": "",
+"file": "BandShortcuts",
+"key": "Ditt band är tomt. Lägg till något i EarMind först."
+},
+{
+"comment": "",
+"file": "BandShortcuts",
+"key": "Det kostar %lld krediter att spela bandet. Öppna EarMind och tryck på Spela nu."
+},
+{
+"comment": "",
+"file": "BandShortcuts",
+"key": "EarMind är inte redo än. Öppna appen och försök igen."
+},
+{
+"comment": "",
+"file": "BandShortcuts",
+"key": "Nästa klipp"
+},
+{
+"comment": "",
+"file": "BandShortcuts",
+"key": "Spela klippet igen"
+},
+{
+"comment": "",
+"file": "BandShortcuts",
+"key": "Stoppa uppspelningen"
+},
+{
+"comment": "",
+"file": "BandShortcuts",
+"key": "Spela ditt band"
+},
+{
+"comment": "",
+"file": "LumenShortcuts",
+"key": "Nästa klipp"
+},
+{
+"comment": "",
+"file": "LumenShortcuts",
+"key": "Klippet igen"
+},
+{
+"comment": "",
+"file": "LumenShortcuts",
+"key": "Stoppa"
+},
+{
+"comment": "",
+"file": "LumenShortcuts",
+"key": "Spela ditt band"
 }
 ]
 },

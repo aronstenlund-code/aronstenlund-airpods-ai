@@ -194,13 +194,15 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 ## 3. Granskningsanteckningar (App Review Information › Notes), på engelska – klar att klistra in (Ke84)
 > EarMind reads text aloud in the user's earbuds to help them study. No sign-in is needed.
 >
-> 1. Say in AirPods (first screen): type or paste a text and tap "Play for 10 min". The text is spoken with
-> text-to-speech and repeats for the chosen time (10–60 minutes). Playback is always visible: the card shows "Playing in
-> AirPods", the time left, Pause and Stop, and the system Now Playing controls are used. Playback is always started by
-> the user and always visible in the app and in Now Playing; there is no hidden mode (for "In an hour", see 11). The
-> microphone is used only when the user taps Record (Record it yourself), after iOS asks; typed text never uses it.
-> "How should it sound?" lets the user describe a style;
-> the app suggests a voice, or the user picks one from the voice sheet (previews are free).
+> 1. Say in AirPods (first screen): the app asks "What do you want to hear in your ear?" with three choices: Type or
+> paste (with Write it for me and Summarize, see 12), Record (the user's own voice) and Attach a video (see 11). Then
+> "Play now": by default it plays once, now. When? (Now, In an hour, Pick a time…) and How long? (Once, For 15 minutes,
+> For an hour, Until I stop, Pick a length…) are one tap away. Typed text is spoken with text-to-speech. Playback is
+> always started by the user and always visible: the card shows "Playing in AirPods" and the time left (or "Repeats
+> until you stop") with Stop, and the system Now Playing controls are used. There is no hidden mode (for a later start,
+> see 11). The microphone is used only when the user taps Record, after iOS asks; typed text never uses it. Under More,
+> "How should it sound?" lets the user describe a style; the app suggests a voice, or the user picks one (previews are
+> free).
 >
 > 2. Start quiz: photos, documents, a link or text become quiz questions with answers (Claude by Anthropic). Answers are
 > spoken (ElevenLabs) when the user presses the earbuds. The microphone is never used. Photos are deleted after the
@@ -208,7 +210,9 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 >
 > 3. More modes (beta) use the microphone. Before the first start the app shows a consent screen; the microphone is only
 > requested after that. While listening, a bar at the top of every screen shows that the app is listening, with one-tap
-> Stop. Audio is streamed for speech recognition and not stored by EarMind.
+> Stop. Audio is streamed for speech recognition and not stored by EarMind. In Social and Rizz modes EarMind may hear the
+> person the user is talking to; the consent screen asks the user to tell people nearby that EarMind is listening, the
+> listening bar stays visible, and no audio is saved.
 >
 > 4. Credits: 1 credit is 1 character of new audio; repeats and existing audio are free. Every account gets 1,500 free
 > credits per month, enough to try Say in AirPods. A quiz with audio needs more (about 6,000 credits); the quiz screen
@@ -239,7 +243,7 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 
 Punkt 2 ("The microphone is never used") stämmer fortfarande. Punkt 1 är ändrad 2026-11-30: med Spela in på Säg-skärmen (D280) används mikrofonen där, men bara när användaren trycker Spela in.
 
-**Punkt 11 (D281/A174, bara om bandet och "In an hour" finns i bygget och "In an hour" är provat på Arons iPhone).**
+**Punkt 11 (D281/A174/D287/D290, bara om bandet och väntan finns i bygget och väntan är provad på Arons iPhone). Punkt 12 (D280/K126/A175) ny i Ke106/O112.** **O112 H3 (öppen, Deangelo/Aron):** en lång tyst väntan (t.ex. 07:00 vald kl. 23) är det 2.5.4 avslår; beslutas en gräns (t.ex. tystnad högst en timme, längre via påminnelsen) skrivs punkt 11 om till exakt det.
 Ke100/Kelly 2026-11-30: Angela Schrutes text nedan (ur koden, A174) är den som gäller; min kortare text lovade "Pause and
 Stop" under väntan, vilket inte stämmer (under väntan gör trycken ingenting; Avbryt finns i appen). Punkt 1 är ändrad
 samtidigt. Risken med 2.5.4 står kvar nedan.
@@ -248,9 +252,9 @@ samtidigt. Risken med 2.5.4 står kvar nedan.
 > 11. Playlist and "In an hour" (Say in AirPods): the user adds what they want to hear: a typed text (read with
 > text-to-speech), their own recording, or the audio of a video picked with the system photo picker. The audio is
 > taken out of the video on the phone; the video is never uploaded and is not kept. Recordings and video audio are
-> played exactly as they are, stay on the phone and use no credits. The clips play in order as a playlist, once or
-> repeated for 15 or 60 minutes.
-> "In an hour" is a scheduled playback that the user starts themselves, for example before a walk or a bus ride, so
+> played exactly as they are, stay on the phone and use no credits. The clips play in order as a playlist: once, for
+> 15 minutes, for an hour, for a length the user picks (up to 24 hours), or until the user taps Stop.
+> "In an hour" and "Pick a time…" (a time today or tomorrow) are a scheduled playback that the user starts themselves, for example before a walk or a bus ride, so
 > they do not have to take the phone out again. When the user taps "Play in an hour", EarMind becomes the Now Playing
 > app at once: the Lock Screen and Control Center show "Starts in 59 min" with a running clock, and the playlist
 > starts at that time, also with the screen locked. While it waits, the app keeps its audio session active with
@@ -259,8 +263,15 @@ samtidigt. Risken med 2.5.4 står kvar nedan.
 > visible in Now Playing, it ends when the playlist starts, and "Cancel" in the app ends it at once. A phone call or
 > another app's audio pauses it; the playlist then starts when the interruption is over. AlarmKit is not used, because
 > the playlist is the user's own audio in their earbuds, not an alarm sound.
-> To try it: Say in AirPods › type a text › When: In an hour › Play. The shortest wait in the released app is one
-> hour; a screen recording of the whole flow, with the Lock Screen, is attached.
+> To try it without waiting an hour: Say in AirPods › Type or paste › type a text › When: Pick a time… › choose a time
+> two minutes from now › Play. A screen recording of the whole flow on a locked iPhone is attached.
+>
+> 12. Write it for me and Summarize (Say in AirPods › Type or paste): the user types a topic, for example
+> "photosynthesis for grade 8", and EarMind writes a short text to listen to; or it shortens a text the user pasted.
+> The text is written by our server with Claude by Anthropic. If the server can't, the phone's own model (Apple
+> Foundation Models) writes it and the app says so. The result is shown and can be edited before anything is played.
+> Topics go through the same safety check as answers: a crisis topic gets a short support message with helplines
+> instead of a text.
 
 ~~**Punkt 1 måste ändras samtidigt**~~ **Gjort (Kelly, 2026-11-30):** punkt 1 säger nu "Playback is always started by the user and always visible …; there is no hidden mode (for "In an hour", see 11)".
 

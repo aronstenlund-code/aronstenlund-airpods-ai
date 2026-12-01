@@ -40,6 +40,46 @@
           }
         }
       }
+    },
+    "Nästa klipp i ${applicationName}": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nästa klipp i ${applicationName}"
+          }
+        }
+      }
+    },
+    "Spela klippet igen i ${applicationName}": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela klippet igen i ${applicationName}"
+          }
+        }
+      }
+    },
+    "Stoppa ${applicationName}": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppa ${applicationName}"
+          }
+        }
+      }
+    },
+    "Spela mitt band i ${applicationName}": {
+      "localizations": {
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela mitt band i ${applicationName}"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

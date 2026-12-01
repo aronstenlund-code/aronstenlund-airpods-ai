@@ -58,5 +58,23 @@ struct LumenShortcuts: AppShortcutsProvider {
         AppShortcut(intent: PauseLumenIntent(),
                     phrases: ["Pausa \(.applicationName)", "Pause \(.applicationName)"],
                     shortTitle: "Pause EarMind", systemImageName: "pause.circle")
+        // A181 (D295): what plays in "Säg i AirPods", by Siri and in Genvägar. No microphone in the app: Siri hears
+        // the words. Eight shortcuts now; iOS takes at most ten.
+        AppShortcut(intent: NextBandClipIntent(),
+                    phrases: ["Nästa klipp i \(.applicationName)", "Nästa klipp med \(.applicationName)",
+                              "Next clip in \(.applicationName)", "Next clip with \(.applicationName)"],
+                    shortTitle: "Nästa klipp", systemImageName: "forward.end")
+        AppShortcut(intent: RepeatBandClipIntent(),
+                    phrases: ["Spela klippet igen i \(.applicationName)", "Klippet igen i \(.applicationName)",
+                              "Play the clip again in \(.applicationName)", "Repeat the clip in \(.applicationName)"],
+                    shortTitle: "Klippet igen", systemImageName: "arrow.counterclockwise")
+        AppShortcut(intent: StopBandIntent(),
+                    phrases: ["Stoppa \(.applicationName)", "Stoppa uppspelningen i \(.applicationName)",
+                              "Stop \(.applicationName)", "Stop playing in \(.applicationName)"],
+                    shortTitle: "Stoppa", systemImageName: "stop.circle")
+        AppShortcut(intent: PlayBandIntent(),
+                    phrases: ["Spela mitt band i \(.applicationName)", "Spela bandet i \(.applicationName)",
+                              "Play my playlist in \(.applicationName)", "Play the playlist in \(.applicationName)"],
+                    shortTitle: "Spela ditt band", systemImageName: "play.circle")
     }
 }

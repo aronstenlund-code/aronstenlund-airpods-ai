@@ -5748,6 +5748,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Det kostar %lld krediter att spela bandet. Öppna EarMind och tryck på Spela nu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Playing your playlist costs %lld credits. Open EarMind and tap Play now."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det kostar %lld krediter att spela bandet. Öppna EarMind och tryck på Spela nu."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Det räknas in i din plan. De du inte kunde kommer tidigare nästa gång.": {
       "extractionState": "manual",
       "localizations": {
@@ -6204,6 +6222,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ditt band · %lld klipp · ca %lld min"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Ditt band är tomt. Lägg till något i EarMind först.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Your playlist is empty. Add something in EarMind first."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditt band är tomt. Lägg till något i EarMind först."
           }
         }
       },
@@ -7796,6 +7832,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "EarMind är en pluggkompis som lyssnar genom dina AirPods och svarar på det du frågar. Så här gör den med ljud och text."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "EarMind är inte redo än. Öppna appen och försök igen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "EarMind isn't ready yet. Open the app and try again."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EarMind är inte redo än. Öppna appen och försök igen."
           }
         }
       },
@@ -12847,6 +12901,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Inget spelas i EarMind just nu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nothing is playing in EarMind right now."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inget spelas i EarMind just nu."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Inget än.": {
       "extractionState": "manual",
       "localizations": {
@@ -13844,6 +13916,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Klipp %lld av %lld"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Klippet igen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Clip again"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klippet igen"
           }
         }
       },
@@ -18450,6 +18540,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nästa förslag"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Nästa klipp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Next clip"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nästa klipp"
           }
         }
       },
@@ -23894,6 +24002,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Spela ditt band": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Play your playlist"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela ditt band"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Spela i %@": {
       "extractionState": "manual",
       "localizations": {
@@ -24231,6 +24357,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spela klippet"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Spela klippet igen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Play the clip again"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela klippet igen"
           }
         }
       },
@@ -25318,6 +25462,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stoppa röst %@"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Stoppa uppspelningen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Stop playing"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppa uppspelningen"
           }
         }
       },
