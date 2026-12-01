@@ -110,7 +110,7 @@ enum RepetitionDemo {
                                       "repSayRecord", "repSayVideo", "repSayBand",
                                       // … the band while it waits for its time (D281), and "Mer" folded with a
                                       // chosen voice and another speed ("Mer · Astrid · 1,5×")
-                                      "repSayWaiting", "repSayChanged",
+                                      "repSayLater", "repSayChanged",
                                       // A117 (D205, Ke69): the month's questions, visible
                                       "repCredits", "repHomeCredits"]
 
@@ -548,12 +548,12 @@ enum RepetitionDemo {
         SayText.stagedClips = name == "repSayStart"
         SayText.stagedMore = name == "repSayMore" || name == "repNotes" || name == "repNotesPhone" // the parts are one step in
         SayText.stagedTopic = name == "repSayWriteForMe" ? demo("fotosyntesen för åk 8", "photosynthesis for grade 8") : nil
-        if name == "repSayRecord" || name == "repSayVideo" || name == "repSayBand" || name == "repSayWaiting" { // A173: the clips (A174's band)
+        if name == "repSayRecord" || name == "repSayVideo" || name == "repSayBand" || name == "repSayLater" { // A173: the clips (A174's band)
             model.store.save(history)
             model.store.save(drill)
             SayText.stagedForScreenshots = nil
-            SayText.stagedLater = name == "repSayWaiting"
-            if name == "repSayBand" || name == "repSayWaiting" {
+            SayText.stagedLater = name == "repSayLater"
+            if name == "repSayBand" || name == "repSayLater" {
                 model.band?.addText(notes)
                 model.band?.addText(demo("Glosor vecka 12: hund – dog, katt – cat.", "Vocabulary week 12: hund – dog, katt – cat."))
             } else {
@@ -897,7 +897,7 @@ enum RepetitionDemo {
                  "repOwnHome", "repOwnHomeFirst", "repOwnHomeEmpty", "repOwnOffer", "repOwnOfferDown",
                  "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes", "repNotesPhone",
                  "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe", "repSayRecord", "repSayVideo", "repSayBand",
-                 "repSayWaiting", "repSayChanged",
+                 "repSayLater", "repSayChanged",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",
                  "repSayKeyboard", "repSayKeyboardStyle", "repSayKeyboardShort", "repSayKeyboardNumbers", "repShopShortKeyboard",

@@ -187,6 +187,23 @@ import Testing
         #expect(SayText.playingLine(voice: SayText.phoneVoiceName, part: (2, 3)) == "Spelar i AirPods · Telefonens röst · Stycke 2 av 3")
     }
 
+    // MARK: Kelly's review of the pictures (2026-12-01)
+
+    /// A text is called by its first line under Senaste and on the band: a heading stands alone.
+    @Test func aTextIsCalledByItsFirstLine() {
+        #expect(SayText.name("Fotosyntesen\nVäxter gör socker och syre av koldioxid.") == "Fotosyntesen")
+        #expect(SayText.name("\n  Glosor vecka 12  \nhund – dog") == "Glosor vecka 12")
+        #expect(SayText.name("En enda lång rad som inte får plats i en kapsel alls") == "En enda lång rad som in…")
+        #expect(SayText.name("") == "")
+    }
+
+    @Test func theSmallButtonsUnderMerHaveWords() {
+        #expect(SayStartText.addFile == "Lägg till fil")
+        #expect(SayStartText.speed("1,0×") == "Hastighet 1,0×")
+        let en = AppLanguage.en.bundle.localizedString(forKey: "Hastighet %@", value: "(missing)", table: nil)
+        #expect(String(format: en, "1.0×") == "Speed 1.0×")
+    }
+
     // MARK: One step in
 
     /// What "Mer" hides is said on its button when it is not as usual, so nothing changes the sound unseen.

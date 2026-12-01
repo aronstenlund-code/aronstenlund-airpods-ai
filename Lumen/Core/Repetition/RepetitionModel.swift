@@ -166,6 +166,10 @@ final class RepetitionModel {
     /// buttons are not shown then.
     var writer: SayWriter?
 
+    /// D285: the user's own keyword commands (D37), for "Egna kommandon" under Mer in Säg i AirPods. The store is
+    /// the listening's own; nil in tests and scenes without it: the row is not shown then.
+    @ObservationIgnored var ownCommands: CommandStore?
+
     /// A171 (D276): reads the text of photographed notes, on the phone (Apple's text recognition). A pretend reader
     /// in the test builds when asked for (`-NoteScanMock 1`).
     @ObservationIgnored var noteReader: any NoteReading = VisionNoteReader()

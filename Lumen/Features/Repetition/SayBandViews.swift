@@ -156,10 +156,8 @@ struct SayVideoCard: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("say.video.working")
             } else {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) { choosers }
-                    VStack(alignment: .leading, spacing: 8) { choosers }
-                }
+                // Kelly (review of A173): one button; Filer is a small row under it (further in, Ke99 §2c).
+                VStack(alignment: .leading, spacing: 4) { choosers }
             }
             if let line = note ?? band.problem {
                 Text(verbatim: line)
@@ -200,11 +198,15 @@ struct SayVideoCard: View {
             .tint(SayText.accent)
             .foregroundStyle(Color.black)
             .accessibilityIdentifier("say.video.choose")
-        Button { isImporting = true } label: { Label(SayStartText.fromFiles, systemImage: "folder").lineLimit(1) }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
-            .tint(SayText.accent)
-            .accessibilityIdentifier("say.video.files")
+        Button { isImporting = true } label: {
+            Text(verbatim: SayStartText.fromFiles)
+                .font(.footnote)
+                .frame(minHeight: 36)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressFeedback)
+        .foregroundStyle(SayText.accent)
+        .accessibilityIdentifier("say.video.files")
     }
 
     /// The library hands over a copy in the app's temporary folder (`PickedVideo`); the model removes it when the
@@ -384,7 +386,8 @@ struct SayBandCard: View {
                 .foregroundStyle(SayText.accent)
                 .frame(width: 26)
                 .accessibilityHidden(true)
-            Text(verbatim: clip.line)
+            // Kelly (review of A173): a text is called by its first line only.
+            Text(verbatim: clip.kind == .text ? SayText.name(clip.text ?? "") : clip.line)
                 .font(.body)
                 .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
                 .frame(maxWidth: .infinity, alignment: .leading)
