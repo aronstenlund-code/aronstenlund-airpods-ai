@@ -176,6 +176,12 @@ enum SayStart {
         return Front(band: band, bigChoices: !band, addRow: clips > 0)
     }
 
+    /// D289 (Deangelo 2026-12-01, after Kelly's Ke102): the row "Egna kommandon" under Mer is not shown until one's
+    /// own words steer the band (Angela Schrute's A179). Today the commands are heard only in the listening modes, and
+    /// "Säg i AirPods" has no microphone while something plays, so the row would promise what does not happen.
+    /// Set to true when A179 is green on main.
+    static let showsOwnCommands = false
+
     /// What "Mer" hides that is not as it usually is, so nothing changes the sound unseen: the chosen voice, the
     /// style's first word, another speed. Nil when all of it is as usual.
     static func changed(voice: String?, style: String, tempo: String?) -> String? {
@@ -356,4 +362,12 @@ enum SayStartText {
 
     /// The card while a text plays once: nothing counts down.
     static var playsOnce: String { String(localized: "Spelas en gång") }
+
+    // A177 (D287, Kelly Ke103 §11): the wheels of "Välj tid…" and "Välj längd…" (the choices' own words are
+    // `pickTime` and `pickLength`).
+    static var whenStart: String { String(localized: "När ska det börja?") }
+    static var hoursUnit: String { String(localized: "tim") }
+    static var minutesUnit: String { String(localized: "min") }
+    /// The waiting card, under the time it starts.
+    static var keepAirPodsIn: String { String(localized: "Ha dina AirPods i.") }
 }

@@ -29,6 +29,12 @@ jobs:
           deno-version: v2.x
       - name: Replay and compare
         run: python3 scripts/qa/k122_regression.py --deno deno --report k122-regression.md
+      # Oscar 2026-12-01 (A175, D286): the crisis file gives the server's outcome for the 61 shared cases, and the server
+      # still gives the stored outcome (testdata/crisis/oscar-crisis-cases.json); 0 network, 0 model
+      - name: Crisis file = server (shared crisis cases)
+        if: always()
+        working-directory: backend
+        run: deno run --no-lock --allow-read ../scripts/qa/crisis_parity.ts
       - if: always()
         uses: actions/upload-artifact@v4
         with:

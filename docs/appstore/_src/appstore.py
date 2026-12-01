@@ -27,29 +27,28 @@ W, H = 1320, 2868
 # inget om 5 000 välkomstkrediter (D239). Sista bilden Spela in själv (A165, repOwnDeck).
 # Bild 8 aktiveringsordet: scenen listeningActivation (Angela Schrute, A166). Ke95: alla tio i samma körning.
 SHOTS = {
+    # Ke105 (D280/D281/D287): nya Säg i AirPods först. Fler lägen pausade (D276) → ingen bild på aktiveringsordet.
     "en": [
-        ("repSayCredits", "Listen to your notes.", "Type, paste or snap them. Hear them in your earbuds."),
-        ("repSayOnCard", "Again and again.", "From 10 minutes up to an hour."),
-        ("repSayPicked", "How should it sound?", "Describe it, and EarMind picks a voice."),
-        ("repSayVoicesUser", "Pick a voice.", "Listen first. It's free."),
-        ("repSayCompressed", "Make it shorter.", "Compress keeps the content in fewer words."),
-        ("repTextNew", "Snap your textbook.", "Quiz questions with answers, or the whole text read aloud."),
-        ("repPlayAnswer", "Press for the answer.", "Once for the long answer, twice for short, three times to pause."),
-        ("listeningActivation", "Say your words.", "Question you're not prepared for? Say [ … ] so our AI activates."),
+        ("repSayStart", "What do you want to hear?", "Type it, record it or attach a video."),
+        ("repSaySimple", "Type or paste.", "Or tap Write it for me."),
+        ("repSayRecord", "Record it yourself.", "Your own voice, free."),
+        ("repSayVideo", "Attach a video.", "We take out the sound. The video stays on your phone."),
+        ("repSayBand", "Make a playlist.", "Add more and play them in order."),
+        ("repSayOnCard", "In your AirPods.", "Once, or again and again."),
+        ("repSayLater", "In an hour.", "It starts by itself. Keep your AirPods in."),  # bara om Arons prov gått igenom (D281)
+        ("repPlayAnswer", "Study for a quiz.", "Press for the answer."),
         ("repShop", "Start free.", "1,500 credits are included every month."),
-        ("repOwnDeck", "Record it yourself.", "Completely free. The sound stays on your phone."),
     ],
     "sv": [
-        ("repSayCredits", "Lyssna på dina anteckningar.", "Skriv, klistra in eller fota dem. Hör dem i hörlurarna."),
-        ("repSayOnCard", "Om och om igen.", "Från 10 minuter upp till en timme."),
-        ("repSayPicked", "Hur ska det låta?", "Skriv det, så väljer EarMind en röst."),
-        ("repSayVoicesUser", "Välj en röst.", "Lyssna först. Det kostar inget."),
-        ("repSayCompressed", "Gör det kortare.", "Komprimera ger samma innehåll med färre ord."),
-        ("repTextNew", "Fota boken.", "Frågor med svar, eller hela texten uppläst."),
-        ("repPlayAnswer", "Tryck för svaret.", "1 gång för långt svar, 2 för kort, 3 för paus."),
-        ("listeningActivation", "Säg dina ord.", "Fråga du inte är beredd på? Säg [ … ] så aktiveras vår AI."),
+        ("repSayStart", "Vad vill du höra i örat?", "Skriv det, spela in eller bifoga en video."),
+        ("repSaySimple", "Skriv eller klistra in.", "Eller tryck Skriv åt mig."),
+        ("repSayRecord", "Spela in själv.", "Din egen röst, gratis."),
+        ("repSayVideo", "Bifoga en video.", "Vi tar ut ljudet. Videon stannar på din telefon."),
+        ("repSayBand", "Gör ett band.", "Lägg till fler och spela dem i ordning."),
+        ("repSayOnCard", "I dina AirPods.", "En gång, eller om och om igen."),
+        ("repSayLater", "Om en timme.", "Det börjar av sig självt. Ha dina AirPods i."),
+        ("repPlayAnswer", "Plugga inför provet.", "Tryck för svaret."),
         ("repShop", "Börja gratis.", "1\u00a0500 krediter ingår varje månad."),
-        ("repOwnDeck", "Spela in själv.", "Helt gratis. Ljudet stannar på din telefon."),
     ],
 }[LANG]
 

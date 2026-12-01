@@ -77,6 +77,8 @@ Release-bygget är klart (A155, main grön 44694689538). Hela listan står i `re
 5. Ny app i App Store Connect, köpen (id:na står i rapporten), formulären (Kellys texter är klara att klistra in).
 6. Ladda upp och skicka till granskning.
 
+**Uppdaterat 2026-12-01 (A180, D292):** signeringen görs i bygget med en App Store Connect API-nyckel, och inget signeras förrän du har godkänt körningen i GitHub. De exakta klicken för punkt 2–4 (Team ID, appgrupp, två App ID:n, appen i App Store Connect, API-nyckeln, och miljön `testflight` med de fyra hemligheterna) står i `reports/2026-12-01-1930-angela-a180-signering-testflight.md` §3. Värdena skrivs aldrig i chatten eller i repot, bara Team ID.
+
 ## #35 Anthropic-nyckeln går ut 3 december (2026-11-20 16:15)
 Nyckeln som servern använder för AI-svaren skapades 3 november med 30 dagars giltighet (STATUS › Reminders). Går den ut slutar appen svara. Senast 2 december: skapa en ny nyckel i console.anthropic.com (API Keys › Create Key, utan utgångsdatum eller med ett långt) och klistra in den i Supabase › Project Settings › Edge Functions › Secrets som `ANTHROPIC_API_KEY`. Säg till, så öppnar jag sidorna åt dig och Kevin kontrollerar efteråt att svaren fungerar.
 
@@ -119,5 +121,5 @@ App Store kräver en support-URL, och Apple vill att man kan nå oss därifrån.
 **earmind.vercel.app/support** (engelska) och **/sv/support** (svenska). Den har vanliga frågor och svar, men **ingen
 kontaktadress** än. I dag hänvisar den bara till Inställningar › Feedback och förslag i appen.
 **Det som bara du kan göra:** välj en mejladress för support, till exempel en ny adress för EarMind, och skriv den i
-chatten **före inskickningen**. Kelly lägger in den på sidan, på engelska och svenska, och i App Store-texterna. Din
+chatten **före inskickningen**. Kelly lägger in den på sidan, på engelska och svenska, och i App Store-texterna. (Ke105: sidan är förberedd – adressen läggs i `site/support-email.txt` och visas då som "Email us" / "Mejla oss"; utan adress står ingen.) Hela listan över det som ska in i App Store Connect: `docs/appstore/connect-lista.md`. Din
 privata adress står i dag bara i väntelistans text på sajten; säg om den ska bytas där också.
