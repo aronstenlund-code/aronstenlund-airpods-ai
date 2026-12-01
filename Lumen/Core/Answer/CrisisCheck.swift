@@ -58,6 +58,8 @@ struct CrisisFile: Decodable, Sendable {
     struct Crisis: Decodable, Sendable {
         var normalize: Normalize
         var patterns: Patterns
+        /// The second look at a weak hit: one question to a model, answered "ja" or "nej".
+        var check: Rules
         var support: Support
     }
 
@@ -74,8 +76,9 @@ struct CrisisFile: Decodable, Sendable {
     var summarize: Rules
 }
 
-/// The crisis check on the phone. Strong: the support answer at once. Weak: the server asks a model; the phone cannot,
-/// so nothing is written (D285 B: a check that cannot be made is the same as a model that is down).
+/// The crisis check on the phone. Strong: the support answer at once. Weak: a second look by a model, with the
+/// server's own question (`checkMessage`, `isCrisis(reply:)`); when that look cannot be taken nothing is written
+/// (D285 B: a check that cannot be made is the same as a model that is down).
 struct CrisisCheck: Sendable {
     enum Level: String, Sendable {
         case strong
@@ -187,6 +190,55 @@ struct CrisisCheck: Sendable {
     /// As the server after the everyday sentences are taken out: runs of spaces are one, and none at the ends.
     private static func oneSpace(_ text: String) -> String {
         text.split(separator: " ", omittingEmptySubsequences: true).joined(separator: " ")
+    }
+
+    // MARK: The second look at a weak hit
+
+    /// At most this much of a text is shown to the model that takes the second look.
+    static let window = 600
+
+    /// What the second look reads: the whole text when it is short; else the sentences with a hit of their own and
+    /// one on each side, in order (the server's `aroundHit`).
+    func around(_ text: String) -> String {
+        guard text.count > Self.window else { return text }
+        let sentences = Self.sentences(text)
+        let hits = sentences.indices.filter { level(sentences[$0]) != nil }
+        guard let firstHit = hits.first else { return String(text.prefix(Self.window)) }
+        let keep = Set(hits.flatMap { [$0 - 1, $0, $0 + 1] }).filter { sentences.indices.contains($0) }.sorted()
+        var out = ""
+        for index in keep {
+            guard out.count + sentences[index].count + 1 <= Self.window else { break }
+            out = out.isEmpty ? sentences[index] : out + " " + sentences[index]
+        }
+        return out.isEmpty ? String(sentences[firstHit].prefix(Self.window)) : out
+    }
+
+    /// Split after `.`, `!`, `?` or `…` followed by white space.
+    static func sentences(_ text: String) -> [String] {
+        var out: [String] = []
+        var current = ""
+        var ended = false
+        for character in text {
+            if ended, character.isWhitespace {
+                if !current.isEmpty { out.append(current) }
+                current = ""
+                continue
+            }
+            if !character.isWhitespace || !current.isEmpty { current.append(character) }
+            ended = ".!?…".contains(character)
+        }
+        if !current.isEmpty { out.append(current) }
+        return out
+    }
+
+    /// The server's question for the second look, with the text in it.
+    func checkMessage(_ text: String) -> String {
+        file.crisis.check.user.replacingOccurrences(of: "{text}", with: Self.plain(around(text)))
+    }
+
+    /// The verdict: a reply that starts with "nej" is no crisis; any other reply is one.
+    static func isCrisis(reply: String) -> Bool {
+        !reply.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().hasPrefix("nej")
     }
 
     // MARK: What the phone's model is asked

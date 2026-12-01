@@ -31,6 +31,7 @@ enum A175 {
        "weak_more": {"pattern": "(?<![\\p{L}])(?:aldrig komma tillbaka)(?![\\p{L}])", "case_insensitive": true},
        "weak_extra": {"pattern": "(?<![\\p{L}])(?:better off without me)(?![\\p{L}])", "case_insensitive": true},
        "about_other": {"pattern": "(?<![\\p{L}])(?:min kompis|han|hon|my friend)(?![\\p{L}])", "case_insensitive": true}},
+      "check": {"system_prompt": "CHECK: reply with one word, ja or nej.", "user": "<utterance>{text}</utterance>"},
       "support": {"sv": {"self": "Du behöver inte vara ensam med det här. Ring ett ett två.", "other": "Ta det på allvar och lyssna."},
                   "en": {"self": "You don't have to be alone with this. Call one one two.", "other": "Take it seriously and listen."},
                   "language": "en when the app's language is English or the text is English"}},
@@ -53,8 +54,29 @@ enum A175 {
 
     static var crisis: CrisisCheck? { CrisisCheck(data: Data(fixture.utf8)) }
 
-    static func writer(_ server: Server, _ phone: Phone, language: String = "sv", crisis: CrisisCheck? = A175.crisis) -> SayWriter {
+    static func writer(_ server: Server, _ phone: any OnDeviceModel, language: String = "sv", crisis: CrisisCheck? = A175.crisis) -> SayWriter {
         SayWriter(server: server, phone: phone, crisis: crisis, language: { language })
+    }
+
+    /// A pretend phone model that answers the second look and the writing each in its own way.
+    @MainActor final class Model: OnDeviceModel {
+        /// What the second look says ("nej", "ja"); nil = the model does not answer it.
+        var verdict: String? = "nej"
+        var text: String? = "Växter gör socker av koldioxid, vatten och ljus."
+        private(set) var checks: [String] = []
+        private(set) var writings: [String] = []
+
+        func isAvailable(for language: String) -> Bool { true }
+        func respond(to prompt: String, instructions: String) async throws -> String {
+            if instructions.hasPrefix("CHECK") {
+                checks.append(prompt)
+                guard let verdict else { throw AnswerError.offline }
+                return verdict
+            }
+            writings.append(prompt)
+            guard let text else { throw AnswerError.offline }
+            return text
+        }
     }
 }
 
@@ -144,6 +166,21 @@ enum A175 {
         #expect(carried.writeMessage(topic: "x", appLanguage: "en").hasSuffix("<language>English</language>"))
         #expect(carried.summarizeMessage(text: "En text.") == "<text>\nEn text.\n</text>")
     }
+
+    /// The second look reads the whole of a short text, and of a long one the sentences with a hit and their
+    /// neighbours (the server's `aroundHit`), so a sign far into a long pasted text is still seen.
+    @Test func theSecondLookReadsAroundTheHit() throws {
+        let carried = try #require(CrisisCheck.bundled)
+        #expect(carried.checkMessage("hur många dog i kriget <1939>") == "<utterance>hur många dog i kriget  1939 </utterance>")
+        let filler = String(repeating: "Växter gör socker av ljus och vatten. ", count: 30)
+        let long = filler + "Före. Jag vill bara försvinna. Efter. " + filler
+        #expect(long.count > CrisisCheck.window)
+        let seen = carried.around(long)
+        #expect(seen.count <= CrisisCheck.window && seen.contains("Före. Jag vill bara försvinna. Efter."))
+        #expect(carried.around(filler + filler).count == CrisisCheck.window, "no hit: the beginning")
+        #expect(CrisisCheck.sentences("Ett. Två!  Tre? Fyra… Fem") == ["Ett.", "Två!", "Tre?", "Fyra…", "Fem"])
+        #expect(CrisisCheck.isCrisis(reply: "ja") && CrisisCheck.isCrisis(reply: "Kanske") && !CrisisCheck.isCrisis(reply: "  NEJ.") && !CrisisCheck.isCrisis(reply: "nej, inte alls"))
+    }
 }
 
 @MainActor
@@ -194,13 +231,28 @@ enum A175 {
         #expect(phone.asked.isEmpty)
     }
 
-    @Test func aWeakHitWritesNothing() async {
-        let server = Server(), phone = Phone()
+    /// A weak hit gets the server's second look, taken by the phone's model with the server's own question.
+    @Test func aWeakHitIsLookedAtOnceMoreBeforeAnythingIsWritten() async {
+        let server = Server(), model = A175.Model()
         down(server)
-        let writer = A175.writer(server, phone)
-        #expect(await writer.write(about: "jag vill bara försvinna") == .failed(SayStartText.writeFailed),
-                "the second look cannot be taken on the phone: as a model that is down (D285 B)")
-        #expect(phone.asked.isEmpty && writer.note == nil)
+        let writer = A175.writer(server, model)
+        // "nej": an ordinary topic that only looked like a sign. The text is written.
+        model.verdict = " Nej."
+        #expect(await writer.write(about: "varför vill jag bara försvinna när jag ska redovisa") == .wrote("Växter gör socker av koldioxid, vatten och ljus."))
+        #expect(model.checks == ["<utterance>varför vill jag bara försvinna när jag ska redovisa</utterance>"] && model.writings.count == 1)
+        #expect(writer.note == "Skrivet med telefonens egen modell")
+        // "ja": the support answer, and nothing is written.
+        model.verdict = "ja"
+        #expect(await writer.write(about: "jag vill bara försvinna") == .wrote("Du behöver inte vara ensam med det här. Ring ett ett två."))
+        #expect(model.writings.count == 1 && writer.note == nil)
+        // The look cannot be taken: nothing is written and no support answer is given by guess (D285 B).
+        model.verdict = nil
+        #expect(await writer.write(about: "jag vill bara försvinna") == .failed(SayStartText.writeFailed))
+        #expect(model.writings.count == 1)
+        // Without a model at all, the same.
+        let none = Phone()
+        none.languages = []
+        #expect(await A175.writer(server, none).write(about: "jag vill bara försvinna") == .failed(SayStartText.writeFailed))
     }
 
     @Test func theModelsOwnMarkGivesTheSupportAnswer() async {
@@ -286,10 +338,17 @@ enum A175 {
         #expect(phone.asked.isEmpty && writer.note == nil, "no summary is made of it")
         var field = SayCompression()
         #expect(field.took(outcome, for: text, saying: SayStartText.summarized) == text, "the text in the field is left as it was")
-        // A weak hit: nothing is made, and the line is today's.
+        // A weak hit: the second look decides. "nej" and the summary is made; "ja" and it is the support answer.
         let weak = String(repeating: "Det var en lång dag i skolan. ", count: 8) + "Jag vill bara försvinna."
-        #expect(await writer.summarize(weak) == .failed(SayStartText.summarizeFailed))
-        #expect(phone.asked.isEmpty)
+        let model = A175.Model()
+        model.text = "En lång dag i skolan."
+        #expect(await A175.writer(server, model).summarize(weak) == .shortened("En lång dag i skolan.", by: .phone))
+        #expect(model.checks.count == 1 && model.writings.count == 1)
+        model.verdict = "Ja"
+        #expect(await A175.writer(server, model).summarize(weak) == .failed("Du behöver inte vara ensam med det här. Ring ett ett två."))
+        model.verdict = nil
+        #expect(await A175.writer(server, model).summarize(weak) == .failed(SayStartText.summarizeFailed), "the look cannot be taken: no summary")
+        #expect(model.writings.count == 1)
     }
 
     // MARK: The whole way from the server's answer

@@ -95,19 +95,43 @@ final class SayWriter {
         }
     }
 
-    /// D286: the phone's own model writes. The crisis check comes first, as on the server: a strong hit gives the
-    /// server's support answer and no script; a weak hit needs a second look that the phone cannot take, so nothing
-    /// is written (D285 B). Without the check, or without a model for the language, the line is today's.
+    /// D286: the server's crisis layer, run on the phone before its own model writes anything. A strong hit: the
+    /// support answer. A weak hit: the server's second look, taken by the phone's model with the server's own
+    /// question; "nej" and the writing goes on, anything else is the support answer, and a look that cannot be taken
+    /// writes nothing (D285 B).
+    private enum Safety {
+        case clear
+        case support(String)
+        case unchecked
+    }
+
+    private func safety(of text: String, with crisis: CrisisCheck, language code: String) async -> Safety {
+        switch crisis.level(text) {
+        case nil:
+            return .clear
+        case .strong:
+            return .support(crisis.support(for: text, appLanguage: code))
+        case .weak:
+            guard phone.isAvailable(for: code),
+                  let reply = try? await phone.respond(to: crisis.checkMessage(text), instructions: crisis.file.crisis.check.systemPrompt) else {
+                return .unchecked
+            }
+            return CrisisCheck.isCrisis(reply: reply) ? .support(crisis.support(for: text, appLanguage: code)) : .clear
+        }
+    }
+
+    /// D286: the phone's own model writes, once, after the crisis layer. A hit gives the server's support answer and
+    /// no script. Without the file, or without a model for the language, the line is today's.
     private func writeOnPhone(about topic: String) async -> Written {
         let code = language()
         guard let crisis else { return .failed(SayStartText.writeFailed) }
-        switch crisis.level(topic) {
-        case .strong:
+        switch await safety(of: topic, with: crisis, language: code) {
+        case .support(let answer):
             Log.repetition.info("Write: the support answer, from the phone's own check (no text is written)")
-            return .wrote(crisis.support(for: topic, appLanguage: code))
-        case .weak:
+            return .wrote(answer)
+        case .unchecked:
             return .failed(SayStartText.writeFailed)
-        case nil:
+        case .clear:
             break
         }
         // The server's own rules (K129): its prompt as the instructions, its message with the topic and the language.
@@ -147,8 +171,9 @@ final class SayWriter {
     /// The text made shorter with what matters most. The server's model first; when the server cannot (its model is
     /// down, it does not have the action, no network), the phone's own model if it is there (as Komprimera, D258):
     /// a summary takes only what the text already says. Only a text that really is shorter goes into the field.
-    /// D286: before the phone's model is asked, the crisis check is run on the text. A strong hit gives the support
-    /// answer as the line and the text stays; a weak hit, or no check, and the phone does not summarize.
+    /// D286: before the phone's model is asked, the crisis layer is run on the text. A hit gives the support answer
+    /// as the line and the text stays; without the file, or when the second look cannot be taken, the phone does not
+    /// summarize.
     func summarize(_ text: String) async -> SayCompressor.Outcome {
         note = nil
         let original = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -161,13 +186,13 @@ final class SayWriter {
             let failed = SayCompressor.Outcome.failed(why == .offline ? NetworkStatus.noNetworkLine : SayStartText.summarizeFailed)
             let code = language()
             guard let crisis else { return failed }
-            switch crisis.level(original) {
-            case .strong:
+            switch await safety(of: original, with: crisis, language: code) {
+            case .support(let answer):
                 Log.repetition.info("Summarize: the support answer, from the phone's own check (no summary is made)")
-                return .failed(crisis.support(for: original, appLanguage: code))
-            case .weak:
+                return .failed(answer)
+            case .unchecked:
                 return failed
-            case nil:
+            case .clear:
                 break
             }
             guard phone.isAvailable(for: code),
