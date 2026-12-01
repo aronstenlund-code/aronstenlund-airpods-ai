@@ -1730,19 +1730,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "%lld tim %@ min": {
+    "%lld tim %lld min": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "%lld h %@ min"
+            "value": "%lld h %lld min"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld tim %@ min"
+            "value": "%lld tim %lld min"
           }
         }
       },
@@ -6191,19 +6191,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Ditt band · %@ klipp · ca %lld min": {
+    "Ditt band · %lld klipp · ca %lld min": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Your playlist · %@ clips · about %lld min"
+            "value": "Your playlist · %lld clips · about %lld min"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ditt band · %@ klipp · ca %lld min"
+            "value": "Ditt band · %lld klipp · ca %lld min"
           }
         }
       },
@@ -11042,6 +11042,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Ha dina AirPods i.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Keep your AirPods in."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha dina AirPods i."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Hands-free: speak, pause, get a tutor-style answer, continue. Talking while it speaks interrupts it. Tuned on device.": {
       "extractionState": "manual",
       "localizations": {
@@ -13795,19 +13813,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Klipp %@ av %lld": {
+    "Klipp %lld av %lld": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Clip %@ of %lld"
+            "value": "Clip %lld of %lld"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klipp %@ av %lld"
+            "value": "Klipp %lld av %lld"
           }
         }
       },
@@ -18324,6 +18342,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "När orden hörs svarar EarMind på frågan som just ställdes."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "När ska det börja?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "When should it start?"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "När ska det börja?"
           }
         }
       },
@@ -31406,6 +31442,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "min": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "min"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "när en kompis har spelat sin första text": {
       "extractionState": "manual",
       "localizations": {
@@ -31779,6 +31833,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "tills jag stoppar"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "tim": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "h"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tim"
           }
         }
       },
