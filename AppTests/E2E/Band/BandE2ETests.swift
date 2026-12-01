@@ -96,7 +96,7 @@ struct BandE2ETests {
     static let text = "Fotosyntesen gör socker av ljus. Växterna tar in koldioxid genom bladen."
 
     /// A text, a recording and a video's sound; played in order and again; next/previous per clip.
-    @Test func aBandOfThreeClipsRepeatsAndStepsPerClip() async throws {
+    @Test(.timeLimit(.minutes(5))) func aBandOfThreeClipsRepeatsAndStepsPerClip() async throws {
         var out = Outcome(id: "band-three-clips-repeat-next-previous")
         var wrong: [String] = []
         func check(_ ok: Bool, _ what: String) { out.steps.append("\(ok ? "OK " : "FEL") \(what)"); if !ok { wrong.append(what) } }
@@ -153,7 +153,7 @@ struct BandE2ETests {
     }
 
     /// D281: an own recording and a video's sound are played as they are; nothing goes to the server.
-    @Test func aRecordingAndAVideoNeverGoToTheServer() async throws {
+    @Test(.timeLimit(.minutes(5))) func aRecordingAndAVideoNeverGoToTheServer() async throws {
         var out = Outcome(id: "band-recording-video-no-server")
         var wrong: [String] = []
         func check(_ ok: Bool, _ what: String) { out.steps.append("\(ok ? "OK " : "FEL") \(what)"); if !ok { wrong.append(what) } }
@@ -184,7 +184,7 @@ struct BandE2ETests {
     }
 
     /// D281/D283 through the test mode's "om 2 minuter": the wait begins with silence and the band begins by itself.
-    @Test func playLaterInTwoMinutesBeginsByItself() async throws {
+    @Test(.timeLimit(.minutes(6))) func playLaterInTwoMinutesBeginsByItself() async throws {
         var out = Outcome(id: "band-om-2-minuter")
         var wrong: [String] = []
         func check(_ ok: Bool, _ what: String) { out.steps.append("\(ok ? "OK " : "FEL") \(what)"); if !ok { wrong.append(what) } }
@@ -224,7 +224,7 @@ struct BandE2ETests {
 
     /// "Skriv åt mig" and "Sammanfatta" (A173, K126) against the pretend server; the written text then plays as the
     /// band's text clip (its sound: /drill, 503 tts_quota → the phone's own voice, K124).
-    @Test func writeForMeAndSummarizeAgainstAPretendServer() async throws {
+    @Test(.timeLimit(.minutes(5))) func writeForMeAndSummarizeAgainstAPretendServer() async throws {
         var out = Outcome(id: "band-write-for-me-summarize")
         var wrong: [String] = []
         func check(_ ok: Bool, _ what: String) { out.steps.append("\(ok ? "OK " : "FEL") \(what)"); if !ok { wrong.append(what) } }

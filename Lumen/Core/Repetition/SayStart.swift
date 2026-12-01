@@ -159,6 +159,23 @@ enum SayStart {
     /// what is to be played, and what waits, is always on the screen.
     static func showsBand(clips: Int, waits: Bool) -> Bool { clips > 0 || waits }
 
+    /// A178 (Aron's phone 2026-12-01: after a recording he found no way to make another one; the three choices
+    /// were replaced by the band, and "Lägg till fler" was a small line that had to be unfolded first). What stands
+    /// under the question while no choice is open: without clips the three big choices; with clips the band, and
+    /// on it the three choices as buttons, always there. So one more clip is one press away whatever the band
+    /// holds, and when the last clip is removed the big choices are back at once.
+    struct Front: Equatable, Sendable {
+        var band: Bool
+        var bigChoices: Bool
+        /// The three choices as buttons on the band ("Lägg till fler").
+        var addRow: Bool
+    }
+
+    static func front(clips: Int, waits: Bool) -> Front {
+        let band = showsBand(clips: clips, waits: waits)
+        return Front(band: band, bigChoices: !band, addRow: clips > 0)
+    }
+
     /// What "Mer" hides that is not as it usually is, so nothing changes the sound unseen: the chosen voice, the
     /// style's first word, another speed. Nil when all of it is as usual.
     static func changed(voice: String?, style: String, tempo: String?) -> String? {
@@ -207,6 +224,15 @@ enum SayStartText {
     static var videoStays: String { String(localized: "Vi tar bara ljudet. Videon lämnar inte din telefon. Det är gratis.") }
 
     // Lägg till fler (Ke99 §6)
+    /// A178: the three choices as small buttons on the band, one word each.
+    static func short(_ choice: SayChoice) -> String {
+        switch choice {
+        case .write: String(localized: "Skriv")
+        case .record: String(localized: "Spela in")
+        case .video: String(localized: "Video")
+        }
+    }
+    static var clipActions: String { String(localized: "Mer om klippet") }
     static var addMore: String { String(localized: "Lägg till fler") }
     static var addToBand: String { String(localized: "Lägg till") }
     static var moveUp: String { String(localized: "Flytta upp") }
