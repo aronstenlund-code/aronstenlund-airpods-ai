@@ -130,6 +130,9 @@ Läst i Apples dokumentation 2026-11-30 (*verified in docs*).
 
 - **D285 (Deangelo 00:35):** mina tre förval för "Om en timme" är godkända som de är. Ett tryck gör ingenting under väntan, det som beställts med AirPods spelas aldrig i högtalaren (högst 15 min väntan på AirPods), och påminnelsen 30 s efter tiden är kvar som reservväg.
 - **Start-kortet från 27 nov är borttaget ur koden** (D285 punkt 4): `StartListeningCard`, `StartStatus`, bildscenen `startCard`, testerna och de tre texterna.
+- **Tobys testkrok** `-SayServerDelay 22` (bara i testbyggen) låter appen vänta så många sekunder innan den ber servern spara och starta en texts ljud, så att tävlingen mellan Spela som ger upp och telefonens röst kan provas varje gång. Själva felet satt i vyns klocka; Angela Fable har rättat den (`SayWaitClock`).
+- **Ett textklipp heter efter sin första rad** (Kellys granskning), på låsskärmen och i "Klipp"-titlarna.
+- **iOS build 46604033188 grön** på `angela/d285` (75b62b5a) för de här tre ändringarna: enhetsbygge med varningar som fel, hela sviten, Release-arkivet och Release-kontrollen. *Verified in CI.*
 - A173 (vyerna) ligger på main, och main-bygget 46533098328 med A173 och A174 är grönt. Aron provar det bygget.
 
 ### Provlista: "Om en timme" på Arons iPhone
