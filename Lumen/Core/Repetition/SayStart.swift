@@ -181,6 +181,12 @@ enum SayStart {
     /// and the answers and the small rows are lower. (An iPhone mini is 812 points and has the room.)
     static func isLow(screenHeight: Double?) -> Bool { screenHeight.map { $0 < 700 } ?? false }
 
+    /// Kelly (A177/Ke104, 2026-12-01 19:32): with "Tills jag stoppar" and "Välj längd…" the answers take a row more,
+    /// and on a low screen Spela went under the edge again. There "När?" and "Hur länge?" are one row that says what
+    /// is chosen ("Nu · En gång") with "Ändra"; a press unfolds the two rows, and they stay unfolded. On other
+    /// screens the rows stand as they are.
+    static func foldsAnswers(lowScreen: Bool, unfolded: Bool) -> Bool { lowScreen && !unfolded }
+
     /// D289 (Deangelo 2026-12-01, after Kelly's Ke102): the row "Egna kommandon" under Mer is not shown until one's
     /// own words steer the band (Angela Schrute's A179). Today the commands are heard only in the listening modes, and
     /// "Säg i AirPods" has no microphone while something plays, so the row would promise what does not happen.
@@ -373,6 +379,11 @@ enum SayStartText {
     static var whenStart: String { String(localized: "När ska det börja?") }
     static var hoursUnit: String { String(localized: "tim") }
     static var minutesUnit: String { String(localized: "min") }
+    /// The two answers as one row on a low screen: "Nu · En gång", "07:00 · Tills jag stoppar".
+    static func answers(_ when: SayWhen, _ howLong: SayHowLong, now: Date = Date()) -> String {
+        "\(title(when, now: now)) · \(title(howLong))"
+    }
+    static var change: String { String(localized: "Ändra") }
     /// The waiting card, under the time it starts.
     static var keepAirPodsIn: String { String(localized: "Ha dina AirPods i.") }
 }

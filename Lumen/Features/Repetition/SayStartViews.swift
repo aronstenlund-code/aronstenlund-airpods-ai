@@ -193,6 +193,32 @@ struct SaySegments<Option: Hashable>: View {
     }
 }
 
+/// Kelly (A177/Ke104, 2026-12-01 19:32): "När?" and "Hur länge?" as one row on a low screen: what is chosen ("Nu · En
+/// gång") and "Ändra", which unfolds the two rows. So Spela is in sight without scrolling on an iPhone SE.
+struct SayAnswersRow: View {
+    let words: String
+    var onChange: () -> Void
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(verbatim: words)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier("say.answers.words")
+            Button(action: onChange) {
+                Text(verbatim: SayStartText.change).lineLimit(1).fixedSize()
+            }
+            .buttonStyle(SayCapsuleStyle())
+            .accessibilityIdentifier("say.answers.change")
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("say.answers")
+    }
+}
+
 /// A177: the two wheels, for a card that has "När?" and "Hur länge?". (Outside the card's dark colour scheme, so the
 /// sheets look as the system's.)
 struct SayWheels: ViewModifier {

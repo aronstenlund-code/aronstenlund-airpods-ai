@@ -349,6 +349,8 @@ struct SayInAirPodsField: View {
     @State private var when: SayWhen = .now
     /// Ke104 (part 2): a low screen (an iPhone SE). The card is a little tighter there, so Spela is in sight.
     @State private var isLowScreen = false
+    /// A low screen: "När?" and "Hur länge?" are one row until "Ändra" is pressed.
+    @State private var answersUnfolded = false
     /// A177 (D287): the wheels of "Välj tid…" and "Välj längd…".
     @State private var askingTime = false
     @State private var askingLength = false
@@ -403,6 +405,7 @@ struct SayInAirPodsField: View {
         var waitsForSound: Bool
         var more = false
         var canUndo = false
+        var answers = false
     }
 
     private var shape: CardLook {
@@ -410,7 +413,7 @@ struct SayInAirPodsField: View {
               waitNote: waitNote, picked: picked?.voiceID, materialNote: materialNote, hasPlayed: hasPlayed,
               canRetry: canRetry, isStarting: isStarting, isReading: isReadingMaterial, hasVoices: !model.sayVoices.isEmpty,
                  waitsForSound: playing.map { $0.reader.phase == .waitingForAudio && !$0.reader.hasSounded } ?? false,
-                 more: showsMore, canUndo: compression.canUndo)
+                 more: showsMore, canUndo: compression.canUndo, answers: answersUnfolded)
     }
 
     /// A173: a recording and a video are clips, played by the band (A174, `model.band`). Without it (tests and
@@ -1220,8 +1223,14 @@ struct SayInAirPodsField: View {
             addToBandButton(band).transition(SayMotion.appear)
         } else if !isEmpty {
             Group {
-                if model.band != nil { whenRow }
-                howLongRow
+                if SayStart.foldsAnswers(lowScreen: isLowScreen, unfolded: answersUnfolded) {
+                    SayAnswersRow(words: model.band != nil ? SayStartText.answers(when, howLong) : SayStartText.title(howLong)) {
+                        answersUnfolded = true
+                    }
+                } else {
+                    if model.band != nil { whenRow }
+                    howLongRow
+                }
                 mainButton
                 costRow
             }
