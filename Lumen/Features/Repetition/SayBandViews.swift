@@ -241,17 +241,26 @@ struct SayWaitingCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             TimelineView(.periodic(from: .now, by: 15)) { context in
-                Label(session.waitsForHeadphones ? SayBandText.waitsForAirPods : SayBandText.startsIn(later.at.timeIntervalSince(context.date)),
+                // A177 (Ke103): a chosen clock time is said as the clock time ("Startar 07:00"); "Om en timme" counts
+                // the minutes. The Lock Screen's words.
+                Label(session.waitsForHeadphones ? SayBandText.waitsForAirPods
+                      : SayBandText.starts(at: later.at, now: context.date, clock: later.showsClock),
                       systemImage: session.waitsForHeadphones ? "airpods" : "clock")
                     .font(.title3.weight(.semibold))
                     .monospacedDigit()
                     .foregroundStyle(SayText.accent)
                     .accessibilityIdentifier("say.later")
             }
-            Text(verbatim: SayBandText.laterLine)
+            Text(verbatim: SayStartText.keepAirPodsIn)
                 .font(.footnote)
                 .foregroundStyle(SayText.dim)
                 .fixedSize(horizontal: false, vertical: true)
+            if later.untilStopped == true || later.at.timeIntervalSinceNow > 3 * 3_600 { // Ke103: a long wait, or no end
+                Text(verbatim: SayBandText.battery)
+                    .font(.footnote)
+                    .foregroundStyle(SayText.dim)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             Button {
                 band.cancelLater()
             } label: {
@@ -279,6 +288,8 @@ struct SayBandCard: View {
     var onAdd: (SayChoice) -> Void
 
     @State private var when: SayWhen = .now
+    @State private var askingTime = false
+    @State private var askingLength = false
     @State private var isStarting = false
     @State private var cost: Int?
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -312,7 +323,8 @@ struct SayBandCard: View {
             if !waits, !band.clips.isEmpty {
                 question(SayStartText.when) {
                     SaySegments(options: SayWhen.allCases, title: { (option: SayWhen) in SayStartText.title(option) },
-                                selection: $when, identifier: "say.when")
+                                selection: $when, identifier: "say.when", firstRow: 2,
+                                choose: (SayStartText.pickTime, { askingTime = true }))
                 }
                 // D281: in the test mode only, a wait of two minutes, to try on a phone what an hour does.
                 .contextMenu {
@@ -320,17 +332,25 @@ struct SayBandCard: View {
                         Button(SayStartText.inTwoMinutes, systemImage: "clock") { play(after: delay) }
                     }
                 }
-                if when == .inAnHour {
-                    Text(verbatim: SayBandText.laterLine)
+                if let line = SayBandText.laterLine(when, now: Date()) {
+                    Text(verbatim: line)
                         .font(.footnote)
                         .foregroundStyle(SayText.dim)
                         .fixedSize(horizontal: false, vertical: true)
                         .transition(SayMotion.appear)
                 }
                 question(SayStartText.howLong) {
-                    SaySegments(options: SayHowLong.allCases, title: { (option: SayHowLong) in SayStartText.title(option) },
+                    SaySegments(options: SayHowLong.offered, title: { (option: SayHowLong) in SayStartText.title(option) },
                                 selection: Binding(get: { howLong }, set: { storedHowLong = $0.rawValue }),
-                                identifier: "say.howLong")
+                                identifier: "say.howLong", firstRow: 3,
+                                choose: (SayStartText.pickLength, { askingLength = true }))
+                }
+                if SayBandText.saysBattery(when, howLong, now: Date()) {
+                    Text(verbatim: SayBandText.battery)
+                        .font(.footnote)
+                        .foregroundStyle(SayText.dim)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("say.battery")
                 }
                 playButton
                 // One's own sound is free; the texts' cost is said when it is known (no empty row meanwhile).
@@ -348,6 +368,7 @@ struct SayBandCard: View {
         .animation(SayMotion.change(reduceMotion), value: band.clips)
         .animation(SayMotion.change(reduceMotion), value: when)
         .sayDarkCard()
+        .modifier(SayWheels(askingTime: $askingTime, askingLength: $askingLength, when: $when, storedHowLong: $storedHowLong))
         .task(id: band.clips) { cost = await band.cost() }
         .onDisappear { band.stopPreview() }
         .accessibilityElement(children: .contain)
@@ -505,14 +526,17 @@ struct SayBandCard: View {
     private func play(after delay: TimeInterval? = nil) {
         guard !isStarting else { return }
         isStarting = true
-        let minutes = howLong.repeatMinutes
-        let later = when == .inAnHour || delay != nil
+        let (when, howLong) = (self.when, self.howLong)
         Task {
-            if later {
-                await band.playLater(after: delay ?? 3_600, repeatMinutes: minutes) // a no is said in `band.problem`
-                when = .now
+            // A no is said in `band.problem`. (The test mode's two minutes: `delay`.)
+            if let delay {
+                await band.playLater(after: delay, repeatMinutes: howLong.repeatMinutes)
+                self.when = .now
+            } else if when.isLater {
+                _ = await band.playLater(when, howLong) // A177: in an hour or at the chosen time
+                self.when = .now
             } else {
-                await band.play(repeatMinutes: minutes) // a no is said in `band.problem`
+                _ = await band.play(howLong)
             }
             isStarting = false
         }

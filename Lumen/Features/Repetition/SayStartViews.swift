@@ -191,6 +191,29 @@ struct SaySegments<Option: Hashable>: View {
     }
 }
 
+/// A177: the two wheels, for a card that has "När?" and "Hur länge?". (Outside the card's dark colour scheme, so the
+/// sheets look as the system's.)
+struct SayWheels: ViewModifier {
+    @Binding var askingTime: Bool
+    @Binding var askingLength: Bool
+    @Binding var when: SayWhen
+    @Binding var storedHowLong: Int
+
+    func body(content: Content) -> some View {
+        content
+            .sheet(isPresented: $askingTime) {
+                SayTimeSheet(start: when.date(from: Date()) ?? Date()) { hour, minute in
+                    when = SayWhen.time(hour: hour, minute: minute, after: Date())
+                }
+            }
+            .sheet(isPresented: $askingLength) {
+                SayLengthSheet(start: SayHowLong.chosen(stored: storedHowLong).repeatMinutes ?? 30, longest: SayHowLong.longest) { minutes in
+                    storedHowLong = SayHowLong.minutes(minutes).rawValue
+                }
+            }
+    }
+}
+
 /// A177 (D287, Ke103 §11): "Välj tid…". A wheel as in the Clock's alarm; "Klar" gives the hour and the minute. A time
 /// that has already been today is tomorrow's (the one who asked says so in the answer: "I morgon 07:00").
 struct SayTimeSheet: View {
