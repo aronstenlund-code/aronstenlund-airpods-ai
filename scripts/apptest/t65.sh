@@ -76,7 +76,7 @@ kill "$LOGPID" 2>/dev/null; LOGPID=""
 xcrun xcresulttool export attachments --path "$RESULT" --output-path "$OUT/screens" || echo "::warning::attachment export failed"
 echo "::endgroup::"
 # T67 (Arons fynd 09:31, A178): spela in → ta bort → spela in igen, on a just-erased Simulator of its own. Reported,
-# but it does not make T65 red until A178 is on main (T67_REQUIRED=1 then).
+# A178 is on main (2026-12-01 10:53): a red T67 makes T65 red (T67_REQUIRED=0 to only report it).
 echo "::group::T67 Ta bort och spela in igen"
 xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true
 xcrun simctl erase "$UDID"
@@ -97,7 +97,7 @@ kill "$LOGPID" 2>/dev/null; LOGPID=""
 grep -E "error:|failed|passed" "$OUT/logs/t67-test.log" | tail -n 8
 xcrun xcresulttool export attachments --path "$OUT/logs/t67.xcresult" --output-path "$OUT/screens" || true
 echo "::endgroup::"
-if [ "${T67_REQUIRED:-0}" = 1 ] && [ $T67 -ne 0 ] && [ $STATUS -eq 0 ]; then STATUS=$T67; fi
+if [ "${T67_REQUIRED:-1}" = 1 ] && [ $T67 -ne 0 ] && [ $STATUS -eq 0 ]; then STATUS=$T67; fi
 python3 -I "$ROOT/scripts/apptest/screens_index.py" rename "$OUT/screens" || true
 
 {
@@ -107,7 +107,7 @@ python3 -I "$ROOT/scripts/apptest/screens_index.py" rename "$OUT/screens" || tru
   cut -c1-500 "$OUT/t65-log.txt" 2>/dev/null || echo "no log"
   echo '```'
   echo
-  echo "### T67 Ta bort och spela in igen: $([ "$T67" = 0 ] && echo grön || echo röd)$([ "${T67_REQUIRED:-0}" = 1 ] || echo ' (information tills A178 ligger på main)')"
+  echo "### T67 Ta bort och spela in igen: $([ "$T67" = 0 ] && echo grön || echo röd)$([ "${T67_REQUIRED:-1}" = 1 ] || echo ' (bara rapport)')"
   echo '```'
   cut -c1-700 "$OUT/t67-log.txt" 2>/dev/null || echo "no log"
   echo '```'

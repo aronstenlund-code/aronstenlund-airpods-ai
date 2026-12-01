@@ -40,7 +40,7 @@ test -n "$UDID" || { echo "::error::no Simulator"; exit 1; }
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false || true
 
 FINAL=0
-for PASS in vision lats reserv; do
+for PASS in vision lats reserv lopp; do
   echo "::group::T64 $PASS"
   xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true
   xcrun simctl erase "$UDID"
@@ -65,19 +65,19 @@ for PASS in vision lats reserv; do
   sleep 2
   # Toby's finding 2026-12-01 00:40 (46528273680): with a slow server, Spela gave up ("Ljudet kunde inte hämtas.")
   # before the phone's voice took over (K124). Named here so a fix by Angela Schrute shows as the line going away.
-  if [ "$PASS" = reserv ]; then
+  if [ "$PASS" = reserv ] || [ "$PASS" = lopp ]; then
     GAVE="$(grep -m1 "Say: gave up (on the card" "$OUT/logs/app-$PASS.log" 2>/dev/null | cut -c1-23)"
     PHONE="$(grep -m1 "the phone's own voice reads (K124)" "$OUT/logs/app-$PASS.log" 2>/dev/null | cut -c1-23)"
     if [ -n "$GAVE" ] && [ -n "$PHONE" ] && [[ "$GAVE" < "$PHONE" ]]; then
-      echo "FINDING A135/K124: Spela gave up at $GAVE, the phone's voice came at $PHONE (Toby 2026-12-01 00:40)" | tee -a "$OUT/t64-reserv-log.txt"
+      echo "FINDING A135/K124: Spela gave up at $GAVE, the phone's voice came at $PHONE (Toby 2026-12-01 00:40)" | tee -a "$OUT/t64-$PASS-log.txt"
       [ $STATUS -eq 0 ] && STATUS=4
     elif [ -n "$PHONE" ]; then
-      echo "A135/K124: the phone's voice at $PHONE, no give-up before it" | tee -a "$OUT/t64-reserv-log.txt"
+      echo "A135/K124: the phone's voice at $PHONE, no give-up before it" | tee -a "$OUT/t64-$PASS-log.txt"
     fi
   fi
   # K124 in the reserv pass: the phone's own voice must read (the app's log), whatever the card says.
-  if [ "$PASS" = reserv ] && [ $STATUS -eq 0 ] && ! grep -q "the phone's own voice reads (K124)" "$OUT/logs/app-$PASS.log" 2>/dev/null; then
-    echo "reserv: the app's log has no 'the phone's own voice reads (K124)'" | tee -a "$OUT/t64-reserv-log.txt"
+  if { [ "$PASS" = reserv ] || [ "$PASS" = lopp ]; } && [ $STATUS -eq 0 ] && ! grep -q "the phone's own voice reads (K124)" "$OUT/logs/app-$PASS.log" 2>/dev/null; then
+    echo "$PASS: the app's log has no 'the phone's own voice reads (K124)'" | tee -a "$OUT/t64-$PASS-log.txt"
     STATUS=3
   fi
   # vision (Apple's reading of the real page in the Simulator) is reported but never makes the run red: 46205264970
@@ -101,7 +101,7 @@ python3 -I "$ROOT/scripts/apptest/screens_index.py" rename "$OUT/screens" || tru
   echo '```'
   cat "$OUT/logs/status.txt" 2>/dev/null
   echo '```'
-  for PASS in vision lats reserv; do
+  for PASS in vision lats reserv lopp; do
     echo
     echo "### $PASS"
     echo '```'

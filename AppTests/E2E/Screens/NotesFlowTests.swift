@@ -25,6 +25,8 @@ final class NotesFlowTests: XCTestCase {
     /// `reserv`: the pretend page with the test server's `unavailable` mode (x-earmind-test: unavailable, K64): the
     /// voice service is "out of credits" (files fail, /tts 503), so the phone's own voice reads (K124, D267).
     private var pass = "vision"
+    /// `reserv` and `lopp`: the voice service is out, the phone's own voice reads (K124).
+    private var phoneVoicePass: Bool { pass == "reserv" || pass == "lopp" }
 
     /// What the correction adds: a third part of its own. The run's number makes the sound new on the server (D144:
     /// a file's name comes from its text), so the `unavailable` mode has something to refuse.
@@ -43,16 +45,19 @@ final class NotesFlowTests: XCTestCase {
         app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
         if pretend { app.launchArguments += ["-NoteScanMock", "1"] }
-        app.launchEnvironment["LUMEN_TEST_HEADER"] = pass == "reserv" ? "unavailable" : "1"
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = phoneVoicePass ? "unavailable" : "1"
+        // `lopp` (Toby's finding 2026-12-01, Angela Schrute's hook): the server's answer to save/start waits 22 s, so
+        // Spela waits long and the phone's voice takes over late; the card must never give up in between.
+        if pass == "lopp" { app.launchArguments += ["-SayServerDelay", "22"] }
         app.launch()
-        log.append("pass \(pass): \(pretend ? "pretend page (-NoteScanMock 1)" : "Apple's text recognition on t64-page.png")\(pass == "reserv" ? ", server mode unavailable" : "")")
+        log.append("pass \(pass): \(pretend ? "pretend page (-NoteScanMock 1)" : "Apple's text recognition on t64-page.png")\(phoneVoicePass ? ", server mode unavailable" : "")\(pass == "lopp" ? ", -SayServerDelay 22" : "")")
 
         guard section("Första starten till Start", { firstStart() }) else { return }
         guard section("+ › Fota anteckningar › en sida ur bildbiblioteket", { snap() }) else { return }
         guard section("Kolla texten: det telefonen läste", { checkText() }) else { return }
         guard section("Rätta: en rad till i texten", { correct() }) else { return }
         guard section("Klar: texten i fältet, raden före Spela och styckena", { parts() }) else { return }
-        section(pass == "reserv" ? "Utan röstkrediter: telefonens röst läser stycke 2 (K124)" : "Ett tryck på stycke 2 spelar därifrån (Stycke 2 av 3)",
+        section(phoneVoicePass ? "Utan röstkrediter: telefonens röst läser stycke 2 (K124)" : "Ett tryck på stycke 2 spelar därifrån (Stycke 2 av 3)",
                 { playFromPartTwo() })
         section("Stoppa", { stop() })
     }
@@ -277,7 +282,7 @@ final class NotesFlowTests: XCTestCase {
                     break
                 }
             }
-            if pass == "reserv" {
+            if phoneVoicePass {
                 phoneLine = phoneLine ?? phoneVoiceLine()
                 offLine = offLine ?? label(containing: "Uppläsningen är tillfälligt avstängd")
                 if offLine != nil, Date().timeIntervalSince(deadline) > -45 { break }
@@ -290,7 +295,7 @@ final class NotesFlowTests: XCTestCase {
             pause(0.5)
         } while Date() < deadline
         shoot("spelar-stycke-2")
-        if pass == "reserv", place != nil {
+        if phoneVoicePass, place != nil {
             let more = Date().addingTimeInterval(15)
             while phoneLine == nil, Date() < more {
                 phoneLine = phoneVoiceLine()
