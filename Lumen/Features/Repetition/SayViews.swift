@@ -675,7 +675,9 @@ struct SayInAirPodsField: View {
             .padding(.horizontal, 4)
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("say.question")
-        if face == .choices, !bandIsShown {
+        // A178 (the pictures at the largest text, 2026-12-01): there the sentence filled the screen and pushed the
+        // three choices out of sight. The choices say the same, each on its own card, so it is left out then.
+        if face == .choices, !bandIsShown, !typeSize.isAccessibilitySize {
             Text(verbatim: SayStartText.intro)
                 .font(.subheadline)
                 .foregroundStyle(LumenColor.secondaryText)

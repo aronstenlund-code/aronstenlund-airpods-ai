@@ -377,7 +377,7 @@ struct SayBandCard: View {
         return HStack(spacing: 10) {
             Image(systemName: symbol(clip.kind))
                 .foregroundStyle(SayText.accent)
-                .frame(width: 26)
+                .frame(minWidth: 26) // at the largest text the symbol is wider, and it went in over the name
                 .accessibilityHidden(true)
             // Kelly (review of A173): a text is called by its first line only.
             Text(verbatim: clip.kind == .text ? SayText.name(clip.text ?? "") : clip.line)
