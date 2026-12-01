@@ -62,7 +62,7 @@ T = {
                 ("What is EarMind?", "EarMind reads your notes aloud in your AirPods. Type, paste or snap your notes in <b>Say in AirPods</b> and hear them again and again. Or snap your textbook and EarMind creates quiz questions with answers."),
                 ("How do I make my first quiz?", "<ol><li>Tap <b>New quiz</b>.</li><li>Add material: <b>Take photos</b>, <b>Choose photos</b>, <b>Add document</b> (PDF, Word or text) or <b>Type text</b>.</li><li>Tap <b>Create questions</b>. You can leave the app while it works.</li><li>Check <b>Is this right?</b> and tap <b>Looks right</b>, or write a correction.</li><li>Tap <b>Start quiz</b>.</li></ol>"),
                 ("I stopped a quiz. How do I go on?", "Start shows the quiz you played last at the top, with <b>Continue</b>. When you tap <b>End</b>, you see how many questions you heard and can tap <b>Practice those … again</b> for the ones you asked for the answer to. It uses the same audio, so it costs nothing."),
-                ("How does Say in AirPods work?", "Type or paste a text and tap <b>Play for 10 min</b>. It repeats until the time is up, from 10 minutes up to an hour. Write how it should sound under <b>How should it sound?</b>, or pick a voice and preview it for free. Long text? Tap <b>Compress</b> for a shorter one with the same content."),
+                ("How does Say in AirPods work?", "At the top it asks <b>What do you want to hear in your ear?</b> Choose <b>Type or paste</b> (or tap <b>Write it for me</b> or <b>Summarize</b>), <b>Record</b> your own voice, or <b>Attach a video</b>. Then tap <b>Play now</b>. It plays once. You can also choose <b>In an hour</b>, or how long it repeats, and <b>Add more</b> to make a playlist."),
             ]),
             ("airpods", "AirPods", [
                 ("How do I hear the answers?", "While a question plays or right after it: press once for the long answer, twice for the short answer and three times to pause. Press again to continue. The answers are only read when you press."),
@@ -112,7 +112,7 @@ T = {
                 ("Vad är EarMind?", "EarMind läser upp dina anteckningar i dina AirPods. Skriv, klistra in eller fota dina anteckningar i <b>Säg i AirPods</b> och hör dem om och om igen. Eller fota boken, så gör EarMind provfrågor med svar."),
                 ("Hur gör jag mitt första prov?", "<ol><li>Tryck <b>Nytt prov</b>.</li><li>Lägg till material: <b>Fota sidor</b>, <b>Välj bilder</b>, <b>Lägg till dokument</b> (PDF, Word eller text) eller <b>Skriv text</b>.</li><li>Tryck <b>Gör frågor</b>. Du kan lämna appen under tiden.</li><li>Kolla <b>Stämmer det här?</b> och tryck <b>Ser rätt ut</b>, eller skriv en rättelse.</li><li>Tryck <b>Starta prov</b>.</li></ol>"),
                 ("Jag stoppade ett prov. Hur fortsätter jag?", "Start visar provet du spelade senast överst, med <b>Fortsätt</b>. När du trycker <b>Avsluta</b> ser du hur många frågor du hörde och kan trycka <b>Öva de … igen</b> för dem du bad om svaret på. Samma ljud används, så det kostar inget."),
-                ("Hur fungerar Säg i AirPods?", "Skriv eller klistra in en text och tryck <b>Spela i 10 min</b>. Den upprepas tills tiden är slut, från 10 minuter upp till en timme. Skriv hur det ska låta under <b>Hur ska det låta?</b>, eller välj en röst och provlyssna gratis. Lång text? Tryck <b>Komprimera</b>, så blir den kortare med samma innehåll."),
+                ("Hur fungerar Säg i AirPods?", "Överst står <b>Vad vill du höra i örat?</b> Välj <b>Skriv eller klistra in</b> (eller tryck <b>Skriv åt mig</b> eller <b>Sammanfatta</b>), <b>Spela in</b> din egen röst eller <b>Bifoga en video</b>. Tryck sedan <b>Spela nu</b>. Det spelas en gång. Du kan också välja <b>Om en timme</b>, eller hur länge det ska upprepas, och <b>Lägg till fler</b> för ett band."),
             ]),
             ("airpods", "AirPods", [
                 ("Hur hör jag svaren?", "Medan en fråga spelas eller strax efter: tryck en gång för det långa svaret, två gånger för det korta och tre gånger för paus. Tryck igen för att fortsätta. Svaren läses bara upp när du trycker."),
@@ -149,6 +149,11 @@ T = {
         ],
     },
 }
+
+
+EMAIL_FILE = SITE / "support-email.txt"  # Ke105: Aron's support address, one line; empty = no address on the page
+EMAIL = EMAIL_FILE.read_text(encoding="utf-8").strip() if EMAIL_FILE.exists() else ""
+EMAIL_LINE = {"en": 'Email us: <a href="mailto:{e}">{e}</a>', "sv": 'Mejla oss: <a href="mailto:{e}">{e}</a>'}
 
 
 def page(t):
@@ -193,6 +198,7 @@ def page(t):
   <nav class="toc" aria-label="{html.escape(t['h1'])}">{toc}</nav>
   {''.join(secs)}
   <p class="fine">{t['contact']}</p>
+  {('<p class="fine">' + EMAIL_LINE[t['lang']].format(e=html.escape(EMAIL)) + '</p>') if EMAIL else ''}
   <a class="back" href="{t['home']}">{html.escape(t['back'])}</a>
 </main>
 <script>

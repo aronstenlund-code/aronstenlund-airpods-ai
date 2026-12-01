@@ -201,8 +201,11 @@ struct BandE2ETests {
         check(delay == 120, "the test mode offers 'om 2 minuter' (\(delay.map { "\(Int($0))" } ?? "none"))")
 
         let asked = Date()
-        let ok = await band.playLater(after: delay ?? 120, repeatMinutes: nil)
-        check(ok, "Om 2 minuter is accepted (problem '\(band.problem ?? "-")')")
+        // 46615524660: the test stopped at 6 min here. playLater ends by asking iOS for a reminder, and nobody answers
+        // iOS's question in the test process (untested assumption), so it runs on its own and the wait is watched.
+        Task { @MainActor in _ = await band.playLater(after: delay ?? 120, repeatMinutes: nil) }
+        let ok = await waitFor(20) { band.later != nil }
+        check(ok, "Om 2 minuter is accepted (later \(band.later == nil ? "none" : "set"), problem '\(band.problem ?? "-")')")
         let waiting = await waitFor(5) { repetition.session.isWaiting }
         out.notes.append("waiting \(repetition.session.isWaiting), seconds left \(Int(repetition.session.waitSecondsLeft)), later \(band.later.map { "\(Int($0.at.timeIntervalSince(asked))) s" } ?? "none")")
         check(waiting, "the wait begins at once (silence in the player's session)")
