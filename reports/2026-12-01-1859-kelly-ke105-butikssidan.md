@@ -15,3 +15,5 @@
 - `/support` är inte publicerad med den nya texten än. Den kommer med i nästa Vercel-bygge från main; live-kontrollen följer.
 
 0 ElevenLabs. Ingen appkod är ändrad.
+
+**Live** (kelly-site-check 46709649018, 18:00 UTC): `/support` svarar 200 med 13 985 byte och `/sv/support` 200 med 14 035 byte, med nya Säg-texten. Ingen mejladress och 0 platshållare, som det ska vara. Alla sju sidor svarar 200, och ingen rullar i sidled vid 393 px. **Verifierat i Actions.**
