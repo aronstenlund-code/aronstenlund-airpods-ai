@@ -317,9 +317,12 @@ export const NOTES_RULES_V6: VoiceRule[] = [
   // (4): "≈" in Swedish is "är ungefär" ("pH ≈ 1"); "(≈ 10 %)" is "(ungefär 10 %)" / "(about 10 %)"
   { kind: "symbol", lang: "sv", re: /\(\s?≈\s?/gu, to: "(ungefär " },
   { kind: "symbol", lang: "en", re: /\(\s?≈\s?/gu, to: "(about " },
-  // Oscar omtest 00:02 (2): after a verb in the same clause it is only "ungefär" ("har pH ≈ 1", "är ≈ 20")
-  { kind: "symbol", lang: "sv", re: /(?<=(?<![\p{L}])(?:är|har|hade|blir|blev|var|ger|gav|får|fick|väger|vägde|kostar|tar|tog)(?![\p{L}])[^.!?,;≈]{0,25})\s?≈\s?/gu, to: " ungefär " },
+  // Oscar omtest 00:02 (2): after a verb in the same clause it is only "ungefär" ("har pH ≈ 1", "är ≈ 20"); not after
+  // "ger"/"gives", where a new subject follows ("ger A ≈ 12" is "ger A är ungefär tolv")
+  { kind: "symbol", lang: "sv", re: /(?<=(?<![\p{L}])(?:är|har|hade|blir|blev|var|väger|vägde|kostar|kostade)(?![\p{L}])[^.!?,;≈]{0,25})\s?≈\s?/gu, to: " ungefär " },
   { kind: "symbol", lang: "sv", re: /\s?≈\s?/gu, to: " är ungefär " },
+  // Oscar omtest 09:02: the same in English ("is ≈ 10 million" was "is is about")
+  { kind: "symbol", lang: "en", re: /(?<=(?<![\p{L}])(?:is|are|was|were|has|have|had|weighs|weighed|costs|cost|be|been)(?![\p{L}])[^.!?,;≈]{0,25})\s?≈\s?/giu, to: " about " },
   // ASCII arrows are arrows ("ocean -> water vapour" was "is greater than")
   { kind: "symbol", lang: "*", re: /\s?-+>\s?/gu, to: " → " },
   { kind: "symbol", lang: "*", re: /\s?=>\s?/gu, to: " ⇒ " },
