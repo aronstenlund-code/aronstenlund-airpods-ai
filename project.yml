@@ -60,6 +60,13 @@ targets:
         excludes:
           - "Resources/Info.plist"
       - path: Shared
+        excludes:
+          - "*.json"
+      # A175 (D286, K129): the server's crisis layer and its rules for writing, as the app carries them. Kevin's
+      # folder `shared/` and the Swift folder `Shared/` are one folder on a Mac (the file system does not tell upper
+      # case from lower), so the file is left out of the folder's own sources above and named here, for the app only.
+      - path: shared/crisis-v1.json
+        buildPhase: resources
     dependencies:
       - package: LumenScoring
       - package: LumenVAD
@@ -112,6 +119,8 @@ targets:
         excludes:
           - "Info.plist"
       - path: Shared
+        excludes:
+          - "*.json"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.rsolutions.lumen.controls
@@ -128,6 +137,9 @@ targets:
       - path: LumenTests
       # A96/K60: the import cases Kevin's import_text test reads too.
       - path: testdata/import/o58-cases.json
+        buildPhase: resources
+      # A175 (K129): the sentences of Kevin's server test with the file's own verdicts (tools/crisis/cases.mjs).
+      - path: testdata/crisis/k129-sentences.json
         buildPhase: resources
     dependencies:
       - target: Lumen

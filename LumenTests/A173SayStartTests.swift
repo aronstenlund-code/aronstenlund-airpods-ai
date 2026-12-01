@@ -155,7 +155,7 @@ import Testing
         let server = Server(), phone = Phone()
         server.summary = .failure(.modelDown)
         #expect(await writer(server, phone).summarize(A163CompressTests.long) == .shortened("Växter gör socker av koldioxid, vatten och ljus.", by: .phone))
-        #expect(phone.asked.first?.instructions.contains("lägg inte till fakta") == true)
+        #expect(phone.asked.first?.instructions.contains("nothing that is not in the text") == true, "the server's rule, from the file (K129)")
         phone.languages = []
         #expect(await writer(server, phone).summarize(A163CompressTests.long) == .failed(SayStartText.summarizeFailed))
         server.summary = .failure(.offline)

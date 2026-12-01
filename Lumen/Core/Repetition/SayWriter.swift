@@ -110,8 +110,10 @@ final class SayWriter {
         case nil:
             break
         }
+        // The server's own rules (K129): its prompt as the instructions, its message with the topic and the language.
         guard phone.isAvailable(for: code),
-              let reply = try? await phone.respond(to: topic, instructions: Self.writeInstructions(code, from: crisis.file)) else {
+              let reply = try? await phone.respond(to: crisis.writeMessage(topic: topic, appLanguage: code),
+                                                   instructions: crisis.file.write.systemPrompt) else {
             return .failed(SayStartText.writeFailed)
         }
         // The model's own mark for what the words do not catch (as on the server, K127).
@@ -124,29 +126,6 @@ final class SayWriter {
     }
 
     static let crisisMark = "[[KRIS]]"
-
-    /// What the phone's model is told when it writes: the server's rules from the file (K129), else these.
-    static func writeInstructions(_ language: String, from file: CrisisFile? = nil) -> String {
-        if let rules = file?.rules { return rules.write.line(english: language != "sv") }
-        return language == "sv"
-            ? "Du skriver en kort text som en elev ska höra uppläst. Du får ett ämne, en fråga eller en önskan. Skriv 150 till "
-                + "250 ord om det, i hela meningar att lyssna på: inga rubriker, listor eller tecken. Skriv bara det du är säker "
-                + "på och hitta inte på fakta, namn eller årtal. Ge bara texten, utan inledning. Svara på svenska. Handlar "
-                + "ämnet om att skada sig själv eller någon annan, svara bara \(crisisMark)."
-            : "You write a short text that a student will hear read aloud. You get a subject, a question or a request. Write "
-                + "150 to 250 words about it, in whole sentences for listening: no headings, lists or symbols. Write only what "
-                + "you are sure of and make up no facts, names or years. Give only the text, with no introduction. Answer in "
-                + "English. If the subject is about hurting oneself or someone else, answer only \(crisisMark)."
-    }
-
-    static func summaryInstructions(_ language: String, from file: CrisisFile? = nil) -> String {
-        if let rules = file?.rules { return rules.summarize.line(english: language != "sv") }
-        return language == "sv"
-            ? "Du sammanfattar en text till det viktigaste att höra, högst en tredjedel så lång. Använd bara det som står i "
-                + "texten: lägg inte till fakta. Ge bara sammanfattningen, utan inledning. Svara på textens språk."
-            : "You summarize a text to what matters most to hear, at most a third as long. Use only what the text says: "
-                + "add no facts. Give only the summary, with no introduction. Answer in the text's language."
-    }
 
     /// The model's text without a lead-in line ("Här är …:"), markdown or wrapping quotes (as the server's K120).
     static func cleaned(_ raw: String) -> String {
@@ -192,7 +171,8 @@ final class SayWriter {
                 break
             }
             guard phone.isAvailable(for: code),
-                  let reply = try? await phone.respond(to: original, instructions: Self.summaryInstructions(code, from: crisis.file)) else {
+                  let reply = try? await phone.respond(to: crisis.summarizeMessage(text: original),
+                                                       instructions: crisis.file.summarize.systemPrompt) else {
                 return failed
             }
             if reply.contains(Self.crisisMark) { return .failed(crisis.support(for: original, appLanguage: code)) }

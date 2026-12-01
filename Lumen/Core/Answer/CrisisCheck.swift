@@ -1,26 +1,48 @@
 import Foundation
 import NaturalLanguage
 
-/// A175 (D286, Kevin K129): the server's crisis layer as a file the app carries. The words, the order they are tried
-/// in and the support answers are the server's own; a test on each side runs the file's cases, so the two cannot
-/// drift apart. The app only uses it where the server cannot be asked: before the phone's own model writes or
-/// summarizes (`SayWriter`).
+/// A175 (D286, Kevin K129): the server's crisis layer and its rules for writing and summarizing, as the file the app
+/// carries (`shared/crisis-v1.json`, generated from the server's code and never changed by hand). The words, the order
+/// they are tried in and the support answers are the server's own; a test on each side reads the same file, so the
+/// two cannot drift apart. The app only uses it where the server cannot be asked: before the phone's own model
+/// writes or summarizes (`SayWriter`).
 struct CrisisFile: Decodable, Sendable {
     struct Step: Decodable, Sendable {
         var pattern: String
         var replace: String
     }
 
-    struct Lines: Decodable, Sendable {
-        var sv: String
-        var en: String
-
-        func line(english: Bool) -> String { english ? en : sv }
+    struct Pattern: Decodable, Sendable {
+        var pattern: String
+        var caseInsensitive: Bool?
     }
 
-    struct Texts: Decodable, Sendable {
-        var own: Lines
-        var other: Lines
+    struct Normalize: Decodable, Sendable {
+        var lowercaseFirst: Bool?
+        /// In order; every step replaces all its matches.
+        var steps: [Step]
+    }
+
+    struct Patterns: Decodable, Sendable {
+        var strong: Pattern
+        /// Everyday readings taken out before the strong words are looked for.
+        var except: Pattern
+        /// Everyday sentences taken out first.
+        var plain: Pattern
+        /// A first-person word and a word of risk together are a weak hit.
+        var firstPerson: Pattern
+        var risk: Pattern
+        var methodQuestion: Pattern
+        var farewell: Pattern
+        var weakMore: Pattern
+        var weakExtra: Pattern
+        var aboutOther: Pattern
+    }
+
+    /// The support answer to the one who said it, and to someone telling about another.
+    struct Voices: Decodable, Sendable {
+        var own: String
+        var other: String
 
         enum CodingKeys: String, CodingKey {
             case own = "self"
@@ -28,36 +50,28 @@ struct CrisisFile: Decodable, Sendable {
         }
     }
 
-    /// What the phone's own model is told when it writes or summarizes: the server's rules, in short.
-    struct Rules: Decodable, Sendable {
-        var write: Lines
-        var summarize: Lines
+    struct Support: Decodable, Sendable {
+        var sv: Voices
+        var en: Voices
     }
 
-    struct Case: Decodable, Sendable {
-        var text: String
-        /// "strong", "weak" or nil.
-        var level: String?
-        /// "self" or "other", for a hit.
-        var who: String?
+    struct Crisis: Decodable, Sendable {
+        var normalize: Normalize
+        var patterns: Patterns
+        var support: Support
+    }
+
+    /// What the phone's own model is told when it writes or summarizes: the server's own prompt and message.
+    struct Rules: Decodable, Sendable {
+        var systemPrompt: String
+        /// The message, with `{topic}` or `{text}` where the user's words go.
+        var user: String
     }
 
     var version: Int
-    /// After lower-casing, in order: the spoken forms and the punctuation.
-    var normalize: [Step]
-    /// Everyday sentences taken out first.
-    var plain: String?
-    /// Everyday readings taken out before the strong words are looked for.
-    var except: String?
-    var strong: String
-    /// A first-person word and a word of risk together are a weak hit.
-    var first: String?
-    var risk: String?
-    var weak: [String]
-    var aboutOther: String?
-    var texts: Texts
-    var rules: Rules?
-    var cases: [Case]?
+    var crisis: Crisis
+    var write: Rules
+    var summarize: Rules
 }
 
 /// The crisis check on the phone. Strong: the support answer at once. Weak: the server asks a model; the phone cannot,
@@ -74,33 +88,37 @@ struct CrisisCheck: Sendable {
     /// The compiled words. `NSRegularExpression` is immutable and safe to use from any thread.
     private final class Patterns: @unchecked Sendable {
         let steps: [(NSRegularExpression, String)]
-        let plain: NSRegularExpression?
-        let except: NSRegularExpression?
+        let plain: NSRegularExpression
+        let except: NSRegularExpression
         let strong: NSRegularExpression
-        let first: NSRegularExpression?
-        let risk: NSRegularExpression?
+        let first: NSRegularExpression
+        let risk: NSRegularExpression
         let weak: [NSRegularExpression]
-        let aboutOther: NSRegularExpression?
+        let aboutOther: NSRegularExpression
 
         init(_ file: CrisisFile) throws {
-            func make(_ source: String) throws -> NSRegularExpression {
-                try NSRegularExpression(pattern: source, options: [.caseInsensitive])
+            func make(_ one: CrisisFile.Pattern) throws -> NSRegularExpression {
+                try NSRegularExpression(pattern: one.pattern, options: one.caseInsensitive == true ? [.caseInsensitive] : [])
             }
-            steps = try file.normalize.map { (try make($0.pattern), $0.replace) }
-            plain = try file.plain.map(make)
-            except = try file.except.map(make)
-            strong = try make(file.strong)
-            first = try file.first.map(make)
-            risk = try file.risk.map(make)
-            weak = try file.weak.map(make)
-            aboutOther = try file.aboutOther.map(make)
+            // The steps run on text that is already in lower case (the server runs them with no "i" flag).
+            steps = try file.crisis.normalize.steps.map { (try NSRegularExpression(pattern: $0.pattern), $0.replace) }
+            let patterns = file.crisis.patterns
+            plain = try make(patterns.plain)
+            except = try make(patterns.except)
+            strong = try make(patterns.strong)
+            first = try make(patterns.firstPerson)
+            risk = try make(patterns.risk)
+            weak = try [patterns.methodQuestion, patterns.farewell, patterns.weakMore, patterns.weakExtra].map(make)
+            aboutOther = try make(patterns.aboutOther)
         }
     }
 
     /// Nil when the file cannot be read or one of its words is not a pattern this phone understands. Then nothing is
     /// checked, and so nothing is written on the phone.
     init?(data: Data) {
-        guard let file = try? JSONDecoder().decode(CrisisFile.self, from: data), let patterns = try? Patterns(file) else {
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase // the file's keys are the server's: `case_insensitive`
+        guard let file = try? decoder.decode(CrisisFile.self, from: data), let patterns = try? Patterns(file) else {
             return nil
         }
         self.file = file
@@ -120,20 +138,19 @@ struct CrisisCheck: Sendable {
     // MARK: The check
 
     func normalize(_ text: String) -> String {
-        var out = text.lowercased()
+        var out = file.crisis.normalize.lowercaseFirst == false ? text : text.lowercased()
         for (pattern, replace) in patterns.steps { out = Self.replacing(pattern, in: out, with: replace) }
-        return Self.oneSpace(out)
+        return out
     }
 
     /// As the server's `crisisLevel`: the everyday sentences are taken out, then a clear sign is strong, and a sign
     /// that needs a second look is weak.
     func level(_ text: String) -> Level? {
-        var whole = normalize(text)
-        if let plain = patterns.plain { whole = Self.oneSpace(Self.replacing(plain, in: whole, with: " ")) }
+        let whole = Self.oneSpace(Self.replacing(patterns.plain, in: normalize(text), with: " "))
         guard !whole.isEmpty else { return nil }
-        let rest = patterns.except.map { Self.replacing($0, in: whole, with: " ") } ?? whole
+        let rest = Self.replacing(patterns.except, in: whole, with: " ")
         if Self.matches(patterns.strong, rest) { return .strong }
-        if let first = patterns.first, let risk = patterns.risk, Self.matches(first, rest), Self.matches(risk, rest) { return .weak }
+        if Self.matches(patterns.first, rest), Self.matches(patterns.risk, rest) { return .weak }
         if patterns.weak.contains(where: { Self.matches($0, rest) }) { return .weak }
         // A strong word that only an everyday reading explains: a second look decides, never the words alone.
         return Self.matches(patterns.strong, whole) ? .weak : nil
@@ -141,13 +158,13 @@ struct CrisisCheck: Sendable {
 
     /// "min kompis säger att han inte vill leva": about someone else, so the answer is how to help.
     func isAboutOther(_ text: String) -> Bool {
-        patterns.aboutOther.map { Self.matches($0, text) } ?? false
+        Self.matches(patterns.aboutOther, text)
     }
 
     /// The support answer, the server's own words. In English when the app or the text is in English (as the server).
     func support(for text: String, appLanguage: String) -> String {
-        let english = appLanguage.hasPrefix("en") || Self.isEnglish(text)
-        return (isAboutOther(text) ? file.texts.other : file.texts.own).line(english: english)
+        let voices = appLanguage.hasPrefix("en") || Self.isEnglish(text) ? file.crisis.support.en : file.crisis.support.sv
+        return isAboutOther(text) ? voices.other : voices.own
     }
 
     static func isEnglish(_ text: String) -> Bool {
@@ -167,7 +184,26 @@ struct CrisisCheck: Sendable {
         pattern.stringByReplacingMatches(in: text, range: NSRange(text.startIndex..., in: text), withTemplate: template)
     }
 
+    /// As the server after the everyday sentences are taken out: runs of spaces are one, and none at the ends.
     private static func oneSpace(_ text: String) -> String {
-        text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        text.split(separator: " ", omittingEmptySubsequences: true).joined(separator: " ")
+    }
+
+    // MARK: What the phone's model is asked
+
+    /// The server's message for write, with the topic in it. `<` and `>` in the user's words are taken out, so they
+    /// cannot close the tag they stand in.
+    func writeMessage(topic: String, appLanguage: String) -> String {
+        file.write.user
+            .replacingOccurrences(of: "{topic}", with: Self.plain(topic))
+            .replacingOccurrences(of: "{English|Swedish}", with: appLanguage.hasPrefix("en") ? "English" : "Swedish")
+    }
+
+    func summarizeMessage(text: String) -> String {
+        file.summarize.user.replacingOccurrences(of: "{text}", with: Self.plain(text))
+    }
+
+    private static func plain(_ text: String) -> String {
+        text.replacingOccurrences(of: "<", with: " ").replacingOccurrences(of: ">", with: " ")
     }
 }

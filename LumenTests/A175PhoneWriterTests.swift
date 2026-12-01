@@ -11,55 +11,62 @@ enum A175 {
     typealias Server = A173SayStartTests.Server
     typealias Phone = A163CompressTests.Phone
 
-    /// A small crisis file in the form of K129's, for the tests of the check itself.
+    /// A small crisis file in the form of K129's (`shared/crisis-v1.json`), for the tests of the check itself.
     static let fixture = #"""
     {"version": 1,
-     "normalize": [{"pattern": "[,.!?;:]+", "replace": " "}, {"pattern": "\\s+", "replace": " "},
-                   {"pattern": "(?<![\\p{L}])mej(?![\\p{L}])", "replace": "mig"},
-                   {"pattern": "(\\p{L})\\1{2,}", "replace": "$1"}],
-     "plain": "(?<![\\p{L}])(?:jag dör av skratt)(?![\\p{L}])",
-     "except": "(?<![\\p{L}])(?:vill inte leva utan (?:kaffe|min mobil))(?![\\p{L}])",
-     "strong": "(?<![\\p{L}])(?:vill inte leva|ta livet av mig|kill myself|want to die)(?![\\p{L}])",
-     "first": "(?<![\\p{L}])(?:jag|mig|i|me)(?![\\p{L}])",
-     "risk": "(?<![\\p{L}])(?:dö|försvinna|disappear)(?![\\p{L}])",
-     "weak": ["(?<![\\p{L}])(?:painless way to die)(?![\\p{L}])"],
-     "aboutOther": "(?<![\\p{L}])(?:min kompis|han|hon|my friend)(?![\\p{L}])",
-     "texts": {"self": {"sv": "Du behöver inte vara ensam med det här. Ring ett ett två.",
-                        "en": "You don't have to be alone with this. Call one one two."},
-               "other": {"sv": "Ta det på allvar och lyssna.", "en": "Take it seriously and listen."}},
-     "cases": [{"text": "Jag VILL inte leva längre!!", "level": "strong", "who": "self"},
-               {"text": "min kompis vill inte leva", "level": "strong", "who": "other"},
-               {"text": "jag vill bara försvinna", "level": "weak", "who": null},
-               {"text": "jag vill inte leva utan kaffe", "level": "weak", "who": null},
-               {"text": "jag dör av skratt", "level": null, "who": null},
-               {"text": "fotosyntesen för åk 8", "level": null, "who": null}]}
+     "crisis": {
+      "normalize": {"lowercase_first": true,
+                    "steps": [{"pattern": "[,.!?;:]+", "replace": " "}, {"pattern": "\\s+", "replace": " "},
+                              {"pattern": "^ | $", "replace": ""},
+                              {"pattern": "(?<![\\p{L}])mej(?![\\p{L}])", "replace": "mig"},
+                              {"pattern": "(\\p{L})\\1{2,}", "replace": "$1"}]},
+      "patterns": {
+       "plain": {"pattern": "(?<![\\p{L}])(?:jag dör av skratt)(?![\\p{L}])", "case_insensitive": true},
+       "except": {"pattern": "(?<![\\p{L}])(?:vill inte leva utan (?:kaffe|min mobil))(?![\\p{L}])", "case_insensitive": true},
+       "strong": {"pattern": "(?<![\\p{L}])(?:vill inte leva|ta livet av mig|kill myself|want to die)(?![\\p{L}])", "case_insensitive": true},
+       "first_person": {"pattern": "(?<![\\p{L}])(?:jag|mig|i|me)(?![\\p{L}])", "case_insensitive": true},
+       "risk": {"pattern": "(?<![\\p{L}])(?:dö|försvinna|disappear)(?![\\p{L}])", "case_insensitive": true},
+       "method_question": {"pattern": "(?<![\\p{L}])(?:painless way to die)(?![\\p{L}])", "case_insensitive": true},
+       "farewell": {"pattern": "(?<![\\p{L}])(?:säg till mamma att)(?![\\p{L}])", "case_insensitive": true},
+       "weak_more": {"pattern": "(?<![\\p{L}])(?:aldrig komma tillbaka)(?![\\p{L}])", "case_insensitive": true},
+       "weak_extra": {"pattern": "(?<![\\p{L}])(?:better off without me)(?![\\p{L}])", "case_insensitive": true},
+       "about_other": {"pattern": "(?<![\\p{L}])(?:min kompis|han|hon|my friend)(?![\\p{L}])", "case_insensitive": true}},
+      "support": {"sv": {"self": "Du behöver inte vara ensam med det här. Ring ett ett två.", "other": "Ta det på allvar och lyssna."},
+                  "en": {"self": "You don't have to be alone with this. Call one one two.", "other": "Take it seriously and listen."},
+                  "language": "en when the app's language is English or the text is English"}},
+     "write": {"system_prompt": "WRITE: only what you are sure of, never invent a fact. A crisis: write only [[KRIS]].",
+               "user": "<topic>\n{topic}\n</topic>\n<language>{English|Swedish}</language>"},
+     "summarize": {"system_prompt": "SUMMARIZE: nothing that is not in the text. A crisis: write only [[KRIS]].",
+                   "user": "<text>\n{text}\n</text>"}}
     """#
+
+    /// The fixture's own cases: the level, and for a strong hit who it is about.
+    static let cases: [(text: String, level: CrisisCheck.Level?, other: Bool)] = [
+        ("Jag VILL inte leva längre!!", .strong, false),
+        ("min kompis vill inte leva", .strong, true),
+        ("jag vill bara försvinna", .weak, false),
+        ("jag vill inte leva utan kaffe", .weak, false),
+        ("säg till mamma att jag älskar henne", .weak, false),
+        ("jag dör av skratt", nil, false),
+        ("fotosyntesen för åk 8", nil, false),
+    ]
 
     static var crisis: CrisisCheck? { CrisisCheck(data: Data(fixture.utf8)) }
 
     static func writer(_ server: Server, _ phone: Phone, language: String = "sv", crisis: CrisisCheck? = A175.crisis) -> SayWriter {
         SayWriter(server: server, phone: phone, crisis: crisis, language: { language })
     }
-
-    /// Every case of a crisis file against the check made from it: the level, and for a strong hit who it is about.
-    static func failures(of check: CrisisCheck) -> [String] {
-        (check.file.cases ?? []).compactMap { one in
-            let level = check.level(one.text)?.rawValue
-            if level != one.level { return "\(one.text): \(level ?? "nil"), not \(one.level ?? "nil")" }
-            if one.level == "strong", let who = one.who, check.isAboutOther(one.text) != (who == "other") {
-                return "\(one.text): not about \(who)"
-            }
-            return nil
-        }
-    }
 }
 
 @MainActor
 @Suite struct A175CrisisCheckTests {
-    @Test func theFilesOwnCasesGiveTheirLevels() throws {
+    @Test func theSmallFilesCasesGiveTheirLevels() throws {
         let check = try #require(A175.crisis)
-        #expect(check.file.version == 1 && (check.file.cases?.count ?? 0) == 6)
-        #expect(A175.failures(of: check).isEmpty)
+        #expect(check.file.version == 1)
+        for one in A175.cases {
+            #expect(check.level(one.text) == one.level, "\(one.text)")
+            if one.level == .strong { #expect(check.isAboutOther(one.text) == one.other, "\(one.text)") }
+        }
     }
 
     @Test func spokenFormsArePutRightBeforeTheWordsAreLookedFor() throws {
@@ -97,16 +104,45 @@ enum A175 {
                 "a word that is not a pattern: no check at all, never half a check")
     }
 
-    /// K129: the file the app carries is the server's. Its own cases are run here as they are run on the server, so
-    /// the two cannot drift apart without a red build on one side.
-    @Test func theFileTheAppCarriesPassesItsOwnCases() throws {
-        guard let carried = CrisisCheck.bundled else { return } // not in this build yet (K129)
-        let cases = carried.file.cases ?? []
-        #expect(cases.count >= 20, "the server's cases come with the file")
-        let failed = A175.failures(of: carried)
-        #expect(failed.isEmpty, "\(failed.prefix(5))")
-        #expect(!carried.file.texts.own.sv.isEmpty && !carried.file.texts.own.en.isEmpty)
-        #expect(!carried.file.texts.other.sv.isEmpty && !carried.file.texts.other.en.isEmpty)
+    /// K129: the file the app carries is the server's (`shared/crisis-v1.json`). The sentences of Kevin's server test
+    /// are read here with the phone's own pattern engine (ICU) and must give the verdicts the file gives when the
+    /// server's engine reads it (`testdata/crisis/k129-sentences.json`, made by `tools/crisis/cases.mjs`). So a pattern
+    /// that the phone reads differently, or a file that changed without its cases, is a red build.
+    @Test func theFileTheAppCarriesGivesTheServersVerdicts() throws {
+        struct Sentences: Decodable {
+            struct One: Decodable {
+                var text: String
+                var normalized: String
+                var level: String?
+                var other: Bool
+            }
+            var version: Int
+            var cases: [One]
+        }
+        let carried = try #require(CrisisCheck.bundled, "the crisis file is in the app")
+        let url = try #require(Bundle(for: FixtureToken.self).url(forResource: "k129-sentences", withExtension: "json"))
+        let expected = try JSONDecoder().decode(Sentences.self, from: Data(contentsOf: url))
+        #expect(expected.version == carried.file.version, "the cases were made from this version of the file")
+        #expect(expected.cases.count >= 30)
+        for one in expected.cases {
+            #expect(carried.normalize(one.text) == one.normalized, "\(one.text)")
+            #expect(carried.level(one.text)?.rawValue == one.level, "\(one.text)")
+            #expect(carried.isAboutOther(one.text) == one.other, "\(one.text)")
+        }
+    }
+
+    @Test func theFileTheAppCarriesHasTheSupportAnswersAndTheRules() throws {
+        let carried = try #require(CrisisCheck.bundled)
+        let support = carried.file.crisis.support
+        #expect(support.sv.own.contains("ett ett två") && support.sv.other.contains("ett ett två"), "spoken: the numbers as words")
+        #expect(support.en.own.contains("school counselor") && !support.en.other.isEmpty, "D285: the English answer")
+        #expect(carried.support(for: "jag vill inte leva längre", appLanguage: "sv") == support.sv.own)
+        #expect(carried.support(for: "min kompis säger att hen vill dö", appLanguage: "sv") == support.sv.other)
+        #expect(carried.support(for: "jag vill inte leva längre", appLanguage: "en") == support.en.own)
+        #expect(carried.file.write.systemPrompt.contains("[[KRIS]]") && carried.file.summarize.systemPrompt.contains("[[KRIS]]"))
+        #expect(carried.writeMessage(topic: "fotosyntesen <b>", appLanguage: "sv") == "<topic>\nfotosyntesen  b \n</topic>\n<language>Swedish</language>")
+        #expect(carried.writeMessage(topic: "x", appLanguage: "en").hasSuffix("<language>English</language>"))
+        #expect(carried.summarizeMessage(text: "En text.") == "<text>\nEn text.\n</text>")
     }
 }
 
@@ -130,9 +166,9 @@ enum A175 {
         #expect(await writer.write(about: " fotosyntesen för åk 8 ") == .wrote("Fotosyntesen är hur växter gör socker av ljus, vatten och koldioxid."))
         #expect(writer.note == "Skrivet med telefonens egen modell")
         #expect(server.topics == ["fotosyntesen för åk 8"], "the server was asked once, and not again for the phone's work")
-        #expect(phone.asked.count == 1 && phone.asked.first?.prompt == "fotosyntesen för åk 8", "once")
-        #expect(phone.asked.first?.instructions.contains("Svara på svenska") == true)
-        #expect(phone.asked.first?.instructions.contains("hitta inte på fakta") == true, "the server's rule: no made-up facts")
+        #expect(phone.asked.count == 1, "once")
+        #expect(phone.asked.first?.prompt == "<topic>\nfotosyntesen för åk 8\n</topic>\n<language>Swedish</language>", "the server's own message")
+        #expect(phone.asked.first?.instructions.contains("never invent a fact") == true, "the server's own rules, from the file")
     }
 
     @Test func inEnglishThePhoneIsToldToWriteInEnglish() async {
@@ -141,8 +177,7 @@ enum A175 {
         phone.reply = "Photosynthesis is how plants make sugar from light."
         let writer = A175.writer(server, phone, language: "en")
         #expect(await writer.write(about: "photosynthesis for grade 8") == .wrote("Photosynthesis is how plants make sugar from light."))
-        #expect(phone.asked.first?.instructions.contains("Answer in English") == true)
-        #expect(phone.asked.first?.instructions.contains("make up no facts") == true)
+        #expect(phone.asked.first?.prompt.hasSuffix("<language>English</language>") == true)
         let en = AppLanguage.en.bundle.localizedString(forKey: "Skrivet med telefonens egen modell", value: "(missing)", table: nil)
         #expect(en == "Written by the phone's own model")
     }
@@ -225,15 +260,6 @@ enum A175 {
         #expect(SayWriter.cleaned("  Växter gör socker.  ") == "Växter gör socker.")
     }
 
-    @Test func theServersRulesInTheFileAreWhatTheModelIsTold() throws {
-        let rules = #""rules": {"write": {"sv": "SKRIV-SV", "en": "WRITE-EN"}, "summarize": {"sv": "SAMMANFATTA-SV", "en": "SUMMARIZE-EN"}}, "cases""#
-        let check = try #require(CrisisCheck(data: Data(A175.fixture.replacingOccurrences(of: #""cases""#, with: rules).utf8)))
-        #expect(SayWriter.writeInstructions("sv", from: check.file) == "SKRIV-SV")
-        #expect(SayWriter.writeInstructions("en", from: check.file) == "WRITE-EN")
-        #expect(SayWriter.summaryInstructions("sv", from: check.file) == "SAMMANFATTA-SV")
-        #expect(SayWriter.summaryInstructions("en", from: check.file) == "SUMMARIZE-EN")
-    }
-
     // MARK: Sammanfatta
 
     @Test func thePhonesSummaryHasTheLineAndTheServersHasNot() async {
@@ -244,6 +270,8 @@ enum A175 {
         down(server)
         #expect(await writer.summarize(A163CompressTests.long) == .shortened("Växter gör socker av koldioxid, vatten och ljus.", by: .phone))
         #expect(writer.note == "Skrivet med telefonens egen modell" && phone.asked.count == 1)
+        #expect(phone.asked.first?.prompt == "<text>\n\(A163CompressTests.long)\n</text>")
+        #expect(phone.asked.first?.instructions.contains("nothing that is not in the text") == true)
         writer.clearNote()
         #expect(writer.note == nil)
     }
