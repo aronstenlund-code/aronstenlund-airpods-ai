@@ -58,10 +58,11 @@ import Testing
 
         #expect(stage.model.steer(heard: "vidare") == .next)
         #expect(stage.band.playing?.clip == 2 && stage.source.last.url.lastPathComponent == second.file, "the next clip")
-        let before = stage.source.made.count
+        let playing = stage.source.last
+        playing.currentTime = 2 // two seconds into the clip
         #expect(stage.model.steer(heard: "repris") == .again)
-        #expect(stage.band.playing?.clip == 2 && stage.source.made.count == before + 1, "the same clip from its beginning")
-        #expect(stage.source.last.url.lastPathComponent == second.file)
+        #expect(stage.band.playing?.clip == 2 && playing.currentTime < 0.5 && playing.isPlaying, "the same clip from its beginning")
+        #expect(stage.source.last === playing && playing.url.lastPathComponent == second.file, "the file that was open, moved back")
         #expect(stage.model.steer(heard: "fission") == nil && stage.band.playing?.clip == 2, "not a word for the band")
         #expect(stage.model.steer(heard: "tack det räcker") == .stop)
         #expect(stage.session.reader == nil && stage.band.playing == nil && !stage.model.steersByCommand, "Stoppa")
