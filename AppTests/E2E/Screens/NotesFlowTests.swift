@@ -278,7 +278,7 @@ final class NotesFlowTests: XCTestCase {
                 }
             }
             if pass == "reserv" {
-                phoneLine = phoneLine ?? label(containing: "Telefonens röst läser just nu")
+                phoneLine = phoneLine ?? phoneVoiceLine()
                 offLine = offLine ?? label(containing: "Uppläsningen är tillfälligt avstängd")
                 if offLine != nil, Date().timeIntervalSince(deadline) > -45 { break }
             }
@@ -293,7 +293,7 @@ final class NotesFlowTests: XCTestCase {
         if pass == "reserv", place != nil {
             let more = Date().addingTimeInterval(15)
             while phoneLine == nil, Date() < more {
-                phoneLine = label(containing: "Telefonens röst läser just nu")
+                phoneLine = phoneVoiceLine()
                 if phoneLine == nil { pause(0.5) }
             }
             log.append("the phone's voice: \(phoneLine ?? "-"), the A112 line: \(offLine ?? "-")")
@@ -317,6 +317,12 @@ final class NotesFlowTests: XCTestCase {
         if !selected.isEmpty, selected != [2] { ok = miss("the list marks part(s) \(selected), not 2") }
         if selected.isEmpty { note("no part marked as selected while part 2 plays (list hidden while playing?)") }
         return ok
+    }
+
+    /// K124 on the Säg card: "Telefonens röst läser just nu." (A171) or, since Angela Fable's fix of Toby's finding
+    /// (2026-12-01, 46603546985), the playing line "Spelar i AirPods · Telefonens röst · Stycke 2 av 3".
+    private func phoneVoiceLine() -> String? {
+        label(containing: "Telefonens röst läser just nu") ?? playingLine().flatMap { $0.contains("Telefonens röst") ? $0 : nil }
     }
 
     /// The Säg card's line while a text plays: "Spelar i AirPods · Adam · Stycke 2 av 3" (A171), never a part's row.
