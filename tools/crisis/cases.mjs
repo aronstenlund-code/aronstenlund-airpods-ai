@@ -3,7 +3,7 @@
 // must give the same verdicts. Run after the file changes:  node tools/crisis/cases.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const rules = JSON.parse(readFileSync("shared/crisis-v1.json", "utf8"));
+const rules = JSON.parse(readFileSync("backend/supabase/functions/_shared/crisis-v1.json", "utf8"));
 const source = readFileSync("backend/supabase/functions/exam/k129_phone_rules_test.ts", "utf8");
 const block = /const SENTENCES = \[([\s\S]*?)\n\];/.exec(source)[1];
 const sentences = [...block.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => JSON.parse(`"${m[1]}"`));

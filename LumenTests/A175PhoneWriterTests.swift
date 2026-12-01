@@ -11,7 +11,7 @@ enum A175 {
     typealias Server = A173SayStartTests.Server
     typealias Phone = A163CompressTests.Phone
 
-    /// A small crisis file in the form of K129's (`shared/crisis-v1.json`), for the tests of the check itself.
+    /// A small crisis file in the form of K129's (`backend/supabase/functions/_shared/crisis-v1.json`), for the tests of the check itself.
     static let fixture = #"""
     {"version": 1,
      "crisis": {
@@ -126,7 +126,7 @@ enum A175 {
                 "a word that is not a pattern: no check at all, never half a check")
     }
 
-    /// K129: the file the app carries is the server's (`shared/crisis-v1.json`). The sentences of Kevin's server test
+    /// K129: the file the app carries is the server's (`backend/supabase/functions/_shared/crisis-v1.json`). The sentences of Kevin's server test
     /// are read here with the phone's own pattern engine (ICU) and must give the verdicts the file gives when the
     /// server's engine reads it (`testdata/crisis/k129-sentences.json`, made by `tools/crisis/cases.mjs`). So a pattern
     /// that the phone reads differently, or a file that changed without its cases, is a red build.
@@ -201,7 +201,7 @@ enum A175 {
         phone.reply = "Fotosyntesen är hur växter gör socker av ljus, vatten och koldioxid."
         let writer = A175.writer(server, phone)
         #expect(await writer.write(about: " fotosyntesen för åk 8 ") == .wrote("Fotosyntesen är hur växter gör socker av ljus, vatten och koldioxid."))
-        #expect(writer.note == "Skrivet med telefonens egen modell")
+        #expect(writer.note == "Skrivet med telefonens egen modell. Ändra om du vill.")
         #expect(server.topics == ["fotosyntesen för åk 8"], "the server was asked once, and not again for the phone's work")
         #expect(phone.asked.count == 1, "once")
         #expect(phone.asked.first?.prompt == "<topic>\nfotosyntesen för åk 8\n</topic>\n<language>Swedish</language>", "the server's own message")
@@ -215,8 +215,8 @@ enum A175 {
         let writer = A175.writer(server, phone, language: "en")
         #expect(await writer.write(about: "photosynthesis for grade 8") == .wrote("Photosynthesis is how plants make sugar from light."))
         #expect(phone.asked.first?.prompt.hasSuffix("<language>English</language>") == true)
-        let en = AppLanguage.en.bundle.localizedString(forKey: "Skrivet med telefonens egen modell", value: "(missing)", table: nil)
-        #expect(en == "Written by the phone's own model")
+        let en = AppLanguage.en.bundle.localizedString(forKey: "Skrivet med telefonens egen modell. Ändra om du vill.", value: "(missing)", table: nil)
+        #expect(en == "Written by the phone's own model. Change it if you like.")
     }
 
     @Test func aStrongHitGivesTheServersSupportAnswerAndNoScript() async {
@@ -240,7 +240,7 @@ enum A175 {
         model.verdict = " Nej."
         #expect(await writer.write(about: "varför vill jag bara försvinna när jag ska redovisa") == .wrote("Växter gör socker av koldioxid, vatten och ljus."))
         #expect(model.checks == ["<utterance>varför vill jag bara försvinna när jag ska redovisa</utterance>"] && model.writings.count == 1)
-        #expect(writer.note == "Skrivet med telefonens egen modell")
+        #expect(writer.note == "Skrivet med telefonens egen modell. Ändra om du vill.")
         // "ja": the support answer, and nothing is written.
         model.verdict = "ja"
         #expect(await writer.write(about: "jag vill bara försvinna") == .wrote("Du behöver inte vara ensam med det här. Ring ett ett två."))
@@ -276,7 +276,7 @@ enum A175 {
         #expect(await A175.writer(server, phone).write(about: "glosor vecka 12") == .failed(SayStartText.writeFailed))
         phone.reply = "   "
         #expect(await A175.writer(server, phone).write(about: "glosor vecka 12") == .failed(SayStartText.writeFailed), "an empty text is nothing")
-        #expect(SayStartText.writeFailed == "Det gick inte att skriva just nu. Försök igen om en stund.")
+        #expect(SayStartText.writeFailed == "Det gick inte att skriva just nu. Försök igen om en stund, eller skriv själv.")
     }
 
     @Test func withoutTheCrisisFileThePhoneDoesNotWrite() async {
@@ -321,7 +321,7 @@ enum A175 {
         #expect(writer.note == nil && phone.asked.isEmpty)
         down(server)
         #expect(await writer.summarize(A163CompressTests.long) == .shortened("Växter gör socker av koldioxid, vatten och ljus.", by: .phone))
-        #expect(writer.note == "Skrivet med telefonens egen modell" && phone.asked.count == 1)
+        #expect(writer.note == "Sammanfattat med telefonens egen modell. Ändra om du vill." && phone.asked.count == 1)
         #expect(phone.asked.first?.prompt == "<text>\n\(A163CompressTests.long)\n</text>")
         #expect(phone.asked.first?.instructions.contains("nothing that is not in the text") == true)
         writer.clearNote()
@@ -370,7 +370,7 @@ enum A175 {
         let writer = SayWriter(server: client(http), phone: phone, crisis: A175.crisis, language: { "sv" })
         #expect(await writer.write(about: "glosor vecka 12") == .wrote("Glosor vecka 12: hund heter dog, katt heter cat."))
         #expect(http.requests.count == 1, "one question to the server; nothing is sent for the phone's work")
-        #expect(writer.note == "Skrivet med telefonens egen modell")
+        #expect(writer.note == "Skrivet med telefonens egen modell. Ändra om du vill.")
         phone.reply = "Växter gör socker av ljus."
         #expect(await writer.summarize(A163CompressTests.long) == .shortened("Växter gör socker av ljus.", by: .phone))
         #expect(http.requests.count == 2, "one question to the server for the summary too")

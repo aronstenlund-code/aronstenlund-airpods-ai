@@ -60,12 +60,9 @@ targets:
         excludes:
           - "Resources/Info.plist"
       - path: Shared
-        excludes:
-          - "*.json"
-      # A175 (D286, K129): the server's crisis layer and its rules for writing, as the app carries them. Kevin's
-      # folder `shared/` and the Swift folder `Shared/` are one folder on a Mac (the file system does not tell upper
-      # case from lower), so the file is left out of the folder's own sources above and named here, for the app only.
-      - path: shared/crisis-v1.json
+      # A175 (D286, K129): the server's crisis layer and its rules for writing, as the app carries them. The file is
+      # made from the server's code (Kevin) and lives with it; the app only reads it.
+      - path: backend/supabase/functions/_shared/crisis-v1.json
         buildPhase: resources
     dependencies:
       - package: LumenScoring
@@ -119,8 +116,6 @@ targets:
         excludes:
           - "Info.plist"
       - path: Shared
-        excludes:
-          - "*.json"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.rsolutions.lumen.controls

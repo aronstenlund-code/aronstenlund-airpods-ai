@@ -200,7 +200,6 @@
  "Det gick inte att radera kontot, för telefonen har inget nät. Inget är raderat. Försök igen när du är uppkopplad.": "Couldn't delete the account, because the phone has no connection. Nothing is deleted. Try again when you're online.",
  "Det gick inte att sammanfatta just nu. Försök igen om en stund.": "Couldn't summarize it right now. Try again in a moment.",
  "Det gick inte att skapa frågorna. Försök igen.": "Couldn't create the questions. Try again.",
- "Det gick inte att skriva just nu. Försök igen om en stund.": "Couldn't write it right now. Try again in a moment.",
  "Det gick inte att spela in just nu. Försök igen.": "Couldn’t record right now. Try again.",
  "Det gick inte att spela just nu. Försök igen om en stund.": "Can't play right now. Try again in a moment.",
  "Det gick inte att svara just nu. Försök igen.": "Couldn't answer right now. Try again.",
@@ -1751,5 +1750,7 @@
  "”Säg mina svar” är av i Inställningar. EarMind svarar själv tills du sätter på det.": "“Say my answers” is off in Settings. EarMind answers by itself until you turn it on.",
  "−\\(percent) %": "−\\(percent)%",
  "✓ Tillåtet": "✓ Allowed",
- "Skrivet med telefonens egen modell": "Written by the phone's own model"
+ "Det gick inte att skriva just nu. Försök igen om en stund, eller skriv själv.": "Couldn't write it right now. Try again in a moment, or type it yourself.",
+ "Skrivet med telefonens egen modell. Ändra om du vill.": "Written by the phone's own model. Change it if you like.",
+ "Sammanfattat med telefonens egen modell. Ändra om du vill.": "Summarized by the phone's own model. Change it if you like."
 }

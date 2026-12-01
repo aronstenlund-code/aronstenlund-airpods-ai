@@ -35,9 +35,11 @@ final class MockTextWriter: TextWriting {
     static func text(about topic: String) -> String { "\(topic)\n\(topic) – 1.\n\(topic) – 2." }
 }
 
-/// D286 (Kelly Ke102): the words when the phone's own model wrote or summarized.
+/// D286 (Kelly Ke102, `docs/design/sag-enkelt.md` §10): the line under the field when the phone's own model wrote or
+/// summarized. The same place and style as "Skrivet åt dig. Ändra om du vill."; only the words differ.
 enum SayPhoneWriterText {
-    static var byPhone: String { String(localized: "Skrivet med telefonens egen modell") }
+    static var written: String { String(localized: "Skrivet med telefonens egen modell. Ändra om du vill.") }
+    static var summarized: String { String(localized: "Sammanfattat med telefonens egen modell. Ändra om du vill.") }
 }
 
 @MainActor
@@ -59,8 +61,9 @@ final class SayWriter {
     @ObservationIgnored private let crisis: CrisisCheck?
     @ObservationIgnored private let language: @MainActor () -> String
 
-    /// D286: "Skrivet med telefonens egen modell" after a Skriv åt mig or a Sammanfatta that the phone's own model
-    /// made; nil when the server made it, when nothing was made, and when the answer is the support answer.
+    /// D286: the line after a Skriv åt mig or a Sammanfatta that the phone's own model made ("Skrivet med telefonens
+    /// egen modell. Ändra om du vill."); nil when the server made it, when nothing was made, and when the answer is
+    /// the support answer.
     private(set) var note: String?
 
     init(server: any TextWriting, phone: any OnDeviceModel, crisis: CrisisCheck? = CrisisCheck.bundled,
@@ -145,7 +148,7 @@ final class SayWriter {
         let written = Self.cleaned(reply)
         guard !written.isEmpty else { return .failed(SayStartText.writeFailed) }
         Log.repetition.info("Write: the phone's model wrote the text (the server's model is down)")
-        note = SayPhoneWriterText.byPhone
+        note = SayPhoneWriterText.written
         return .wrote(String(written.prefix(SaidText.maxChars)))
     }
 
@@ -203,7 +206,7 @@ final class SayWriter {
             if reply.contains(Self.crisisMark) { return .failed(crisis.support(for: original, appLanguage: code)) }
             Log.repetition.info("Summarize: the phone's model made the summary (the server could not)")
             let outcome = SayCompressor.checked(Self.cleaned(reply), against: original, by: .phone)
-            if case .shortened = outcome { note = SayPhoneWriterText.byPhone }
+            if case .shortened = outcome { note = SayPhoneWriterText.summarized }
             return outcome
         }
     }

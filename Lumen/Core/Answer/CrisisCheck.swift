@@ -2,7 +2,7 @@ import Foundation
 import NaturalLanguage
 
 /// A175 (D286, Kevin K129): the server's crisis layer and its rules for writing and summarizing, as the file the app
-/// carries (`shared/crisis-v1.json`, generated from the server's code and never changed by hand). The words, the order
+/// carries (`backend/supabase/functions/_shared/crisis-v1.json`, generated from the server's code and never changed by hand). The words, the order
 /// they are tried in and the support answers are the server's own; a test on each side reads the same file, so the
 /// two cannot drift apart. The app only uses it where the server cannot be asked: before the phone's own model
 /// writes or summarizes (`SayWriter`).

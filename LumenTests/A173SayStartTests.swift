@@ -129,7 +129,7 @@ import Testing
         let before = server.topics.count
         #expect(await writer(server, phone).write(about: "   ") == .failed(SayStartText.writeFailed))
         #expect(server.topics.count == before)
-        #expect(SayStartText.writeFailed == "Det gick inte att skriva just nu. Försök igen om en stund.")
+        #expect(SayStartText.writeFailed == "Det gick inte att skriva just nu. Försök igen om en stund, eller skriv själv.")
     }
 
     // MARK: Sammanfatta (K126)
