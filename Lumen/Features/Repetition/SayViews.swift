@@ -257,6 +257,37 @@ enum SayText {
     }
 }
 
+/// From when the wait after Spela is counted. Toby (T64, 2026-12-01 00:40) and Angela Schrute: the server answered
+/// Starta after 23 s, the card then waited for the first sound on a clock that had counted from the press, and gave
+/// up 12 s before the phone's own voice (K124) had made its sound. Each thing that is waited for has its own time:
+/// the server's answer from the press, the first sound from when the card began to wait for it, and the phone's
+/// voice from when it took over. While the phone makes the sound nothing is said to take longer than usual.
+struct SayWaitClock: Equatable {
+    private(set) var started: ContinuousClock.Instant
+    private(set) var isOnCard = false
+    private(set) var phoneReads = false
+
+    init(pressed: ContinuousClock.Instant) { started = pressed }
+
+    /// Looked at once a second. `onCard`: the server has answered and the card waits for the first sound.
+    /// `phoneReads`: the voice service is out and the phone's own voice makes the sound.
+    mutating func look(onCard: Bool, phoneReads reads: Bool, now: ContinuousClock.Instant) {
+        if onCard, !isOnCard {
+            isOnCard = true
+            started = now
+        }
+        if reads, !phoneReads {
+            phoneReads = true
+            started = now
+        }
+    }
+
+    func elapsed(at now: ContinuousClock.Instant) -> Duration { now - started }
+
+    /// "Det tar längre tid än vanligt." is not said while the phone makes the sound: it needs its seconds.
+    func says(_ wait: SayText.Wait) -> SayText.Wait { phoneReads && wait == .slow ? .quiet : wait }
+}
+
 /// Ke69 `prov-tom.png` and `prov-text.png`: the field with its controls.
 struct SayInAirPodsField: View {
     let model: RepetitionModel
@@ -1812,7 +1843,7 @@ struct SayInAirPodsField: View {
             // Toby (T36 after K100): the server answers fast now, and the card turns to "Gör ljudet …" before there
             // is any sound. The same clock goes on there until the first sound is heard; a text that plays is left
             // alone, and so is the player with the text on the screen.
-            let started = ContinuousClock.now
+            var clock = SayWaitClock(pressed: ContinuousClock.now)
             let firstPart = SaidText.parts(text).first?.count ?? 0
             var saidSlow = false
             waitNote = nil
@@ -1831,7 +1862,16 @@ struct SayInAirPodsField: View {
                 }
                 let online = NetworkStatus.shared.isOnline
                 let limit = onCard ? SayText.giveUpAfter(waitingForChars: firstPart) : SayText.giveUpAfter
-                switch SayText.wait(after: ContinuousClock.now - started, online: online, giveUpAfter: limit) {
+                // Toby (T64): the first sound is waited for from when the server answered, and the phone's own
+                // voice from when it took over; not from the press.
+                let phoneReads = onCard && (model.session.drill.map(model.isReadByPhone) ?? false)
+                let before = clock
+                clock.look(onCard: onCard, phoneReads: phoneReads, now: ContinuousClock.now)
+                if clock != before {
+                    waitNote = nil
+                    Log.repetition.info("Say: the wait counts from now (on the card \(onCard, privacy: .public), the phone reads \(phoneReads, privacy: .public))")
+                }
+                switch clock.says(SayText.wait(after: clock.elapsed(at: ContinuousClock.now), online: online, giveUpAfter: limit)) {
                 case .quiet:
                     continue
                 case .slow:
