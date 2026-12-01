@@ -176,6 +176,11 @@ enum SayStart {
         return Front(band: band, bigChoices: !band, addRow: clips > 0)
     }
 
+    /// Kelly Ke104 (part 2): on a low screen (an iPhone SE, 667 points) Spela must be in sight without scrolling when
+    /// a choice is open. There the card is a little tighter: the field shows two rows while it is not written in,
+    /// and the answers and the small rows are lower. (An iPhone mini is 812 points and has the room.)
+    static func isLow(screenHeight: Double?) -> Bool { screenHeight.map { $0 < 700 } ?? false }
+
     /// D289 (Deangelo 2026-12-01, after Kelly's Ke102): the row "Egna kommandon" under Mer is not shown until one's
     /// own words steer the band (Angela Schrute's A179). Today the commands are heard only in the listening modes, and
     /// "Säg i AirPods" has no microphone while something plays, so the row would promise what does not happen.

@@ -59,6 +59,13 @@ import Testing
         #expect(SayBandText.battery == "Det drar batteri. Ladda gärna telefonen.")
     }
 
+    /// Kelly Ke104 (part 2): on an iPhone SE the card is tighter, so Spela is in sight without scrolling.
+    @Test func aLowScreenIsAnIPhoneSE() {
+        #expect(SayStart.isLow(screenHeight: 667), "iPhone SE")
+        #expect(!SayStart.isLow(screenHeight: 812), "iPhone mini")
+        #expect(!SayStart.isLow(screenHeight: 874) && !SayStart.isLow(screenHeight: nil))
+    }
+
     /// Kelly Ke105 (2026-12-01): the band's heading stood in Swedish in the English app. The catalog had the numbers
     /// as text ("%@") where the compiler asks for whole numbers ("%lld"), so the English was never found. The same
     /// for "Klipp 2 av 3" and a chosen length.

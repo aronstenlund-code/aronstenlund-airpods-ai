@@ -284,6 +284,8 @@ struct SayBandCard: View {
     let band: SayBandModel
     /// The band waits for its time (the card above says when): then there is nothing to choose or press here.
     var waits = false
+    /// A low screen: the answers are a little lower, so Spela is nearer.
+    var compact = false
     @Binding var storedHowLong: Int
     var onAdd: (SayChoice) -> Void
 
@@ -324,7 +326,7 @@ struct SayBandCard: View {
                 question(SayStartText.when) {
                     SaySegments(options: SayWhen.allCases, title: { (option: SayWhen) in SayStartText.title(option) },
                                 selection: $when, identifier: "say.when", firstRow: 2,
-                                choose: (SayStartText.pickTime, { askingTime = true }))
+                                choose: (SayStartText.pickTime, { askingTime = true }), compact: compact)
                 }
                 // D281: in the test mode only, a wait of two minutes, to try on a phone what an hour does.
                 .contextMenu {
@@ -343,7 +345,7 @@ struct SayBandCard: View {
                     SaySegments(options: SayHowLong.offered, title: { (option: SayHowLong) in SayStartText.title(option) },
                                 selection: Binding(get: { howLong }, set: { storedHowLong = $0.rawValue }),
                                 identifier: "say.howLong", firstRow: 3,
-                                choose: (SayStartText.pickLength, { askingLength = true }))
+                                choose: (SayStartText.pickLength, { askingLength = true }), compact: compact)
                 }
                 if SayBandText.saysBattery(when, howLong, now: Date()) {
                     Text(verbatim: SayBandText.battery)
