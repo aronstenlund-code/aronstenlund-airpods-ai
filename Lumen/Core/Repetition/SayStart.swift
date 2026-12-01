@@ -383,7 +383,10 @@ enum SayStartText {
     static func answers(_ when: SayWhen, _ howLong: SayHowLong, now: Date = Date()) -> String {
         "\(title(when, now: now)) · \(title(howLong))"
     }
-    static var change: String { String(localized: "Ändra") }
+    /// The button that unfolds the two questions. Kelly (2026-12-01): in English it is "Change" ("Edit", which the
+    /// catalog has for "Ändra", sounds like editing the text; here one changes the time and the length). The
+    /// catalog's keys are the Swedish words, and "Ändra" is one key, so the English stands here.
+    static var change: String { AppLanguage.current == .en ? "Change" : String(localized: "Ändra") }
     /// The waiting card, under the time it starts.
     static var keepAirPodsIn: String { String(localized: "Ha dina AirPods i.") }
 }
