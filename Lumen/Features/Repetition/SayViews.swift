@@ -17,6 +17,12 @@ enum SayText {
     static let fieldDark = Color(red: 0x15 / 255, green: 0x18 / 255, blue: 0x1F / 255)
     static let ink = Color(red: 0xE7 / 255, green: 0xE9 / 255, blue: 0xEF / 255)
     static let accent = Color(red: 0x7F / 255, green: 0x9B / 255, blue: 0xFF / 255)
+    /// A178 (Aron 2026-12-01: "man ser inte så tydligt"): solid colours on the dark card in the place of see-through
+    /// ones. A raised surface for what can be pressed, its edge, and the text that is second to the main text
+    /// (9:1 on the card; the see-through text it replaces was 7:1 and looked greyed out).
+    static let raised = Color(red: 0x24 / 255, green: 0x29 / 255, blue: 0x36 / 255)
+    static let edge = Color(red: 0x3A / 255, green: 0x41 / 255, blue: 0x52 / 255)
+    static let dim = Color(red: 0xB8 / 255, green: 0xBD / 255, blue: 0xCA / 255)
     /// A148: the fields' placeholders. 0.45 was 3.8:1 on the card ("Contrast failed" in the audit); 0.6 is 6:1 and
     /// still clearly lighter than a written text.
     static let promptOpacity = 0.6
@@ -335,8 +341,6 @@ struct SayInAirPodsField: View {
     @State private var showsCommands = false
     /// A173 (Ke99 §3, D281): "När?" for the text in the field. Now, until one says otherwise.
     @State private var when: SayWhen = .now
-    /// A173 (Ke99 §6): "Lägg till fler" on the band is unfolded.
-    @State private var addsMore = false
     @AppStorage(RepetitionModel.tempoKey) private var tempo: Double = 1
     // A116 (D204, Ke69 `material.png`): "+" takes photos, pictures, a file or a link. What is read from the material is
     // put in the field, so one sees what will be read aloud.
@@ -415,7 +419,7 @@ struct SayInAirPodsField: View {
     }
     /// The band has clips, or waits for its time: it stands where the three choices stood.
     private var bandIsShown: Bool {
-        model.band.map { SayStart.showsBand(clips: $0.clips.count, waits: waiting != nil) } ?? false
+        model.band.map { SayStart.front(clips: $0.clips.count, waits: waiting != nil).band } ?? false
     }
     private var bandHasClips: Bool { !(model.band?.clips.isEmpty ?? true) }
     private var face: SayStart.Face { SayStart.face(chosen: choice, plays: playing != nil, offered: offered) }
@@ -622,7 +626,7 @@ struct SayInAirPodsField: View {
         if face == .choices {
             if let band = model.band, bandIsShown {
                 // A173 (Ke99 §6): what is to be played, or waits for its time, with "Lägg till fler".
-                SayBandCard(band: band, waits: waiting != nil, storedHowLong: $storedHowLong, addsMore: $addsMore) { choice = $0 }
+                SayBandCard(band: band, waits: waiting != nil, storedHowLong: $storedHowLong) { choice = $0 }
                     .transition(SayMotion.appear)
             } else {
                 choiceCards.transition(SayMotion.appear)
@@ -1167,7 +1171,7 @@ struct SayInAirPodsField: View {
         if !hasPlayed, SayText.saysLockLine { // D215.2: said until Spela has been pressed once, then never
             Text(verbatim: SayText.lockLine)
                 .font(.footnote)
-                .opacity(0.7)
+                .foregroundStyle(SayText.dim)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .fixedSize(horizontal: false, vertical: true)
                 .transition(SayMotion.appear)
@@ -1187,15 +1191,11 @@ struct SayInAirPodsField: View {
         if !isEmpty, let band = model.band, !bandHasClips {
             // A173 (Ke99 §6): "+ Lägg till fler" makes a band: the text is its first clip, and the choices come back.
             Button {
-                putOnBand(band, addsMore: true)
+                putOnBand(band)
             } label: {
-                Label(SayStartText.addMore, systemImage: "plus")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 36)
-                    .contentShape(Rectangle())
+                Label(SayStartText.addMore, systemImage: "plus").frame(maxWidth: .infinity)
             }
-            .buttonStyle(.pressFeedback)
-            .foregroundStyle(SayText.accent)
+            .buttonStyle(SayCapsuleStyle())
             .disabled(isStarting)
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             .accessibilityIdentifier("say.band.add")
@@ -1208,22 +1208,21 @@ struct SayInAirPodsField: View {
 
     /// The text in the field becomes a clip on the band (read by a voice when the band plays), and the field is
     /// empty for the next one.
-    private func putOnBand(_ band: SayBandModel, addsMore unfolds: Bool) {
+    private func putOnBand(_ band: SayBandModel) {
         guard band.addText(text, sound: sound) != nil else { return }
         focused = false
         styleFocused = false
         text = ""
-        addsMore = unfolds
         choice = nil
     }
 
     private func addToBandButton(_ band: SayBandModel) -> some View {
         Button {
-            putOnBand(band, addsMore: false)
+            putOnBand(band)
         } label: {
             Label(SayStartText.addToBand, systemImage: "plus")
                 .font(.headline)
-                .frame(maxWidth: .infinity, minHeight: 28)
+                .frame(maxWidth: .infinity, minHeight: 34)
         }
         .buttonStyle(.borderedProminent)
         .buttonBorderShape(.capsule)
@@ -1239,15 +1238,14 @@ struct SayInAirPodsField: View {
     private var whenRow: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(verbatim: SayStartText.when)
-                .font(.footnote.weight(.semibold))
-                .opacity(0.7)
+                .font(.subheadline.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             SaySegments(options: SayWhen.allCases, title: { (option: SayWhen) in SayStartText.title(option) },
                         selection: $when, identifier: "say.when")
             if when == .inAnHour {
                 Text(verbatim: SayBandText.laterLine)
                     .font(.footnote)
-                    .opacity(0.7)
+                    .foregroundStyle(SayText.dim)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -1318,7 +1316,7 @@ struct SayInAirPodsField: View {
         if let note = compression.note, !isCompressing {
             Text(verbatim: note)
                 .font(.footnote)
-                .opacity(0.7)
+                .foregroundStyle(SayText.dim)
                 .fixedSize(horizontal: false, vertical: true)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         }
@@ -1379,8 +1377,8 @@ struct SayInAirPodsField: View {
                     Text(verbatim: SettingsRow.customCommands.title).lineLimit(1)
                     Image(systemName: "chevron.right").font(.caption2.weight(.semibold)).accessibilityHidden(true)
                 }
-                .font(.footnote.weight(.semibold))
-                .frame(minHeight: 36)
+                .font(.subheadline.weight(.semibold))
+                .frame(minHeight: 44)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.pressFeedback)
@@ -1393,7 +1391,7 @@ struct SayInAirPodsField: View {
             Text(verbatim: NoteText.round(parts: noteParts.count,
                                           seconds: NoteParts.seconds(chars: SaidText.chars(text), tempo: inPace ? 0.85 : tempo)))
                 .font(.footnote)
-                .opacity(0.7)
+                .foregroundStyle(SayText.dim)
                 .monospacedDigit()
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .accessibilityIdentifier("say.round")
@@ -1416,8 +1414,8 @@ struct SayInAirPodsField: View {
                     .rotationEffect(.degrees(showsMore ? 180 : 0))
                     .accessibilityHidden(true)
             }
-            .font(.footnote.weight(.semibold))
-            .frame(maxWidth: .infinity, minHeight: 36)
+            .font(.subheadline.weight(.semibold))
+            .frame(maxWidth: .infinity, minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.pressFeedback)
@@ -1431,8 +1429,7 @@ struct SayInAirPodsField: View {
     private var howLongRow: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(verbatim: SayStartText.howLong)
-                .font(.footnote.weight(.semibold))
-                .opacity(0.7)
+                .font(.subheadline.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             SaySegments(options: SayHowLong.allCases, title: { (option: SayHowLong) in SayStartText.title(option) },
                         selection: Binding(get: { howLong }, set: { storedHowLong = $0.rawValue }),
@@ -1460,7 +1457,7 @@ struct SayInAirPodsField: View {
     /// two stand on a row each.
     @ViewBuilder
     private var styleRow: some View {
-        Rectangle().fill(SayText.ink.opacity(0.14)).frame(height: 0.5).accessibilityHidden(true)
+        Rectangle().fill(SayText.edge).frame(height: 1).accessibilityHidden(true)
         let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 10))
         layout {
             if !model.sayVoices.isEmpty {
@@ -1500,7 +1497,7 @@ struct SayInAirPodsField: View {
         if let picked, model.sayVoiceName(picked.voiceID) != nil {
             Text(verbatim: SayText.pickedLine(reason: picked.reason))
                 .font(.footnote)
-                .opacity(0.7)
+                .foregroundStyle(SayText.dim)
                 .fixedSize(horizontal: false, vertical: true)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         }
@@ -1529,16 +1526,16 @@ struct SayInAirPodsField: View {
                     .font(.footnote.weight(.semibold))
                     .buttonStyle(.pressFeedback)
                     .foregroundStyle(SayText.accent)
-                    .frame(minHeight: 32)
+                    .frame(minHeight: 44)
                     .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             }
         } else if readingAloudOff {
-            Text(verbatim: CloudDrillAudio.unavailableLine).font(.footnote).opacity(0.7).fixedSize(horizontal: false, vertical: true)
+            Text(verbatim: CloudDrillAudio.unavailableLine).font(.footnote).foregroundStyle(SayText.dim).fixedSize(horizontal: false, vertical: true)
         } else if readByPhone {
             // A171 (Ke98 §4, D270): no cost to show: the phone reads, and nothing is counted.
             Text(verbatim: NoteText.phoneVoice)
                 .font(.footnote)
-                .opacity(0.7)
+                .foregroundStyle(SayText.dim)
                 .fixedSize(horizontal: false, vertical: true)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, alignment: .center)
@@ -1570,7 +1567,7 @@ struct SayInAirPodsField: View {
             }
             .font(short ? .footnote.weight(.semibold) : .footnote)
             .monospacedDigit()
-            .opacity(short ? 1 : 0.7)
+            .foregroundStyle(short ? SayText.ink : SayText.dim)
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, alignment: .center)
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
@@ -1578,7 +1575,7 @@ struct SayInAirPodsField: View {
             // A server that still counts questions.
             Text(verbatim: SayText.costLine(counts: counts, left: sameAsMade == nil ? model.quota?.left : nil, readingAloudOff: false))
                 .font(.footnote)
-                .opacity(0.7)
+                .foregroundStyle(SayText.dim)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -1642,7 +1639,7 @@ struct SayInAirPodsField: View {
                     .minimumScaleFactor(0.7)
             }
             .font(.headline)
-            .frame(maxWidth: .infinity, minHeight: 28)
+            .frame(maxWidth: .infinity, minHeight: 34)
         }
         .buttonStyle(.borderedProminent)
         .buttonBorderShape(.capsule)
@@ -1902,10 +1899,7 @@ struct SayInAirPodsField: View {
 private extension View {
     /// A173 (Ke99 §2a): the helpers under the field: toned capsules, a size a finger hits.
     func helpSayControl() -> some View {
-        font(.subheadline.weight(.semibold))
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
-            .tint(SayText.accent)
+        buttonStyle(SayCapsuleStyle()) // A178: solid, with an edge, a finger high
             .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 

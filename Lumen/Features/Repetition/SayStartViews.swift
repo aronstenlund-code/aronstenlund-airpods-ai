@@ -13,10 +13,12 @@ struct SayChoiceCard: View {
 
     var body: some View {
         HStack(spacing: 14) {
+            // A178: the symbol in a filled square, so each choice is seen to be a big button.
             Image(systemName: choice.symbol)
-                .font(.title2)
-                .foregroundStyle(Color.accentColor)
-                .frame(width: 40)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(Color(.systemBackground)) // white on the blue in light mode, black on the light blue in dark
+                .frame(width: 48, height: 48)
+                .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: SayStartText.title(choice))
@@ -32,15 +34,35 @@ struct SayChoiceCard: View {
             Spacer(minLength: 4)
             if !typeSize.isAccessibilitySize {
                 Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Color(.tertiaryLabel))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color(.secondaryLabel))
                     .accessibilityHidden(true)
             }
         }
         .padding(16)
-        .frame(maxWidth: .infinity, minHeight: 76, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: 80, alignment: .leading)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+}
+
+/// A178 (Aron 2026-12-01: "lite flummigt, man ser inte så tydligt"): a secondary button on the dark card. A solid
+/// raised capsule with an edge and full-strength text, a finger high. No see-through tint on the card.
+struct SayCapsuleStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(isEnabled ? SayText.ink : SayText.dim)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 44)
+            .background(SayText.raised, in: Capsule())
+            .overlay { Capsule().strokeBorder(SayText.edge, lineWidth: 1) }
+            .contentShape(Capsule())
+            .opacity(configuration.isPressed ? 0.7 : 1)
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
     }
 }
 
@@ -74,9 +96,14 @@ struct SaySegments<Option: Hashable>: View {
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
                     .padding(.horizontal, 10)
-                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .frame(maxWidth: .infinity, minHeight: 48)
                     .foregroundStyle(chosen ? Color.black : SayText.ink)
-                    .background(chosen ? SayText.accent : SayText.ink.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    // A178: solid surfaces with an edge, so each answer is seen to be a button (not a see-through
+                    // shade on the card).
+                    .background(chosen ? SayText.accent : SayText.raised, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .overlay {
+                        if !chosen { RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(SayText.edge, lineWidth: 1) }
+                    }
                     .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
             .buttonStyle(.pressFeedback)
@@ -148,7 +175,7 @@ struct WriteForMeSheet: View {
                             Text(verbatim: isWriting ? SayStartText.writing : SayStartText.write)
                         }
                         .font(.headline)
-                        .frame(maxWidth: .infinity, minHeight: 28)
+                        .frame(maxWidth: .infinity, minHeight: 34)
                     }
                     .buttonStyle(.borderedProminent)
                     .buttonBorderShape(.capsule)

@@ -285,6 +285,19 @@ struct NewDrillView: View {
                 }
             }
 
+            // A178 (Aron 2026-12-01: "Trycker jag New quiz så kommer det bara Create questions eller Read aloud, men
+            // inte ett val som gör att jag bara kan spela in"): the free way with one's own voice (D263) is a choice
+            // here too, beside the two. It closes Nytt prov and opens a new deck of one's own, as the row on Start.
+            if !isFirstStart, model.ownDecks != nil {
+                Section {
+                    OwnDeckEntryRow {
+                        model.ownOffer.opensDecks = true
+                        dismiss()
+                    }
+                    .accessibilityIdentifier("newDrill.ownDecks")
+                }
+            }
+
             Section {
                 // A94: in the first start Fota sidor is the only row in the accent colour, and bold.
                 let strong: Bool? = isFirstStart ? true : nil

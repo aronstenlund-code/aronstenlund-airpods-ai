@@ -111,7 +111,7 @@ struct SayRecordCard: View {
                 Text(verbatim: SayStartText.microphoneOnly)
             }
             .font(.footnote)
-            .opacity(0.7)
+            .foregroundStyle(SayText.dim)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity)
@@ -167,7 +167,7 @@ struct SayVideoCard: View {
             }
             Text(verbatim: SayStartText.videoStays)
                 .font(.footnote)
-                .opacity(0.7)
+                .foregroundStyle(SayText.dim)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
@@ -200,8 +200,8 @@ struct SayVideoCard: View {
             .accessibilityIdentifier("say.video.choose")
         Button { isImporting = true } label: {
             Text(verbatim: SayStartText.fromFiles)
-                .font(.footnote)
-                .frame(minHeight: 36)
+                .font(.subheadline)
+                .frame(minHeight: 44)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.pressFeedback)
@@ -250,16 +250,14 @@ struct SayWaitingCard: View {
             }
             Text(verbatim: SayBandText.laterLine)
                 .font(.footnote)
-                .opacity(0.7)
+                .foregroundStyle(SayText.dim)
                 .fixedSize(horizontal: false, vertical: true)
             Button {
                 band.cancelLater()
             } label: {
-                Text(verbatim: SayStartText.cancelLater).lineLimit(1).frame(minHeight: 28)
+                Text(verbatim: SayStartText.cancelLater).lineLimit(1)
             }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
-            .tint(SayText.accent)
+            .buttonStyle(SayCapsuleStyle())
             .accessibilityIdentifier("say.later.cancel")
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
@@ -278,8 +276,6 @@ struct SayBandCard: View {
     /// The band waits for its time (the card above says when): then there is nothing to choose or press here.
     var waits = false
     @Binding var storedHowLong: Int
-    /// "Lägg till fler" is unfolded (the parent unfolds it after a first clip was put on the band from the field).
-    @Binding var addsMore: Bool
     var onAdd: (SayChoice) -> Void
 
     @State private var when: SayWhen = .now
@@ -296,18 +292,17 @@ struct SayBandCard: View {
         VStack(alignment: .leading, spacing: 12) {
             if band.clips.count > 1 {
                 Text(verbatim: SayBandText.summary(clips: band.clips.count, seconds: band.seconds))
-                    .font(.footnote.weight(.semibold))
-                    .opacity(0.7)
+                    .font(.subheadline.weight(.semibold))
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("say.band.summary")
             }
             VStack(spacing: 0) {
                 ForEach(Array(band.clips.enumerated()), id: \.element.id) { index, clip in
-                    if index > 0 { Rectangle().fill(SayText.ink.opacity(0.14)).frame(height: 0.5).accessibilityHidden(true) }
+                    if index > 0 { Rectangle().fill(SayText.edge).frame(height: 0.5).accessibilityHidden(true) }
                     row(clip, at: index)
                 }
             }
-            addMore
+            if !band.clips.isEmpty { addMore }
             if let problem = band.problem {
                 Text(verbatim: problem)
                     .font(.footnote.weight(.semibold))
@@ -328,7 +323,7 @@ struct SayBandCard: View {
                 if when == .inAnHour {
                     Text(verbatim: SayBandText.laterLine)
                         .font(.footnote)
-                        .opacity(0.7)
+                        .foregroundStyle(SayText.dim)
                         .fixedSize(horizontal: false, vertical: true)
                         .transition(SayMotion.appear)
                 }
@@ -342,7 +337,7 @@ struct SayBandCard: View {
                 if let line = hasText ? cost.map({ SayStartText.cost($0) }) : SayStartText.free {
                     Text(verbatim: line)
                         .font(.footnote)
-                        .opacity(0.7)
+                        .foregroundStyle(SayText.dim)
                         .monospacedDigit()
                         .frame(maxWidth: .infinity, alignment: .center)
                         .accessibilityIdentifier("say.band.cost")
@@ -352,7 +347,6 @@ struct SayBandCard: View {
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .animation(SayMotion.change(reduceMotion), value: band.clips)
         .animation(SayMotion.change(reduceMotion), value: when)
-        .animation(SayMotion.change(reduceMotion), value: addsMore)
         .sayDarkCard()
         .task(id: band.clips) { cost = await band.cost() }
         .onDisappear { band.stopPreview() }
@@ -363,8 +357,7 @@ struct SayBandCard: View {
     private func question(_ title: String, @ViewBuilder answers: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(verbatim: title)
-                .font(.footnote.weight(.semibold))
-                .opacity(0.7)
+                .font(.subheadline.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             answers()
         }
@@ -394,7 +387,7 @@ struct SayBandCard: View {
             if clip.kind == .text {
                 Text(verbatim: NoteText.about(clip.seconds))
                     .font(.footnote)
-                    .opacity(0.7)
+                    .foregroundStyle(SayText.dim)
                     .monospacedDigit()
                     .fixedSize()
             } else {
@@ -412,63 +405,75 @@ struct SayBandCard: View {
                 .accessibilityLabel(listens ? SayStartText.stopListening : SayStartText.listen)
                 .accessibilityIdentifier("say.band.listen")
             }
+            Menu {
+                actions(clip, at: index)
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.body.weight(.semibold))
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .foregroundStyle(SayText.ink)
+            .accessibilityLabel(SayStartText.clipActions)
+            .accessibilityIdentifier("say.band.clip.more")
         }
-        .frame(minHeight: 44)
+        .frame(minHeight: 48)
         .contentShape(Rectangle())
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("say.band.clip")
-        .contextMenu {
-            if clip.kind == .recording {
-                Button(SayStartText.recordAgain, systemImage: "mic") {
-                    band.remove(clip.id)
-                    onAdd(.record)
-                }
-            }
-            if index > 0 { Button(SayStartText.moveUp, systemImage: "arrow.up") { band.move(clip.id, by: -1) } }
-            if index < band.clips.count - 1 { Button(SayStartText.moveDown, systemImage: "arrow.down") { band.move(clip.id, by: 1) } }
-            Button(SayStartText.remove, systemImage: "trash", role: .destructive) { band.remove(clip.id) }
-        }
+        .contextMenu { actions(clip, at: index) }
     }
 
-    /// Ke99 §6: "+ Lägg till fler" shows the same three choices in a smaller size.
+    /// What can be done with a clip. A178: the same choices in the row's own "…" (seen, and a finger wide) and in a
+    /// long press.
+    @ViewBuilder
+    private func actions(_ clip: SayClip, at index: Int) -> some View {
+        if clip.kind == .recording {
+            Button(SayStartText.recordAgain, systemImage: "mic") {
+                band.remove(clip.id)
+                onAdd(.record)
+            }
+        }
+        if index > 0 { Button(SayStartText.moveUp, systemImage: "arrow.up") { band.move(clip.id, by: -1) } }
+        if index < band.clips.count - 1 { Button(SayStartText.moveDown, systemImage: "arrow.down") { band.move(clip.id, by: 1) } }
+        Button(SayStartText.remove, systemImage: "trash", role: .destructive) { band.remove(clip.id) }
+    }
+
+    /// A178 (Aron 2026-12-01; Ke99 §6): one more clip is always one press away. The three choices stand on the band
+    /// as three buttons side by side, under "Lägg till fler"; nothing has to be unfolded first.
     @ViewBuilder
     private var addMore: some View {
-        Button {
-            addsMore.toggle()
-        } label: {
-            Label(SayStartText.addMore, systemImage: "plus")
+        VStack(alignment: .leading, spacing: 8) {
+            Text(verbatim: SayStartText.addMore)
                 .font(.subheadline.weight(.semibold))
-                .frame(minHeight: 36)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.pressFeedback)
-        .foregroundStyle(SayText.accent)
-        .accessibilityIdentifier("say.band.add")
-        if addsMore {
+                .accessibilityAddTraits(.isHeader)
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 6) { kinds }
-                VStack(spacing: 6) { kinds }
+                HStack(spacing: 8) { kinds }
+                VStack(spacing: 8) { kinds }
             }
-            .transition(SayMotion.appear)
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("say.band.add")
     }
 
     private var kinds: some View {
         ForEach(SayChoice.allCases, id: \.self) { kind in
             Button {
-                addsMore = false
                 onAdd(kind)
             } label: {
-                Label(SayStartText.title(kind), systemImage: kind.symbol)
-                    .font(.footnote.weight(.semibold))
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
-                    .padding(.horizontal, 10)
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .background(SayText.ink.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                HStack(spacing: 6) {
+                    Image(systemName: kind.symbol).foregroundStyle(SayText.accent).accessibilityHidden(true)
+                    Text(verbatim: SayStartText.short(kind)).lineLimit(1).fixedSize(horizontal: true, vertical: false)
+                }
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 8)
+                .frame(maxWidth: .infinity, minHeight: 48)
+                .background(SayText.raised, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay { RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(SayText.edge, lineWidth: 1) }
+                .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
             .buttonStyle(.pressFeedback)
+            .accessibilityLabel(SayStartText.title(kind))
             .accessibilityIdentifier("say.band.add.\(kind.rawValue)")
         }
     }
@@ -486,7 +491,7 @@ struct SayBandCard: View {
                     .minimumScaleFactor(0.7)
             }
             .font(.headline)
-            .frame(maxWidth: .infinity, minHeight: 28)
+            .frame(maxWidth: .infinity, minHeight: 34)
         }
         .buttonStyle(.borderedProminent)
         .buttonBorderShape(.capsule)
