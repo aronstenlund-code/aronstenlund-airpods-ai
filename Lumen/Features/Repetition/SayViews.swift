@@ -1335,7 +1335,13 @@ struct SayInAirPodsField: View {
                     styleFocused = false
                     askingTopic = true
                 } label: {
-                    Label(SayStartText.writeForMe, systemImage: "sparkles").lineLimit(1).fixedSize()
+                    // (Not a `Label`: with its ideal size asked for it gave only the symbol, and the button stood
+                    // without its words. Seen in the pictures of an iPhone SE, 2026-12-01.)
+                    HStack(spacing: 6) {
+                        Image(systemName: "sparkles").accessibilityHidden(true)
+                        Text(verbatim: SayStartText.writeForMe).lineLimit(1)
+                    }
+                    .fixedSize()
                 }
                 .helpSayControl()
                 .disabled(isCompressing || isStarting || isReadingMaterial)
