@@ -1,0 +1,21 @@
+run: 46721086791
+commit: a75bdb17f4713610acf206853343497680279e18
+device: iPhone 17 Pro Max
+en-repPlayAnswer.png: 1320 2868 
+en-repSayBand.png: 1320 2868 
+en-repSayLater.png: 1320 2868 
+en-repSayOnCard.png: 1320 2868 
+en-repSayRecord.png: 1320 2868 
+en-repSaySimple.png: 1320 2868 
+en-repSayStart.png: 1320 2868 
+en-repSayVideo.png: 1320 2868 
+en-repShop.png: 1320 2868 
+repPlayAnswer.png: 1320 2868 
+repSayBand.png: 1320 2868 
+repSayLater.png: 1320 2868 
+repSayOnCard.png: 1320 2868 
+repSayRecord.png: 1320 2868 
+repSaySimple.png: 1320 2868 
+repSayStart.png: 1320 2868 
+repSayVideo.png: 1320 2868 
+repShop.png: 1320 2868 
