@@ -32,10 +32,10 @@ När det inte går säger Siri varför:
 |---|---|
 | Inget spelas (nästa, igen, stoppa) | "Inget spelas i EarMind just nu." |
 | Bandet är tomt (spela) | "Ditt band är tomt. Lägg till något i EarMind först." |
-| Bandet skulle kosta krediter (spela) | "Det kostar 12 krediter att spela bandet. Öppna EarMind och tryck på Spela." |
+| Bandet skulle kosta krediter (spela) | "Det kostar 12 krediter att spela bandet. Öppna EarMind och tryck på Spela nu." |
 | Appen nekar (inga krediter, inget nät) | appens egen rad, som i vyn |
 
-Orden är mina förslag. Kelly äger texterna och har fått en rad.
+Orden är mina förslag; Kelly har läst dem och behåller dem, med en ändring ("Spela nu", som knappen heter).
 
 ## 2. Mina val (D296)
 

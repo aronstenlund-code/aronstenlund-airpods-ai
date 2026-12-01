@@ -58,7 +58,7 @@ enum BandIntentError: Error, Equatable, CustomLocalizedStringResourceConvertible
         case .empty:
             return LocalizedStringResource("Ditt band är tomt. Lägg till något i EarMind först.")
         case .costs(let credits):
-            return LocalizedStringResource("Det kostar \(credits) krediter att spela bandet. Öppna EarMind och tryck på Spela.")
+            return LocalizedStringResource("Det kostar \(credits) krediter att spela bandet. Öppna EarMind och tryck på Spela nu.")
         case .refused(let line):
             return LocalizedStringResource(String.LocalizationValue(line)) // already in the user's language
         case .notReady:
