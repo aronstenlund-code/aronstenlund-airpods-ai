@@ -39,6 +39,8 @@ Det mesta fanns redan, från K94 och K98.
 
 **Live-kontroll:** `scripts/k130-live.py` (kevin-live.yml) kontrollerar `status` med ett testkonto. Före Team ID ska `configured` vara false. Efter att det är satt körs den med `--expect-configured`.
 
+**Verifierat live 4/4** (Actions 46743783255, efter deploy 423): `{"attest": {"configured": false, "app_id": null, "development": false}, "bundle_id": "com.rsolutions.lumen", "purchase_root": "Apple Root CA - G3 (pinned)"}`. App Attest är alltså av tills `APPLE_TEAM_ID` sätts, som det ska.
+
 ## Exakt vad som ska sättas när Team ID finns
 
 | Steg | Vem | Var | Vad |
