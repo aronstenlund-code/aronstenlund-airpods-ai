@@ -23,14 +23,12 @@ Rubrik ovanför en oförändrad skärmbild ur appen (Apple-stil, D160): grå bak
 | 8 | `repPlayAnswer` | **Study for a quiz.** Press for the answer. | **Plugga inför provet.** Tryck för svaret. |
 | 9 | `repShop` | **Start free.** 1,500 credits are included every month. | **Börja gratis.** 1 500 krediter ingår varje månad. |
 
-**Ke105 (2026-12-01), utkast:** bilderna följer nya Säg i AirPods (D280/D281). De är tagna från main `3a619eb8`, före
-Fables Ke104-ändringar (en fylld knapp, stor fråga m.m.), och **tas om när de är byggda** (samma kommando, nedan).
+**Ke105 (2026-12-01), slutliga:** bilderna följer nya Säg i AirPods (D280/D281/D287) och Fables Ke104 (en fylld
+knapp, stor fråga, kantade val) från main `a75bdb17`.
 - **Bild 7 ("In an hour")** bara om Arons prov med låst skärm har gått igenom (D281, morgonprov D1–D4); annars stryks den.
-- Bild 5: bandets rubrik "Ditt band · 2 klipp" står på svenska också i den engelska appen – fel i appen, skickat till
-  Fable; rättas före de slutliga bilderna.
 - Skriv åt mig-bladet är inte med: Simulatorns tangentbordstips ("Speed up your typing …") ligger över det.
 - Aktiveringsordet har ingen bild längre (Fler lägen pausade, D276).
-Rådata: grenen `kelly/appstore-shots-ke105` (körning 46705565004).
+Rådata: grenen `kelly/appstore-shots-ke105` (körning 46721086791).
 
 ## 2. Texter, English (primärt språk; tecken räknade med Python)
 | Field | Limit | Text | Chars |
