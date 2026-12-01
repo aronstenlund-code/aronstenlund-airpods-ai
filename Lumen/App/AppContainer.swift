@@ -242,8 +242,8 @@ final class AppContainer {
         // D281: "Om en timme" waits in the player's own audio session, with silence playing and the countdown on
         // the Lock Screen, and begins by itself when the time comes.
         band.prepare = { [weak repetitionModel] clips in await repetitionModel?.prepareBand(clips) ?? .empty }
-        band.startWait = { [weak repetitionSession] date, name, over in
-            repetitionSession?.waitToBegin(until: date, name: name, then: over)
+        band.startWait = { [weak repetitionSession] date, name, showsClock, over in
+            repetitionSession?.waitToBegin(until: date, name: name, showsClock: showsClock, then: over)
         }
         band.cancelWait = { [weak repetitionSession] in repetitionSession?.cancelWait() }
         band.resumeWait = { [weak repetitionSession] in repetitionSession?.resumeWait() }

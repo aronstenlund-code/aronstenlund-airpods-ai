@@ -245,11 +245,13 @@ enum SayStartText {
         switch when {
         case .now: String(localized: "Nu")
         case .inAnHour: String(localized: "Om en timme")
-        case .at:
-            // D287: the chosen time as the row says it: "Kl. 07:00", "I morgon kl. 07:00".
-            SayBandText.capitalized(SayBandText.clockWords(when.date(from: now, calendar: calendar) ?? now, now: now, calendar: calendar, locale: locale))
+        // D287 (Ke103): the chosen time as the choice says it: "07:00", "I morgon 07:00".
+        case .at: SayBandText.clockTitle(when.date(from: now, calendar: calendar) ?? now, now: now, calendar: calendar, locale: locale)
         }
     }
+    /// D287 (Ke103): the choice that opens the wheel.
+    static var pickTime: String { String(localized: "Välj tid…") }
+    static var pickLength: String { String(localized: "Välj längd…") }
     /// Until it is tried on a phone that the app can begin by itself with the screen locked, the reminder's line is
     /// the true one (Ke99 §3 and §9, D209).
     static var laterReminder: String { String(localized: "Om en timme får du en påminnelse. Tryck på den, så börjar det.") }
@@ -261,50 +263,49 @@ enum SayStartText {
         case .once: String(localized: "En gång")
         case .minutes(15): String(localized: "I en kvart")
         case .minutes(60): String(localized: "I en timme")
-        case .minutes(let minutes): String(localized: "I \(length(minutes))")
+        case .minutes(let minutes): length(minutes) // D287: a chosen length, as its choice says it: "1 tim 30 min"
         case .untilStopped: String(localized: "Tills jag stoppar")
         }
     }
 
-    /// D287: a length chosen freely: "90 min" under two hours when it is not whole hours, "2 timmar", "1 h 30 min".
+    /// D287 (Ke103): a length chosen freely: "45 min", "2 tim", "1 tim 30 min".
     static func length(_ minutes: Int) -> String {
         let (hours, rest) = (minutes / 60, minutes % 60)
         if hours == 0 { return String(localized: "\(minutes) min") }
-        if rest == 0 { return hours == 1 ? String(localized: "1 timme") : String(localized: "\(hours) timmar") }
-        return String(localized: "\(hours) h \(rest) min")
+        return rest == 0 ? String(localized: "\(hours) tim") : String(localized: "\(hours) tim \(rest) min")
     }
 
-    /// The one button says exactly what happens (Ke99 §5; D287 for a chosen time, a chosen length and no end).
+    /// The one button says exactly what happens (Ke99 §5; Ke103 for a chosen time, a chosen length and no end:
+    /// "Spela 07:00", "Spela i morgon 07:00, i en timme", "Spela nu, tills jag stoppar", "Spela nu, i 1 tim 30 min").
     static func play(_ when: SayWhen, _ howLong: SayHowLong, now: Date = Date(), calendar: Calendar = .current,
                      locale: Locale = .current) -> String {
         switch (when, howLong) {
-        case (.now, .once): return String(localized: "Spela nu")
         case (.now, .minutes(15)): return String(localized: "Spela i en kvart")
         case (.now, .minutes(60)): return String(localized: "Spela i en timme")
-        case (.inAnHour, .once): return String(localized: "Spela om en timme")
         case (.inAnHour, .minutes(15)): return String(localized: "Spela om en timme, i en kvart")
         case (.inAnHour, .minutes(60)): return String(localized: "Spela om en timme, i en timme")
         default: break
         }
-        // When: "om en timme", "kl. 07:00", "i morgon kl. 07:00". How long: "i en kvart", "i 90 min", "tills jag stoppar".
-        let start: String? = switch when {
-        case .now: nil
-        case .inAnHour: String(localized: "om en timme")
-        case .at: SayBandText.clockWords(when.date(from: now, calendar: calendar) ?? now, now: now, calendar: calendar, locale: locale)
+        let start: String
+        switch when {
+        case .now:
+            start = String(localized: "Spela nu")
+        case .inAnHour:
+            start = String(localized: "Spela om en timme")
+        case .at:
+            let date = when.date(from: now, calendar: calendar) ?? now
+            let clock = SayBandText.clock(date, calendar: calendar, locale: locale)
+            start = calendar.isDate(date, inSameDayAs: now) ? String(localized: "Spela \(clock)") : String(localized: "Spela i morgon \(clock)")
         }
-        let length: String? = switch howLong {
-        case .once: nil
-        case .minutes(15): String(localized: "i en kvart")
-        case .minutes(60): String(localized: "i en timme")
-        case .minutes(let minutes): String(localized: "i \(Self.length(minutes))")
-        case .untilStopped: String(localized: "tills jag stoppar")
+        let length: String
+        switch howLong {
+        case .once: return start
+        case .minutes(15): length = String(localized: "i en kvart")
+        case .minutes(60): length = String(localized: "i en timme")
+        case .minutes(let minutes): length = String(localized: "i \(Self.length(minutes))")
+        case .untilStopped: length = String(localized: "tills jag stoppar")
         }
-        switch (start, length) {
-        case (let start?, let length?): return String(localized: "Spela \(start), \(length)")
-        case (let start?, nil): return String(localized: "Spela \(start)")
-        case (nil, let length?): return String(localized: "Spela \(length)")
-        case (nil, nil): return String(localized: "Spela nu")
-        }
+        return String(localized: "\(start), \(length)")
     }
 
     /// D287: the card while it repeats with no end.

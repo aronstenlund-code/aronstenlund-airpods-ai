@@ -82,36 +82,55 @@ enum A176 {
         #expect(SayHowLong.chosen(stored: 24 * 60 + 1) == .once && SayHowLong.chosen(stored: -7) == .once)
     }
 
+    /// Kelly's words (Ke103, `docs/design/sag-enkelt.md` §11).
     @Test func theWordsSayExactlyWhatHappens() {
         let now = A176.date(1, 22, 0), calendar = A176.calendar, sv = A176.swedish
         func play(_ when: SayWhen, _ howLong: SayHowLong) -> String {
             SayStartText.play(when, howLong, now: now, calendar: calendar, locale: sv)
         }
         // As before (Ke99).
-        #expect(play(.now, .once) == "Spela nu" && play(.now, .quarter) == "Spela i en kvart" && play(.inAnHour, .hour) == "Spela om en timme, i en timme")
+        #expect(play(.now, .once) == "Spela nu" && play(.now, .quarter) == "Spela i en kvart" && play(.now, .hour) == "Spela i en timme")
+        #expect(play(.inAnHour, .once) == "Spela om en timme" && play(.inAnHour, .hour) == "Spela om en timme, i en timme")
         // D287.
-        #expect(play(.now, .untilStopped) == "Spela tills jag stoppar")
-        #expect(play(.now, .minutes(90)) == "Spela i 1 h 30 min")
-        #expect(play(.now, .minutes(45)) == "Spela i 45 min" && play(.now, .minutes(120)) == "Spela i 2 timmar")
+        #expect(play(.now, .untilStopped) == "Spela nu, tills jag stoppar")
+        #expect(play(.now, .minutes(90)) == "Spela nu, i 1 tim 30 min")
+        #expect(play(.now, .minutes(45)) == "Spela nu, i 45 min" && play(.now, .minutes(120)) == "Spela nu, i 2 tim")
         #expect(play(.inAnHour, .untilStopped) == "Spela om en timme, tills jag stoppar")
-        #expect(play(.at(A176.date(1, 23, 30)), .once) == "Spela kl. 23:30")
-        #expect(play(.at(A176.date(2, 7, 0)), .quarter) == "Spela i morgon kl. 07:00, i en kvart")
-        #expect(play(.at(A176.date(1, 7, 0)), .untilStopped) == "Spela i morgon kl. 07:00, tills jag stoppar", "a time that has passed is tomorrow's")
+        #expect(play(.at(A176.date(1, 23, 30)), .once) == "Spela 23:30")
+        #expect(play(.at(A176.date(1, 23, 30)), .hour) == "Spela 23:30, i en timme")
+        #expect(play(.at(A176.date(2, 7, 0)), .quarter) == "Spela i morgon 07:00, i en kvart")
+        #expect(play(.at(A176.date(1, 7, 0)), .untilStopped) == "Spela i morgon 07:00, tills jag stoppar", "a time that has passed is tomorrow's")
 
         #expect(SayStartText.title(SayHowLong.untilStopped) == "Tills jag stoppar")
-        #expect(SayStartText.title(SayHowLong.minutes(90)) == "I 1 h 30 min" && SayStartText.title(SayHowLong.minutes(60)) == "I en timme")
-        #expect(SayStartText.title(.at(A176.date(2, 7, 0)), now: now, calendar: calendar, locale: sv) == "I morgon kl. 07:00")
-        #expect(SayStartText.title(.at(A176.date(1, 23, 30)), now: now, calendar: calendar, locale: sv) == "Kl. 23:30")
+        #expect(SayStartText.title(SayHowLong.minutes(90)) == "1 tim 30 min" && SayStartText.title(SayHowLong.minutes(60)) == "I en timme")
+        #expect(SayStartText.title(.at(A176.date(2, 7, 0)), now: now, calendar: calendar, locale: sv) == "I morgon 07:00")
+        #expect(SayStartText.title(.at(A176.date(1, 23, 30)), now: now, calendar: calendar, locale: sv) == "23:30")
+        #expect(SayStartText.title(.at(A176.date(1, 7, 0)), now: now, calendar: calendar, locale: sv) == "I morgon 07:00", "the choice says that it is tomorrow")
         #expect(SayStartText.untilStopped == "Upprepas tills du stoppar")
+        #expect(SayStartText.pickTime == "Välj tid…" && SayStartText.pickLength == "Välj längd…")
     }
 
     @Test func theWaitSaysTheMinutesOrTheClockTime() {
         let now = A176.date(1, 22, 0), calendar = A176.calendar, sv = A176.swedish
-        #expect(SayBandText.starts(at: now.addingTimeInterval(120), now: now, calendar: calendar, locale: sv) == "Startar om 2 min")
-        #expect(SayBandText.starts(at: now.addingTimeInterval(3_600), now: now, calendar: calendar, locale: sv) == "Startar om 60 min")
-        #expect(SayBandText.starts(at: A176.date(1, 23, 30), now: now, calendar: calendar, locale: sv) == "Startar kl. 23:30")
-        #expect(SayBandText.starts(at: A176.date(2, 7, 0), now: now, calendar: calendar, locale: sv) == "Startar i morgon kl. 07:00")
-        #expect(SayBandText.starts(at: now.addingTimeInterval(20), now: now, calendar: calendar, locale: sv) == "Startar strax")
+        func starts(_ date: Date, clock: Bool) -> String { SayBandText.starts(at: date, now: now, clock: clock, calendar: calendar, locale: sv) }
+        // "Om en timme" keeps its words: the minutes.
+        #expect(starts(now.addingTimeInterval(3_600), clock: false) == "Startar om 60 min")
+        #expect(starts(now.addingTimeInterval(120), clock: false) == "Startar om 2 min")
+        // A chosen clock time is said as the clock time.
+        #expect(starts(A176.date(1, 22, 2), clock: true) == "Startar 22:02", "in two minutes, as a clock time")
+        #expect(starts(A176.date(1, 23, 30), clock: true) == "Startar 23:30")
+        #expect(starts(A176.date(2, 7, 0), clock: true) == "Startar i morgon 07:00")
+        // The last minute is the same for both.
+        #expect(starts(now.addingTimeInterval(40), clock: true) == "Startar strax" && starts(now.addingTimeInterval(40), clock: false) == "Startar strax")
+        // The line before Spela, and when the battery is mentioned.
+        #expect(SayBandText.laterLine(.now, now: now, calendar: calendar, locale: sv) == nil)
+        #expect(SayBandText.laterLine(.inAnHour, now: now, calendar: calendar, locale: sv) == "Det börjar om en timme. Ha dina AirPods i.")
+        #expect(SayBandText.laterLine(.at(A176.date(1, 23, 30)), now: now, calendar: calendar, locale: sv) == "Det börjar 23:30. Ha dina AirPods i.")
+        #expect(SayBandText.laterLine(.at(A176.date(2, 7, 0)), now: now, calendar: calendar, locale: sv) == "Det börjar i morgon 07:00. Ha dina AirPods i.")
+        #expect(SayBandText.saysBattery(.at(A176.date(2, 7, 0)), .once, now: now, calendar: calendar), "nine hours of waiting")
+        #expect(SayBandText.saysBattery(.now, .untilStopped, now: now, calendar: calendar))
+        #expect(!SayBandText.saysBattery(.inAnHour, .hour, now: now, calendar: calendar) && !SayBandText.saysBattery(.now, .once, now: now, calendar: calendar))
+        #expect(SayBandText.battery == "Det drar batteri. Ladda gärna telefonen.")
     }
 }
 
@@ -124,8 +143,10 @@ enum A176 {
         let at = rig.clock.date.addingTimeInterval(120) // "om 2 minuter", as a clock time
         #expect(await rig.band.playLater(.at(at), .once))
         #expect(rig.waits.count == 1 && rig.waits[0].until == at && rig.prepared.count == 1)
-        #expect(rig.band.later == SayLater(at: at, howLong: .once) && rig.played.isEmpty)
-        #expect(rig.reminders.scheduled == [at.addingTimeInterval(SayBandModel.reminderDelay)], "the reminder follows the chosen time")
+        #expect(rig.waitClocks == [true], "a chosen clock time: the wait says the clock time")
+        #expect(rig.band.later == SayLater(at: at, howLong: .once, clock: true) && rig.played.isEmpty)
+        #expect(await rig.band.playLater(.inAnHour, .once) && rig.waitClocks == [true, false], "Om en timme counts the minutes")
+        #expect(rig.reminders.scheduled.first == at.addingTimeInterval(SayBandModel.reminderDelay), "the reminder follows the chosen time")
     }
 
     @Test func tomorrowAtSevenIsWaitedForAndKeptWhenTheAppIsClosed() async throws {
@@ -224,7 +245,10 @@ enum A176 {
         #expect(await stage.band.playLater(.at(at), .untilStopped))
         let wait = try #require(stage.session.wait)
         #expect(wait.until == at && stage.source.made.isEmpty)
-        #expect(RepetitionSession.waitingNowPlaying(wait, now: stage.clock.date).title == "Startar om 2 min")
+        #expect(wait.showsClock, "the Lock Screen says the clock time")
+        #expect(RepetitionSession.waitingNowPlaying(wait, now: stage.clock.date).title
+                == SayBandText.starts(at: at, now: stage.clock.date, clock: true))
+        #expect(RepetitionSession.waitingNowPlaying(wait, now: at.addingTimeInterval(-30)).title == "Startar strax")
 
         stage.clock.date = at
         stage.timers.last.fire()

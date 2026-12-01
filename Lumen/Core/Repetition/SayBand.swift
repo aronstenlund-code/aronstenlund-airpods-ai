@@ -46,17 +46,22 @@ struct SayLater: Codable, Equatable, Sendable {
     var repeatMinutes: Int?
     /// D287: again and again until Stoppa. Nil in plans from before.
     var untilStopped: Bool?
+    /// D287: a clock time was chosen: the wait says the clock time ("Startar 07:00"), not the minutes left.
+    var clock: Bool?
 
     var howLong: SayHowLong { SayHowLong(repeatMinutes: repeatMinutes, untilStopped: untilStopped == true) }
+    var showsClock: Bool { clock == true }
 
-    init(at: Date, repeatMinutes: Int? = nil, untilStopped: Bool? = nil) {
+    init(at: Date, repeatMinutes: Int? = nil, untilStopped: Bool? = nil, clock: Bool? = nil) {
         self.at = at
         self.repeatMinutes = repeatMinutes
         self.untilStopped = untilStopped
+        self.clock = clock
     }
 
-    init(at: Date, howLong: SayHowLong) {
-        self.init(at: at, repeatMinutes: howLong.repeatMinutes, untilStopped: howLong.isUntilStopped ? true : nil)
+    init(at: Date, howLong: SayHowLong, clock: Bool = false) {
+        self.init(at: at, repeatMinutes: howLong.repeatMinutes, untilStopped: howLong.isUntilStopped ? true : nil,
+                  clock: clock ? true : nil)
     }
 }
 
@@ -93,26 +98,54 @@ enum SayBandText {
         let minutes = Int((seconds / 60).rounded(.up))
         return String(localized: "Startar om \(minutes) min")
     }
-    /// D287: the wait's line for any time. Under an hour it counts the minutes ("Startar om 12 min"); a time further
-    /// off is said as the clock time ("Startar kl. 07:00", "Startar i morgon kl. 07:00").
-    static func starts(at date: Date, now: Date, calendar: Calendar = .current, locale: Locale = .current) -> String {
+    /// D287 (Kelly Ke103): the wait's line, on the card and on the Lock Screen. The last minute is "Startar strax".
+    /// "Om en timme" counts the minutes ("Startar om 59 min"); a chosen clock time is said as the clock time
+    /// ("Startar 07:00", "Startar i morgon 07:00").
+    static func starts(at date: Date, now: Date, clock showsClock: Bool = false, calendar: Calendar = .current,
+                       locale: Locale = .current) -> String {
         let left = date.timeIntervalSince(now)
-        guard left > 3_600 else { return startsIn(left) }
-        return String(localized: "Startar \(clockWords(date, now: now, calendar: calendar, locale: locale))")
+        guard left >= 60 else { return String(localized: "Startar strax") }
+        guard showsClock else { return startsIn(left) }
+        let clock = Self.clock(date, calendar: calendar, locale: locale)
+        return calendar.isDate(date, inSameDayAs: now) ? String(localized: "Startar \(clock)") : String(localized: "Startar i morgon \(clock)")
     }
 
-    /// "kl. 07:00" today, "i morgon kl. 07:00" tomorrow.
-    static func clockWords(_ date: Date, now: Date, calendar: Calendar = .current, locale: Locale = .current) -> String {
+    /// A clock time as the phone shows time: "07:00", or "7:00 AM" where the phone says so.
+    static func clock(_ date: Date, calendar: Calendar = .current, locale: Locale = .current) -> String {
         var style = Date.FormatStyle(date: .omitted, time: .shortened)
         style.locale = locale
         style.calendar = calendar
         style.timeZone = calendar.timeZone
-        let clock = date.formatted(style)
-        return calendar.isDate(date, inSameDayAs: now) ? String(localized: "kl. \(clock)") : String(localized: "i morgon kl. \(clock)")
+        return date.formatted(style)
     }
 
-    /// The first letter in upper case, for a row's title ("Kl. 07:00").
-    static func capitalized(_ words: String) -> String { words.prefix(1).uppercased() + words.dropFirst() }
+    /// A chosen time as its choice says it: "07:00" today, "I morgon 07:00" tomorrow.
+    static func clockTitle(_ date: Date, now: Date, calendar: Calendar = .current, locale: Locale = .current) -> String {
+        let clock = Self.clock(date, calendar: calendar, locale: locale)
+        return calendar.isDate(date, inSameDayAs: now) ? clock : String(localized: "I morgon \(clock)")
+    }
+
+    /// The line before Spela for what begins later: "Det börjar om en timme. Ha dina AirPods i.", "Det börjar 07:00.
+    /// Ha dina AirPods i.", "Det börjar i morgon 07:00. Ha dina AirPods i." Nil for now.
+    static func laterLine(_ when: SayWhen, now: Date, calendar: Calendar = .current, locale: Locale = .current) -> String? {
+        switch when {
+        case .now:
+            return nil
+        case .inAnHour:
+            return laterLine
+        case .at:
+            guard let date = when.date(from: now, calendar: calendar) else { return nil }
+            let clock = Self.clock(date, calendar: calendar, locale: locale)
+            return calendar.isDate(date, inSameDayAs: now) ? String(localized: "Det börjar \(clock). Ha dina AirPods i.")
+                : String(localized: "Det börjar i morgon \(clock). Ha dina AirPods i.")
+        }
+    }
+
+    /// Ke103: said at a wait of more than three hours and at "Tills jag stoppar".
+    static var battery: String { String(localized: "Det drar batteri. Ladda gärna telefonen.") }
+    static func saysBattery(_ when: SayWhen, _ howLong: SayHowLong, now: Date, calendar: Calendar = .current) -> Bool {
+        howLong.isUntilStopped || (when.date(from: now, calendar: calendar).map { $0.timeIntervalSince(now) > 3 * 3_600 } ?? false)
+    }
 
     static var waitsForAirPods: String { String(localized: "Väntar på dina AirPods") }
     /// D281: what "Om en timme" does, said before Spela (Kelly Ke99 §3, the first of her two lines).

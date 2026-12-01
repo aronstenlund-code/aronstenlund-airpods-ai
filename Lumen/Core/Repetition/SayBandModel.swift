@@ -34,7 +34,7 @@ final class SayBandModel {
     /// D281: the wait in the player's own audio session, with silence playing and the countdown on the Lock Screen
     /// (the app sets these: `RepetitionSession.waitToBegin`, `cancelWait`, `resumeWait`, `isWaiting`). The closure is
     /// called with true when the time has come, false when the wait was given up long after it.
-    @ObservationIgnored var startWait: (@MainActor (Date, String, @escaping @MainActor (Bool) -> Void) -> Void)?
+    @ObservationIgnored var startWait: (@MainActor (Date, String, Bool, @escaping @MainActor (Bool) -> Void) -> Void)?
     @ObservationIgnored var cancelWait: (@MainActor () -> Void)?
     @ObservationIgnored var resumeWait: (@MainActor () -> Void)?
     @ObservationIgnored var isWaiting: (@MainActor () -> Bool)?
@@ -309,11 +309,12 @@ final class SayBandModel {
     @discardableResult
     func playLater(_ when: SayWhen, _ howLong: SayHowLong) async -> Bool {
         guard let date = when.date(from: now()) else { return await play(howLong) == .playing }
-        return await playLater(at: date, howLong)
+        // Ke103: a chosen clock time is said as the clock time while it waits; "Om en timme" counts the minutes.
+        return await playLater(at: date, howLong, clock: when != .inAnHour)
     }
 
     @discardableResult
-    func playLater(at date: Date, _ howLong: SayHowLong) async -> Bool {
+    func playLater(at date: Date, _ howLong: SayHowLong, clock: Bool = false) async -> Bool {
         stopPreview()
         if isRecording { stopRecording() }
         problem = nil
@@ -324,7 +325,7 @@ final class SayBandModel {
         }
         let at = max(date, now())
         missed = nil
-        store.set(later: SayLater(at: at, howLong: howLong))
+        store.set(later: SayLater(at: at, howLong: howLong, clock: clock))
         beginWait()
         // Not allowed is not a problem: the band begins without it.
         _ = await reminders.schedule(at: at.addingTimeInterval(Self.reminderDelay), title: SayBandText.reminderTitle,
@@ -345,7 +346,7 @@ final class SayBandModel {
 
     private func beginWait() {
         guard let later = store.later, let startWait else { return }
-        startWait(later.at, SayBandText.bandName) { [weak self] begins in
+        startWait(later.at, SayBandText.bandName, later.showsClock) { [weak self] begins in
             Task { await self?.waitEnded(begins: begins) }
         }
     }
