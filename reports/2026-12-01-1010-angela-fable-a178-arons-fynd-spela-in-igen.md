@@ -98,3 +98,13 @@ inspelningen inte startade andra gången (ljudet, Angela Schrute).
 - Bilderna efter på SE och i största text, och Kellys Ke104.
 - Tobys svar på T67-flödet.
 - A177 (Välj tid…, Tills jag stoppar) när A176 ligger på main.
+
+## Tillägg 2026-12-01 19:57 – Tobys E2E av flödet (T67)
+
+Toby körde exakt flödet på versionen **före** A178 (körning 46615524660, Simulator, låtsasinspelare): spela in →
+bandet med ett klipp → långt tryck → Ta bort → frågan och de tre valen stod där, inget band, ingen felrad → Spela in
+igen → klippet kom. **Logiken och vyn höll alltså i simulatorn redan före A178.** Kvar som förklaring till Arons
+fynd: (1) vägen till ett klipp till syntes inte medan bandet hade klipp (rättat i A178), eller (2) den andra
+inspelningen startar inte på en riktig telefon efter en uppspelning (ljudet; går bara att se på telefon – Angela
+Schrutes del om det är så). Deangelo har ställt frågan till Aron.
+
