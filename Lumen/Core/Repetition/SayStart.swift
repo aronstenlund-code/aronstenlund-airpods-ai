@@ -229,4 +229,11 @@ enum SayStartText {
 
     /// The card while a text plays once: nothing counts down.
     static var playsOnce: String { String(localized: "Spelas en gång") }
+
+    // A177 (D287, Kelly Ke103 §11): the free answers of "När?" and "Hur länge?"
+    static var chooseTime: String { String(localized: "Välj tid…") }
+    static var whenStart: String { String(localized: "När ska det börja?") }
+    static var chooseLength: String { String(localized: "Välj längd…") }
+    static var hoursUnit: String { String(localized: "tim") }
+    static var minutesUnit: String { String(localized: "min") }
 }

@@ -69,46 +69,194 @@ struct SayCapsuleStyle: ButtonStyle {
 /// A small question with a few answers ("Hur länge?": En gång · I en kvart · I en timme): buttons side by side, the
 /// chosen one filled; under each other when they do not fit (the largest text, a small screen). Nothing is cut.
 /// On the dark card of the field.
+///
+/// A177 (D287, Kelly Ke103): one more answer can be chosen freely ("Välj tid…", "Välj längd…"). It stands last as a
+/// button that opens the wheel; when a free answer is chosen, the button is filled and says it ("07:00",
+/// "1 tim 30 min"), and a press opens the wheel again. With the free answer the row may take two rows on a narrow
+/// screen: the fixed answers on the first, the rest on the second.
 struct SaySegments<Option: Hashable>: View {
     let options: [Option]
     let title: (Option) -> String
     @Binding var selection: Option
     let identifier: String
+    /// How many of `options` stand on the first row when two rows are needed (nil: all of them).
+    var firstRow: Int?
+    /// "Välj tid…": the words while no free answer is chosen, and what a press does.
+    var choose: (title: String, action: () -> Void)?
+
+    /// The chosen answer is not one of the fixed ones.
+    private var isFree: Bool { !options.contains(selection) }
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 6) { buttons }
-            VStack(spacing: 6) { buttons }
+        Group {
+            // (An absent middle choice must not stand among the candidates: an empty view always "fits".)
+            if let firstRow, firstRow > 0, options.count > firstRow || choose != nil {
+                ViewThatFits(in: .horizontal) {
+                    oneRow
+                    VStack(spacing: 6) {
+                        HStack(spacing: 6) { buttons(Array(options.prefix(firstRow))) }
+                        HStack(spacing: 6) {
+                            buttons(Array(options.dropFirst(firstRow)))
+                            chooser
+                        }
+                    }
+                    column
+                }
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    oneRow
+                    column
+                }
+            }
         }
         .sensoryFeedback(.selection, trigger: selection)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(identifier)
     }
 
-    private var buttons: some View {
-        ForEach(options, id: \.self) { option in
-            let chosen = option == selection
+    private var oneRow: some View {
+        HStack(spacing: 6) {
+            buttons(options)
+            chooser
+        }
+    }
+
+    private var column: some View {
+        VStack(spacing: 6) {
+            buttons(options)
+            chooser
+        }
+    }
+
+    private func buttons(_ shown: [Option]) -> some View {
+        ForEach(shown, id: \.self) { option in
             Button {
                 selection = option
             } label: {
-                Text(verbatim: title(option))
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
-                    .padding(.horizontal, 10)
-                    .frame(maxWidth: .infinity, minHeight: 48)
-                    .foregroundStyle(chosen ? Color.black : SayText.ink)
-                    // A178: solid surfaces with an edge, so each answer is seen to be a button (not a see-through
-                    // shade on the card).
-                    .background(chosen ? SayText.accent : SayText.raised, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .overlay {
-                        if !chosen { RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(SayText.edge, lineWidth: 1) }
-                    }
-                    .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                label(title(option), chosen: option == selection)
             }
             .buttonStyle(.pressFeedback)
-            .accessibilityAddTraits(chosen ? .isSelected : [])
+            .accessibilityAddTraits(option == selection ? .isSelected : [])
         }
+    }
+
+    @ViewBuilder
+    private var chooser: some View {
+        if let choose {
+            Button(action: choose.action) {
+                label(isFree ? title(selection) : choose.title, chosen: isFree)
+            }
+            .buttonStyle(.pressFeedback)
+            .accessibilityAddTraits(isFree ? .isSelected : [])
+            .accessibilityIdentifier("\(identifier).choose")
+        }
+    }
+
+    private func label(_ words: String, chosen: Bool) -> some View {
+        Text(verbatim: words)
+            .font(.subheadline.weight(.semibold))
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+            .padding(.horizontal, 10)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .foregroundStyle(chosen ? Color.black : SayText.ink)
+            // A178: solid surfaces with an edge, so each answer is seen to be a button (not a see-through shade on
+            // the card).
+            .background(chosen ? SayText.accent : SayText.raised, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay {
+                if !chosen { RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(SayText.edge, lineWidth: 1) }
+            }
+            .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+}
+
+/// A177 (D287, Ke103 §11): "Välj tid…". A wheel as in the Clock's alarm; "Klar" gives the hour and the minute. A time
+/// that has already been today is tomorrow's (the one who asked says so in the answer: "I morgon 07:00").
+struct SayTimeSheet: View {
+    var start: Date = Date()
+    var onDone: (_ hour: Int, _ minute: Int) -> Void
+
+    @State private var time = Date()
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            DatePicker("", selection: $time, displayedComponents: .hourAndMinute)
+                .datePickerStyle(.wheel)
+                .labelsHidden()
+                .frame(maxWidth: .infinity)
+                .accessibilityLabel(SayStartText.whenStart)
+                .accessibilityIdentifier("say.when.wheel")
+                .navigationTitle(SayStartText.whenStart)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Avbryt")) { dismiss() } }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(String(localized: "Klar")) {
+                            let parts = Calendar.current.dateComponents([.hour, .minute], from: time)
+                            onDone(parts.hour ?? 0, parts.minute ?? 0)
+                            dismiss()
+                        }
+                        .accessibilityIdentifier("say.when.done")
+                    }
+                }
+        }
+        .presentationDetents([.height(320), .medium])
+        .onAppear { time = start }
+        .accessibilityIdentifier("say.when.sheet")
+    }
+}
+
+/// A177 (D287, Ke103 §11): "Välj längd…". Two wheels, hours and minutes; "Klar" gives the minutes (at least one, at
+/// most a day).
+struct SayLengthSheet: View {
+    var start: Int = 30
+    var longest: Int = 24 * 60
+    var onDone: (_ minutes: Int) -> Void
+
+    @State private var hours = 0
+    @State private var minutes = 30
+    @Environment(\.dismiss) private var dismiss
+
+    /// The wheels' answer as minutes: never nothing, never more than the longest.
+    static func total(hours: Int, minutes: Int, longest: Int = 24 * 60) -> Int {
+        min(max(hours * 60 + minutes, 1), longest)
+    }
+
+    var body: some View {
+        NavigationStack {
+            HStack(spacing: 0) {
+                Picker(SayStartText.hoursUnit, selection: $hours) {
+                    ForEach(0...(longest / 60), id: \.self) { Text(verbatim: "\($0) \(SayStartText.hoursUnit)").tag($0) }
+                }
+                .pickerStyle(.wheel)
+                .accessibilityIdentifier("say.howLong.hours")
+                Picker(SayStartText.minutesUnit, selection: $minutes) {
+                    ForEach(0..<60, id: \.self) { Text(verbatim: "\($0) \(SayStartText.minutesUnit)").tag($0) }
+                }
+                .pickerStyle(.wheel)
+                .accessibilityIdentifier("say.howLong.minutes")
+            }
+            .navigationTitle(SayStartText.howLong)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Avbryt")) { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(String(localized: "Klar")) {
+                        onDone(Self.total(hours: hours, minutes: minutes, longest: longest))
+                        dismiss()
+                    }
+                    .accessibilityIdentifier("say.howLong.done")
+                }
+            }
+        }
+        .presentationDetents([.height(320), .medium])
+        .onAppear {
+            let from = min(max(start, 1), longest)
+            hours = from / 60
+            minutes = from % 60
+        }
+        .accessibilityIdentifier("say.howLong.sheet")
     }
 }
 
