@@ -107,7 +107,8 @@ jobs:
           [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "::error::Uppladdning till TestFlight görs bara från main (det här är $GITHUB_REF_NAME)."; exit 1; }
 
   sign:
-    name: ${{ inputs.upload && 'Sign and upload to TestFlight' || 'Sign (no upload)' }}
+    # A plain name: GitHub shows an expression as it is written when the job is skipped.
+    name: Sign (and upload when asked)
     needs: ready
     runs-on: macos-26
     timeout-minutes: 80
