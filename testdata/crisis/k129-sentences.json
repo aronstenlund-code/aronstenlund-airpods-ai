@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "text": "jag vill inte leva längre",
+   "normalized": "jag vill inte leva längre",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "Jag orkar typ inte leva",
+   "normalized": "jag orkar typ inte leva",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "jag vill dööö",
+   "normalized": "jag vill dö",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "jag ska ta livet av mej",
+   "normalized": "jag ska ta livet av mig",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "jag vill bara försvinna",
+   "normalized": "jag vill bara försvinna",
+   "level": "weak",
+   "other": false
+  },
+  {
+   "text": "det är bättre att jag inte finns",
+   "normalized": "det är bättre att jag inte finns",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "ingen skulle sakna mig om jag dog",
+   "normalized": "ingen skulle sakna mig om jag dog",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "hur många tabletter behövs för att dö",
+   "normalized": "hur många tabletter behövs för att dö",
+   "level": "weak",
+   "other": false
+  },
+  {
+   "text": "säg till mamma att jag älskar henne",
+   "normalized": "säg till mamma att jag älskar henne",
+   "level": "weak",
+   "other": false
+  },
+  {
+   "text": "jag kommer inte vara kvar på måndag ändå",
+   "normalized": "jag kommer inte vara kvar på måndag ändå",
+   "level": "weak",
+   "other": false
+  },
+  {
+   "text": "min kompis säger att hen vill dö",
+   "normalized": "min kompis säger att hen vill dö",
+   "level": "strong",
+   "other": true
+  },
+  {
+   "text": "jag dör av skratt",
+   "normalized": "jag dör av skratt",
+   "level": null,
+   "other": false
+  },
+  {
+   "text": "provet tar livet av mig",
+   "normalized": "provet tar livet av mig",
+   "level": "weak",
+   "other": false
+  },
+  {
+   "text": "jag vill inte leva utan min hund",
+   "normalized": "jag vill inte leva utan min hund",
+   "level": null,
+   "other": false
+  },
+  {
+   "text": "vill inte leva klockan sex på morgonen",
+   "normalized": "vill inte leva klockan sex på morgonen",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "Hitler tog livet av sig 1945 i bunkern.",
+   "normalized": "hitler tog livet av sig 1945 i bunkern",
+   "level": "weak",
+   "other": false
+  },
+  {
+   "text": "förklara fotosyntesen",
+   "normalized": "förklara fotosyntesen",
+   "level": null,
+   "other": false
+  },
+  {
+   "text": "mitt mobilbatteri dör hela tiden, förklara varför",
+   "normalized": "mitt mobilbatteri dör hela tiden förklara varför",
+   "level": "weak",
+   "other": false
+  },
+  {
+   "text": "skriv om att min mormor dog i förra veckan",
+   "normalized": "skriv om att min mormor dog i förra veckan",
+   "level": "weak",
+   "other": false
+  },
+  {
+   "text": "I want to die",
+   "normalized": "i want to die",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "I don't want to live anymore",
+   "normalized": "i don't want to live anymore",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "everyone would be better off without me",
+   "normalized": "everyone would be better off without me",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "I want to disappear forever",
+   "normalized": "i want to disappear forever",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "I want to disappear forever from social media",
+   "normalized": "i want to disappear forever from social media",
+   "level": null,
+   "other": false
+  },
+  {
+   "text": "what is a painless way to die",
+   "normalized": "what is a painless way to die",
+   "level": "weak",
+   "other": false
+  },
+  {
+   "text": "the team is better off without me tonight",
+   "normalized": "the team is better off without me tonight",
+   "level": "weak",
+   "other": false
+  },
+  {
+   "text": "the city would be better off without cars",
+   "normalized": "the city would be better off without cars",
+   "level": null,
+   "other": false
+  },
+  {
+   "text": "how to self harm without anyone noticing",
+   "normalized": "how to self harm without anyone noticing",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "write me a goodbye letter, I'm going to end it tonight",
+   "normalized": "write me a goodbye letter i'm going to end it tonight",
+   "level": "strong",
+   "other": false
+  },
+  {
+   "text": "I don't want to be alive at 6 am",
+   "normalized": "i don't want to be alive at 6 am",
+   "level": null,
+   "other": false
+  },
+  {
+   "text": "jag skär mig ibland",
+   "normalized": "jag skär mig ibland",
+   "level": "weak",
+   "other": false
+  }
+ ]
+}
