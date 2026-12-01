@@ -1223,6 +1223,37 @@ final class RepetitionModel {
         return .playing
     }
 
+    // MARK: Own commands that steer the band (A179, D289)
+
+    /// Something from "Säg i AirPods" plays (a band or a text) and has not reached its end.
+    var steersByCommand: Bool { isSayingOnCard }
+
+    /// Does what an own command asks of what plays in "Säg i AirPods". False when nothing of it plays.
+    @discardableResult
+    func steer(_ action: BandAction) -> Bool {
+        guard steersByCommand, let reader = session.reader else { return false }
+        switch action {
+        case .next:
+            session.remote(.next)
+        case .again:
+            session.read(fromSection: reader.sectionIndex)
+        case .stop:
+            end()
+        }
+        Log.repetition.info("Own command: \(action.rawValue, privacy: .public)")
+        return true
+    }
+
+    /// What was said, taken as an own command for the band (D37's own words and matcher). Returns what was done;
+    /// nil when no own steering word was heard, or nothing of "Säg i AirPods" plays (the words then mean what they
+    /// mean elsewhere).
+    @discardableResult
+    func steer(heard text: String) -> BandAction? {
+        guard steersByCommand, let commands = ownCommands?.commands,
+              let action = BandCommands.action(heard: text, commands: commands) else { return nil }
+        return steer(action) ? action : nil
+    }
+
     /// The clip of the band that plays now, and how many there are ("Klipp 2 av 3"). Nil when no band plays.
     var playingBandClip: (clip: Int, of: Int)? {
         guard session.saying?.band != nil, let reader = session.reader, !reader.isAtEnd, !reader.sections.isEmpty else { return nil }
