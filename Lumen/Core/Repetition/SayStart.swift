@@ -260,7 +260,8 @@ enum SayStartText {
     static var orSnap: String { String(localized: "eller fota en sida") }
     static var written: String { String(localized: "Skrivet åt dig. Ändra om du vill.") }
     static var summarized: String { String(localized: "Kortare nu. Ändra om du vill.") }
-    static var writeFailed: String { String(localized: "Det gick inte att skriva just nu. Försök igen om en stund.") }
+    /// Ke102 (D286): neither the server nor the phone's model could write: a way on is said.
+    static var writeFailed: String { String(localized: "Det gick inte att skriva just nu. Försök igen om en stund, eller skriv själv.") }
     static var summarizeFailed: String { String(localized: "Det gick inte att sammanfatta just nu. Försök igen om en stund.") }
     static var writeHint: String { String(localized: "Skriver en kort text om det du ber om. Inget spelas förrän du trycker Spela.") }
     static var summarizeHint: String { String(localized: "Gör texten kortare med det viktigaste. Inget spelas förrän du trycker Spela.") }
