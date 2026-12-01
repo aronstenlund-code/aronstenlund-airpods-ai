@@ -296,7 +296,7 @@ enum A174 {
         }
         #expect(plan.drill.id == id && plan.drill.isText && plan.drill.items.count == 4)
         #expect(plan.starts == [0, 1, 3])
-        #expect(plan.titles == ["Inspelning 0:42", "Fotosyntes Växter gör socker av ljus.", "Video 2:14"])
+        #expect(plan.titles == ["Inspelning 0:42", "Fotosyntes", "Video 2:14"], "a text is named by its first line")
         #expect(plan.pieces.map(\.clip) == [0, 1, 1, 2])
         #expect(plan.pieces[0].file?.lastPathComponent == "r.m4a" && plan.pieces[0].seconds == 42)
         #expect(plan.pieces[1].drillID == said.id && plan.pieces[1].part == 0 && plan.pieces[2].part == 1)
