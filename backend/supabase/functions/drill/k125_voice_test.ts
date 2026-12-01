@@ -137,3 +137,14 @@ Deno.test("Oscar omtest 00:02 (1)(2): every numbered line in a paragraph says it
   assertEquals(sv("HCl pH ≈ 1"), "Saltsyra pH är ungefär ett.");
   assertEquals(sv("Läs s. 45–47 och kap. 3. pH 7 är neutralt."), voiceText("Läs s. 45–47 och kap. 3. pH 7 är neutralt.", "", 5), "one number after an abbreviation is still no list");
 });
+
+Deno.test("Oscar omtest 09:02: '≈' after an English verb is only 'about'", () => {
+  assertEquals(en("The population is ≈ 10 million."), "The population is about 10 million.");
+  assertEquals(en("It weighs ≈ 5 kg."), "It weighs about 5 kilograms.");
+  assertEquals(en("A ≈ 12.57"), "A is about 12.57.");
+});
+
+Deno.test("Oscar omtest 09:02: after 'gives'/'ger' a new subject follows, so '≈' stays 'is about'/'är ungefär' (WM5)", () => {
+  assertEquals(en("For example, r = 2 cm gives A ≈ 12.57 cm².").includes("gives A is about 12.57"), true);
+  assertEquals(sv("x = 2 ger y ≈ 4.").includes("ger y är ungefär fyra"), true);
+});

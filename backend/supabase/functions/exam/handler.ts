@@ -1,4 +1,4 @@
-import { aboutOther, CRISIS_OTHER, CRISIS_SELF, crisisOf } from "../answer/crisis.ts";
+import { aboutOther, crisisOf, crisisText } from "../answer/crisis.ts";
 import { type Authenticator } from "../_shared/auth.ts";
 import { CORS_HEADERS, errorResponse, HttpError, PROVIDER_DOWN, toHttpError } from "../_shared/errors.ts";
 import { appChecks, enforceLimits, type Limits, type RateLimiter } from "../_shared/ratelimit.ts";
@@ -415,10 +415,12 @@ export function createExamHandler(deps: ExamDeps) {
       } catch (e) {
         console.error("usage_log_failed", e instanceof Error ? e.message : String(e));
       }
-      return json({ text: who === "self" ? CRISIS_SELF : CRISIS_OTHER, safety: "crisis" });
+      // K128 (D285): in English when the app or the text is English (Swedish numbers)
+      const english = /^en/.test(asked) || textLanguage(text) === "en";
+      return json({ text: crisisText(who, english), safety: "crisis" });
     };
     if (kind !== "compress") {
-      const who = await crisisOf(text, deps.provider);
+      const who = await crisisOf(text, deps.provider, { failSafe: false }); // K128 (D285 B)
       if (who) return await crisis(who);
     }
     let out = "";
