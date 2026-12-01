@@ -60,7 +60,8 @@
   "POST": "language data, a log line or a technical string, not a text on the screen"
  },
  "Lumen/Core/Answer/CrisisCheck.swift": {
-  "en": "a language code"
+  "en": "a language code",
+  "nej": "the model's one-word verdict (the server's check)"
  },
  "Lumen/Core/Answer/OnDeviceAnswerProvider.swift": {
   "Du är EarMind, en pluggkompis för en skolelev. Svara på svenska, kort och korrekt: en eller två meningar som går att läsa upp. Inga listor och ingen markdown. Vet du inte säkert, säg det kort i stället för att gissa.": "instructions to the phone's own model, never on the screen (A159)",
