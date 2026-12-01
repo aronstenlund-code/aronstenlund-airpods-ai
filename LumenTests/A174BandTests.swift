@@ -130,11 +130,13 @@ enum A174 {
         let clock: Clock
         let band: SayBandModel
         var played: [(clips: [SayClip], minutes: Int?)] = []
+        var playedHowLong: [SayHowLong] = []
         var ended = 0
         var answer: SayBandStart = .playing
         var place: (clip: Int, of: Int)?
         /// The player's wait, pretended: what it was asked to wait for, and the way to end it.
         var waits: [(until: Date, name: String)] = []
+        var waitClocks: [Bool] = []
         var waitOver: (@MainActor (Bool) -> Void)?
         var waitCancels = 0
         var waitResumes = 0
@@ -159,8 +161,9 @@ enum A174 {
             self.source = source
             self.clock = clock
             self.band = band
-            band.player = { [unowned self] clips, minutes in
-                self.played.append((clips, minutes))
+            band.player = { [unowned self] clips, howLong in
+                self.played.append((clips, howLong.repeatMinutes))
+                self.playedHowLong.append(howLong)
                 return self.answer
             }
             band.playingPlace = { [unowned self] in self.place }
@@ -169,8 +172,9 @@ enum A174 {
                 self.prepared.append(clips)
                 return self.prepareAnswer
             }
-            band.startWait = { [unowned self] date, name, over in
+            band.startWait = { [unowned self] date, name, showsClock, over in
                 self.waits.append((date, name))
+                self.waitClocks.append(showsClock)
                 self.waitOver = over
             }
             band.cancelWait = { [unowned self] in
@@ -225,13 +229,16 @@ enum A174 {
             let band = SayBandModel(store: store, recorder: Recorder(), video: Video(), reminders: reminders,
                                     makeSource: { source }, activatePlayback: {})
             band.now = { clock.date }
-            band.player = { [unowned model, unowned store] clips, minutes in
-                await model.playBand(clips, id: store.bandID, repeatMinutes: minutes) { store.url($0) }
+            band.player = { [unowned model, unowned store] clips, howLong in
+                await model.playBand(clips, id: store.bandID, repeatMinutes: howLong.repeatMinutes,
+                                     untilStopped: howLong.isUntilStopped) { store.url($0) }
             }
             band.playingPlace = { [unowned model] in model.playingBandClip }
             // As the app wires it (`AppContainer`): the wait is the player's own.
             band.prepare = { [unowned model] clips in await model.prepareBand(clips) }
-            band.startWait = { [unowned session] date, name, over in session.waitToBegin(until: date, name: name, then: over) }
+            band.startWait = { [unowned session] date, name, showsClock, over in
+                session.waitToBegin(until: date, name: name, showsClock: showsClock, then: over)
+            }
             band.cancelWait = { [unowned session] in session.cancelWait() }
             band.resumeWait = { [unowned session] in session.resumeWait() }
             band.isWaiting = { [unowned session] in session.isWaiting }

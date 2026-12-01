@@ -60,6 +60,10 @@ targets:
         excludes:
           - "Resources/Info.plist"
       - path: Shared
+      # A175 (D286, K129): the server's crisis layer and its rules for writing, as the app carries them. The file is
+      # made from the server's code (Kevin) and lives with it; the app only reads it.
+      - path: backend/supabase/functions/_shared/crisis-v1.json
+        buildPhase: resources
     dependencies:
       - package: LumenScoring
       - package: LumenVAD

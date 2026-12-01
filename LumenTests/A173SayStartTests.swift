@@ -28,7 +28,8 @@ import Testing
     }
 
     private func writer(_ server: Server, _ phone: Phone) -> SayWriter {
-        SayWriter(server: server, phone: phone, language: { "sv" })
+        // D286 (A175): the phone's own model is only asked after the crisis check; a small file in K129's form.
+        SayWriter(server: server, phone: phone, crisis: A175.crisis, language: { "sv" })
     }
 
     // MARK: The question and the three choices
@@ -70,7 +71,8 @@ import Testing
         #expect(SayHowLong.chosen(stored: SayHowLong.notChosen) == .once)
         #expect(SayHowLong.chosen(stored: 60) == .hour, "what one chose stands")
         #expect(SayHowLong.chosen(stored: 15) == .quarter)
-        #expect(SayHowLong.chosen(stored: 10) == .once, "an old time that is no longer on offer")
+        #expect(SayHowLong.chosen(stored: 10) == .minutes(10), "D287: any length can be chosen")
+        #expect(SayHowLong.chosen(stored: 100_000) == .once, "nothing that long is on offer")
         #expect(SayWhen.allCases.first == .now)
         #expect(SayHowLong.allCases.map { SayStartText.title($0) } == ["En gång", "I en kvart", "I en timme"])
         #expect(SayWhen.allCases.map { SayStartText.title($0) } == ["Nu", "Om en timme"])
@@ -111,11 +113,10 @@ import Testing
         #expect(phone.asked.isEmpty)
     }
 
-    /// A text to study from is not written by the phone's small model: when the server cannot, one line says so.
+    /// When the server cannot write, one line says so. D286 (A175): only when its model is down (503 `provider_*`)
+    /// does the phone's own model write instead; that is tested in `A175PhoneWriterTests`.
     @Test func whenTheServerCannotWriteOneLineSaysWhyAndThePhonesModelIsNotAsked() async {
         let server = Server(), phone = Phone()
-        server.written = .failure(.modelDown)
-        #expect(await writer(server, phone).write(about: "glosor vecka 12") == .failed(SayStartText.writeFailed))
         server.written = .failure(.notOnServer)
         #expect(await writer(server, phone).write(about: "glosor vecka 12") == .failed(SayStartText.writeFailed))
         server.written = .failure(.offline)
@@ -129,7 +130,7 @@ import Testing
         let before = server.topics.count
         #expect(await writer(server, phone).write(about: "   ") == .failed(SayStartText.writeFailed))
         #expect(server.topics.count == before)
-        #expect(SayStartText.writeFailed == "Det gick inte att skriva just nu. Försök igen om en stund.")
+        #expect(SayStartText.writeFailed == "Det gick inte att skriva just nu. Försök igen om en stund, eller skriv själv.")
     }
 
     // MARK: Sammanfatta (K126)
@@ -155,7 +156,7 @@ import Testing
         let server = Server(), phone = Phone()
         server.summary = .failure(.modelDown)
         #expect(await writer(server, phone).summarize(A163CompressTests.long) == .shortened("Växter gör socker av koldioxid, vatten och ljus.", by: .phone))
-        #expect(phone.asked.first?.instructions.contains("lägg inte till fakta") == true)
+        #expect(phone.asked.first?.instructions.contains("nothing that is not in the text") == true, "the server's rule, from the file (K129)")
         phone.languages = []
         #expect(await writer(server, phone).summarize(A163CompressTests.long) == .failed(SayStartText.summarizeFailed))
         server.summary = .failure(.offline)
