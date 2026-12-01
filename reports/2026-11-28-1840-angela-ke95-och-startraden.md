@@ -4,6 +4,8 @@ Angela Schrute (moln), 2026-11-28. Uppdrag: Deangelo 2026-11-27 05:52 ("Kellys f
 
 ## Kort
 
+> **Tillägg 2026-12-01:** Start-kortet och lägesraden är borttagna ur koden efter Deangelos svar (D285 punkt 4: de går emot D142, D276 och D280). Ke95 gäller som det står.
+
 - **Ke95 är gjort, alla fyra raderna.** Bilder på `fable/screens-ke95-start` (svenska och engelska, ljust och mörkt). Historiken har alltid frågan som rubrik, svaret i historiken visar frågan, AirPods-kortet har ingen egen knapp, och raderna under brickan är kortare.
 - **Starts lägesrad finns**: "AirPods anslutna · 1 200 kr · Telefonens modell redo". Den följer AirPods direkt när de sätts i eller tas ur.
 - **Huvudknappen för lyssna ligger INTE på Start.** Kortet (`StartListeningCard`) är byggt och har en bildscen, men jag har inte satt in det. Skälet står under "Fråga till Deangelo och Aron".

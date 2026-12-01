@@ -2589,24 +2589,6 @@
         }
       }
     },
-    "AirPods anslutna": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "AirPods connected"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirPods anslutna"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "AirPods disconnected. Put them back in and tap Resume.": {
       "extractionState": "manual",
       "localizations": {
@@ -11143,6 +11125,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Hastighet %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Speed %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hastighet %@"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Hej Lumen. Det här är min röst. Jag läser den här texten i lugn takt så att du kan känna igen mig. Solen gick upp över sjön, och fåglarna började sjunga i träden. Nu vet du hur jag låter.": {
       "extractionState": "manual",
       "localizations": {
@@ -12180,24 +12180,6 @@
           }
         }
       }
-    },
-    "Inga AirPods – svaren hörs i högtalaren": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "No AirPods – answers play on the speaker"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inga AirPods – svaren hörs i högtalaren"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
     "Inga AirPods – svaren spelas i högtalaren.": {
       "extractionState": "manual",
@@ -27046,24 +27028,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Telefonen stannar i fickan."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Telefonens modell redo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "The phone's model is ready"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telefonens modell redo"
           }
         }
       },

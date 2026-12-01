@@ -85,6 +85,23 @@ struct SaySegments<Option: Hashable>: View {
     }
 }
 
+/// D285 (Deangelo): "Egna kommandon" under Mer. The same screen as in Inställningar (D37, `CommandsView`), as a
+/// sheet with Klar.
+struct OwnCommandsSheet: View {
+    let store: CommandStore
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            CommandsView(store: store)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) { Button(String(localized: "Klar")) { dismiss() } }
+                }
+        }
+        .accessibilityIdentifier("say.commands.sheet")
+    }
+}
+
 /// "Skriv åt mig" (Ke99 §2a, Kevin's K126): a small sheet asks what it should be about, and "Skriv" has the text
 /// written. It is put in the field, where it is read and changed; nothing plays until Spela.
 struct WriteForMeSheet: View {

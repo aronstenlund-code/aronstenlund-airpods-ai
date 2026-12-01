@@ -159,3 +159,34 @@ av skrivkortet visar ingen kostnadsrad (scenen hade ingen kostnad iscensatt; i a
 svarat). **Inte fotat än:** iPhone SE och största texten, väntan ("Startar om 59 min"), och "Mer · Astrid · 1,5×"
 på SE som Kelly bad om.
 
+## Tillägg 2026-12-01 09:48 – Kellys fem, väntan efter Spela, Egna kommandon och SE-bilderna
+
+- **Kellys fem småsaker från bilderna** (gjorda): en text heter efter sin **första rad** under Senaste och på
+  bandet (`SayText.name`); under Mer står "**+ Lägg till fil**" och "**Hastighet 1,0×**"; **Komprimera är borta
+  under Mer** (Sammanfatta under fältet kortar hela texten; ett stycke komprimeras fortfarande med långt tryck);
+  "**eller fota en sida**" är en tonad rad med kameran; videokortet har **en** knapp och "Välj i Filer" som liten
+  rad under. (Deangelo skrev "Komprimera ett steg in"; Kelly bad bort den där – säg till om den ska tillbaka.)
+- **Mina två egna fel:** bandkortet lämnar ingen tom rad under Spela nu; bildscenen för skrivkortet har
+  kostnadsraden.
+- **Väntan efter Spela (Tobys fynd T64, Angela Schrutes rad 09:15):** kortet gav upp 25 s efter trycket, också
+  när servern svarat först efter 23 s, och 12 s innan telefonens röst (K124) hunnit göra ljudet. Nu har varje
+  väntan sin egen tid (`SayWaitClock`): serverns svar från trycket, första ljudet från att kortet började vänta,
+  och telefonens röst från att den tog över; medan telefonen gör ljudet sägs inte "Det tar längre tid än vanligt."
+  Test: `theFirstSoundIsWaitedForFromWhenTheServerAnsweredAndThePhonesVoiceFromWhenItTookOver`. **Inte provat på
+  telefon** eller i E2E än.
+- **Egna kommandon (D285):** raden står under Mer (`say.commands`) och öppnar samma skärm som Inställningar
+  (`CommandsView`, D37). **Den styr inte bandet:** kommandona är nyckelord → instruktion för svar i lyssnandet, och
+  Säg har ingen mikrofon medan något spelas (Angela Schrute bekräftar). Kelly (Ke102) vill att raden tas bort tills
+  frågan är besvarad. **Fråga till Deangelo:** ska raden stå kvar? Den är en rad att ta bort.
+- **iOS build 46603974237 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit 3f20d8d6; verifierat i CI). Nattens grenbygge 46538232935 föll på att min nya bildscen hette
+  som en gammal ("repSayWaiting"); den heter `repSayLater`. Main-bygget för A173 (46533098328) är grönt.
+- **Bilder på iPhone SE** (Fable screens 46603763721, commit 83680ef9, Simulator; alla 32 på grenen
+  `fable/screens-a173-se`): `a173-4-se-valen-skriv-mer.jpg` (valen med "Fotosyntesen" under Senaste, skrivkortet
+  med kameraraden och kostnadsraden, Mer utfällt med "+ Lägg till fil", "Hastighet 1,0×" och Egna kommandon) och
+  `a173-5-se-vantan-band-video-engelska.jpg` (väntekortet "Startar om 60 min" med Avbryt, bandet, videokortet med
+  en knapp, engelska i mörkt). **Sett i bilderna:** inget klipps på SE; Spela nu syns utan att rulla. **Ett fel
+  till hittat:** det Mer fäller ut hamnar ovanför När? och knuffar ned Spela (på SE ur bild); det flyttas till
+  precis ovanför Mer-knappen i nästa bygge. **"Mer · Astrid · 1,5×" syns inte i SE-bilden** (knappen ligger under
+  bildens nederkant); raden har en rad satt i koden, så den kan kapas men inte brytas. **Största texten är inte
+  fotad än.**
+

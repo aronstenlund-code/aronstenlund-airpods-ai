@@ -29,10 +29,11 @@ struct SayClip: Codable, Identifiable, Equatable, Sendable {
                 seconds: NoteParts.seconds(chars: text.count))
     }
 
-    /// The row in "Ditt band": the first words, "Inspelning 0:42" or "Video 2:14".
+    /// The row in "Ditt band" and the clip's name on the Lock Screen: a text's first line (Kelly: "Fotosyntesen",
+    /// not the first line run together with the next), "Inspelning 0:42" or "Video 2:14".
     var line: String {
         switch kind {
-        case .text: NoteParts.firstWords(text ?? "", max: ReadingSections.titleLimit)
+        case .text: NoteParts.firstWords(SaidText.parts(text ?? "").first ?? "", max: ReadingSections.titleLimit)
         case .recording: String(localized: "Inspelning \(SayBandText.clock(seconds))")
         case .video: String(localized: "Video \(SayBandText.clock(seconds))")
         }
