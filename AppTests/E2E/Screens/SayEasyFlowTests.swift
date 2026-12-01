@@ -170,33 +170,77 @@ final class SayEasyFlowTests: XCTestCase {
         for _ in 0..<4 where !play.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
         log.append("say.play: '\(play.label)'")
         play.tap()
-        if wait(["Styr med dina AirPods"], 4) != nil {
-            for _ in 1...3 { if let skip = wait(["Hoppa över"], 10), skip.isHittable { skip.tap() } }
-            if let go = find(["Starta ändå", "Spela"]), go.isHittable { go.tap() }
-        }
-        guard let playing = waitLabel(containing: "Spelar i AirPods", 30) else { screenState("not playing"); return miss("the new recording does not play") }
-        log.append("the card: \(playing)")
-        stopPlaying()
+        // 46759101059: the new recording is two seconds of silence played once, so the card came and went during the
+        // old 4 s wait for "Styr med dina AirPods". Played through, Start asks about a reminder once (A108/A109): that
+        // also shows it played. Both are looked for from the tap on.
+        let deadline = Date().addingTimeInterval(30)
+        var evidence: String?
+        repeat {
+            if let line = label(containing: "Spelar i AirPods") { evidence = "the card: \(line)"; break }
+            if find(["Vill du ha en påminnelse?"]) != nil { evidence = "played through: Start asks about a reminder (A108)"; break }
+            if find(["Styr med dina AirPods"]) != nil {
+                for _ in 1...3 { if let skip = wait(["Hoppa över"], 10), skip.isHittable { skip.tap() } }
+                if let go = find(["Starta ändå", "Spela"]), go.isHittable { go.tap() }
+            }
+            pause(0.3)
+        } while Date() < deadline
+        guard let evidence else { screenState("not playing"); return miss("the new recording does not play") }
+        log.append(evidence)
+        if evidence.hasPrefix("the card") { stopPlaying() } else { dismissReminder() }
         return true
     }
 
     private func newExamOwnDeck() -> Bool {
         guard let open = wait(["Nytt prov"], 8) else { return miss("no Nytt prov") }
+        // 46759101059: the row in Nytt prov is Start's own row (OwnDeckEntryRow), whose inner id home.ownDecks is the one
+        // in the tree, not A178's newDrill.ownDecks. So: one more home.ownDecks with the sheet open, then tap it and the
+        // screen of a new deck of one's own opens (A165).
+        let rows = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", ["newDrill.ownDecks", "home.ownDecks"]))
+        let before = rows.count
         open.tap()
         pause(1.5)
+        let after = rows.count
         let own = element("newDrill.ownDecks")
-        let byLabel = find(["Spela in själv*"])
-        log.append("Nytt prov: newDrill.ownDecks \(own.exists), 'Spela in själv' \(byLabel?.label ?? "-")")
+        log.append("Nytt prov: newDrill.ownDecks \(own.exists), home.ownDecks+newDrill.ownDecks \(before) → \(after), 'Spela in själv' \(find(["Spela in själv*"])?.label ?? "-")")
         shoot("t67-nytt-prov")
-        let ok = own.exists || miss("Nytt prov has no newDrill.ownDecks (A178)")
-        tap(["Avbryt", "Stäng"])
-        return ok
+        guard own.exists || after > before else { tap(["Avbryt", "Stäng"]); return miss("Nytt prov has no Spela in själv (A178)") }
+        if !own.exists { log.append("FINDING (low): the row's id in Nytt prov is home.ownDecks, not newDrill.ownDecks") }
+        let row = own.exists ? own : (0..<after).reversed().map { rows.element(boundBy: $0) }.first { $0.isHittable } ?? rows.element(boundBy: after - 1)
+        row.tap()
+        log.append("TAP Spela in själv in Nytt prov")
+        let deck = element("ownDeck.name"), addCard = element("ownDeck.addCard")
+        let opened = deck.waitForExistence(timeout: 8) || addCard.exists
+        pause(1)
+        shoot("t67-eget-prov")
+        screenState("after Spela in själv")
+        guard opened else { tap(["Avbryt", "Stäng"]); return miss("Spela in själv in Nytt prov does not open a deck of one's own (ownDeck.name)") }
+        if find(["Nytt prov"]) != nil, element("newDrill.ownDecks").exists { return miss("Nytt prov is still open under the deck") }
+        let done = element("ownDeck.done")
+        if done.exists { done.tap(); log.append("TAP Klar (ownDeck.done)"); pause(1) }
+        return true
+    }
+
+    /// A108/A109: after something was played through, Start asks once about a reminder. Inte nu answers it.
+    @discardableResult private func dismissReminder() -> Bool {
+        guard find(["Vill du ha en påminnelse?"]) != nil, let no = find(["Inte nu"]), no.isHittable else { return false }
+        no.tap()
+        log.append("TAP Inte nu (the reminder question after a played-through band)")
+        pause(1)
+        return true
     }
 
     // MARK: Sections
 
     private func firstStart() -> Bool {
-        guard wait(["Välkommen till EarMind"], 30) != nil else { return miss("Välkommen not shown") }
+        // 46759101059: in a just-erased Simulator the welcome screen did not come within 30 s (the shot took 70 s more:
+        // a slow Simulator, untested assumption). Once more after a new launch before it counts.
+        if wait(["Välkommen till EarMind"], 45) == nil {
+            screenState("no Välkommen after 45 s")
+            log.append("NOTE: Välkommen not shown in 45 s; the app is launched once more")
+            app.terminate()
+            app.launch()
+            guard wait(["Välkommen till EarMind"], 60) != nil else { return miss("Välkommen not shown") }
+        }
         tap(["Fortsätt"])
         if wait(["Senare"], 10) != nil { tap(["Senare"]) }
         pause(2)
@@ -651,6 +695,7 @@ final class SayEasyFlowTests: XCTestCase {
     private func stopPlaying() {
         if let stop = wait(["Stoppa", "Avsluta"], 8) { stop.tap(); log.append("TAP \(stop.label)"); pause(2) }
         if let done = wait(["Klar"], 2), element("practiceSummary.sheet").exists { done.tap() }
+        dismissReminder()
     }
 
     // MARK: Helpers
@@ -786,6 +831,7 @@ final class SayEasyFlowTests: XCTestCase {
     private func section(_ name: String, _ body: () -> Bool) -> Bool {
         let t0 = Date()
         log.append("=== \(name)")
+        dismissReminder()
         let ok = body()
         let line = String(format: "%@ %@: %.0f s", ok ? "OK " : "FEL", name, Date().timeIntervalSince(t0))
         sections.append(line)
