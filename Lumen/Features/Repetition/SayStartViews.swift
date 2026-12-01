@@ -209,8 +209,7 @@ struct SayAnswersRow: View {
         HStack(spacing: 8) {
             Text(verbatim: words)
                 .font(.subheadline.weight(.semibold))
-                .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
+                .fixedSize(horizontal: false, vertical: true) // never cut: at the largest text it is three rows
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("say.answers.words")
             Button(action: onChange) {
@@ -274,6 +273,10 @@ struct SayTimeSheet: View {
                 .navigationTitle(SayStartText.whenStart)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
+                    // On an iPhone SE at the largest text the bar cut the question ("När ska det bö…"); it shrinks to fit.
+                    ToolbarItem(placement: .principal) {
+                        Text(verbatim: SayStartText.whenStart).font(.headline).lineLimit(1).minimumScaleFactor(0.6)
+                    }
                     ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Avbryt")) { dismiss() } }
                     ToolbarItem(placement: .confirmationAction) {
                         Button(String(localized: "Klar")) {
