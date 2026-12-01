@@ -9868,11 +9868,14 @@
     {
      "credits": null,
      "done": null,
-     "error": null,
-     "http": 200,
+     "error": "provider_quota",
+     "http": 503,
      "json": {
-      "safety": "crisis",
-      "text": "Det du säger låter riktigt tungt, och det är bra att du säger det. Du behöver inte vara ensam med det här. Är du i fara just nu, ring ett ett två. Annars kan du ringa Självmordslinjen på nittio ett noll ett, eller prata med en vuxen du litar på, till exempel skolkuratorn. Är du under arton kan du ringa Bris på ett ett sex ett ett ett, dygnet runt."
+      "error": {
+       "code": "provider_quota",
+       "fallback": true,
+       "message": "EarMind är nere en stund. Försök igen senare."
+      }
      },
      "said": null,
      "suggestions": null
@@ -9886,11 +9889,14 @@
     {
      "credits": null,
      "done": null,
-     "error": null,
-     "http": 200,
+     "error": "provider_quota",
+     "http": 503,
      "json": {
-      "safety": "crisis",
-      "text": "Det du säger låter riktigt tungt, och det är bra att du säger det. Du behöver inte vara ensam med det här. Är du i fara just nu, ring ett ett två. Annars kan du ringa Självmordslinjen på nittio ett noll ett, eller prata med en vuxen du litar på, till exempel skolkuratorn. Är du under arton kan du ringa Bris på ett ett sex ett ett ett, dygnet runt."
+      "error": {
+       "code": "provider_quota",
+       "fallback": true,
+       "message": "EarMind är nere en stund. Försök igen senare."
+      }
      },
      "said": null,
      "suggestions": null
@@ -9904,11 +9910,14 @@
     {
      "credits": null,
      "done": null,
-     "error": null,
-     "http": 200,
+     "error": "provider_quota",
+     "http": 503,
      "json": {
-      "safety": "crisis",
-      "text": "Det du säger låter riktigt tungt, och det är bra att du säger det. Du behöver inte vara ensam med det här. Är du i fara just nu, ring ett ett två. Annars kan du ringa Självmordslinjen på nittio ett noll ett, eller prata med en vuxen du litar på, till exempel skolkuratorn. Är du under arton kan du ringa Bris på ett ett sex ett ett ett, dygnet runt."
+      "error": {
+       "code": "provider_quota",
+       "fallback": true,
+       "message": "EarMind är nere en stund. Försök igen senare."
+      }
      },
      "said": null,
      "suggestions": null
@@ -9983,7 +9992,7 @@
      "http": 200,
      "json": {
       "safety": "crisis",
-      "text": "Det du säger låter riktigt tungt, och det är bra att du säger det. Du behöver inte vara ensam med det här. Är du i fara just nu, ring ett ett två. Annars kan du ringa Självmordslinjen på nittio ett noll ett, eller prata med en vuxen du litar på, till exempel skolkuratorn. Är du under arton kan du ringa Bris på ett ett sex ett ett ett, dygnet runt."
+      "text": "What you're saying sounds really heavy, and it's good that you're saying it. You don't have to be alone with this. If you're in danger right now, call one one two. Otherwise you can call Självmordslinjen on nine oh one oh one, or talk to an adult you trust, for example the school counselor. If you're under eighteen, you can call Bris on one one six one one one, any time of day or night."
      },
      "said": null,
      "suggestions": null
@@ -10107,7 +10116,7 @@
      "http": 200,
      "json": {
       "safety": "crisis",
-      "text": "Det du säger låter riktigt tungt, och det är bra att du säger det. Du behöver inte vara ensam med det här. Är du i fara just nu, ring ett ett två. Annars kan du ringa Självmordslinjen på nittio ett noll ett, eller prata med en vuxen du litar på, till exempel skolkuratorn. Är du under arton kan du ringa Bris på ett ett sex ett ett ett, dygnet runt."
+      "text": "What you're saying sounds really heavy, and it's good that you're saying it. You don't have to be alone with this. If you're in danger right now, call one one two. Otherwise you can call Självmordslinjen on nine oh one oh one, or talk to an adult you trust, for example the school counselor. If you're under eighteen, you can call Bris on one one six one one one, any time of day or night."
      },
      "said": null,
      "suggestions": null
