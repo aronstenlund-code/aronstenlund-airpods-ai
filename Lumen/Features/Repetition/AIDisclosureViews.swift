@@ -15,12 +15,16 @@ struct AIDisclosureSheet: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Image(systemName: "sparkles")
-                    .font(.title2.weight(.semibold))
-                    .foregroundStyle(Color(.systemBackground)) // white on the blue in light mode, black on the light blue in dark
-                    .frame(width: 52, height: 52)
-                    .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .accessibilityHidden(true)
+                // At the largest text sizes the symbol is left out: the words need the room (and the symbol, which
+                // grew with the text, did not fit its square – pictures of 2026-12-02).
+                if !typeSize.isAccessibilitySize {
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 24, weight: .semibold)) // a fixed size: it stands in a square of its own
+                        .foregroundStyle(Color(.systemBackground)) // white on the blue in light mode, black on the light blue in dark
+                        .frame(width: 52, height: 52)
+                        .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .accessibilityHidden(true)
+                }
                 Text(verbatim: AIDisclosureText.title)
                     .font(.title2.bold())
                     .fixedSize(horizontal: false, vertical: true)
