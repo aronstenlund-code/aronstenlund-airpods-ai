@@ -166,6 +166,10 @@ final class RepetitionModel {
     /// buttons are not shown then.
     var writer: SayWriter?
 
+    /// A183 (D299): the yes or no to third-party AI, for the views (the sheet and its line). Nil in tests and
+    /// scenes without it. The block itself is in the clients, whatever a view does.
+    var aiConsent: AIConsent?
+
     /// D285: the user's own keyword commands (D37), for "Egna kommandon" under Mer in Säg i AirPods. The store is
     /// the listening's own; nil in tests and scenes without it: the row is not shown then.
     @ObservationIgnored var ownCommands: CommandStore?

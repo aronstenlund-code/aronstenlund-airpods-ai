@@ -42,8 +42,11 @@ enum A183 {
         #expect(consent.answer == .yes && consent.allows && consent.answeredAt == t0)
         let again = AIConsent(defaults: defaults, isRequired: true)
         #expect(again.answer == .yes && again.allows && again.answeredAt == t0, "saved: there after the app was closed")
-        again.set(.no) // taken back in Inställningar
-        #expect(!again.allows && AIConsent(defaults: defaults, isRequired: true).answer == .no)
+        #expect(again.isGranted && !again.wouldAsk)
+        again.revoke() // taken back in Inställningar
+        #expect(!again.allows && !again.isGranted && again.wouldAsk && AIConsent(defaults: defaults, isRequired: true).answer == .no)
+        again.grant()
+        #expect(again.answer == .yes)
     }
 
     /// Until the sheet is in the app (A184) the block is off, so nothing that works today stops working.

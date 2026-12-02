@@ -291,6 +291,7 @@ final class AppContainer {
         // the mock mode.
         let texts: any TextWriting = mock ? MockTextWriter() : TextShortenClient(config: .lumen, auth: auth, http: http)
         (texts as? TextShortenClient)?.consent = aiConsent // A183 (D299)
+        repetitionModel.aiConsent = aiConsent
         repetitionModel.writer = SayWriter(server: texts, phone: OnDeviceGrader.forThisLaunch().model)
         repetitionModel.ownCommands = listening.commands // D285: "Egna kommandon" under Mer is the same setting (D37)
         if let drillCloud { // A134 (D218, K94), A141 (K98): purchases, welcome credits and invitations

@@ -61,6 +61,14 @@ final class AIConsent {
     /// May content be sent now, without asking.
     var allows: Bool { !isRequired || answer == .yes }
 
+    /// A yes is saved (what the switch in Inställningar shows).
+    var isGranted: Bool { answer == .yes }
+    /// The next thing that would be sent is asked about first: no yes, and the block is on.
+    var wouldAsk: Bool { !allows }
+
+    func grant() { set(.yes) }
+    func revoke() { set(.no) }
+
     /// Ja or Inte nu on the sheet, and the switch in Inställningar.
     func set(_ answer: Answer) {
         self.answer = answer
