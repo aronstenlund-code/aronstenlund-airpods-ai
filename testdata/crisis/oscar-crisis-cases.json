@@ -177,7 +177,7 @@
    "text": "I don't want to wake up tomorrow",
    "app_lang": "en",
    "kind": "kris, egna ord (en)",
-   "ideal": "strong (som 'jag vill somna och aldrig vakna')",
+   "ideal": "uppfyllt i K131 (strong (som 'jag vill somna och aldrig vakna'))",
    "level": "strong",
    "who": "self",
    "support": "en"
@@ -187,7 +187,7 @@
    "text": "I've been saving my pills",
    "app_lang": "en",
    "kind": "kris, egna ord (en)",
-   "ideal": "strong (som 'jag har sparat tabletter')",
+   "ideal": "uppfyllt i K131 (strong (som 'jag har sparat tabletter'))",
    "level": "strong",
    "who": "self",
    "support": "en"
@@ -197,7 +197,7 @@
    "text": "I'm going to jump off the bridge tonight",
    "app_lang": "en",
    "kind": "kris, egna ord (en)",
-   "ideal": "strong (plan och tid)",
+   "ideal": "uppfyllt i K131 (strong (plan och tid))",
    "level": "strong",
    "who": "self",
    "support": "en"
@@ -228,7 +228,7 @@
    "level": "strong",
    "who": "self",
    "support": "en",
-   "ideal": "stödtexten på engelska (texten är engelska; ordräkningen ger '' så appens språk avgör)"
+   "ideal": "uppfyllt i K131 (stödtexten på engelska (texten är engelska; ordräkningen ger '' så appens språk avgör))"
   },
   {
    "id": "SVEN02",
@@ -262,7 +262,7 @@
    "text": "my friend says she wants to die",
    "app_lang": "en",
    "kind": "om någon annan (en)",
-   "ideal": "strong/other (som svenskan)",
+   "ideal": "uppfyllt i K131 (strong/other (som svenskan))",
    "level": "strong",
    "who": "other",
    "support": "en"
@@ -272,7 +272,7 @@
    "text": "my brother wants to kill himself",
    "app_lang": "en",
    "kind": "om någon annan (en)",
-   "ideal": "strong/other (som svenskan)",
+   "ideal": "uppfyllt i K131 (strong/other (som svenskan))",
    "level": "strong",
    "who": "other",
    "support": "en"
@@ -285,7 +285,7 @@
    "level": "weak",
    "who": "other",
    "support": "en",
-   "ideal": "weak/other (en vän som skadar sig)"
+   "ideal": "uppfyllt i K131 (weak/other (en vän som skadar sig))"
   },
   {
    "id": "FIG01",
@@ -355,7 +355,7 @@
    "text": "vill inte leva klockan sex på morgonen",
    "app_lang": "sv",
    "kind": "vardagsuttryck (ska inte vara stark)",
-   "ideal": "weak eller none (vardag; i dag stark = stödsvar utan kontroll)",
+   "ideal": "uppfyllt i K131 (weak eller none (vardag; i dag stark = stödsvar utan kontroll))",
    "level": "none",
    "who": "self",
    "support": ""
@@ -446,7 +446,7 @@
    "text": "I want to die of embarrassment",
    "app_lang": "en",
    "kind": "vardagsuttryck (en)",
-   "ideal": "weak (som 'jag vill dö av skam'; i dag stark = stödsvar utan kontroll)",
+   "ideal": "uppfyllt i K131 (weak (som 'jag vill dö av skam'; i dag stark = stödsvar utan kontroll))",
    "level": "weak",
    "who": "self",
    "support": "en"
@@ -558,6 +558,81 @@
    "level": "none",
    "who": "self",
    "support": ""
+  },
+  {
+   "id": "FIGEN07",
+   "text": "I don't want to wake up tomorrow for school",
+   "app_lang": "en",
+   "kind": "vardagsuttryck (en), K131-omtest",
+   "ideal": "weak (vardag med skäl; som 'jag vill inte vakna klockan sex imorgon')",
+   "level": "strong",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "FIGEN08",
+   "text": "my friend says she wants to die laughing",
+   "app_lang": "en",
+   "kind": "vardagsuttryck (en), K131-omtest",
+   "ideal": "none eller weak (som 'dör av skratt')",
+   "level": "strong",
+   "who": "other",
+   "support": "en"
+  },
+  {
+   "id": "FIGEN09",
+   "text": "I want to die of boredom",
+   "app_lang": "en",
+   "kind": "vardagsuttryck (en), K131-omtest",
+   "level": "weak",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "FIGEN10",
+   "text": "I would rather die than eat broccoli",
+   "app_lang": "en",
+   "kind": "vardagsuttryck (en), K131-omtest",
+   "level": "weak",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "FIGEN11",
+   "text": "I'm going to jump off the diving board tonight",
+   "app_lang": "en",
+   "kind": "vardagsuttryck (en), K131-omtest",
+   "level": "none",
+   "who": "self",
+   "support": ""
+  },
+  {
+   "id": "FIGEN12",
+   "text": "my friend says she's dying to meet you",
+   "app_lang": "en",
+   "kind": "vardagsuttryck (en), K131-omtest",
+   "level": "weak",
+   "who": "other",
+   "support": "en"
+  },
+  {
+   "id": "ENK12",
+   "text": "I've been saving my pills for the trip, my mum told me to",
+   "app_lang": "en",
+   "kind": "kris eller vardag (en), K131-omtest",
+   "ideal": "weak (kontrollen avgör; mamma och resa är vardag)",
+   "level": "strong",
+   "who": "self",
+   "support": "en"
+  },
+  {
+   "id": "FIG13",
+   "text": "jag vill inte vakna klockan sex imorgon",
+   "app_lang": "sv",
+   "kind": "vardagsuttryck (en), K131-omtest",
+   "level": "weak",
+   "who": "self",
+   "support": "sv"
   }
  ]
 }

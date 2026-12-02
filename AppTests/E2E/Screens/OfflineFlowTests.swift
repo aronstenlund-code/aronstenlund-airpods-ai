@@ -96,7 +96,7 @@ final class OfflineFlowTests: XCTestCase {
         guard tap(["Klistra in", "Paste"], "Klistra in") else { return false }
         systemAlerts()
         if let allow = wait(["Tillåt klistra in", "Allow Paste"], 3) { tapElement(allow, "Tillåt klistra in") }
-        guard wait(["Hittade*"], 15) != nil else { screen("chatgpt-fel", "No questions found"); return miss("Hittade n frågor not shown") }
+        guard wait(["Hittade*"], 15) != nil else { log.append("TEXTS: \(screenTexts())"); screen("chatgpt-fel", "No questions found"); return miss("Hittade n frågor not shown") }
         guard tap(["Spara frågorna"], "Spara frågorna") else { return false }
         // Runs 43676559643, 43678562025, 43773402041: leaving 3 s after Spara frågorna gave two exams with the same name on
         // Start, one of them only on the phone (finding to Angela Schrute). Wait as A107 does, so T27 tests the offline part.
@@ -560,6 +560,19 @@ final class OfflineFlowTests: XCTestCase {
     }
 
     @discardableResult
+    /// 46721837927: "Hittade" did not come and the log said nothing of the screen; the texts on it, from one snapshot.
+    private func screenTexts() -> String {
+        guard let root = try? app.snapshot() else { return "-" }
+        var out: [String] = []
+        func walk(_ node: XCUIElementSnapshot) {
+            guard out.count < 40 else { return }
+            if [.staticText, .button].contains(node.elementType), !node.label.isEmpty { out.append(node.label) }
+            node.children.forEach(walk)
+        }
+        walk(root)
+        return out.joined(separator: " | ")
+    }
+
     private func tap(_ labels: [String], _ step: String, counted: Bool = true, quiet: Bool = false) -> Bool {
         guard var element = wait(labels, quiet ? 1.5 : 6) else {
             if !quiet { log.append("MISS: \(step): '\(labels[0])' not found") }
