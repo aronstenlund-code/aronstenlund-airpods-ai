@@ -20,6 +20,8 @@ struct ComebackE2ETests {
         defaults.set(true, forKey: "RepetitionMock")
         defaults.set(false, forKey: STTSettings.cloudKey)
         defer { defaults.removeObject(forKey: "RepetitionMock") }
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         let repetition = try #require(container.listening.repetition)
         for drill in repetition.drills { repetition.delete(drill) }

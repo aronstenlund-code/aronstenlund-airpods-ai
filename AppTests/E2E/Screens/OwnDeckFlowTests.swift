@@ -34,6 +34,8 @@ final class OwnDeckFlowTests: XCTestCase {
         app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-FakeOwnRecorder", "1"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+        if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
 
         guard section("Första starten till Start", { firstStart() }) else { return }

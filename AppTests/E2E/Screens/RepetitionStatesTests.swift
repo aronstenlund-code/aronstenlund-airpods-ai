@@ -45,6 +45,8 @@ final class RepetitionStatesTests: XCTestCase {
         var report: [String] = []
         // The icon: install happened through xcodebuild; the home screen shows CFBundleDisplayName under it.
         let app = XCUIApplication()
+        // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+        if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
         app.terminate()
         XCUIDevice.shared.press(.home)
@@ -68,6 +70,8 @@ final class RepetitionStatesTests: XCTestCase {
         for scene in scenes {
             let app = XCUIApplication()
             app.launchArguments = ["-LumenScreenshot", scene, "-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
+            // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+            if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
             app.launch()
             RunLoop.current.run(until: Date().addingTimeInterval(2))
             let texts = Set(Self.labels(in: app.debugDescription))
@@ -94,6 +98,8 @@ final class RepetitionStatesTests: XCTestCase {
     private func check(_ scene: String, _ what: String, has: [String], hasNot: [String]) {
         let app = XCUIApplication()
         app.launchArguments = ["-LumenScreenshot", scene, "-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
+        // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+        if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
         RunLoop.current.run(until: Date().addingTimeInterval(2.5))
         let tree = app.debugDescription

@@ -23,6 +23,8 @@ final class SettingsLayoutFlowTests: XCTestCase {
         // @AppStorage writes, so the tap on Avancerat could never fold it out. A new installation has it folded in.
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+        if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
         defer {
             try? log.joined(separator: "\n").write(to: URL(fileURLWithPath: folder).appending(path: "t63-log.txt"), atomically: true, encoding: .utf8)

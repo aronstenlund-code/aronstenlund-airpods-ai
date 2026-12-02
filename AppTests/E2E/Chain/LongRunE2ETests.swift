@@ -78,6 +78,8 @@ struct LongRunE2ETests {
         setenv("LUMEN_AUDIO_GAP", "20", 1) // one question about every 25 s: inside the backend's per-user limits
         UserDefaults.standard.set(false, forKey: VoiceSettings.speakKey)
 
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         _ = try #require(container.capture as? FileCaptureService, "the container did not take the files")
         let model = container.listening

@@ -110,6 +110,8 @@ struct OutageE2ETests {
         URLProtocol.registerClass(OutageStub.self)
         defer { URLProtocol.unregisterClass(OutageStub.self) }
 
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         let model = container.listening
         container.consent.grant()

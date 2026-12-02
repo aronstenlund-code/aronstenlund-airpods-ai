@@ -22,6 +22,8 @@ final class LaunchTimeTests: XCTestCase {
         func timed(until labels: [String], hittable: Bool = false) -> Double? {
             app.terminate()
             let t0 = Date()
+            // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+            if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
             app.launch()
             let deadline = t0.addingTimeInterval(60)
             while Date() < deadline {
