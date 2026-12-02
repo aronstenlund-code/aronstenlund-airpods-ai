@@ -200,7 +200,8 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 > For an hour, Until I stop, Pick a length…) are one tap away. Typed text is spoken with text-to-speech. Playback is
 > always started by the user and always visible: the card shows "Playing in AirPods" and the time left (or "Repeats
 > until you stop") with Stop, and the system Now Playing controls are used. There is no hidden mode (for a later start,
-> see 11). The microphone is used only when the user taps Record, after iOS asks; typed text never uses it. Under More,
+> see 11). Before anything is sent to Anthropic or ElevenLabs for the first time, the app shows a short sheet and asks
+> (see 13). The microphone is used only when the user taps Record, after iOS asks; typed text never uses it. Under More,
 > "How should it sound?" lets the user describe a style; the app suggests a voice, or the user picks one (previews are
 > free).
 >
@@ -220,6 +221,10 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 > Inviting a friend gives 2,000 credits after the friend plays a first text. Credit packs are consumables. The weekly
 > pass is an auto-renewable subscription; price, renewal and how to cancel are shown next to the purchase button, with
 > links to Terms and Privacy. Purchases are verified on our server.
+> For this review: Record and Attach a video cost nothing, and the 1,500 free monthly credits are enough to try Say in
+> AirPods with a short text. The smallest quiz (3 questions) needs about
+> 2,000 credits: buying the 500-credit pack in the sandbox is enough (no charge in review). No sign-in or password is
+> needed.
 >
 > 5. Account: an anonymous account is created on first launch. The account and everything on the server can be deleted
 > in the app: Settings › Account › Delete account. Feedback and reports are sent only when the user taps them.
@@ -243,7 +248,7 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 
 Punkt 2 ("The microphone is never used") stämmer fortfarande. Punkt 1 är ändrad 2026-11-30: med Spela in på Säg-skärmen (D280) används mikrofonen där, men bara när användaren trycker Spela in.
 
-**Punkt 11 (D281/A174/D287/D290, bara om bandet och väntan finns i bygget och väntan är provad på Arons iPhone). Punkt 12 (D280/K126/A175) ny i Ke106/O112.** **O112 H3 (öppen, Deangelo/Aron):** en lång tyst väntan (t.ex. 07:00 vald kl. 23) är det 2.5.4 avslår; beslutas en gräns (t.ex. tystnad högst en timme, längre via påminnelsen) skrivs punkt 11 om till exakt det.
+**Punkt 11 (D281/A174/D287/D290/D298):** skriven efter D298 (tystnad bara högst en timme, längre bort en påminnelse). **Gäller först när A182 är på main och i bygget**, och väntan är provad på Arons iPhone. **Punkt 12** (D280/K126/A175). **Punkt 13** (D299) bara när A183/A184 är i bygget. **Punkt 4, granskarens krediter (Ke107):** sandlådeköp av 500-paketet räcker till minsta provet; ändras om välkomsten (5 000, K130) slås på.
 Ke100/Kelly 2026-11-30: Angela Schrutes text nedan (ur koden, A174) är den som gäller; min kortare text lovade "Pause and
 Stop" under väntan, vilket inte stämmer (under väntan gör trycken ingenting; Avbryt finns i appen). Punkt 1 är ändrad
 samtidigt. Risken med 2.5.4 står kvar nedan.
@@ -254,17 +259,22 @@ samtidigt. Risken med 2.5.4 står kvar nedan.
 > taken out of the video on the phone; the video is never uploaded and is not kept. Recordings and video audio are
 > played exactly as they are, stay on the phone and use no credits. The clips play in order as a playlist: once, for
 > 15 minutes, for an hour, for a length the user picks (up to 24 hours), or until the user taps Stop.
-> "In an hour" and "Pick a time…" (a time today or tomorrow) are a scheduled playback that the user starts themselves, for example before a walk or a bus ride, so
-> they do not have to take the phone out again. When the user taps "Play in an hour", EarMind becomes the Now Playing
-> app at once: the Lock Screen and Control Center show "Starts in 59 min" with a running clock, and the playlist
-> starts at that time, also with the screen locked. While it waits, the app keeps its audio session active with
-> silence, in the same session the playlist is then played in. This is the only way iOS lets an app start audio at a
-> time the user chose while the phone is locked. The background audio mode is used for nothing else: the wait is always
-> visible in Now Playing, it ends when the playlist starts, and "Cancel" in the app ends it at once. A phone call or
-> another app's audio pauses it; the playlist then starts when the interruption is over. AlarmKit is not used, because
-> the playlist is the user's own audio in their earbuds, not an alarm sound.
-> To try it without waiting an hour: Say in AirPods › Type or paste › type a text › When: Pick a time… › choose a time
-> two minutes from now › Play. A screen recording of the whole flow on a locked iPhone is attached.
+> "In an hour" and "Pick a time…" (a time today or tomorrow) start the playlist later. The user starts it themselves,
+> for example before a walk or a bus ride, so they do not have to take the phone out again.
+> - At most one hour away (In an hour, or a time within the hour): when the user taps Play, EarMind becomes the Now
+>   Playing app at once. The Lock Screen and Control Center show "Starts in 59 min" with a running clock, and the
+>   playlist starts at that time, also with the screen locked. While it waits, the app keeps its audio session active
+>   with silence, in the same session the playlist is then played in; this is the only way iOS lets an app start audio
+>   at a time the user chose while the phone is locked. The wait is always visible in Now Playing, it ends when the
+>   playlist starts, and "Cancel" in the app ends it at once. A phone call or another app's audio pauses it; the
+>   playlist then starts when the interruption is over.
+> - More than one hour away: nothing runs in the background. The app schedules a notification at that time ("Time
+>   to listen – Tap here to start it in your AirPods."), and the playlist plays when the user taps it. The app says so
+>   when the time is picked.
+> The background audio mode is used for nothing else. AlarmKit is not used, because the playlist is the user's own audio
+> in their earbuds, not an alarm sound.
+> To try it without waiting: Say in AirPods › Type or paste › type a text › When: Pick a time… › a time two minutes
+> from now › Play, and lock the phone. A screen recording of the whole flow on a locked iPhone is attached.
 >
 > 12. Write it for me and Summarize (Say in AirPods › Type or paste): the user types a topic, for example
 > "photosynthesis for grade 8", and EarMind writes a short text to listen to; or it shortens a text the user pasted.
@@ -272,6 +282,13 @@ samtidigt. Risken med 2.5.4 står kvar nedan.
 > Foundation Models) writes it and the app says so. The result is shown and can be edited before anything is played.
 > Topics go through the same safety check as answers: a crisis topic gets a short support message with helplines
 > instead of a text.
+>
+> 13. Third-party AI (guideline 5.1.2(i)): the first time anything is sent to Anthropic (Claude) or ElevenLabs outside
+> the listening modes (reading a text with an AI voice, Write it for me, Summarize, Compress, a new quiz from photos,
+> text or documents), the app shows a short sheet: what is sent, to whom, and what stays on the phone, with "I
+> understand, continue" and "Not now". The answer is saved and can be changed in Settings › Privacy and consent. With
+> "Not now", everything that stays on the phone still works: the user's own recordings, videos, and the phone's own
+> voice and model.
 
 ~~**Punkt 1 måste ändras samtidigt**~~ **Gjort (Kelly, 2026-11-30):** punkt 1 säger nu "Playback is always started by the user and always visible …; there is no hidden mode (for "In an hour", see 11)".
 
