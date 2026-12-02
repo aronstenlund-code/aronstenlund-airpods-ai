@@ -694,6 +694,12 @@ final class SayEasyFlowTests: XCTestCase {
             let open = element(choice)
             guard open.waitForExistence(timeout: 8) else { return miss("no \(choice)") }
             open.tap(); pause(1)
+            // 46793057547: the first tap after the first start left the three choices standing (no recorder, no alert);
+            // the earlier runs opened it at once. Once more, and the log says so.
+            if !element("say.record").waitForExistence(timeout: 5), open.exists, open.isHittable {
+                log.append("NOTE: \(choice) did not open the recorder; tapped once more")
+                open.tap(); pause(1)
+            }
         }
         guard let start = button("say.record") else { log.append("labels: \(texts())"); return miss("no say.record") }
         start.tap()
