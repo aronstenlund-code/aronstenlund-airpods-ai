@@ -128,7 +128,7 @@ Klockslag skrivs som telefonen visar tid (svenska 07:00, engelska efter telefone
 | Hjulet, rubrik | När ska det börja? · Klar | When should it start? · Done |
 | Valt klockslag (i valet) | 07:00 · I morgon 07:00 | 7:00 AM · Tomorrow 7:00 AM |
 | Raden före Spela | Det börjar 07:00. Ha dina AirPods i. · Det börjar i morgon 07:00. Ha dina AirPods i. | It starts at 7:00 AM. Keep your AirPods in. · It starts tomorrow at 7:00 AM. Keep your AirPods in. |
-| Knappen | Spela 07:00 · Spela 07:00, i en timme | Play at 7:00 AM · Play at 7:00 AM, for an hour |
+| Knappen | Spela 07:00 · Spela i morgon 07:00 (bara tiden i knappen; längden i raden ovanför: "I 1 tim 30 min." / "Tills du stoppar.", D297) | Play at 7:00 AM · Play tomorrow at 7:00 AM (length in the line above: "For 1 h 30 min." / "Until you stop.") |
 | Väntekortet och låsskärmen | Startar 07:00 · Startar i morgon 07:00 · Startar strax (sista minuten) · Avbryt | Starts at 7:00 AM · Starts tomorrow at 7:00 AM · Starting soon · Cancel |
 | Hur länge?, nya val | Tills jag stoppar · Välj längd… | Until I stop · Pick a length… |
 | Hjulet, rubrik | Hur länge? · tim · min · Klar | How long? · h · min · Done |
@@ -139,3 +139,5 @@ Klockslag skrivs som telefonen visar tid (svenska 07:00, engelska efter telefone
 
 Väljer man ett klockslag som redan har varit i dag blir det i morgon, och valet säger det ("I morgon 07:00"); ingen
 extra knapp för i dag/i morgon. "Om en timme" behåller sina ord ("Startar om 59 min").
+
+**Största textstorlekarna (D297, A177):** de tre valen visar bara sin titel (raden under läses av VoiceOver), så att valen syns tillsammans. Godkänt av Kelly 2026-12-02.
