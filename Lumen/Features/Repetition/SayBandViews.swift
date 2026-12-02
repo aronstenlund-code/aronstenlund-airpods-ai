@@ -35,7 +35,9 @@ struct SayOpenHeader: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: choice.symbol).foregroundStyle(SayText.accent).accessibilityHidden(true)
-            Text(verbatim: SayStartText.title(choice)).font(.subheadline.weight(.semibold))
+            Text(verbatim: SayStartText.title(choice))
+                .font(.subheadline.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true) // at the largest text it wraps; it is never cut
             Spacer(minLength: 8)
             Button(action: onClose) {
                 Image(systemName: "xmark")
@@ -352,8 +354,9 @@ struct SayBandCard: View {
                                     identifier: "say.howLong", firstRow: 3,
                                     choose: (SayStartText.pickLength, { askingLength = true }), compact: compact)
                     }
-                    if SayBandText.saysBattery(when, howLong, now: Date()) {
-                        Text(verbatim: SayBandText.battery)
+                    // Kelly (2026-12-01 21:40): the length, where the button says the time only, and the battery's words.
+                    if let line = SayStartText.underLine(when, howLong) {
+                        Text(verbatim: line)
                             .font(.footnote)
                             .foregroundStyle(SayText.dim)
                             .fixedSize(horizontal: false, vertical: true)
@@ -404,22 +407,24 @@ struct SayBandCard: View {
     /// One clip: its kind, its first words (or "Inspelning 0:42", "Video 2:14"), and for one's own sound "Lyssna".
     private func row(_ clip: SayClip, at index: Int) -> some View {
         let listens = band.previewing == clip.id
+        // At the largest text sizes the length stands under the name, so the name has the row's width.
+        let stacks = typeSize.isAccessibilitySize
+        let length = Text(verbatim: NoteText.about(clip.seconds)).font(.footnote).foregroundStyle(SayText.dim).monospacedDigit()
         return HStack(spacing: 10) {
             Image(systemName: symbol(clip.kind))
                 .foregroundStyle(SayText.accent)
                 .frame(minWidth: 26) // at the largest text the symbol is wider, and it went in over the name
                 .accessibilityHidden(true)
             // Kelly (review of A173): a text is called by its first line only.
-            Text(verbatim: clip.kind == .text ? SayText.name(clip.text ?? "") : clip.line)
-                .font(.body)
-                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: clip.kind == .text ? SayText.name(clip.text ?? "") : clip.line)
+                    .font(.body)
+                    .lineLimit(stacks ? 2 : 1)
+                if stacks, clip.kind == .text { length }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
             if clip.kind == .text {
-                Text(verbatim: NoteText.about(clip.seconds))
-                    .font(.footnote)
-                    .foregroundStyle(SayText.dim)
-                    .monospacedDigit()
-                    .fixedSize()
+                if !stacks { length.fixedSize() }
             } else {
                 Button {
                     if listens { band.stopPreview() } else { Task { await band.preview(clip.id) } }
@@ -515,7 +520,7 @@ struct SayBandCard: View {
         } label: {
             HStack(spacing: 8) {
                 if isStarting { ProgressView().controlSize(.small) } else { Image(systemName: when == .now ? "play.fill" : "clock").accessibilityHidden(true) }
-                Text(verbatim: SayStartText.play(when, howLong))
+                Text(verbatim: SayStartText.button(when, howLong))
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)

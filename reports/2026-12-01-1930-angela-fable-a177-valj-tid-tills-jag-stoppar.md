@@ -121,3 +121,60 @@ Inga nya. Det som väntar på sin tid står hela tiden på skärmen med klocksla
   ritas (**otestat antagande**); scenen tas om i körningen med största text.
 - D295 (Deangelo): bandet styrs med tryck och Siri, och raden Egna kommandon förblir dold. Inget att göra hos mig.
 - Kvar: bilder i största text (17 Pro och SE), en körning i taget.
+
+## Tillägg 2026-12-01 23:50 – Kellys knapp (bara tiden) och största text
+
+**Kellys småsak (21:40):** med ett valt klockslag och en längd bröts knappen på två rader ("Spela i morgon
+07:00, i 1 tim 30 min"). Nu säger knappen bara tiden – "Spela i morgon 07:00" / "Play tomorrow at 7:00 AM" – och
+längden står i raden ovanför knappen, före batteriorden: "I 1 tim 30 min. Det drar batteri. Ladda gärna
+telefonen." / "For 1 h 30 min. It uses battery. Charging helps." Med Nu och Om en timme står längden kvar i
+knappen ("Spela nu, i 1 tim 30 min"). Kod: `SayStartText.splitsLength`, `button`, `underLine`, `lengthLine`
+(`SayStart.swift`); Angela Schrutes `play` är orörd. Två nya ord i katalogen: "I %@." / "For %@." och "Tills du
+stoppar." / "Until you stop." (för Kellys granskning). På en låg skärm med hopfälld rad syns inte raden ovanför
+knappen; där står längden i raden "I morgon 07:00 · 1 tim 30 min · Ändra".
+
+**Största text (bilderna Deangelo och Kelly bad om).** Första körningen (iPhone 17 Pro) visade tre fel, och
+körningen på iPhone SE två till. Alla fem är rättade:
+
+1. **Bara ett och ett halvt val fick plats på första skärmen.** Vid de största textstorlekarna säger ett val nu
+   bara sin titel (raden under läses fortfarande upp av VoiceOver; ett påbörjat utkast visas alltid). På
+   17 Pro syns alla tre valen; på SE syns två hela och början av det tredje (`SayStart.showsChoiceLine`).
+2. **Kortets rubrik kapades ibland** ("Skriv eller kli…"): den bryts nu på två rader.
+3. **Klippens namn blev trånga på bandet** ("Foto-syntes…"): längden står under namnet vid de största storlekarna.
+4. **SE: raden "I morgon 07:00 · 1 tim…" kapades:** den kapas aldrig, utan blir tre rader.
+5. **SE: tidshjulets fråga kapades** ("När ska det bö…"): den krymper så att den får plats.
+
+**Avvikelse att ta ställning till (Kelly):** punkt 1 tar bort raden under titeln ("Din egen röst, gratis." m.fl.)
+vid de största textstorlekarna. Alternativet är att låta raderna stå och rulla.
+
+**Tester:** `A177AnyTimeViewsTests.withAChosenTimeTheButtonSaysTheTimeAndTheLineTheLength` och
+`atTheLargestTextAChoiceSaysItsTitleOnly`. **iOS build 46749241510 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit 82518561; verifierat i CI).
+
+**Bilder** (i `reports/2026-12-01-a178-bilder/`; verifierat i CI-bilderna, inte på telefon):
+
+- `a177-17pro-knappen-bara-tiden.jpg` – knappen på en rad, svenska, engelska, mörkt, och tidshjulet på 07:00
+  (Fable screens 46749329787, commit 82518561).
+- `a177-storsta-text-17pro-fore.jpg` (46740080096, före) och `a177-storsta-text-17pro-efter.jpg` (46752821343,
+  commit 82518561).
+- `a177-storsta-text-se-efter.jpg` (46757349302, commit 82518561; före-bilderna på grenen `fable/screens-a177-se-xxxl`).
+
+**Den tomma bilden** (tidshjulet, ljus svensk, i körningen 46729133845) var bildflödet och inte appen: samma scen
+är rätt i 46749329787, och i 46752821343 blev i stället den allra första bilden tom (vit, 3,5 kB). Flödet fotar
+9 s efter start, och det räcker inte alltid för den första starten. **Kvar:** ta om en bild som är under ca 8 kB
+i `fable-screens.yml` – jag gör det tillsammans med nästa kodändring, eftersom en ändring av flödet annars
+startar ett helt iOS-bygge för sig.
+
+**Inget av detta är provat på telefon.**
+
+## Tillägg 2026-12-02 01:15 – på main (D297), och Tobys id-fynd
+
+- **Allt i tillägget 23:50 ligger på main** tillsammans med två småsaker: (a) Tobys fynd från T67: raden "Spela
+  in själv" i Nytt prov hette `home.ownDecks` i trädet, inte `newDrill.ownDecks` (id:t sattes inne i raden, och
+  det inre vinner). Raden tar nu id:t som parameter (`OwnDeckEntryRow(identifier:)`, `home.ownDecks` som standard).
+  Inget enhetstest: det är Tobys E2E som ser trädet (**otestat tills T67 körs igen**). (b) `fable-screens.yml`
+  tar om en bild som är under 8 kB (den tomma vita), en gång, efter 8 s till (**otestat tills nästa körning**).
+- **iOS build 46769047683 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit 4c546409, med main:s A181 och krisrättning; verifierat i CI). Före det 46761546783 (26281580) och 46749241510 (82518561), också gröna.
+- Beslutet står som D297. Kelly har raden om titeln utan underrad i största text i sin kö.
+- **Kvar:** Arons prov på telefon (inget i A173–A178 är provat där) och svaret på frågan i A178-rapporten;
+  Tobys T65/T67 efter de här ändringarna.
+

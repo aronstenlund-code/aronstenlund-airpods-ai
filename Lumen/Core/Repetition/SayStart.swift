@@ -187,6 +187,10 @@ enum SayStart {
     /// screens the rows stand as they are.
     static func foldsAnswers(lowScreen: Bool, unfolded: Bool) -> Bool { lowScreen && !unfolded }
 
+    /// At the largest text sizes a choice says its title only, so the three choices are in sight together (pictures
+    /// of 2026-12-01: one and a half choice fit the screen). A draft is always said: the text is still there.
+    static func showsChoiceLine(largeText: Bool, hasDraft: Bool) -> Bool { hasDraft || !largeText }
+
     /// D289 (Deangelo 2026-12-01, after Kelly's Ke102): the row "Egna kommandon" under Mer is not shown until one's
     /// own words steer the band (Angela Schrute's A179). Today the commands are heard only in the listening modes, and
     /// "Säg i AirPods" has no microphone while something plays, so the row would promise what does not happen.
@@ -350,6 +354,38 @@ enum SayStartText {
         case .untilStopped: length = String(localized: "tills jag stoppar")
         }
         return String(localized: "\(start), \(length)")
+    }
+
+    /// Kelly (2026-12-01 21:40): a chosen clock time and a length do not fit the button on one row
+    /// ("Spela i morgon 07:00, i 1 tim 30 min"). The button then says the time only, and the length stands in the
+    /// line above it. Nu and Om en timme keep the length in the button.
+    static func splitsLength(_ when: SayWhen, _ howLong: SayHowLong) -> Bool {
+        if case .at = when { return howLong != .once }
+        return false
+    }
+
+    /// What the one button says: `play`, without the length where it has its own line.
+    static func button(_ when: SayWhen, _ howLong: SayHowLong, now: Date = Date(), calendar: Calendar = .current,
+                       locale: Locale = .current) -> String {
+        play(when, splitsLength(when, howLong) ? .once : howLong, now: now, calendar: calendar, locale: locale)
+    }
+
+    /// The small line above the button: the length where the button does not say it, and the battery's words for
+    /// a long wait or no end. "I 1 tim 30 min. Det drar batteri. Ladda gärna telefonen."
+    static func underLine(_ when: SayWhen, _ howLong: SayHowLong, now: Date = Date(), calendar: Calendar = .current) -> String? {
+        var parts: [String] = []
+        if splitsLength(when, howLong) { parts.append(lengthLine(howLong)) }
+        if SayBandText.saysBattery(when, howLong, now: now, calendar: calendar) { parts.append(SayBandText.battery) }
+        return parts.isEmpty ? nil : parts.joined(separator: " ")
+    }
+
+    /// A length as a sentence of its own: "I en kvart.", "I 1 tim 30 min.", "Tills du stoppar."
+    static func lengthLine(_ howLong: SayHowLong) -> String {
+        switch howLong {
+        case .once, .minutes(15), .minutes(60): title(howLong) + "."
+        case .minutes(let minutes): String(localized: "I \(length(minutes)).")
+        case .untilStopped: String(localized: "Tills du stoppar.")
+        }
     }
 
     /// D287: the card while it repeats with no end.

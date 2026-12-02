@@ -159,7 +159,15 @@ jobs:
                 if ! xcrun simctl spawn "$UDID" launchctl list | grep -q com.rsolutions.lumen; then
                   echo "::warning::$language $appearance $screen: the app is not running (crash?)"
                 fi
-                xcrun simctl io "$UDID" screenshot "shots/${PREFIX}${appearance}-${screen}.png"
+                shot="shots/${PREFIX}${appearance}-${screen}.png"
+                xcrun simctl io "$UDID" screenshot "$shot"
+                # 2026-12-01: now and then a picture was taken before the app had drawn its first screen (all
+                # white, about 3.5 kB; a real screen is 40 kB or more). Such a picture is taken once more.
+                if [ "$(stat -f%z "$shot" 2>/dev/null || echo 0)" -lt 8000 ]; then
+                  echo "::notice::$language $appearance $screen: an empty picture, taken again"
+                  sleep 8
+                  xcrun simctl io "$UDID" screenshot "$shot"
+                fi
               done
             done
           done
