@@ -123,3 +123,5 @@ kontaktadress** än. I dag hänvisar den bara till Inställningar › Feedback o
 **Det som bara du kan göra:** välj en mejladress för support, till exempel en ny adress för EarMind, och skriv den i
 chatten **före inskickningen**. Kelly lägger in den på sidan, på engelska och svenska, och i App Store-texterna. (Ke105: sidan är förberedd – adressen läggs i `site/support-email.txt` och visas då som "Email us" / "Mejla oss"; utan adress står ingen.) Hela listan över det som ska in i App Store Connect: `docs/appstore/connect-lista.md`. Din
 privata adress står i dag bara i väntelistans text på sajten; säg om den ska bytas där också.
+
+- **K62 ElevenLabs-krediterna 2026-12: under 20 % kvar** (ElevenLabs-krediter (K62):** 17 553 av 90 000 kvar (20%)  senast sett 2026-12-01 08:31 UTC, se reports/storage/latest.md). Testning använder aldrig krediter (D180). Fyll på eller byt plan: elevenlabs.io › Subscription. Att låta servern läsa saldot: elevenlabs.io › Developers › API Keys › nyckeln › User: Read.
