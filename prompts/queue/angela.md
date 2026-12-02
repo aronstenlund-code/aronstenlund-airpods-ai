@@ -658,4 +658,4 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
   - exakt 60 minuter ("Om en timme", marginalen på en sekund);
   - byte från en tid längre bort (påminnelse) till en tid inom timmen (påminnelsen ersätts och tystnaden börjar).
 
-  → 
+  → `reports/qa/2026-12-02-0928-oscar-d298-tyst-vantan.md`
