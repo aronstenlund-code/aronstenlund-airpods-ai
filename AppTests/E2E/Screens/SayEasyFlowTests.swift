@@ -144,7 +144,9 @@ final class SayEasyFlowTests: XCTestCase {
         guard section("Första starten till Start", { firstStart() }) else { return }
         guard section("Ett band med två inspelningar", { bandOfTwo() }) else { return }
         section("59 minuter: Det börjar HH:MM, Startar HH:MM, Avbryt", { aheadBy(minutes: 59, reminder: false) })
-        section("61 minuter: Du får en påminnelse HH:MM, inget spelar, Avbryt", { aheadBy(minutes: 61, reminder: true) })
+        // 46867127490: turning the wheels takes about a minute, so 61 on the wheel was 59.9 minutes away at the line and
+        // the app rightly said "Det börjar". 63 on the wheel is about 61–62 minutes away when the line is read.
+        section("61 minuter: Du får en påminnelse HH:MM, inget spelar, Avbryt", { aheadBy(minutes: 63, reminder: true) })
         section("I morgon 07:00: Du får en påminnelse i morgon 07:00, Avbryt", { tomorrowSeven() })
     }
 
@@ -766,6 +768,11 @@ final class SayEasyFlowTests: XCTestCase {
         log.append(String(format: "chosen %@ (%.1f min away); say.when.choose '%@'", clock, start.timeIntervalSinceNow / 60,
                           chosen.exists ? chosen.label : "-"))
         var ok = chosen.exists && chosen.label == title || miss("say.when.choose says '\(chosen.exists ? chosen.label : "-")', not '\(title)'")
+        // The test's own timing: the rule is "more than 60 minutes away" when the line is drawn (D298).
+        let away = start.timeIntervalSinceNow / 60
+        if reminder && away <= 60.2 || !reminder && away >= 59.9 {
+            log.append(String(format: "UNCLEAR: the chosen time is %.1f min away at the line, too close to 60 for this case (the test was slow)", away))
+        }
         let screen = texts()
         let line = reminder
             ? (today ? "Du får en påminnelse \(clock). Tryck på den, så börjar det i dina AirPods."
