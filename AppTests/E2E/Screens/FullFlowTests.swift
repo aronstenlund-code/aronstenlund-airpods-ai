@@ -225,7 +225,16 @@ final class FullFlowTests: XCTestCase {
     private func chatGPTImport(title: String) -> Bool {
         goToStart()
         guard tap(["Nytt prov"], "Nytt prov") else { return false }
+        // 46908879966: after A178 the row is last in Nytt prov and its middle was under the Skapa frågor bar, so
+        // the tap went to the bar and the ChatGPT sheet never opened (untested assumption). Scrolled to the end first,
+        // and tapped once more if its steps do not come.
+        app.swipeUp(); pause(1)
         guard tap(["Gör med ChatGPT*"], "Gör med ChatGPT") else { return false }
+        if wait(["Klistra in svaret här*"], 5) == nil {
+            log.append("NOTE: the ChatGPT sheet did not open; scrolled and tapped once more")
+            app.swipeUp(); pause(1)
+            tap(["Gör med ChatGPT*"], "Gör med ChatGPT (again)")
+        }
         pause(2); log.append("TEXTS after Gör med ChatGPT: \(screenTexts())")
         guard wait(["Kopiera prompten"], 10) != nil else { return miss("the ChatGPT steps did not show") }
         screen("chatgpt-steg", "Gör med ChatGPT: the three steps")
@@ -455,7 +464,16 @@ final class FullFlowTests: XCTestCase {
             goToStart()
             guard tap(["Nytt prov"], "Nytt prov (again)") else { return false }
         }
+        // 46908879966: after A178 the row is last in Nytt prov and its middle was under the Skapa frågor bar, so
+        // the tap went to the bar and the ChatGPT sheet never opened (untested assumption). Scrolled to the end first,
+        // and tapped once more if its steps do not come.
+        app.swipeUp(); pause(1)
         guard tap(["Gör med ChatGPT*"], "Gör med ChatGPT") else { return false }
+        if wait(["Klistra in svaret här*"], 5) == nil {
+            log.append("NOTE: the ChatGPT sheet did not open; scrolled and tapped once more")
+            app.swipeUp(); pause(1)
+            tap(["Gör med ChatGPT*"], "Gör med ChatGPT (again)")
+        }
         pause(2); log.append("TEXTS after Gör med ChatGPT: \(screenTexts())")
         tap(["Kopiera prompten"], "Kopiera prompten")
         // Angela Schrute 07:30 (L5): the fixed questions already had sound from earlier runs (D144: the file name comes
