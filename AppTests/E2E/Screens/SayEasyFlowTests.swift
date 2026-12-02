@@ -920,15 +920,20 @@ final class SayEasyFlowTests: XCTestCase {
         notNow.tap()
         log.append("TAP Inte nu")
         pause(1)
-        let lineElement = element("ai.notNow.line")
-        let line = lineElement.waitForExistence(timeout: 5) ? lineElement.label : waitLabel(containing: Self.afterNotNow, 2)
-        log.append("after Inte nu: ai.notNow.line '\(line ?? "-")'; texts: \(texts())")
-        if let line, line != Self.afterNotNow { log.append("UNCLEAR: ai.notNow.line is '\(line)', Kelly's words are '\(Self.afterNotNow)'") }
-        shoot("inte-nu")
-        var ok = line != nil || miss("no '\(Self.afterNotNow)' after Inte nu")
+        // Angela Fable 12:05 (5dced35e, after Kelly's review): no line of its own on the Säg card after Inte nu; the
+        // phone's voice reads and `say.phoneVoice` ("Läses med telefonens röst – gratis") stands under Spela.
+        // `ai.notNow.line` is only under the switch in Inställningar when it is off.
+        let phoneVoice = element("say.phoneVoice")
+        let line = phoneVoice.waitForExistence(timeout: 5) ? phoneVoice.label : label(containing: "telefonens röst")
+        log.append("after Inte nu: say.phoneVoice '\(line ?? "-")'; ai.notNow.line on the card \(element("ai.notNow.line").exists); texts: \(texts())")
+        var ok = true
         // A183 (D302): without a yes the text is read by the phone's own voice.
         let seen = sheetOrPlaying(30)
         log.append("after Inte nu, playing: \(seen ?? "nothing in 30 s")")
+        if line == nil {
+            if seen?.hasPrefix("play") == true { note("no say.phoneVoice seen, but the text played after Inte nu") }
+            else { ok = miss("no say.phoneVoice ('Läses med telefonens röst') and nothing played after Inte nu") }
+        }
         if seen == "sheet" { ok = miss("the sheet came straight back after Inte nu") }
         if seen == nil { note("nothing played after Inte nu (A183: the phone's voice reads; a Spela may be needed)") }
         if seen?.hasPrefix("playing") == true { stopPlaying() } else { dismissReminder() }
