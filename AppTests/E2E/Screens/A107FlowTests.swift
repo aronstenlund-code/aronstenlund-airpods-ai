@@ -399,7 +399,6 @@ final class A107FlowTests: XCTestCase {
         return nil
     }
 
-    @discardableResult
     /// 46721837927: "Hittade" did not come and the log said nothing of the screen; the texts on it, from one snapshot.
     private func screenTexts() -> String {
         guard let root = try? app.snapshot() else { return "-" }
@@ -413,6 +412,7 @@ final class A107FlowTests: XCTestCase {
         return out.joined(separator: " | ")
     }
 
+    @discardableResult
     private func tap(_ labels: [String], _ step: String, counted: Bool = true, quiet: Bool = false) -> Bool {
         guard var element = wait(labels, quiet ? 1.5 : 6) else {
             if !quiet { log.append("MISS: \(step): '\(labels[0])' not found") }
