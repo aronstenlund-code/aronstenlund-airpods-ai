@@ -1,0 +1,109 @@
+import Foundation
+import Testing
+@testable import Lumen
+
+/// A184 (D299, Deangelo 2026-12-02 after Oscar's O112 H4: App Store 5.1.2(i)): the short sheet that is shown the first
+/// time something is to be sent to ElevenLabs or Anthropic outside the listening modes. Kelly's words
+/// (`docs/design/upplysning-ai-och-mikrofon.md` §1). What a press does with and without a yes, what "Inte nu" leaves
+/// on the screen, and the words in both languages. No network, 0 ElevenLabs.
+@MainActor
+@Suite struct A184AIDisclosureTests {
+    private func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
+
+    /// With a yes saved (or when the phone does it itself) a press goes on at once, and nothing is shown.
+    @Test func aPressGoesOnWhenNothingIsToBeAsked() {
+        var flow = AIDisclosureFlow()
+        #expect(flow.press(asks: false))
+        #expect(!flow.isAsking && !flow.saidNotNow)
+    }
+
+    /// Without a yes the sheet comes first, and the press waits.
+    @Test func aPressThatWouldSendShowsTheSheetFirst() {
+        var flow = AIDisclosureFlow()
+        #expect(!flow.press(asks: true), "nothing is sent before the answer")
+        #expect(flow.isAsking)
+    }
+
+    /// "Jag förstår, fortsätt": the sheet goes away, and when it is gone the press is done again.
+    @Test func yesDoesThePressAgainWhenTheSheetIsGone() {
+        var flow = AIDisclosureFlow()
+        _ = flow.press(asks: true)
+        flow.yes()
+        #expect(!flow.isAsking && !flow.saidNotNow)
+        #expect(flow.closed(), "the press that waited is done now")
+        #expect(!flow.closed(), "once")
+    }
+
+    /// "Inte nu": nothing is done, and the line says what still works. The next press asks again.
+    @Test func notNowLeavesTheLineAndTheNextPressAsksAgain() {
+        var flow = AIDisclosureFlow()
+        _ = flow.press(asks: true)
+        flow.notNow()
+        #expect(!flow.closed(), "the press is not done")
+        #expect(!flow.isAsking && flow.saidNotNow)
+        #expect(!flow.press(asks: true) && flow.isAsking, "it is asked again; no was not saved")
+        flow.yes()
+        #expect(flow.closed() && !flow.saidNotNow, "the line goes away with a yes")
+    }
+
+    /// A swipe down on the sheet is "Inte nu": never a yes.
+    @Test func aSwipeDownIsNotNow() {
+        var flow = AIDisclosureFlow()
+        _ = flow.press(asks: true)
+        flow.isAsking = false // what the sheet's binding does at a swipe
+        #expect(!flow.closed())
+        #expect(flow.saidNotNow)
+    }
+
+    /// The line goes away when a press needs no question (the phone's own way, or a yes given in Inställningar).
+    @Test func theLineGoesAwayWhenAPressGoesOn() {
+        var flow = AIDisclosureFlow()
+        _ = flow.press(asks: true)
+        flow.notNow()
+        _ = flow.closed()
+        #expect(flow.press(asks: false) && !flow.saidNotNow)
+    }
+
+    /// Kelly's words, as she wrote them (§1).
+    @Test func theWordsAreKellys() {
+        #expect(AIDisclosureText.title == "Så görs ljudet och texten")
+        #expect(AIDisclosureText.body == "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta och provfrågor görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
+        #expect(AIDisclosureText.stays == "Din egen inspelning, videor och telefonens egen modell stannar på telefonen.")
+        #expect(AIDisclosureText.yes == "Jag förstår, fortsätt" && AIDisclosureText.notNow == "Inte nu")
+        #expect(AIDisclosureText.readMore == "Läs mer om integritet")
+        #expect(AIDisclosureText.afterNotNow == "Du kan spela in själv och bifoga video utan det här.")
+    }
+
+    @Test func theEnglishWordsAreKellys() {
+        #expect(en("Så görs ljudet och texten") == "How the sound and text are made")
+        #expect(en(AIDisclosureText.body) == "What you type is read aloud by **ElevenLabs**. Write it for me, Summarize and quiz questions are made by **Claude from Anthropic**. They get the text, or the photo you take, only to do this.")
+        #expect(en(AIDisclosureText.stays) == "Your own recordings, videos and the phone's own model stay on your phone.")
+        #expect(en("Jag förstår, fortsätt") == "I understand, continue" && en("Inte nu") == "Not now")
+        #expect(en("Läs mer om integritet") == "Read more about privacy")
+        #expect(en(AIDisclosureText.afterNotNow) == "You can still record yourself and attach videos without this.")
+    }
+
+    /// Inställningar › Integritet och samtycke: the switch for the saved yes (my words, for Kelly's review).
+    @Test func theSwitchInSettingsSaysWhoDoesWhat() {
+        #expect(AIDisclosureText.settingsSwitch == "Låt ElevenLabs och Claude göra ljud och text")
+        #expect(en(AIDisclosureText.settingsSwitch) == "Let ElevenLabs and Claude make sound and text")
+    }
+
+    /// The two who get the text are in bold, and the stars are not shown.
+    @Test func theNamesAreBoldAndTheStarsAreGone() {
+        let shown = AIDisclosureText.attributed(AIDisclosureText.body)
+        let plain = String(shown.characters)
+        #expect(!plain.contains("*"))
+        #expect(plain.contains("ElevenLabs") && plain.contains("Claude från Anthropic"))
+        let bold = shown.runs.filter { $0.inlinePresentationIntent?.contains(.stronglyEmphasized) == true }
+            .map { String(shown[$0.range].characters) }
+        #expect(bold == ["ElevenLabs", "Claude från Anthropic"])
+    }
+
+    /// Kelly: the link goes to /integritet (Ke78), which must be published first (Aron's yes). Until then it is
+    /// not shown.
+    @Test func thePrivacyLinkWaitsForThePage() {
+        #expect(!AIDisclosure.showsPrivacyLink)
+        #expect(AIDisclosure.privacyURL?.absoluteString.hasSuffix("/integritet") == true)
+    }
+}

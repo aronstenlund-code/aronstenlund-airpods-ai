@@ -1,17 +1,17 @@
 {
  "Lumen/App/LumenShortcuts.swift": {
   "Fråga \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
-  "Pausa \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
-  "Starta \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
-  "Starta provläge med \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
+  "Klippet igen i \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
   "Nästa klipp i \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
   "Nästa klipp med \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
+  "Pausa \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
+  "Spela bandet i \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
   "Spela klippet igen i \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
-  "Klippet igen i \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
-  "Stoppa \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
-  "Stoppa uppspelningen i \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
   "Spela mitt band i \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
-  "Spela bandet i \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)"
+  "Starta \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
+  "Starta provläge med \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
+  "Stoppa \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)",
+  "Stoppa uppspelningen i \\(.applicationName)": "an App Shortcuts phrase (AppShortcuts.xcstrings)"
  },
  "Lumen/Core/Account/AccountDeletion.swift": {
   "Bearer \\(token)": "language data, a log line or a technical string, not a text on the screen",

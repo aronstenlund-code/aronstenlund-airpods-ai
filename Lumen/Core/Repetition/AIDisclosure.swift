@@ -1,0 +1,87 @@
+import Foundation
+
+/// A184 (D299, Deangelo 2026-12-02 after Oscar's O112 H4, App Store 5.1.2(i): "disclose … including with third-party
+/// AI, and obtain explicit permission"): the first time something is to be sent to ElevenLabs or Anthropic outside the
+/// listening modes, a short sheet says what is sent and to whom, and asks. The saved yes and the lock before every
+/// such call are the core's (Angela Schrute's A183); here is what the views need around it.
+enum AIDisclosure {
+    /// Kelly (`upplysning-ai-och-mikrofon.md` §1): the link goes to `/integritet` (Ke78), which must be published
+    /// first (Aron's yes; the page is older than Spela in själv, Skriv åt mig and the phone's own model, Oscar's H2).
+    /// Set to true when the new page is out.
+    static let showsPrivacyLink = false
+    static var privacyURL: URL? { ShopText.privacyURL }
+}
+
+/// What a press that would send content out does, and what the sheet's answers leave on the screen. A value of its
+/// own, so it is tested without a view. Only a yes is saved (by the core); "Inte nu" is asked again at the next press.
+struct AIDisclosureFlow: Equatable {
+    /// The sheet is up. (Set by the sheet's binding too: a swipe down is "Inte nu".)
+    var isAsking = false
+    /// "Inte nu" was the last answer: the line that says what still works is shown.
+    private(set) var saidNotNow = false
+    private var answeredYes = false
+    /// A press waits for the sheet's answer.
+    private var waits = false
+
+    /// A press. `asks`: this press would send content to ElevenLabs or Anthropic, and no yes is saved.
+    /// True: go on now. False: the sheet is shown first, and the press waits for `closed()`.
+    mutating func press(asks: Bool) -> Bool {
+        guard asks else {
+            saidNotNow = false
+            return true
+        }
+        answeredYes = false
+        waits = true
+        isAsking = true
+        return false
+    }
+
+    /// "Jag förstår, fortsätt".
+    mutating func yes() {
+        answeredYes = true
+        saidNotNow = false
+        isAsking = false
+    }
+
+    /// "Inte nu".
+    mutating func notNow() {
+        answeredYes = false
+        isAsking = false
+    }
+
+    /// The sheet is gone, by a button or by a swipe. True: the answer was yes, and the press that waited is done now
+    /// (not before: it may open a sheet of its own). Anything else is "Inte nu".
+    mutating func closed() -> Bool {
+        isAsking = false
+        guard waits else { return false }
+        waits = false
+        guard answeredYes else {
+            saidNotNow = true
+            return false
+        }
+        answeredYes = false
+        return true
+    }
+}
+
+/// Kelly's words (`docs/design/upplysning-ai-och-mikrofon.md` §1), as she wrote them.
+enum AIDisclosureText {
+    static var title: String { String(localized: "Så görs ljudet och texten") }
+    /// The two who get the text are in bold (`attributed`).
+    static var body: String {
+        String(localized: "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta och provfrågor görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
+    }
+    static var stays: String { String(localized: "Din egen inspelning, videor och telefonens egen modell stannar på telefonen.") }
+    static var yes: String { String(localized: "Jag förstår, fortsätt") }
+    static var notNow: String { String(localized: "Inte nu") }
+    static var readMore: String { String(localized: "Läs mer om integritet") }
+    static var afterNotNow: String { String(localized: "Du kan spela in själv och bifoga video utan det här.") }
+    /// Inställningar: the switch for the saved yes. (My words, for Kelly's review: her table has none for it.)
+    static var settingsSwitch: String { String(localized: "Låt ElevenLabs och Claude göra ljud och text") }
+
+    /// The words with what stands between two stars in bold, and without the stars.
+    static func attributed(_ words: String) -> AttributedString {
+        let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        return (try? AttributedString(markdown: words, options: options)) ?? AttributedString(words.replacingOccurrences(of: "**", with: ""))
+    }
+}

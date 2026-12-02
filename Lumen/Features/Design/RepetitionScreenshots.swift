@@ -115,6 +115,9 @@ enum RepetitionDemo {
                                       // "1 tim 30 min"), no end ("Tills jag stoppar", with the line about the
                                       // battery), and the two wheels
                                       "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
+                                      // A184 (D299, Kelly's H4 words): the sheet before something is sent to
+                                      // ElevenLabs or Anthropic, and the same words in Inställningar (off and on)
+                                      "repAISheet", "repAISettings",
                                       // A117 (D205, Ke69): the month's questions, visible
                                       "repCredits", "repHomeCredits"]
 
@@ -919,6 +922,24 @@ enum RepetitionDemo {
                 NavigationStack { HomeView(model: listening) }
             // A165 (D263): Spela in själv, a deck's screen as the sheet it is
             case "widgetPractice": WidgetPracticeStage()
+            // A184: the sheet as it comes up over a screen, and the card in Inställningar with the yes off and on
+            case "repAISheet":
+                GeometryReader { screen in
+                    Color(.systemGroupedBackground)
+                        .sheet(isPresented: .constant(true)) {
+                            AIDisclosureSheet(compact: SayStart.isLow(screenHeight: Double(screen.size.height)), onYes: {}, onNotNow: {})
+                        }
+                }
+                .ignoresSafeArea()
+            case "repAISettings":
+                ScrollView {
+                    VStack(spacing: 16) {
+                        AIDisclosureSettingsCard(isGranted: false) { _ in }
+                        AIDisclosureSettingsCard(isGranted: true) { _ in }
+                    }
+                    .padding(16)
+                }
+                .background(Color(.systemGroupedBackground))
             // A171: the sheet after a photo, as the phone read the page (one line it was unsure of), and an empty page
             case "repNotesCheck", "repNotesNothing":
                 Color(.systemGroupedBackground).ignoresSafeArea()

@@ -1,0 +1,192 @@
+import SwiftUI
+
+/// A184 (D299; Kelly's words, `docs/design/upplysning-ai-och-mikrofon.md` §1): the short sheet before the first time
+/// something is sent to ElevenLabs or Anthropic outside the listening modes. What is sent and to whom, what stays on
+/// the phone, and two answers: one filled button and one plain. Solid surfaces only; a finger-high target for both.
+struct AIDisclosureSheet: View {
+    /// A low screen (iPhone SE): the sheet takes the whole height from the start.
+    var compact = false
+    var onYes: () -> Void
+    var onNotNow: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Image(systemName: "sparkles")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(Color(.systemBackground)) // white on the blue in light mode, black on the light blue in dark
+                    .frame(width: 52, height: 52)
+                    .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .accessibilityHidden(true)
+                Text(verbatim: AIDisclosureText.title)
+                    .font(.title2.bold())
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("ai.title")
+                Text(AIDisclosureText.attributed(AIDisclosureText.body))
+                    .font(.body)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("ai.body")
+                AIStaysRow()
+                if AIDisclosure.showsPrivacyLink, let url = AIDisclosure.privacyURL {
+                    Button {
+                        openURL(url)
+                    } label: {
+                        Text(verbatim: AIDisclosureText.readMore)
+                            .font(.body)
+                            .frame(minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityIdentifier("ai.privacy")
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 28)
+            .padding(.bottom, 16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom, spacing: 0) { answers }
+        .background(Color(.systemGroupedBackground))
+        .presentationDetents(compact || typeSize.isAccessibilitySize ? [.large] : [.fraction(0.72), .large])
+        .presentationDragIndicator(.visible)
+        .accessibilityIdentifier("ai.sheet")
+    }
+
+    /// The two answers, always in sight under the words: the one filled button, and "Inte nu" as plain text.
+    private var answers: some View {
+        VStack(spacing: 4) {
+            Button(action: onYes) {
+                Text(verbatim: AIDisclosureText.yes)
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, minHeight: 34)
+            }
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
+            .controlSize(.large)
+            .accessibilityIdentifier("ai.yes")
+            Button(action: onNotNow) {
+                Text(verbatim: AIDisclosureText.notNow)
+                    .font(.body.weight(.medium))
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .accessibilityIdentifier("ai.notNow")
+        }
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2) // the answers stay in sight at the largest text
+        .padding(.horizontal, 20)
+        .padding(.top, 10)
+        .padding(.bottom, 8)
+        .background(Color(.systemGroupedBackground))
+    }
+}
+
+/// Kelly's second line: what never leaves the phone, as a row of its own with the phone's symbol.
+struct AIStaysRow: View {
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "iphone")
+                .font(.title3)
+                .foregroundStyle(Color.accentColor)
+                .frame(minWidth: 28)
+                .accessibilityHidden(true)
+            Text(verbatim: AIDisclosureText.stays)
+                .font(.subheadline)
+                .foregroundStyle(Color.primary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("ai.stays")
+    }
+}
+
+/// After "Inte nu": what still works, said where the press was made.
+struct AIDisclosureNote: View {
+    var color: Color = LumenColor.secondaryText
+
+    var body: some View {
+        Text(verbatim: AIDisclosureText.afterNotNow)
+            .font(.footnote)
+            .foregroundStyle(color)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("ai.notNow.line")
+    }
+}
+
+/// The sheet for a view whose presses may send content out. The press is done again when the sheet is gone after a
+/// yes (not before: the press may open a sheet of its own).
+struct AIDisclosureAsking: ViewModifier {
+    @Binding var flow: AIDisclosureFlow
+    var compact = false
+    /// "Jag förstår, fortsätt": the yes is saved (the core's, A183).
+    var onYes: () -> Void
+    /// The sheet is gone after a yes.
+    var onGoOn: () -> Void
+
+    func body(content: Content) -> some View {
+        content.sheet(isPresented: $flow.isAsking, onDismiss: {
+            if flow.closed() { onGoOn() }
+        }, content: {
+            AIDisclosureSheet(compact: compact, onYes: {
+                onYes()
+                flow.yes()
+            }, onNotNow: {
+                flow.notNow()
+            })
+        })
+    }
+}
+
+extension View {
+    func asksAboutAI(_ flow: Binding<AIDisclosureFlow>, compact: Bool = false, onYes: @escaping () -> Void,
+                     onGoOn: @escaping () -> Void) -> some View {
+        modifier(AIDisclosureAsking(flow: flow, compact: compact, onYes: onYes, onGoOn: onGoOn))
+    }
+}
+
+/// Inställningar › Integritet och samtycke (Kelly: "Samma text står i Inställningar … där det går att ta tillbaka"):
+/// the same words in a card of its own, with a switch for the saved yes.
+struct AIDisclosureSettingsCard: View {
+    let isGranted: Bool
+    var onChange: (Bool) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(verbatim: AIDisclosureText.title)
+                .font(.headline)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Text(AIDisclosureText.attributed(AIDisclosureText.body))
+                .font(.subheadline)
+                .foregroundStyle(LumenColor.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(verbatim: AIDisclosureText.stays)
+                .font(.subheadline)
+                .foregroundStyle(LumenColor.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+            Divider()
+            Toggle(isOn: Binding(get: { isGranted }, set: { onChange($0) })) {
+                Text(verbatim: AIDisclosureText.settingsSwitch)
+                    .font(.body)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("settings.ai.switch")
+            if !isGranted { AIDisclosureNote() }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("settings.ai")
+    }
+}
