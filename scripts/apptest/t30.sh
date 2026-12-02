@@ -132,7 +132,7 @@ grep -E "Reading:|offline|Offline|network|Network|drill_audio|download" "$OUT/lo
   echo
   echo "Detaljer:"
   echo '```'
-  grep -E "MISS|UNCLEAR|questions seen|offline texts|sound lines|launched|MARK|ALERT|GREY|spela-|PRESS|T30|A168|goToStart|SYSTEM ALERT" "$OUT/t30-log.txt" 2>/dev/null | cut -c1-900
+  grep -E "MISS|TEXTS|^TAP|UNCLEAR|questions seen|offline texts|sound lines|launched|MARK|ALERT|GREY|spela-|PRESS|T30|A168|goToStart|SYSTEM ALERT" "$OUT/t30-log.txt" 2>/dev/null | cut -c1-900
   echo '```'
   echo
   echo "Skärmen vid stopp (texter och knappar):"
