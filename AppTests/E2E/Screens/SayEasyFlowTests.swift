@@ -825,6 +825,7 @@ final class SayEasyFlowTests: XCTestCase {
     // MARK: T70
 
     static let sheetTitle = "Så görs ljudet och texten"
+    private var gaveYes = false
     static let afterNotNow = "Du kan spela in själv och bifoga video utan det här."
 
     /// The sheet (A184): `ai.sheet` in its own window above the app, or its buttons, or Kelly's title.
@@ -857,7 +858,15 @@ final class SayEasyFlowTests: XCTestCase {
     private func tapPlay() -> Bool {
         keyboardDown()
         let play = element("say.play")
-        guard play.waitForExistence(timeout: 5) else { return miss("no say.play") }
+        if !play.waitForExistence(timeout: 5) {
+            // 46877002212: after Skriv åt mig's sheet was closed, Spela was not there; back to the band.
+            log.append("TEXTS (no say.play): \(texts())")
+            if element("say.topic.sheet").exists { app.swipeDown(velocity: .fast); pause(1) }
+            if element("say.choice.close").exists { element("say.choice.close").tap(); pause(1) }
+            keyboardDown()
+            if !play.waitForExistence(timeout: 3) { scrollTo(play) }
+        }
+        guard play.waitForExistence(timeout: 3) else { log.append("TEXTS: \(texts())"); shoot("ingen-spela"); return miss("no say.play") }
         scrollTo(play)
         log.append("TAP \(play.label)")
         play.tap()
@@ -986,8 +995,13 @@ final class SayEasyFlowTests: XCTestCase {
         }
         notNow.tap()
         log.append("TAP Inte nu")
-        pause(3)
-        log.append("after Inte nu: topic sheet \(element("say.topic.sheet").exists); texts: \(texts())")
+        // 46877002212: "Skriver …" after Inte nu (the phone's own model, A183). Watched until it ends, up to 30 s.
+        let writingEnds = Date().addingTimeInterval(30)
+        pause(2)
+        while Date() < writingEnds, label(containing: "Skriver") != nil { pause(1) }
+        let stillWriting = label(containing: "Skriver") != nil
+        log.append("after Inte nu: topic sheet \(element("say.topic.sheet").exists); still 'Skriver …' after 30 s: \(stillWriting); texts: \(texts())")
+        if stillWriting { note("'Skriver …' stood 30 s after Inte nu (the Simulator has no model of its own; does it end on a phone without one?)") }
         shoot("skriv-at-mig-inte-nu")
         if consentSheet() { ok = miss("the sheet is still there after Inte nu") }
         if element("say.topic.sheet").exists { app.swipeDown(velocity: .fast); pause(1) }
@@ -1004,6 +1018,7 @@ final class SayEasyFlowTests: XCTestCase {
             return miss("the sheet did not ask again after Inte nu (A183: it asks the next time)")
         }
         yes.tap()
+        gaveYes = true
         log.append("TAP Jag förstår, fortsätt")
         let played = sheetOrPlaying(60)
         log.append("after Jag förstår, fortsätt: \(played ?? "nothing in 60 s")")
@@ -1040,7 +1055,8 @@ final class SayEasyFlowTests: XCTestCase {
         let toggle = app.switches["settings.ai.switch"]
         let value = toggle.exists ? ((toggle.value as? String) ?? "?") : "-"
         log.append("settings.ai.switch: '\(toggle.exists ? toggle.label : "-")' = \(value)")
-        if value != "1" { ok = miss("settings.ai.switch is '\(value)', not on (the yes from the sheet)") }
+        let wanted = gaveYes ? "1" : "0"
+        if value != wanted { ok = miss("settings.ai.switch is '\(value)', not '\(wanted)' (\(gaveYes ? "the yes from the sheet" : "no yes was given"))") }
         return ok
     }
 
