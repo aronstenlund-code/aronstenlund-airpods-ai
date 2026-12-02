@@ -208,6 +208,7 @@
  "Det gick inte att svara just nu. Försök igen.": "Couldn't answer right now. Try again.",
  "Det gick inte att söka just nu.": "Couldn't search right now.",
  "Det gick inte att ta ut ljudet ur videon. Försök med en annan.": "Couldn't take the sound out of the video. Try another one.",
+ "Det här görs av en AI-tjänst och behöver ditt ja. Du kan spela in själv och bifoga video utan det.": "This is made by an AI service and needs your yes. You can still record yourself and attach videos without it.",
  "Det här kan du": "You know this",
  "Det här kontot har ingen gräns": "This account has no limit",
  "Det här kostar \\(credits(cost)). Du har \\(short(left, .down)) kvar.": "This costs \\(credits(cost)). You have \\(short(left, .down)) left.",

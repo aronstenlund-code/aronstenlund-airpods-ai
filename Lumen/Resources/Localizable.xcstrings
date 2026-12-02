@@ -5604,6 +5604,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Det här görs av en AI-tjänst och behöver ditt ja. Du kan spela in själv och bifoga video utan det.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "This is made by an AI service and needs your yes. You can still record yourself and attach videos without it."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det här görs av en AI-tjänst och behöver ditt ja. Du kan spela in själv och bifoga video utan det."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Det här kan du": {
       "extractionState": "manual",
       "localizations": {

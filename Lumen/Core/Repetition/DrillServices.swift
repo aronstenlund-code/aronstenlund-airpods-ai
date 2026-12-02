@@ -216,6 +216,16 @@ final class DrillClient: DrillMaking {
     private let http: any HTTPStreaming
     /// K67 (O64): the questions `drill` just made, by item id. Only those, unchanged, may be fixed by the answers step.
     private var generated: [UUID: String] = [:]
+    /// A183 (D299): the material goes to Claude from Anthropic, so the user's yes is asked for first. Nil: no block.
+    var consent: AIConsent?
+
+    /// The block before every call that sends material to the model. Reading a Word file and fetching a web page
+    /// are done by our own server and are not behind it.
+    private func allowed() async throws(DrillMakingError) {
+        guard let consent, !(await consent.permits(.newExam)) else { return }
+        Log.repetition.info("Drill: not sent, no yes to third-party AI (D299)")
+        throw .refused(AIConsentText.needsYes)
+    }
 
     init(config: BackendConfig, auth: SupabaseAuth, http: any HTTPStreaming) {
         self.config = config
@@ -317,6 +327,7 @@ final class DrillClient: DrillMaking {
     func make(_ material: DrillMaterial, subject: String?, grade: String?, correction: String?,
               questions: Int, longWords: Int) async throws(DrillMakingError) -> DrillDraft {
         guard !material.isEmpty else { throw .noMaterial }
+        try await allowed()
         // Step 1 only (Haiku: summary, notes, questions); the answers come with `answers(for:)` (K45 "answers": false).
         var body: [String: Any] = ["action": "drill", "questions": min(max(questions, 3), 60),
                                    "long_words": min(max(longWords, 40), 200), "answers": false]
@@ -349,6 +360,7 @@ final class DrillClient: DrillMaking {
     func answers(for items: [DrillItem], summary: DrillSummary, notes: String, longWords: Int) async throws(DrillMakingError) -> [DrillItem] {
         let missing = items.filter { $0.short.isEmpty }
         guard !missing.isEmpty else { return items }
+        try await allowed()
         var body: [String: Any] = ["action": "drill_answers", "subject": summary.subject, "grade": summary.grade,
                                    "notes": String(notes.prefix(12_000)), "long_words": min(max(longWords, 40), 200),
                                    "items": missing.map { ["id": $0.id.uuidString, "question": $0.question] }]
@@ -387,6 +399,7 @@ final class DrillClient: DrillMaking {
     }
 
     func answer(_ question: String, summary: DrillSummary, notes: String, longWords: Int) async throws(DrillMakingError) -> DrillItem {
+        try await allowed()
         let body: [String: Any] = ["action": "drill_one", "question": question, "subject": summary.subject,
                                    "grade": summary.grade, "notes": String(notes.prefix(12_000)), "long_words": min(max(longWords, 40), 200)]
         let reply = try await call(body, timeout: 60)
@@ -400,6 +413,7 @@ final class DrillClient: DrillMaking {
 
     func readText(_ material: DrillMaterial, subject: String?, grade: String?, title: String?) async throws(DrillMakingError) -> DrillTextDraft {
         guard !material.isEmpty else { throw .noMaterial }
+        try await allowed()
         // K70: the same inputs as `drill`.
         var body: [String: Any] = ["action": "read"]
         if material.pages.count > Self.inlinePages {
