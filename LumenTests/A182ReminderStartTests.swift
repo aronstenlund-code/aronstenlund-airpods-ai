@@ -131,8 +131,8 @@ import Testing
         func line(_ when: SayWhen) -> String? { SayBandText.laterLine(when, now: now, calendar: calendar, locale: sv) }
         #expect(line(.inAnHour) == "Det börjar om en timme. Ha dina AirPods i.")
         #expect(line(.at(A176.date(1, 22, 59))) == "Det börjar 22:59. Ha dina AirPods i.", "within the hour: it begins by itself")
-        #expect(line(.at(A176.date(1, 23, 30))) == "Du får en påminnelse 23:30. Tryck på den, så börjar det.")
-        #expect(line(.at(A176.date(2, 7, 0))) == "Du får en påminnelse i morgon 07:00. Tryck på den, så börjar det.")
+        #expect(line(.at(A176.date(1, 23, 30))) == "Du får en påminnelse 23:30. Tryck på den, så börjar det i dina AirPods.")
+        #expect(line(.at(A176.date(2, 7, 0))) == "Du får en påminnelse i morgon 07:00. Tryck på den, så börjar det i dina AirPods.")
         // While it is waited for.
         func waits(_ later: SayLater) -> String { SayBandText.waits(later, now: now, calendar: calendar, locale: sv) }
         #expect(waits(SayLater(at: A176.date(2, 7, 0), howLong: .once, clock: true, byReminder: true)) == "Påminnelse i morgon 07:00")
