@@ -118,6 +118,8 @@ enum RepetitionDemo {
                                       // A184 (D299, Kelly's H4 words): the sheet before something is sent to
                                       // ElevenLabs or Anthropic, and the same words in Inställningar (off and on)
                                       "repAISheet", "repAINotNow", "repAISettings", "repAISettingsOn",
+                                      // … and the page itself, Inställningar › Integritet och samtycke, with the card first
+                                      "repAIPrivacy",
                                       // D298 (Ke107 §4): the band comes by its reminder ("Påminnelse i morgon 07:00")
                                       "repSayReminder",
                                       // A117 (D205, Ke69): the month's questions, visible
@@ -930,6 +932,8 @@ enum RepetitionDemo {
             // A165 (D263): Spela in själv, a deck's screen as the sheet it is
             case "widgetPractice": WidgetPracticeStage()
             // A184: the card in Inställningar with the yes off, and on (the sheet itself comes up over Start)
+            case "repAIPrivacy":
+                NavigationStack { ConsentView(mode: .review(grantedAt: nil) {}) }
             case "repAISettings", "repAISettingsOn":
                 // The card alone, as it stands once, first in Integritet och samtycke.
                 ScrollView {
