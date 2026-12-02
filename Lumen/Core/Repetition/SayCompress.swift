@@ -10,6 +10,9 @@ enum ShortenFailure: Error, Equatable {
     /// The server's own words to the user (a limit).
     case refused(String)
     case server
+    /// A183 (D299): the user has not said yes to third-party AI, so nothing was sent. The phone's own model may
+    /// still do it.
+    case notAllowed
 }
 
 /// What shortens a text on the server. The tests use a pretend one.
@@ -27,6 +30,8 @@ final class TextShortenClient: TextShortening {
     private let config: BackendConfig
     private let auth: SupabaseAuth
     private let http: any HTTPStreaming
+    /// A183 (D299): the text goes to Claude from Anthropic, so the user's yes is asked for first. Nil: no block.
+    var consent: AIConsent?
 
     init(config: BackendConfig, auth: SupabaseAuth, http: any HTTPStreaming) {
         self.config = config
@@ -38,8 +43,21 @@ final class TextShortenClient: TextShortening {
         await ask("compress", ["text": String(text.prefix(Self.maxChars))])
     }
 
+    private static func use(_ action: String) -> AIConsent.Use {
+        switch action {
+        case "write": .write
+        case "summarize": .summarize
+        default: .compress
+        }
+    }
+
     /// One action of `/exam` that answers `{"text"}`: compress (A163), and write and summarize (A173, K126).
     func ask(_ action: String, _ fields: [String: Any]) async -> Result<String, ShortenFailure> {
+        // A183 (D299): the block before the call. Without a yes nothing is sent, and the phone's own model is next.
+        if let consent, !(await consent.permits(Self.use(action))) {
+            Log.repetition.info("\(action, privacy: .public): not sent, no yes to third-party AI (D299)")
+            return .failure(.notAllowed)
+        }
         let response: HTTPURLResponse
         let data: Data
         do {
@@ -148,6 +166,7 @@ final class SayCompressor {
                 Log.repetition.info("Compress: the phone's model shortened the text (the server could not)")
                 return Self.checked(shorter, against: original, by: .phone)
             }
+            if why == .notAllowed { return .failed(AIConsentText.needsYes) } // A183: no yes, and no model on the phone
             return .failed(why == .offline ? NetworkStatus.noNetworkLine : SayCompressText.failed)
         }
     }

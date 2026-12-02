@@ -49,20 +49,35 @@ struct SayLater: Codable, Equatable, Sendable {
     var untilStopped: Bool?
     /// D287: a clock time was chosen: the wait says the clock time ("Startar 07:00"), not the minutes left.
     var clock: Bool?
+    /// D298: the start was more than an hour away when it was set, so it comes by its reminder (a tap plays the
+    /// band) and no silence waits in the background. Nil in plans from before, and for a start within the hour.
+    var byReminder: Bool?
 
     var howLong: SayHowLong { SayHowLong(repeatMinutes: repeatMinutes, untilStopped: untilStopped == true) }
     var showsClock: Bool { clock == true }
+    var startsByReminder: Bool { byReminder == true }
 
-    init(at: Date, repeatMinutes: Int? = nil, untilStopped: Bool? = nil, clock: Bool? = nil) {
+    init(at: Date, repeatMinutes: Int? = nil, untilStopped: Bool? = nil, clock: Bool? = nil, byReminder: Bool? = nil) {
         self.at = at
         self.repeatMinutes = repeatMinutes
         self.untilStopped = untilStopped
         self.clock = clock
+        self.byReminder = byReminder
     }
 
-    init(at: Date, howLong: SayHowLong, clock: Bool = false) {
+    init(at: Date, howLong: SayHowLong, clock: Bool = false, byReminder: Bool = false) {
         self.init(at: at, repeatMinutes: howLong.repeatMinutes, untilStopped: howLong.isUntilStopped ? true : nil,
-                  clock: clock ? true : nil)
+                  clock: clock ? true : nil, byReminder: byReminder ? true : nil)
+    }
+
+    /// D298 (App Store 2.5.4, and the battery over a night): the wait with silence playing is only for a start at
+    /// most this far away.
+    static let silentWaitLimit: TimeInterval = 3_600
+
+    /// A start further away than the silent wait reaches comes by its reminder. A second of slack, so that "Om en
+    /// timme" (exactly an hour) is always the wait.
+    static func startsByReminder(at date: Date, now: Date) -> Bool {
+        date.timeIntervalSince(now) > silentWaitLimit + 1
     }
 }
 
@@ -141,15 +156,37 @@ enum SayBandText {
         case .at:
             guard let date = when.date(from: now, calendar: calendar) else { return nil }
             let clock = Self.clock(date, calendar: calendar, locale: locale)
-            return calendar.isDate(date, inSameDayAs: now) ? String(localized: "Det börjar \(clock). Ha dina AirPods i.")
+            let today = calendar.isDate(date, inSameDayAs: now)
+            // D298: more than an hour away it does not begin by itself: the reminder comes, and a tap plays.
+            if SayLater.startsByReminder(at: date, now: now) {
+                return today ? String(localized: "Du får en påminnelse \(clock). Tryck på den, så börjar det.")
+                    : String(localized: "Du får en påminnelse i morgon \(clock). Tryck på den, så börjar det.")
+            }
+            return today ? String(localized: "Det börjar \(clock). Ha dina AirPods i.")
                 : String(localized: "Det börjar i morgon \(clock). Ha dina AirPods i.")
         }
     }
 
-    /// Ke103: said at a wait of more than three hours and at "Tills jag stoppar".
+    /// What is waited for, on the card: "Startar om 59 min" and "Startar 22:30" for the silent wait; "Påminnelse
+    /// 23:30" and "Påminnelse i morgon 07:00" for a start that comes by its reminder (D298).
+    static func waits(_ later: SayLater, now: Date, calendar: Calendar = .current, locale: Locale = .current) -> String {
+        guard later.startsByReminder else {
+            return starts(at: later.at, now: now, clock: later.showsClock, calendar: calendar, locale: locale)
+        }
+        let clock = Self.clock(later.at, calendar: calendar, locale: locale)
+        return calendar.isDate(later.at, inSameDayAs: now) ? String(localized: "Påminnelse \(clock)") : String(localized: "Påminnelse i morgon \(clock)")
+    }
+
+    /// D298: the reminder is the only way to a start more than an hour away, so without notifications it is said.
+    static var needsReminders: String {
+        String(localized: "Tillåt aviseringar för EarMind, så kan det börja vid en tid som ligger mer än en timme bort.")
+    }
+
+    /// Ke103: said at "Tills jag stoppar". (It was also said at a wait of more than three hours; since D298 no
+    /// wait with sound is longer than an hour.)
     static var battery: String { String(localized: "Det drar batteri. Ladda gärna telefonen.") }
     static func saysBattery(_ when: SayWhen, _ howLong: SayHowLong, now: Date, calendar: Calendar = .current) -> Bool {
-        howLong.isUntilStopped || (when.date(from: now, calendar: calendar).map { $0.timeIntervalSince(now) > 3 * 3_600 } ?? false)
+        howLong.isUntilStopped
     }
 
     static var waitsForAirPods: String { String(localized: "Väntar på dina AirPods") }

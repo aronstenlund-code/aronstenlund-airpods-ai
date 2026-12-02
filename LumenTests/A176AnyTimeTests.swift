@@ -125,9 +125,11 @@ enum A176 {
         // The line before Spela, and when the battery is mentioned.
         #expect(SayBandText.laterLine(.now, now: now, calendar: calendar, locale: sv) == nil)
         #expect(SayBandText.laterLine(.inAnHour, now: now, calendar: calendar, locale: sv) == "Det börjar om en timme. Ha dina AirPods i.")
-        #expect(SayBandText.laterLine(.at(A176.date(1, 23, 30)), now: now, calendar: calendar, locale: sv) == "Det börjar 23:30. Ha dina AirPods i.")
-        #expect(SayBandText.laterLine(.at(A176.date(2, 7, 0)), now: now, calendar: calendar, locale: sv) == "Det börjar i morgon 07:00. Ha dina AirPods i.")
-        #expect(SayBandText.saysBattery(.at(A176.date(2, 7, 0)), .once, now: now, calendar: calendar), "nine hours of waiting")
+        #expect(SayBandText.laterLine(.at(A176.date(1, 22, 45)), now: now, calendar: calendar, locale: sv) == "Det börjar 22:45. Ha dina AirPods i.")
+        // D298 (A182): more than an hour away it comes by its reminder, and no wait draws battery through a night.
+        #expect(SayBandText.laterLine(.at(A176.date(2, 7, 0)), now: now, calendar: calendar, locale: sv)
+                == "Du får en påminnelse i morgon 07:00. Tryck på den, så börjar det.")
+        #expect(!SayBandText.saysBattery(.at(A176.date(2, 7, 0)), .once, now: now, calendar: calendar))
         #expect(SayBandText.saysBattery(.now, .untilStopped, now: now, calendar: calendar))
         #expect(!SayBandText.saysBattery(.inAnHour, .hour, now: now, calendar: calendar) && !SayBandText.saysBattery(.now, .once, now: now, calendar: calendar))
         #expect(SayBandText.battery == "Det drar batteri. Ladda gärna telefonen.")
@@ -149,19 +151,22 @@ enum A176 {
         #expect(rig.reminders.scheduled.first == at.addingTimeInterval(SayBandModel.reminderDelay), "the reminder follows the chosen time")
     }
 
-    @Test func tomorrowAtSevenIsWaitedForAndKeptWhenTheAppIsClosed() async throws {
+    /// D298 (A182): a start more than an hour away is kept as a plan and comes by its reminder; the silent wait is
+    /// only for the last hour (`A182ReminderStartTests`).
+    @Test func tomorrowAtSevenIsKeptWhenTheAppIsClosedAndComesByItsReminder() async throws {
         let rig = try A174.Rig()
         rig.band.addText("Ett")
+        rig.clock.date = A176.date(1, 22, 0)
         let now = rig.clock.date
         let when = SayWhen.time(hour: 7, minute: 0, after: now, calendar: A176.calendar)
         let at = try #require(when.date(from: now, calendar: A176.calendar))
         #expect(at > now && at.timeIntervalSince(now) <= 24 * 3_600)
         #expect(await rig.band.playLater(when, .untilStopped))
-        #expect(rig.waits.last?.until == at)
+        #expect(rig.waits.isEmpty && rig.reminders.scheduled == [at])
         let again = SayBandStore(folder: rig.folder)
         #expect(again.later?.at == at && again.later?.howLong == .untilStopped, "the plan and its length are there after the app was closed")
         rig.clock.date = at
-        await rig.endWait(begins: true)
+        #expect(await rig.band.reminderCame(tapped: true) == .playing)
         #expect(rig.playedHowLong == [.untilStopped])
     }
 
@@ -170,7 +175,7 @@ enum A176 {
         rig.band.addText("Ett")
         let passed = rig.clock.date.addingTimeInterval(-2 * 3_600)
         #expect(await rig.band.playLater(.at(passed), .once))
-        let until = try #require(rig.waits.last?.until)
+        let until = try #require(rig.band.later?.at)
         #expect(until > rig.clock.date && until.timeIntervalSince(passed) == 24 * 3_600, "the same clock time, the next day")
         #expect(rig.played.isEmpty, "nothing plays now")
     }

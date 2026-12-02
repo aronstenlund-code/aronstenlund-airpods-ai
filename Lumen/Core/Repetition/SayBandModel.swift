@@ -294,6 +294,7 @@ final class SayBandModel {
     var testDelay: TimeInterval? { testMode() ? Self.shortDelay : nil }
     nonisolated static let shortDelay: TimeInterval = 120
 
+    /// D298: all of this only for a start at most an hour away; further away, see `playLater(at:_:clock:)`.
     /// "Spela om en timme" (D281). It starts now: a text's sound is asked for at once, then the app waits in the
     /// player's own audio session with silence playing, the Lock Screen counts down, and at the time the band
     /// begins, also with the screen locked. A reminder a little after the time is the way back if iOS has put the
@@ -302,6 +303,13 @@ final class SayBandModel {
     @discardableResult
     func playLater(after seconds: TimeInterval = 3_600, repeatMinutes: Int?) async -> Bool {
         await playLater(at: now().addingTimeInterval(seconds), SayHowLong(repeatMinutes: repeatMinutes))
+    }
+
+    /// D298: this start would come by its reminder (more than an hour away), not by the silent wait. For the view,
+    /// before Spela; `SayBandText.laterLine` says it in words.
+    func startsByReminder(_ when: SayWhen) -> Bool {
+        guard let date = when.date(from: now()) else { return false }
+        return SayLater.startsByReminder(at: date, now: now())
     }
 
     /// A176 (D287): at any time (now + an hour, or a clock time today or tomorrow) and for any length. `.now` plays
@@ -324,6 +332,19 @@ final class SayBandModel {
             return false
         }
         let at = max(date, now())
+        if SayLater.startsByReminder(at: at, now: now()) {
+            // D298: more than an hour away. The reminder is set at the time itself and is the way in: a tap on it
+            // plays the band. Nothing waits in the player, so no silence plays in the background. Without
+            // notifications such a start would never come, so it is said and nothing is set.
+            guard await reminders.schedule(at: at, title: SayBandText.reminderTitle, body: SayBandText.reminderBody) else {
+                problem = SayBandText.needsReminders
+                return false
+            }
+            if isWaiting?() == true { cancelWait?() } // a wait for an earlier time: one plan at a time
+            missed = nil
+            store.set(later: SayLater(at: at, howLong: howLong, clock: clock, byReminder: true))
+            return true
+        }
         missed = nil
         store.set(later: SayLater(at: at, howLong: howLong, clock: clock))
         beginWait()
@@ -344,8 +365,11 @@ final class SayBandModel {
         store.set(later: nil)
     }
 
+    /// D298: never for a start that comes by its reminder, and never while more than an hour is left (a plan
+    /// saved before D298 has no mark; it waits with silence only in its last hour).
     private func beginWait() {
-        guard let later = store.later, let startWait else { return }
+        guard let later = store.later, !later.startsByReminder, !SayLater.startsByReminder(at: later.at, now: now()),
+              let startWait else { return }
         startWait(later.at, SayBandText.bandName, later.showsClock) { [weak self] begins in
             Task { await self?.waitEnded(begins: begins) }
         }

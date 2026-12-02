@@ -785,6 +785,19 @@ final class CloudDrillAudio: DrillAudioProviding {
     @ObservationIgnored var phoneVoice: (@MainActor (_ language: String) -> DeviceVoiceDrillAudio)?
     @ObservationIgnored private var phoneVoices: [String: DeviceVoiceDrillAudio] = [:]
 
+    /// A183 (D299): may a text go to the voice service (ElevenLabs)? `asks`: the user pressed Spela or Starta prov
+    /// just now, so the question may be put; work in the background passes false. Nil: always. Without a yes the
+    /// text is not sent, and the phone's own voice reads it, as when the voice service is out.
+    @ObservationIgnored var mayUseVoiceService: (@MainActor (_ asks: Bool) async -> Bool)?
+
+    /// True when the text stays on the phone (no yes): nothing is sent, and the phone's voice is next.
+    private func staysOnPhone(_ drill: Drill, asks: Bool) async -> Bool {
+        guard let mayUseVoiceService, !(await mayUseVoiceService(asks)) else { return false }
+        problems[drill.id] = Self.unavailableLine
+        Log.repetition.info("Drill audio: not sent, no yes to third-party AI (D299); the phone's own voice reads")
+        return true
+    }
+
     /// K124: said on the exam's screen while the phone reads (Kevin's words).
     nonisolated static var phoneLine: String { String(localized: "Telefonens röst läser just nu.") }
 
@@ -1013,6 +1026,9 @@ final class CloudDrillAudio: DrillAudioProviding {
             let view: DrillCloudView
             do throws(DrillCloudError) {
                 if current.serverID == nil || current.needsUpload == true {
+                    // A183 (D299): what is new is only sent with the user's yes. Sound that is already with the
+                    // server is followed and fetched below as before: nothing is sent for that.
+                    if await staysOnPhone(current, asks: false) { return }
                     view = try await cloud.save(current)
                     Log.repetition.info("Drill saved: \(view.items.count, privacy: .public) items, audio \(view.audio.done, privacy: .public)/\(view.audio.total, privacy: .public)")
                 } else if let id = current.serverID {
@@ -1231,6 +1247,15 @@ final class CloudDrillAudio: DrillAudioProviding {
         let holds = preparing.insert(drill.id).inserted
         defer { if holds { preparing.remove(drill.id) } }
         guard var current = store.drill(drill.id) else { return false }
+        // A183 (D299): Spela and Starta prov send the text to the voice service. Without a yes it is not sent; the
+        // phone's own voice reads, and nothing is counted.
+        if await staysOnPhone(current, asks: true) {
+            if phone(for: current) != nil {
+                Task { await self.readWithPhone(current) }
+                return true
+            }
+            return false
+        }
         #if LUMEN_TESTMODE
         // Toby (T64): `-SayServerDelay 22` makes the answer to save and start wait that many seconds, so the race
         // between Spela giving up and the phone's own voice taking over (K124) can be tried every time.
