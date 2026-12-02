@@ -49,10 +49,11 @@ final class NotesFlowTests: XCTestCase {
         // `lopp` (Toby's finding 2026-12-01, Angela Schrute's hook): the server's answer to save/start waits 18 s, so
         // Spela waits long and the phone's voice takes over late; the card must never give up in between.
         // 46768995901: with 22 s (+ about 3.5 s of the server's own) the answer itself took over the 25 s the press waits
-        // for its answer, so the card gave up there; 18 s keeps the answer inside it, as in the first finding (23 s).
-        if pass == "lopp" { app.launchArguments += ["-SayServerDelay", "18"] }
+        // for its answer, so the card gave up there; 18 s kept it inside (46784658236, answer at 24 s). 46834386380: the
+        // same app with 18 s got its answer at 28 s (the server about 10 s slower than in the night), so 14 s now.
+        if pass == "lopp" { app.launchArguments += ["-SayServerDelay", "14"] }
         app.launch()
-        log.append("pass \(pass): \(pretend ? "pretend page (-NoteScanMock 1)" : "Apple's text recognition on t64-page.png")\(phoneVoicePass ? ", server mode unavailable" : "")\(pass == "lopp" ? ", -SayServerDelay 18" : "")")
+        log.append("pass \(pass): \(pretend ? "pretend page (-NoteScanMock 1)" : "Apple's text recognition on t64-page.png")\(phoneVoicePass ? ", server mode unavailable" : "")\(pass == "lopp" ? ", -SayServerDelay 14" : "")")
 
         guard section("Första starten till Start", { firstStart() }) else { return }
         guard section("+ › Fota anteckningar › en sida ur bildbiblioteket", { snap() }) else { return }
