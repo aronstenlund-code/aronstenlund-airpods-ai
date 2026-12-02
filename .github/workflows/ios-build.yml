@@ -8,75 +8,91 @@ on:
       - "claude/eager-tesla-9u6jyi"
       - "claude/nice-ptolemy-4tsvw7"
     # Docs-, backend-, site- and QA-script-only pushes (Architect/Deangelo/Kevin/Kelly/Oscar) must not trigger or cancel an iOS build.
-    paths-ignore:
-      - "docs/**"
-      - "reports/**"
-      - "prompts/**"
-      - "testdata/**"
-      - "backend/**"
-      - "site/**"
-      - "scripts/**"
+    # A185 (D300): `paths` with "!" in the place of `paths-ignore`, which cannot take a path back. Everything
+    # builds the app, except what is listed with "!" below; the last lines take back the two things under
+    # backend/ and testdata/ that the app carries or tests against (the order matters: a later line wins).
+    paths:
+      - "**"
+      - "!docs/**"
+      - "!reports/**"
+      - "!prompts/**"
+      - "!testdata/**"
+      - "!backend/**"
+      - "!site/**"
+      - "!scripts/**"
       # A156: the web beta (TypeScript in web/, built into site/beta) never changes the app.
-      - "web/**"
-      - ".github/workflows/web-beta.yml"
-      - ".github/workflows/pages.yml"
+      - "!web/**"
+      - "!.github/workflows/web-beta.yml"
+      - "!.github/workflows/pages.yml"
       # Angela 2026-11-11: backend deploys and QA/eval workflows never change the app (Kevin's K37/K39/K36 pushes
       # cancelled four app builds in a row).
-      - ".github/workflows/deploy-backend.yml"
-      - ".github/workflows/nightly-eval.yml"
-      - ".github/workflows/real-users.yml"
-      - ".github/workflows/reported-cases.yml"
-      - ".github/workflows/auth-rate-limit.yml"
-      - ".github/workflows/credits-ready.yml"
-      - ".github/workflows/audio-eval.yml"
-      - ".github/workflows/oscar-ab-audio.yml"
+      - "!.github/workflows/deploy-backend.yml"
+      - "!.github/workflows/nightly-eval.yml"
+      - "!.github/workflows/real-users.yml"
+      - "!.github/workflows/reported-cases.yml"
+      - "!.github/workflows/auth-rate-limit.yml"
+      - "!.github/workflows/credits-ready.yml"
+      - "!.github/workflows/audio-eval.yml"
+      - "!.github/workflows/oscar-ab-audio.yml"
       # Deangelo 2026-11-16: live-test and check workflows of Kevin, Oscar and Kelly cancelled six app builds in a row
       # (A112b never got a green build on main). They never change the app.
-      - ".github/workflows/kevin-*.yml"
-      - ".github/workflows/oscar-*.yml"
-      - ".github/workflows/kelly-*.yml"
-      - ".github/workflows/storage-report.yml"
-      - ".github/workflows/testmode-check.yml"
+      - "!.github/workflows/kevin-*.yml"
+      - "!.github/workflows/oscar-*.yml"
+      - "!.github/workflows/kelly-*.yml"
+      - "!.github/workflows/storage-report.yml"
+      - "!.github/workflows/testmode-check.yml"
       # A180: the signed build is its own manual workflow and never changes the app.
-      - ".github/workflows/testflight.yml"
-      - "AppTests/**"
-      - ".github/workflows/apptest-*.yml"
-      - "**/*.md"
+      - "!.github/workflows/testflight.yml"
+      - "!AppTests/**"
+      - "!.github/workflows/apptest-*.yml"
+      - "!**/*.md"
+      # The app carries the server's crisis file and its test runs the shared crisis sentences: a change to
+      # either builds the app, so a rule that the phone reads differently is a red build at once (K131).
+      - "backend/supabase/functions/_shared/crisis-v1.json"
+      - "testdata/crisis/**"
   pull_request:
-    paths-ignore:
-      - "docs/**"
-      - "reports/**"
-      - "prompts/**"
-      - "testdata/**"
-      - "backend/**"
-      - "site/**"
-      - "scripts/**"
+    # A185 (D300): `paths` with "!" in the place of `paths-ignore`, which cannot take a path back. Everything
+    # builds the app, except what is listed with "!" below; the last lines take back the two things under
+    # backend/ and testdata/ that the app carries or tests against (the order matters: a later line wins).
+    paths:
+      - "**"
+      - "!docs/**"
+      - "!reports/**"
+      - "!prompts/**"
+      - "!testdata/**"
+      - "!backend/**"
+      - "!site/**"
+      - "!scripts/**"
       # A156: the web beta (TypeScript in web/, built into site/beta) never changes the app.
-      - "web/**"
-      - ".github/workflows/web-beta.yml"
-      - ".github/workflows/pages.yml"
+      - "!web/**"
+      - "!.github/workflows/web-beta.yml"
+      - "!.github/workflows/pages.yml"
       # Angela 2026-11-11: backend deploys and QA/eval workflows never change the app (Kevin's K37/K39/K36 pushes
       # cancelled four app builds in a row).
-      - ".github/workflows/deploy-backend.yml"
-      - ".github/workflows/nightly-eval.yml"
-      - ".github/workflows/real-users.yml"
-      - ".github/workflows/reported-cases.yml"
-      - ".github/workflows/auth-rate-limit.yml"
-      - ".github/workflows/credits-ready.yml"
-      - ".github/workflows/audio-eval.yml"
-      - ".github/workflows/oscar-ab-audio.yml"
+      - "!.github/workflows/deploy-backend.yml"
+      - "!.github/workflows/nightly-eval.yml"
+      - "!.github/workflows/real-users.yml"
+      - "!.github/workflows/reported-cases.yml"
+      - "!.github/workflows/auth-rate-limit.yml"
+      - "!.github/workflows/credits-ready.yml"
+      - "!.github/workflows/audio-eval.yml"
+      - "!.github/workflows/oscar-ab-audio.yml"
       # Deangelo 2026-11-16: live-test and check workflows of Kevin, Oscar and Kelly cancelled six app builds in a row
       # (A112b never got a green build on main). They never change the app.
-      - ".github/workflows/kevin-*.yml"
-      - ".github/workflows/oscar-*.yml"
-      - ".github/workflows/kelly-*.yml"
-      - ".github/workflows/storage-report.yml"
-      - ".github/workflows/testmode-check.yml"
+      - "!.github/workflows/kevin-*.yml"
+      - "!.github/workflows/oscar-*.yml"
+      - "!.github/workflows/kelly-*.yml"
+      - "!.github/workflows/storage-report.yml"
+      - "!.github/workflows/testmode-check.yml"
       # A180: the signed build is its own manual workflow and never changes the app.
-      - ".github/workflows/testflight.yml"
-      - "AppTests/**"
-      - ".github/workflows/apptest-*.yml"
-      - "**/*.md"
+      - "!.github/workflows/testflight.yml"
+      - "!AppTests/**"
+      - "!.github/workflows/apptest-*.yml"
+      - "!**/*.md"
+      # The app carries the server's crisis file and its test runs the shared crisis sentences: a change to
+      # either builds the app, so a rule that the phone reads differently is a red build at once (K131).
+      - "backend/supabase/functions/_shared/crisis-v1.json"
+      - "testdata/crisis/**"
   workflow_dispatch:
 
 concurrency:
