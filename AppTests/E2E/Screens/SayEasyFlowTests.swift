@@ -415,11 +415,10 @@ final class SayEasyFlowTests: XCTestCase {
         }
         two.tap()
         guard element("say.waiting").waitForExistence(timeout: 15) else { log.append("labels: \(texts())"); return miss("no waiting card (say.waiting)") }
-        let later = element("say.later")
-        log.append("say.later: '\(later.exists ? later.label : "-")'; waiting texts: \(texts())")
+        let later = labels(of: "say.later")
+        log.append("say.later: '\(later)'; waiting texts: \(texts())")
         shoot("vantan")
-        var ok = later.exists && (later.label.contains("Startar om") || later.label.contains("Startar strax"))
-            || miss("say.later says '\(later.exists ? later.label : "-")'")
+        var ok = later.contains("Startar om") || later.contains("Startar strax") || miss("say.later says '\(later)'")
         guard let cancel = button("say.later.cancel") else { return miss("no say.later.cancel") }
         cancel.tap()
         pause(2)
@@ -575,10 +574,9 @@ final class SayEasyFlowTests: XCTestCase {
         passControlCheck()
         systemAlerts()
         guard element("say.waiting").waitForExistence(timeout: 15) else { log.append("texts: \(texts())"); return miss("no waiting card (say.waiting)") }
-        let later = element("say.later")
-        log.append("say.later: '\(later.exists ? later.label : "-")'; texts: \(texts())")
+        let says = labels(of: "say.later")
+        log.append("say.later: '\(says)'; texts: \(texts())")
         shoot("startar-klockslag")
-        let says = later.exists ? later.label : ""
         if !(says.contains("Startar \(clock)") || says.contains("Startar strax")) { ok = miss("say.later says '\(says)', not 'Startar \(clock)'") }
         // It begins by itself, at the time (the wait plays silence; D281).
         let deadline = start.addingTimeInterval(90)
@@ -831,8 +829,31 @@ final class SayEasyFlowTests: XCTestCase {
         }
     }
 
+    /// 46781487780: reading the texts one by one stopped the test when one changed in between (the card counts down);
+    /// one snapshot of the screen is read instead.
     private func texts() -> String {
-        app.staticTexts.allElementsBoundByIndex.prefix(40).map(\.label).filter { !$0.isEmpty }.joined(separator: " | ")
+        guard let root = try? app.snapshot() else { return "-" }
+        var out: [String] = []
+        func walk(_ node: XCUIElementSnapshot) {
+            guard out.count < 40 else { return }
+            if node.elementType == .staticText, !node.label.isEmpty { out.append(node.label) }
+            node.children.forEach(walk)
+        }
+        walk(root)
+        return out.joined(separator: " | ")
+    }
+
+    /// Every label with this id, in one snapshot. 46781487780: say.later is a Label, so the id is on its clock symbol
+    /// ("Klocka") and on its text ("Startar om 2 min"), and the first match was the symbol.
+    private func labels(of id: String) -> String {
+        guard let root = try? app.snapshot() else { return "" }
+        var out: [String] = []
+        func walk(_ node: XCUIElementSnapshot) {
+            if node.identifier == id, !node.label.isEmpty { out.append(node.label) }
+            node.children.forEach(walk)
+        }
+        walk(root)
+        return out.joined(separator: " · ")
     }
 
     private func pause(_ seconds: TimeInterval) { RunLoop.current.run(until: Date().addingTimeInterval(seconds)) }
