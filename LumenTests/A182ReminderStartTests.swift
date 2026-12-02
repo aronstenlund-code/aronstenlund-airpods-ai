@@ -126,6 +126,31 @@ import Testing
         #expect(!old.startsByReminder && old.byReminder == nil)
     }
 
+    /// Oscar (2026-12-02 09:28): exactly an hour is the silent wait, with a second of slack; beyond it, the reminder.
+    @Test func exactlyAnHourIsTheSilentWait() async throws {
+        let rig = try rig()
+        let now = rig.clock.date
+        #expect(!SayLater.startsByReminder(at: now.addingTimeInterval(3_600), now: now))
+        #expect(!SayLater.startsByReminder(at: now.addingTimeInterval(3_601), now: now), "a second of slack")
+        #expect(SayLater.startsByReminder(at: now.addingTimeInterval(3_602), now: now))
+        #expect(await rig.band.playLater(.at(now.addingTimeInterval(3_600)), .once))
+        #expect(rig.waits.count == 1 && rig.band.later?.startsByReminder == false)
+    }
+
+    /// Oscar (2026-12-02 09:28): from a time further away to one within the hour. The silence begins, and the one
+    /// reminder is set anew for the new time.
+    @Test func aTimeWithinTheHourTakesTheRemindersPlace() async throws {
+        let rig = try rig()
+        let far = rig.clock.date.addingTimeInterval(4 * 3_600)
+        #expect(await rig.band.playLater(.at(far), .once))
+        #expect(rig.waits.isEmpty && rig.reminders.scheduled == [far])
+        let near = rig.clock.date.addingTimeInterval(30 * 60)
+        #expect(await rig.band.playLater(.at(near), .once))
+        #expect(rig.waits.count == 1 && rig.waits[0].until == near)
+        #expect(rig.band.later?.at == near && rig.band.later?.startsByReminder == false)
+        #expect(rig.reminders.scheduled == [far, near.addingTimeInterval(SayBandModel.reminderDelay)], "the one reminder is set anew")
+    }
+
     @Test func theWordsSayWhichOfTheTwoItIs() {
         let now = A176.date(1, 22, 0), calendar = A176.calendar, sv = A176.swedish
         func line(_ when: SayWhen) -> String? { SayBandText.laterLine(when, now: now, calendar: calendar, locale: sv) }

@@ -18,9 +18,9 @@ Ordningen avgör: en senare rad vinner. Samma ändring för `push` och `pull_req
 | Påstående | Status |
 |---|---|
 | Filtret ger samma utfall som förut för 15 provade sökvägar (appkod bygger; docs, rapporter, backend, site, Tobys och Oscars filer bygger inte) och bygger för krisfilen och `testdata/crisis/` | provat i min behållare med en efterbildning av GitHubs regel, inte hos GitHub |
-| En push som ändrar `ios-build.yml` startar ett bygge med det nya filtret | BYGGRAD |
-| En push som bara ändrar docs startar inget bygge | DOCSRAD |
-| En push som bara ändrar krisfilen startar ett bygge | **oprövat antagande** tills Kevin eller Oscar ändrar den nästa gång |
+| En push som ändrar `ios-build.yml` startar ett bygge med det nya filtret | **verifierat hos GitHub**: pushen 1ad66292 startade iOS build 46834168043 |
+| En push som bara ändrar docs startar inget bygge | **verifierat hos GitHub**: Deangelos och Tobys pushar av bara dokument efter 1ad66292 startade inget appbygge |
+| En push som bara ändrar krisfilen startar ett bygge | **verifierat hos GitHub**: Oscars push abc77040, som bara ändrade `testdata/crisis/` och dokument, startade iOS build 46834772318 |
 
 ## Risk
 
