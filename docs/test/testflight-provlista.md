@@ -2,7 +2,7 @@
 
 För Aron och testare som installerar EarMind från TestFlight. Skriven av Toby (apptestare) 2026-12-01 (T68,
 LANSERINGSPLAN). Varje steg säger vad du gör, vad som ska hända och vad du skickar. Det som står under "Ska hända" kommer från
-appens kod och från simulatortesterna i CI (T64–T67). Avsnitt 3b och 5n–5p kommer från besluten D298 och D299 och prövas i CI när A182–A184 finns på main. Inget av det är provat på telefon från TestFlight än. Det är
+appens kod och från simulatortesterna i CI (T64–T67). Avsnitt 3b och 5n–5q kommer från besluten D298 och D299. 5n–5p prövas i CI i T69 (A182 finns på main); 3b prövas när A184 finns på main. Inget av det är provat på telefon från TestFlight än. Det är
 därför listan finns.
 
 **Du behöver:** en iPhone med iOS 26, AirPods (helst AirPods Pro eller AirPods 4), internet och ett tyst rum.
@@ -43,21 +43,23 @@ Sätt i AirPods.
 
 ## 3b. Bladet före AI-tjänsterna (4 min, D299, A183/A184)
 
-Första gången appen ska skicka något till Anthropic eller ElevenLabs utanför lyssnarlägena kommer ett kort blad. Det
-säger vad som skickas, till vilka och att det inte sparas hos oss, och har knapparna **Ja** och **Inte nu**. Det gäller
-till exempel Säg med AI-röst, Skriv åt mig, Sammanfatta, Komprimera och Nytt prov med foton, text eller dokument. Gör
-stegen i den här ordningen, före avsnitt 4. **Orden på bladet bestäms i A184 och står inte här än;** skriv av dem i 3g.
+Första gången appen ska skicka något till Anthropic eller ElevenLabs utanför lyssnarlägena kommer ett kort blad,
+**Så görs ljudet och texten** (Kellys ord, `docs/design/upplysning-ai-och-mikrofon.md` §1). Det säger att ElevenLabs
+läser upp och att Claude från Anthropic skriver, att foton och dokument inte sparas, och att din egen inspelning och
+videor stannar på telefonen. Knapparna är **Jag förstår, fortsätt** och **Inte nu**. Det gäller till exempel Säg med
+AI-röst, Skriv åt mig, Sammanfatta, Komprimera och Nytt prov med foton, text eller dokument. Gör stegen i den här
+ordningen, före avsnitt 4. Bladet byggs i A184; står det något annat på bladet, skriv av det i 3g.
 
 | | Gör | Ska hända | Skicka |
 |---|---|---|---|
 | 3e | Gå till Start, tryck **Spela in**, säg en mening och tryck **Stopp**. Tryck Spela. | Inget blad. Inspelningen spelas med din egen röst. | J/N |
 | 3f | Tryck **Video** och välj en kort video med ljud. Tryck Spela. | Inget blad. Videons ljud spelas. | J/N |
-| 3g | Ta bort klippen. Tryck **Skriv**, skriv två meningar och tryck **Spela nu**. | Bladet kommer innan något skickas. | J/N + skärmbild av bladet |
-| 3h | Tryck **Inte nu**. | Inget skickas och inga krediter går åt. Det du skrev finns kvar. Läses texten med telefonens röst, eller säger appen att det behöver ett ja? | J/N + vilket av dem |
+| 3g | Ta bort klippen. Tryck **Skriv**, skriv två meningar och tryck **Spela nu**. | Bladet **Så görs ljudet och texten** kommer innan något skickas. | J/N + skärmbild av bladet |
+| 3h | Tryck **Inte nu**. | Raden "Du kan spela in själv och bifoga video utan det här." Inget skickas och inga krediter går åt. Det du skrev finns kvar och läses med telefonens egen röst (A183). | J/N + skärmbild |
 | 3i | Tryck **Spela in** igen och spela in en mening. | Inspelningen fungerar fortfarande utan ja. | J/N |
-| 3j | Tryck **Spela nu** på texten igen och svara **Ja**. | Texten spelas med AI-rösten i AirPods. Bladet kommer inte igen. | J/N |
-| 3k | Öppna **Inställningar**. | Valet finns där och står på ja. Det går att ändra. | J/N + vad raden heter |
-| 3l | Tryck **Spela in** första gången på en ny telefon (eller efter att ha installerat om appen). | iOS frågar om mikrofonen, och frågan nämner att du spelar in. | J/N + skärmbild av frågan |
+| 3j | Tryck **Spela nu** på texten igen. Bladet kommer igen; tryck **Jag förstår, fortsätt**. | Texten spelas med AI-rösten i AirPods. Bladet kommer inte fler gånger. | J/N |
+| 3k | Öppna **Inställningar › Integritet och samtycke**. | Valet finns där och står på ja, med samma text som bladet. Det går att ta tillbaka. | J/N |
+| 3l | Tryck **Spela in** första gången på en ny telefon (eller efter att ha installerat om appen). | iOS frågar om mikrofonen. Frågan börjar "EarMind använder mikrofonen när du spelar in din egen röst och när du startar ett läge som lyssnar." | J/N + skärmbild av frågan |
 
 ## 4. Säg i AirPods: de tre valen (8 min)
 
@@ -84,9 +86,11 @@ Gå till Start. Har du redan något i Säg i AirPods, ta bort det först (håll 
 | 5c | Tryck **Välj tid…** och välj en tid som redan har varit i dag. | Valet säger **I morgon** och klockslaget. | J/N |
 | 5d | Välj **Tills jag stoppar** och tryck Spela. Låt det gå tre varv. | Kortet säger **Upprepas tills du stoppar**. Det slutar bara när du trycker **Stoppa**. | J/N |
 | 5e | Tryck **Välj längd…**, välj 1 tim 30 min och tryck **Klar**. | Valet säger **1 tim 30 min** och knappen **Spela nu, i 1 tim 30 min**. | J/N |
-| 5n | Tryck **Välj tid…** och välj en tid **59 minuter** fram. Tryck Spela och lås telefonen. Låt den ligga. | Kortet säger **Startar** och klockslaget. Vid tiden börjar bandet av sig självt i AirPods, utan att du gör något. (Tyst väntan, D298.) | J/N + började det i tid? |
-| 5o | Tryck **Välj tid…** och välj en tid **61 minuter** fram. Tryck Spela. | En kort rad säger att du får en påminnelse vid tiden (Kellys ord, Ke107). Ingen tyst väntan: låsskärmen har ingen spelare som väntar. Vid tiden kommer en påminnelse. Tryck på den, så spelar bandet. | J/N + skärmbild av raden och av påminnelsen |
-| 5p | Välj **I morgon 07:00** och tryck Spela. Tryck sedan **Avbryt**. | Samma rad om påminnelsen. Efter Avbryt kommer ingen påminnelse i morgon. | J/N |
+| 5n | Tryck **Välj tid…** och välj en tid **59 minuter** fram. Raden säger "Det börjar 10:59. Ha dina AirPods i." (med din tid). Tryck Spela och lås telefonen. Låt den ligga. | Kortet säger **Startar** och klockslaget, och låsskärmen räknar ned. Vid tiden börjar bandet av sig självt i AirPods, utan att du gör något. (Tyst väntan, D298.) | J/N + började det i tid? |
+| 5o | Tryck **Välj tid…** och välj en tid **61 minuter** fram. | Raden säger "Du får en påminnelse 11:01. Tryck på den, så börjar det i dina AirPods." (med din tid). | J/N + skärmbild av raden |
+| 5o2 | Tryck Spela och lås telefonen. Vänta till tiden. | Kortet säger **Påminnelse 11:01**. Låsskärmen har ingen spelare som väntar och ingen orange prick. Vid tiden kommer påminnelsen "Dags att lyssna". Tryck på den, så spelar bandet. | J/N + skärmbild av påminnelsen |
+| 5p | Välj **07:00** (blir **I morgon 07:00**) och tryck Spela. Tryck sedan **Avbryt**. | Raden säger "Du får en påminnelse i morgon 07:00. …", knappen "Spela i morgon 07:00", och kortet "Påminnelse i morgon 07:00". Efter Avbryt kommer ingen påminnelse i morgon. | J/N |
+| 5q | Stäng av aviseringar för EarMind i iOS Inställningar och gör om 5o. | Raden "Slå på aviseringar för EarMind, annars kommer ingen påminnelse." Inget sätts. Slå på aviseringarna igen efteråt. | J/N |
 
 ## 5b. Bandet med Siri, låst skärm (5 min, A181)
 
