@@ -140,6 +140,38 @@ final class SayEasyFlowTests: XCTestCase {
         section("I morgon 07:00: Du får en påminnelse i morgon 07:00, Avbryt", { tomorrowSeven() })
     }
 
+    /// T70 (Deangelo 2026-12-02 08:55, D299; A183 core, A184 sheet): the sheet before third-party AI. From a new
+    /// installation, with no answer saved: an own recording plays and a video can be chosen with no sheet; a text's
+    /// Spela brings "Så görs ljudet och texten" (Kelly's words) before anything is sent; Inte nu says "Du kan spela in
+    /// själv och bifoga video utan det här." and the text is read by the phone's own voice; a recording still works;
+    /// the next Spela asks again, "Jag förstår, fortsätt" plays and the sheet does not come back; Inställningar ›
+    /// Integritet och samtycke has the answer. Labels are Kelly's (`docs/design/upplysning-ai-och-mikrofon.md` §1);
+    /// A184's ids are added when it lands. 0 ElevenLabs: the test server's fake audio (LUMEN_TEST_HEADER).
+    func testConsentSheet() throws {
+        continueAfterFailure = true
+        let env = ProcessInfo.processInfo.environment
+        guard let folder = env["LUMEN_T65_OUT"] else { throw XCTSkip("T70 runs from scripts/apptest/t70.sh") }
+        out = URL(fileURLWithPath: folder)
+        logName = "t70-log.txt"
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
+        app = XCUIApplication()
+        expectedSections = 8
+        app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-FakeOwnRecorder", "1"]
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        app.launch()
+
+        guard section("Första starten till Start", { firstStart() }) else { return }
+        guard section("Spela in och Spela nu: inget blad, inspelningen spelar", { recordWithoutSheet() }) else { return }
+        section("Bifoga en video: biblioteket öppnas, inget blad", { videoWithoutSheet() })
+        guard section("En text och Spela nu: bladet kommer före något skickas", { textBringsSheet() }) else { return }
+        section("Inte nu: raden, och telefonens röst läser", { notNow() })
+        section("Spela in efter Inte nu: fungerar", { recordAfterNotNow() })
+        section("Spela nu igen: bladet igen, Jag förstår, fortsätt, sedan aldrig mer", { yesThenNoSheet() })
+        section("Inställningar › Integritet och samtycke: svaret finns", { settingsHasAnswer() })
+    }
+
     private func screenState(_ step: String) {
         let ids = ["say.question", "say.choice.write", "say.choice.record", "say.choice.video", "say.band", "say.band.clip",
                    "say.band.add", "say.band.add.record", "say.band.clip.more", "say.band.problem", "say.record", "say.record.stop", "say.play"]
@@ -771,6 +803,177 @@ final class SayEasyFlowTests: XCTestCase {
         if element("say.waiting").exists { ok = miss("the waiting card is still there after Avbryt") }
         if let playing = label(containing: "Spelar i AirPods") { ok = miss("something plays after Avbryt: '\(playing)'") }
         _ = choose("Nu", in: "say.when")
+        return ok
+    }
+
+    // MARK: T70
+
+    static let sheetTitle = "Så görs ljudet och texten"
+    static let afterNotNow = "Du kan spela in själv och bifoga video utan det här."
+
+    /// The sheet: Kelly's title, or an id with "consent" in it (A184's, not known yet).
+    private func consentSheet() -> Bool {
+        if label(containing: Self.sheetTitle) != nil { return true }
+        return app.descendants(matching: .any).matching(NSPredicate(format: "identifier CONTAINS[c] %@", "consent")).firstMatch.exists
+    }
+
+    /// Watches `seconds` for the sheet or the card ("Spelar i AirPods"), passing the control check.
+    private func sheetOrPlaying(_ seconds: TimeInterval) -> String? {
+        let deadline = Date().addingTimeInterval(seconds)
+        repeat {
+            if consentSheet() { return "sheet" }
+            if let line = label(containing: "Spelar i AirPods") { return "playing: \(line)" }
+            if find(["Vill du ha en påminnelse?"]) != nil { return "played through (the reminder question)" }
+            if find(["Styr med dina AirPods"]) != nil {
+                for _ in 1...3 { if let skip = wait(["Hoppa över"], 10), skip.isHittable { skip.tap() } }
+                if let go = find(["Starta ändå", "Spela"]), go.isHittable { go.tap() }
+            }
+            pause(0.3)
+        } while Date() < deadline
+        return nil
+    }
+
+    private func tapPlay() -> Bool {
+        keyboardDown()
+        let play = element("say.play")
+        guard play.waitForExistence(timeout: 5) else { return miss("no say.play") }
+        scrollTo(play)
+        log.append("TAP \(play.label)")
+        play.tap()
+        return true
+    }
+
+    private func recordWithoutSheet() -> Bool {
+        guard record(from: "say.choice.record") else { return false }
+        guard element("say.band").waitForExistence(timeout: 10) else { return miss("no band (say.band) after the recording") }
+        var ok = !consentSheet() || miss("the sheet came after Spela in")
+        guard tapPlay() else { return false }
+        let seen = sheetOrPlaying(30)
+        log.append("after Spela nu on a recording: \(seen ?? "nothing in 30 s")")
+        shoot("inspelning-utan-blad")
+        if seen == "sheet" { ok = miss("the sheet came for an own recording (it stays on the phone)") }
+        else if seen == nil { ok = miss("the recording did not play") }
+        if seen?.hasPrefix("playing") == true { stopPlaying() } else { dismissReminder() }
+        return ok
+    }
+
+    private func videoWithoutSheet() -> Bool {
+        guard addMore("video") else { return false }
+        pause(2)
+        systemAlerts()
+        let chooser = element("say.video.choose"), files = element("say.video.files")
+        let sheet = consentSheet()
+        log.append("video: choose \(chooser.exists), files \(files.exists), sheet \(sheet)")
+        shoot("video-utan-blad")
+        if let cancel = wait(["Avbryt", "Cancel"], 5) { cancel.tap(); pause(1) }
+        var ok = chooser.exists || files.exists || miss("no say.video.choose or say.video.files")
+        if sheet { ok = miss("the sheet came for a video (its sound stays on the phone)") }
+        return ok
+    }
+
+    private func textBringsSheet() -> Bool {
+        if element("say.choice.close").exists { element("say.choice.close").tap(); pause(1) }
+        guard addMore("write") else { return false }
+        guard let field = textField() else { return miss("no text field after Lägg till fler › Skriv") }
+        field.tap()
+        field.typeText("Fotosyntesen gör socker av ljus. T70.")
+        keyboardDown()
+        if let add = button("say.band.addText") { add.tap(); pause(1) }
+        if consentSheet() { log.append("the sheet came at Lägg till (before Spela)"); shoot("bladet"); return true }
+        guard tapPlay() else { return false }
+        let seen = sheetOrPlaying(20)
+        log.append("after Spela nu with a text: \(seen ?? "nothing in 20 s"); texts: \(texts())")
+        shoot("bladet")
+        guard seen == "sheet" else {
+            if seen?.hasPrefix("playing") == true { stopPlaying() }
+            return miss("no sheet before a text is sent (\(seen ?? "nothing")); A184 on main?")
+        }
+        var ok = true
+        for line in [Self.sheetTitle, "ElevenLabs", "Claude från Anthropic", "Foton och dokument sparas inte.",
+                     "Din egen inspelning, videor och telefonens egen modell stannar på telefonen."] where label(containing: line) == nil {
+            ok = miss("the sheet does not say '\(line)'")
+        }
+        if find(["Jag förstår, fortsätt"]) == nil { ok = miss("no 'Jag förstår, fortsätt' on the sheet") }
+        if find(["Inte nu"]) == nil { ok = miss("no 'Inte nu' on the sheet") }
+        if label(containing: "Spelar i AirPods") != nil { ok = miss("it plays while the sheet asks") }
+        return ok
+    }
+
+    private func notNow() -> Bool {
+        guard consentSheet(), let notNow = find(["Inte nu"]) else { return miss("no sheet with Inte nu") }
+        notNow.tap()
+        log.append("TAP Inte nu")
+        pause(1)
+        let line = waitLabel(containing: Self.afterNotNow, 5)
+        log.append("after Inte nu: line '\(line ?? "-")'; texts: \(texts())")
+        shoot("inte-nu")
+        var ok = line != nil || miss("no '\(Self.afterNotNow)' after Inte nu")
+        // A183 (D302): without a yes the text is read by the phone's own voice.
+        let seen = sheetOrPlaying(30)
+        log.append("after Inte nu, playing: \(seen ?? "nothing in 30 s")")
+        if seen == "sheet" { ok = miss("the sheet came straight back after Inte nu") }
+        if seen == nil { note("nothing played after Inte nu (A183: the phone's voice reads; a Spela may be needed)") }
+        if seen?.hasPrefix("playing") == true { stopPlaying() } else { dismissReminder() }
+        return ok
+    }
+
+    private func recordAfterNotNow() -> Bool {
+        let before = clipCount()
+        guard addMore("record"), record(from: nil) else { return false }
+        let after = clipCount()
+        log.append("clips \(before) → \(after)")
+        var ok = after == before + 1 || miss("the recording after Inte nu did not join the band (\(before) → \(after))")
+        if consentSheet() { ok = miss("the sheet came for a recording after Inte nu") }
+        return ok
+    }
+
+    private func yesThenNoSheet() -> Bool {
+        guard tapPlay() else { return false }
+        let seen = sheetOrPlaying(20)
+        log.append("Spela nu after Inte nu: \(seen ?? "nothing in 20 s")")
+        guard seen == "sheet", let yes = find(["Jag förstår, fortsätt"]) else {
+            if seen?.hasPrefix("playing") == true { stopPlaying() }
+            return miss("the sheet did not ask again after Inte nu (A183: it asks the next time)")
+        }
+        yes.tap()
+        log.append("TAP Jag förstår, fortsätt")
+        let played = sheetOrPlaying(60)
+        log.append("after Jag förstår, fortsätt: \(played ?? "nothing in 60 s")")
+        shoot("ja-spelar")
+        var ok = played?.hasPrefix("play") == true || miss("nothing played after Jag förstår, fortsätt")
+        if played?.hasPrefix("playing") == true { stopPlaying() } else { dismissReminder() }
+        guard tapPlay() else { return false }
+        let again = sheetOrPlaying(30)
+        log.append("Spela nu after the yes: \(again ?? "nothing in 30 s")")
+        if again == "sheet" { ok = miss("the sheet came again after the yes") }
+        if again?.hasPrefix("playing") == true { stopPlaying() } else { dismissReminder() }
+        return ok
+    }
+
+    private func settingsHasAnswer() -> Bool {
+        keyboardDown()
+        for _ in 0..<3 where !app.buttons["Inställningar"].exists {
+            if let back = find(["Tillbaka", "Back", "Klar"]), back.isHittable { back.tap(); pause(1) } else { break }
+        }
+        let open = app.buttons["Inställningar"]
+        guard open.waitForExistence(timeout: 10) else { log.append("TEXTS: \(texts())"); return miss("no Inställningar button") }
+        open.tap()
+        pause(2)
+        var found = find(["Integritet och samtycke*"])
+        for _ in 0..<8 where found == nil || found?.isHittable == false { app.swipeUp(velocity: .slow); pause(0.5); found = find(["Integritet och samtycke*"]) }
+        guard let row = found else { log.append("TEXTS: \(texts())"); shoot("installningar"); return miss("no 'Integritet och samtycke' in Inställningar") }
+        log.append("the row: '\(row.label)'")
+        row.tap()
+        pause(2)
+        let screen = texts()
+        log.append("Integritet och samtycke: \(screen)")
+        shoot("integritet-och-samtycke")
+        var ok = screen.contains("ElevenLabs") || label(containing: "ElevenLabs") != nil || miss("the settings page does not say what the sheet says")
+        let toggles = app.switches.allElementsBoundByIndex.map { "\($0.label)=\(($0.value as? String) ?? "?")" }
+        log.append("switches: \(toggles)")
+        if !toggles.contains(where: { $0.hasSuffix("=1") }) && label(containing: "Ta tillbaka") == nil {
+            ok = miss("no switch on (ja) and no 'Ta tillbaka' on the page")
+        }
         return ok
     }
 
