@@ -117,7 +117,9 @@ enum RepetitionDemo {
                                       "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
                                       // A184 (D299, Kelly's H4 words): the sheet before something is sent to
                                       // ElevenLabs or Anthropic, and the same words in Inställningar (off and on)
-                                      "repAISheet", "repAINotNow", "repAISettings",
+                                      "repAISheet", "repAINotNow", "repAISettings", "repAISettingsOn",
+                                      // … and the page itself, Inställningar › Integritet och samtycke, with the card first
+                                      "repAIPrivacy",
                                       // D298 (Ke107 §4): the band comes by its reminder ("Påminnelse i morgon 07:00")
                                       "repSayReminder",
                                       // A117 (D205, Ke69): the month's questions, visible
@@ -557,10 +559,11 @@ enum RepetitionDemo {
         SayText.stagedPicked = nil
         UserDefaults.standard.removeObject(forKey: SayText.mixKey)
         SayText.stagedCompressed = nil
-        SayText.stagedPhoneVoice = name == "repNotesPhone"
+        // A184: after "Inte nu" the phone's own voice reads, and the same line stands under Spela.
+        SayText.stagedPhoneVoice = name == "repNotesPhone" || name == "repAINotNow"
         SayText.stagedClips = name == "repSayStart"
         SayText.stagedMore = name == "repSayMore" || name == "repNotes" || name == "repNotesPhone" // the parts are one step in
-        SayText.stagedAI = name == "repAISheet" ? "sheet" : name == "repAINotNow" ? "notNow" : nil // A184
+        SayText.stagedAI = name == "repAISheet" ? "sheet" : nil // A184
         SayText.stagedTopic = name == "repSayWriteForMe" ? demo("fotosyntesen för åk 8", "photosynthesis for grade 8") : nil
         if name == "repSayRecord" || name == "repSayVideo" || name == "repSayBand" || name == "repSayLater" || name == "repSayReminder" { // A173: the clips (A174's band)
             model.store.save(history)
@@ -928,14 +931,14 @@ enum RepetitionDemo {
                 NavigationStack { HomeView(model: listening) }
             // A165 (D263): Spela in själv, a deck's screen as the sheet it is
             case "widgetPractice": WidgetPracticeStage()
-            // A184: the card in Inställningar with the yes off and on (the sheet itself comes up over Start)
-            case "repAISettings":
+            // A184: the card in Inställningar with the yes off, and on (the sheet itself comes up over Start)
+            case "repAIPrivacy":
+                NavigationStack { ConsentView(mode: .review(grantedAt: nil) {}) }
+            case "repAISettings", "repAISettingsOn":
+                // The card alone, as it stands once, first in Integritet och samtycke.
                 ScrollView {
-                    VStack(spacing: 16) {
-                        AIDisclosureSettingsCard(isGranted: false) { _ in }
-                        AIDisclosureSettingsCard(isGranted: true) { _ in }
-                    }
-                    .padding(16)
+                    AIDisclosureSettingsCard(isGranted: name == "repAISettingsOn") { _ in }
+                        .padding(16)
                 }
                 .background(LumenColor.background)
             // A171: the sheet after a photo, as the phone read the page (one line it was unsure of), and an empty page

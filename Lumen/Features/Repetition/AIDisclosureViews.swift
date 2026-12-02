@@ -126,7 +126,8 @@ struct AIDisclosureFacts: View {
     }
 }
 
-/// After "Inte nu": what still works, said where the press was made.
+/// What still works without the yes. Under the switch in Inställningar (Kelly 2026-12-02 11:11: the line belongs
+/// only in the sheet and under the switch; elsewhere nobody knows what "det här" is).
 struct AIDisclosureNote: View {
     var color: Color = LumenColor.secondaryText
 

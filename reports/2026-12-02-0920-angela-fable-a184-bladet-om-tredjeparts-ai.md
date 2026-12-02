@@ -71,8 +71,6 @@ I `reports/2026-12-02-a184-bilder/`:
 - `a184-17pro-bladet-over-start-inte-nu-paminnelse.jpg` – bladet ovanpå Start (svenska, engelska, mörkt), raden
   efter "Inte nu", och raden om påminnelsen (Fable screens 46837059066, commit 95a362eb). **Det här är bilden som
   visar att det egna fönstret fungerar:** bladet kom upp genom samma väg som kärnans fråga tar.
-- `a184-17pro-installningar-kortet-forsta-versionen.jpg` – kortet för Inställningar, av och på (46834845524; före
-  Kellys rad 2).
 - `a184-se-bladet-inte-nu-installningar-paminnelse.jpg` – iPhone SE: bladet på hela höjden med båda svaren i
   sikte, mörkt på engelska (knappens text mörk på ljusblått), raden efter "Inte nu", kortet för Inställningar,
   väntekortet "Påminnelse i morgon 07:00" och knappen med valt klockslag (46840369420, commit 612d2426).
@@ -104,3 +102,29 @@ Inga om användningen. Bladet gör det tydligare vad som lämnar telefonen, och 
 - Arons ja till den nya `/integritet`, sedan `showsPrivacyLink = true`.
 - Tobys test av bladet ovanpå blad och spelare; Arons prov på telefon.
 - Kellys svar på om väntekortet ska säga "Påminnelse 07:00" eller "Påminnelse i morgon 07:00" (kärnans ord).
+
+## Tillägg 2026-12-02 12:00 – efter Kellys granskning (11:11 och 11:13)
+
+Kelly: bladet stämmer ord för ord. Tre ändringar efter hennes ord:
+
+1. **Säg-kortet har ingen egen rad efter "Inte nu".** Raden "Du kan spela in själv och bifoga video utan det här."
+   stod under Spela, och utan bladet ovanför vet ingen vad "det här" är. Efter "Inte nu" läser telefonens röst, och
+   då står den befintliga raden **"Läses med telefonens röst – gratis"** under Spela (samma som när rösttjänsten
+   är nere, K124). Raden om inspelning och video finns kvar i bladets ord och under reglaget. Punkt 4 under "Vad
+   som är gjort" ovan gäller alltså inte längre.
+2. **AI-kortet står först i Integritet och samtycke**, före lyssnarlägenas samtycke: det gäller fler (Säg, Nytt
+   prov), och Fler lägen är pausade.
+3. **Kortet stod inte två gånger i appen.** Min bildscen visade det av och på under varandra, och det såg ut som
+   sidan. Scenen visar nu ett kort per bild, och en ny scen (`repAIPrivacy`) visar sidan själv. Den missvisande
+   bilden är borttagen ur mappen.
+
+Kellys svar på frågorna: rubriken kapas inte i största text (bladet rullar, svaren är fästa längst ner); väntekortets
+"Påminnelse i morgon 07:00" står kvar; länken förblir dold.
+
+**iOS build 46859007329 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit 36028d22; verifierat i CI). Bild: `a184-17pro-efter-kelly-sidan-kortet-forst-telefonens-rost.jpg`
+(Fable screens 46859132799): sidan Integritet och samtycke på svenska och engelska med kortet först, Säg-kortet
+med telefonens rad, kortet med reglaget på, och bladet i mörkt läge med mörk text på knappen.
+
+**Oscar (11:11):** D299 del 2 granskad – bladet och spärren håller i kod och tester; kvar är hjälpchatten utanför
+spärren, som ligger hos Deangelo (`reports/qa/2026-12-02-1111-oscar-d299-del2.md`).
+

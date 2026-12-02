@@ -65,7 +65,7 @@ enum SayText {
     static var stagedTime = false
     static var stagedWheel: String?
     static var stagedMore = false
-    /// A184 (D299): the sheet about third-party AI up ("sheet"), or the line after "Inte nu" ("notNow").
+    /// A184 (D299): the sheet about third-party AI up ("sheet"), for the screenshots.
     static var stagedAI: String?
     static var stagedTopic: String?
     /// A135: the button is "Försök igen" (with a staged line), for the screenshots.
@@ -386,7 +386,9 @@ struct SayInAirPodsField: View {
     #endif
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var typeSize
-    /// A184 (D299): after "Inte nu" on the sheet about third-party AI, the line that says what still works.
+    /// A184 (D299): the sheet about third-party AI, to know when it is up (the wait is not counted then). After
+    /// "Inte nu" the card says nothing of its own: the phone's voice reads, and the line under the button says so
+    /// ("Läses med telefonens röst – gratis", `readByPhone`; Kelly 2026-12-02 11:11).
     @Environment(AIDisclosureDesk.self) private var aiDesk: AIDisclosureDesk?
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     private var reduceMotion: Bool { SayMotion.reduces(systemReduceMotion) }
@@ -1242,9 +1244,6 @@ struct SayInAirPodsField: View {
                 }
                 mainButton
                 costRow
-                if aiDesk?.saidNotNow == true, model.aiConsent?.isGranted != true {
-                    AIDisclosureNote(color: SayText.dim)
-                }
             }
             .transition(SayMotion.appear)
         }
