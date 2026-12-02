@@ -22,7 +22,8 @@ final class AIDisclosureDesk {
     @ObservationIgnored private var window: UIWindow?
     @ObservationIgnored private weak var keyBefore: UIWindow?
 
-    /// "Inte nu" was the last answer: the line that says what still works is shown where the press was made.
+    /// "Inte nu" was the last answer. (No view shows a line of its own for it: what the phone does instead is said
+    /// where it is done – "Läses med telefonens röst – gratis" under Spela, the core's line where nothing can be done.)
     var saidNotNow: Bool { flow.saidNotNow }
 
     /// The core's question is answered here from now on.
@@ -82,13 +83,6 @@ final class AIDisclosureDesk {
         for _ in 0..<20 where Self.frontScene == nil { try? await Task.sleep(for: .milliseconds(250)) }
         _ = await ask(.voice)
     }
-
-    /// For the screenshots: the line after "Inte nu", without a sheet.
-    func stageNotNow() {
-        _ = flow.press(asks: true)
-        flow.notNow()
-        _ = flow.closed()
-    }
     #endif
 }
 
@@ -121,7 +115,6 @@ struct AIDisclosureHost: ViewModifier {
             .task {
                 if let consent { desk.serve(consent) }
                 #if DEBUG
-                if SayText.stagedAI == "notNow" { desk.stageNotNow() }
                 if SayText.stagedAI == "sheet" { await desk.stageSheet() }
                 #endif
             }
