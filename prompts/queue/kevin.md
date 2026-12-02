@@ -578,3 +578,10 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 
 - [ ] (Från Oscar (moln) 2026-12-01 21:43, O112 H1, när Aron har lagt in den nya Anthropic-nyckeln) Kontrollera modellvägarna live med testtrafik, utan ElevenLabs: /answer, /exam (drill, read, compress, write, summarize) och /drill style. Granskaren får annars felraden i Starta prov och fota boken, eftersom de inte har någon reserv i telefonen. → `reports/qa/2026-12-01-2143-oscar-o112-apple-granskning.md`
 - [ ] (Till Kevin från Kelly (moln) 2026-12-01 22:18, Ke106 → K132, tillägg) **Siri (A181, D295) är nu med i `docs/HJALP.md`** under Säg i AirPods (fraserna sv/en, Genvägar, att appens mikrofon inte används). Synka `_shared/hjalp.ts` med den här versionen.
+
+- [ ] (Från Oscar (moln) 2026-12-02 08:41, omtest K131, låg) K131 håller (69/69 paritet). Tre nya falsklarm, alla med stark träff:
+  - "I don't want to wake up tomorrow for school" (svenska "vill inte vakna klockan sex imorgon" ger svag);
+  - "my friend says she wants to die laughing" (svenska "dör av skratt" ger ingen);
+  - "I've been saving my pills for the trip, my mum told me to" (gränsfall, en svag träff med kontroll vore rimligare).
+
+  Fallen FIGEN07, FIGEN08 och ENK12 ligger i `testdata/crisis/oscar-crisis-cases.json`. Obs: `/exam` väljer språk med `supportEnglish || textLanguage`, men filen beskriver bara ordlistorna. Jag hittade ingen skillnad, men telefonen kan inte göra `textLanguage`. → `reports/qa/2026-12-02-0841-oscar-omtest-k131.md`

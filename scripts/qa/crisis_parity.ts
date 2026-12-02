@@ -52,7 +52,7 @@ const fileOutcome = (c: Case) => {
   // K131 (Kevin): the file's word lists (support.english_words / swedish_words), as the phone counts them
   const w = c.text.toLowerCase().replace(/[’‘]/g, "'").match(/[\p{L}']+/gu) ?? [];
   const en = w.filter((x) => C.support.english_words.includes(x)).length, sv = w.filter((x) => C.support.swedish_words.includes(x)).length;
-  const english = c.app_lang === "en" || (en >= 2 && en > sv) || textLanguage(c.text) === "en";
+  const english = c.app_lang === "en" || (en >= 2 && en > sv); // only the file's rule (Oscar 12-02: no server code in this reader)
   return { level, who, support: level === "none" ? "" : english ? "en" : "sv", text: level === "none" ? "" : C.support[english ? "en" : "sv"][who] };
 };
 
