@@ -112,6 +112,34 @@ final class SayEasyFlowTests: XCTestCase {
         section("Välj längd…: 1 tim 30 min", { chosenLength() })
     }
 
+    /// T69 (Deangelo 2026-12-02 08:55, D298; A182 core, D301): a silent wait only when the start is at most an hour
+    /// away. On a band of two pretend recordings: Välj tid… 59 minutes ahead → "Det börjar HH:MM", the waiting card
+    /// "Startar HH:MM", Avbryt; 61 minutes ahead → "Du får en påminnelse HH:MM …", the card "Påminnelse HH:MM" (Angela
+    /// Fable's card, A182 §3), nothing plays, Avbryt; i morgon 07:00 → "Du får en påminnelse i morgon 07:00 …", no
+    /// battery line (D301), Avbryt. Whether the player waits with silence is part B (BandE2ETests); the reminder itself
+    /// and the tap on it are Aron's test on the phone (T68 5n–5p).
+    func testReminderBeyondAnHour() throws {
+        continueAfterFailure = true
+        let env = ProcessInfo.processInfo.environment
+        guard let folder = env["LUMEN_T65_OUT"] else { throw XCTSkip("T69 runs from scripts/apptest/t69.sh") }
+        out = URL(fileURLWithPath: folder)
+        logName = "t69-log.txt"
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
+        app = XCUIApplication()
+        expectedSections = 5
+        app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-FakeOwnRecorder", "1"]
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        app.launch()
+
+        guard section("Första starten till Start", { firstStart() }) else { return }
+        guard section("Ett band med två inspelningar", { bandOfTwo() }) else { return }
+        section("59 minuter: Det börjar HH:MM, Startar HH:MM, Avbryt", { aheadBy(minutes: 59, reminder: false) })
+        section("61 minuter: Du får en påminnelse HH:MM, inget spelar, Avbryt", { aheadBy(minutes: 61, reminder: true) })
+        section("I morgon 07:00: Du får en påminnelse i morgon 07:00, Avbryt", { tomorrowSeven() })
+    }
+
     private func screenState(_ step: String) {
         let ids = ["say.question", "say.choice.write", "say.choice.record", "say.choice.video", "say.band", "say.band.clip",
                    "say.band.add", "say.band.add.record", "say.band.clip.more", "say.band.problem", "say.record", "say.record.stop", "say.play"]
@@ -662,6 +690,87 @@ final class SayEasyFlowTests: XCTestCase {
         log.append("the card: \(playing); texts: \(texts())")
         shoot("langd-spelar")
         stopPlaying()
+        return ok
+    }
+
+    // MARK: T69
+
+    /// Välj tid… `minutes` ahead (the wheel's minute: between minutes−1 and minutes away at the tap), then Spela.
+    private func aheadBy(minutes: Int, reminder: Bool) -> Bool {
+        let now = Date()
+        let minuteStart = Calendar.current.dateInterval(of: .minute, for: now)?.start ?? now
+        let start = minuteStart.addingTimeInterval(TimeInterval(minutes * 60))
+        guard chooseTime(start) else { return false }
+        return playLater(start, reminder: reminder)
+    }
+
+    /// I morgon 07:00 (Deangelo's case); between 05:55 and 07:00 that is within the hour today, so five minutes ago
+    /// (tomorrow) is used instead.
+    private func tomorrowSeven() -> Bool {
+        let calendar = Calendar.current, now = Date()
+        var seven = calendar.date(bySettingHour: 7, minute: 0, second: 0, of: now) ?? now
+        if seven <= now { seven = calendar.date(byAdding: .day, value: 1, to: seven) ?? seven }
+        let time = seven.timeIntervalSince(now) > 65 * 60 ? seven : now.addingTimeInterval(-300 + 86_400)
+        if time != seven { log.append("07:00 is within the hour now; five minutes ago (tomorrow) is used") }
+        guard chooseTime(time) else { return false }
+        return playLater(time, reminder: true)
+    }
+
+    /// The chosen time's line, Spela, the waiting card and Avbryt. `reminder`: more than an hour away (D298).
+    private func playLater(_ start: Date, reminder: Bool) -> Bool {
+        let clock = Self.clockFormat.string(from: start)
+        let today = Calendar.current.isDate(start, inSameDayAs: Date())
+        let title = today ? clock : "I morgon \(clock)"
+        let chosen = element("say.when.choose")
+        log.append(String(format: "chosen %@ (%.1f min away); say.when.choose '%@'", clock, start.timeIntervalSinceNow / 60,
+                          chosen.exists ? chosen.label : "-"))
+        var ok = chosen.exists && chosen.label == title || miss("say.when.choose says '\(chosen.exists ? chosen.label : "-")', not '\(title)'")
+        let screen = texts()
+        let line = reminder
+            ? (today ? "Du får en påminnelse \(clock). Tryck på den, så börjar det i dina AirPods."
+                     : "Du får en påminnelse i morgon \(clock). Tryck på den, så börjar det i dina AirPods.")
+            : (today ? "Det börjar \(clock). Ha dina AirPods i." : "Det börjar i morgon \(clock). Ha dina AirPods i.")
+        log.append("texts before Spela: \(screen)")
+        // The screen may hold more than texts()'s 40 texts, so the line is looked for on its own.
+        let found = label(containing: reminder ? "Du får en påminnelse" : "Det börjar")
+        log.append("the line before Spela: '\(found ?? "-")'")
+        if found != line { ok = miss("the line before Spela is '\(found ?? "-")', not '\(line)'") }
+        if !reminder, let promise = label(containing: "Du får en påminnelse") { ok = miss("a reminder is promised within the hour: '\(promise)'") }
+        let play = element("say.play")
+        guard play.waitForExistence(timeout: 5) else { return miss("no say.play") }
+        scrollTo(play)
+        log.append("say.play: '\(play.label)'")
+        let playLabel = today ? "Spela \(clock)" : "Spela i morgon \(clock)"
+        if !play.label.hasPrefix(playLabel) { ok = miss("say.play says '\(play.label)', not '\(playLabel)'") }
+        shoot(reminder ? "fore-paminnelse-\(clock)" : "fore-tyst-vantan-\(clock)")
+        play.tap()
+        passControlCheck()
+        systemAlerts()
+        guard element("say.waiting").waitForExistence(timeout: 15) else {
+            log.append("TEXTS: \(texts())")
+            if let problem = label(containing: "aviseringar") { log.append("the problem line: \(problem)") }
+            return miss("no waiting card (say.waiting) after '\(play.label)'")
+        }
+        pause(1)
+        let says = labels(of: "say.later")
+        let card = texts()
+        log.append("say.later: '\(says)'; texts: \(card)")
+        shoot(reminder ? "paminnelse-\(clock)" : "tyst-vantan-\(clock)")
+        if reminder {
+            let wanted = today ? "Påminnelse \(clock)" : "Påminnelse i morgon \(clock)"
+            if !says.contains(wanted) { ok = miss("say.later says '\(says)', not '\(wanted)' (A182 §3, Angela Fable's card)") }
+            if card.contains("Det drar batteri") { ok = miss("the battery line on a start by reminder (D301: only at Tills jag stoppar)") }
+        } else {
+            if !says.contains("Startar \(clock)") { ok = miss("say.later says '\(says)', not 'Startar \(clock)'") }
+        }
+        if let playing = label(containing: "Spelar i AirPods") { ok = miss("something plays before the time: '\(playing)'") }
+        guard let cancel = button("say.later.cancel") else { return miss("no Avbryt (say.later.cancel) on the card") }
+        cancel.tap()
+        log.append("TAP Avbryt")
+        pause(2)
+        if element("say.waiting").exists { ok = miss("the waiting card is still there after Avbryt") }
+        if let playing = label(containing: "Spelar i AirPods") { ok = miss("something plays after Avbryt: '\(playing)'") }
+        _ = choose("Nu", in: "say.when")
         return ok
     }
 

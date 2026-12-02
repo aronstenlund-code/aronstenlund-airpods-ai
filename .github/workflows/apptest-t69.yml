@@ -1,0 +1,87 @@
+name: Apptest Tyst väntan högst en timme (T69)
+
+# T69 (Toby, Deangelo 2026-12-02 08:55, D298; A182): 59 minutes = the silent wait, 61 minutes and i morgon 07:00 = a
+# reminder, Avbryt. Part B in the test process (BandE2ETests, with the rest of the band) and part A through the views.
+# Fake audio only (D180: 0 ElevenLabs, no model calls). One macOS machine (D217). Simulator only: never a device test.
+on:
+  workflow_dispatch:
+    inputs:
+      app_ref:
+        description: "The app to test (branch or commit); the tests are this run's"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apptest-t69-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  t69:
+    name: T69 Tyst väntan högst en timme (Simulator)
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: The app from app_ref (tests from this run)
+        if: ${{ inputs.app_ref != '' }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "${{ inputs.app_ref }}"
+          git checkout FETCH_HEAD -- Lumen project.yml
+          # The app's project can name files outside Lumen/ (A175: testdata/crisis); take them from the app too.
+          for extra in testdata LumenTests LumenWidget; do
+            if git cat-file -e "FETCH_HEAD:$extra" 2>/dev/null; then git checkout FETCH_HEAD -- "$extra"; fi
+          done
+          git log -1 --format='app from %h %s' FETCH_HEAD
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE_APP"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: T69 part B in the test process (BandE2ETests)
+        id: partb
+        continue-on-error: true
+        run: |
+          set +e
+          bash scripts/apptest/t65b.sh
+          STATUS=$?
+          cat apptest-out/t65b/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $STATUS
+
+      - name: T69 part A through the views
+        run: |
+          set +e
+          bash scripts/apptest/t69.sh
+          STATUS=$?
+          cat apptest-out/t69/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $STATUS
+
+      - name: Part B's result
+        if: ${{ steps.partb.outcome == 'failure' }}
+        run: |
+          echo "::error::T69 part B (BandE2ETests) was red"
+          exit 1
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: apptest-t69
+          path: |
+            apptest-out/t69
+            apptest-out/t65b
+            !apptest-out/t69/logs/*.xcresult
+            !apptest-out/t65b/logs/*.xcresult

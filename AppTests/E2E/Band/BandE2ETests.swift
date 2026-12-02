@@ -228,6 +228,72 @@ struct BandE2ETests {
         #expect(wrong.isEmpty, "\(wrong)")
     }
 
+    /// T69 part B (Deangelo 2026-12-02 08:55, D298; A182): the silent wait only when the start is at most an hour
+    /// away. 59 minutes: the player waits (silence, the Lock Screen's countdown) and Avbryt ends it. 61 minutes and
+    /// i morgon 07:00: nothing waits in the player and nothing plays; the plan is marked to start by its reminder. iOS's
+    /// question about notifications is not answered in the test process (46615524660), so when the reminder could not
+    /// be set the test says so and still checks that no wait began.
+    @Test(.timeLimit(.minutes(4))) func aSilentWaitOnlyWithinAnHour() async throws {
+        var out = Outcome(id: "band-silent-wait-at-most-an-hour")
+        var wrong: [String] = []
+        func check(_ ok: Bool, _ what: String) { out.steps.append("\(ok ? "OK " : "FEL") \(what)"); if !ok { wrong.append(what) } }
+
+        let (container, repetition, band) = try await start()
+        band.clear()
+        await band.startRecording()
+        try await Task.sleep(for: .milliseconds(300))
+        band.stopRecording()
+        check(band.clips.count == 1, "one clip (\(band.clips.count))")
+        BandStub.reset()
+
+        // 59 minutes: the silent wait, as before D298.
+        let in59 = Date().addingTimeInterval(59 * 60)
+        check(!band.startsByReminder(.at(in59)), "59 minutes away does not start by reminder (the view's rule)")
+        Task { @MainActor in _ = await band.playLater(at: in59, SayHowLong(repeatMinutes: nil), clock: true) }
+        let waits = await waitFor(15) { repetition.session.isWaiting }
+        out.notes.append("59 min: waiting \(repetition.session.isWaiting), seconds left \(Int(repetition.session.waitSecondsLeft)), later \(band.later.map { "byReminder \($0.startsByReminder), \(Int($0.at.timeIntervalSinceNow)) s" } ?? "none"), problem '\(band.problem ?? "-")'")
+        check(waits, "59 minutes: the player waits with silence")
+        check(band.later?.startsByReminder == false, "59 minutes: the plan is not marked to start by reminder")
+        check((3_400...3_541).contains(Int(repetition.session.waitSecondsLeft)), "59 minutes: the countdown is about 59 minutes (\(Int(repetition.session.waitSecondsLeft)) s)")
+        check(band.playing == nil, "59 minutes: nothing plays during the wait")
+        band.cancelLater()
+        try await Task.sleep(for: .seconds(1))
+        check(!repetition.session.isWaiting && band.later == nil, "59 minutes: Avbryt ends the wait and the plan")
+
+        // 61 minutes and i morgon 07:00: no wait in the player.
+        let calendar = Calendar.current
+        var seven = calendar.date(bySettingHour: 7, minute: 0, second: 0, of: Date()) ?? Date()
+        if seven <= Date().addingTimeInterval(65 * 60) { seven = calendar.date(byAdding: .day, value: 1, to: seven) ?? seven }
+        for (name, date) in [("61 minutes", Date().addingTimeInterval(61 * 60)), ("i morgon 07:00", seven)] {
+            check(band.startsByReminder(.at(date)), "\(name): starts by reminder (the view's rule)")
+            Task { @MainActor in _ = await band.playLater(at: date, SayHowLong(repeatMinutes: nil), clock: true) }
+            _ = await waitFor(15) { band.later != nil || band.problem != nil }
+            try await Task.sleep(for: .seconds(3))
+            let set = band.later
+            out.notes.append("\(name): waiting \(repetition.session.isWaiting), later \(set.map { "byReminder \($0.startsByReminder), \(Int($0.at.timeIntervalSinceNow)) s" } ?? "none"), problem '\(band.problem ?? "-")'")
+            check(!repetition.session.isWaiting, "\(name): nothing waits in the player (no silence)")
+            check(band.playing == nil, "\(name): nothing plays")
+            if let set {
+                check(set.startsByReminder, "\(name): the plan is marked to start by its reminder")
+            } else if band.problem == SayBandText.needsReminders {
+                out.notes.append("\(name): the reminder could not be set in the test process (notifications not allowed); nothing was set, as D301 says")
+            } else {
+                out.notes.append("\(name): no answer from iOS's notification question within 18 s (untested assumption: nobody answers it in the test process)")
+            }
+            band.cancelLater()
+            try await Task.sleep(for: .seconds(1))
+            check(!repetition.session.isWaiting && band.later == nil, "\(name): Avbryt leaves no plan and no wait")
+        }
+        repetition.end()
+        band.clear()
+        out.requests = BandStub.snapshot()
+        check(!out.requests.contains { $0.contains("/tts") || $0.contains("/answer") || $0.contains("/stt-token") },
+              "no /tts, /answer or /stt-token (D180)")
+        finish(&out, wrong)
+        withExtendedLifetime(container) {}
+        #expect(wrong.isEmpty, "\(wrong)")
+    }
+
     /// "Skriv åt mig" and "Sammanfatta" (A173, K126) against the pretend server; the written text then plays as the
     /// band's text clip (its sound: /drill, 503 tts_quota → the phone's own voice, K124).
     @Test(.timeLimit(.minutes(5))) func writeForMeAndSummarizeAgainstAPretendServer() async throws {
