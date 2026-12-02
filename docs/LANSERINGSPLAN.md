@@ -19,6 +19,8 @@
 |---|---|---|
 | Team ID | TestFlight | Aron + vårdnadshavare (Rothman Solutions AB, D-U-N-S) |
 | Fungerande AI (ny Anthropic-nyckel före 3 dec, krediter) | App Store | Aron |
+| Modellen svarar live (ett anrop av Kevin efter nyckeln) | Inskickning | Kevin (D300) |
+| Upplysning och ja före tredjeparts-AI (D299), tyst väntan högst en timme (D298) | Inskickning | Angela Schrute, Angela Fable, Kelly |
 | Main grön, Oscars regression och Tobys E2E gröna | TestFlight | Oscar, Toby |
 | Kelly godkänner skärmar och texter | TestFlight | Kelly |
 | Arons telefonprov (lyssnarlägen, Säg, Om en timme) | App Store | Aron |
