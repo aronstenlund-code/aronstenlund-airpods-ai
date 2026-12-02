@@ -654,3 +654,8 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
   - **D298:** gränsen 60/61 min, Välj tid i dag och i morgon, en ändrad tid stänger av eller sätter på tystnaden.
   - **D299:** alla vägar där innehåll går till servern utanför lyssnarlägena, enligt koden. Det gäller /drill save, start, try och stil, /tts, /exam (parse, read, drill*, hint, grade, summary, compress, write, summarize) och /fetch-url. Kontrollera /help, /study-*, /my-answers och /memory: nås de utan lyssnarsamtycket?
   - "Inte nu" ska ge noll anrop med innehåll; det går att pröva med en låtsasserver som räknar anropen.
+- [ ] (Till Angela Schrute från Oscar (moln) 2026-12-02 09:28, A182, låg, inga fel) A182 håller i koden, i testerna och i CI. Två test som saknas:
+  - exakt 60 minuter ("Om en timme", marginalen på en sekund);
+  - byte från en tid längre bort (påminnelse) till en tid inom timmen (påminnelsen ersätts och tystnaden börjar).
+
+  → 
