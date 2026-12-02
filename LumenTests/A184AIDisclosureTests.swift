@@ -13,14 +13,16 @@ import Testing
     /// With a yes saved (or when the phone does it itself) a press goes on at once, and nothing is shown.
     @Test func aPressGoesOnWhenNothingIsToBeAsked() {
         var flow = AIDisclosureFlow()
-        #expect(flow.press(asks: false))
+        let goesOn = flow.press(asks: false)
+        #expect(goesOn)
         #expect(!flow.isAsking && !flow.saidNotNow)
     }
 
     /// Without a yes the sheet comes first, and the press waits.
     @Test func aPressThatWouldSendShowsTheSheetFirst() {
         var flow = AIDisclosureFlow()
-        #expect(!flow.press(asks: true), "nothing is sent before the answer")
+        let goesOn = flow.press(asks: true)
+        #expect(!goesOn, "nothing is sent before the answer")
         #expect(flow.isAsking)
     }
 
@@ -30,8 +32,10 @@ import Testing
         _ = flow.press(asks: true)
         flow.yes()
         #expect(!flow.isAsking && !flow.saidNotNow)
-        #expect(flow.closed(), "the press that waited is done now")
-        #expect(!flow.closed(), "once")
+        let first = flow.closed(), second = flow.closed()
+        #expect(first, "the press that waited is done now")
+        #expect(!second, "once")
+        #expect(!flow.saidNotNow)
     }
 
     /// "Inte nu": nothing is done, and the line says what still works. The next press asks again.
@@ -39,11 +43,14 @@ import Testing
         var flow = AIDisclosureFlow()
         _ = flow.press(asks: true)
         flow.notNow()
-        #expect(!flow.closed(), "the press is not done")
+        let done = flow.closed()
+        #expect(!done, "the press is not done")
         #expect(!flow.isAsking && flow.saidNotNow)
-        #expect(!flow.press(asks: true) && flow.isAsking, "it is asked again; no was not saved")
+        let goesOn = flow.press(asks: true)
+        #expect(!goesOn && flow.isAsking, "it is asked again; no was not saved")
         flow.yes()
-        #expect(flow.closed() && !flow.saidNotNow, "the line goes away with a yes")
+        let doneNow = flow.closed()
+        #expect(doneNow && !flow.saidNotNow, "the line goes away with a yes")
     }
 
     /// A swipe down on the sheet is "Inte nu": never a yes.
@@ -51,7 +58,8 @@ import Testing
         var flow = AIDisclosureFlow()
         _ = flow.press(asks: true)
         flow.isAsking = false // what the sheet's binding does at a swipe
-        #expect(!flow.closed())
+        let done = flow.closed()
+        #expect(!done)
         #expect(flow.saidNotNow)
     }
 
@@ -61,7 +69,8 @@ import Testing
         _ = flow.press(asks: true)
         flow.notNow()
         _ = flow.closed()
-        #expect(flow.press(asks: false) && !flow.saidNotNow)
+        let goesOn = flow.press(asks: false)
+        #expect(goesOn && !flow.saidNotNow)
     }
 
     /// Kelly's words, as she wrote them (§1).
