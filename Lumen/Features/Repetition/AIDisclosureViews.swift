@@ -61,10 +61,13 @@ struct AIDisclosureSheet: View {
     private var answers: some View {
         VStack(spacing: 4) {
             Button(action: onYes) {
-                Text(verbatim: AIDisclosureText.yes)
-                    .font(.headline)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity, minHeight: 34)
+                // A95: in dark mode the accent is light, so the label is dark on it (the system's white is 2.6:1).
+                FilledButtonLabel {
+                    Text(verbatim: AIDisclosureText.yes)
+                        .font(.headline)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, minHeight: 34)
+                }
             }
             .buttonStyle(.borderedProminent)
             .buttonBorderShape(.capsule)
