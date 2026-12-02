@@ -22,6 +22,9 @@ final class SayEasyFlowTests: XCTestCase {
     private var out: URL!
     private var log: [String] = []
     private var sections: [String] = []
+    /// 46776055452: a failed wheel turn inside XCTExpectFailure stopped T66 after 3 of 7 sections and XCTest called
+    /// it passed. Each test says how many sections it has; fewer, with none red, is red in the teardown.
+    private var expectedSections = 0
     private var started = Date()
     private var shots = 0
     /// The taps a user makes from Start to playing (the test's own swipes and waits are not counted).
@@ -37,8 +40,9 @@ final class SayEasyFlowTests: XCTestCase {
         out = URL(fileURLWithPath: folder)
         try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
         springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        addTeardownBlock { @MainActor [weak self] in self?.writeLog() }
+        addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
         app = XCUIApplication()
+        expectedSections = 8
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE",
                                 "-FakeOwnRecorder", "1", "-FakeVideoSound", "1", "-testMode.enabled", "YES"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
@@ -65,8 +69,9 @@ final class SayEasyFlowTests: XCTestCase {
         logName = "t67-log.txt"
         try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
         springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        addTeardownBlock { @MainActor [weak self] in self?.writeLog() }
+        addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
         app = XCUIApplication()
+        expectedSections = 6
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-FakeOwnRecorder", "1"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launch()
@@ -91,8 +96,9 @@ final class SayEasyFlowTests: XCTestCase {
         logName = "t66-log.txt"
         try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
         springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        addTeardownBlock { @MainActor [weak self] in self?.writeLog() }
+        addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
         app = XCUIApplication()
+        expectedSections = 7
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-FakeOwnRecorder", "1", "-testMode.enabled", "YES"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launch()
@@ -483,8 +489,8 @@ final class SayEasyFlowTests: XCTestCase {
         log.append("the time wheels: \(wheels.map { ($0.value as? String) ?? "?" })")
         guard wheels.count >= 2 else { return miss("\(wheels.count) wheels under say.when.wheel, expected hour and minute") }
         let parts = Calendar.current.dateComponents([.hour, .minute], from: time)
-        let hourOK = turn(wheels[0], to: parts.hour ?? 0)
-        let minuteOK = turn(wheels[1], to: parts.minute ?? 0)
+        let hourOK = turn(wheels[0], to: parts.hour ?? 0, padded: true)
+        let minuteOK = turn(wheels[1], to: parts.minute ?? 0, padded: true)
         log.append("the wheels now: \(picker.pickerWheels.allElementsBoundByIndex.map { ($0.value as? String) ?? "?" }) (wanted \(Self.clockFormat.string(from: time)))")
         shoot("valj-tid")
         guard let done = button("say.when.done") else { return miss("no say.when.done (Klar)") }
@@ -493,25 +499,45 @@ final class SayEasyFlowTests: XCTestCase {
         return (hourOK && minuteOK) || miss("the wheel could not be turned to \(Self.clockFormat.string(from: time))")
     }
 
-    /// Turns a picker wheel to a number ("07", "7", "7 tim", "30 min"); the words a wheel is written in are not known
-    /// beforehand, so the ways that do not match are expected failures (not the test's).
-    private func turn(_ wheel: XCUIElement, to number: Int, unit: String? = nil) -> Bool {
-        let tries = unit.map { ["\(number) \($0)"] } ?? [String(format: "%02d", number), "\(number)"]
-        let options = XCTExpectedFailure.Options()
-        options.isStrict = false
-        for value in tries {
-            if Self.number(in: (wheel.value as? String) ?? "") == number { return true }
-            XCTExpectFailure("the wheel may write its values another way", options: options) {
-                wheel.adjust(toPickerWheelValue: value)
-            }
-            pause(0.4)
-        }
+    /// Turns a picker wheel to a number. 46776055452: the wheels write their values as VoiceOver reads them
+    /// ("klockan 00", "27 minuter", "1 tim"), so the value asked for is the wheel's own with the number swapped. A value
+    /// the wheel does not have stops the test (XCTest); the teardown then makes it red, with the value in the log.
+    private func turn(_ wheel: XCUIElement, to number: Int, padded: Bool) -> Bool {
         let now = (wheel.value as? String) ?? ""
-        if Self.number(in: now) != number { log.append("the wheel says '\(now)', not \(number)") }
-        return Self.number(in: now) == number
+        if Self.number(in: now) == number { return true }
+        guard let value = Self.wheelValue(like: now, number: number, padded: padded) else {
+            log.append("the wheel says '\(now)': no number to go by"); return false
+        }
+        log.append("turn the wheel '\(now)' → '\(value)'")
+        writeLog()
+        wheel.adjust(toPickerWheelValue: value)
+        pause(0.4)
+        let after = (wheel.value as? String) ?? ""
+        if Self.number(in: after) != number { log.append("the wheel says '\(after)', not \(number)") }
+        return Self.number(in: after) == number
     }
 
-    static func number(in value: String) -> Int? { Int(value.prefix { $0.isNumber }) }
+    /// The first run of digits anywhere: "klockan 07" → 7, "30 min" → 30.
+    static func number(in value: String) -> Int? {
+        guard let start = value.firstIndex(where: \.isNumber) else { return nil }
+        return Int(value[start...].prefix { $0.isNumber })
+    }
+
+    /// "klockan 00" with 7 → "klockan 07"; "0 tim" with 1 → "1 tim". Two digits when the wheel shows a leading zero, or
+    /// when `padded` (a clock's wheel) and it shows two digits.
+    static func wheelValue(like current: String, number: Int, padded: Bool) -> String? {
+        guard let start = current.firstIndex(where: \.isNumber) else { return nil }
+        let end = current[start...].firstIndex { !$0.isNumber } ?? current.endIndex
+        let digits = current[start..<end]
+        let pad = digits.count >= 2 && (digits.hasPrefix("0") || padded)
+        return current.replacingCharacters(in: start..<end, with: pad ? String(format: "%02d", number) : "\(number)")
+    }
+
+    /// The teardown's check (46776055452): a test that stopped before its last section with none red is red.
+    private func allSectionsRan() {
+        guard expectedSections > 0, sections.count < expectedSections, !sections.contains(where: { $0.hasPrefix("FEL") }) else { return }
+        XCTFail("[\(logName.prefix(3))] the test stopped after \(sections.count) of \(expectedSections) sections; the log's last line says where")
+    }
 
     private func passedTime() -> Bool {
         var now = Date()
@@ -616,7 +642,7 @@ final class SayEasyFlowTests: XCTestCase {
         pause(1)
         let hours = wheel("say.howLong.hours"), minutes = wheel("say.howLong.minutes")
         log.append("the length wheels: '\((hours.value as? String) ?? "?")', '\((minutes.value as? String) ?? "?")'")
-        let turned = turn(hours, to: 1, unit: "tim") && turn(minutes, to: 30, unit: "min")
+        let turned = turn(hours, to: 1, padded: false) && turn(minutes, to: 30, padded: false)
         shoot("valj-langd")
         guard let done = button("say.howLong.done") else { return miss("no say.howLong.done (Klar)") }
         done.tap()
