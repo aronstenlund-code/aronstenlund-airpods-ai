@@ -98,14 +98,16 @@ import Testing
             SayStartText.underLine(when, howLong, now: now, calendar: calendar)
         }
         #expect(button(morning, .minutes(90)) == "Spela i morgon 07:00")
-        #expect(line(morning, .minutes(90)) == "I 1 tim 30 min. Det drar batteri. Ladda gärna telefonen.")
+        // D298 (A182, Angela Schrute): a start more than an hour away comes by its reminder and no silence waits
+        // through the night, so only "Tills jag stoppar" is said to draw battery.
+        #expect(line(morning, .minutes(90)) == "I 1 tim 30 min.")
         #expect(button(tonight, .hour) == "Spela 23:30" && line(tonight, .hour) == "I en timme.")
         #expect(line(tonight, .quarter) == "I en kvart.")
         #expect(button(tonight, .untilStopped) == "Spela 23:30")
         #expect(line(tonight, .untilStopped) == "Tills du stoppar. Det drar batteri. Ladda gärna telefonen.")
-        // Once: the button says all there is; only a long wait has a line.
+        // Once: the button says all there is, and there is no line (D298: a long wait draws no battery any more).
         #expect(button(tonight, .once) == "Spela 23:30" && line(tonight, .once) == nil)
-        #expect(line(morning, .once) == "Det drar batteri. Ladda gärna telefonen.")
+        #expect(line(morning, .once) == nil)
         // Nu and Om en timme are as before: the length is in the button.
         #expect(button(.now, .once) == "Spela nu" && line(.now, .once) == nil)
         #expect(button(.now, .minutes(90)) == "Spela nu, i 1 tim 30 min" && line(.now, .minutes(90)) == nil)

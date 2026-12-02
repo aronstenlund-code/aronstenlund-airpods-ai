@@ -6447,6 +6447,42 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Du får en påminnelse %@. Tryck på den, så börjar det.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "You'll get a reminder at %@. Tap it and it starts."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du får en påminnelse %@. Tryck på den, så börjar det."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Du får en påminnelse i morgon %@. Tryck på den, så börjar det.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "You'll get a reminder tomorrow at %@. Tap it and it starts."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du får en påminnelse i morgon %@. Tryck på den, så börjar det."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Du har bjudit in 10 i månaden. Fler ger krediter nästa månad.": {
       "extractionState": "manual",
       "localizations": {
@@ -20425,6 +20461,42 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Påminnelse %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reminder at %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Påminnelse %@"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Påminnelse i morgon %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reminder tomorrow at %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Påminnelse i morgon %@"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Påminnelser": {
       "extractionState": "manual",
       "localizations": {
@@ -28275,6 +28347,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tillåt %@"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Tillåt aviseringar för EarMind, så kan det börja vid en tid som ligger mer än en timme bort.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Allow notifications for EarMind so it can start at a time more than an hour away."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tillåt aviseringar för EarMind, så kan det börja vid en tid som ligger mer än en timme bort."
           }
         }
       },
