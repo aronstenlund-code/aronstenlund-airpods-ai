@@ -126,6 +126,8 @@ struct ModelDownE2ETests {
         defaults.set(item.language, forKey: LanguageSettings.defaultsKey) // the spoken language (D257)
         defaults.set(item.mock, forKey: "OnDeviceMock") // A159: read when the container is made
 
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         let model = container.listening
         container.consent.grant()
@@ -217,6 +219,8 @@ struct ModelDownE2ETests {
         let defaults = UserDefaults.standard
         defaults.set(false, forKey: STTSettings.cloudKey)
         defaults.set("sv-SE", forKey: LanguageSettings.defaultsKey)
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         let repetition = try #require(container.listening.repetition)
         await repetition.refreshQuota()
@@ -252,6 +256,8 @@ struct ModelDownE2ETests {
         defaults.set(false, forKey: STTSettings.cloudKey)
         defaults.set(mock, forKey: "OnDeviceMock") // A159/A160: read when the container is made
         defer { defaults.removeObject(forKey: "OnDeviceMock") }
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         let client = try #require(container.listening.examClient)
         let swedish = language == .swedish

@@ -52,6 +52,8 @@ final class NotesFlowTests: XCTestCase {
         // for its answer, so the card gave up there; 18 s kept it inside (46784658236, answer at 24 s). 46834386380: the
         // same app with 18 s got its answer at 28 s (the server about 10 s slower than in the night), so 14 s now.
         if pass == "lopp" { app.launchArguments += ["-SayServerDelay", "14"] }
+        // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+        if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
         log.append("pass \(pass): \(pretend ? "pretend page (-NoteScanMock 1)" : "Apple's text recognition on t64-page.png")\(phoneVoicePass ? ", server mode unavailable" : "")\(pass == "lopp" ? ", -SayServerDelay 14" : "")")
 

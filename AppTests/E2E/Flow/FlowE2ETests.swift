@@ -248,6 +248,8 @@ struct FlowE2ETests {
         defaults.set(try JSONEncoder().encode(voice), forKey: VoiceSettings.voiceKey) // /tts only to the stub
         defaults.set(language, forKey: LanguageSettings.defaultsKey)
         defaults.set("none", forKey: "OnDeviceMock") // no phone model: a failure is a failure (A159)
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         let model = container.listening
         container.consent.grant()

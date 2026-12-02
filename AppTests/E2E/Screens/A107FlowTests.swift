@@ -315,6 +315,8 @@ final class A107FlowTests: XCTestCase {
         app.launchEnvironment["LUMEN_TEST_HEADER"] = value
         // Angela Schrute's hook (60d83ce, Debug only): 1, 2 and 3 presses as Darwin notifications.
         app.launchEnvironment["LUMEN_TEST_PRESSES"] = "1"
+        // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+        if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
         log.append("launched with LUMEN_TEST_HEADER=\(value)")
     }
@@ -397,7 +399,6 @@ final class A107FlowTests: XCTestCase {
         return nil
     }
 
-    @discardableResult
     /// 46721837927: "Hittade" did not come and the log said nothing of the screen; the texts on it, from one snapshot.
     private func screenTexts() -> String {
         guard let root = try? app.snapshot() else { return "-" }
@@ -411,6 +412,7 @@ final class A107FlowTests: XCTestCase {
         return out.joined(separator: " | ")
     }
 
+    @discardableResult
     private func tap(_ labels: [String], _ step: String, counted: Bool = true, quiet: Bool = false) -> Bool {
         guard var element = wait(labels, quiet ? 1.5 : 6) else {
             if !quiet { log.append("MISS: \(step): '\(labels[0])' not found") }

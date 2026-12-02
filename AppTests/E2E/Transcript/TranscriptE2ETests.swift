@@ -184,6 +184,8 @@ struct TranscriptE2ETests {
         defaults.set(speak, forKey: VoiceSettings.speakKey)
         defaults.set(try JSONEncoder().encode(VoiceChoice.appleDefault), forKey: VoiceSettings.voiceKey) // never /tts
 
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         let model = container.listening
         container.consent.grant()

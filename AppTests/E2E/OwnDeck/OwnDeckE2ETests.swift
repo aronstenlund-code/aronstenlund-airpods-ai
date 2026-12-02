@@ -278,6 +278,8 @@ struct OwnDeckE2ETests {
         defaults.set(false, forKey: STTSettings.cloudKey) // D180: never Scribe
         defaults.set(try JSONEncoder().encode(VoiceChoice.appleDefault), forKey: VoiceSettings.voiceKey) // never /tts
         defaults.set(seed, forKey: OwnDeckSeed.argument) // read when the container is made
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         let repetition = try #require(container.listening.repetition)
         // Empty the own store of an earlier run's decks (the seed only fills an empty store).

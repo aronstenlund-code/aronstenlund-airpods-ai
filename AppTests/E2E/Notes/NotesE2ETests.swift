@@ -166,6 +166,8 @@ struct NotesE2ETests {
         let defaults = UserDefaults.standard
         defaults.set(false, forKey: STTSettings.cloudKey) // D180: never Scribe
         defaults.set(try JSONEncoder().encode(VoiceChoice.appleDefault), forKey: VoiceSettings.voiceKey) // never /tts
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         let repetition = try #require(container.listening.repetition)
         try await Task.sleep(for: .seconds(8)) // the anonymous sign-in, as T57/T58

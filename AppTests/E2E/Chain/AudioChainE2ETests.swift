@@ -103,6 +103,8 @@ struct AudioChainE2ETests {
         unsetenv("LUMEN_AUDIO_LOOP")
         UserDefaults.standard.set(false, forKey: VoiceSettings.speakKey)
 
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         let capture = try #require(container.capture as? FileCaptureService, "the container did not take the files")
         let model = container.listening

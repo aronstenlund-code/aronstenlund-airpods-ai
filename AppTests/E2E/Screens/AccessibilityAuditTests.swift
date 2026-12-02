@@ -28,6 +28,8 @@ final class AccessibilityAuditTests: XCTestCase {
             write(out, "a11y-\(scene).started", "\(Date())\n")
             let app = XCUIApplication()
             app.launchArguments = ["-LumenScreenshot", scene, "-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
+            // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+            if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
             app.launch()
             RunLoop.current.run(until: Date().addingTimeInterval(2))
             try? app.screenshot().pngRepresentation.write(to: out.appendingPathComponent("a11y-\(scene).png"))

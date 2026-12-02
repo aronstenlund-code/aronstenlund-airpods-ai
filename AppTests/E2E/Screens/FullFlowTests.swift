@@ -712,6 +712,8 @@ final class FullFlowTests: XCTestCase {
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = value
         if let material { app.launchEnvironment["LUMEN_TEST_MATERIAL"] = material } // Angela Schrute's dbedcd6, Debug
+        // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+        if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
         log.append("launched with LUMEN_TEST_HEADER=\(value)\(material == nil ? "" : " and LUMEN_TEST_MATERIAL")")
     }
@@ -809,7 +811,6 @@ final class FullFlowTests: XCTestCase {
         return nil
     }
 
-    @discardableResult
     /// 46721837927: "Hittade" did not come and the log said nothing of the screen; the texts on it, from one snapshot.
     private func screenTexts() -> String {
         guard let root = try? app.snapshot() else { return "-" }
@@ -823,6 +824,7 @@ final class FullFlowTests: XCTestCase {
         return out.joined(separator: " | ")
     }
 
+    @discardableResult
     private func tap(_ labels: [String], _ step: String, counted: Bool = true, quiet: Bool = false) -> Bool {
         guard var element = wait(labels, quiet ? 1.5 : 6) else {
             if !quiet { log.append("MISS: \(step): '\(labels[0])' not found") }

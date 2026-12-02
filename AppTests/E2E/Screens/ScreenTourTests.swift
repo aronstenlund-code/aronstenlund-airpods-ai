@@ -42,6 +42,8 @@ final class ScreenTourTests: XCTestCase {
         // D180: every request is test traffic with fake audio (x-earmind-test); the tour never plays anything.
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         started = Date()
+        // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+        if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
 
         // Deangelo 2026-11-20 (T3 red on main since A94, 2026-11-14): the tour follows today's app. Välkommen →
@@ -72,6 +74,8 @@ final class ScreenTourTests: XCTestCase {
         var shown = waitFor(["Välkommen till EarMind"], timeout: 25) != nil
         if !shown, app.state != .runningForeground {
             record("note: the app was not running after its first launch (state \(app.state.rawValue)); launched again")
+            // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+            if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
             app.launch()
             shown = waitFor(["Välkommen till EarMind"], timeout: 45) != nil
         }

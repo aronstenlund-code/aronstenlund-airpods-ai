@@ -270,6 +270,8 @@ struct TroubleE2ETests {
         defaults.set(try JSONEncoder().encode(VoiceChoice.appleDefault), forKey: VoiceSettings.voiceKey)
         defaults.set(language, forKey: LanguageSettings.defaultsKey)
         defaults.set(mock, forKey: "OnDeviceMock") // A159: read when the container is made
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         let model = container.listening
         let conditions = PretendConditions()

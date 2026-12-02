@@ -342,6 +342,8 @@ struct BandE2ETests {
         defaults.set(true, forKey: PretendOwnRecorder.argument) // two seconds of silence, no microphone
         defaults.set(true, forKey: PretendVideoSound.argument) // three seconds of silence, whatever the file
         defaults.set(true, forKey: TestModeSettings.enabledKey) // the hidden "om 2 minuter"
+        // A184 (D299/D303): the consent is required now; a saved yes keeps these runs as before (T70 tests the sheet).
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
         let container = AppContainer()
         let repetition = try #require(container.listening.repetition)
         let band = try #require(repetition.band)

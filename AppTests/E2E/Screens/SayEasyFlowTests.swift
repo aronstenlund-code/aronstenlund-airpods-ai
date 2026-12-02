@@ -46,6 +46,8 @@ final class SayEasyFlowTests: XCTestCase {
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE",
                                 "-FakeOwnRecorder", "1", "-FakeVideoSound", "1", "-testMode.enabled", "YES"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+        if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
 
         guard section("Första starten till Start", { firstStart() }) else { return }
@@ -74,6 +76,8 @@ final class SayEasyFlowTests: XCTestCase {
         expectedSections = 6
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-FakeOwnRecorder", "1"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+        if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
 
         guard section("Första starten till Start", { firstStart() }) else { return }
@@ -101,6 +105,8 @@ final class SayEasyFlowTests: XCTestCase {
         expectedSections = 7
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-FakeOwnRecorder", "1", "-testMode.enabled", "YES"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+        if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
 
         guard section("Första starten till Start", { firstStart() }) else { return }
@@ -131,6 +137,8 @@ final class SayEasyFlowTests: XCTestCase {
         expectedSections = 5
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-FakeOwnRecorder", "1"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
+        if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
 
         guard section("Första starten till Start", { firstStart() }) else { return }
@@ -157,7 +165,7 @@ final class SayEasyFlowTests: XCTestCase {
         springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
         app = XCUIApplication()
-        expectedSections = 8
+        expectedSections = 9
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-FakeOwnRecorder", "1"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launch()
@@ -168,6 +176,7 @@ final class SayEasyFlowTests: XCTestCase {
         guard section("En text och Spela nu: bladet kommer före något skickas", { textBringsSheet() }) else { return }
         section("Inte nu: raden, och telefonens röst läser", { notNow() })
         section("Spela in efter Inte nu: fungerar", { recordAfterNotNow() })
+        section("Skriv åt mig › Skriv: bladet ovanpå bladet, tangentbordet ner, Inte nu", { writeForMeAsks() })
         section("Spela nu igen: bladet igen, Jag förstår, fortsätt, sedan aldrig mer", { yesThenNoSheet() })
         section("Inställningar › Integritet och samtycke: svaret finns", { settingsHasAnswer() })
     }
@@ -811,10 +820,15 @@ final class SayEasyFlowTests: XCTestCase {
     static let sheetTitle = "Så görs ljudet och texten"
     static let afterNotNow = "Du kan spela in själv och bifoga video utan det här."
 
-    /// The sheet: Kelly's title, or an id with "consent" in it (A184's, not known yet).
+    /// The sheet (A184): `ai.sheet` in its own window above the app, or its buttons, or Kelly's title.
     private func consentSheet() -> Bool {
-        if label(containing: Self.sheetTitle) != nil { return true }
-        return app.descendants(matching: .any).matching(NSPredicate(format: "identifier CONTAINS[c] %@", "consent")).firstMatch.exists
+        element("ai.sheet").exists || element("ai.yes").exists || label(containing: Self.sheetTitle) != nil
+    }
+
+    private func sheetButton(_ id: String, _ words: String) -> XCUIElement? {
+        let byId = app.buttons[id]
+        if byId.exists { return byId }
+        return find([words])
     }
 
     /// Watches `seconds` for the sheet or the card ("Spelar i AirPods"), passing the control check.
@@ -893,19 +907,23 @@ final class SayEasyFlowTests: XCTestCase {
                      "Din egen inspelning, videor och telefonens egen modell stannar på telefonen."] where label(containing: line) == nil {
             ok = miss("the sheet does not say '\(line)'")
         }
-        if find(["Jag förstår, fortsätt"]) == nil { ok = miss("no 'Jag förstår, fortsätt' on the sheet") }
-        if find(["Inte nu"]) == nil { ok = miss("no 'Inte nu' on the sheet") }
+        let yes = sheetButton("ai.yes", "Jag förstår, fortsätt"), notNow = sheetButton("ai.notNow", "Inte nu")
+        log.append("ai.yes '\(yes?.label ?? "-")', ai.notNow '\(notNow?.label ?? "-")'")
+        if yes?.label != "Jag förstår, fortsätt" { ok = miss("ai.yes says '\(yes?.label ?? "-")', not 'Jag förstår, fortsätt'") }
+        if notNow?.label != "Inte nu" { ok = miss("ai.notNow says '\(notNow?.label ?? "-")', not 'Inte nu'") }
         if label(containing: "Spelar i AirPods") != nil { ok = miss("it plays while the sheet asks") }
         return ok
     }
 
     private func notNow() -> Bool {
-        guard consentSheet(), let notNow = find(["Inte nu"]) else { return miss("no sheet with Inte nu") }
+        guard consentSheet(), let notNow = sheetButton("ai.notNow", "Inte nu") else { return miss("no sheet with Inte nu (ai.notNow)") }
         notNow.tap()
         log.append("TAP Inte nu")
         pause(1)
-        let line = waitLabel(containing: Self.afterNotNow, 5)
-        log.append("after Inte nu: line '\(line ?? "-")'; texts: \(texts())")
+        let lineElement = element("ai.notNow.line")
+        let line = lineElement.waitForExistence(timeout: 5) ? lineElement.label : waitLabel(containing: Self.afterNotNow, 2)
+        log.append("after Inte nu: ai.notNow.line '\(line ?? "-")'; texts: \(texts())")
+        if let line, line != Self.afterNotNow { log.append("UNCLEAR: ai.notNow.line is '\(line)', Kelly's words are '\(Self.afterNotNow)'") }
         shoot("inte-nu")
         var ok = line != nil || miss("no '\(Self.afterNotNow)' after Inte nu")
         // A183 (D302): without a yes the text is read by the phone's own voice.
@@ -927,11 +945,49 @@ final class SayEasyFlowTests: XCTestCase {
         return ok
     }
 
+    /// Angela Fable 11:10: the sheet above the Skriv åt mig sheet, with the keyboard down. Inte nu only: a yes would
+    /// send the topic to the model (D282, no model calls in the tests). Without a yes the phone's own model writes, or
+    /// the line about the yes is said (the Simulator has no model of its own; untested assumption).
+    private func writeForMeAsks() -> Bool {
+        let open = element("say.writeForMe")
+        if !open.exists, element("say.band.add.write").exists || element("say.band.add").exists { _ = addMore("write") }
+        guard open.waitForExistence(timeout: 8) else { log.append("TEXTS: \(texts())"); return miss("no say.writeForMe") }
+        keyboardDown()
+        open.tap()
+        guard element("say.topic.sheet").waitForExistence(timeout: 8) else { return miss("no say.topic.sheet") }
+        let topic = element("say.topic")
+        if topic.exists { topic.tap(); topic.typeText("fotosyntesen för åk 8") }
+        guard let write = button("say.topic.write") else { return miss("no say.topic.write") }
+        write.tap()
+        log.append("TAP Skriv (say.topic.write)")
+        let came = element("ai.sheet").waitForExistence(timeout: 8) || consentSheet()
+        let keyboard = app.keyboards.firstMatch.exists
+        let yes = sheetButton("ai.yes", "Jag förstår, fortsätt")
+        log.append("the sheet over Skriv åt mig: \(came); keyboard up \(keyboard); ai.yes hittable \(yes?.isHittable ?? false)")
+        shoot("blad-over-skriv-at-mig")
+        var ok = came || miss("no sheet after Skriv åt mig › Skriv")
+        if came && keyboard { ok = miss("the keyboard stays up over the sheet") }
+        if came, yes?.isHittable != true { ok = miss("ai.yes is not hittable over the Skriv åt mig sheet") }
+        guard came, let notNow = sheetButton("ai.notNow", "Inte nu") else {
+            if element("say.topic.sheet").exists { app.swipeDown(velocity: .fast); pause(1) }
+            return ok
+        }
+        notNow.tap()
+        log.append("TAP Inte nu")
+        pause(3)
+        log.append("after Inte nu: topic sheet \(element("say.topic.sheet").exists); texts: \(texts())")
+        shoot("skriv-at-mig-inte-nu")
+        if consentSheet() { ok = miss("the sheet is still there after Inte nu") }
+        if element("say.topic.sheet").exists { app.swipeDown(velocity: .fast); pause(1) }
+        if element("say.topic.sheet").exists { tap(["Avbryt", "Stäng", "Cancel"]) }
+        return ok
+    }
+
     private func yesThenNoSheet() -> Bool {
         guard tapPlay() else { return false }
         let seen = sheetOrPlaying(20)
         log.append("Spela nu after Inte nu: \(seen ?? "nothing in 20 s")")
-        guard seen == "sheet", let yes = find(["Jag förstår, fortsätt"]) else {
+        guard seen == "sheet", let yes = sheetButton("ai.yes", "Jag förstår, fortsätt") else {
             if seen?.hasPrefix("playing") == true { stopPlaying() }
             return miss("the sheet did not ask again after Inte nu (A183: it asks the next time)")
         }
@@ -959,21 +1015,20 @@ final class SayEasyFlowTests: XCTestCase {
         guard open.waitForExistence(timeout: 10) else { log.append("TEXTS: \(texts())"); return miss("no Inställningar button") }
         open.tap()
         pause(2)
-        var found = find(["Integritet och samtycke*"])
-        for _ in 0..<8 where found == nil || found?.isHittable == false { app.swipeUp(velocity: .slow); pause(0.5); found = find(["Integritet och samtycke*"]) }
-        guard let row = found else { log.append("TEXTS: \(texts())"); shoot("installningar"); return miss("no 'Integritet och samtycke' in Inställningar") }
-        log.append("the row: '\(row.label)'")
-        row.tap()
-        pause(2)
-        let screen = texts()
-        log.append("Integritet och samtycke: \(screen)")
-        shoot("integritet-och-samtycke")
-        var ok = screen.contains("ElevenLabs") || label(containing: "ElevenLabs") != nil || miss("the settings page does not say what the sheet says")
-        let toggles = app.switches.allElementsBoundByIndex.map { "\($0.label)=\(($0.value as? String) ?? "?")" }
-        log.append("switches: \(toggles)")
-        if !toggles.contains(where: { $0.hasSuffix("=1") }) && label(containing: "Ta tillbaka") == nil {
-            ok = miss("no switch on (ja) and no 'Ta tillbaka' on the page")
+        // A184: the card settings.ai with the switch settings.ai.switch, under Integritet och samtycke.
+        let card = element("settings.ai")
+        for _ in 0..<10 where !card.exists || !card.isHittable {
+            if let row = find(["Integritet och samtycke*"]), row.isHittable, row.elementType == .button { row.tap(); pause(1.5); continue }
+            app.swipeUp(velocity: .slow); pause(0.5)
         }
+        guard card.exists else { log.append("TEXTS: \(texts())"); shoot("installningar"); return miss("no settings.ai (Integritet och samtycke) in Inställningar") }
+        log.append("settings.ai: '\(card.label)'")
+        shoot("integritet-och-samtycke")
+        var ok = label(containing: "ElevenLabs") != nil || miss("settings.ai does not say what the sheet says (ElevenLabs)")
+        let toggle = app.switches["settings.ai.switch"]
+        let value = toggle.exists ? ((toggle.value as? String) ?? "?") : "-"
+        log.append("settings.ai.switch: '\(toggle.exists ? toggle.label : "-")' = \(value)")
+        if value != "1" { ok = miss("settings.ai.switch is '\(value)', not on (the yes from the sheet)") }
         return ok
     }
 
