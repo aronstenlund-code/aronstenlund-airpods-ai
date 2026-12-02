@@ -71,9 +71,11 @@ final class A107FlowTests: XCTestCase {
         guard tap(["Nytt prov"], "Nytt prov") else { return false }
         if wait(["Gör med ChatGPT*"], 8) == nil { closeSheet(); goToStart(); tap(["Nytt prov"], "Nytt prov (again)") }
         guard tap(["Gör med ChatGPT*"], "Gör med ChatGPT") else { return false }
+        pause(2); log.append("TEXTS after Gör med ChatGPT: \(screenTexts())")
         tap(["Kopiera prompten"], "Kopiera prompten", quiet: true)
         UIPasteboard.general.string = answer // never read the pasteboard in the test
         guard tap(["Klistra in", "Paste"], "Klistra in") else { return false }
+        pause(2); log.append("TEXTS after Klistra in: \(screenTexts())")
         systemAlerts()
         if let allow = wait(["Tillåt klistra in", "Allow Paste"], 3) { tapElement(allow, "Tillåt klistra in") }
         guard wait(["Hittade*"], 15) != nil else { log.append("TEXTS: \(screenTexts())"); return miss("Hittade n frågor not shown") }
@@ -404,7 +406,7 @@ final class A107FlowTests: XCTestCase {
         guard let root = try? app.snapshot() else { return "-" }
         var out: [String] = []
         func walk(_ node: XCUIElementSnapshot) {
-            guard out.count < 40 else { return }
+            guard out.count < 120 else { return }
             if [.staticText, .button].contains(node.elementType), !node.label.isEmpty { out.append(node.label) }
             node.children.forEach(walk)
         }

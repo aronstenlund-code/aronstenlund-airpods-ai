@@ -90,10 +90,12 @@ final class OfflineFlowTests: XCTestCase {
         pause(2)
         guard tap(["Nytt prov"], "Nytt prov") else { return false }
         guard tap(["Gör med ChatGPT*"], "Gör med ChatGPT") else { return false }
+        pause(2); log.append("TEXTS after Gör med ChatGPT: \(screenTexts())")
         tap(["Kopiera prompten"], "Kopiera prompten", quiet: true)
         // Never read the pasteboard here: iOS asks the test runner for permission and the run hangs (43632852744).
         UIPasteboard.general.string = Self.chatGPTAnswer
         guard tap(["Klistra in", "Paste"], "Klistra in") else { return false }
+        pause(2); log.append("TEXTS after Klistra in: \(screenTexts())")
         systemAlerts()
         if let allow = wait(["Tillåt klistra in", "Allow Paste"], 3) { tapElement(allow, "Tillåt klistra in") }
         guard wait(["Hittade*"], 15) != nil else { log.append("TEXTS: \(screenTexts())"); screen("chatgpt-fel", "No questions found"); return miss("Hittade n frågor not shown") }
@@ -566,7 +568,7 @@ final class OfflineFlowTests: XCTestCase {
         guard let root = try? app.snapshot() else { return "-" }
         var out: [String] = []
         func walk(_ node: XCUIElementSnapshot) {
-            guard out.count < 40 else { return }
+            guard out.count < 120 else { return }
             if [.staticText, .button].contains(node.elementType), !node.label.isEmpty { out.append(node.label) }
             node.children.forEach(walk)
         }

@@ -226,6 +226,7 @@ final class FullFlowTests: XCTestCase {
         goToStart()
         guard tap(["Nytt prov"], "Nytt prov") else { return false }
         guard tap(["Gör med ChatGPT*"], "Gör med ChatGPT") else { return false }
+        pause(2); log.append("TEXTS after Gör med ChatGPT: \(screenTexts())")
         guard wait(["Kopiera prompten"], 10) != nil else { return miss("the ChatGPT steps did not show") }
         screen("chatgpt-steg", "Gör med ChatGPT: the three steps")
         tap(["Kopiera prompten"], "Kopiera prompten")
@@ -455,6 +456,7 @@ final class FullFlowTests: XCTestCase {
             guard tap(["Nytt prov"], "Nytt prov (again)") else { return false }
         }
         guard tap(["Gör med ChatGPT*"], "Gör med ChatGPT") else { return false }
+        pause(2); log.append("TEXTS after Gör med ChatGPT: \(screenTexts())")
         tap(["Kopiera prompten"], "Kopiera prompten")
         // Angela Schrute 07:30 (L5): the fixed questions already had sound from earlier runs (D144: the file name comes
         // from the text and the test voice), so `slow` and `unavailable` had nothing to delay or refuse. A tag that is
@@ -464,6 +466,7 @@ final class FullFlowTests: XCTestCase {
             .replacingOccurrences(of: "?\n", with: " (test \(tag) \(mode))?\n")
         log.append("questions tagged 'test \(tag) \(mode)' so their sound is new")
         guard tap(["Klistra in", "Paste"], "Klistra in") else { return false }
+        pause(2); log.append("TEXTS after Klistra in: \(screenTexts())")
         if let allow = wait(["Tillåt klistra in", "Allow Paste"], 3) { tapElement(allow, "Tillåt klistra in") }
         guard wait(["Hittade*"], 15) != nil else { log.append("TEXTS: \(screenTexts())"); return miss("Hittade not shown") }
         return tap(["Spara frågorna"], "Spara frågorna")
@@ -816,7 +819,7 @@ final class FullFlowTests: XCTestCase {
         guard let root = try? app.snapshot() else { return "-" }
         var out: [String] = []
         func walk(_ node: XCUIElementSnapshot) {
-            guard out.count < 40 else { return }
+            guard out.count < 120 else { return }
             if [.staticText, .button].contains(node.elementType), !node.label.isEmpty { out.append(node.label) }
             node.children.forEach(walk)
         }
