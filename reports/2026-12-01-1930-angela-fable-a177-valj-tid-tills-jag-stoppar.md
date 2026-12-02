@@ -166,3 +166,15 @@ startar ett helt iOS-bygge för sig.
 
 **Inget av detta är provat på telefon.**
 
+## Tillägg 2026-12-02 01:15 – på main (D297), och Tobys id-fynd
+
+- **Allt i tillägget 23:50 ligger på main** tillsammans med två småsaker: (a) Tobys fynd från T67: raden "Spela
+  in själv" i Nytt prov hette `home.ownDecks` i trädet, inte `newDrill.ownDecks` (id:t sattes inne i raden, och
+  det inre vinner). Raden tar nu id:t som parameter (`OwnDeckEntryRow(identifier:)`, `home.ownDecks` som standard).
+  Inget enhetstest: det är Tobys E2E som ser trädet (**otestat tills T67 körs igen**). (b) `fable-screens.yml`
+  tar om en bild som är under 8 kB (den tomma vita), en gång, efter 8 s till (**otestat tills nästa körning**).
+- **iOS build 46769047683 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit 4c546409, med main:s A181 och krisrättning; verifierat i CI). Före det 46761546783 (26281580) och 46749241510 (82518561), också gröna.
+- Beslutet står som D297. Kelly har raden om titeln utan underrad i största text i sin kö.
+- **Kvar:** Arons prov på telefon (inget i A173–A178 är provat där) och svaret på frågan i A178-rapporten;
+  Tobys T65/T67 efter de här ändringarna.
+
