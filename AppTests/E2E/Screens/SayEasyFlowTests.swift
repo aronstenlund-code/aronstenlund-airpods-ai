@@ -504,7 +504,9 @@ final class SayEasyFlowTests: XCTestCase {
     private func turn(_ wheel: XCUIElement, to number: Int, padded: Bool) -> Bool {
         let now = (wheel.value as? String) ?? ""
         if Self.number(in: now) == number { return true }
-        guard let value = Self.wheelValue(like: now, number: number, padded: padded) else {
+        // 46789503727: a clock's wheel reads "klockan 02" but its values are "00"…"23" (XCTest listed them), so a
+        // clock's wheel gets two digits; a length's wheel ("0 tim", "0 min") gets its own words with the number swapped.
+        guard let value = padded ? String(format: "%02d", number) : Self.wheelValue(like: now, number: number, padded: false) else {
             log.append("the wheel says '\(now)': no number to go by"); return false
         }
         log.append("turn the wheel '\(now)' → '\(value)'")
