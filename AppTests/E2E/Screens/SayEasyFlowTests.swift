@@ -855,6 +855,14 @@ final class SayEasyFlowTests: XCTestCase {
         return nil
     }
 
+    /// 46882673316: a short band ("en gång", a few seconds) ended between finding Stoppa and tapping it, and XCTest
+    /// stopped the test. T70 lets a short band end by itself; Stoppa only if it still plays after 25 s.
+    private func letItEnd() {
+        let end = Date().addingTimeInterval(25)
+        while Date() < end, label(containing: "Spelar i AirPods") != nil { pause(0.5) }
+        if label(containing: "Spelar i AirPods") != nil { stopPlaying() } else { log.append("the band ended by itself"); pause(1); dismissReminder() }
+    }
+
     private func tapPlay() -> Bool {
         keyboardDown()
         let play = element("say.play")
@@ -883,7 +891,7 @@ final class SayEasyFlowTests: XCTestCase {
         shoot("inspelning-utan-blad")
         if seen == "sheet" { ok = miss("the sheet came for an own recording (it stays on the phone)") }
         else if seen == nil { ok = miss("the recording did not play") }
-        if seen?.hasPrefix("playing") == true { stopPlaying() } else { dismissReminder() }
+        if seen?.hasPrefix("playing") == true { letItEnd() } else { dismissReminder() }
         return ok
     }
 
@@ -915,7 +923,7 @@ final class SayEasyFlowTests: XCTestCase {
         log.append("after Spela nu with a text: \(seen ?? "nothing in 20 s"); texts: \(texts())")
         shoot("bladet")
         guard seen == "sheet" else {
-            if seen?.hasPrefix("playing") == true { stopPlaying() }
+            if seen?.hasPrefix("playing") == true { letItEnd() }
             return miss("no sheet before a text is sent (\(seen ?? "nothing")); A184 on main?")
         }
         var ok = true
@@ -952,7 +960,7 @@ final class SayEasyFlowTests: XCTestCase {
         }
         if seen == "sheet" { ok = miss("the sheet came straight back after Inte nu") }
         if seen == nil { note("nothing played after Inte nu (A183: the phone's voice reads; a Spela may be needed)") }
-        if seen?.hasPrefix("playing") == true { stopPlaying() } else { dismissReminder() }
+        if seen?.hasPrefix("playing") == true { letItEnd() } else { dismissReminder() }
         return ok
     }
 
@@ -1014,7 +1022,7 @@ final class SayEasyFlowTests: XCTestCase {
         let seen = sheetOrPlaying(20)
         log.append("Spela nu after Inte nu: \(seen ?? "nothing in 20 s")")
         guard seen == "sheet", let yes = sheetButton("ai.yes", "Jag förstår, fortsätt") else {
-            if seen?.hasPrefix("playing") == true { stopPlaying() }
+            if seen?.hasPrefix("playing") == true { letItEnd() }
             return miss("the sheet did not ask again after Inte nu (A183: it asks the next time)")
         }
         yes.tap()
@@ -1024,12 +1032,12 @@ final class SayEasyFlowTests: XCTestCase {
         log.append("after Jag förstår, fortsätt: \(played ?? "nothing in 60 s")")
         shoot("ja-spelar")
         var ok = played?.hasPrefix("play") == true || miss("nothing played after Jag förstår, fortsätt")
-        if played?.hasPrefix("playing") == true { stopPlaying() } else { dismissReminder() }
+        if played?.hasPrefix("playing") == true { letItEnd() } else { dismissReminder() }
         guard tapPlay() else { return false }
         let again = sheetOrPlaying(30)
         log.append("Spela nu after the yes: \(again ?? "nothing in 30 s")")
         if again == "sheet" { ok = miss("the sheet came again after the yes") }
-        if again?.hasPrefix("playing") == true { stopPlaying() } else { dismissReminder() }
+        if again?.hasPrefix("playing") == true { letItEnd() } else { dismissReminder() }
         return ok
     }
 
