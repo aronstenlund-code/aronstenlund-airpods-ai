@@ -71,12 +71,15 @@ enum AIDisclosureText {
     static var body: String {
         String(localized: "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta och provfrågor görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
     }
+    /// Kelly (2026-12-02 08:38, §1 rad 2 and §3): what is kept. D299 said "not saved with us", which is true only of
+    /// photos and documents; texts and their sound are kept on the account, to be played again.
+    static var saved: String { String(localized: "Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.") }
     static var stays: String { String(localized: "Din egen inspelning, videor och telefonens egen modell stannar på telefonen.") }
     static var yes: String { String(localized: "Jag förstår, fortsätt") }
     static var notNow: String { String(localized: "Inte nu") }
     static var readMore: String { String(localized: "Läs mer om integritet") }
     static var afterNotNow: String { String(localized: "Du kan spela in själv och bifoga video utan det här.") }
-    /// Inställningar: the switch for the saved yes. (My words, for Kelly's review: her table has none for it.)
+    /// Inställningar: the switch for the saved yes (my words; Kelly said yes to them 2026-12-02 08:39).
     static var settingsSwitch: String { String(localized: "Låt ElevenLabs och Claude göra ljud och text") }
 
     /// The words with what stands between two stars in bold, and without the stars.

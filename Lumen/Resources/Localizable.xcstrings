@@ -9098,6 +9098,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Photos and documents aren't saved. What you want to play again is saved on your account."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Foton, dokument och text du lägger till skickas en gång till vår server och vår AI-leverantör för att göra frågorna. De sparas inte.": {
       "extractionState": "manual",
       "localizations": {

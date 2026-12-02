@@ -30,7 +30,7 @@ struct AIDisclosureSheet: View {
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("ai.body")
-                AIStaysRow()
+                AIDisclosureFacts()
                 if AIDisclosure.showsPrivacyLink, let url = AIDisclosure.privacyURL {
                     Button {
                         openURL(url)
@@ -87,25 +87,35 @@ struct AIDisclosureSheet: View {
     }
 }
 
-/// Kelly's second line: what never leaves the phone, as a row of its own with the phone's symbol.
-struct AIStaysRow: View {
+/// Kelly's two lines under the words: what is kept (rad 2), and what never leaves the phone (rad 3). One solid card,
+/// a row each with its symbol.
+struct AIDisclosureFacts: View {
     var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            row("person.crop.circle", AIDisclosureText.saved, identifier: "ai.saved")
+            Divider().padding(.leading, 54)
+            row("iphone", AIDisclosureText.stays, identifier: "ai.stays")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    private func row(_ symbol: String, _ words: String, identifier: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "iphone")
+            Image(systemName: symbol)
                 .font(.title3)
                 .foregroundStyle(Color.accentColor)
                 .frame(minWidth: 28)
                 .accessibilityHidden(true)
-            Text(verbatim: AIDisclosureText.stays)
+            Text(verbatim: words)
                 .font(.subheadline)
                 .foregroundStyle(Color.primary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("ai.stays")
+        .accessibilityIdentifier(identifier)
     }
 }
 
@@ -169,7 +179,7 @@ struct AIDisclosureSettingsCard: View {
                 .font(.subheadline)
                 .foregroundStyle(LumenColor.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(verbatim: AIDisclosureText.stays)
+            Text(verbatim: AIDisclosureText.saved + " " + AIDisclosureText.stays)
                 .font(.subheadline)
                 .foregroundStyle(LumenColor.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)

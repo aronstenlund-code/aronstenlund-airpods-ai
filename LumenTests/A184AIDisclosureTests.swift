@@ -68,6 +68,7 @@ import Testing
     @Test func theWordsAreKellys() {
         #expect(AIDisclosureText.title == "Så görs ljudet och texten")
         #expect(AIDisclosureText.body == "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta och provfrågor görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
+        #expect(AIDisclosureText.saved == "Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.")
         #expect(AIDisclosureText.stays == "Din egen inspelning, videor och telefonens egen modell stannar på telefonen.")
         #expect(AIDisclosureText.yes == "Jag förstår, fortsätt" && AIDisclosureText.notNow == "Inte nu")
         #expect(AIDisclosureText.readMore == "Läs mer om integritet")
@@ -77,13 +78,14 @@ import Testing
     @Test func theEnglishWordsAreKellys() {
         #expect(en("Så görs ljudet och texten") == "How the sound and text are made")
         #expect(en(AIDisclosureText.body) == "What you type is read aloud by **ElevenLabs**. Write it for me, Summarize and quiz questions are made by **Claude from Anthropic**. They get the text, or the photo you take, only to do this.")
+        #expect(en(AIDisclosureText.saved) == "Photos and documents aren't saved. What you want to play again is saved on your account.")
         #expect(en(AIDisclosureText.stays) == "Your own recordings, videos and the phone's own model stay on your phone.")
         #expect(en("Jag förstår, fortsätt") == "I understand, continue" && en("Inte nu") == "Not now")
         #expect(en("Läs mer om integritet") == "Read more about privacy")
         #expect(en(AIDisclosureText.afterNotNow) == "You can still record yourself and attach videos without this.")
     }
 
-    /// Inställningar › Integritet och samtycke: the switch for the saved yes (my words, for Kelly's review).
+    /// Inställningar › Integritet och samtycke: the switch for the saved yes (my words; Kelly said yes to them).
     @Test func theSwitchInSettingsSaysWhoDoesWhat() {
         #expect(AIDisclosureText.settingsSwitch == "Låt ElevenLabs och Claude göra ljud och text")
         #expect(en(AIDisclosureText.settingsSwitch) == "Let ElevenLabs and Claude make sound and text")
