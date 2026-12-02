@@ -4,7 +4,7 @@ Angela Fable (moln), 2026-12-02. Uppdrag från Deangelo 08:51: ett kort blad fö
 Anthropic eller ElevenLabs utanför lyssnarlägena, samma val i Inställningar, Kellys H4-ord, Apple-stil, största text
 och iPhone SE; och raden för en tid mer än en timme bort när A182 (D298) finns.
 
-**Läget: UTKAST – byggt på min gren, inte på main. Bygget och de sista bilderna fylls i nedan.**
+**Läget: på main (D303). iOS-bygget på min gren är grönt i sin helhet. Inget är provat på telefon.**
 
 ## Vad som är gjort
 
@@ -62,7 +62,7 @@ bladet först; ja gör om trycket när bladet är borta, en gång; "Inte nu" lä
 en svepning är "Inte nu"; Kellys ord på svenska och engelska; namnen i fetstil utan stjärnor; reglagets ord;
 länken väntar på sidan; skrivbordet svarar på kärnans fråga; spärren är på i appen.
 
-**Resultat:** (fylls i när iOS-bygget har gått.)
+**Resultat:** **iOS build 46846622800 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit 8a9f43cc, med Angela Schrutes A182 och A183; verifierat i CI). Ett bygge före det (46840369935) föll på mitt eget fel: muterande anrop stod inuti `#expect` i testfilen och gick inte att kompilera; appen byggde. Rättat i 9806f73c.
 
 ## Bilder (verifierat i CI-bilderna, inte på telefon)
 
@@ -73,9 +73,21 @@ I `reports/2026-12-02-a184-bilder/`:
   visar att det egna fönstret fungerar:** bladet kom upp genom samma väg som kärnans fråga tar.
 - `a184-17pro-installningar-kortet-forsta-versionen.jpg` – kortet för Inställningar, av och på (46834845524; före
   Kellys rad 2).
-- iPhone SE och största text: (fylls i.)
+- `a184-se-bladet-inte-nu-installningar-paminnelse.jpg` – iPhone SE: bladet på hela höjden med båda svaren i
+  sikte, mörkt på engelska (knappens text mörk på ljusblått), raden efter "Inte nu", kortet för Inställningar,
+  väntekortet "Påminnelse i morgon 07:00" och knappen med valt klockslag (46840369420, commit 612d2426).
+- `a184-storsta-text-17pro-fore-symbolrattningen.jpg` och `a184-storsta-text-se-fore-symbolrattningen.jpg` –
+  största text (46843101326 och 46846440327): texten rullar, svaren står kvar i sikte. Bladets symbol växte ur sin
+  ruta; rättat (symbolen visas inte i de största storlekarna, fast storlek annars).
+- `a184-storsta-text-17pro-efter.jpg` – efter rättningen (46848937477, commit 8a9f43cc).
 
 ## Kända brister och risker
+
+- **På iPhone SE i största text tar rubriken fyra rader på engelska** och texten kräver mycket rullning. Svaren
+  syns hela tiden. Jag har inte kapat rubrikens storlek; Kelly får säga om den ska kapas.
+- **Oscars fynd (O, 10:17) rör kärnan, inte bladet:** hjälpchatten ("Fråga om EarMind") ligger utanför spärren, och
+  stilens ord kan gå till Anthropic när kostnaden räknas. De ligger hos Angela Schrute och Deangelo. Läggs
+  hjälpchatten bakom spärren visar skrivbordet bladet också där, utan ändring hos mig.
 
 - **Inget är provat på telefon.** Att bladet kommer upp ovanpå ett öppet blad (Skriv åt mig, Nytt prov) och ovanpå
   spelaren, och att tangentbordet går ner, är **otestat antagande**; bilden visar det bara ovanpå Start.
