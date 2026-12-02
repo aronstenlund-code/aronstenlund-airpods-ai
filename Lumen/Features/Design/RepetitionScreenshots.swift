@@ -931,7 +931,7 @@ enum RepetitionDemo {
             case "widgetPractice": WidgetPracticeStage()
             // A184: the card in Inställningar with the yes off, and on (the sheet itself comes up over Start)
             case "repAISettings", "repAISettingsOn":
-                // The card alone, as it stands once at the end of Integritet och samtycke.
+                // The card alone, as it stands once, first in Integritet och samtycke.
                 ScrollView {
                     AIDisclosureSettingsCard(isGranted: name == "repAISettingsOn") { _ in }
                         .padding(16)

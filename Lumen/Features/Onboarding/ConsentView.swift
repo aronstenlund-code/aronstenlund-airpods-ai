@@ -29,6 +29,10 @@ struct ConsentView: View {
     private var points: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
+                // A184 (D299, Angela Fable; Kelly: "Samma text står i Inställningar › Integritet och samtycke, där
+                // det går att ta tillbaka"): third-party AI outside the listening modes, with its switch. First on
+                // the page (Kelly 2026-12-02 11:13): it concerns more people than the listening modes do.
+                if case .review = mode { AIDisclosureSettings() }
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Innan du börjar")
                         .font(LumenFont.text(32, .bold, relativeTo: .largeTitle))
@@ -70,9 +74,6 @@ struct ConsentView: View {
                         .font(LumenFont.text(14, relativeTo: .footnote))
                         .foregroundStyle(LumenColor.muted)
                 }
-                // A184 (D299, Angela Fable; Kelly: "Samma text står i Inställningar › Integritet och samtycke, där
-                // det går att ta tillbaka"): third-party AI outside the listening modes, with its switch.
-                if case .review = mode { AIDisclosureSettings() }
             }
             .padding(20)
         }
