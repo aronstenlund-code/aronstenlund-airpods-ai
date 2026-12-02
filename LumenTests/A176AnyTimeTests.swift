@@ -128,7 +128,7 @@ enum A176 {
         #expect(SayBandText.laterLine(.at(A176.date(1, 22, 45)), now: now, calendar: calendar, locale: sv) == "Det börjar 22:45. Ha dina AirPods i.")
         // D298 (A182): more than an hour away it comes by its reminder, and no wait draws battery through a night.
         #expect(SayBandText.laterLine(.at(A176.date(2, 7, 0)), now: now, calendar: calendar, locale: sv)
-                == "Du får en påminnelse i morgon 07:00. Tryck på den, så börjar det.")
+                == "Du får en påminnelse i morgon 07:00. Tryck på den, så börjar det i dina AirPods.")
         #expect(!SayBandText.saysBattery(.at(A176.date(2, 7, 0)), .once, now: now, calendar: calendar))
         #expect(SayBandText.saysBattery(.now, .untilStopped, now: now, calendar: calendar))
         #expect(!SayBandText.saysBattery(.inAnHour, .hour, now: now, calendar: calendar) && !SayBandText.saysBattery(.now, .once, now: now, calendar: calendar))

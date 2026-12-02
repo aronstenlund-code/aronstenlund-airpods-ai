@@ -9,6 +9,9 @@ final class AppContainer {
     let capture: any CaptureServicing
     let playback: PlaybackService
     let consent: ConsentStore
+    /// A183 (D299): the yes or no to third-party AI outside the listening modes. The sheet and the switch in
+    /// Inställningar read and set it (A184).
+    let aiConsent: AIConsent
     let language: LanguageSettings
     let activationSettings: ActivationSettings
     let voiceSettings: VoiceSettings
@@ -67,6 +70,7 @@ final class AppContainer {
         #endif
         let playback = PlaybackService(graph: graph)
         let consent = ConsentStore()
+        let aiConsent = AIConsent()
         let language = LanguageSettings()
         let activationSettings = ActivationSettings()
         let voiceSettings = VoiceSettings()
@@ -148,6 +152,7 @@ final class AppContainer {
         self.capture = capture
         self.playback = playback
         self.consent = consent
+        self.aiConsent = aiConsent
         self.language = language
         self.activationSettings = activationSettings
         self.voiceSettings = voiceSettings
@@ -182,6 +187,8 @@ final class AppContainer {
         let drillCloud: (any DrillCloudSyncing)? = drillClient
         let maker: any DrillMaking = mock ? MockDrillMaker() as any DrillMaking
             : DrillClient(config: .lumen, auth: auth, http: http) as any DrillMaking
+        // A183 (D299): the block before material goes to the model that makes the questions.
+        (maker as? DrillClient)?.consent = aiConsent
         let drillAudio: any DrillAudioProviding
         if let drillCloud {
             let cloudAudio = CloudDrillAudio(cloud: drillCloud, store: drillStore)
@@ -190,6 +197,8 @@ final class AppContainer {
                                                             appropriateFor: nil, create: true))?
                 .appendingPathComponent("drill_audio_phone", isDirectory: true)
             cloudAudio.phoneVoice = { language in DeviceVoiceDrillAudio(folder: phoneFolder, language: language) }
+            // A183 (D299): the block before a text goes to the voice service; without a yes the phone's voice reads.
+            cloudAudio.mayUseVoiceService = { asks in await aiConsent.permits(.voice, asks: asks) }
             drillAudio = cloudAudio
             cloudDrillAudio = cloudAudio
         } else {
@@ -276,10 +285,13 @@ final class AppContainer {
         // A163 (D259): Komprimera; the phone's own model when the server cannot (D258). The mock mode has a pretend
         // shortener (no server, no model).
         let shortener: any TextShortening = mock ? MockTextShortener() : TextShortenClient(config: .lumen, auth: auth, http: http)
+        (shortener as? TextShortenClient)?.consent = aiConsent // A183 (D299)
         repetitionModel.compressor = SayCompressor(server: shortener, phone: OnDeviceGrader.forThisLaunch().model)
         // A173 (D280, K126): "Skriv åt mig" and "Sammanfatta". The same server call as Komprimera; a pretend writer in
         // the mock mode.
         let texts: any TextWriting = mock ? MockTextWriter() : TextShortenClient(config: .lumen, auth: auth, http: http)
+        (texts as? TextShortenClient)?.consent = aiConsent // A183 (D299)
+        repetitionModel.aiConsent = aiConsent
         repetitionModel.writer = SayWriter(server: texts, phone: OnDeviceGrader.forThisLaunch().model)
         repetitionModel.ownCommands = listening.commands // D285: "Egna kommandon" under Mer is the same setting (D37)
         if let drillCloud { // A134 (D218, K94), A141 (K98): purchases, welcome credits and invitations

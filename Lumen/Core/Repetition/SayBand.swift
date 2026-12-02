@@ -159,8 +159,8 @@ enum SayBandText {
             let today = calendar.isDate(date, inSameDayAs: now)
             // D298: more than an hour away it does not begin by itself: the reminder comes, and a tap plays.
             if SayLater.startsByReminder(at: date, now: now) {
-                return today ? String(localized: "Du får en påminnelse \(clock). Tryck på den, så börjar det.")
-                    : String(localized: "Du får en påminnelse i morgon \(clock). Tryck på den, så börjar det.")
+                return today ? String(localized: "Du får en påminnelse \(clock). Tryck på den, så börjar det i dina AirPods.")
+                    : String(localized: "Du får en påminnelse i morgon \(clock). Tryck på den, så börjar det i dina AirPods.")
             }
             return today ? String(localized: "Det börjar \(clock). Ha dina AirPods i.")
                 : String(localized: "Det börjar i morgon \(clock). Ha dina AirPods i.")
@@ -179,7 +179,7 @@ enum SayBandText {
 
     /// D298: the reminder is the only way to a start more than an hour away, so without notifications it is said.
     static var needsReminders: String {
-        String(localized: "Tillåt aviseringar för EarMind, så kan det börja vid en tid som ligger mer än en timme bort.")
+        String(localized: "Slå på aviseringar för EarMind, annars kommer ingen påminnelse.")
     }
 
     /// Ke103: said at "Tills jag stoppar". (It was also said at a wait of more than three hours; since D298 no

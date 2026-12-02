@@ -5604,6 +5604,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Det här görs av en AI-tjänst och behöver ditt ja. Du kan spela in själv och bifoga video utan det.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "This is made by an AI service and needs your yes. You can still record yourself and attach videos without it."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det här görs av en AI-tjänst och behöver ditt ja. Du kan spela in själv och bifoga video utan det."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Det här kan du": {
       "extractionState": "manual",
       "localizations": {
@@ -6447,37 +6465,37 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Du får en påminnelse %@. Tryck på den, så börjar det.": {
+    "Du får en påminnelse %@. Tryck på den, så börjar det i dina AirPods.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "You'll get a reminder at %@. Tap it and it starts."
+            "value": "You'll get a reminder at %@. Tap it to start in your AirPods."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Du får en påminnelse %@. Tryck på den, så börjar det."
+            "value": "Du får en påminnelse %@. Tryck på den, så börjar det i dina AirPods."
           }
         }
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Du får en påminnelse i morgon %@. Tryck på den, så börjar det.": {
+    "Du får en påminnelse i morgon %@. Tryck på den, så börjar det i dina AirPods.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "You'll get a reminder tomorrow at %@. Tap it and it starts."
+            "value": "You'll get a reminder tomorrow at %@. Tap it to start in your AirPods."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Du får en påminnelse i morgon %@. Tryck på den, så börjar det."
+            "value": "Du får en påminnelse i morgon %@. Tryck på den, så börjar det i dina AirPods."
           }
         }
       },
@@ -23277,6 +23295,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Slå på aviseringar för EarMind, annars kommer ingen påminnelse.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Turn on notifications for EarMind, or no reminder will come."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå på aviseringar för EarMind, annars kommer ingen påminnelse."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Slå på testläget": {
       "extractionState": "manual",
       "localizations": {
@@ -28347,24 +28383,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tillåt %@"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Tillåt aviseringar för EarMind, så kan det börja vid en tid som ligger mer än en timme bort.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Allow notifications for EarMind so it can start at a time more than an hour away."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tillåt aviseringar för EarMind, så kan det börja vid en tid som ligger mer än en timme bort."
           }
         }
       },

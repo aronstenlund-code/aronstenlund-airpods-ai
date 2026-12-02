@@ -93,6 +93,9 @@ final class SayWriter {
             return .failed(NetworkStatus.noNetworkLine)
         case .failure(.modelDown):
             return await writeOnPhone(about: asked)
+        case .failure(.notAllowed):
+            // A183 (D299): no yes to third-party AI, so nothing was sent. The phone's own model writes if it can.
+            return await writeOnPhone(about: asked, otherwise: AIConsentText.needsYes)
         case .failure:
             return .failed(SayStartText.writeFailed)
         }
@@ -125,15 +128,15 @@ final class SayWriter {
 
     /// D286: the phone's own model writes, once, after the crisis layer. A hit gives the server's support answer and
     /// no script. Without the file, or without a model for the language, the line is today's.
-    private func writeOnPhone(about topic: String) async -> Written {
+    private func writeOnPhone(about topic: String, otherwise line: String = SayStartText.writeFailed) async -> Written {
         let code = language()
-        guard let crisis else { return .failed(SayStartText.writeFailed) }
+        guard let crisis else { return .failed(line) }
         switch await safety(of: topic, with: crisis, language: code) {
         case .support(let answer):
             Log.repetition.info("Write: the support answer, from the phone's own check (no text is written)")
             return .wrote(answer)
         case .unchecked:
-            return .failed(SayStartText.writeFailed)
+            return .failed(line)
         case .clear:
             break
         }
@@ -141,13 +144,13 @@ final class SayWriter {
         guard phone.isAvailable(for: code),
               let reply = try? await phone.respond(to: crisis.writeMessage(topic: topic, appLanguage: code),
                                                    instructions: crisis.file.write.systemPrompt) else {
-            return .failed(SayStartText.writeFailed)
+            return .failed(line)
         }
         // The model's own mark for what the words do not catch (as on the server, K127).
         if reply.contains(Self.crisisMark) { return .wrote(crisis.support(for: topic, appLanguage: code)) }
         let written = Self.cleaned(reply)
-        guard !written.isEmpty else { return .failed(SayStartText.writeFailed) }
-        Log.repetition.info("Write: the phone's model wrote the text (the server's model is down)")
+        guard !written.isEmpty else { return .failed(line) }
+        Log.repetition.info("Write: the phone's model wrote the text (the server's model was not asked or is down)")
         note = SayPhoneWriterText.written
         return .wrote(String(written.prefix(SaidText.maxChars)))
     }
@@ -186,7 +189,8 @@ final class SayWriter {
         case .failure(.refused(let message)):
             return .failed(message)
         case .failure(let why):
-            let failed = SayCompressor.Outcome.failed(why == .offline ? NetworkStatus.noNetworkLine : SayStartText.summarizeFailed)
+            let failed = SayCompressor.Outcome.failed(why == .offline ? NetworkStatus.noNetworkLine
+                : why == .notAllowed ? AIConsentText.needsYes : SayStartText.summarizeFailed) // A183: no yes, no model
             let code = language()
             guard let crisis else { return failed }
             switch await safety(of: original, with: crisis, language: code) {
