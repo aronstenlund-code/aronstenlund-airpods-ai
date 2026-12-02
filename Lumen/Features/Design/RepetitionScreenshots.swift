@@ -118,6 +118,8 @@ enum RepetitionDemo {
                                       // A184 (D299, Kelly's H4 words): the sheet before something is sent to
                                       // ElevenLabs or Anthropic, and the same words in Inställningar (off and on)
                                       "repAISheet", "repAINotNow", "repAISettings",
+                                      // D298 (Ke107 §4): the band comes by its reminder ("Påminnelse i morgon 07:00")
+                                      "repSayReminder",
                                       // A117 (D205, Ke69): the month's questions, visible
                                       "repCredits", "repHomeCredits"]
 
@@ -307,6 +309,7 @@ enum RepetitionDemo {
         model.band?.clear()
         SayText.stagedChoice = nil
         SayText.stagedLater = false
+        SayText.stagedReminder = false
         SayText.stagedTime = false
         SayText.stagedWheel = nil
         UserDefaults.standard.removeObject(forKey: SayHowLong.key) // a chosen length is staged only in its own scene
@@ -559,12 +562,13 @@ enum RepetitionDemo {
         SayText.stagedMore = name == "repSayMore" || name == "repNotes" || name == "repNotesPhone" // the parts are one step in
         SayText.stagedAI = name == "repAISheet" ? "sheet" : name == "repAINotNow" ? "notNow" : nil // A184
         SayText.stagedTopic = name == "repSayWriteForMe" ? demo("fotosyntesen för åk 8", "photosynthesis for grade 8") : nil
-        if name == "repSayRecord" || name == "repSayVideo" || name == "repSayBand" || name == "repSayLater" { // A173: the clips (A174's band)
+        if name == "repSayRecord" || name == "repSayVideo" || name == "repSayBand" || name == "repSayLater" || name == "repSayReminder" { // A173: the clips (A174's band)
             model.store.save(history)
             model.store.save(drill)
             SayText.stagedForScreenshots = nil
             SayText.stagedLater = name == "repSayLater"
-            if name == "repSayBand" || name == "repSayLater" {
+            SayText.stagedReminder = name == "repSayReminder" // D298: it comes by its reminder
+            if name == "repSayBand" || name == "repSayLater" || name == "repSayReminder" {
                 model.band?.addText(notes)
                 model.band?.addText(demo("Glosor vecka 12: hund – dog, katt – cat.", "Vocabulary week 12: hund – dog, katt – cat."))
             } else {
@@ -916,7 +920,7 @@ enum RepetitionDemo {
                  "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes", "repNotesPhone",
                  "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe", "repSayRecord", "repSayVideo", "repSayBand",
                  "repSayLater", "repSayChanged", "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
-                 "repAISheet", "repAINotNow",
+                 "repAISheet", "repAINotNow", "repSayReminder",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",
                  "repSayKeyboard", "repSayKeyboardStyle", "repSayKeyboardShort", "repSayKeyboardNumbers", "repShopShortKeyboard",

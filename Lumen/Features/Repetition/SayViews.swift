@@ -59,6 +59,8 @@ enum SayText {
     static var stagedChoice: SayChoice?
     /// A173 (D281): the band waits for its time ("Startar om 59 min"), for the screenshots (no silence is played).
     static var stagedLater = false
+    /// D298 (Ke107 §4): the band comes by its reminder tomorrow at 07:00 ("Påminnelse i morgon 07:00"), for the screenshots.
+    static var stagedReminder = false
     /// A177 (D287): a chosen time (07:00), and one of the wheels open ("time" or "length"), for the screenshots.
     static var stagedTime = false
     static var stagedWheel: String?
@@ -432,6 +434,9 @@ struct SayInAirPodsField: View {
     private var waiting: SayLater? {
         #if DEBUG
         if SayText.stagedLater { return SayLater(at: Date().addingTimeInterval(3_570), repeatMinutes: nil) }
+        if SayText.stagedReminder, let at = SayWhen.time(hour: 7, minute: 0, after: Date()).date(from: Date()) {
+            return SayLater(at: at, howLong: .once, clock: true, byReminder: true)
+        }
         #endif
         return model.band?.later
     }
