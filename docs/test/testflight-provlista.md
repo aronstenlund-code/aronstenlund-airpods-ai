@@ -2,7 +2,7 @@
 
 För Aron och testare som installerar EarMind från TestFlight. Skriven av Toby (apptestare) 2026-12-01 (T68,
 LANSERINGSPLAN). Varje steg säger vad du gör, vad som ska hända och vad du skickar. Det som står under "Ska hända" kommer från
-appens kod och från simulatortesterna i CI (T64–T67). Avsnitt 3b och 5n–5q kommer från besluten D298 och D299. 5n–5p prövas i CI i T69 (A182 finns på main); 3b prövas när A184 finns på main. Inget av det är provat på telefon från TestFlight än. Det är
+appens kod och från simulatortesterna i CI (T64–T67). Avsnitt 3b och 5n–5q kommer från besluten D298 och D299 och är prövade i CI i simulatorn (T70 och T69, 2026-12-02), inte på telefon. Inget av det är provat på telefon från TestFlight än. Det är
 därför listan finns.
 
 **Du behöver:** en iPhone med iOS 26, AirPods (helst AirPods Pro eller AirPods 4), internet och ett tyst rum.
