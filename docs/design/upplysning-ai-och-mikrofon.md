@@ -17,7 +17,9 @@ inte för Spela in, video eller telefonens egen modell, eftersom inget lämnar t
 | Knapp, fylld | Jag förstår, fortsätt | I understand, continue |
 | Knapp, text | Inte nu | Not now |
 | Länk | Läs mer om integritet | Read more about privacy |
-| Efter "Inte nu" | Du kan spela in själv och bifoga video utan det här. | You can still record yourself and attach videos without this. |
+| Efter "Inte nu" (i bladet och under reglaget) | Du kan spela in själv och bifoga video utan det här. | You can still record yourself and attach videos without this. |
+| Säg-kortet efter "Inte nu" | Läses med telefonens röst – gratis (befintlig rad) | Read with the phone's voice – free |
+| Reglaget i Inställningar (A184) | Låt ElevenLabs och Claude göra ljud och text | Let ElevenLabs and Claude make sound and text |
 
 Valet sparas. Samma text står i **Inställningar › Integritet och samtycke**, där det går att ta tillbaka.
 Länken går till `/integritet` (Ke78), som först måste vara publicerad (Arons ja).
@@ -42,7 +44,7 @@ Visas under När? när det valda klockslaget ligger mer än 60 minuter bort, i s
 |---|---|---|
 | I dag | Du får en påminnelse 15:30. Tryck på den, så börjar det i dina AirPods. | You'll get a reminder at 3:30 PM. Tap it to start in your AirPods. |
 | I morgon | Du får en påminnelse i morgon 07:00. Tryck på den, så börjar det i dina AirPods. | You'll get a reminder tomorrow at 7:00 AM. Tap it to start in your AirPods. |
-| Väntekortet | Påminnelse 07:00 · Avbryt | Reminder at 7:00 AM · Cancel |
+| Väntekortet | Påminnelse 07:00 · Påminnelse i morgon 07:00 · Avbryt (A184) | Reminder at 7:00 AM · Reminder tomorrow at 7:00 AM · Cancel |
 | Aviseringar av | Slå på aviseringar för EarMind, annars kommer ingen påminnelse. · Inställningar | Turn on notifications for EarMind, or no reminder will come. · Settings |
 
 Knappen säger som förut "Spela i morgon 07:00". Låsskärmen visar ingen nedräkning för en sådan tid, eftersom inget
