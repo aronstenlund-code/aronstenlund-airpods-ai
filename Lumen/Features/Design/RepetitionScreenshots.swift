@@ -117,7 +117,7 @@ enum RepetitionDemo {
                                       "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
                                       // A184 (D299, Kelly's H4 words): the sheet before something is sent to
                                       // ElevenLabs or Anthropic, and the same words in Inställningar (off and on)
-                                      "repAISheet", "repAISettings",
+                                      "repAISheet", "repAINotNow", "repAISettings",
                                       // A117 (D205, Ke69): the month's questions, visible
                                       "repCredits", "repHomeCredits"]
 
@@ -557,6 +557,7 @@ enum RepetitionDemo {
         SayText.stagedPhoneVoice = name == "repNotesPhone"
         SayText.stagedClips = name == "repSayStart"
         SayText.stagedMore = name == "repSayMore" || name == "repNotes" || name == "repNotesPhone" // the parts are one step in
+        SayText.stagedAI = name == "repAISheet" ? "sheet" : name == "repAINotNow" ? "notNow" : nil // A184
         SayText.stagedTopic = name == "repSayWriteForMe" ? demo("fotosyntesen för åk 8", "photosynthesis for grade 8") : nil
         if name == "repSayRecord" || name == "repSayVideo" || name == "repSayBand" || name == "repSayLater" { // A173: the clips (A174's band)
             model.store.save(history)
@@ -597,7 +598,7 @@ enum RepetitionDemo {
         if name == "repSayNoEnd" { UserDefaults.standard.set(SayHowLong.untilStopped.rawValue, forKey: SayHowLong.key) }
         if name == "repNotes" || name == "repNotesPhone" || name == "repSaySimple" || name == "repSayMore" || name == "repSayWriteForMe"
             || name == "repSayChanged" || name == "repSayTime" || name == "repSayNoEnd" || name == "repSayTimeWheel"
-            || name == "repSayLengthWheel" {
+            || name == "repSayLengthWheel" || name == "repAISheet" || name == "repAINotNow" {
             // A171: notes of three parts in the field. A173: the same text in the simple card.
             model.store.save(history)
             model.store.save(drill)
@@ -915,6 +916,7 @@ enum RepetitionDemo {
                  "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes", "repNotesPhone",
                  "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe", "repSayRecord", "repSayVideo", "repSayBand",
                  "repSayLater", "repSayChanged", "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
+                 "repAISheet", "repAINotNow",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",
                  "repSayKeyboard", "repSayKeyboardStyle", "repSayKeyboardShort", "repSayKeyboardNumbers", "repShopShortKeyboard",
@@ -922,15 +924,7 @@ enum RepetitionDemo {
                 NavigationStack { HomeView(model: listening) }
             // A165 (D263): Spela in själv, a deck's screen as the sheet it is
             case "widgetPractice": WidgetPracticeStage()
-            // A184: the sheet as it comes up over a screen, and the card in Inställningar with the yes off and on
-            case "repAISheet":
-                GeometryReader { screen in
-                    Color(.systemGroupedBackground)
-                        .sheet(isPresented: .constant(true)) {
-                            AIDisclosureSheet(compact: SayStart.isLow(screenHeight: Double(screen.size.height)), onYes: {}, onNotNow: {})
-                        }
-                }
-                .ignoresSafeArea()
+            // A184: the card in Inställningar with the yes off and on (the sheet itself comes up over Start)
             case "repAISettings":
                 ScrollView {
                     VStack(spacing: 16) {
@@ -939,7 +933,7 @@ enum RepetitionDemo {
                     }
                     .padding(16)
                 }
-                .background(Color(.systemGroupedBackground))
+                .background(LumenColor.background)
             // A171: the sheet after a photo, as the phone read the page (one line it was unsure of), and an empty page
             case "repNotesCheck", "repNotesNothing":
                 Color(.systemGroupedBackground).ignoresSafeArea()

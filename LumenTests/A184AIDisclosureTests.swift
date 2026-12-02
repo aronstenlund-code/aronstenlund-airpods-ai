@@ -102,6 +102,27 @@ import Testing
         #expect(bold == ["ElevenLabs", "Claude från Anthropic"])
     }
 
+    /// The core's question (A183) is answered by the desk from the moment it serves the consent, and the switch in
+    /// Inställningar reads the same saved answer.
+    @Test func theDeskAnswersTheCoresQuestion() throws {
+        let defaults = try #require(UserDefaults(suiteName: "A184.\(UUID().uuidString)"))
+        let consent = AIConsent(defaults: defaults, isRequired: true)
+        #expect(consent.asker == nil && consent.wouldAsk)
+        let desk = AIDisclosureDesk()
+        desk.serve(consent)
+        #expect(consent.asker != nil)
+        #expect(desk.consent === consent && !desk.saidNotNow)
+        consent.grant()
+        #expect(desk.consent?.isGranted == true && !consent.wouldAsk)
+        consent.revoke()
+        #expect(desk.consent?.isGranted == false && consent.wouldAsk, "taken back in Inställningar: asked again")
+    }
+
+    /// The block is on in the app now that there is a way to say yes (A183 left it off until the sheet was there).
+    @Test func theBlockIsOnInTheApp() {
+        #expect(AIConsent.isRequiredInApp)
+    }
+
     /// Kelly: the link goes to /integritet (Ke78), which must be published first (Aron's yes). Until then it is
     /// not shown.
     @Test func thePrivacyLinkWaitsForThePage() {

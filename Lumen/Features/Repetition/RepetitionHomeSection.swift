@@ -740,6 +740,8 @@ struct RepetitionOverlay: ViewModifier {
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active, !model.session.isActive, model.showsPlayer { model.showsPlayer = false }
                 }
+                // A184 (D299): the sheet about third-party AI, above whatever is on the screen when the core asks.
+                .modifier(AIDisclosureHost(consent: model.aiConsent))
         } else {
             content
         }

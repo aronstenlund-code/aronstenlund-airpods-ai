@@ -244,24 +244,26 @@ struct SayWaitingCard: View {
         VStack(alignment: .leading, spacing: 6) {
             TimelineView(.periodic(from: .now, by: 15)) { context in
                 // A177 (Ke103): a chosen clock time is said as the clock time ("Startar 07:00"); "Om en timme" counts
-                // the minutes. The Lock Screen's words.
-                Label(session.waitsForHeadphones ? SayBandText.waitsForAirPods
-                      : SayBandText.starts(at: later.at, now: context.date, clock: later.showsClock),
-                      systemImage: session.waitsForHeadphones ? "airpods" : "clock")
+                // the minutes. The Lock Screen's words. D298 (Ke107 §4): a start more than an hour away comes by its
+                // reminder, and the card says that ("Påminnelse i morgon 07:00"): nothing waits with sound.
+                Label(session.waitsForHeadphones ? SayBandText.waitsForAirPods : SayBandText.waits(later, now: context.date),
+                      systemImage: session.waitsForHeadphones ? "airpods" : later.startsByReminder ? "bell" : "clock")
                     .font(.title3.weight(.semibold))
                     .monospacedDigit()
                     .foregroundStyle(SayText.accent)
                     .accessibilityIdentifier("say.later")
             }
-            Text(verbatim: SayStartText.keepAirPodsIn)
-                .font(.footnote)
-                .foregroundStyle(SayText.dim)
-                .fixedSize(horizontal: false, vertical: true)
-            if later.untilStopped == true || later.at.timeIntervalSinceNow > 3 * 3_600 { // Ke103: a long wait, or no end
-                Text(verbatim: SayBandText.battery)
+            if !later.startsByReminder {
+                Text(verbatim: SayStartText.keepAirPodsIn)
                     .font(.footnote)
                     .foregroundStyle(SayText.dim)
                     .fixedSize(horizontal: false, vertical: true)
+                if later.untilStopped == true { // Ke103: no end. (D298: no wait with sound is longer than an hour.)
+                    Text(verbatim: SayBandText.battery)
+                        .font(.footnote)
+                        .foregroundStyle(SayText.dim)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             Button {
                 band.cancelLater()
@@ -275,6 +277,23 @@ struct SayWaitingCard: View {
         .sayDarkCard()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("say.waiting")
+    }
+}
+
+/// D298 (Ke107 §4): a start more than an hour away comes by its reminder, so without notifications it never comes.
+/// The line says so, and this is the way to turn them on.
+struct SayNotificationsButton: View {
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Button {
+            if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
+        } label: {
+            Text(verbatim: String(localized: "Inställningar")).lineLimit(1)
+        }
+        .buttonStyle(SayCapsuleStyle())
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .accessibilityIdentifier("say.notifications.settings")
     }
 }
 
@@ -324,6 +343,7 @@ struct SayBandCard: View {
                     .font(.footnote.weight(.semibold))
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("say.band.problem")
+                if problem == SayBandText.needsReminders { SayNotificationsButton() } // D298 (Ke107 §4)
             }
             if !waits, !band.clips.isEmpty {
                 if SayStart.foldsAnswers(lowScreen: compact, unfolded: answersUnfolded) {

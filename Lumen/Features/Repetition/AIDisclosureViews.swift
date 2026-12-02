@@ -132,37 +132,6 @@ struct AIDisclosureNote: View {
     }
 }
 
-/// The sheet for a view whose presses may send content out. The press is done again when the sheet is gone after a
-/// yes (not before: the press may open a sheet of its own).
-struct AIDisclosureAsking: ViewModifier {
-    @Binding var flow: AIDisclosureFlow
-    var compact = false
-    /// "Jag förstår, fortsätt": the yes is saved (the core's, A183).
-    var onYes: () -> Void
-    /// The sheet is gone after a yes.
-    var onGoOn: () -> Void
-
-    func body(content: Content) -> some View {
-        content.sheet(isPresented: $flow.isAsking, onDismiss: {
-            if flow.closed() { onGoOn() }
-        }, content: {
-            AIDisclosureSheet(compact: compact, onYes: {
-                onYes()
-                flow.yes()
-            }, onNotNow: {
-                flow.notNow()
-            })
-        })
-    }
-}
-
-extension View {
-    func asksAboutAI(_ flow: Binding<AIDisclosureFlow>, compact: Bool = false, onYes: @escaping () -> Void,
-                     onGoOn: @escaping () -> Void) -> some View {
-        modifier(AIDisclosureAsking(flow: flow, compact: compact, onYes: onYes, onGoOn: onGoOn))
-    }
-}
-
 /// Inställningar › Integritet och samtycke (Kelly: "Samma text står i Inställningar … där det går att ta tillbaka"):
 /// the same words in a card of its own, with a switch for the saved yes.
 struct AIDisclosureSettingsCard: View {
@@ -195,8 +164,23 @@ struct AIDisclosureSettingsCard: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        // As the cards of the screen it stands on (Integritet och samtycke): raised, with a hairline.
+        .background(LumenColor.raised, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(LumenColor.line, lineWidth: 1))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("settings.ai")
+    }
+}
+
+/// The card with the app's saved yes or no behind it. Nothing where there is none (a scene without the core's part).
+struct AIDisclosureSettings: View {
+    @Environment(AIDisclosureDesk.self) private var desk: AIDisclosureDesk?
+
+    var body: some View {
+        if let consent = desk?.consent {
+            AIDisclosureSettingsCard(isGranted: consent.isGranted) { on in
+                if on { consent.grant() } else { consent.revoke() }
+            }
+        }
     }
 }

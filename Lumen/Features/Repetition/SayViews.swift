@@ -63,6 +63,8 @@ enum SayText {
     static var stagedTime = false
     static var stagedWheel: String?
     static var stagedMore = false
+    /// A184 (D299): the sheet about third-party AI up ("sheet"), or the line after "Inte nu" ("notNow").
+    static var stagedAI: String?
     static var stagedTopic: String?
     /// A135: the button is "Försök igen" (with a staged line), for the screenshots.
     static var stagedRetry = false
@@ -382,6 +384,8 @@ struct SayInAirPodsField: View {
     #endif
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// A184 (D299): after "Inte nu" on the sheet about third-party AI, the line that says what still works.
+    @Environment(AIDisclosureDesk.self) private var aiDesk: AIDisclosureDesk?
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     private var reduceMotion: Bool { SayMotion.reduces(systemReduceMotion) }
 
@@ -1233,6 +1237,9 @@ struct SayInAirPodsField: View {
                 }
                 mainButton
                 costRow
+                if aiDesk?.saidNotNow == true, model.aiConsent?.isGranted != true {
+                    AIDisclosureNote(color: SayText.dim)
+                }
             }
             .transition(SayMotion.appear)
         }
@@ -1609,6 +1616,7 @@ struct SayInAirPodsField: View {
                 .font(.footnote.weight(.semibold))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.updatesFrequently)
+            if refused == SayBandText.needsReminders { SayNotificationsButton() } // D298 (Ke107 §4)
             // A134 (D218): the server said the credits do not cover it; the packs are one tap away.
             if model.shop != nil, tooMany || SayText.isAboutCredits(refused) {
                 Button(ShopText.refill) { showsCredits = true }
@@ -1946,6 +1954,12 @@ struct SayInAirPodsField: View {
             while true {
                 try? await Task.sleep(for: .seconds(1))
                 guard mine == attempt else { waitNote = nil; return }
+                // A184 (D299): the sheet about third-party AI is up. Nothing is waited for until it is answered, so
+                // reading it never ends in "Ljudet kunde inte hämtas"; the wait counts from the answer.
+                if aiDesk?.flow.isAsking == true {
+                    clock = SayWaitClock(pressed: ContinuousClock.now)
+                    continue
+                }
                 // The text plays (or is read on the screen): nothing is waited for any more, so the button must not
                 // stay "starting" after this, even if the call that started it has not come back.
                 guard !model.showsPlayer else { waitNote = nil; isStarting = false; return }

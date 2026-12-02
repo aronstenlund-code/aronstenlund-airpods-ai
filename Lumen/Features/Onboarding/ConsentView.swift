@@ -70,6 +70,9 @@ struct ConsentView: View {
                         .font(LumenFont.text(14, relativeTo: .footnote))
                         .foregroundStyle(LumenColor.muted)
                 }
+                // A184 (D299, Angela Fable; Kelly: "Samma text står i Inställningar › Integritet och samtycke, där
+                // det går att ta tillbaka"): third-party AI outside the listening modes, with its switch.
+                if case .review = mode { AIDisclosureSettings() }
             }
             .padding(20)
         }

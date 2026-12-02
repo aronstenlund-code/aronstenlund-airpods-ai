@@ -31,10 +31,10 @@ final class AIConsent {
     static let answerKey = "consent.ai.answer"
     static let dateKey = "consent.ai.answeredAt"
 
-    /// Whether the app asks at all. Off until the sheet is in the app (Angela Fable, A184): with the block on and no
-    /// way to say yes, everything that needs the server would stop. A184 turns this on in the same change as the
-    /// sheet; the tests run with it on.
-    nonisolated static let isRequiredInApp = false
+    /// Whether the app asks at all. It was off until the sheet was in the app: with the block on and no way to say
+    /// yes, everything that needs the server would stop. A184 (Angela Fable) turned it on in the same change as the
+    /// sheet (`AIDisclosureDesk`); the tests run with it on.
+    nonisolated static let isRequiredInApp = true
 
     private(set) var answer: Answer?
     private(set) var answeredAt: Date?
