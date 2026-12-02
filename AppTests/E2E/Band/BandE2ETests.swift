@@ -224,6 +224,7 @@ struct BandE2ETests {
         band.clear()
         out.requests = BandStub.snapshot()
         finish(&out, wrong)
+        withExtendedLifetime(container) {}
         #expect(wrong.isEmpty, "\(wrong)")
     }
 
@@ -262,7 +263,6 @@ struct BandE2ETests {
         check(!out.requests.contains { $0.contains("/tts") || $0.contains("/answer") || $0.contains("/stt-token") },
               "no /tts, /answer or /stt-token (D180)")
         finish(&out, wrong)
-        withExtendedLifetime(container) {}
         #expect(wrong.isEmpty, "\(wrong)")
     }
 

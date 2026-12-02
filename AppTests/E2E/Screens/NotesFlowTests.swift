@@ -153,7 +153,7 @@ final class NotesFlowTests: XCTestCase {
         }
         pause(1)
         // The old picker can ask "Välj" / "Choose" after the photo.
-        if let choose = find(["Välj", "Choose", "Använd foto", "Use Photo"]), choose.isHittable { choose.tap(); log.append("TAP \(choose.label)") }
+        if let choose = find(["Välj", "Choose", "Använd foto", "Use Photo"]), choose.isHittable { let name = choose.label; choose.tap(); log.append("TAP \(name)") }
         return true
     }
 

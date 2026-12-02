@@ -693,7 +693,8 @@ final class SayEasyFlowTests: XCTestCase {
     }
 
     private func stopPlaying() {
-        if let stop = wait(["Stoppa", "Avsluta"], 8) { stop.tap(); log.append("TAP \(stop.label)"); pause(2) }
+        // 46768274346: the label was read after the tap, when Stoppa was already gone; the test stopped there.
+        if let stop = wait(["Stoppa", "Avsluta"], 8) { let name = stop.label; stop.tap(); log.append("TAP \(name)"); pause(2) }
         if let done = wait(["Klar"], 2), element("practiceSummary.sheet").exists { done.tap() }
         dismissReminder()
     }
