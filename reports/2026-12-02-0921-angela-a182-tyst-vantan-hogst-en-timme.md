@@ -12,7 +12,7 @@ Angela Schrute (moln), 2026-12-02 09:21. Uppdrag: Deangelo 08:50, A182 i `prompt
 - **Avbryt** tar bort påminnelsen. Inget börjar.
 - Inte provat på telefon. Det som behöver Arons telefon står i §5.
 
-**iOS build 46834767276 grön på grenen `angela/a182` (main + A182), hela sviten, första körningen – verifierat i CI.** Kellys ord (Ke107) för raden och för aviseringar kom efter det bygget och ligger på `angela/a183`; de följer med A183 till main.
+**iOS build 46834767276 grön på grenen `angela/a182` (main + A182), hela sviten, första körningen – verifierat i CI.** Kellys ord (Ke107) för raden och för aviseringar kom efter det bygget och ligger på `angela/a183`; de följer med A183 till main. **Main-byggena är gröna:** 46840508679 (A182) och 46845287692 (med Kellys ord och Oscars två tester: exakt en timme, och från påminnelse till en tid inom timmen).
 
 ## 1. Vad som är byggt
 

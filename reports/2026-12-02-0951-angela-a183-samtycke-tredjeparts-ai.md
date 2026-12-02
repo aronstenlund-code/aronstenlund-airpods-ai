@@ -14,7 +14,7 @@ Angela Schrute (moln), 2026-12-02 09:51. Uppdrag: Deangelo 08:50, A183 i `prompt
   som bladet (A184); hon har redan byggt bladet ovanpå den här grenen (95a362eb på hennes gren). Testerna kör med spärren på.
 - **Mikrofontexten** är Kellys M1-ord, på svenska och engelska.
 
-**iOS build 46836982225 grön på grenen `angela/a183` (main + A182 + A183 + Kellys Ke107-ord), hela sviten, första körningen – verifierat i CI.**
+**iOS build 46836982225 grön på grenen `angela/a183` (main + A182 + A183 + Kellys Ke107-ord), hela sviten, första körningen – verifierat i CI.** **Main-bygget 46845287692 är grönt** (86ec1f4a).
 
 ## 1. Var spärren sitter
 
