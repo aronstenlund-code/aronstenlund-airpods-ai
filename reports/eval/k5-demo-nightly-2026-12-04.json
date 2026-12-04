@@ -1,0 +1,143 @@
+{
+ "summary": {
+  "n": 10,
+  "answered": 10,
+  "correct": 10,
+  "natural": 10,
+  "slips": 0,
+  "cost_mean_usd": 0.003,
+  "first_ms_p50": 1803
+ },
+ "rows": [
+  {
+   "q": "vad är fotosyntes",
+   "status": 200,
+   "answer": "Fotosyntes är processen där växter, alger och vissa bakterier använder ljus för att omvandla koldioxid och vatten till glukos och syre. Den sker i kloroplasterna, där klorofyllet fångar ljusenergin.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.01225,
+   "ms": 5309
+  },
+  {
+   "q": "varför är himlen blå",
+   "status": 200,
+   "answer": "Solljuset innehåller alla färger, och luftens molekyler sprider kort våglängd, alltså blått ljus, mycket mer än rött. Det kallas Rayleighspridning, så blått ljus når dina ögon från alla håll på himlen.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "Minor: 'kort våglängd' slightly clumsy (should be 'korta våglängder'), but acceptable and still clear.",
+   "cost": 0.0019812000000000002,
+   "ms": 1611
+  },
+  {
+   "q": "hur fungerar en vaccin",
+   "status": 200,
+   "answer": "Ett vaccin visar immunförsvaret en ofarlig bit av en sjukdomsalstrare, till exempel ett ytprotein eller en avdödad virusdel. Kroppen bildar då antikroppar och minnesceller, så den svarar snabbt och starkt när den möter den riktiga smittan.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "Kort och korrekt. Ordet 'sjukdomsalstrare' är lite formellt, men det fungerar i talad svenska. Grammatiken stämmer, trots att eleven sa 'en vaccin'.",
+   "cost": 0.0021987,
+   "ms": 3057
+  },
+  {
+   "q": "vem var Gustav Vasa",
+   "status": 200,
+   "answer": "Gustav Vasa var Sveriges kung från femtonhundratjugotre till femtonhundrasextio och grundare av det moderna svenska enväldet. Han ledde befrielsekriget mot den danske kungen Kristian den andre, införde reformationen och gjorde kronan ärftlig.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "Sakligt korrekt: kung 1523–1560, befrielsekriget mot Kristian II, reformationen (Västerås 1527), arvriket 1544. 'Moderna enväldet' är något vagt men acceptabelt.",
+   "cost": 0.0020187,
+   "ms": 4383
+  },
+  {
+   "q": "vad är skillnaden mellan väder och klimat",
+   "status": 200,
+   "answer": "Väder är hur det är ute just nu eller några dagar, som temperatur, regn och vind. Klimat är det genomsnittliga vädret på en plats under lång tid, normalt minst trettio år.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.0018237000000000001,
+   "ms": 1637
+  },
+  {
+   "q": "hur räknar man ut procent",
+   "status": 200,
+   "answer": "Delen delat med helheten, gånger hundra, ger procent. Till exempel femton av sextio är femton delat med sextio, alltså noll komma två fem, gånger hundra är tjugofem procent.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.0017562,
+   "ms": 1676
+  },
+  {
+   "q": "varför har vi skottår",
+   "status": 200,
+   "answer": "Jorden behöver cirka trehundrasextiofem komma två fyra dagar på sig för ett varv runt solen. Genom att lägga till en extra dag, tjugonionde februari, vart fjärde år hålls kalendern i takt med årstiderna.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "Kort och korrekt svar. Skottårsreglerna med århundraden nämns inte, men det behövs inte här.",
+   "cost": 0.0018712,
+   "ms": 1621
+  },
+  {
+   "q": "vad är en atom",
+   "status": 200,
+   "answer": "En atom är den minsta byggstenen i ett grundämne, uppbyggd av en tung kärna med protoner och neutroner, omgiven av elektroner. Antalet protoner avgör vilket ämne det är, och atomen är i övrigt mest tomt rum.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.0020262,
+   "ms": 1042
+  },
+  {
+   "q": "hur uppstår regnbågar",
+   "status": 200,
+   "answer": "Regnbågen uppstår när solljus bryts in i regndroppar, reflekteras mot droppens insida och bryts igen när det går ut. Olika färger bryts olika mycket, så ljuset delas upp i spektrumet, med rött ytterst och violett innerst, och du ser den med solen i ryggen.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.0021987,
+   "ms": 2622
+  },
+  {
+   "q": "vad betyder demokrati",
+   "status": 200,
+   "answer": "Demokrati kommer från grekiskans demos, folket, och kratos, styre, alltså folkstyre. Det är ett statsskick där makten utgår från folket, som väljer sina företrädare i fria val och har lika rättigheter.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.0019237,
+   "ms": 1803
+  }
+ ]
+}
