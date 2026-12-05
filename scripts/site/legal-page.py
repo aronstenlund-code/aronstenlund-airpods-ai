@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kelly Ke78: bygger site/integritet.html och site/villkor.html ur docs/legal/*.md (enkel markdown).
 
-Overifierade påståenden skrivs [[O: ...]] i källan och visas gulmarkerade med en ruta överst, så att Aron kan läsa igenom.
+Overifierade påståenden skrivs [[O: ...]] i källan och visas gulmarkerade med en ruta överst, så att ägaren kan läsa igenom.
 Före publicering ska alla [[O: ...]] vara borta (skriptet stoppar med --publish om något finns kvar).
 """
 import html, pathlib, re, sys

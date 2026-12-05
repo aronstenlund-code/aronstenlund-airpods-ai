@@ -29,7 +29,7 @@ Använd EarMind för att plugga och lyssna. Använd den inte för att fuska på 
 Vi gör vårt bästa för att tjänsten fungerar, men vi lovar inte att den alltid är tillgänglig eller att svaren är rätt. Vårt ansvar är begränsat till vad svensk lag tillåter.
 
 ## Ändringar och kontakt
-Ändras villkoren på ett sätt som påverkar dig säger vi det i appen. Svensk lag gäller. Frågor: [stenlundaron@gmail.com](mailto:stenlundaron@gmail.com) [[O: byts mot supportadressen (TILL-ARON #38)]], Rothman Solutions AB [[O: organisationsnummer och adress]].
+Ändras villkoren på ett sätt som påverkar dig säger vi det i appen. Svensk lag gäller. Frågor skickar du via kontaktformuläret på [earmind.vercel.app/support](https://earmind.vercel.app/sv/support), eller i appen under **Inställningar › Feedback och förslag**. Tjänsten tillhandahålls av [[O: personuppgiftsansvarig – namnet på den person som äger utvecklarkontot fylls i vid publiceringen (D306, TILL-ARON #40). Namnet skrivs aldrig i repot.]]
 
 ---
 
@@ -40,4 +40,4 @@ Last updated 1 December 2026. Apple's standard licence agreement (EULA) also app
 - **Credits:** 1 credit is 1 character of new audio; existing audio and repeats are free. 1,500 credits are included each calendar month and do not roll over. New accounts get 5,000 welcome credits once per phone [[O: not built yet]]. Inviting a friend gives 2,000 credits. Your own recordings and video sound are free.
 - **Purchases:** credit packs are consumed when used and do not expire. The **weekly pass costs 79 SEK per week**, gives new audio up to 20,000 characters per week, and **renews automatically** until you cancel at least 24 hours before the week ends, in Settings › your name › Subscriptions. Payment and refunds are handled by Apple.
 - You are responsible for what you add and publish. Do not use EarMind to cheat or to record others without their knowledge.
-- Swedish law applies. Contact: [stenlundaron@gmail.com](mailto:stenlundaron@gmail.com), Rothman Solutions AB.
+- Swedish law applies. Contact: the contact form at [earmind.vercel.app/support](https://earmind.vercel.app/support), or in the app under **Settings › Feedback and suggestions**. The service is provided by [[O: controller – the name of the person who owns the developer account is filled in at publishing (D306, TILL-ARON #40); never written in the repo]].

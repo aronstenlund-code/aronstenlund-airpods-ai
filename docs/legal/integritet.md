@@ -12,7 +12,7 @@ Senast ändrad den 1 december 2026. [In English](#in-english)
 - Vi säljer inga uppgifter och har ingen reklam och ingen spårning.
 
 ## Vem som ansvarar
-EarMind görs av Rothman Solutions AB [[O: organisationsnummer och postadress saknas]]. Frågor om dina uppgifter: [stenlundaron@gmail.com](mailto:stenlundaron@gmail.com) [[O: byts mot supportadressen när Aron har valt den (TILL-ARON #38)]].
+Personuppgiftsansvarig för EarMind är [[O: personuppgiftsansvarig – namnet på den person som äger utvecklarkontot fylls i vid publiceringen (D306, TILL-ARON #40). Namnet skrivs aldrig i repot.]] Frågor om dina uppgifter skickar du via kontaktformuläret på [earmind.vercel.app/support](https://earmind.vercel.app/sv/support), eller i appen under **Inställningar › Feedback och förslag**.
 
 ## Ditt konto
 När du öppnar appen första gången skapas ett anonymt konto hos vår databasleverantör Supabase. Kontot har ett id men inget namn, ingen e-post och inget telefonnummer. Id:t knyter dina prov, texter, ljud och krediter till din telefon.
@@ -71,7 +71,7 @@ Om du skriver upp dig på väntelistan på earmind.vercel.app sparar vi din e-po
 Texter, prov och ljud finns kvar tills du tar bort dem eller ber oss radera ditt konto. Loggar utan text sparas [[O: hur länge]].
 
 ## Dina rättigheter
-Du kan be om att få se, rätta eller radera dina uppgifter, och du kan klaga hos Integritetsskyddsmyndigheten (IMY). Du raderar kontot och allt som hör till det, på telefonen och hos oss, i appen: **Inställningar › Konto › Radera konto**. Det går inte att ångra. Veckokortet avslutas inte av det; säg upp det i Inställningar › ditt namn › Prenumerationer. Du kan också mejla oss.
+Du kan be om att få se, rätta eller radera dina uppgifter, och du kan klaga hos Integritetsskyddsmyndigheten (IMY). Du raderar kontot och allt som hör till det, på telefonen och hos oss, i appen: **Inställningar › Konto › Radera konto**. Det går inte att ångra. Veckokortet avslutas inte av det; säg upp det i Inställningar › ditt namn › Prenumerationer. Vill du se eller rätta något, skriv till oss via kontaktformuläret på [earmind.vercel.app/support](https://earmind.vercel.app/sv/support), eller i appen under **Inställningar › Feedback och förslag**.
 
 ## Barn
 EarMind är gjord för elever från 13 år [[O: åldersgränsen i App Store är inte bestämd]].
@@ -97,5 +97,5 @@ Last updated 1 December 2026.
 - **No ads, no tracking, no selling of data.**
 - **Providers:** Supabase (Stockholm, Frankfurt), Anthropic (USA), ElevenLabs, Apple, Vercel.
 - **Delete your account** and everything on our server in the app: Settings › Account › Delete account. It cannot be undone, and it does not cancel the weekly pass.
-- **Your rights:** ask to see, correct or delete your data at [stenlundaron@gmail.com](mailto:stenlundaron@gmail.com). You can complain to the Swedish Authority for Privacy Protection (IMY).
-- **Controller:** Rothman Solutions AB [[O: company number and address]].
+- **Your rights:** ask to see, correct or delete your data through the contact form at [earmind.vercel.app/support](https://earmind.vercel.app/support), or in the app under **Settings › Feedback and suggestions**. You can complain to the Swedish Authority for Privacy Protection (IMY).
+- **Controller:** [[O: controller – the name of the person who owns the developer account is filled in at publishing (D306, TILL-ARON #40); never written in the repo]].
