@@ -101,19 +101,31 @@ final class SayFlowTests: XCTestCase {
     /// there stopped the whole test).
     private var fieldText: String? { field.exists ? field.value as? String : nil }
 
+    /// Run 47549492015: the keys stayed up (and covered Hur länge?, Tempo and Nytt prov) although hideKeyboard saw
+    /// none. The field's own "Klar" above the keys puts them down; then the old way.
+    private func keysDown() {
+        let done = app.buttons.matching(NSPredicate(format: "label ==[c] 'Klar'")).firstMatch
+        if done.exists, done.isHittable { done.tap(); testTaps += 1; log.append("TEST TAP Klar (the keyboard down)"); pause(1) }
+        hideKeyboard()
+    }
+
     /// A173: Senaste stands under the three choices, not under the open write card; the card closes with its ×.
     private func closeWrite() {
-        hideKeyboard()
+        keysDown()
         let close = app.descendants(matching: .any).matching(identifier: "say.choice.close").firstMatch
         if close.exists, close.isHittable { close.tap(); testTaps += 1; log.append("TEST TAP the write card's × (say.choice.close)"); pause(1) }
     }
 
     /// A173 (Ke99 §7): the voice, "Hur ska det låta?", + and the tempo are under "Mer" (`say.more`).
     private func openMore() {
-        hideKeyboard()
+        keysDown()
         let more = app.descendants(matching: .any).matching(identifier: "say.more").firstMatch
         guard more.waitForExistence(timeout: 5) else { log.append("no say.more"); return }
         if app.textFields.matching(NSPredicate(format: "label ==[c] 'Hur ska det låta?'")).firstMatch.exists { return }
+        // Run 47555779167: with Mer open its button says "Mindre", and a tap closed it again.
+        if more.label.caseInsensitiveCompare("Mindre") == .orderedSame || find(["Lägg till material", "Tempo*"]) != nil {
+            log.append("Mer is open already (\(more.label))"); return
+        }
         if !more.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
         more.tap(); testTaps += 1; log.append("TEST TAP Mer (say.more)")
         pause(1)
@@ -279,9 +291,7 @@ final class SayFlowTests: XCTestCase {
     private func chooseHowLong(_ answer: String) -> Bool {
         // Run 47549492015: three taps on "I en kvart" while the keys were still up landed on the keyboard. The
         // field's own "Klar" (above the keys) puts it down; tap that first.
-        let done = app.buttons.matching(NSPredicate(format: "label ==[c] 'Klar'")).firstMatch
-        if done.exists, done.isHittable { done.tap(); testTaps += 1; log.append("TEST TAP Klar (the keyboard down)"); pause(1) }
-        hideKeyboard()
+        keysDown()
         for n in 1...3 {
             let button = app.buttons.matching(NSPredicate(format: "label ==[c] %@", answer)).firstMatch
             guard button.waitForExistence(timeout: 3) else { log.append("T36 no '\(answer)' button (try \(n))"); continue }
@@ -518,6 +528,12 @@ final class SayFlowTests: XCTestCase {
         pause(1)
         guard tap(["Lägg i fältet", "Put in the field*"], "long press → Lägg i fältet (A168)") else { return false }
         pause(1.5)
+        // Run 47555779167: the text was back ("Skriv eller klistra in, Klorofyllet i bladen få…") but the write card
+        // was closed, so the field could not be read. Open it and read.
+        let choice = app.descendants(matching: .any).matching(identifier: "say.choice.write").firstMatch
+        let choiceLabel = choice.exists ? choice.label : "-"
+        log.append("A168 the write choice after Lägg i fältet: \(choiceLabel)")
+        openWrite()
         let value = fieldText ?? ""
         log.append("A168 field after Lägg i fältet: \(value.prefix(60))")
         if !value.contains("Klorofyllet i bladen fångar ljuset") { ok = miss("Lägg i fältet did not put the text back in the field") }
@@ -657,7 +673,7 @@ final class SayFlowTests: XCTestCase {
         if !styleValue.contains("Lugnt") { ok = miss("the suggestion did not write 'Lugnt' in the style row") }
         if costAfter == nil { note("no cost by Spela with a style") }
         // Skriv i takt, first in the tempo menu.
-        if app.keyboards.count > 0 { app.swipeDown(velocity: .slow); pause(1) }
+        keysDown() // run 47555779167: the style row's keys covered Tempo
         guard tap(["Tempo*"], "Tempo") else { return false }
         pause(1)
         let paceFirst = find(["Skriv i takt"]) != nil
@@ -1440,6 +1456,7 @@ final class SayFlowTests: XCTestCase {
 
     private func newDrillLinkRow() -> Bool {
         goToStart()
+        closeWrite() // run 47555779167: the open write card and its keys pushed Nytt prov out of reach
         guard tap(["Nytt prov"], "Nytt prov") else { return false }
         let row = wait(["Klistra in länk"], 8) != nil
         screen("nytt-prov-lank", "Nytt prov with Klistra in länk (A116)")
