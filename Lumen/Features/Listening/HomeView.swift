@@ -618,7 +618,7 @@ struct HomeView: View {
             if AppLanguage.current == .sv {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Eller säg").font(LumenFont.text(13)).foregroundStyle(LumenColor.muted)
-                    Text("”Lumen, jag har prov i engelska på onsdag”").font(LumenFont.text(16, .semibold))
+                    Text("”EarMind, jag har prov i engelska på onsdag”").font(LumenFont.text(16, .semibold))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(14)
@@ -708,11 +708,11 @@ struct LumenCanDoAll: View {
     /// for the recipe, Provläge's quiz. ”Lumen, kör spellistan Plugg” goes back first when Spotify playlists work
     /// (K36), and ”ring” when calls do.
     nonisolated static let examples = [
-        "”Lumen, kolla min kalender, vad har jag i dag?”",
-        "”Lumen, vad är mitt favoritrecept för pannkakor?”",
-        "”Lumen, förhör mig på fotosyntes”",
-        "”Lumen, sätt en timer på 10 minuter”",
-        "”Lumen, påminn mig om träningen kl. 18”",
+        "”EarMind, kolla min kalender, vad har jag i dag?”",
+        "”EarMind, vad är mitt favoritrecept för pannkakor?”",
+        "”EarMind, förhör mig på fotosyntes”",
+        "”EarMind, sätt en timer på 10 minuter”",
+        "”EarMind, påminn mig om träningen kl. 18”",
     ]
     nonisolated static let shown = 3
 
@@ -763,7 +763,7 @@ struct LumenCanDoAll: View {
                 Text("EarMind kan allt")
                     .font(LumenFont.text(20, .bold, relativeTo: .title3))
                     .accessibilityAddTraits(.isHeader)
-                Text("Säg ”Lumen” och vad du vill.")
+                Text("Säg ”EarMind” och vad du vill.")
                     .font(LumenFont.text(15))
                     .foregroundStyle(LumenColor.muted)
             }
@@ -781,7 +781,7 @@ struct LumenCanDoAll: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(String(localized: "EarMind kan allt. Säg Lumen och vad du vill, till exempel: ")
+        .accessibilityLabel(String(localized: "EarMind kan allt. Säg EarMind och vad du vill, till exempel: ")
             + Self.window(at: 0).map { $0.trimmingCharacters(in: CharacterSet(charactersIn: "”")) }.joined(separator: ", "))
     }
 

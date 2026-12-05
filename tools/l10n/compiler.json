@@ -671,7 +671,7 @@
 {
 "comment": "",
 "file": "CapabilitiesView",
-"key": "Säg ”Lumen” och sedan vad du vill. Det som behöver ställas in står på raden."
+"key": "Säg ”EarMind” och sedan vad du vill. Det som behöver ställas in står på raden."
 },
 {
 "comment": "",
@@ -696,7 +696,7 @@
 {
 "comment": "",
 "file": "CapabilitiesView",
-"key": "Säg ”Lumen” och vad du vill, när du vill."
+"key": "Säg ”EarMind” och vad du vill, när du vill."
 },
 {
 "comment": "",
@@ -936,12 +936,12 @@
 {
 "comment": "",
 "file": "CommandRegistry",
-"key": "Pausa Lumen och spela musik"
+"key": "Pausa EarMind och spela musik"
 },
 {
 "comment": "",
 "file": "CommandRegistry",
-"key": "Tillbaka till Lumen"
+"key": "Tillbaka till EarMind"
 },
 {
 "comment": "",
@@ -1191,7 +1191,7 @@
 {
 "comment": "",
 "file": "CommandRegistry",
-"key": "Låter som början på en fråga. Säg \"Lumen\" före om den krockar."
+"key": "Låter som början på en fråga. Säg \"EarMind\" före om den krockar."
 },
 {
 "comment": "",
@@ -1346,7 +1346,7 @@
 {
 "comment": "",
 "file": "ConsentView",
-"key": "I Standardläge svarar EarMind också på frågor som någon annan ställer, till exempel läraren. Då skrivs deras ord ut och skickas på samma sätt. Berätta för dem runt dig att du använder Lumen, och använd den inte där inspelning inte är tillåten, till exempel på prov."
+"key": "I Standardläge svarar EarMind också på frågor som någon annan ställer, till exempel läraren. Då skrivs deras ord ut och skickas på samma sätt. Berätta för dem runt dig att du använder EarMind, och använd den inte där inspelning inte är tillåten, till exempel på prov."
 },
 {
 "comment": "",
@@ -3246,7 +3246,7 @@
 {
 "comment": "",
 "file": "ExamSetupView",
-"key": "Provsessionen är som på riktigt: EarMind svarar bara på ”Lumen, …”: uppgift sju, ledtråd, rätta jag fick …, nästa, starta provtid nittio minuter, hur gick det, avsluta provet."
+"key": "Provsessionen är som på riktigt: EarMind svarar bara på ”EarMind, …”: uppgift sju, ledtråd, rätta jag fick …, nästa, starta provtid nittio minuter, hur gick det, avsluta provet."
 },
 {
 "comment": "",
@@ -4166,7 +4166,7 @@
 {
 "comment": "",
 "file": "HomeView",
-"key": "”Lumen, jag har prov i engelska på onsdag”"
+"key": "”EarMind, jag har prov i engelska på onsdag”"
 },
 {
 "comment": "",
@@ -4196,7 +4196,7 @@
 {
 "comment": "",
 "file": "HomeView",
-"key": "EarMind kan allt. Säg Lumen och vad du vill, till exempel: "
+"key": "EarMind kan allt. Säg EarMind och vad du vill, till exempel: "
 },
 {
 "comment": "",
@@ -4211,7 +4211,7 @@
 {
 "comment": "",
 "file": "HomeView",
-"key": "Säg ”Lumen” och vad du vill."
+"key": "Säg ”EarMind” och vad du vill."
 },
 {
 "comment": "",
@@ -4516,7 +4516,7 @@
 {
 "comment": "",
 "file": "ListeningScreen",
-"key": "Tryck Lyssna igen eller säg ”Lumen, fortsätt”"
+"key": "Tryck Lyssna igen eller säg ”EarMind, fortsätt”"
 },
 {
 "comment": "",
@@ -4586,7 +4586,7 @@
 {
 "comment": "",
 "file": "ListeningScreen",
-"key": "Eller säg ”Lumen, förhör mig”."
+"key": "Eller säg ”EarMind, förhör mig”."
 },
 {
 "comment": "",
@@ -4666,7 +4666,7 @@
 {
 "comment": "",
 "file": "ListeningScreen",
-"key": "EarMind lyssnar vidare när du byter. Du kan också säga ”Lumen, byt till socialt”."
+"key": "EarMind lyssnar vidare när du byter. Du kan också säga ”EarMind, byt till socialt”."
 },
 {
 "comment": "",
@@ -5011,7 +5011,7 @@
 {
 "comment": "",
 "file": "MemoryView",
-"key": "Säg ”Lumen, kom ihåg …”, ”Lumen, glöm …” eller ”Lumen, regel: …”. Efter varje tur sparar EarMind också viktiga saker du säger om dig själv, med datum. Känsliga uppgifter (hälsa, tro, politik och liknande) sparas aldrig av sig själva. Allt ligger på den här iPhonen, skickas med dina frågor och går ut efter 2 år."
+"key": "Säg ”EarMind, kom ihåg …”, ”EarMind, glöm …” eller ”EarMind, regel: …”. Efter varje tur sparar EarMind också viktiga saker du säger om dig själv, med datum. Känsliga uppgifter (hälsa, tro, politik och liknande) sparas aldrig av sig själva. Allt ligger på den här iPhonen, skickas med dina frågor och går ut efter 2 år."
 },
 {
 "comment": "",
@@ -5046,7 +5046,7 @@
 {
 "comment": "",
 "file": "MemoryView",
-"key": "Inga regler. Säg till exempel ”Lumen, regel: svara alltid kort”."
+"key": "Inga regler. Säg till exempel ”EarMind, regel: svara alltid kort”."
 },
 {
 "comment": "",
@@ -9876,7 +9876,7 @@
 {
 "comment": "",
 "file": "SettingsRows",
-"key": "Det du kan säga efter ”Lumen”."
+"key": "Det du kan säga efter ”EarMind”."
 },
 {
 "comment": "",
@@ -10226,7 +10226,7 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Kräver Spotify Premium. Då kan du säga ”Lumen, spela spellistan Plugg”, ”pausa” eller ”nästa”. Spotify måste ha varit öppet på telefonen."
+"key": "Kräver Spotify Premium. Då kan du säga ”EarMind, spela spellistan Plugg”, ”pausa” eller ”nästa”. Spotify måste ha varit öppet på telefonen."
 },
 {
 "comment": "",
@@ -10291,12 +10291,12 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”Lumen, korta förklaringar” eller ”Lumen, provet är på fredag”."
+"key": "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”."
 },
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”Lumen, korta förklaringar” eller ”Lumen, provet är på fredag”."
+"key": "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”."
 },
 {
 "comment": "",
@@ -11171,7 +11171,7 @@
 {
 "comment": "",
 "file": "VoiceCommandsView",
-"key": "Börja med ”Lumen”, till exempel ”Lumen, förhör mig”. Du kan lägga till egna fraser."
+"key": "Börja med ”EarMind”, till exempel ”EarMind, förhör mig”. Du kan lägga till egna fraser."
 },
 {
 "comment": "",
@@ -11186,7 +11186,7 @@
 {
 "comment": "",
 "file": "VoiceCommandsView",
-"key": "Säg frasen som hela meningen. Med ”Lumen” först fungerar alla, utan ”Lumen” bara musik och ”det där var fel”."
+"key": "Säg frasen som hela meningen. Med ”EarMind” först fungerar alla, utan ”EarMind” bara musik och ”det där var fel”."
 },
 {
 "comment": "",
@@ -11211,7 +11211,7 @@
 {
 "comment": "",
 "file": "VoiceCommandsView",
-"key": "Korta ord utan ”Lumen” i Provläge och Standardläge"
+"key": "Korta ord utan ”EarMind” i Provläge och Standardläge"
 },
 {
 "comment": "",
@@ -11366,7 +11366,7 @@
 {
 "comment": "",
 "file": "VoiceProfileSection",
-"key": "Hej Lumen. Det här är min röst. Jag läser den här texten i lugn takt så att du kan känna igen mig. Solen gick upp över sjön, och fåglarna började sjunga i träden. Nu vet du hur jag låter."
+"key": "Hej EarMind. Det här är min röst. Jag läser den här texten i lugn takt så att du kan känna igen mig. Solen gick upp över sjön, och fåglarna började sjunga i träden. Nu vet du hur jag låter."
 },
 {
 "comment": "",

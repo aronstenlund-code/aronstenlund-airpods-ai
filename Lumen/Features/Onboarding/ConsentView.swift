@@ -60,7 +60,7 @@ struct ConsentView: View {
                           text: "Dina frågor och EarMinds svar skickas till oss så att vi kan göra EarMind bättre. Ljudet blir text och sparas inte av EarMind. Sömnläget sparar klippen bara på din telefon. Texten raderas när vi har läst den.")
                     point(symbol: "person.2",
                           title: "Andras ord kan också komma med",
-                          text: "I Standardläge svarar EarMind också på frågor som någon annan ställer, till exempel läraren. Då skrivs deras ord ut och skickas på samma sätt. Berätta för dem runt dig att du använder Lumen, och använd den inte där inspelning inte är tillåten, till exempel på prov.")
+                          text: "I Standardläge svarar EarMind också på frågor som någon annan ställer, till exempel läraren. Då skrivs deras ord ut och skickas på samma sätt. Berätta för dem runt dig att du använder EarMind, och använd den inte där inspelning inte är tillåten, till exempel på prov.")
                     point(symbol: "clock.arrow.circlepath",
                           title: "Historik på telefonen",
                           text: "Dina frågor och svar sparas också i Historik på den här telefonen i högst två år. Du kan radera dem i Inställningar när du vill.")

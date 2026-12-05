@@ -31,7 +31,7 @@ enum CommandTips {
 
     /// A18: one command at a time on the listening screen, the one this mode is for.
     static func firstLine(for mode: ConversationMode, table: CommandTable) -> String {
-        let first = essentials(for: mode).first.map { spoken($0, table: table) } ?? "Lumen, …"
+        let first = essentials(for: mode).first.map { spoken($0, table: table) } ?? WakeWord.shown + ", …"
         return String(localized: "Säg ”") + first + "”"
     }
 
@@ -46,23 +46,26 @@ enum CommandTips {
         }
     }
 
-    /// How the screen and the tip say a command: "Lumen, kortare", "Lumen, byt till provläge".
-    static func spoken(_ action: CommandAction, table: CommandTable) -> String {
-        if action == .switchMode { return "Lumen, byt till provläge" }
+    /// How the screen and the tip say a command: "EarMind, kortare", "EarMind, byt till provläge" (D308: the name
+    /// that is shown, `WakeWord.shown`).
+    /// `name`: the name before the command. What is shown says EarMind; what the app's voice says keeps the name it
+    /// has always said (`WakeWord.name`), since the spoken wake word is not changed.
+    static func spoken(_ action: CommandAction, table: CommandTable, name: String = WakeWord.shown) -> String {
+        if action == .switchMode { return name + ", byt till provläge" }
         let phrase = table.phrases(for: action).first ?? action.defaultPhrases.first ?? action.rawValue
-        return "Lumen, " + phrase
+        return name + ", " + phrase
     }
 
-    /// "Säg ”Lumen, förhör mig”, ”Lumen, kortare” eller ”Lumen, pausa”."
+    /// "Säg ”EarMind, förhör mig”, ”EarMind, kortare” eller ”EarMind, pausa”."
     static func line(for mode: ConversationMode, table: CommandTable) -> String {
         let quoted = top(for: mode).map { "”" + spoken($0, table: table) + "”" }
-        guard quoted.count > 1 else { return String(localized: "Säg ") + (quoted.first ?? "”Lumen, …”") + "." }
+        guard quoted.count > 1 else { return String(localized: "Säg ") + (quoted.first ?? "”" + WakeWord.shown + ", …”") + "." }
         return String(localized: "Säg ") + quoted.dropLast().joined(separator: ", ") + String(localized: " eller ") + quoted.last! + "."
     }
 
     /// The one-line tip, said in a pause and shown on the screen.
-    static func tip(_ action: CommandAction, table: CommandTable) -> String {
-        "Tips: säg ”" + spoken(action, table: table) + "”" + (reason(action).map { " " + $0 } ?? "") + "."
+    static func tip(_ action: CommandAction, table: CommandTable, name: String = WakeWord.shown) -> String {
+        "Tips: säg ”" + spoken(action, table: table, name: name) + "”" + (reason(action).map { " " + $0 } ?? "") + "."
     }
 
     private static func reason(_ action: CommandAction) -> String? {

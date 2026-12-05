@@ -4122,19 +4122,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Börja med ”Lumen”, till exempel ”Lumen, förhör mig”. Du kan lägga till egna fraser.": {
+    "Börja med ”EarMind”, till exempel ”EarMind, förhör mig”. Du kan lägga till egna fraser.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Start with “Lumen” (EarMind's wake word), for example “Lumen, quiz me”. You can add your own phrases."
+            "value": "Start with “EarMind”, for example “EarMind, quiz me”. You can add your own phrases."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Börja med ”Lumen”, till exempel ”Lumen, förhör mig”. Du kan lägga till egna fraser."
+            "value": "Börja med ”EarMind”, till exempel ”EarMind, förhör mig”. Du kan lägga till egna fraser."
           }
         }
       },
@@ -5208,19 +5208,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Det du kan säga efter ”Lumen”.": {
+    "Det du kan säga efter ”EarMind”.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "What you can say after “Lumen”."
+            "value": "What you can say after “EarMind”."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Det du kan säga efter ”Lumen”."
+            "value": "Det du kan säga efter ”EarMind”."
           }
         }
       },
@@ -6083,7 +6083,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”Lumen, korta förklaringar” eller ”Lumen, provet är på fredag”.": {
+    "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -6095,7 +6095,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”Lumen, korta förklaringar” eller ”Lumen, provet är på fredag”."
+            "value": "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”."
           }
         }
       },
@@ -7430,19 +7430,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "EarMind kan allt. Säg Lumen och vad du vill, till exempel: ": {
+    "EarMind kan allt. Säg EarMind och vad du vill, till exempel: ": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ask EarMind anything. Say “Lumen” and what you want, for example: "
+            "value": "Ask EarMind anything. Say “EarMind” and what you want, for example: "
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "EarMind kan allt. Säg Lumen och vad du vill, till exempel: "
+            "value": "EarMind kan allt. Säg EarMind och vad du vill, till exempel: "
           }
         }
       },
@@ -7700,19 +7700,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "EarMind lyssnar vidare när du byter. Du kan också säga ”Lumen, byt till socialt”.": {
+    "EarMind lyssnar vidare när du byter. Du kan också säga ”EarMind, byt till socialt”.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "EarMind keeps listening when you switch. You can also say “Lumen, switch to social”."
+            "value": "EarMind keeps listening when you switch. You can also say “EarMind, switch to social”."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "EarMind lyssnar vidare när du byter. Du kan också säga ”Lumen, byt till socialt”."
+            "value": "EarMind lyssnar vidare när du byter. Du kan också säga ”EarMind, byt till socialt”."
           }
         }
       },
@@ -8208,19 +8208,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Eller säg ”Lumen, förhör mig”.": {
+    "Eller säg ”EarMind, förhör mig”.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Or say “Lumen, quiz me”."
+            "value": "Or say “EarMind, quiz me”."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eller säg ”Lumen, förhör mig”."
+            "value": "Eller säg ”EarMind, förhör mig”."
           }
         }
       },
@@ -11341,19 +11341,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Hej Lumen. Det här är min röst. Jag läser den här texten i lugn takt så att du kan känna igen mig. Solen gick upp över sjön, och fåglarna började sjunga i träden. Nu vet du hur jag låter.": {
+    "Hej EarMind. Det här är min röst. Jag läser den här texten i lugn takt så att du kan känna igen mig. Solen gick upp över sjön, och fåglarna började sjunga i träden. Nu vet du hur jag låter.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Hi Lumen. This is my voice. I'm reading this text at a calm pace so that you can recognise me. The sun rose over the lake, and the birds began to sing in the trees. Now you know what I sound like."
+            "value": "Hi EarMind. This is my voice. I'm reading this text at a calm pace so that you can recognise me. The sun rose over the lake, and the birds began to sing in the trees. Now you know what I sound like."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hej Lumen. Det här är min röst. Jag läser den här texten i lugn takt så att du kan känna igen mig. Solen gick upp över sjön, och fåglarna började sjunga i träden. Nu vet du hur jag låter."
+            "value": "Hej EarMind. Det här är min röst. Jag läser den här texten i lugn takt så att du kan känna igen mig. Solen gick upp över sjön, och fåglarna började sjunga i träden. Nu vet du hur jag låter."
           }
         }
       },
@@ -12076,7 +12076,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "I Standardläge svarar EarMind också på frågor som någon annan ställer, till exempel läraren. Då skrivs deras ord ut och skickas på samma sätt. Berätta för dem runt dig att du använder Lumen, och använd den inte där inspelning inte är tillåten, till exempel på prov.": {
+    "I Standardläge svarar EarMind också på frågor som någon annan ställer, till exempel läraren. Då skrivs deras ord ut och skickas på samma sätt. Berätta för dem runt dig att du använder EarMind, och använd den inte där inspelning inte är tillåten, till exempel på prov.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -12088,7 +12088,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "I Standardläge svarar EarMind också på frågor som någon annan ställer, till exempel läraren. Då skrivs deras ord ut och skickas på samma sätt. Berätta för dem runt dig att du använder Lumen, och använd den inte där inspelning inte är tillåten, till exempel på prov."
+            "value": "I Standardläge svarar EarMind också på frågor som någon annan ställer, till exempel läraren. Då skrivs deras ord ut och skickas på samma sätt. Berätta för dem runt dig att du använder EarMind, och använd den inte där inspelning inte är tillåten, till exempel på prov."
           }
         }
       },
@@ -12302,17 +12302,6 @@
         }
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "I understand — start using Lumen": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jag förstår – börja använda Lumen"
-          }
-        }
-      }
     },
     "IO buffer": {
       "extractionState": "manual",
@@ -12559,19 +12548,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Inga regler. Säg till exempel ”Lumen, regel: svara alltid kort”.": {
+    "Inga regler. Säg till exempel ”EarMind, regel: svara alltid kort”.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "No rules yet. Say for example “Lumen, rule: always answer briefly”."
+            "value": "No rules yet. Say for example “EarMind, rule: always answer briefly”."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inga regler. Säg till exempel ”Lumen, regel: svara alltid kort”."
+            "value": "Inga regler. Säg till exempel ”EarMind, regel: svara alltid kort”."
           }
         }
       },
@@ -13254,17 +13243,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Instruction (what Lumen should do)": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instruktion (vad Lumen ska göra)"
-          }
-        }
-      }
-    },
     "Instruktion (det EarMind ska göra)": {
       "extractionState": "manual",
       "localizations": {
@@ -13809,7 +13787,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”Lumen, korta förklaringar” eller ”Lumen, provet är på fredag”.": {
+    "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -13821,7 +13799,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”Lumen, korta förklaringar” eller ”Lumen, provet är på fredag”."
+            "value": "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”."
           }
         }
       },
@@ -14857,19 +14835,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Korta ord utan ”Lumen” i Provläge och Standardläge": {
+    "Korta ord utan ”EarMind” i Provläge och Standardläge": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Short words without “Lumen” in Quiz mode and Standard mode"
+            "value": "Short words without “EarMind” in Quiz mode and Standard mode"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Korta ord utan ”Lumen” i Provläge och Standardläge"
+            "value": "Korta ord utan ”EarMind” i Provläge och Standardläge"
           }
         }
       },
@@ -15199,7 +15177,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Kräver Spotify Premium. Då kan du säga ”Lumen, spela spellistan Plugg”, ”pausa” eller ”nästa”. Spotify måste ha varit öppet på telefonen.": {
+    "Kräver Spotify Premium. Då kan du säga ”EarMind, spela spellistan Plugg”, ”pausa” eller ”nästa”. Spotify måste ha varit öppet på telefonen.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -15211,7 +15189,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kräver Spotify Premium. Då kan du säga ”Lumen, spela spellistan Plugg”, ”pausa” eller ”nästa”. Spotify måste ha varit öppet på telefonen."
+            "value": "Kräver Spotify Premium. Då kan du säga ”EarMind, spela spellistan Plugg”, ”pausa” eller ”nästa”. Spotify måste ha varit öppet på telefonen."
           }
         }
       },
@@ -16175,17 +16153,6 @@
         }
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Lumen is a listening companion for lectures, meetings and studying. This is exactly what it does with sound and text.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lumen är en lyssnarkompis för föreläsningar, möten och studier. Så här gör appen med ljud och text."
-          }
-        }
-      }
     },
     "Lyssna": {
       "extractionState": "manual",
@@ -17357,19 +17324,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Låter som början på en fråga. Säg \"Lumen\" före om den krockar.": {
+    "Låter som början på en fråga. Säg \"EarMind\" före om den krockar.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sounds like the start of a question. Say \"Lumen\" first if it clashes."
+            "value": "Sounds like the start of a question. Say \"EarMind\" first if it clashes."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Låter som början på en fråga. Säg \"Lumen\" före om den krockar."
+            "value": "Låter som början på en fråga. Säg \"EarMind\" före om den krockar."
           }
         }
       },
@@ -19284,7 +19251,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Pausa Lumen och spela musik": {
+    "Pausa EarMind och spela musik": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -19296,7 +19263,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pausa Lumen och spela musik"
+            "value": "Pausa EarMind och spela musik"
           }
         }
       },
@@ -20396,19 +20363,19 @@
       },
       "comment": "A157: English after Kelly's answers (Ke86, docs/design/engelska.md §7)."
     },
-    "Provsessionen är som på riktigt: EarMind svarar bara på ”Lumen, …”: uppgift sju, ledtråd, rätta jag fick …, nästa, starta provtid nittio minuter, hur gick det, avsluta provet.": {
+    "Provsessionen är som på riktigt: EarMind svarar bara på ”EarMind, …”: uppgift sju, ledtråd, rätta jag fick …, nästa, starta provtid nittio minuter, hur gick det, avsluta provet.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "The exam session is like the real thing: EarMind only answers what starts with “Lumen”."
+            "value": "The exam session is like the real thing: EarMind only answers what starts with “EarMind”."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Provsessionen är som på riktigt: EarMind svarar bara på ”Lumen, …”: uppgift sju, ledtråd, rätta jag fick …, nästa, starta provtid nittio minuter, hur gick det, avsluta provet."
+            "value": "Provsessionen är som på riktigt: EarMind svarar bara på ”EarMind, …”: uppgift sju, ledtråd, rätta jag fick …, nästa, starta provtid nittio minuter, hur gick det, avsluta provet."
           }
         }
       },
@@ -22188,17 +22155,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sparas bara på den här iPhonen och raderas automatiskt efter 2 år. Andra personers tal sparas inte."
-          }
-        }
-      }
-    },
-    "Say the keyword in a question and Lumen follows the instruction for that answer. You can also say: \"spara kommando fission: förklara fission och jämför med fusion\".": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Säg nyckelordet i en fråga så följer Lumen instruktionen i det svaret. Du kan också säga: \"spara kommando fission: förklara fission och jämför med fusion\"."
           }
         }
       }
@@ -26497,19 +26453,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Säg frasen som hela meningen. Med ”Lumen” först fungerar alla, utan ”Lumen” bara musik och ”det där var fel”.": {
+    "Säg frasen som hela meningen. Med ”EarMind” först fungerar alla, utan ”EarMind” bara musik och ”det där var fel”.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Say the phrase as the whole sentence. With “Lumen” first they all work, without “Lumen” only music and “that was wrong”."
+            "value": "Say the phrase as the whole sentence. With “EarMind” first they all work, without “EarMind” only music and “that was wrong”."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Säg frasen som hela meningen. Med ”Lumen” först fungerar alla, utan ”Lumen” bara musik och ”det där var fel”."
+            "value": "Säg frasen som hela meningen. Med ”EarMind” först fungerar alla, utan ”EarMind” bara musik och ”det där var fel”."
           }
         }
       },
@@ -26659,73 +26615,73 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Säg ”Lumen, kom ihåg …”, ”Lumen, glöm …” eller ”Lumen, regel: …”. Efter varje tur sparar EarMind också viktiga saker du säger om dig själv, med datum. Känsliga uppgifter (hälsa, tro, politik och liknande) sparas aldrig av sig själva. Allt ligger på den här iPhonen, skickas med dina frågor och går ut efter 2 år.": {
+    "Säg ”EarMind, kom ihåg …”, ”EarMind, glöm …” eller ”EarMind, regel: …”. Efter varje tur sparar EarMind också viktiga saker du säger om dig själv, med datum. Känsliga uppgifter (hälsa, tro, politik och liknande) sparas aldrig av sig själva. Allt ligger på den här iPhonen, skickas med dina frågor och går ut efter 2 år.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Say “Lumen, remember …”, “Lumen, forget …” or “Lumen, rule: …”. After each turn EarMind also saves important things you say about yourself, with the date. Sensitive details (health, religion, politics and the like) are never saved by themselves. Everything is on this iPhone, is sent with your questions and expires after 2 years."
+            "value": "Say “EarMind, remember …”, “EarMind, forget …” or “EarMind, rule: …”. After each turn EarMind also saves important things you say about yourself, with the date. Sensitive details (health, religion, politics and the like) are never saved by themselves. Everything is on this iPhone, is sent with your questions and expires after 2 years."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Säg ”Lumen, kom ihåg …”, ”Lumen, glöm …” eller ”Lumen, regel: …”. Efter varje tur sparar EarMind också viktiga saker du säger om dig själv, med datum. Känsliga uppgifter (hälsa, tro, politik och liknande) sparas aldrig av sig själva. Allt ligger på den här iPhonen, skickas med dina frågor och går ut efter 2 år."
+            "value": "Säg ”EarMind, kom ihåg …”, ”EarMind, glöm …” eller ”EarMind, regel: …”. Efter varje tur sparar EarMind också viktiga saker du säger om dig själv, med datum. Känsliga uppgifter (hälsa, tro, politik och liknande) sparas aldrig av sig själva. Allt ligger på den här iPhonen, skickas med dina frågor och går ut efter 2 år."
           }
         }
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Säg ”Lumen” och sedan vad du vill. Det som behöver ställas in står på raden.": {
+    "Säg ”EarMind” och sedan vad du vill. Det som behöver ställas in står på raden.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Say “Lumen” and then what you want. What needs setting up is on the row."
+            "value": "Say “EarMind” and then what you want. What needs setting up is on the row."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Säg ”Lumen” och sedan vad du vill. Det som behöver ställas in står på raden."
+            "value": "Säg ”EarMind” och sedan vad du vill. Det som behöver ställas in står på raden."
           }
         }
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Säg ”Lumen” och vad du vill, när du vill.": {
+    "Säg ”EarMind” och vad du vill, när du vill.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Say “Lumen” (EarMind's wake word) and what you want, whenever you want."
+            "value": "Say “EarMind” and what you want, whenever you want."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Säg ”Lumen” och vad du vill, när du vill."
+            "value": "Säg ”EarMind” och vad du vill, när du vill."
           }
         }
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Säg ”Lumen” och vad du vill.": {
+    "Säg ”EarMind” och vad du vill.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Say “Lumen” and what you want."
+            "value": "Say “EarMind” and what you want."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Säg ”Lumen” och vad du vill."
+            "value": "Säg ”EarMind” och vad du vill."
           }
         }
       },
@@ -28406,24 +28362,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Tillbaka till Lumen": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Back to EarMind"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tillbaka till Lumen"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Tillbaka till Start": {
       "extractionState": "manual",
       "localizations": {
@@ -28640,28 +28578,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "To answer a question, the transcribed text (never audio) is sent to Lumen's server, which asks Claude by Anthropic. Without a connection there are no answers.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "För att svara på en fråga skickas den transkriberade texten (aldrig ljud) till Lumens server, som frågar Claude från Anthropic. Utan uppkoppling ges inga svar."
-          }
-        }
-      }
-    },
-    "To answer a question, the transcribed text is sent to Lumen's server, which asks Claude by Anthropic. Without a connection there are no answers.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "För att svara på en fråga skickas den utskrivna texten till Lumens server, som frågar Claude från Anthropic. Utan uppkoppling kommer inga svar."
-          }
-        }
-      }
-    },
     "Ton när du kan säga \"ja\" för mer": {
       "extractionState": "manual",
       "localizations": {
@@ -28875,19 +28791,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Tryck Lyssna igen eller säg ”Lumen, fortsätt”": {
+    "Tryck Lyssna igen eller säg ”EarMind, fortsätt”": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tap Listen again or say “Lumen, continue”"
+            "value": "Tap Listen again or say “EarMind, continue”"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tryck Lyssna igen eller säg ”Lumen, fortsätt”"
+            "value": "Tryck Lyssna igen eller säg ”EarMind, fortsätt”"
           }
         }
       },
@@ -31119,17 +31035,6 @@
         }
       }
     },
-    "While you listen, the audio is streamed to ElevenLabs, which writes it out. ElevenLabs handles it under its own terms. Lumen saves no audio, and the live transcript is forgotten when the session ends. You can keep everything on the iPhone instead under Settings, with weaker recognition.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medan du lyssnar strömmas ljudet till ElevenLabs, som skriver ut det. ElevenLabs hanterar det enligt sina egna villkor. Lumen sparar inget ljud, och den löpande utskriften glöms när sessionen slutar. Under Inställningar kan du i stället låta allt stanna på iPhonen, med sämre igenkänning."
-          }
-        }
-      }
-    },
     "Withdraw consent": {
       "extractionState": "manual",
       "localizations": {
@@ -31159,28 +31064,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Du"
-          }
-        }
-      }
-    },
-    "You are responsible for informing anyone whose speech is transcribed. Do not use Lumen where recording is not allowed, for example during exams.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du ansvarar för att informera alla vars tal transkriberas. Använd inte Lumen där inspelning inte är tillåten, till exempel under prov."
-          }
-        }
-      }
-    },
-    "You can also say \"kom ihåg …\". Lumen never saves anything you did not ask it to remember. Saved on this iPhone and sent with your questions. Memories expire 2 years after you last confirmed them.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du kan också säga ”kom ihåg …”. Lumen sparar aldrig något du inte bett om. Sparas på den här iPhonen och skickas med dina frågor. Minnen försvinner 2 år efter att du senast bekräftade dem."
           }
         }
       }
@@ -31225,17 +31108,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nu kan din musik spelas. Svar visas men läses inte upp förrän du fortsätter."
-          }
-        }
-      }
-    },
-    "Your own questions and Lumen's answers are saved word for word with a short summary, and memories only when you ask for it. Other people's speech is not saved. Delete it in Settings at any time; it is deleted automatically after 2 years.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dina egna frågor och Lumens svar sparas ordagrant med en kort sammanfattning, och minnen bara när du ber om det. Andra personers tal sparas inte. Radera när du vill i Inställningar; det raderas automatiskt efter 2 år."
           }
         }
       }
@@ -33278,19 +33150,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "”Lumen, jag har prov i engelska på onsdag”": {
+    "”EarMind, jag har prov i engelska på onsdag”": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "”Lumen, jag har prov i engelska på onsdag”"
+            "value": "”EarMind, jag har prov i engelska på onsdag”"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "”Lumen, jag har prov i engelska på onsdag”"
+            "value": "”EarMind, jag har prov i engelska på onsdag”"
           }
         }
       },

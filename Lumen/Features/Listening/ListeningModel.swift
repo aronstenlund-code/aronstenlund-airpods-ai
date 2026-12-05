@@ -1509,7 +1509,8 @@ final class ListeningModel: TranscriptSink, AnswerSink {
             self.tips.tipped(action)
             self.tipNotice = text
             self.controller.log("Tip: \(action.rawValue)")
-            self.say(text)
+            // D308 point 2: the screen says EarMind; the voice says the name it has always said (not changed).
+            self.say(CommandTips.tip(action, table: CommandBook.shared.table, name: WakeWord.name))
         }
     }
 
@@ -1763,11 +1764,11 @@ final class ListeningModel: TranscriptSink, AnswerSink {
             return
         }
         if SilentQuiz.isStartCommand(text), study.isActive, mode == .prov {
-            startSilentQuiz() // A20.2: "Lumen, tyst förhör" closing a turn before its final arrived
+            startSilentQuiz() // A20.2: "EarMind, tyst förhör" closing a turn before its final arrived
             return
         }
         if PracticeRun.isStartCommand(text), examMaterials?.isReady == true {
-            Task { await startPracticeExam() } // A16: "Lumen, kör övningsprovet"
+            Task { await startPracticeExam() } // A16: "EarMind, kör övningsprovet"
             return
         }
         if ProfileStatement.isAboutSchool(text) {
@@ -2649,8 +2650,8 @@ final class ListeningModel: TranscriptSink, AnswerSink {
               studyCards.current().contains(where: { $0.createdAt >= start }) else { return }
         fetchStudyCards(since: start)
         studyNotice = language == .swedish
-            ? "Minitest: fem frågor om det du nyss frågade. Tryck på Minitest eller säg ”Lumen, minitest”."
-            : "Mini test: five questions on what you just asked. Tap Mini test or say \"Lumen, mini test\"."
+            ? "Minitest: fem frågor om det du nyss frågade. Tryck på Minitest eller säg ”EarMind, minitest”."
+            : "Mini test: five questions on what you just asked. Tap Mini test or say \"EarMind, mini test\"."
     }
 
     /// Kevin's `/study-cards`: the session's questions and answers → better cards and a five-question test.

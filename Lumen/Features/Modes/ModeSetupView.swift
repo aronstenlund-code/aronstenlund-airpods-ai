@@ -172,7 +172,7 @@ struct LiveStartView: View {
                         .textFieldStyle(LumenFieldStyle())
                         .accessibilityLabel("Profil eller bio")
                 }
-                Text("Ett förslag visas på låsskärmen och läses upp i en paus. Säg ”nästa” för ett nytt, ”\(WakeWord.name), mer skämt” för att styra tonen och ”\(WakeWord.name), ge mig tre” för fler.")
+                Text("Ett förslag visas på låsskärmen och läses upp i en paus. Säg ”nästa” för ett nytt, ”\(WakeWord.shown), mer skämt” för att styra tonen och ”\(WakeWord.shown), ge mig tre” för fler.")
                     .font(LumenFont.text(15))
                     .foregroundStyle(LumenColor.muted)
             }

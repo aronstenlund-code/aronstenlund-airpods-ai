@@ -373,9 +373,6 @@
   "är": "language data: what is listened for (Swedish commands and words), not a text on the screen"
  },
  "Lumen/Core/Commands/CommandTips.swift": {
-  "Lumen, ": "language data: what is listened for (Swedish commands and words), not a text on the screen",
-  "Lumen, byt till provläge": "language data: what is listened for (Swedish commands and words), not a text on the screen",
-  "Lumen, …": "language data: what is listened for (Swedish commands and words), not a text on the screen",
   "Tips: säg ”": "spoken: follows the language listened for, not the texts' language",
   "för ett exempel": "spoken: follows the language listened for, not the texts' language",
   "för fem snabba frågor": "spoken: follows the language listened for, not the texts' language",
@@ -389,7 +386,9 @@
   "om svaren är för långa": "spoken: follows the language listened for, not the texts' language",
   "så hamnar svaret i Anteckningar": "spoken: follows the language listened for, not the texts' language",
   "så hör du när nästa prov är": "spoken: follows the language listened for, not the texts' language",
-  "”Lumen, …”": "language data: what is listened for (Swedish commands and words), not a text on the screen"
+  ", byt till provläge": "the rest of a spoken example after the shown name (WakeWord.shown)",
+  ", …": "the rest of a spoken example after the shown name (WakeWord.shown)",
+  ", …”": "the rest of a spoken example after the shown name (WakeWord.shown)"
  },
  "Lumen/Core/Commands/MoreOffer.swift": {
   "berätta mer": "language data: what is listened for (Swedish commands and words), not a text on the screen",
@@ -517,7 +516,8 @@
   "är": "language data: what is listened for (Swedish commands and words), not a text on the screen",
   "öh": "language data: what is listened for (Swedish commands and words), not a text on the screen",
   "öhm": "language data: what is listened for (Swedish commands and words), not a text on the screen",
-  "översätt": "language data: what is listened for (Swedish commands and words), not a text on the screen"
+  "översätt": "language data: what is listened for (Swedish commands and words), not a text on the screen",
+  "EarMind": "the name the app shows in its texts"
  },
  "Lumen/Core/Commands/VoiceCommand.swift": {
   "avsluta": "language data: what is listened for (Swedish commands and words), not a text on the screen",
@@ -1758,24 +1758,24 @@
   "mer": "a word from the server's list, compared",
   "musik och samtal": "a word from the server's list, compared",
   "skola": "a word from the server's list, compared",
-  "”Lumen, förhör mig på fotosyntes”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, ge mig ett styrkepass på 20 minuter”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, kör spellistan Plugg”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, påminn mig om träningen kl. 18”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, ring mamma”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, spara det”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, spela lugn pluggmusik”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, sätt en timer på 10 minuter”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, vad betyder ambivalent?”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, vad har jag i dag?”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, väck mig kvart i sju”": "a voice command as it is said (Swedish, like the commands)"
+  "”EarMind, förhör mig på fotosyntes”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, ge mig ett styrkepass på 20 minuter”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, kör spellistan Plugg”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, påminn mig om träningen kl. 18”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, ring mamma”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, spara det”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, spela lugn pluggmusik”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, sätt en timer på 10 minuter”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, vad betyder ambivalent?”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, vad har jag i dag?”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, väck mig kvart i sju”": "a voice command as it is said (Swedish, like the commands)"
  },
  "Lumen/Features/Listening/HomeView.swift": {
-  "”Lumen, förhör mig på fotosyntes”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, kolla min kalender, vad har jag i dag?”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, påminn mig om träningen kl. 18”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, sätt en timer på 10 minuter”": "a voice command as it is said (Swedish, like the commands)",
-  "”Lumen, vad är mitt favoritrecept för pannkakor?”": "a voice command as it is said (Swedish, like the commands)"
+  "”EarMind, förhör mig på fotosyntes”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, kolla min kalender, vad har jag i dag?”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, påminn mig om träningen kl. 18”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, sätt en timer på 10 minuter”": "a voice command as it is said (Swedish, like the commands)",
+  "”EarMind, vad är mitt favoritrecept för pannkakor?”": "a voice command as it is said (Swedish, like the commands)"
  },
  "Lumen/Features/Listening/ListeningModel.swift": {
   " (A72)": "a line in the log",
@@ -1798,7 +1798,7 @@
   "Jag pratar snabbare igen.": "spoken: follows the language listened for, not the texts' language",
   "Jag uppfattade inte vad du läser.": "spoken: follows the language listened for, not the texts' language",
   "Lumen's own echo": "a line in the log",
-  "Minitest: fem frågor om det du nyss frågade. Tryck på Minitest eller säg ”Lumen, minitest”.": "spoken: follows the language listened for, not the texts' language",
+  "Minitest: fem frågor om det du nyss frågade. Tryck på Minitest eller säg ”EarMind, minitest”.": "spoken: follows the language listened for, not the texts' language",
   "Musiken spelar. Tryck två gånger på AirPods för att byta låt.": "spoken: follows the language listened for, not the texts' language",
   "No study cards yet: ask a few questions in Provläge first.": "spoken: follows the language listened for, not the texts' language",
   "Okej, ångrat.": "spoken: follows the language listened for, not the texts' language",
