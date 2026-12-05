@@ -8,8 +8,8 @@ header img{width:28px;height:28px;border-radius:7px}a{color:var(--blue)}h1{font-
 p,li{color:var(--ink)}.meta{color:var(--mut);font-size:.9375rem}nav.lang{font-size:.9375rem;margin:8px 0 0}
 mark.o{background:var(--warn);color:inherit;padding:0 3px;border-radius:3px}.o-box{background:var(--warn);border-radius:10px;padding:12px 14px;margin:16px 0;font-size:.9375rem}
 hr{border:0;border-top:1px solid var(--line);margin:40px 0}</style></head><body><header><img src="img/ikon-64.webp" alt=""><a href="./" style="color:inherit;text-decoration:none">EarMind</a></header>
-<main><div class="o-box"><strong>Utkast, inte publicerat.</strong> 9 punkter är gulmarkerade: de är inte verifierade och ska kontrolleras eller strykas innan sidan publiceras.</div><h1>Integritet</h1>
-<p>Senast ändrad den 1 december 2026. <a href="#in-english">In English</a></p>
+<main><div class="o-box"><strong>Utkast, inte publicerat.</strong> 2 punkter är gulmarkerade: de är inte verifierade och ska kontrolleras eller strykas innan sidan publiceras.</div><h1>Integritet</h1>
+<p>Senast ändrad den 5 december 2026. <a href="#in-english">In English</a></p>
 <h2 id="kort">Kort</h2>
 <ul>
 <li>Du behöver inget konto med namn eller e-post. Appen skapar ett anonymt konto på din telefon.</li>
@@ -26,7 +26,7 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0}</style></head><body>
 <p>När du öppnar appen första gången skapas ett anonymt konto hos vår databasleverantör Supabase. Kontot har ett id men inget namn, ingen e-post och inget telefonnummer. Id:t knyter dina prov, texter, ljud och krediter till din telefon.</p>
 <h2 id="det-du-skriver-fotar-och-l-gger-till">Det du skriver, fotar och lägger till</h2>
 <ul>
-<li><strong>Säg i AirPods och Läs upp texten:</strong> texten du skriver eller klistrar in skickas till vår server. Ljudet görs av ElevenLabs. Texten och ljudet sparas på ditt konto och på telefonen. Samma text som redan har ljud återanvänds <mark class="o">Overifierat: om ljud för samma text delas mellan konton, och hur länge ljudet sparas hos oss (D178)</mark>.</li>
+<li><strong>Säg i AirPods och Läs upp texten:</strong> texten du skriver eller klistrar in skickas till vår server. Ljudet görs av ElevenLabs. Texten och ljudet sparas på ditt konto och på telefonen. Ljudet för en text görs en gång: har någon annan redan exakt samma text med samma röst används samma ljudfil. Filen är kopplad till texten, inte till ditt konto, och raderas inte efter en viss tid.</li>
 <li><strong>Skriv åt mig, Sammanfatta och Komprimera:</strong> ämnet eller texten skickas till vår server och till Anthropic (Claude), som skriver eller kortar texten. Först kontrolleras texten efter tecken på att någon mår mycket dåligt; då får du en stödtext med telefonnummer i stället. Kan servern inte svara gör telefonens egen modell (Apple) det, och då lämnar texten inte telefonen.</li>
 <li><strong>Fota anteckningar och "eller fota en sida":</strong> texten läses på telefonen med Apples textigenkänning. Bilden skickas inte och sparas inte.</li>
 <li><strong>Spela in och Spela in själv:</strong> din inspelning sparas bara på telefonen och skickas aldrig till oss.</li>
@@ -50,14 +50,14 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0}</style></head><body>
 <li>Innan ett läge som lyssnar startar första gången visar appen vad som händer och frågar om lov. Först därefter frågar iPhone om mikrofonen.</li>
 <li>Så länge appen lyssnar syns en rad överst på varje skärm, med en knapp för att stoppa.</li>
 <li>Ljudet strömmas till ElevenLabs för att bli text. EarMind sparar inte ljudet. ElevenLabs kan behålla det enligt sina egna villkor; vi ber om att det inte loggas, men det gäller bara vissa av deras avtal.</li>
-<li>Texten skickas till Anthropic för att få ett svar. Det som sparas är en kort sammanfattning <mark class="o">Overifierat: om sammanfattningen sparas på telefonen eller på servern</mark>.</li>
+<li>Texten skickas till Anthropic för att få ett svar. Frågan, svaret och en kort sammanfattning sparas i historiken på telefonen i högst två år (se också Analys ovan).</li>
 <li>Det du ber appen komma ihåg sparas på telefonen.</li>
 <li>Sömnläget sparar sina ljudklipp bara på telefonen.</li>
 </ul>
 <h2 id="kalender-p-minnelser-och-kontakter">Kalender, påminnelser och kontakter</h2>
 <p>I lägena som lyssnar kan du be appen lägga in händelser och påminnelser, berätta vad som finns i kalendern eller ringa en kontakt. Appen frågar om lov först.</p>
 <ul>
-<li><strong>Kalendern:</strong> när du frågar vad som finns skickas de händelser du frågar om (titel, tid och plats, högst 20) till vår server och till Anthropic, för att svaret ska kunna skrivas. De sparas inte <mark class="o">Overifierat: att servern inte loggar eller sparar verktygens svar är inte kontrollerat</mark>.</li>
+<li><strong>Kalendern:</strong> när du frågar vad som finns skickas de händelser du frågar om (titel, tid och plats, högst 20) till vår server och till Anthropic, för att svaret ska kunna skrivas. Händelserna sparas inte hos oss. Svaret du får kan nämna dem, och det svaret räknas som ett svar i ett läge som lyssnar (se Analys ovan).</li>
 <li><strong>Kontakter:</strong> numret stannar på telefonen. Passar flera kontakter namnet du säger skickas deras namn (högst fyra) till vår server, så att appen kan fråga vem du menar.</li>
 <li><strong>Påminnelser:</strong> appen lägger bara till dem och läser inget.</li>
 </ul>
@@ -71,21 +71,21 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0}</style></head><body>
 <ul>
 <li>Supabase (databas och server), med databasen i Stockholm och funktionerna i Frankfurt.</li>
 <li>Anthropic (Claude), USA.</li>
-<li>ElevenLabs (röst och taligenkänning) <mark class="o">Overifierat: land och avtal för dataöverföring</mark>.</li>
+<li>ElevenLabs (röst och taligenkänning), USA.</li>
 <li>Apple (köp), Vercel (webbsidan).</li>
 </ul>
-<p>Överföring till USA sker med de skydd som leverantörerna erbjuder <mark class="o">Overifierat: standardavtalsklausuler eller Data Privacy Framework per leverantör</mark>.</p>
+<p>Överföring till USA sker med EU:s standardavtalsklausuler eller ett annat skydd som dataskyddsförordningen godtar, enligt leverantörernas avtal.</p>
 <h2 id="hur-l-nge">Hur länge</h2>
-<p>Texter, prov och ljud finns kvar tills du tar bort dem eller ber oss radera ditt konto. Loggar utan text sparas <mark class="o">Overifierat: hur länge</mark>.</p>
+<p>Texter, prov och ljud finns kvar tills du tar bort dem eller ber oss radera ditt konto. Loggar utan text (funktion, tid och kostnad) sparas tills kontot raderas. Frågor och svar för analys raderas inom 14 dagar, rapporter inom 90 dagar och delad historik inom 12 månader. Väntelistans e-post sparas tills appen finns eller du ber oss ta bort den.</p>
 <h2 id="dina-r-ttigheter">Dina rättigheter</h2>
 <p>Du kan be om att få se, rätta eller radera dina uppgifter, och du kan klaga hos Integritetsskyddsmyndigheten (IMY). Du raderar kontot och allt som hör till det, på telefonen och hos oss, i appen: <strong>Inställningar › Konto › Radera konto</strong>. Det går inte att ångra. Veckokortet avslutas inte av det; säg upp det i Inställningar › ditt namn › Prenumerationer. Vill du se eller rätta något, skriv till oss via kontaktformuläret på <a href="https://earmind.vercel.app/sv/support">earmind.vercel.app/support</a>, eller i appen under <strong>Inställningar › Feedback och förslag</strong>.</p>
 <h2 id="barn">Barn</h2>
-<p>EarMind är gjord för elever från 13 år <mark class="o">Overifierat: åldersgränsen i App Store är inte bestämd</mark>.</p>
+<p>EarMind är gjord för elever från 13 år.</p>
 <h2 id="ndringar">Ändringar</h2>
 <p>Ändras något viktigt säger vi det i appen.</p>
 <hr>
 <h2 id="in-english">In English</h2>
-<p>Last updated 1 December 2026.</p>
+<p>Last updated 5 December 2026.</p>
 <ul>
 <li><strong>Account:</strong> the app creates an anonymous account on your phone, with no name, email or phone number.</li>
 <li><strong>What you type, snap or add</strong> is sent to our server and to our AI providers to make audio (ElevenLabs) and questions and answers (Anthropic, Claude). Photos and documents are used once and deleted right after; anything left over is removed within an hour. Texts, questions, answers and audio are stored on your account so you can play them again.</li>
@@ -98,7 +98,8 @@ hr{border:0;border-top:1px solid var(--line);margin:40px 0}</style></head><body>
 <li><strong>Listening modes (More modes, beta)</strong> ask for permission first and always show a bar while listening. Audio is streamed to ElevenLabs for speech recognition and is not stored by EarMind; ElevenLabs may keep it under its own terms.</li>
 <li><strong>Purchases</strong> are handled by Apple. We receive the purchase details needed to give you credits or the weekly pass, never your card or name.</li>
 <li><strong>No ads, no tracking, no selling of data.</strong></li>
-<li><strong>Providers:</strong> Supabase (Stockholm, Frankfurt), Anthropic (USA), ElevenLabs, Apple, Vercel.</li>
+<li><strong>Providers:</strong> Supabase (Stockholm, Frankfurt), Anthropic (USA), ElevenLabs (USA), Apple, Vercel. Transfers to the USA use the EU Standard Contractual Clauses or another safeguard the GDPR accepts, under the providers' agreements.</li>
+<li><strong>Audio</strong> for a text is made once and reused when someone has exactly the same text and voice; the file is linked to the text, not your account, and is not deleted after a set time.</li>
 <li><strong>Delete your account</strong> and everything on our server in the app: Settings › Account › Delete account. It cannot be undone, and it does not cancel the weekly pass.</li>
 <li><strong>Your rights:</strong> ask to see, correct or delete your data through the contact form at <a href="https://earmind.vercel.app/support">earmind.vercel.app/support</a>, or in the app under <strong>Settings › Feedback and suggestions</strong>. You can complain to the Swedish Authority for Privacy Protection (IMY).</li>
 <li><strong>Controller:</strong> <mark class="o">Overifierat: controller – the name of the person who owns the developer account is filled in at publishing (D306, TILL-ARON #40); never written in the repo</mark>.</li>
