@@ -186,6 +186,9 @@ final class MyAnswersClient {
     private let config: BackendConfig
     private let auth: SupabaseAuth
     private let http: any HTTPStreaming
+    /// D308 (D299): the question and the answer go to Claude from Anthropic, so the user's yes is asked for first.
+    /// Nil: no block.
+    var consent: AIConsent?
 
     init(config: BackendConfig, auth: SupabaseAuth, http: any HTTPStreaming) {
         self.config = config
@@ -197,8 +200,10 @@ final class MyAnswersClient {
         await post(Self.suggestBody(question: question, context: context), timeout: 35)
     }
 
+    /// The spelling check runs by itself at Spara, so it never puts the question: without a yes nothing is sent
+    /// and the answer is saved as it was written.
     func proofread(question: String, answer: String) async -> Proofread? {
-        await post(["action": .string("proofread"), "q": .string(question), "a": .string(answer)], timeout: 20)
+        await post(["action": .string("proofread"), "q": .string(question), "a": .string(answer)], timeout: 20, asks: false)
     }
 
     func compress(transcript: String, question: String?, subject: String?) async -> Suggestion? {
@@ -218,7 +223,12 @@ final class MyAnswersClient {
         return body
     }
 
-    private func post<Reply: Decodable>(_ body: [String: JSONValue], timeout: TimeInterval) async -> Reply? {
+    private func post<Reply: Decodable>(_ body: [String: JSONValue], timeout: TimeInterval, asks: Bool = true) async -> Reply? {
+        // D308 (D299): the block before the call. Without a yes nothing is sent.
+        if let consent, !(await consent.permits(.myAnswers, asks: asks)) {
+            Log.answer.info("my-answers: not sent, no yes to third-party AI (D299)")
+            return nil
+        }
         do {
             let token = try await auth.accessToken()
             var request = URLRequest(url: config.myAnswersURL)

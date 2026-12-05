@@ -225,9 +225,8 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 > pass is an auto-renewable subscription; price, renewal and how to cancel are shown next to the purchase button, with
 > links to Terms and Privacy. Purchases are verified on our server.
 > For this review: Record and Attach a video cost nothing, and the 1,500 free monthly credits are enough to try Say in
-> AirPods with a short text. The smallest quiz (3 questions) needs about
-> 2,000 credits: buying the 500-credit pack in the sandbox is enough (no charge in review). No sign-in or password is
-> needed.
+> AirPods with a short text. The smallest quiz (3 questions) needs about 2,000 credits: buying the 2,000-credit pack in
+> the sandbox gives plenty (no charge in review). No sign-in or password is needed.
 >
 > 5. Account: an anonymous account is created on first launch. The account and everything on the server can be deleted
 > in the app: Settings › Account › Delete account. Feedback and reports are sent only when the user taps them.
@@ -307,6 +306,9 @@ samtidigt. Risken med 2.5.4 står kvar nedan.
   ryms. Granskaren köper med sandlådan (O100 S3: App Review köper fortfarande). Välkomsten (5 000)
   kräver Team ID och App Attest (TILL-ARON #31, D239); är den på, lägg till i punkt 4: "New accounts also get 5,000
   welcome credits." Annars: ge granskaren krediter på serversidan och skriv det här. **Inget lösenord i repot.**
+- **O112 (Oscar 5 dec):** 500-paketet gav bara 74 krediters marginal mot det minsta provet, så punkt 4 föreslår nu
+  2 000-paketet (gratis i granskningen). Ger Kevin granskarens konto krediter på serversidan (D308 punkt 3), byt
+  meningen mot: "The review account already has enough credits for a quiz; no purchase is needed." Säg till Kelly.
 - Låst skärm (D209) står inte i texten (inte provad på telefon).
 
 Kontroll (Kelly, Ke84): punkt 1 Now Playing [V i koden: `RepetitionSession` sätter `MPNowPlayingInfoCenter`,
