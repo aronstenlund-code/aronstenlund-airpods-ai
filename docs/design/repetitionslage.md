@@ -122,7 +122,7 @@ Aron 17:28: cirka 2,6 USD per prov är bara godtagbart för **Claude**. Samma ko
 2. **Inga onödiga tecken:** bort med markdown, parenteser med uttalshjälp, dubbla mellanslag och upprepade rubriker. Tal skrivs ut som det ska läsas, utan extra text. **Möjligt.**
 3. **Ändrad fråga = bara den frågans filer.** Ett felstavat ord rättat i ett långt svar genererar bara det svaret. **Möjligt.**
 4. **Delning = 0 tecken.** **Möjligt.**
-5. **Startup-bidrag från ElevenLabs** (krediter för nya bolag): **ej verifierat** om det finns och om Rothman Solutions kvalificerar. Kevin undersöker.
+5. **Startup-bidrag från ElevenLabs** (krediter för nya bolag): **ej verifierat** om det finns och om EarMind kvalificerar. Kevin undersöker.
 
 ### Claude (separat)
 Cirka 0,2–0,3 USD per prov med 30 frågor (Sonnet för långa svar, Haiku för frågor). Uppskattning, Kevin mäter med D.PRICES i K45.

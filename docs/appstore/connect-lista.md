@@ -22,9 +22,9 @@ Varje rad säger var texten finns och om något väntar. Engelska är primärt s
 | Promotional text | README §2 / §2b | – |
 | Description | README §2 / §2b | stryk raderna som inte finns i bygget (README §5, kontrolltabellen) |
 | Keywords | README §2 / §2b | – |
-| Support URL | https://earmind.vercel.app/support (sv: /sv/support) | **mejladressen** (TILL-ARON #38): Aron skriver den i chatten; den läggs i `site/support-email.txt` och syns då på sidan |
+| Support URL | https://earmind.vercel.app/support (sv: /sv/support) | sidan har ett kontaktformulär (Ke109, D305) som skickar till /feedback (Kevin K136); ingen mejladress visas |
 | Marketing URL | https://earmind.vercel.app | – |
-| Version / Copyright | 1.0 / "2026 {Arons namn eller firma}" | **Aron** väljer namnet |
+| Version / Copyright | 1.0 / "2026 EarMind" (D305) | – |
 | What's New | visas inte för 1.0 (otestat antagande); texten i `whats-new.md` används som TestFlight-text | – |
 
 ## 3. App Privacy
@@ -35,7 +35,7 @@ Svaren att klicka in: `granskning.md` §2b (engelska som i formuläret). Trackin
 | Fält | Värde | Var | Väntar på |
 |---|---|---|---|
 | Sign-in required | No (anonymt konto skapas av appen) | granskning.md §3 punkt 5 | – |
-| Contact (namn, telefon, e-post) | Arons uppgifter | – | **Aron**; skrivs bara i App Store Connect, aldrig i repot |
+| Contact (namn, telefon, e-post) | kontoägarens uppgifter (bara för Apple, syns inte för användare) | – | **Aron**; skrivs bara i App Store Connect, aldrig i repot |
 | Notes | punkt 1–11 | granskning.md §3 | punkt 9 (telefonens modell) och 11 (Om en timme) bara om Arons prov på telefon har gått igenom |
 | Attachment | skärminspelning av "Om en timme" med låst skärm | granskning.md, punkt 11 | Arons iPhone (D281) |
 | Krediter för granskaren | se "Före inskickning" i granskning.md | – | välkomstkrediterna kräver Team ID (TILL-ARON #31) |
@@ -49,6 +49,6 @@ priserna.
 
 ## 7. Före "Submit for Review"
 1. Ke78 (integritet och villkor) publicerad efter Arons ja – annars fungerar inte länkarna i beskrivningen.
-2. Support-mejl på /support (TILL-ARON #38).
+2. Kontaktformuläret på /support fungerar (Kevin K136, Ke109).
 3. Bygget är det som bilderna och texten beskriver (README §5: inget lovas som inte finns).
 4. Arons prov på telefon: låst skärm, "Om en timme", telefonens modell (morgonprov-2026-12-01.md).

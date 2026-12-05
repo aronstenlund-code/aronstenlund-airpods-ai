@@ -1,7 +1,9 @@
 """Kelly Ke94 (2026-11-27): hjälpsidan earmind.vercel.app/support (engelska) och /sv/support (svenska).
 
 Innehållet bygger på docs/HJALP.md (Kevin, O105-1) men lovar bara det som är provat eller beslutat: inget om låst skärm
-(D209), ingen välkomstbonus (D239), ingen kontaktadress (Aron väljer en, TILL-ARON). Stilen tas från site/index.html.
+(D209), ingen välkomstbonus (D239). Ke109 (D305): ingen mejladress och inga namn; i stället ett kort kontaktformulär
+(meddelande + frivillig e-post) som skickar till Kevins /feedback (K136). Formuläret visas först när
+site/contact-form.json finns (adress och fältnamn från Kevin). Stilen tas från site/index.html.
 Kör från repots rot:  python3 -I scripts/site/support-page.py
 """
 import html
@@ -45,6 +47,24 @@ CSS = rules(".top {", ".langsw", ".fine") + """
   .back { display: inline-block; margin-top: 28px; color: var(--blue); }
   .lead a { color: var(--blue); }
   .top.narrow { max-width: 760px; }
+  .contact { margin-top: 28px; padding: 20px; scroll-margin-top: 16px; }
+  .contact h2 { font-weight: 700; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.01em; }
+  .contact p { margin-top: 6px; color: var(--mut); }
+  .contact b { color: var(--ink); font-weight: 600; }
+  .contact label { display: block; margin-top: 16px; font-weight: 600; }
+  .contact label span { font-weight: 400; color: var(--mut); }
+  .contact textarea, .contact input[type=email] { display: block; width: 100%; box-sizing: border-box; margin-top: 6px;
+           padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+           font: inherit; font-size: 1rem; }
+  .contact textarea { min-height: 132px; resize: vertical; }
+  .contact textarea:focus, .contact input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .contact .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .contact button { margin-top: 16px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--blue);
+           color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .contact button[disabled] { opacity: .6; cursor: default; }
+  .contact .msg { margin-top: 12px; min-height: 1.4em; }
+  .contact .msg.err { color: #C4372B; }
+  @media (prefers-color-scheme: dark) { .contact button { color: #0F1218; } .contact .msg.err { color: #FF8A7E; } }
 """
 
 T = {
@@ -56,6 +76,15 @@ T = {
         "lead": "Short answers to common questions about EarMind. The app is in English and Swedish.",
         "start": 'New to EarMind? <a href="/start">Get started in five steps</a>.',
         "back": "Back to EarMind",
+        "c_h": "Contact us",
+        "c_p": "Write to us here. Add your email if you want an answer.",
+        "c_msg": "Message", "c_email": "Your email", "c_opt": "(optional, only for our answer)",
+        "c_send": "Send", "c_sending": "Sending …",
+        "c_ok": "Thanks! We got your message.",
+        "c_short": "Write a few words first.",
+        "c_bademail": "Check the email address, or leave it empty.",
+        "c_err": "It didn't send. Try again in a while, or write to us in the app: <b>Settings › Feedback and suggestions</b>.",
+        "c_fine": "We use your email only to answer you.",
         "contact": "Quick question? In the app, tap <b>Settings › Ask about EarMind</b>. Something not working? Go to <b>Settings › Feedback and suggestions</b> and tell us what happened.",
         "topics": [
             ("start", "Getting started", [
@@ -106,6 +135,15 @@ T = {
         "lead": "Korta svar på vanliga frågor om EarMind. Appen finns på svenska och engelska.",
         "start": 'Ny i EarMind? <a href="/sv/start">Kom igång i fem steg</a>.',
         "back": "Tillbaka till EarMind",
+        "c_h": "Kontakta oss",
+        "c_p": "Skriv till oss här. Lämna din e-post om du vill ha svar.",
+        "c_msg": "Meddelande", "c_email": "Din e-post", "c_opt": "(frivilligt, bara för vårt svar)",
+        "c_send": "Skicka", "c_sending": "Skickar …",
+        "c_ok": "Tack! Vi har fått ditt meddelande.",
+        "c_short": "Skriv några ord först.",
+        "c_bademail": "Kolla e-postadressen, eller lämna den tom.",
+        "c_err": "Det gick inte att skicka. Försök igen om en stund, eller skriv till oss i appen: <b>Inställningar › Feedback och förslag</b>.",
+        "c_fine": "Vi använder din e-post bara för att svara dig.",
         "contact": "Snabb fråga? Tryck <b>Inställningar › Fråga om EarMind</b> i appen. Fungerar något inte? Gå till <b>Inställningar › Feedback och förslag</b> och berätta vad som hände.",
         "topics": [
             ("start", "Kom igång", [
@@ -151,9 +189,49 @@ T = {
 }
 
 
-EMAIL_FILE = SITE / "support-email.txt"  # Ke105: Aron's support address, one line; empty = no address on the page
-EMAIL = EMAIL_FILE.read_text(encoding="utf-8").strip() if EMAIL_FILE.exists() else ""
-EMAIL_LINE = {"en": 'Email us: <a href="mailto:{e}">{e}</a>', "sv": 'Mejla oss: <a href="mailto:{e}">{e}</a>'}
+import json
+
+# Ke109 (D305): ingen mejladress på sidan. Kevins K136 ger adressen och fältnamnen; utan filen visas inget formulär.
+# {"endpoint": "https://…/functions/v1/feedback", "max": 2000,
+#  "fields": {"message": "message", "email": "email", "honeypot": "website"}, "extra": {"source": "web"}}
+FORM_FILE = SITE / "contact-form.json"
+FORM = json.loads(FORM_FILE.read_text(encoding="utf-8")) if FORM_FILE.exists() else None
+
+
+def contact(t):
+    """Ett kort formulär: meddelande + frivillig e-post. Ingen nyckel, inget lösenord; servern spärrar (K136)."""
+    if not FORM:
+        return ""
+    f = FORM["fields"]
+    cfg = json.dumps({"url": FORM["endpoint"], "f": f, "extra": FORM.get("extra", {}), "lang": t["lang"],
+                      "t": {k: t[k] for k in ("c_send", "c_sending", "c_ok", "c_short", "c_bademail", "c_err")}},
+                     ensure_ascii=False).replace("</", "<\\/")
+    mx = int(FORM.get("max", 2000))
+    return f"""<section class="contact paper" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">{html.escape(t['c_h'])}</h2>
+  <p>{html.escape(t['c_p'])}</p>
+  <form id="cform" novalidate>
+    <label for="cmsg">{html.escape(t['c_msg'])}</label>
+    <textarea id="cmsg" name="message" maxlength="{mx}" required></textarea>
+    <label for="cemail">{html.escape(t['c_email'])} <span>{html.escape(t['c_opt'])}</span></label>
+    <input id="cemail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254">
+    <div class="hp" aria-hidden="true"><label for="cweb">Website</label><input id="cweb" name="website" tabindex="-1" autocomplete="off"></div>
+    <button type="submit" id="csend">{html.escape(t['c_send'])}</button>
+    <p class="msg" id="cmsgline" role="status" aria-live="polite"></p>
+  </form>
+  <p class="fine">{html.escape(t['c_fine'])}</p>
+</section>
+<script>
+(function(){{var C={cfg};var F=document.getElementById("cform"),B=document.getElementById("csend"),L=document.getElementById("cmsgline");
+function say(h,e){{L.innerHTML=h;L.className="msg"+(e?" err":"");}}
+F.addEventListener("submit",function(ev){{ev.preventDefault();var m=document.getElementById("cmsg").value.trim(),e=document.getElementById("cemail").value.trim();
+if(m.length<2){{say(C.t.c_short,true);document.getElementById("cmsg").focus();return;}}
+if(e&&!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(e)){{say(C.t.c_bademail,true);document.getElementById("cemail").focus();return;}}
+var b={{}};for(var k in C.extra)b[k]=C.extra[k];b[C.f.message]=m;if(e)b[C.f.email]=e;if(C.f.honeypot)b[C.f.honeypot]=document.getElementById("cweb").value;if(C.f.lang)b[C.f.lang]=C.lang;
+B.disabled=true;B.textContent=C.t.c_sending;say("",false);
+fetch(C.url,{{method:"POST",headers:{{"content-type":"application/json"}},body:JSON.stringify(b)}}).then(function(r){{if(!r.ok)throw 0;F.reset();say(C.t.c_ok,false);}})
+.catch(function(){{say(C.t.c_err,true);}}).then(function(){{B.disabled=false;B.textContent=C.t.c_send;}});}});}})();
+</script>"""
 
 
 def page(t):
@@ -195,10 +273,10 @@ def page(t):
   <h1>{html.escape(t['h1'])}</h1>
   <p class="lead">{html.escape(t['lead'])}</p>
   <p class="lead">{t['start']}</p>
+  {contact(t)}
   <nav class="toc" aria-label="{html.escape(t['h1'])}">{toc}</nav>
   {''.join(secs)}
-  <p class="fine">{t['contact']}</p>
-  {('<p class="fine">' + EMAIL_LINE[t['lang']].format(e=html.escape(EMAIL)) + '</p>') if EMAIL else ''}
+  <p class="fine"{'' if FORM else ' id="contact"'}>{t['contact']}</p>
   <a class="back" href="{t['home']}">{html.escape(t['back'])}</a>
 </main>
 <script>

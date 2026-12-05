@@ -38,7 +38,7 @@ Rådata: grenen `kelly/appstore-shots-ke105` (körning 46721086791).
 | Promotional text | 170 | What do you want to hear in your ear? Type it, record it yourself or attach a video. EarMind plays it in your earbuds. | 118 |
 | Promotional text, launch week only | 170 | Launch week: 65% off everything in EarMind. Ends soon. *(kan bytas utan ny granskning; byt tillbaka när veckan slutar, D259)* | 54 |
 | Keywords | 100 | `notes,study,exam,quiz,flashcards,read aloud,revision,homework,vocabulary,school,audio,learn,record` | 98 |
-| Support URL | – | https://earmind.vercel.app/support (Ke94; svenska lokaliseringen: /sv/support). **Kontaktadress saknas** – Aron väljer en (TILL-ARON #38) | – |
+| Support URL | – | https://earmind.vercel.app/support (Ke94; svenska lokaliseringen: /sv/support). kontaktformulär på sidan, ingen mejladress (D305) | – |
 | Marketing URL | – | https://earmind.vercel.app | – |
 | Privacy Policy URL | – | https://earmind.vercel.app/integritet (**Ke78, inte publicerad**: Arons ja först) | – |
 | Terms (EULA) | – | Apples standard-EULA, och länken https://earmind.vercel.app/villkor i beskrivningen (3.1.2; **inte publicerad**) | – |
