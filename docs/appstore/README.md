@@ -166,7 +166,7 @@ URL:er, kategori och åldersgräns som på engelska.
 ## 4. Åldersgräns (förslag 13+)
 **O112 L5 (2026-12-01):** butikstexten och sajten vänder sig till elever från 13 år; ingen text riktar sig till barn (kontrollerat: inga ord om barn i README, `/`, `/sv`). D280:s "så enkelt att ett barn förstår" är bara ett designmål. Rizz och åldersgränsen (O112 M4) är Deangelos och Arons beslut.
 Apples frågeformulär (2025: 4+, 9+, 13+, 16+, 18+). Svar som Kelly föreslår, **Aron svarar ärligt i formuläret**:
-- Mogna eller suggestiva teman: **sällsynt/milt** (Rizzläget i Fler lägen ger flirtförslag, D112, inget sexuellt).
+- Mogna eller suggestiva teman: **sällsynt/milt** (Rizzläget i Fler lägen, beta: förslag på vad man kan säga när man lär känna någon; appen frågar en gång om användaren är 18 år eller äldre och startar inte läget annars, D304; serverns instruktion förbjuder press, manipulation och sexuellt innehåll, `backend/supabase/functions/answer/rizz.ts`, **verified in docs**).
 - Innehåll som AI skapar: ja (svar, frågor, röstval). Användare kan publicera prov för sin skola (rapporteras och döljs).
 - Inget våld, inga droger, inget spel om pengar, ingen obegränsad webb.
 Det ger troligen **13+**, vilket stämmer med integritetssidan ("från 13 år"). **untested assumption**: Apples svar

@@ -214,6 +214,9 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 > Stop. Audio is streamed for speech recognition and not stored by EarMind. In Social and Rizz modes EarMind may hear the
 > person the user is talking to; the consent screen asks the user to tell people nearby that EarMind is listening, the
 > listening bar stays visible, and no audio is saved.
+> Rizz mode (beta, in More modes) is for adults only: the app asks once whether the user is 18 or older and does not
+> start the mode otherwise. It gives short suggestions for what the user could say when getting to know someone new;
+> the user decides what to say. Our server instructions rule out pressure, manipulation and sexual content.
 >
 > 4. Credits: 1 credit is 1 character of new audio; repeats and existing audio are free. Every account gets 1,500 free
 > credits per month, enough to try Say in AirPods. A quiz with audio needs more (about 6,000 credits); the quiz screen
@@ -317,7 +320,7 @@ Models, stryk punkten och stycket i beskrivningen om Arons prov inte går igenom
 ## 4. Övrigt som Apple frågar efter
 | Fält | Förslag | Status |
 |---|---|---|
-| Åldersgräns | **13+** (Apples skala 2025), se `README.md` §4: Rizz-läget (milda flirtförslag, beta) och AI-innehåll; svara ärligt i formuläret | förslag, Aron |
+| Åldersgräns | **13+** (Apples skala 2025), se `README.md` §4: Rizzläget (beta, 18+-fråga i appen, samtalsförslag) och AI-innehåll; svara ärligt i formuläret | förslag, Aron |
 | Kategori | Utbildning (primär), Produktivitet (sekundär) | förslag |
 | Support-URL | earmind.vercel.app/support (Ke94; /sv/support på svenska) | [V] sidan finns; **kontaktadress saknas** (TILL-ARON #38) |
 | Marknadsförings-URL | earmind.vercel.app | [V] |
