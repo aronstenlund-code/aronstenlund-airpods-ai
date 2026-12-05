@@ -58,7 +58,7 @@ enum SettingsRow: String, CaseIterable, Sendable {
         case .about: String(localized: "Version, licenser och hur EarMind fungerar.")
         case .reminders: String(localized: "En påminnelse om dagen att plugga.")
         case .answerLength: String(localized: "Hur långa svaren är när du lyssnar.")
-        case .voiceCommands: String(localized: "Det du kan säga efter ”Lumen”.")
+        case .voiceCommands: String(localized: "Det du kan säga efter ”EarMind”.")
         case .memory: String(localized: "Det EarMind kommer ihåg om dig, och dina regler.")
         case .appearance: String(localized: "Ljust, mörkt eller som iPhonen.")
         case .spokenLanguage: String(localized: "Språket EarMind lyssnar efter.")

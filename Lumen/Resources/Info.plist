@@ -35,7 +35,7 @@
 		</dict>
 	</array>
 	<key>NSContactsUsageDescription</key>
-	<string>When you say "Lumen, call Mum", EarMind looks the name up in your contacts to find the number. The number stays on your phone. If several contacts match, their names are sent to EarMind's server so it can ask which one you mean.</string>
+	<string>When you say "EarMind, call Mum", EarMind looks the name up in your contacts to find the number. The number stays on your phone. If several contacts match, their names are sent to EarMind's server so it can ask which one you mean.</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>spotify</string>
@@ -43,7 +43,7 @@
 	<key>LumenSpotifyClientID</key>
 	<string>$(SPOTIFY_CLIENT_ID)</string>
 	<key>NSAppleMusicUsageDescription</key>
-	<string>EarMind can skip and pause songs in Apple Music when you say "Lumen, nästa låt".</string>
+	<string>EarMind can skip and pause songs in Apple Music when you say "EarMind, next song".</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>When you ask, EarMind adds events to your calendar and tells you what is in it. To tell you, the events you ask about are sent to EarMind's server. It always asks before it adds something.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>

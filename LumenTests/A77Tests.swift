@@ -12,7 +12,7 @@ import Testing
         #expect(LumenCapability.all.contains { $0.id == "translate" } && LumenCapability.all.contains { $0.id == "web" })
         let timer = try #require(LumenCapability.all.first { $0.id == "timer" })
         #expect(timer.setup == .permission(.alarms))
-        #expect(timer.say == "”\(WakeWord.name), sätt en timer på 10 minuter”", "the wake word as it is now (A75)")
+        #expect(timer.say == "”\(WakeWord.shown), sätt en timer på 10 minuter”", "the name the app shows (D308)")
         #expect(LumenCapability.all.first { $0.id == "spotify" }?.setup == .soon, "status kommer")
         #expect(LumenCapability.all.first { $0.id == "interview" }?.setup == .place("Byt läge"))
         #expect(LumenCapability.all.allSatisfy { $0.symbol != "sparkles" }, "every id has its symbol")
