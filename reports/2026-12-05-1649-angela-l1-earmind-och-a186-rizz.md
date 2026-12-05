@@ -12,7 +12,7 @@ punkt 2 och D304 (Deangelo, Aron), D310 (mina val). Kellys lista: `docs/design/r
 - **A186:** Rizzlägets rad är "Förslag när du lär känna någon" och ikonen en pratbubbla (`quote.bubble`). Inget
   annat är ändrat: namnet, 18+-spärren, röstkommandona och all logik står kvar.
 - **iOS build 47536010297 grön på grenen `angela/r3` (main + punkt 1, 2 och A186), hela sviten – verifierat i
-  CI.** Inte provat på telefon.
+  CI. Main-bygget 47538456204 (6cb78d20) är grönt.** Inte provat på telefon.
 
 ## 1. L1: vad som är ändrat
 
@@ -53,7 +53,7 @@ Kontroll efteråt: ingen rad i `Localizable.xcstrings`, widgetens katalog, `Info
 ## 4. A186
 
 `Lumen/Features/Design/Theme.swift`: raden och ikonen för `.rizz`, enligt Kellys två punkter. Den gamla
-nyckeln "Flörtig wingman" är borta ur katalogen. Bilder till Kelly: BILDRAD
+nyckeln "Flörtig wingman" är borta ur katalogen. Bilder till Kelly: Simulator screenshots 47538462187 (grön) har `switch`, `pickMode` och `moreModes` på iPhone 17 Pro från main 6cb78d20; filerna ligger under körningen i Actions. 18+-bladet har ingen egen bildscen.
 
 ## 5. Tester
 

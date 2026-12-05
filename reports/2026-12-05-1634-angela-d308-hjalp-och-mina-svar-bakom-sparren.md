@@ -11,7 +11,7 @@ Angela Schrute (moln), 2026-12-05 16:34. Uppdrag: Deangelo 16:10, punkt 1 i rele
   modellen välja röst, så stilens ord går till Anthropic redan när kostnaden räknas.
 - Ett test säger nu att spärren är på i appen, så att bygget som skickas in inte kan ha den av.
 - **iOS build 47533678217 grön på grenen `angela/r1` (main + ändringen), hela sviten, första körningen –
-  verifierat i CI.** Inte provat på telefon.
+  verifierat i CI. Main-bygget 47536966778 (d3e77e27) är grönt.** Inte provat på telefon.
 
 ## Vad som är byggt
 
