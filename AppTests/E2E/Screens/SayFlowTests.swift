@@ -552,7 +552,7 @@ final class SayFlowTests: XCTestCase {
         var slowAt: Double?
         var failAt: Double?
         var playedAt: Double?
-        while Date().timeIntervalSince(t0) < 45, failAt == nil {
+        while Date().timeIntervalSince(t0) < 50, failAt == nil {
             let now = Date().timeIntervalSince(t0)
             if slowAt == nil, text(starting: "Det tar längre tid än vanligt") != nil { slowAt = now }
             if text(starting: "Ljudet kunde inte hämtas") != nil { failAt = now }
@@ -566,9 +566,12 @@ final class SayFlowTests: XCTestCase {
         let waitingCard = text(starting: "Gör ljudet") != nil
         log.append("A144 slow: the card shows 'Gör ljudet …' while waiting: \(waitingCard), \(timeLeft() ?? "-")")
         screen("langsamt", "Slow sound: after the wait")
-        if let a = slowAt { if a < 6 || a > 12 { ok = miss(String(format: "'Det tar längre tid än vanligt.' came after %.1f s (A144: 8 s)", a)) } }
+        // Since T64 (Angela Fable, SayViews "Say: the wait counts from now") the 8 s and 25 s count from the server's
+        // answer, not from the press; the server takes about 4,5–5 s with the slow header (run 47509616068: 13,9 s and
+        // 30,3 s from the press). So from the press: 8–17 s and 25–36 s.
+        if let a = slowAt { if a < 6 || a > 17 { ok = miss(String(format: "'Det tar längre tid än vanligt.' came after %.1f s from the press (A144: 8 s after the server's answer)", a)) } }
         else { ok = miss("no 'Det tar längre tid än vanligt.' in 45 s") }
-        if let b = failAt { if b < 22 || b > 32 { ok = miss(String(format: "'Ljudet kunde inte hämtas.' came after %.1f s (A144: 25 s)", b)) } }
+        if let b = failAt { if b < 22 || b > 36 { ok = miss(String(format: "'Ljudet kunde inte hämtas.' came after %.1f s from the press (A144: 25 s after the server's answer)", b)) } }
         else { ok = miss("no 'Ljudet kunde inte hämtas.' in 45 s") }
         if failAt != nil, !retry { ok = miss("no Försök igen with 'Ljudet kunde inte hämtas.'") }
         // Run 44283940066: with K100 the card goes to its playing state ("Gör ljudet …", the time counting down) and
