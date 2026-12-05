@@ -51,10 +51,41 @@ Angelas enhetstester (D308ConsentTests) och 7e–7f i provlistan; E2E för det t
 
 ## 5. Resultat
 
-(fylls i)
+Allt i CI (simulator, fejkljud), **inte verifierat på enhet**. 0 ElevenLabs, inga modellanrop: `/help` hade inga anrop
+19:15–21:00 UTC (Supabase-funktionsloggarna).
+
+**T36 grön, 13/13** (47558777674, toby/t60 657ef490, på main 5097ec10 till nattens körning). Vägen dit, alla fel i
+testet, inga appfel:
+- 47543870116: "I en kvart" valdes aldrig (tangentbordet låg kvar över Hur länge?, trycken hamnade på tangenterna), så
+  texten spelade en gång och kortet var borta; Senaste kraschade på ett Stoppa som försvann mellan sökning och tryck.
+- 47549492015 / 47552838217: testet lägger nu ner tangenterna med fältets "Klar" och kollar `isSelected` innan Spela;
+  "Spelar i AirPods med Adam, 14 minuter kvar", ett tryck pausar (", pausad"), ett till fortsätter, Stoppa avslutar.
+- 47555028564: byggfel (snapshot-sökningen måste vara `@MainActor`), rättat.
+- 47555779167: 9/13; Tempo och Nytt prov under tangenterna, `openMore` stängde ett redan öppet Mer ("Mindre"), och
+  fältet lästes med skrivkortet stängt efter Lägg i fältet. Rättat → 13/13.
+- Kvar som anteckningar (inte fel): ingen "Du kan låsa telefonen"-rad före första Spela; "Fota sidor" saknas i +-menyn;
+  texten från länken började inte spela; inga priser i Krediter (StoreKit-filen når inte appen i CI).
+
+**T71 4/5** (47567965199, toby/t60 5a7d6bbc, på main):
+- OK: ny installation utan ja → Inställningar › Fråga om EarMind → en fråga (förslagsraden) → **bladet före något
+  skickas** → Inte nu → "Svaret görs av en AI-tjänst och behöver ditt ja.", inget svar på 8 s; samma igen med svep
+  nedåt. Appens logg: "Third-party AI: the sheet is shown (help)" → "no" → "help: not sent". **D308 punkt 1 håller**
+  (verifierat i CI och i serverns loggar).
+- **FEL (appfynd, till Angela Schrute):** en *skriven* fråga blir kvar i fältet efter Skicka och efter returtangenten;
+  ingen bubbla, inget blad, inget anrop. Skicka är aktiv och träffbar. Förslagsraden fungerar i samma chatt.
+  Körningarna 47558711721, 47562229533, 47564185642, 47565994727, 47567965199. Orsak okänd (untested assumption: den
+  inbäddade `NavigationStack` i en `NavigationLink`). På enhet: provlistans 7e–7g.
+- Anteckning: "EarMind skriver" står under bladet medan det frågar, fast inget har skickats.
+
+**L1:** skriptet på main 6cb78d20: 0 synliga "Lumen", 0 oanvända, talade väckningsord orörda (verifierat i koden,
+inte i bild).
+
+**T68:** 3b har bladets nya ord efter D308 (Angela Fable 17:55); 3c2 "EarMind, förhör mig …" och samma med "Lumen".
 
 ## Kvar / nästa
-- T24 grön när Kevins krediter för testkonton är ute.
-- L1 i bild (skärmturen) och skriptet igen när Angelas L1 ligger på main.
-- Nattsviten varje dag till 12 dec.
+- Nattsviten 03:00 med nya T36: läs `reports/apptest/nightly/2026-12-06.md`. T24 röd tills Kevins krediter för
+  testkonton är ute (D308 punkt 3).
+- T71:s femte sektion grön när Angela Schrute har rättat den skrivna frågan; kör `apptest-t71.yml` igen då.
+- Lägg T71 i nattsviten efter att den är grön.
+- L1 i bild (skärmturen).
 - Påminnelse till Aron: testpubliceringen 3afc21d0 tas bort bara på hans ja.
