@@ -5244,19 +5244,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta och provfrågor görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.": {
+    "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "What you type is read aloud by **ElevenLabs**. Write it for me, Summarize and quiz questions are made by **Claude from Anthropic**. They get the text, or the photo you take, only to do this."
+            "value": "What you type is read aloud by **ElevenLabs**. Write it for me, Summarize, quiz questions, My answers and questions to the help are made by **Claude from Anthropic**. They get the text, or the photo you take, only to do this."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta och provfrågor görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det."
+            "value": "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det."
           }
         }
       },

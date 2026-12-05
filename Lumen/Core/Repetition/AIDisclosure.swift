@@ -9,7 +9,13 @@ enum AIDisclosure {
     /// first (Aron's yes; the page is older than Spela in själv, Skriv åt mig and the phone's own model, Oscar's H2).
     /// Set to true when the new page is out.
     static let showsPrivacyLink = false
-    static var privacyURL: URL? { ShopText.privacyURL }
+    /// The page in the app's language. Kelly (2026-12-05): Ke78 is one page, Swedish first, with the English part at
+    /// the anchor `#in-english`.
+    static var privacyURL: URL? { privacyURL(english: AppLanguage.current == .en) }
+    static func privacyURL(english: Bool) -> URL? {
+        guard let page = ShopText.privacyURL else { return nil }
+        return english ? URL(string: page.absoluteString + "#in-english") : page
+    }
 }
 
 /// What a press that would send content out does, and what the sheet's answers leave on the screen. A value of its
@@ -68,8 +74,10 @@ struct AIDisclosureFlow: Equatable {
 enum AIDisclosureText {
     static var title: String { String(localized: "Så görs ljudet och texten") }
     /// The two who get the text are in bold (`attributed`).
+    /// D308 (Kelly 2026-12-05): the help chat and Mina svar are behind the same yes, so they are named. (A recording in
+    /// Mina svar is written out by the phone's own speech recognition; only its text goes to Claude.)
     static var body: String {
-        String(localized: "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta och provfrågor görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
+        String(localized: "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
     }
     /// Kelly (2026-12-02 08:38, §1 rad 2 and §3): what is kept. D299 said "not saved with us", which is true only of
     /// photos and documents; texts and their sound are kept on the account, to be played again.

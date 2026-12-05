@@ -73,10 +73,12 @@ import Testing
         #expect(goesOn && !flow.saidNotNow)
     }
 
-    /// Kelly's words, as she wrote them (§1).
+    /// Kelly's words, as she wrote them (§1). After D308 the sheet also comes before the help chat and Mina svar, so
+    /// the text names them (Kelly 2026-12-05). A recording in Mina svar is written out on the phone and never sent,
+    /// so the line about what stays on the phone is as before.
     @Test func theWordsAreKellys() {
         #expect(AIDisclosureText.title == "Så görs ljudet och texten")
-        #expect(AIDisclosureText.body == "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta och provfrågor görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
+        #expect(AIDisclosureText.body == "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
         #expect(AIDisclosureText.saved == "Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.")
         #expect(AIDisclosureText.stays == "Din egen inspelning, videor och telefonens egen modell stannar på telefonen.")
         #expect(AIDisclosureText.yes == "Jag förstår, fortsätt" && AIDisclosureText.notNow == "Inte nu")
@@ -86,7 +88,7 @@ import Testing
 
     @Test func theEnglishWordsAreKellys() {
         #expect(en("Så görs ljudet och texten") == "How the sound and text are made")
-        #expect(en(AIDisclosureText.body) == "What you type is read aloud by **ElevenLabs**. Write it for me, Summarize and quiz questions are made by **Claude from Anthropic**. They get the text, or the photo you take, only to do this.")
+        #expect(en(AIDisclosureText.body) == "What you type is read aloud by **ElevenLabs**. Write it for me, Summarize, quiz questions, My answers and questions to the help are made by **Claude from Anthropic**. They get the text, or the photo you take, only to do this.")
         #expect(en(AIDisclosureText.saved) == "Photos and documents aren't saved. What you want to play again is saved on your account.")
         #expect(en(AIDisclosureText.stays) == "Your own recordings, videos and the phone's own model stay on your phone.")
         #expect(en("Jag förstår, fortsätt") == "I understand, continue" && en("Inte nu") == "Not now")
@@ -137,5 +139,8 @@ import Testing
     @Test func thePrivacyLinkWaitsForThePage() {
         #expect(!AIDisclosure.showsPrivacyLink)
         #expect(AIDisclosure.privacyURL?.absoluteString.hasSuffix("/integritet") == true)
+        // Kelly (2026-12-05): the page is one page, Swedish first, with the English part at an anchor.
+        #expect(AIDisclosure.privacyURL(english: false)?.absoluteString == "https://earmind.vercel.app/integritet")
+        #expect(AIDisclosure.privacyURL(english: true)?.absoluteString == "https://earmind.vercel.app/integritet#in-english")
     }
 }

@@ -751,7 +751,11 @@ final class RepetitionModel {
         if awaitsAudioStart(drill), audio.hasAllSound(drill) {
             Log.repetition.info("Start: the sound is on the phone, playing at once; the server is told in the background")
             if drill.isText { await read(drill, at: index) } else { await play(drill, at: index) }
-            Task { await startAudio(drill) }
+            // D299 (Angela Fable 2026-12-05): telling the server is not something the user asked for just now. So
+            // it never puts the question (the sheet would come up over a player that already plays) and never
+            // changes what the screen says: without a yes the server is simply not told. The next press that really
+            // has to send something asks as usual.
+            if Self.tellsServerInBackground(consent: aiConsent) { Task { await startAudio(drill) } }
             return
         }
         // A107 (D190): Starta prov asks for the sound first; the player then waits for each question's sound.
@@ -1002,6 +1006,11 @@ final class RepetitionModel {
             drill.mixVoices = sound.mix ? true : nil
         }
         return try? await cloud.cost(drill)
+    }
+
+    /// D299: work the user did not ask for just now goes to the server only when a yes is already saved.
+    static func tellsServerInBackground(consent: AIConsent?) -> Bool {
+        consent?.allows != false
     }
 
     /// D308 (D299; Oscar 2026-12-02): with a style and no chosen voice the server lets the model pick the voice, so

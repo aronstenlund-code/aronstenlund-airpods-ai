@@ -120,6 +120,9 @@ enum RepetitionDemo {
                                       "repAISheet", "repAINotNow", "repAISettings", "repAISettingsOn",
                                       // … and the page itself, Inställningar › Integritet och samtycke, with the card first
                                       "repAIPrivacy",
+                                      // … and the sheet above what is already up when the core asks (Toby's T70:
+                                      // it was seen above Skriv åt mig; above Nytt prov and the player it was not)
+                                      "repAIOverNew", "repAIOverPlayer",
                                       // D298 (Ke107 §4): the band comes by its reminder ("Påminnelse i morgon 07:00")
                                       "repSayReminder",
                                       // A117 (D205, Ke69): the month's questions, visible
@@ -563,7 +566,7 @@ enum RepetitionDemo {
         SayText.stagedPhoneVoice = name == "repNotesPhone" || name == "repAINotNow"
         SayText.stagedClips = name == "repSayStart"
         SayText.stagedMore = name == "repSayMore" || name == "repNotes" || name == "repNotesPhone" // the parts are one step in
-        SayText.stagedAI = name == "repAISheet" ? "sheet" : nil // A184
+        SayText.stagedAI = name == "repAISheet" || name == "repAIOverNew" || name == "repAIOverPlayer" ? "sheet" : nil // A184
         SayText.stagedTopic = name == "repSayWriteForMe" ? demo("fotosyntesen för åk 8", "photosynthesis for grade 8") : nil
         if name == "repSayRecord" || name == "repSayVideo" || name == "repSayBand" || name == "repSayLater" || name == "repSayReminder" { // A173: the clips (A174's band)
             model.store.save(history)
@@ -804,7 +807,7 @@ enum RepetitionDemo {
         case "repPlayFirst":
             player.isFirstLap = true // Kelly N1: "Tryck på AirPods för svaret"
             player.stageForScreenshot(.thinking(0), index: 0)
-        case "repPlayAnswer": player.stageForScreenshot(.answer(1, .long), index: 1, lap: 1)
+        case "repPlayAnswer", "repAIOverPlayer": player.stageForScreenshot(.answer(1, .long), index: 1, lap: 1)
         case "repPaused": player.stageForScreenshot(.answer(1, .long), index: 1, lap: 1, paused: true)
         case "repWaiting": player.stageForScreenshot(.waitingForAudio(3), index: 3)
         case "repWaitingProblem":
@@ -932,6 +935,14 @@ enum RepetitionDemo {
             // A165 (D263): Spela in själv, a deck's screen as the sheet it is
             case "widgetPractice": WidgetPracticeStage()
             // A184: the card in Inställningar with the yes off, and on (the sheet itself comes up over Start)
+            // The app's own sheet and its own cover, as they are presented in the app; the sheet about third-party
+            // AI comes up in its window above them (staged as the core's question, `AIDisclosureDesk.stageSheet`).
+            case "repAIOverNew":
+                Color(.systemGroupedBackground).ignoresSafeArea()
+                    .sheet(isPresented: .constant(true)) { NewDrillView(model: model) { _ in } }
+            case "repAIOverPlayer":
+                Color(.systemGroupedBackground).ignoresSafeArea()
+                    .fullScreenCover(isPresented: .constant(true)) { RepetitionPlayerView(model: model) }
             case "repAIPrivacy":
                 NavigationStack { ConsentView(mode: .review(grantedAt: nil) {}) }
             case "repAISettings", "repAISettingsOn":

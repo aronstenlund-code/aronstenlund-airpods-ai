@@ -11,7 +11,7 @@ Angela Schrute (moln), 2026-12-05 16:34. Uppdrag: Deangelo 16:10, punkt 1 i rele
   modellen välja röst, så stilens ord går till Anthropic redan när kostnaden räknas.
 - Ett test säger nu att spärren är på i appen, så att bygget som skickas in inte kan ha den av.
 - **iOS build 47533678217 grön på grenen `angela/r1` (main + ändringen), hela sviten, första körningen –
-  verifierat i CI.** Inte provat på telefon.
+  verifierat i CI. Main-bygget 47536966778 (d3e77e27) är grönt.** Inte provat på telefon.
 
 ## Vad som är byggt
 
@@ -56,6 +56,20 @@ ja; Mina svar frågar för förslaget men aldrig för stavningskontrollen; kostn
   skriver själv. Vyn är inte ändrad (funktionsstopp). Säg till om en rad ska dit.
 - Oscars lista 2 dec nämnde också Provlägets `/exam` (parse, hint, grade). De hör till ett lyssnarläge och är
   enligt D308 täckta av dess samtycke; jag har inte lagt spärren där.
+
+## Tillägg 18:44: bladet kom ovanpå en spelare som redan spelade (Angela Fables fynd)
+
+När ljudet redan finns på telefonen spelar Spela direkt, och servern får besked i bakgrunden (A135). Det
+bakgrundsanropet kunde ställa frågan, så bladet kunde komma upp några sekunder in i uppspelningen. Svarade man
+Inte nu markerades ljudet dessutom som otillgängligt, fast allt fanns på telefonen.
+
+**Rättat:** i den grenen får servern besked bara när ett ja redan är sparat
+(`RepetitionModel.tellsServerInBackground`). Utan ja skickas inget, inget blad visas och inget på skärmen ändras;
+nästa tryck som verkligen måste skicka något frågar som vanligt.
+
+- Fyndet är kontrollerat genom att läsa koden, inte genom att köra den på en telefon.
+- Testet (`whatPlaysAtOnceTellsTheServerOnlyWithASavedYes`) prövar regeln, inte hela vägen genom spelaren.
+- **iOS build 47544832471 grön på grenen `angela/r4`, hela sviten – verifierat i CI.**
 
 ## Nästa steg
 
