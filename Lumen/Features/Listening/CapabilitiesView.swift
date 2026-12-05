@@ -73,18 +73,18 @@ struct LumenCapability: Identifiable, Equatable, Sendable {
 
     /// Ke29's rows, the list before A77 (used only without the file).
     static var fallback: [LumenCapability] { [
-        .init(id: "quiz", group: .study, title: String(localized: "Förhör"), symbol: "graduationcap", say: "”Lumen, förhör mig på fotosyntes”", setup: .nothing),
-        .init(id: "questions", group: .study, title: String(localized: "Svar på frågor"), symbol: "questionmark.bubble", say: "”Lumen, vad betyder ambivalent?”", setup: .nothing),
+        .init(id: "quiz", group: .study, title: String(localized: "Förhör"), symbol: "graduationcap", say: "”EarMind, förhör mig på fotosyntes”", setup: .nothing),
+        .init(id: "questions", group: .study, title: String(localized: "Svar på frågor"), symbol: "questionmark.bubble", say: "”EarMind, vad betyder ambivalent?”", setup: .nothing),
         .init(id: "myAnswers", group: .study, title: String(localized: "Mina svar"), symbol: "text.badge.checkmark", say: String(localized: "Dina egna svar på provfrågor, i örat"), setup: .place(String(localized: "I Provläget"))),
-        .init(id: "calendar", group: .everyday, title: String(localized: "Kalender"), symbol: "calendar", say: "”Lumen, vad har jag i dag?”", setup: .permission(.calendar)),
-        .init(id: "reminders", group: .everyday, title: String(localized: "Påminnelser"), symbol: "checklist", say: "”Lumen, påminn mig om träningen kl. 18”", setup: .permission(.reminders)),
-        .init(id: "timer", group: .everyday, title: String(localized: "Timer"), symbol: "timer", say: "”Lumen, sätt en timer på 10 minuter”", setup: .permission(.alarms)),
-        .init(id: "alarm", group: .everyday, title: String(localized: "Larm"), symbol: "alarm", say: "”Lumen, väck mig kvart i sju”", setup: .permission(.alarms)),
-        .init(id: "notes", group: .everyday, title: String(localized: "Anteckningar"), symbol: "note.text", say: "”Lumen, spara det”", setup: .nothing),
-        .init(id: "training", group: .everyday, title: String(localized: "Träning"), symbol: "figure.run", say: "”Lumen, ge mig ett styrkepass på 20 minuter”", setup: .nothing),
-        .init(id: "spotify", group: .musicAndCalls, title: String(localized: "Spotify"), symbol: "music.note", say: "”Lumen, kör spellistan Plugg”", setup: .soon),
-        .init(id: "call", group: .musicAndCalls, title: String(localized: "Ring"), symbol: "phone", say: "”Lumen, ring mamma”", setup: .permission(.contacts)), // A58
-        .init(id: "music", group: .musicAndCalls, title: String(localized: "Öppna musik"), symbol: "music.note.list", say: "”Lumen, spela lugn pluggmusik”", setup: .place(String(localized: "Öppnar Spotify med sökningen"))), // A58
+        .init(id: "calendar", group: .everyday, title: String(localized: "Kalender"), symbol: "calendar", say: "”EarMind, vad har jag i dag?”", setup: .permission(.calendar)),
+        .init(id: "reminders", group: .everyday, title: String(localized: "Påminnelser"), symbol: "checklist", say: "”EarMind, påminn mig om träningen kl. 18”", setup: .permission(.reminders)),
+        .init(id: "timer", group: .everyday, title: String(localized: "Timer"), symbol: "timer", say: "”EarMind, sätt en timer på 10 minuter”", setup: .permission(.alarms)),
+        .init(id: "alarm", group: .everyday, title: String(localized: "Larm"), symbol: "alarm", say: "”EarMind, väck mig kvart i sju”", setup: .permission(.alarms)),
+        .init(id: "notes", group: .everyday, title: String(localized: "Anteckningar"), symbol: "note.text", say: "”EarMind, spara det”", setup: .nothing),
+        .init(id: "training", group: .everyday, title: String(localized: "Träning"), symbol: "figure.run", say: "”EarMind, ge mig ett styrkepass på 20 minuter”", setup: .nothing),
+        .init(id: "spotify", group: .musicAndCalls, title: String(localized: "Spotify"), symbol: "music.note", say: "”EarMind, kör spellistan Plugg”", setup: .soon),
+        .init(id: "call", group: .musicAndCalls, title: String(localized: "Ring"), symbol: "phone", say: "”EarMind, ring mamma”", setup: .permission(.contacts)), // A58
+        .init(id: "music", group: .musicAndCalls, title: String(localized: "Öppna musik"), symbol: "music.note.list", say: "”EarMind, spela lugn pluggmusik”", setup: .place(String(localized: "Öppnar Spotify med sökningen"))), // A58
         .init(id: "interview", group: .more, title: String(localized: "Intervju"), symbol: "briefcase", say: String(localized: "Färdiga svar på intervjufrågor"), setup: .place(String(localized: "Byt läge"))),
         .init(id: "sleep", group: .more, title: String(localized: "Sömn"), symbol: "moon.stars", say: String(localized: "Tryck Sov på kvällen. Morgonrapport när du vaknar"), setup: .nothing),
     ] }
@@ -143,10 +143,11 @@ struct CapabilityList: Decodable, Sendable {
                                say: spoken(item.say), setup: setup)
     }
 
-    /// "Lumen, …" is said, so it is quoted, with the wake word as it is now (A75: a new name is one line).
+    /// "Lumen, …" from the server's list is something to say, so it is quoted, with the name the app shows (D308:
+    /// EarMind; A75: a new name is one line).
     static func spoken(_ say: String) -> String {
         guard say.hasPrefix("Lumen,") else { return say }
-        return "”" + WakeWord.name + String(say.dropFirst("Lumen".count)) + "”"
+        return "”" + WakeWord.shown + String(say.dropFirst("Lumen".count)) + "”"
     }
 }
 
@@ -230,7 +231,7 @@ struct CapabilitiesView: View {
                     }
                     Text("Som Siri, fast den förstår vad du frågar och svarar direkt i dina AirPods.")
                         .font(LumenFont.text(17))
-                    Text("Säg ”Lumen” och sedan vad du vill. Det som behöver ställas in står på raden.")
+                    Text("Säg ”EarMind” och sedan vad du vill. Det som behöver ställas in står på raden.")
                         .font(LumenFont.text(15))
                         .foregroundStyle(LumenColor.muted)
                 }
@@ -318,7 +319,7 @@ struct CapabilitiesIntroSheet: View {
                             .font(LumenFont.text(28, .bold, relativeTo: .title))
                             .accessibilityAddTraits(.isHeader)
                             .accessibilityFocused($titleFocused)
-                        Text("Säg ”Lumen” och vad du vill, när du vill.")
+                        Text("Säg ”EarMind” och vad du vill, när du vill.")
                             .font(LumenFont.text(17))
                             .foregroundStyle(LumenColor.muted)
                     }

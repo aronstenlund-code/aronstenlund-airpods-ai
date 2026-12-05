@@ -401,7 +401,7 @@ struct SettingsView: View {
             } header: {
                 Text("Spotify (för testare)")
             } footer: {
-                Text("Kräver Spotify Premium. Då kan du säga ”Lumen, spela spellistan Plugg”, ”pausa” eller ”nästa”. Spotify måste ha varit öppet på telefonen.")
+                Text("Kräver Spotify Premium. Då kan du säga ”EarMind, spela spellistan Plugg”, ”pausa” eller ”nästa”. Spotify måste ha varit öppet på telefonen.")
             }
         }
     }
@@ -466,8 +466,8 @@ struct SettingsView: View {
             Text("Förhör och förklaringar")
         } footer: {
             Text(String(localized: "Provet, datumet och årskursen ändrar du på provkortet på Start. ") + (model.headMotion.isAvailable
-                 ? String(localized: "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”Lumen, korta förklaringar” eller ”Lumen, provet är på fredag”.")
-                 : String(localized: "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”Lumen, korta förklaringar” eller ”Lumen, provet är på fredag”.")))
+                 ? String(localized: "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”.")
+                 : String(localized: "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”.")))
         }
     }
 
@@ -647,7 +647,7 @@ struct SettingsView: View {
         } header: {
             Text("Kalibrering")
         } footer: {
-            Text("Under en session: säg \"\(WakeWord.name), lite mindre kaxig\" eller \"\(WakeWord.name), mer skämt\". EarMind kommer ihåg det här på telefonen och skickar det med varje förslag. \"\(WakeWord.name), ge mig tre\" ger fler förslag en gång.")
+            Text("Under en session: säg \"\(WakeWord.shown), lite mindre kaxig\" eller \"\(WakeWord.shown), mer skämt\". EarMind kommer ihåg det här på telefonen och skickar det med varje förslag. \"\(WakeWord.shown), ge mig tre\" ger fler förslag en gång.")
         }
     }
 

@@ -192,7 +192,7 @@ struct ListeningScreen: View {
             return String(localized: "Tyst förhör, fråga \(max(1, quiz.asked)) av \(SilentQuiz.questions). Nicka för ja, skaka för nej.") // A20.2
         }
         return switch state {
-        case .paused: String(localized: "Tryck Lyssna igen eller säg ”Lumen, fortsätt”")
+        case .paused: String(localized: "Tryck Lyssna igen eller säg ”EarMind, fortsätt”")
         default: mode.isLive ? String(localized: "EarMind ger ett förslag i pausen") : ""
         }
     }
@@ -299,7 +299,7 @@ struct ListeningScreen: View {
                 }
                 .buttonStyle(SystemButton())
                 .padding(.top, 4)
-                Text("Eller säg ”Lumen, förhör mig”.")
+                Text("Eller säg ”EarMind, förhör mig”.")
                     .font(LumenFont.text(15))
                     .foregroundStyle(LumenColor.muted)
                 // A20.2: for the bus or the library, answered with the head.
@@ -396,7 +396,7 @@ struct ListeningScreen: View {
                 Button {
                     Task { await model.endSession() }
                 } label: {
-                    Text("Avsluta") // the voice's word ("Lumen, avsluta"); "klar" means something in Intervjuläge
+                    Text("Avsluta") // the voice's word ("EarMind, avsluta"); "klar" means something in Intervjuläge
                 }
                 .buttonStyle(SystemButton(kind: .secondary))
             }
@@ -466,7 +466,7 @@ struct ModeSwitchSheet: View {
     private var footnote: String {
         // Ke53 point 11 (Kelly S1): one footnote for the section instead of a badge on every row.
         String(localized: "Alla lägen här lyssnar och är i BETA. ") + (onPick == nil
-            ? String(localized: "EarMind lyssnar vidare när du byter. Du kan också säga ”Lumen, byt till socialt”.")
+            ? String(localized: "EarMind lyssnar vidare när du byter. Du kan också säga ”EarMind, byt till socialt”.")
             : String(localized: "Valet gäller Starta EarMind. Starta prov använder aldrig mikrofonen.")) // Kelly N4
     }
 

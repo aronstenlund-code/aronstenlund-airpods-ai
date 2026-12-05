@@ -24,7 +24,7 @@ extension ConversationMode {
         case .standard: String(localized: "Svarar när någon frågar")
         case .interview: String(localized: "Färdiga svar på intervjufrågor")
         case .social: String(localized: "Ett förslag i pausen")
-        case .rizz: String(localized: "Flörtig wingman")
+        case .rizz: String(localized: "Förslag när du lär känna någon") // A186 (D304, Kelly Ke108)
         case .prov: String(localized: "För dina prov") // D126 (owner)
         }
     }
@@ -34,7 +34,7 @@ extension ConversationMode {
         case .standard: "questionmark.circle"
         case .interview: "briefcase"
         case .social: "bubble.left.and.bubble.right"
-        case .rizz: "heart"
+        case .rizz: "quote.bubble" // A186 (D304, Kelly Ke108)
         case .prov: "graduationcap"
         }
     }
