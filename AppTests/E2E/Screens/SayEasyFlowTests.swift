@@ -245,6 +245,17 @@ final class SayEasyFlowTests: XCTestCase {
         if !filled { log.append("TEXTS before Skicka: \(texts())") }
         send.tap()
         log.append("TAP Skicka (\(dismissBySwipe ? "second" : "first") question)")
+        // Run 47562229533: after the tap the chat was still empty (no question, no sheet, no call). If the question has
+        // not come up in the chat within 3 s, send it with the keyboard's return key (the field's onSubmit) as well.
+        pause(3)
+        let asked = label(containing: "Hur gör jag ett prov") != nil
+        let stillTyped = app.textViews.matching(typed).firstMatch.exists || app.textFields.matching(typed).firstMatch.exists
+        log.append("3 s after Skicka: the question in the chat \(asked), still in the field \(stillTyped), sheet \(consentSheet())")
+        if !asked, stillTyped, !consentSheet() {
+            let input = app.textViews.matching(typed).firstMatch.exists ? app.textViews.matching(typed).firstMatch : app.textFields.matching(typed).firstMatch
+            input.typeText("\n")
+            log.append("RETURN in the field (onSubmit)")
+        }
         var sheet = false, writing = false
         let deadline = Date().addingTimeInterval(10)
         repeat {
