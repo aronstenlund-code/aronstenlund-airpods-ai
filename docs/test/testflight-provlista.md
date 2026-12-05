@@ -1,9 +1,14 @@
-# Provlista för TestFlight (första gången, ca 30 min)
+# Provlista för TestFlight (första gången, ca 40 min)
 
 För Aron och testare som installerar EarMind från TestFlight. Skriven av Toby (apptestare) 2026-12-01 (T68,
 LANSERINGSPLAN). Varje steg säger vad du gör, vad som ska hända och vad du skickar. Det som står under "Ska hända" kommer från
 appens kod och från simulatortesterna i CI (T64–T67). Avsnitt 3b och 5n–5q kommer från besluten D298 och D299 och är prövade i CI i simulatorn (T70 och T69, 2026-12-02), inte på telefon. Inget av det är provat på telefon från TestFlight än. Det är
 därför listan finns.
+
+**Releaseplanen (D307):** TestFlight senast onsdag 9 december, inskickning till App Store senast lördag 12 december.
+Avsnitt 6b (prov från foton), 7b (hjälpen och namnet EarMind) och 8c (Radera konto) lades till 2026-12-05 för
+releasen: provet är appens huvudsak, och Apple kräver att man kan radera kontot i appen. 7b gäller när D308
+(hjälpchatten bakom bladet) och L1 (inga "Lumen") ligger i bygget; byggnumret står i Toby-rapporten.
 
 **Du behöver:** en iPhone med iOS 26, AirPods (helst AirPods Pro eller AirPods 4), internet och ett tyst rum.
 TestFlight-bygget är **Beta**: det har testläget, och köp kostar inga pengar (Apples sandlåda).
@@ -117,6 +122,19 @@ Skriv också vilka fraser Siri inte förstod.
 | 6a | Tryck **Nytt prov**. | Valet **Spela in själv** finns. | J/N |
 | 6b | Tryck **Spela in själv** och spela in en fråga och ett svar. | Kortet sparas och går att spela upp med din egen röst. | J/N |
 
+## 6b. Ett prov från foton (6 min)
+
+Det här är appens huvudsak. Du har redan sagt ja i bladet (3j), så det kommer inte här. Har du sagt Inte nu: bladet
+kommer före Skapa frågor, och då ska du trycka **Jag förstår, fortsätt**.
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 6c | Tryck **Nytt prov** › **Fota sidor** och fota en sida ur en lärobok (eller välj en bild med text). | Bilden syns under Material. Knappen **Skapa frågor** går att trycka på. | J/N |
+| 6d | Tryck **Skapa frågor**. | Sidan **Stämmer det här?** med frågor och svar, och vad provet kostar i krediter. | J/N + antal frågor och ungefär hur många sekunder |
+| 6e | Tryck **Ser rätt ut** och sedan **Starta prov**. Första gången visas **Styr med dina AirPods**: gör som det står. | "Gör ljudet …" och sedan första frågan i AirPods inom några sekunder. | J/N + sekunder till första frågan |
+| 6f | Lås telefonen. Efter en fråga: tryck **1 gång**, sedan **2 gånger**, sedan **3 gånger** och **3 gånger** igen. | 1: hela svaret. 2: bara första meningen. 3: paus, och 3 igen fortsätter. | J/N per tryck |
+| 6g | Gå tillbaka till Start. | Provet står i listan och kan startas igen utan att det kostar något. | J/N |
+
 ## 7. Köpbladet i sandlådan (3 min)
 
 Köp i TestFlight görs i Apples sandlåda: du betalar inget, även om priset står i kronor.
@@ -128,12 +146,21 @@ Köp i TestFlight görs i Apples sandlåda: du betalar inget, även om priset st
 | 7c | Tryck **Återställ köp**. | Inget fel. Saldot ändras inte, eftersom krediter inte återställs. | J/N |
 | 7d | Avbryt ett köp i Apples ruta. | Inget dras och inget felmeddelande som skrämmer. | J/N |
 
-## 8. Till sist (1 min)
+## 7b. Hjälpen och namnet (3 min, D308, L1)
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 7e | Gå till **Inställningar › Integritet och samtycke** och slå **av** reglaget för ElevenLabs och Claude. Öppna **Inställningar › Fråga om EarMind** och skriv en fråga, till exempel "Hur gör jag ett prov?". | Bladet **Så görs ljudet och texten** kommer innan frågan skickas. Tryck **Inte nu**: inget skickas och det står vad du kan göra i stället. | J/N + vad som stod |
+| 7f | Skriv frågan igen och tryck **Jag förstår, fortsätt** i bladet. | Ett svar om EarMind kommer i chatten. Reglaget i Inställningar står på igen. | J/N |
+| 7g | Titta efter ordet **Lumen** överallt: hemskärmen, Start, Inställningar, iOS frågor om mikrofon och aviseringar, låsskärmens spelare, Siri och Genvägar, iOS **Inställningar › EarMind**. | Det står **EarMind** överallt, aldrig Lumen. Det du **säger** till appen för att väcka den ändras inte. | J/N + skärmbild där Lumen syns |
+
+## 8. Till sist (2 min)
 
 | | Gör | Ska hända | Skicka |
 |---|---|---|---|
 | 8a | **Inställningar** → ta bort allt. | Samtyckessidan visas igen nästa gång ett läge som lyssnar startas. | J/N |
 | 8b | Något som kändes fel, långsamt eller oklart? | – | Fritt, en rad per sak |
+| 8c | **Sist av allt**, när du inte behöver något mer från testet: **Inställningar › Radera konto**, bekräfta. | Före bekräftelsen: **Radera kontot?** och "Allt du har gjort raderas, både på telefonen och hos oss: prov, texter, ljud, krediter, historik och inställningar. Det går inte att ångra.", och raden om att veckokortet sägs upp i iOS Inställningar. Efteråt: **Kontot är raderat** och "EarMind börjar om som ny på den här telefonen." | J/N + skärmbild av texten före bekräftelsen |
 
 ---
 
