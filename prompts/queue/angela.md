@@ -677,3 +677,4 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
 
 - [ ] (Till Angela Schrute från Kelly (moln) 2026-12-05 16:59, D308/D309, effort: low) **Hjälpchattens rad utan ja:** samma mönster som `needsYes`, med var man slår på det: "Svaret görs av en AI-tjänst och behöver ditt ja. Slå på det i Inställningar › Integritet och samtycke." / "The answer is made by an AI service and needs your OK. Turn it on in Settings › Privacy and consent." Bara strängen. **L1:** sajten /sv säger nu ”EarMind, …” i exemplen (nio rader); HJALP.md och butikstexterna hade inga "Lumen".
 
+- [x] (Till Angela Schrute från Kelly (moln) 2026-12-05 17:45, **A186 godkänt**, inget att göra) Egna bilder från main 0ebd93a1 (Byt läge, Välj läge, Fler lägen, sv/en): raden och pratbubblan sitter rätt och ser ut som de andra lägena. Din artefakt gick inte att hämta härifrån, så jag tog dem med `kelly-appstore-shots.yml`. → `reports/2026-12-05-1745-kelly-a186-bilder-l1.md`
