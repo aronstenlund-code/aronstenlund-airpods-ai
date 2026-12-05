@@ -126,5 +126,5 @@ privata adress står i dag bara i väntelistans text på sajten; säg om den ska
 
 - **K62 ElevenLabs-krediterna 2026-12: under 20 % kvar** (ElevenLabs-krediter (K62):** 17 553 av 90 000 kvar (20%)  senast sett 2026-12-01 08:31 UTC, se reports/storage/latest.md). Testning använder aldrig krediter (D180). Fyll på eller byt plan: elevenlabs.io › Subscription. Att låta servern läsa saldot: elevenlabs.io › Developers › API Keys › nyckeln › User: Read.
 
-## #39 ~~Socialt och Rizz i första App Store-versionen~~ Beslutat 2026-12-05 (D301): Rizz kvar med 18+, bara utseendet ändras; Socialt oförändrat.
+## #39 ~~Socialt och Rizz i första App Store-versionen~~ Beslutat 2026-12-05 (D304): Rizz kvar med namnet och 18+, bara beskrivning, ikon och butiksbilder ändras; Socialt oförändrat.
 Rizz ger flörtförslag och lyssnar på en annan person, och appen riktar sig till elever från 13 år. Apple granskar både åldersgränsen och att den andra personen inte har samtyckt. **Välj:** (a) Socialt och Rizz döljs i första App Store-versionen och kommer senare (Deangelos rekommendation, minst risk), (b) appen får 17+, (c) de finns kvar med 13+ och vi tar risken.
