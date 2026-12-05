@@ -183,6 +183,99 @@ final class SayEasyFlowTests: XCTestCase {
         section("Inställningar › Integritet och samtycke: svaret finns", { settingsHasAnswer() })
     }
 
+    /// T71 (Toby (moln), Deangelo 2026-12-05 16:14, D308 point 1): the help chat "Fråga om EarMind" is behind the sheet
+    /// before third-party AI. From a new installation with no answer saved: a question brings the sheet before anything
+    /// is sent; Inte nu (the button, then a swipe down) gives "Svaret görs av en AI-tjänst och behöver ditt ja." and no
+    /// answer. "Jag förstår, fortsätt" is never pressed: /help asks the real model also for test traffic (D282).
+    func testHelpChatConsent() throws {
+        continueAfterFailure = true
+        let env = ProcessInfo.processInfo.environment
+        guard let folder = env["LUMEN_T65_OUT"] else { throw XCTSkip("T71 runs from scripts/apptest/t71.sh") }
+        out = URL(fileURLWithPath: folder)
+        logName = "t71-log.txt"
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
+        app = XCUIApplication()
+        expectedSections = 4
+        app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        app.launch()
+
+        guard section("Första starten till Start", { firstStart() }) else { return }
+        guard section("Inställningar › Fråga om EarMind: chatten öppnas", { openHelpChat() }) else { return }
+        guard section("En fråga utan ja: bladet före något skickas, Inte nu, raden, inget svar", { askHelp(dismissBySwipe: false) }) else { return }
+        section("Samma fråga igen: bladet igen, svep nedåt är Inte nu, inget svar", { askHelp(dismissBySwipe: true) })
+    }
+
+    private func openHelpChat() -> Bool {
+        let open = app.buttons["Inställningar"]
+        guard open.waitForExistence(timeout: 10) else { return miss("no Inställningar button") }
+        open.tap()
+        pause(2)
+        var row = find(["Fråga om EarMind*"])
+        for _ in 0..<8 where row == nil || row?.isHittable != true {
+            app.swipeUp(velocity: .slow); pause(0.5)
+            row = find(["Fråga om EarMind*"])
+        }
+        guard let row else { log.append("TEXTS: \(texts())"); shoot("t71-installningar"); return miss("no 'Fråga om EarMind' in Inställningar") }
+        log.append("the row: '\(row.label)'")
+        row.tap()
+        pause(2)
+        let field = app.textFields["Fråga om EarMind"].exists ? app.textFields["Fråga om EarMind"] : app.textViews["Fråga om EarMind"]
+        shoot("t71-chatten")
+        return field.waitForExistence(timeout: 8) || miss("no field 'Fråga om EarMind' in the chat")
+    }
+
+    private func askHelp(dismissBySwipe: Bool) -> Bool {
+        let field = app.textFields["Fråga om EarMind"].exists ? app.textFields["Fråga om EarMind"] : app.textViews["Fråga om EarMind"]
+        guard field.waitForExistence(timeout: 8) else { return miss("no field 'Fråga om EarMind'") }
+        field.tap()
+        pause(0.5)
+        let value = (field.value as? String) ?? ""
+        if !value.contains("Hur gör jag ett prov") { field.typeText("Hur gör jag ett prov?") }
+        guard let send = find(["Skicka"]) else { return miss("no Skicka") }
+        send.tap()
+        log.append("TAP Skicka (\(dismissBySwipe ? "second" : "first") question)")
+        var sheet = false, writing = false
+        let deadline = Date().addingTimeInterval(10)
+        repeat {
+            sheet = consentSheet()
+            writing = writing || find(["EarMind skriver"]) != nil
+            if !sheet { pause(0.3) }
+        } while !sheet && Date() < deadline
+        log.append("after Skicka: sheet \(sheet), 'EarMind skriver' seen \(writing)")
+        shoot(dismissBySwipe ? "t71-bladet-igen" : "t71-bladet")
+        var ok = true
+        if writing { ok = miss("'EarMind skriver' showed before an answer to the sheet (sent without a yes?)") }
+        guard sheet else { return miss("no sheet before the help question was sent (D308 point 1)") }
+        if app.keyboards.count > 0 { note("the keyboard is still up over the sheet") }
+        if dismissBySwipe {
+            if element("ai.sheet").exists { element("ai.sheet").swipeDown(velocity: .fast) } else { app.swipeDown(velocity: .fast) }
+            log.append("SWIPE the sheet down")
+        } else {
+            guard let notNow = sheetButton("ai.notNow", "Inte nu") else { return miss("no Inte nu on the sheet") }
+            notNow.tap(); log.append("TAP Inte nu")
+        }
+        pause(1.5)
+        if consentSheet() { ok = miss("the sheet is still up after \(dismissBySwipe ? "a swipe down" : "Inte nu")") }
+        let line = waitLabel(containing: "behöver ditt ja", 6)
+        log.append("the line: \(line ?? "-")")
+        if line == nil { ok = miss("no 'Svaret görs av en AI-tjänst och behöver ditt ja.' after \(dismissBySwipe ? "the swipe" : "Inte nu")") }
+        // No answer may come: watch 8 s for an answer bubble ("EarMind: …") or the typing line.
+        let watch = Date().addingTimeInterval(8)
+        var answered: String?
+        repeat {
+            let answer = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'EarMind: '")).firstMatch
+            if answer.exists { answered = answer.label }
+            if find(["EarMind skriver"]) != nil { answered = answered ?? "EarMind skriver" }
+            if answered == nil { pause(0.5) }
+        } while answered == nil && Date() < watch
+        if let answered { ok = miss("an answer came without a yes: '\(answered.prefix(80))'") }
+        shoot(dismissBySwipe ? "t71-svep-raden" : "t71-inte-nu-raden")
+        return ok
+    }
+
     private func screenState(_ step: String) {
         let ids = ["say.question", "say.choice.write", "say.choice.record", "say.choice.video", "say.band", "say.band.clip",
                    "say.band.add", "say.band.add.record", "say.band.clip.more", "say.band.problem", "say.record", "say.record.stop", "say.play"]
