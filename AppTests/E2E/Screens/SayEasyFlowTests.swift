@@ -255,6 +255,16 @@ final class SayEasyFlowTests: XCTestCase {
             let input = app.textViews.matching(typed).firstMatch.exists ? app.textViews.matching(typed).firstMatch : app.textFields.matching(typed).firstMatch
             input.typeText("\n")
             log.append("RETURN in the field (onSubmit)")
+            pause(3)
+            // Run 47564185642: neither Skicka nor return took the question from the field. A suggestion row asks
+            // without the field (`ask(suggestion)`), which tells a field problem from one in `ask` itself.
+            if label(containing: "Hur gör jag ett prov") == nil, !consentSheet(),
+               let row = find(["Hur fungerar trycken?"]) {
+                row.tap()
+                log.append("TAP the suggestion 'Hur fungerar trycken?' (asks without the field)")
+                pause(2)
+                log.append("after the suggestion: in the chat \(label(containing: "Hur fungerar trycken") != nil), sheet \(consentSheet()), texts \(texts())")
+            }
         }
         var sheet = false, writing = false
         let deadline = Date().addingTimeInterval(10)
