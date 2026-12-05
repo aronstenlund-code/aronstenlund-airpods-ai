@@ -83,7 +83,7 @@ python3 -I "$ROOT/scripts/apptest/screens_index.py" rename "$OUT/screens" || tru
   echo
   echo "Appens rader om Säg och samtycket:"
   echo '```'
-  grep -hE "[Hh]elp|[Cc]onsent|AIConsent" "$OUT"/logs/app.log 2>/dev/null | cut -c1-220 | tail -n 60
+  grep -hE "[Hh]elp|[Cc]onsent|AIConsent|Third-party AI" "$OUT"/logs/app.log 2>/dev/null | cut -c1-220 | tail -n 60
   echo '```'
 } > "$OUT/summary.md"
 cat "$OUT/summary.md"

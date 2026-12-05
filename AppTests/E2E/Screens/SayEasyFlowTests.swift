@@ -235,6 +235,9 @@ final class SayEasyFlowTests: XCTestCase {
         let value = (field.value as? String) ?? ""
         if !value.contains("Hur gör jag ett prov") { field.typeText("Hur gör jag ett prov?") }
         guard let send = find(["Skicka"]) else { return miss("no Skicka") }
+        // Run 47558711721: after Skicka neither the sheet nor "EarMind skriver" came, and /help got no call (the
+        // function logs, 19:15–19:40 UTC). Say what the field and the button were.
+        log.append("before Skicka: field '\((field.value as? String) ?? "-")', Skicka enabled \(send.isEnabled), hittable \(send.isHittable)")
         send.tap()
         log.append("TAP Skicka (\(dismissBySwipe ? "second" : "first") question)")
         var sheet = false, writing = false
@@ -245,6 +248,10 @@ final class SayEasyFlowTests: XCTestCase {
             if !sheet { pause(0.3) }
         } while !sheet && Date() < deadline
         log.append("after Skicka: sheet \(sheet), 'EarMind skriver' seen \(writing)")
+        if !sheet {
+            log.append("TEXTS after Skicka: \(texts())")
+            log.append("the no-yes line without a sheet: \(label(containing: "behöver ditt ja") != nil); windows \(app.windows.count)")
+        }
         shoot(dismissBySwipe ? "t71-bladet-igen" : "t71-bladet")
         var ok = true
         if writing { ok = miss("'EarMind skriver' showed before an answer to the sheet (sent without a yes?)") }
