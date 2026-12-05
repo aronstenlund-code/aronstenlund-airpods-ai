@@ -20,6 +20,8 @@ När du öppnar appen första gången skapas ett anonymt konto hos vår databasl
 ## Det du skriver, fotar och lägger till
 - **Säg i AirPods och Läs upp texten:** texten du skriver eller klistrar in skickas till vår server. Ljudet görs av ElevenLabs. Texten och ljudet sparas på ditt konto och på telefonen. Ljudet för en text görs en gång: har någon annan redan exakt samma text med samma röst används samma ljudfil. Filen är kopplad till texten, inte till ditt konto, och raderas inte efter en viss tid.
 - **Skriv åt mig, Sammanfatta och Komprimera:** ämnet eller texten skickas till vår server och till Anthropic (Claude), som skriver eller kortar texten. Först kontrolleras texten efter tecken på att någon mår mycket dåligt; då får du en stödtext med telefonnummer i stället. Kan servern inte svara gör telefonens egen modell (Apple) det, och då lämnar texten inte telefonen.
+- **Fråga om EarMind (hjälpen):** frågan skickas till vår server och till Anthropic (Claude), som svarar utifrån appens hjälptext. Frågan sparas inte hos oss.
+- **Mina svar (i Provläget):** det du spelar in skrivs ut av ElevenLabs, och Claude (Anthropic) hjälper dig att skriva eller rätta svaret. Ljudet och texten sparas inte hos oss; dina sparade svar finns på telefonen.
 - **Fota anteckningar och "eller fota en sida":** texten läses på telefonen med Apples textigenkänning. Bilden skickas inte och sparas inte.
 - **Spela in och Spela in själv:** din inspelning sparas bara på telefonen och skickas aldrig till oss.
 - **Bifoga en video:** ljudet tas ut på telefonen. Videon skickas aldrig och sparas inte; ljudet sparas på telefonen.
@@ -90,6 +92,7 @@ Last updated 5 December 2026.
 - **The microphone** is only used when you record your own voice and in the listening modes. Reading text aloud and Start quiz never use it.
 - **Stays on your phone:** your own recordings, the sound taken from a video (the video is never uploaded), and notes you snap with Snap your notes (read on the phone with Apple's text recognition).
 - **Write it for me, Summarize and Compress:** the topic or text goes to our server and to Anthropic (Claude). It is first checked for signs that someone is in crisis; then you get a support message with helplines instead. If the server can't, the phone's own model (Apple) does it and nothing leaves the phone.
+- **Ask about EarMind (help) and My answers (Quiz mode):** your question goes to our server and to Anthropic (Claude); what you record in My answers is written down by ElevenLabs. Neither is stored by us; your saved answers stay on your phone.
 - **Siri:** "Hey Siri, next clip in EarMind" is handled by Apple; EarMind does not use the microphone for it.
 - **Calendar and contacts (listening modes only):** when you ask what is in your calendar, the events you ask about (up to 20) are sent to our server to write the answer; if several contacts match a name, up to four names are sent so the app can ask which one. Phone numbers are never sent.
 - **Listening modes (More modes, beta)** ask for permission first and always show a bar while listening. Audio is streamed to ElevenLabs for speech recognition and is not stored by EarMind; ElevenLabs may keep it under its own terms.
