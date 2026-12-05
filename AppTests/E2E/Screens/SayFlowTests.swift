@@ -277,9 +277,15 @@ final class SayFlowTests: XCTestCase {
 
     /// Taps a "Hur länge?" answer and checks that it is the chosen one (the filled button has `isSelected`).
     private func chooseHowLong(_ answer: String) -> Bool {
+        // Run 47549492015: three taps on "I en kvart" while the keys were still up landed on the keyboard. The
+        // field's own "Klar" (above the keys) puts it down; tap that first.
+        let done = app.buttons.matching(NSPredicate(format: "label ==[c] 'Klar'")).firstMatch
+        if done.exists, done.isHittable { done.tap(); testTaps += 1; log.append("TEST TAP Klar (the keyboard down)"); pause(1) }
+        hideKeyboard()
         for n in 1...3 {
             let button = app.buttons.matching(NSPredicate(format: "label ==[c] %@", answer)).firstMatch
             guard button.waitForExistence(timeout: 3) else { log.append("T36 no '\(answer)' button (try \(n))"); continue }
+            log.append("T36 '\(answer)': hittable \(button.isHittable), selected \(button.isSelected), at \(Int(button.frame.midX)),\(Int(button.frame.midY)), keys up \(keyboardUp)")
             if button.isSelected { log.append("T36 '\(answer)' is chosen (try \(n))"); return true }
             if button.isHittable { button.tap() } else { button.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
             testTaps += 1
