@@ -128,3 +128,6 @@ privata adress står i dag bara i väntelistans text på sajten; säg om den ska
 
 ## #39 ~~Socialt och Rizz i första App Store-versionen~~ Beslutat 2026-12-05 (D304): Rizz kvar med namnet och 18+, bara beskrivning, ikon och butiksbilder ändras; Socialt oförändrat.
 Rizz ger flörtförslag och lyssnar på en annan person, och appen riktar sig till elever från 13 år. Apple granskar både åldersgränsen och att den andra personen inte har samtyckt. **Välj:** (a) Socialt och Rizz döljs i första App Store-versionen och kommer senare (Deangelos rekommendation, minst risk), (b) appen får 17+, (c) de finns kvar med 13+ och vi tar risken.
+
+## #40 Vem står som ansvarig i integritetspolicyn? (D305), 2026-12-05
+Du vill inte ha ditt namn eller Rothman Solutions någonstans. Appen, sidan och butikstexterna rensas. Men **GDPR kräver att integritetspolicyn säger vem som är personuppgiftsansvarig och hur man når den** (namn och en kontaktväg; kontaktformuläret räcker som kontaktväg). Apple visar dessutom alltid säljarens namn i App Store (vårdnadshavaren eller bolaget). **Välj vem som står i integritetspolicyn:** (a) bolaget, bara på den sidan (rekommenderas: ett bolagsnamn är mindre personligt än ditt), (b) vårdnadshavaren som säljare, (c) något annat. Jag är inte jurist – kolla gärna med någon som kan GDPR.
