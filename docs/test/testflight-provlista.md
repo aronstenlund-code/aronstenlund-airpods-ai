@@ -53,7 +53,8 @@ Första gången appen ska skicka något till Anthropic eller ElevenLabs utanför
 **Så görs ljudet och texten** (Kellys ord, `docs/design/upplysning-ai-och-mikrofon.md` §1). Det säger att ElevenLabs
 läser upp och att Claude från Anthropic skriver, att foton och dokument inte sparas, och att din egen inspelning och
 videor stannar på telefonen. Knapparna är **Jag förstår, fortsätt** och **Inte nu**. Det gäller till exempel Säg med
-AI-röst, Skriv åt mig, Sammanfatta, Komprimera och Nytt prov med foton, text eller dokument. Gör stegen i den här
+AI-röst, Skriv åt mig, Sammanfatta, Komprimera, Nytt prov med foton, text eller dokument, provfrågor, Mina svar och
+frågor till hjälpen (bladets text nämner de tre sista sedan D308). Gör stegen i den här
 ordningen, före avsnitt 4. Bladet byggs i A184; står det något annat på bladet, skriv av det i 3g.
 
 | | Gör | Ska hända | Skicka |
