@@ -26,6 +26,10 @@ final class AIConsent {
         case compress
         /// Nytt prov and Läs upp texten from photos, text or documents (Anthropic).
         case newExam
+        /// D308: a question in the help chat, "Fråga om EarMind" (Anthropic).
+        case help
+        /// D308: Mina svar: a suggested answer, a recorded answer made into one, the spelling check (Anthropic).
+        case myAnswers
     }
 
     static let answerKey = "consent.ai.answer"
@@ -97,6 +101,8 @@ final class AIConsent {
 /// The words. Kelly's sheet is in `docs/design/upplysning-ai-och-mikrofon.md`; this is the line where something
 /// could not be done without the yes and the phone has no way of its own.
 enum AIConsentText {
+    /// D308: the help chat's line in the place of an answer.
+    static var helpNeedsYes: String { String(localized: "Svaret görs av en AI-tjänst och behöver ditt ja.") }
     static var needsYes: String {
         String(localized: "Det här görs av en AI-tjänst och behöver ditt ja. Du kan spela in själv och bifoga video utan det.")
     }

@@ -26191,6 +26191,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Svaret görs av en AI-tjänst och behöver ditt ja.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The answer is made by an AI service and needs your yes."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svaret görs av en AI-tjänst och behöver ditt ja."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Svaret har %lld tecken, långt att lyssna på.": {
       "extractionState": "manual",
       "localizations": {
