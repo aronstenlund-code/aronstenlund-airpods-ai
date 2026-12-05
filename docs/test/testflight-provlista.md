@@ -44,6 +44,7 @@ Sätt i AirPods.
 | 3a | Tryck **Fler lägen** och välj ett läge som lyssnar, till exempel **Bara fråga**. | Först visas sidan **Innan du börjar** med punkterna om mikrofonen. Knappen heter **Jag förstår, starta EarMind**. | J/N |
 | 3b | Tryck **Jag förstår, starta EarMind**. Svara **Tillåt** på iOS fråga om mikrofonen. | Det syns tydligt att appen lyssnar, och den orangea mikrofonpricken syns högst upp. | J/N + skärmbild |
 | 3c | Säg högt: "Vad är fotosyntes?" | Ett kort svar hörs i AirPods inom några sekunder. | J/N + ungefär hur många sekunder |
+| 3c2 | Säg högt: "EarMind, förhör mig på fotosyntes." Säg sedan samma sak med "Lumen" först. | Båda gångerna kommer en kontrollfråga om fotosyntes i AirPods. Appens texter säger EarMind (L1), men båda namnen väcker; "EarMind" är mindre prövat i tal. | J/N för EarMind och för Lumen |
 | 3d | Tryck **Avsluta**. | Lyssningen slutar. Mikrofonpricken försvinner. | J/N |
 
 ## 3b. Bladet före AI-tjänsterna (4 min, D299, A183/A184)
