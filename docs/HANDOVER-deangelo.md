@@ -13,11 +13,11 @@
 
 **Prompta:** navigera till sessionen, vänta ~10 s; vid "limit reached/has reset" klicka "Try again"; skriv i `[contenteditable]` med `document.execCommand('insertText')` och skicka Enter (köas om sessionen kör). Börja aldrig med "Du är"; ange effort; använd en Superpowers-skill före varje prompt (sessionerna själva använder inte Superpowers). Klicka aldrig Allow, "Keep working", "Get more usage" eller köp.
 
-**Läge nu:** fokus är Säg i AirPods (anteckningsdelen), inte Fler lägen. Senaste beslut D280–D289. Plan: `docs/LANSERINGSPLAN.md` (TestFlight först, sedan App Store; vårdnadshavare anmäler Rothman Solutions AB). Senaste gröna main med A178: iOS build 46621077073, artefakt Lumen-unsigned 15480345799. Sessionerna slår i 5-timmarsgränsen ungefär var femte timme och måste startas om med Try again.
+**Läge nu:** fokus är Säg i AirPods (anteckningsdelen), inte Fler lägen. Senaste beslut D280–D289. Plan: `docs/LANSERINGSPLAN.md` (TestFlight först, sedan App Store; vårdnadshavare anmäler sig som individ (D306)). Senaste gröna main med A178: iOS build 46621077073, artefakt Lumen-unsigned 15480345799. Sessionerna slår i 5-timmarsgränsen ungefär var femte timme och måste startas om med Try again.
 
 **Pågår (18:10):** Schrute A176 → A175 → A179 → A180; Fable Ke104-ändringar → D289 → A177; Kelly Ke104 del 2 → Ke102 → Ke105; Kevin K130; Oscar K128-omtest → O112; Toby T65+T67 → T64B → T66 → T68. Kontext 18:10: Schrute 84 %, Kevin 78 %, Fable 74 %, Kelly 70 %, Oscar 40 %.
 
-**Öppet hos Aron:** Team ID (Rothman AB, D-U-N-S), ny Anthropic-nyckel före 3 dec + krediter (saldo −0,27 USD), Ke78 ja, supportmejl, priser, telefonprov (morgonprov-2026-12-01.md), Fables fråga om inspelningarna (A178).
+**Öppet hos Aron:** Team ID (vårdnadshavarens konto som individ), ny Anthropic-nyckel före 3 dec + krediter (saldo −0,27 USD), Ke78 ja, supportmejl, priser, telefonprov (morgonprov-2026-12-01.md), Fables fråga om inspelningarna (A178).
 
 **Arons regler (urval):** korta svar på svenska; kontrollera och öppna nedladdningslänkar; inga automatiska rundor om han inte ber; 0 ElevenLabs i tester; inga kostnader utan ja; när han ska göra något – öppna sidan åt honom och ge exakt klickväg; skilj på möjligt / möjligt med begränsningar / inte möjligt / ej verifierat.
 

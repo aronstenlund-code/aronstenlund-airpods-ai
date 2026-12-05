@@ -17,7 +17,7 @@
 ## Grindar (måste vara gröna före nästa steg)
 | Grind | Före | Ansvar |
 |---|---|---|
-| Team ID | TestFlight | Aron + vårdnadshavare (Rothman Solutions AB, D-U-N-S) |
+| Team ID | TestFlight | Aron + vårdnadshavare (eget konto som individ, D306) |
 | Fungerande AI (ny Anthropic-nyckel före 3 dec, krediter) | App Store | Aron |
 | Modellen svarar live (ett anrop av Kevin efter nyckeln) | Inskickning | Kevin (D300) |
 | Upplysning och ja före tredjeparts-AI (D299), tyst väntan högst en timme (D298) | Inskickning | Angela Schrute, Angela Fable, Kelly |
@@ -28,7 +28,7 @@
 | Priser i App Store Connect | App Store | Aron |
 
 ## Det bara Aron kan göra (öppnas åt honom när det är dags)
-1. Vårdnadshavaren anmäler Rothman Solutions AB (D-U-N-S först), lägger till Aron som Admin, Team ID till Deangelo.
+1. Vårdnadshavaren anmäler sig som individ med sitt eget Apple-konto (D306), lägger till Aron i teamet, Team ID till Deangelo.
 2. Ny Anthropic-nyckel före 3 dec (TILL-ARON #35) och beslut om krediter.
 3. Läs och säg ja till Ke78; välj supportmejl.
 4. Säg ja till TestFlight-uppladdningen.
