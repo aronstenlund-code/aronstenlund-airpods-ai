@@ -297,8 +297,25 @@ final class SayFlowTests: XCTestCase {
     }
 
     private func stopOnCard() {
-        if !tap(["Stoppa"], "Stoppa", quiet: true) { tap(["Avsluta"], "Avsluta", quiet: true) }
-        pause(2)
+        // Runs 47543870116 and 47552838217: a text played "En gång" ends after about 10 s on the simulator, and its
+        // Stoppa went away between finding it and tapping it, which stopped the whole test. Read one snapshot and tap
+        // where the button was; if it is gone, the text has played to its end and there is nothing to stop.
+        for label in ["Stoppa", "Avsluta"] {
+            guard let root = try? app.snapshot(), let hit = Self.button(label, in: root) else { continue }
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: hit.midX, dy: hit.midY)).tap()
+            testTaps += 1
+            log.append(String(format: "TEST TAP at %6.1f s: %@ (from a snapshot)", Date().timeIntervalSince(started), label))
+            pause(2)
+            return
+        }
+        log.append("no Stoppa on the card (the text had played to its end)")
+    }
+
+    /// The frame of the first button with this label in a snapshot, if it is on screen.
+    nonisolated static func button(_ label: String, in node: XCUIElementSnapshot) -> CGRect? {
+        if node.elementType == .button, node.label.caseInsensitiveCompare(label) == .orderedSame, !node.frame.isEmpty { return node.frame }
+        for child in node.children { if let hit = button(label, in: child) { return hit } }
+        return nil
     }
 
     /// T46: Spela stays on Start and plays on the card: "Spelar i AirPods", the time that is left, Pausa/Fortsätt, Stoppa.
