@@ -197,7 +197,7 @@ final class SayEasyFlowTests: XCTestCase {
         springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
         app = XCUIApplication()
-        expectedSections = 4
+        expectedSections = 5
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launch()
@@ -206,6 +206,54 @@ final class SayEasyFlowTests: XCTestCase {
         guard section("Inställningar › Fråga om EarMind: chatten öppnas", { openHelpChat() }) else { return }
         guard section("En fråga utan ja: bladet före något skickas, Inte nu, raden, inget svar", { askHelp(dismissBySwipe: false) }) else { return }
         section("Samma fråga igen: bladet igen, svep nedåt är Inte nu, inget svar", { askHelp(dismissBySwipe: true) })
+        section("En skriven fråga lämnar fältet när man trycker Skicka", { typedQuestion() })
+    }
+
+    /// Runs 47562229533 and 47564185642: a typed question stayed in the field after Skicka and after return; no bubble,
+    /// no sheet, no call. It must leave the field and come up in the chat (then the sheet asks; Inte nu here, D282).
+    private func typedQuestion() -> Bool {
+        if let done = find(["Klar"]) { done.tap(); log.append("TAP Klar (the chat closes)"); pause(1.5) }
+        guard reopenHelpChat() else { return miss("the chat did not open again") }
+        let field = app.textFields["Fråga om EarMind"].exists ? app.textFields["Fråga om EarMind"] : app.textViews["Fråga om EarMind"]
+        guard field.waitForExistence(timeout: 8) else { return miss("no field 'Fråga om EarMind'") }
+        field.tap()
+        pause(0.5)
+        field.typeText("Hur gör jag ett prov?")
+        pause(0.5)
+        let typed = NSPredicate(format: "value CONTAINS[c] 'Hur gör jag ett prov'")
+        guard let send = find(["Skicka"]) else { return miss("no Skicka") }
+        log.append("before Skicka: Skicka enabled \(send.isEnabled), hittable \(send.isHittable)")
+        send.tap()
+        log.append("TAP Skicka")
+        pause(3)
+        let asked = label(containing: "Hur gör jag ett prov") != nil
+        let stillTyped = app.textViews.matching(typed).firstMatch.exists || app.textFields.matching(typed).firstMatch.exists
+        let sheet = consentSheet()
+        log.append("3 s after Skicka: the question in the chat \(asked), still in the field \(stillTyped), sheet \(sheet)")
+        shoot("t71-skriven-fraga")
+        if sheet, let notNow = sheetButton("ai.notNow", "Inte nu") { notNow.tap(); log.append("TAP Inte nu"); pause(1.5) }
+        if !asked && !sheet { return miss("a typed question stayed in the field after Skicka: no question in the chat, no sheet, nothing sent") }
+        return true
+    }
+
+    /// From Inställningar (the chat closed) the row "Fråga om EarMind" again; a new chat is empty.
+    private func reopenHelpChat() -> Bool {
+        var row = find(["Fråga om EarMind*"])
+        for _ in 0..<8 where row == nil || row?.isHittable != true {
+            app.swipeUp(velocity: .slow); pause(0.5)
+            row = find(["Fråga om EarMind*"])
+        }
+        guard let row else { log.append("TEXTS: \(texts())"); return false }
+        row.tap()
+        pause(2)
+        log.append("the chat opened again")
+        return find(["Hur fungerar trycken?"]) != nil || find(["Skicka"]) != nil
+    }
+
+    /// When Klar went further than Inställningar: Start, then Inställningar again.
+    private func goToStartFromSettings() {
+        let open = app.buttons["Inställningar"]
+        if open.waitForExistence(timeout: 5) { open.tap(); pause(2); log.append("TAP Inställningar (again)") }
     }
 
     private func openHelpChat() -> Bool {
@@ -227,45 +275,19 @@ final class SayEasyFlowTests: XCTestCase {
         return field.waitForExistence(timeout: 8) || miss("no field 'Fråga om EarMind' in the chat")
     }
 
+    /// D308 point 1 through a suggestion row: it asks at once (`ask(suggestion)`), as a typed question would.
+    /// Runs 47558711721–47565994727: a typed question never left the field (Skicka and return both), while a suggestion
+    /// row asked at once; that is `typedQuestion()`, its own section.
     private func askHelp(dismissBySwipe: Bool) -> Bool {
-        let field = app.textFields["Fråga om EarMind"].exists ? app.textFields["Fråga om EarMind"] : app.textViews["Fråga om EarMind"]
-        guard field.waitForExistence(timeout: 8) else { return miss("no field 'Fråga om EarMind'") }
-        field.tap()
-        pause(0.5)
-        field.typeText("Hur gör jag ett prov?")
-        pause(0.5)
-        // Run 47560729867: with a text in it the field is no longer found by its placeholder, and reading it then
-        // stopped the test. Find it by what it holds.
-        let typed = NSPredicate(format: "value CONTAINS[c] 'Hur gör jag ett prov'")
-        let filled = app.textViews.matching(typed).firstMatch.exists || app.textFields.matching(typed).firstMatch.exists
-        guard let send = find(["Skicka"]) else { return miss("no Skicka") }
-        // Run 47558711721: after Skicka neither the sheet nor "EarMind skriver" came, and /help got no call (the
-        // function logs, 19:15–19:40 UTC). Say what the field and the button were.
-        log.append("before Skicka: the question in the field \(filled), Skicka enabled \(send.isEnabled), hittable \(send.isHittable)")
-        if !filled { log.append("TEXTS before Skicka: \(texts())") }
-        send.tap()
-        log.append("TAP Skicka (\(dismissBySwipe ? "second" : "first") question)")
-        // Run 47562229533: after the tap the chat was still empty (no question, no sheet, no call). If the question has
-        // not come up in the chat within 3 s, send it with the keyboard's return key (the field's onSubmit) as well.
-        pause(3)
-        let asked = label(containing: "Hur gör jag ett prov") != nil
-        let stillTyped = app.textViews.matching(typed).firstMatch.exists || app.textFields.matching(typed).firstMatch.exists
-        log.append("3 s after Skicka: the question in the chat \(asked), still in the field \(stillTyped), sheet \(consentSheet())")
-        if !asked, stillTyped, !consentSheet() {
-            let input = app.textViews.matching(typed).firstMatch.exists ? app.textViews.matching(typed).firstMatch : app.textFields.matching(typed).firstMatch
-            input.typeText("\n")
-            log.append("RETURN in the field (onSubmit)")
-            pause(3)
-            // Run 47564185642: neither Skicka nor return took the question from the field. A suggestion row asks
-            // without the field (`ask(suggestion)`), which tells a field problem from one in `ask` itself.
-            if label(containing: "Hur gör jag ett prov") == nil, !consentSheet(),
-               let row = find(["Hur fungerar trycken?"]) {
-                row.tap()
-                log.append("TAP the suggestion 'Hur fungerar trycken?' (asks without the field)")
-                pause(2)
-                log.append("after the suggestion: in the chat \(label(containing: "Hur fungerar trycken") != nil), sheet \(consentSheet()), texts \(texts())")
-            }
+        // The rows stand only in an empty chat; for the second question the chat is closed and opened again.
+        if find(["Hur fungerar trycken?"]) == nil {
+            if let done = find(["Klar"]) { done.tap(); log.append("TAP Klar (the chat closes)"); pause(1.5) }
+            if find(["Fråga om EarMind*"]) == nil { goToStartFromSettings() }
+            guard reopenHelpChat() else { return miss("the chat did not open again") }
         }
+        guard let row = find(["Hur fungerar trycken?"]) else { log.append("TEXTS: \(texts())"); return miss("no suggestion 'Hur fungerar trycken?' in the empty chat") }
+        row.tap()
+        log.append("TAP the suggestion 'Hur fungerar trycken?' (\(dismissBySwipe ? "second" : "first") question)")
         var sheet = false, writing = false
         let deadline = Date().addingTimeInterval(10)
         repeat {
@@ -273,14 +295,16 @@ final class SayEasyFlowTests: XCTestCase {
             writing = writing || find(["EarMind skriver"]) != nil
             if !sheet { pause(0.3) }
         } while !sheet && Date() < deadline
-        log.append("after Skicka: sheet \(sheet), 'EarMind skriver' seen \(writing)")
+        log.append("after the question: sheet \(sheet), 'EarMind skriver' seen \(writing)")
         if !sheet {
-            log.append("TEXTS after Skicka: \(texts())")
+            log.append("TEXTS after the question: \(texts())")
             log.append("the no-yes line without a sheet: \(label(containing: "behöver ditt ja") != nil); windows \(app.windows.count)")
         }
         shoot(dismissBySwipe ? "t71-bladet-igen" : "t71-bladet")
         var ok = true
-        if writing { ok = miss("'EarMind skriver' showed before an answer to the sheet (sent without a yes?)") }
+        // Run 47565994727: "EarMind skriver" stands under the sheet while it asks; the app's log said "help: not sent"
+        // and /help had no call. Whether anything was sent is told by the line and the answer below, not by this.
+        if writing { note("'EarMind skriver' stands under the sheet while it asks, although nothing has been sent") }
         guard sheet else { return miss("no sheet before the help question was sent (D308 point 1)") }
         if app.keyboards.count > 0 { note("the keyboard is still up over the sheet") }
         if dismissBySwipe {
