@@ -98,6 +98,16 @@ import Testing
         #expect(RepetitionModel.mayAskCost(for: voiced, consent: no) && RepetitionModel.mayAskCost(for: .plain, consent: no))
     }
 
+    /// Angela Fable (2026-12-05): when the sound is already on the phone, Spela plays at once and the server is
+    /// told in the background. That is not a press that asks for anything to be sent, so without a saved yes the
+    /// server is not told: no sheet over a player that already plays, and nothing changes on the screen.
+    @Test func whatPlaysAtOnceTellsTheServerOnlyWithASavedYes() throws {
+        #expect(!RepetitionModel.tellsServerInBackground(consent: try consent(.no)))
+        #expect(!RepetitionModel.tellsServerInBackground(consent: try consent(nil)), "not asked yet: nothing is sent, and nothing is asked here")
+        #expect(RepetitionModel.tellsServerInBackground(consent: try consent(.yes)))
+        #expect(RepetitionModel.tellsServerInBackground(consent: nil), "no block at all (tests and scenes without it)")
+    }
+
     @Test func theWordsAreThere() {
         #expect(AIConsentText.helpNeedsYes == "Svaret görs av en AI-tjänst och behöver ditt ja.")
         #expect(AIConsent.Use.allCases.count == 7)
