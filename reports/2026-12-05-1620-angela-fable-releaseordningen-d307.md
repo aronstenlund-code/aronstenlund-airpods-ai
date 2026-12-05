@@ -63,7 +63,10 @@ Bladet visas därmed också före dem, men texten nämnde bara "Skriv åt mig, S
 
 ## Tester och bygge
 
-(fylls i när iOS-bygget har gått.)
+- Testerna ändrades först: bladets ord på svenska och engelska, och länkens adress per språk
+  (`A184AIDisclosureTests`). Bildscenerna har inga enhetstester; de är bevisen själva.
+- **iOS build 47540975979 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit 131dbb99: mina ändringar tillsammans med main:s D308, D310 och A186; verifierat i CI). Före det 47537387285 (f003e5aa) och 47533782801 (f9dffc4e), också gröna.
+- Beslutet står som D311. **Läget: på main.** Inget är provat på telefon.
 
 ## Kända brister och risker
 
