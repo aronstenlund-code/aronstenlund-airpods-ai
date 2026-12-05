@@ -57,6 +57,20 @@ ja; Mina svar frågar för förslaget men aldrig för stavningskontrollen; kostn
 - Oscars lista 2 dec nämnde också Provlägets `/exam` (parse, hint, grade). De hör till ett lyssnarläge och är
   enligt D308 täckta av dess samtycke; jag har inte lagt spärren där.
 
+## Tillägg 18:44: bladet kom ovanpå en spelare som redan spelade (Angela Fables fynd)
+
+När ljudet redan finns på telefonen spelar Spela direkt, och servern får besked i bakgrunden (A135). Det
+bakgrundsanropet kunde ställa frågan, så bladet kunde komma upp några sekunder in i uppspelningen. Svarade man
+Inte nu markerades ljudet dessutom som otillgängligt, fast allt fanns på telefonen.
+
+**Rättat:** i den grenen får servern besked bara när ett ja redan är sparat
+(`RepetitionModel.tellsServerInBackground`). Utan ja skickas inget, inget blad visas och inget på skärmen ändras;
+nästa tryck som verkligen måste skicka något frågar som vanligt.
+
+- Fyndet är kontrollerat genom att läsa koden, inte genom att köra den på en telefon.
+- Testet (`whatPlaysAtOnceTellsTheServerOnlyWithASavedYes`) prövar regeln, inte hela vägen genom spelaren.
+- **iOS build 47544832471 grön på grenen `angela/r4`, hela sviten – verifierat i CI.**
+
 ## Nästa steg
 
 Oscar omtestar. Kelly: raden i hjälpchatten.
