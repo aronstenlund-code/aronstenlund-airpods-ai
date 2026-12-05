@@ -68,10 +68,11 @@ final class SayFlowTests: XCTestCase {
         launch(header)
         guard section("Första starten till Start", { firstStart() }) else { return }
         guard section("Säg i AirPods: skriv en text", { writeText() }) else { return }
-        section("Spela på kortet (A132)", { playOnCard() })
-        section("Spelaren från kortet: varv 2", { repeatInPlayer() })
-        section("Pausa och hoppa (1 och 2 tryck)", { pauseAndSkip() })
-        section("Senaste lägger tillbaka texten, inget Nästa prov (A132)", { recentsPutBack() })
+        // T36 rewritten 2026-12-05 (Toby (moln), D307): A173/D284 replaced A132's card (M:SS kvar, Pausa on the card,
+        // the player with Varv from the card's text). What is left: Spela plays on the card and Stoppa stops it, and
+        // the remote presses do something; the band's laps and clips are T65/T66 (SayEasyFlowTests).
+        section("Spela i en kvart: spelar på kortet, tryck, Stoppa (D284)", { playNow() })
+        section("Senaste: ett tryck spelar, långt tryck lägger i fältet, inget Nästa prov (A168)", { recentsPutBack() })
         section("Utan nät: samma text spelas, en ny säger till efter 10 s (A135)", { offlineSay() })
         section("Långsamt ljud: 8 s och 25 s (A144, D225)", { slowSound() })
         section("Stil och Skriv i takt (A136, A140)", { styleAndPace() })
@@ -94,6 +95,60 @@ final class SayFlowTests: XCTestCase {
         goToStart()
         screen("start", "Start with Säg i AirPods")
         return atStart() || miss("Start not shown")
+    }
+
+    /// The field's text, or nil when the write card is closed (run 47509616068: `field.value` on a field that was not
+    /// there stopped the whole test).
+    private var fieldText: String? { field.exists ? field.value as? String : nil }
+
+    /// A173: Senaste stands under the three choices, not under the open write card; the card closes with its ×.
+    private func closeWrite() {
+        hideKeyboard()
+        let close = app.descendants(matching: .any).matching(identifier: "say.choice.close").firstMatch
+        if close.exists, close.isHittable { close.tap(); testTaps += 1; log.append("TEST TAP the write card's × (say.choice.close)"); pause(1) }
+    }
+
+    /// A173 (Ke99 §7): the voice, "Hur ska det låta?", + and the tempo are under "Mer" (`say.more`).
+    private func openMore() {
+        hideKeyboard()
+        let more = app.descendants(matching: .any).matching(identifier: "say.more").firstMatch
+        guard more.waitForExistence(timeout: 5) else { log.append("no say.more"); return }
+        if app.textFields.matching(NSPredicate(format: "label ==[c] 'Hur ska det låta?'")).firstMatch.exists { return }
+        if !more.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+        more.tap(); testTaps += 1; log.append("TEST TAP Mer (say.more)")
+        pause(1)
+    }
+
+    /// D284: Spela with "I en kvart" (so it plays long enough to look at), the card says "Spelar i AirPods" and has
+    /// Stoppa; one press twice (pause and on), two presses (the next part); Stoppa ends it. Nothing here is a device test.
+    private func playNow() -> Bool {
+        var ok = true
+        hideKeyboard()
+        if tap(["I en kvart"], "Hur länge? I en kvart", counted: false, quiet: true) { pause(1) } else { note("no 'I en kvart' under Hur länge?") }
+        log.append("T36 the main button: \(find(Self.playLabels)?.label ?? "-")")
+        guard playFromCard() else { return false }
+        pause(2)
+        screen("spelar-kort", "Spelar i AirPods on the card (D284)")
+        log.append("T36 the card: \(text(starting: "Spelar i AirPods") ?? "-")")
+        if find(["Stoppa"]) == nil { ok = miss("no Stoppa while it plays") }
+        if text(starting: "Du kan låsa telefonen") != nil { note("the locked-phone line is still there after Spela") }
+        let before = Self.labels(in: app.debugDescription, kind: "StaticText")
+        Self.press(1); pause(3)
+        let paused = Self.labels(in: app.debugDescription, kind: "StaticText")
+        Self.press(1); pause(3)
+        log.append("T36 press 1: the card's texts changed \(before != paused) (\(paused.filter { $0.localizedCaseInsensitiveContains("paus") }.joined(separator: " | ")))")
+        Self.press(2); pause(3)
+        log.append("T36 press 2: \(text(starting: "Spelar i AirPods") ?? "-")")
+        screen("efter-tryck", "After 1, 1 and 2 presses")
+        guard tap(["Stoppa"], "Stoppa") else { return false }
+        var still = true
+        let end = Date().addingTimeInterval(6)
+        repeat { pause(1); still = text(starting: "Spelar i AirPods") != nil } while still && Date() < end
+        if still { ok = miss("still 'Spelar i AirPods' 6 s after Stoppa") }
+        answerReminder()
+        openWrite()
+        if tap(["En gång"], "Hur länge? En gång (back)", counted: false, quiet: true) { pause(1) }
+        return ok
     }
 
     private var field: XCUIElement {
@@ -120,7 +175,7 @@ final class SayFlowTests: XCTestCase {
         guard focusField("Säg i AirPods (the field)") else { return miss("the field got no keyboard after 3 taps") }
         field.typeText(Self.text)
         pause(1)
-        let value = (field.value as? String) ?? ""
+        let value = fieldText ?? ""
         log.append("T36 field value: \(value)")
         if !value.contains("Klorofyllet") { return miss("the text did not get into the field (value '\(value)')") }
         // A132 (Ke72): the cost stands by the button as "120 krediter" (or "… · du har 88").
@@ -247,7 +302,7 @@ final class SayFlowTests: XCTestCase {
     /// The text on the card opens the player with the sentences; the text goes round (10 min), so lap 2 comes.
     private func repeatInPlayer() -> Bool {
         if timeLeft() == nil {
-            if !((field.value as? String) ?? "").contains("Klorofyllet") { retype() }
+            if !(fieldText ?? "").contains("Klorofyllet") { retype() }
             guard playFromCard() else { return false }
         }
         guard tap(Self.cardText, "the text on the card (opens the player)") else { return false }
@@ -322,7 +377,7 @@ final class SayFlowTests: XCTestCase {
     private func pauseAndSkip() -> Bool {
         if lapAtLeast(1) == nil, text(starting: "Mening ") == nil {
             if timeLeft() == nil {
-                if !((field.value as? String) ?? "").contains("Klorofyllet") { retype() }
+                if !(fieldText ?? "").contains("Klorofyllet") { retype() }
                 guard playFromCard() else { return false }
             }
             tap(Self.cardText, "the text on the card (opens the player)", quiet: true)
@@ -363,25 +418,26 @@ final class SayFlowTests: XCTestCase {
     /// Put it at the end first (bottom right of the field), then delete; check, and say so if text is left.
     private func clearField() {
         guard field.exists else { return }
-        let value = (field.value as? String) ?? ""
+        let value = fieldText ?? ""
         guard value.contains("Klorofyllet") || value.contains("Bladen") || value.contains("Långsamt") || value.localizedCaseInsensitiveContains("example") else { return }
         guard focusField("Säg i AirPods (to clear it)", counted: false) else { return }
         for _ in 0..<2 {
             field.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.95)).tap(); testTaps += 1
             pause(0.5)
-            let now = (field.value as? String) ?? ""
+            let now = fieldText ?? ""
             field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: now.count + 5))
             pause(1)
-            let left = (field.value as? String) ?? ""
+            let left = fieldText ?? ""
             if !(left.contains("Klorofyllet") || left.contains("Bladen") || left.contains("Långsamt") || left.localizedCaseInsensitiveContains("example")) { return }
         }
-        log.append("clearField: text left in the field: \(((field.value as? String) ?? "").prefix(40))")
+        log.append("clearField: text left in the field: \((fieldText ?? "").prefix(40))")
     }
 
     /// T46: a said text is not an exam (no Nästa prov / Andra prov); a tap on its capsule in Senaste puts it back in the
     /// field without playing it.
     private func recentsPutBack() -> Bool {
         goToStart()
+        closeWrite()
         pause(2)
         var ok = true
         let texts = Self.labels(in: app.debugDescription, kind: "StaticText") + Self.labels(in: app.debugDescription, kind: "Other")
@@ -397,7 +453,7 @@ final class SayFlowTests: XCTestCase {
         screen("senaste", "Start with Senaste after Stoppa")
         guard !capsules.isEmpty else { return miss("no capsule for the text in Senaste") }
         clearField()
-        log.append("T46 field before the capsule: \((field.value as? String)?.prefix(40) ?? "-")")
+        log.append("T46 field before the capsule: \(fieldText?.prefix(40) ?? "-")")
         // A168 (Angela Fable 2026-11-27 04:57): one tap on a capsule plays the text again at once (its sound is on the
         // phone); "Lägg i fältet" is in the long press.
         guard tap([capsules[0]], "the capsule in Senaste (plays, A168)") else { return false }
@@ -409,12 +465,13 @@ final class SayFlowTests: XCTestCase {
         if !plays { ok = miss("a tap on the capsule did not play the text (A168)") }
         stopOnCard()
         clearField()
+        closeWrite()
         guard let again = recentCapsules().first, let capsule = find([again]) else { return miss("no capsule after Stoppa") }
         capsule.press(forDuration: 1.2)
         pause(1)
         guard tap(["Lägg i fältet", "Put in the field*"], "long press → Lägg i fältet (A168)") else { return false }
         pause(1.5)
-        let value = (field.value as? String) ?? ""
+        let value = fieldText ?? ""
         log.append("A168 field after Lägg i fältet: \(value.prefix(60))")
         if !value.contains("Klorofyllet i bladen fångar ljuset") { ok = miss("Lägg i fältet did not put the text back in the field") }
         if text(starting: "Spelar i AirPods") != nil || timeLeft() != nil { ok = miss("Lägg i fältet started playing (it should only put the text back)") }
@@ -432,6 +489,7 @@ final class SayFlowTests: XCTestCase {
         defer { _ = network(on: true); goToStart() }
         var ok = true
         clearField()
+        closeWrite()
         guard let capsule = recentCapsules().first else { return miss("no capsule in Senaste to play offline") }
         // A168: one tap on the capsule plays it (the sound is on the phone, so also offline).
         let t0 = Date()
@@ -469,6 +527,7 @@ final class SayFlowTests: XCTestCase {
         if said?.hasPrefix("Ljudet kunde inte hämtas") == true, find(["Försök igen"]) == nil { ok = miss("no 'Försök igen' button after the line") }
         if text(starting: "Spelar i AirPods") != nil { ok = miss("a new text played offline (there should be no sound for it)") }
         clearField()
+        closeWrite()
         let capsules = recentCapsules()
         log.append("T49 Senaste after the offline tries: \(capsules)")
         if capsules.count > 1 { ok = miss("Senaste shows the text \(capsules.count) times (A135: once)") }
@@ -526,7 +585,8 @@ final class SayFlowTests: XCTestCase {
     private func styleAndPace() -> Bool {
         goToStart()
         var ok = true
-        if !((field.value as? String) ?? "").contains("Klorofyllet") { clearField(); retype() }
+        if !(fieldText ?? "").contains("Klorofyllet") { clearField(); retype() }
+        openMore()
         let styleField = app.textFields.matching(NSPredicate(format: "label ==[c] 'Hur ska det låta?'")).firstMatch
         guard styleField.waitForExistence(timeout: 8) else { screen("utan-stil", "No style row"); return miss("no 'Hur ska det låta?' with text in the field") }
         let voice = find(["Röst, *"])
@@ -1197,7 +1257,7 @@ final class SayFlowTests: XCTestCase {
         tapElement(field, "Säg i AirPods (rows)", counted: false)
         pause(0.5)
         let row = "Bladen fångar ljuset varje dag. "
-        if !((field.value as? String) ?? "").isEmpty, ((field.value as? String) ?? "").contains("Klorofyllet") { return miss("the field could not be cleared before measuring") }
+        if !(fieldText ?? "").isEmpty, (fieldText ?? "").contains("Klorofyllet") { return miss("the field could not be cleared before measuring") }
         var heights: [CGFloat] = []
         // Run 44151565954: all four heights were 108 with no keyboard, i.e. the field had lost focus (3 rows by design).
         // Measure only while it is written in: tap it again when the keyboard is gone.
@@ -1206,13 +1266,13 @@ final class SayFlowTests: XCTestCase {
         field.typeText("Hej")
         pause(1)
         let short = field.frame.height
-        log.append("T46 'Hej': height \(Int(short)), \(((field.value as? String) ?? "").count) characters")
+        log.append("T46 'Hej': height \(Int(short)), \((fieldText ?? "").count) characters")
         for chunk in [1, 3, 8, 14] {
             if app.keyboards.count == 0, !focusField("Säg i AirPods (focus again)", counted: false) { return miss("the field got no keyboard") }
-            let have = ((field.value as? String) ?? "").components(separatedBy: row).count - 1
+            let have = (fieldText ?? "").components(separatedBy: row).count - 1
             if chunk > have { field.typeText(String(repeating: row, count: chunk - have)) }
             pause(1)
-            log.append("T46 \(chunk) sentences: keyboard \(app.keyboards.count > 0), height \(Int(field.frame.height)), \(((field.value as? String) ?? "").count) characters")
+            log.append("T46 \(chunk) sentences: keyboard \(app.keyboards.count > 0), height \(Int(field.frame.height)), \((fieldText ?? "").count) characters")
             heights.append(field.frame.height)
         }
         log.append("T46 field heights at 1, 3, 8, 14 sentences: \(heights.map { String(format: "%.0f", $0) }.joined(separator: ", "))")
@@ -1277,6 +1337,8 @@ final class SayFlowTests: XCTestCase {
         let before = creditsLeft()
         log.append("T36 credits before: \(before.map(String.init) ?? "no capsule")")
         if before == nil { note("no 'N frågor kvar' capsule on Start (A117; Testläge is off in the test)") }
+        openWrite()
+        openMore()
         guard tap(["Lägg till material"], "+ (Lägg till material)") else { return false }
         pause(1)
         let items = ["Fota sidor", "Välj bilder", "Lägg till fil", "Klistra in länk"]
@@ -1294,7 +1356,7 @@ final class SayFlowTests: XCTestCase {
         let end = Date().addingTimeInterval(40)
         var value = ""
         while Date() < end {
-            value = (field.value as? String) ?? ""
+            value = fieldText ?? ""
             if value.localizedCaseInsensitiveContains("example") { break }
             if app.alerts.firstMatch.exists, find(["Okej", "OK"]) != nil {
                 log.append("T36 link alert: \(app.alerts.firstMatch.label)")
@@ -1346,6 +1408,8 @@ final class SayFlowTests: XCTestCase {
     /// after 10 s: none may come back.
     private func cleanUp() -> Bool {
         goToStart()
+        clearField()
+        closeWrite()
         pause(2)
         let before = recentCapsules().count
         guard before > 0 else { note("no capsule in Senaste to remove"); return true }
