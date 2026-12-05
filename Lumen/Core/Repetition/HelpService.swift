@@ -75,6 +75,8 @@ final class HelpClient: HelpAnswering {
     private let config: BackendConfig
     private let auth: SupabaseAuth
     private let http: any HTTPStreaming
+    /// D308 (D299): the question goes to Claude from Anthropic, so the user's yes is asked for first. Nil: no block.
+    var consent: AIConsent?
 
     init(config: BackendConfig, auth: SupabaseAuth, http: any HTTPStreaming) {
         self.config = config
@@ -111,6 +113,11 @@ final class HelpClient: HelpAnswering {
     }
 
     private func call<Reply: Decodable>(_ body: [String: Any], timeout: TimeInterval) async throws(HelpError) -> Reply {
+        // D308 (D299): the block before the call. Without a yes nothing is sent, and the chat says why.
+        if let consent, !(await consent.permits(.help)) {
+            Log.repetition.info("help: not sent, no yes to third-party AI (D299)")
+            throw .refused(AIConsentText.helpNeedsYes)
+        }
         let response: HTTPURLResponse
         let data: Data
         do {

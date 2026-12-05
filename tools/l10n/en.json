@@ -1320,6 +1320,7 @@
  "Svaren hörs nu i telefonens högtalare.": "The answers now play in the phone's speaker.",
  "Svaren kommer från Claude": "The answers come from Claude",
  "Svaren läses med iPhonens röst tills den fungerar igen.": "The answers are read with the iPhone's voice until it works again.",
+ "Svaret görs av en AI-tjänst och behöver ditt ja.": "The answer is made by an AI service and needs your yes.",
  "Svaret har \\(answerText.count) tecken, långt att lyssna på.": "The answer has \\(answerText.count) characters, long to listen to.",
  "Svaret har inte rätt form": "The answer isn't in the right form",
  "Svaret inspelat": "Answer recorded",
