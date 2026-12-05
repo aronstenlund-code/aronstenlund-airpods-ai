@@ -312,7 +312,7 @@ final class SayFlowTests: XCTestCase {
     }
 
     /// The frame of the first button with this label in a snapshot, if it is on screen.
-    nonisolated static func button(_ label: String, in node: XCUIElementSnapshot) -> CGRect? {
+    @MainActor static func button(_ label: String, in node: XCUIElementSnapshot) -> CGRect? {
         if node.elementType == .button, node.label.caseInsensitiveCompare(label) == .orderedSame, !node.frame.isEmpty { return node.frame }
         for child in node.children { if let hit = button(label, in: child) { return hit } }
         return nil
