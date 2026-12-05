@@ -137,5 +137,8 @@ import Testing
     @Test func thePrivacyLinkWaitsForThePage() {
         #expect(!AIDisclosure.showsPrivacyLink)
         #expect(AIDisclosure.privacyURL?.absoluteString.hasSuffix("/integritet") == true)
+        // Kelly (2026-12-05): the page is one page, Swedish first, with the English part at an anchor.
+        #expect(AIDisclosure.privacyURL(english: false)?.absoluteString == "https://earmind.vercel.app/integritet")
+        #expect(AIDisclosure.privacyURL(english: true)?.absoluteString == "https://earmind.vercel.app/integritet#in-english")
     }
 }

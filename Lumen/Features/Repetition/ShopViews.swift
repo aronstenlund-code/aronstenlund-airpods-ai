@@ -194,7 +194,8 @@ struct ShopSections: View {
         return layout {
             // A148: each link is a finger's size (the audit: "Hit area is too small", 16 points high before).
             if let url = ShopText.termsURL { Link(destination: url) { Self.linkLabel(Text("Villkor")) } }
-            if let url = ShopText.privacyURL { Link(destination: url) { Self.linkLabel(Text("Integritet")) } }
+            // The English app opens the page at its English part (Kelly 2026-12-05, `AIDisclosure.privacyURL`).
+            if let url = AIDisclosure.privacyURL { Link(destination: url) { Self.linkLabel(Text("Integritet")) } }
             Button {
                 Task { await shop.restore() }
             } label: {

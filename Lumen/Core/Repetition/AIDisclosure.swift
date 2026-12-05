@@ -9,7 +9,13 @@ enum AIDisclosure {
     /// first (Aron's yes; the page is older than Spela in själv, Skriv åt mig and the phone's own model, Oscar's H2).
     /// Set to true when the new page is out.
     static let showsPrivacyLink = false
-    static var privacyURL: URL? { ShopText.privacyURL }
+    /// The page in the app's language. Kelly (2026-12-05): Ke78 is one page, Swedish first, with the English part at
+    /// the anchor `#in-english`.
+    static var privacyURL: URL? { privacyURL(english: AppLanguage.current == .en) }
+    static func privacyURL(english: Bool) -> URL? {
+        guard let page = ShopText.privacyURL else { return nil }
+        return english ? URL(string: page.absoluteString + "#in-english") : page
+    }
 }
 
 /// What a press that would send content out does, and what the sheet's answers leave on the screen. A value of its
