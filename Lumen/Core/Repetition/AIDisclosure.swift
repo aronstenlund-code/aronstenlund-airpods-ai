@@ -74,8 +74,10 @@ struct AIDisclosureFlow: Equatable {
 enum AIDisclosureText {
     static var title: String { String(localized: "Så görs ljudet och texten") }
     /// The two who get the text are in bold (`attributed`).
+    /// D308 (Kelly 2026-12-05): the help chat and Mina svar are behind the same yes, so they are named. (A recording in
+    /// Mina svar is written out by the phone's own speech recognition; only its text goes to Claude.)
     static var body: String {
-        String(localized: "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta och provfrågor görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
+        String(localized: "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
     }
     /// Kelly (2026-12-02 08:38, §1 rad 2 and §3): what is kept. D299 said "not saved with us", which is true only of
     /// photos and documents; texts and their sound are kept on the account, to be played again.
