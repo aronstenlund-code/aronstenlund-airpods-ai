@@ -11,9 +11,9 @@ inte för Spela in, video eller telefonens egen modell, eftersom inget lämnar t
 | Del | Svenska | English |
 |---|---|---|
 | Rubrik | Så görs ljudet och texten | How the sound and text are made |
-| Text (D308) | Det du skriver läses upp av **ElevenLabs**, som också skriver ut det du säger i Mina svar. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det. | What you type is read aloud by **ElevenLabs**, which also writes down what you say in My answers. Write it for me, Summarize, quiz questions, My answers and questions to the help are made by **Claude from Anthropic**. They get the text, or the photo you take, only to do this. |
+| Text (D308) | Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det. | What you type is read aloud by **ElevenLabs**. Write it for me, Summarize, quiz questions, My answers and questions to the help are made by **Claude from Anthropic**. They get the text, or the photo you take, only to do this. |
 | Rad 2 | Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto. | Photos and documents aren't saved. What you want to play again is saved on your account. |
-| Rad 3 (D308) | Det du spelar in i Spela in, videor och telefonens egen modell stannar på telefonen. | What you record in Record, videos and the phone's own model stay on your phone. |
+| Rad 3 | Din egen inspelning, videor och telefonens egen modell stannar på telefonen. | Your own recordings, videos and the phone's own model stay on your phone. |
 | Knapp, fylld | Jag förstår, fortsätt | I understand, continue |
 | Knapp, text | Inte nu | Not now |
 | Länk | Läs mer om integritet | Read more about privacy |
