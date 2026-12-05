@@ -232,12 +232,17 @@ final class SayEasyFlowTests: XCTestCase {
         guard field.waitForExistence(timeout: 8) else { return miss("no field 'Fråga om EarMind'") }
         field.tap()
         pause(0.5)
-        let value = (field.value as? String) ?? ""
-        if !value.contains("Hur gör jag ett prov") { field.typeText("Hur gör jag ett prov?") }
+        field.typeText("Hur gör jag ett prov?")
+        pause(0.5)
+        // Run 47560729867: with a text in it the field is no longer found by its placeholder, and reading it then
+        // stopped the test. Find it by what it holds.
+        let typed = NSPredicate(format: "value CONTAINS[c] 'Hur gör jag ett prov'")
+        let filled = app.textViews.matching(typed).firstMatch.exists || app.textFields.matching(typed).firstMatch.exists
         guard let send = find(["Skicka"]) else { return miss("no Skicka") }
         // Run 47558711721: after Skicka neither the sheet nor "EarMind skriver" came, and /help got no call (the
         // function logs, 19:15–19:40 UTC). Say what the field and the button were.
-        log.append("before Skicka: field '\((field.value as? String) ?? "-")', Skicka enabled \(send.isEnabled), hittable \(send.isHittable)")
+        log.append("before Skicka: the question in the field \(filled), Skicka enabled \(send.isEnabled), hittable \(send.isHittable)")
+        if !filled { log.append("TEXTS before Skicka: \(texts())") }
         send.tap()
         log.append("TAP Skicka (\(dismissBySwipe ? "second" : "first") question)")
         var sheet = false, writing = false
