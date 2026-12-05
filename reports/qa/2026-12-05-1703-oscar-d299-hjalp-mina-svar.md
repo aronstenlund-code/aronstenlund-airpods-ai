@@ -23,3 +23,7 @@ iOS build för d3e77e27 (D308) och 6cb78d20 (L1, A186) **körs fortfarande** nä
 - **H2 (hög):** integritetspolicyn är inte publicerad. Kelly säger att Ke78 är klar att publicera och väntar på Arons ja.
 - **H1 (medel):** granskarens krediter och köpen i App Store Connect.
 - Arons telefonprov.
+
+## Tillägg 2026-12-05 19:07: Angela Fables rättningar 347a4707 och 9bcaa844
+- Ljud som spelas direkt meddelar servern i bakgrunden (`startAudio`, texten till ElevenLabs) bara när ett ja redan är sparat: `RepetitionModel.tellsServerInBackground`, där `AIConsent.allows` är en vanlig Bool, så en obesvarad fråga ger false. Inget blad visas över en spelare som redan spelar. Testet `whatPlaysAtOnceTellsTheServerOnlyWithASavedYes` täcker nej, obesvarad och ja. *(verifierat i koden och testet)*
+- Ingen ny väg förbi spärren.
