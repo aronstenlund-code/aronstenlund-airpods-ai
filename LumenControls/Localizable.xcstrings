@@ -311,17 +311,6 @@
         }
       }
     },
-    "Lumen listening": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lumen lyssnar"
-          }
-        }
-      }
-    },
     "Lyssnar": {
       "extractionState": "manual",
       "localizations": {
@@ -463,17 +452,6 @@
         }
       }
     },
-    "Opens Lumen and starts listening.": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öppnar Lumen och börjar lyssna."
-          }
-        }
-      }
-    },
     "Pausa": {
       "extractionState": "manual",
       "localizations": {
@@ -550,17 +528,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pausa eller fortsätt EarMind"
-          }
-        }
-      }
-    },
-    "Pause or resume Lumen": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pausa eller fortsätt Lumen"
           }
         }
       }
@@ -648,17 +615,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Starta EarMind"
-          }
-        }
-      }
-    },
-    "Start Lumen": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starta Lumen"
           }
         }
       }

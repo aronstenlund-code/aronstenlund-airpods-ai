@@ -41,13 +41,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "EarMind can skip and pause songs in Apple Music when you say \"Lumen, nästa låt\"."
+            "value": "EarMind can skip and pause songs in Apple Music when you say \"EarMind, next song\"."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "EarMind kan byta och pausa låtar i Apple Music när du säger ”Lumen, nästa låt”."
+            "value": "EarMind kan byta och pausa låtar i Apple Music när du säger ”EarMind, nästa låt”."
           }
         }
       }
@@ -92,13 +92,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When you say \"Lumen, call Mum\", EarMind looks the name up in your contacts to find the number. The number stays on your phone. If several contacts match, their names are sent to EarMind's server so it can ask which one you mean."
+            "value": "When you say \"EarMind, call Mum\", EarMind looks the name up in your contacts to find the number. The number stays on your phone. If several contacts match, their names are sent to EarMind's server so it can ask which one you mean."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "När du säger ”Lumen, ring mamma” letar EarMind upp namnet i dina kontakter för att hitta numret. Numret stannar på telefonen. Om flera kontakter passar skickas deras namn till EarMinds server, så att EarMind kan fråga vem du menar."
+            "value": "När du säger ”EarMind, ring mamma” letar EarMind upp namnet i dina kontakter för att hitta numret. Numret stannar på telefonen. Om flera kontakter passar skickas deras namn till EarMinds server, så att EarMind kan fråga vem du menar."
           }
         }
       }

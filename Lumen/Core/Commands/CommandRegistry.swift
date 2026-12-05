@@ -71,8 +71,8 @@ enum CommandAction: String, CaseIterable, Codable, Sendable, Identifiable {
     /// Settings › Röstkommandon.
     var title: String {
         switch self {
-        case .musicHandOff: String(localized: "Pausa Lumen och spela musik")
-        case .backToLumen: String(localized: "Tillbaka till Lumen")
+        case .musicHandOff: String(localized: "Pausa EarMind och spela musik")
+        case .backToLumen: String(localized: "Tillbaka till EarMind")
         case .nextTrack: String(localized: "Nästa låt")
         case .previousTrack: String(localized: "Förra låten")
         case .pauseMusic: String(localized: "Pausa musiken")
@@ -373,7 +373,7 @@ enum CommandWarning: Equatable, Sendable {
         case .tooLong: String(localized: "Högst \(CommandPhraseStore.phraseLimit) tecken.")
         case .usedBy(let action): String(localized: "Används redan för \"\(action.title)\".")
         case .commonWords: String(localized: "Består av vanliga ord. Den kan sägas av misstag mitt i en fråga.")
-        case .soundsLikeAQuestion: String(localized: "Låter som början på en fråga. Säg \"Lumen\" före om den krockar.")
+        case .soundsLikeAQuestion: String(localized: "Låter som början på en fråga. Säg \"EarMind\" före om den krockar.")
         }
     }
 

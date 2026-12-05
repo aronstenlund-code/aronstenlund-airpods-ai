@@ -47,12 +47,14 @@ import Testing
     @Test func theScreenLineAndTheTipUseTheTable() {
         var added: [CommandAction: [String]] = [:]
         let standard = CommandTable(added: added, removed: [:])
-        #expect(CommandTips.line(for: .prov, table: standard) == "Säg ”Lumen, förhör mig”, ”Lumen, svara kortare” eller ”Lumen, pausa”.")
-        #expect(CommandTips.tip(.shorter, table: standard) == "Tips: säg ”Lumen, svara kortare” om svaren är för långa.")
+        #expect(CommandTips.line(for: .prov, table: standard) == "Säg ”EarMind, förhör mig”, ”EarMind, svara kortare” eller ”EarMind, pausa”.")
+        // D308 point 2: what is shown says EarMind; what the voice says keeps the spoken name.
+        #expect(CommandTips.tip(.shorter, table: standard) == "Tips: säg ”EarMind, svara kortare” om svaren är för långa.")
+        #expect(CommandTips.tip(.shorter, table: standard, name: WakeWord.name) == "Tips: säg ”Lumen, svara kortare” om svaren är för långa.")
         added[.shorter] = ["korta ner"]
         let removed: [CommandAction: Set<String>] = [.shorter: Set(CommandAction.shorter.defaultPhrases)]
         let own = CommandTable(added: added, removed: removed)
-        #expect(CommandTips.tip(.shorter, table: own) == "Tips: säg ”Lumen, korta ner” om svaren är för långa.")
+        #expect(CommandTips.tip(.shorter, table: own) == "Tips: säg ”EarMind, korta ner” om svaren är för långa.")
         #expect(CommandTips.top(for: .standard).count == 3)
     }
 }
