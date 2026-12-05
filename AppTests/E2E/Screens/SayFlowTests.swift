@@ -124,10 +124,19 @@ final class SayFlowTests: XCTestCase {
     private func playNow() -> Bool {
         var ok = true
         hideKeyboard()
-        if tap(["I en kvart"], "Hur länge? I en kvart", counted: false, quiet: true) { pause(1) } else { note("no 'I en kvart' under Hur länge?") }
+        // Run 47543870116: after a tap on "I en kvart" the text played once and ended in a few seconds (fake audio),
+        // so the card was gone before it was looked at. The answer must be chosen (`isSelected`) before Spela.
+        guard chooseHowLong("I en kvart") else { return miss("'I en kvart' under Hur länge? could not be chosen") }
         log.append("T36 the main button: \(find(Self.playLabels)?.label ?? "-")")
         guard playFromCard() else { return false }
+        // "Gör ljudet …" stands while the sound is made; wait for "Spelar i AirPods" (up to 20 s).
+        let soundBy = Date().addingTimeInterval(20)
+        while text(starting: "Spelar i AirPods") == nil, timeLeft() == nil, text(starting: "Gör ljudet") != nil, Date() < soundBy { pause(1) }
         pause(2)
+        if text(starting: "Spelar i AirPods") == nil, timeLeft() == nil {
+            log.append("T36 the card 2 s after Spela: \(Self.labels(in: app.debugDescription, kind: "StaticText").joined(separator: " | "))")
+            return miss("'I en kvart' is chosen, but the card no longer plays 2 s after Spela (it should go round for 15 min)")
+        }
         screen("spelar-kort", "Spelar i AirPods on the card (D284)")
         log.append("T36 the card: \(text(starting: "Spelar i AirPods") ?? "-")")
         if find(["Stoppa"]) == nil { ok = miss("no Stoppa while it plays") }
@@ -147,7 +156,7 @@ final class SayFlowTests: XCTestCase {
         if still { ok = miss("still 'Spelar i AirPods' 6 s after Stoppa") }
         answerReminder()
         openWrite()
-        if tap(["En gång"], "Hur länge? En gång (back)", counted: false, quiet: true) { pause(1) }
+        if !chooseHowLong("En gång") { note("could not choose 'En gång' back under Hur länge?") }
         return ok
     }
 
@@ -264,6 +273,21 @@ final class SayFlowTests: XCTestCase {
             let clock = label[..<range.lowerBound]
             return clock.contains(":") && clock.allSatisfy { $0.isNumber || $0 == ":" }
         }
+    }
+
+    /// Taps a "Hur länge?" answer and checks that it is the chosen one (the filled button has `isSelected`).
+    private func chooseHowLong(_ answer: String) -> Bool {
+        for n in 1...3 {
+            let button = app.buttons.matching(NSPredicate(format: "label ==[c] %@", answer)).firstMatch
+            guard button.waitForExistence(timeout: 3) else { log.append("T36 no '\(answer)' button (try \(n))"); continue }
+            if button.isSelected { log.append("T36 '\(answer)' is chosen (try \(n))"); return true }
+            if button.isHittable { button.tap() } else { button.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+            testTaps += 1
+            log.append(String(format: "TEST TAP at %6.1f s: Hur länge? %@ (try %d)", Date().timeIntervalSince(started), answer, n))
+            pause(1)
+            if app.buttons.matching(NSPredicate(format: "label ==[c] %@", answer)).firstMatch.isSelected { log.append("T36 '\(answer)' is chosen"); return true }
+        }
+        return false
     }
 
     private func stopOnCard() {
@@ -1652,6 +1676,12 @@ final class SayFlowTests: XCTestCase {
     private func tap(_ labels: [String], _ step: String, counted: Bool = true, quiet: Bool = false) -> Bool {
         guard var element = wait(labels, quiet ? 1.5 : 6) else {
             if !quiet { log.append("MISS: \(step): '\(labels[0])' not found") }
+            return false
+        }
+        // Run 47543870116: Stoppa on a card that had just played to its end was found and gone a moment later, and
+        // reading its frame stopped the whole test. Look once more before touching it.
+        guard element.exists else {
+            log.append("GONE: \(step): '\(labels[0])' went away before the tap")
             return false
         }
         // Run 44151565954 (A132): the card's Pausa and its text were on screen but not "hittable" to XCTest; swiping
