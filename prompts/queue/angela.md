@@ -666,3 +666,5 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
   - _Kelly (moln) 2026-12-05 (Ke108): listan finns i `docs/design/rizz-utseende.md` §4. Exakt två ändringar:_
     _(1) `Theme.swift` tagline `.rizz`: `"Flörtig wingman"` → ny nyckel `"Förslag när du lär känna någon"` (en "Suggestions when you get to know someone"), gamla nyckeln bort ur xcstrings;_
     _(2) `Theme.swift` symbol `.rizz`: `"heart"` → `"quote.bubble"`. Allt annat med Rizz/18+ står kvar; röstkommandona "Ge mig lite rizz"/"Flirtigare" rörs inte. Bilder på Byt läge/Fler lägen och 18+-bladet till mig._
+
+- [ ] **Releaseordning (D307, D308) – från Deangelo 2026-12-05 16:05.** Funktionsstopp: bara releasepunkter. (1) Hjälpchatten och Mina svar bakom spärren D299 (D308 punkt 1). (2) L1: inga synliga "Lumen", appen heter EarMind i texter och behörighetstexter (sv/en); väckningsordet orört. (3) A185. (4) A186 när Kellys Ke108-lista finns. (5) Gör A180 redo att köras samma timme som Team ID kommer (lista exakt vad agenterna sätter). Hela sviten grön efter varje, rad till Toby.

@@ -1,6 +1,6 @@
 # Lanseringsplan EarMind (Deangelo, 2026-12-01)
 
-**Mål:** (1) TestFlight till Aron och några testare, (2) sedan App Store. Inget laddas upp utan Arons ja.
+**Mål (D307):** släpp före jullovet. TestFlight senast **ons 9 dec**, inskickning senast **lör 12 dec**, i App Store senast **tor 17 dec**. Funktionsstopp: bara releasepunkter, Arons telefonfynd och Apples krav. Inget laddas upp utan Arons ja.
 
 ## Regler
 - Planen är en struktur: varje session tar nästa punkt i sin kö i prioritetsordning och väntar aldrig på ett annat spår om den kan förbereda något.
