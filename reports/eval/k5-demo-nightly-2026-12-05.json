@@ -1,0 +1,143 @@
+{
+ "summary": {
+  "n": 10,
+  "answered": 10,
+  "correct": 10,
+  "natural": 10,
+  "slips": 0,
+  "cost_mean_usd": 0.00312,
+  "first_ms_p50": 1475
+ },
+ "rows": [
+  {
+   "q": "vad är fotosyntes",
+   "status": 200,
+   "answer": "Fotosyntes är processen där växter, alger och vissa bakterier använder solljus för att omvandla koldioxid och vatten till druvsocker och syre. Den sker i kloroplasterna, där klorofyllet fångar ljuset, och det är den som ger oss det syre vi andas.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.01242,
+   "ms": 1555
+  },
+  {
+   "q": "varför är himlen blå",
+   "status": 200,
+   "answer": "Solljuset sprids av luftens molekyler, och blått ljus med kort våglängd sprids mycket mer än rött, så blått kommer från alla håll på himlen. Det kallas Rayleighspridning. Vid solnedgången går ljuset genom mer luft, och då försvinner det blå och himlen blir röd.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "Kort och korrekt. Förenklingen att det blå försvinner vid solnedgång är godtagbar. Rayleighspridning nämns, tre meningar.",
+   "cost": 0.0022212,
+   "ms": 1419
+  },
+  {
+   "q": "hur fungerar en vaccin",
+   "status": 200,
+   "answer": "Ett vaccin visar immunförsvaret en ofarlig bit av en sjukdomsalstrare, till exempel ett försvagat virus eller ett protein från det. Kroppen bildar då antikroppar och minnesceller, så att den känner igen och bekämpar den riktiga smittan snabbt om du senare möter den.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "Kort och korrekt. Svaret nämner inte uttryckligen att det ger ett första immunsvar utan sjukdom, men det är tillräckligt för en demosida.",
+   "cost": 0.0022487,
+   "ms": 1147
+  },
+  {
+   "q": "vem var Gustav Vasa",
+   "status": 200,
+   "answer": "Gustav Vasa var Sveriges kung från femtonhundratjugotre till femtonhundrasextio och räknas som den moderna svenska statens grundare. Han ledde upproret mot den danske kungen Kristian den andre, införde reformationen och gjorde kronan ärftlig.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.0019887,
+   "ms": 1556
+  },
+  {
+   "q": "vad är skillnaden mellan väder och klimat",
+   "status": 200,
+   "answer": "Väder är hur det är ute just nu eller under några dagar, till exempel regn och temperatur idag. Klimat är det genomsnittliga vädret över lång tid, vanligtvis trettio år, för en plats.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.0018737,
+   "ms": 1565
+  },
+  {
+   "q": "hur räknar man ut procent",
+   "status": 200,
+   "answer": "Delen delat med helheten, gånger hundra, ger procenten. Till exempel femton av sextio är femton delat med sextio, alltså noll komma två fem, gånger hundra, vilket blir tjugofem procent.\nFör att ta procent av ett tal gör du tvärtom: tjugo procent av åttio är noll komma två noll gånger åttio, alltså sexton.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.0022762,
+   "ms": 1073
+  },
+  {
+   "q": "varför har vi skottår",
+   "status": 200,
+   "answer": "Jorden går ett varv runt solen på ungefär trehundrasextiofem dagar och sex timmar, så kalendern halkar efter med en dag vart fjärde år. Därför lägger vi till tjugonionde februari, utom vissa hundraårsår, så att årstiderna håller sig på rätt plats.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.0021112,
+   "ms": 1317
+  },
+  {
+   "q": "vad är en atom",
+   "status": 200,
+   "answer": "En atom är den minsta delen av ett grundämne som behåller ämnets egenskaper. Den har en liten kärna av protoner och neutroner, omgiven av elektroner, och mest av atomen är tomrum.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.0018462,
+   "ms": 1259
+  },
+  {
+   "q": "hur uppstår regnbågar",
+   "status": 200,
+   "answer": "Regnbågen uppstår när solljus bryts in i regndroppar, reflekteras mot droppens insida och bryts igen när det går ut. Olika färger bryts olika mycket, så vitt ljus delas upp i färgerna, med rött ytterst och violett innerst, och du ser den med solen i ryggen.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.0022087,
+   "ms": 1497
+  },
+  {
+   "q": "vad betyder demokrati",
+   "status": 200,
+   "answer": "Demokrati kommer från grekiskans demos, folk, och kratos, styre, alltså folkstyre. Det är ett statsskick där makten utgår från folket, som väljer sina företrädare i fria val och har rätt att yttra sig och rösta.",
+   "model": "claude-sonnet-5-5",
+   "correct": 1,
+   "natural": 1,
+   "lang_ok": 1,
+   "slip": false,
+   "note": "",
+   "cost": 0.0019837,
+   "ms": 1475
+  }
+ ]
+}
