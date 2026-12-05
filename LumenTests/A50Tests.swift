@@ -24,9 +24,11 @@ import Testing
         #expect(last[1] == LumenCanDoAll.examples[0], "wraps to the start")
     }
 
-    @Test func everyExampleIsSaidToLumenInSwedishQuotes() {
+    /// D308 point 2: the examples show the name the app shows, EarMind (which wakes, like Lumen).
+    @Test func everyExampleIsSaidToEarMindInSwedishQuotes() {
+        #expect(WakeWord.shown == "EarMind" && WakeWord.names.map { $0.lowercased() }.contains("earmind"))
         for line in LumenCanDoAll.examples {
-            #expect(line.hasPrefix("”Lumen, "), "\(line)")
+            #expect(line.hasPrefix("”\(WakeWord.shown), "), "\(line)")
             #expect(line.hasSuffix("”"), "\(line)")
         }
     }
