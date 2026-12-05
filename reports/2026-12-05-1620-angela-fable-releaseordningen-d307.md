@@ -84,3 +84,20 @@ Inga.
 - Slå på länken i bladet när Kelly meddelar att /integritet är publicerad.
 - Tobys T70-tillägg: tryck på Inte nu ovanpå Nytt prov.
 - Arons prov på telefon.
+
+## Tillägg 2026-12-05 18:15 – efter Kellys granskning
+
+- **Kelly godkände D311** och orden i SE-bilden (svenska och engelska, ljust och mörkt).
+- **Bilden av bladet ovanpå Nytt prov och spelaren är omtagen** med de nya orden (Fable screens 47544755992,
+  commit fa9e38e6); den gamla visade texten från före D308.
+- **När bladet kan komma ovanpå spelaren (Kellys fråga).** Bilden är iscensatt för att visa att bladet hamnar
+  överst. I appen ställs frågan om ljud bara vid trycket på Spela eller Starta prov (`startAudio`), och i det
+  vanliga fallet väntar `RepetitionModel.start` på svaret innan spelaren börjar; hämtningen i bakgrunden frågar
+  aldrig. **Verifierat i koden, inte kört.**
+- **Ett undantag i kärnan, hittat när jag läste efter:** när allt ljud redan fanns på telefonen men provet aldrig
+  startats hos servern (A135, D219.2) spelade appen direkt och körde `startAudio` i bakgrunden med frågan påslagen.
+  Bladet kunde då komma några sekunder efter trycket, ovanpå en spelare som redan spelade, och "Inte nu" satte
+  provet som om rösttjänsten vore nere fast det riktiga ljudet spelade. Angela Schrute har rättat det på sin gren
+  `angela/r4` (bygge 47544832471): servern får besked i bakgrunden bara när ett ja redan är sparat. **Inte på main
+  när det här skrivs; hon landar och rapporterar det själv.** Mitt blad behövde ingen ändring.
+
