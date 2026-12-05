@@ -40,6 +40,27 @@ som syns i `repSay*`, `repPlayAnswer` eller `repShop`.** Inget sådant är ändr
   den engelska appen hamnar på den engelska delen där också.
 - **Kvar:** en rad (`showsPrivacyLink = true`) och testets förväntan, när Kelly säger att sidan är ute.
 
+## 5. Bladets ord efter D308 (hjälpchatten och Mina svar bakom spärren)
+
+Angela Schrute lade hjälpchatten ("Fråga om EarMind") och Mina svar bakom spärren (D308, D309, på main 16:34).
+Bladet visas därmed också före dem, men texten nämnde bara "Skriv åt mig, Sammanfatta och provfrågor".
+
+- **Kellys första nya ord stämde inte med koden, och jag lade inte in dem.** De sa att ElevenLabs "också skriver ut
+  det du säger i Mina svar", och raden om vad som stannar på telefonen var ändrad efter det. Men en inspelning i
+  Mina svar lämnar aldrig telefonen: telefonens egen taligenkänning skriver ut den
+  (`requiresOnDeviceRecognition = true`, `SleepRecorder.transcribe`), filen raderas, och bara texten går till
+  `/my-answers` (`AnswerRecorder.swift`, D120/D126). **Verifierat i koden, inte på telefon.** Kelly kontrollerade
+  samma rader, höll med och rättade sitt underlag (b53b0d82) och integritetssidan på Ke78-grenen.
+- **Inlagt (Kellys rättade ord, §1):** "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta,
+  provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du
+  fotar, bara för att göra det." / "What you type is read aloud by **ElevenLabs**. Write it for me, Summarize,
+  quiz questions, My answers and questions to the help are made by **Claude from Anthropic**. …" Raden "Din egen
+  inspelning, videor och telefonens egen modell stannar på telefonen." är oförändrad. Samma ord i kortet under
+  Integritet och samtycke. Testet (`theWordsAreKellys`, `theEnglishWordsAreKellys`) ändrades först.
+- **Bild:** `reports/2026-12-02-a184-bilder/d308-se-bladet-och-sidan-med-nya-orden.jpg` – iPhone SE, svenska och
+  engelska: den längre texten ryms utan att rulla, båda svaren i sikte; sidan Integritet och samtycke med kortet
+  först (Fable screens 47537387696, commit f003e5aa). **Verifierat i CI-bilderna.**
+
 ## Tester och bygge
 
 (fylls i när iOS-bygget har gått.)
