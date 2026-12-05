@@ -989,7 +989,7 @@ final class RepetitionModel {
     /// that is already an exam is asked about as that exam, so sound that exists costs nothing. Nil when the server
     /// cannot be asked; the app then says nothing about the cost, and the server answers at Spela.
     func sayCost(_ text: String, sound: SaySound = .plain) async -> DrillCost? {
-        guard let cloud else { return nil }
+        guard let cloud, Self.mayAskCost(for: sound, consent: aiConsent) else { return nil }
         let parts = SaidText.parts(text)
         guard !parts.isEmpty else { return nil }
         var drill = saidDrill(for: text, sound: sound)
@@ -1002,6 +1002,14 @@ final class RepetitionModel {
             drill.mixVoices = sound.mix ? true : nil
         }
         return try? await cloud.cost(drill)
+    }
+
+    /// D308 (D299; Oscar 2026-12-02): with a style and no chosen voice the server lets the model pick the voice, so
+    /// the style's words go to Anthropic already when the cost is asked for. Without a yes that cost is not asked
+    /// for (the app then says nothing about the cost, as when the server cannot be asked); nothing is asked of the
+    /// user here, the question comes at Spela.
+    static func mayAskCost(for sound: SaySound, consent: AIConsent?) -> Bool {
+        !sound.serverPicksVoice || consent?.allows != false
     }
 
     /// A132 (D215.6): a text from "Säg i AirPods" is being read (or waits for its sound) and has not reached its end.

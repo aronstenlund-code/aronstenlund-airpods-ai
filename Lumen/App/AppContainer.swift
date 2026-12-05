@@ -134,7 +134,9 @@ final class AppContainer {
         ListeningRemote.quiz = { [weak listening] in await listening?.quizFromShortcut() } // A44
         // A48 (D122): calendar, reminders, timers, alarms and notes for the agent.
         listening.myAnswers = MyAnswerStore() // A53 (D126)
-        listening.myAnswersClient = MyAnswersClient(config: .lumen, auth: auth, http: http)
+        let myAnswersClient = MyAnswersClient(config: .lumen, auth: auth, http: http)
+        myAnswersClient.consent = aiConsent // D308 (D299)
+        listening.myAnswersClient = myAnswersClient
         listening.logoVoteClient = LogoVoteClient(config: .lumen, auth: auth, http: http) // A54 (D127)
         #if LUMEN_TESTMODE
         listening.testMode = TestModeSettings() // A76 (D140): off unless switched on
@@ -282,6 +284,7 @@ final class AppContainer {
         repetitionModel.publishing = drillCloud as? DrillCloudClient // A83 (K49)
         repetitionModel.help = mock ? MockHelp() as any HelpAnswering
             : HelpClient(config: .lumen, auth: auth, http: http) as any HelpAnswering // A92 (K57)
+        (repetitionModel.help as? HelpClient)?.consent = aiConsent // D308 (D299)
         // A163 (D259): Komprimera; the phone's own model when the server cannot (D258). The mock mode has a pretend
         // shortener (no server, no model).
         let shortener: any TextShortening = mock ? MockTextShortener() : TextShortenClient(config: .lumen, auth: auth, http: http)
