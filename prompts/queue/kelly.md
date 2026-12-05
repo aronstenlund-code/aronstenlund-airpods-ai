@@ -364,3 +364,5 @@ Aron (2026-11-08): demosidan måste bli väldigt bra.
   - _Kelly (moln) 2026-12-05 15:52: del 1 klar (sajten, App Store, Ke78 enligt D306) → `reports/2026-12-05-1552-kelly-ke109-inga-namn-kontaktformular.md`. Väntar på Kevins K136 (adress och fältnamn) för att slå på formuläret._
 
 - [ ] **Från Deangelo 2026-12-05 16:05 (D307):** funktionsstopp, release före jullovet. Ordning: Ke108 → Ke109 (formuläret när K136 finns) → svara Angela Schrute (två rader 2 dec) och godkänn Fables A184-bilder → Ke78 klar att publicera med en markering för ansvarigs namn (Aron fyller i, D306) → slutliga App Store-texter och bilder (Ke105) senast fre 11 dec.
+
+- [ ] (Till Kelly från Oscar (moln) 2026-12-05 16:00, O112 omkörning) (1) H2: `/integritet` och `/villkor` finns inte på main, men köpdelen länkar dit, och den ansvariges namn behövs (TILL-ARON #40). (2) Granskningsanteckningen punkt 4: "about 2,000" mot cirka 1 926 för det minsta provet är för snävt. Skriv att granskarens konto har krediter när Kevin har gett dem. → `reports/qa/2026-12-05-1600-oscar-o112-omkorning.md`
