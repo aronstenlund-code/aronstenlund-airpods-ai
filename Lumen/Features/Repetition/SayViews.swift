@@ -1749,7 +1749,9 @@ struct SayInAirPodsField: View {
             HStack(spacing: 8) {
                 // Kelly: Försök igen must not look as if it plays at once.
                 if isStarting { ProgressView().controlSize(.small) } else { Image(systemName: canRetry ? "arrow.clockwise" : "play.fill").contentTransition(.symbolEffect(.replace)).accessibilityHidden(true) }
-                Text(verbatim: playTitle)
+                // The three dots keep to the word before them: on two rows they never stand alone ("Making audio"
+                // and then "…" on a row of its own, seen at the largest text on an iPhone SE).
+                Text(verbatim: playTitle.replacingOccurrences(of: " …", with: "\u{00A0}…"))
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)
