@@ -1,0 +1,1 @@
+{"endpoint": "https://xjczbzfkmbjdebwlccki.supabase.co/functions/v1/contact", "max": 2000, "fields": {"message": "message", "email": "email", "honeypot": "website", "lang": "lang"}, "extra": {"source": "web"}}
