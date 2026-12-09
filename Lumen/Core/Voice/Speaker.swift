@@ -244,7 +244,7 @@ final class Speaker {
                     try await apple.speak(request.text, language: request.language, voice: .appleDefault)
                     spokenCount += 1
                 } catch {
-                    Log.playback.error("\(apple.name, privacy: .public) failed too: \(error.localizedDescription, privacy: .public)")
+                    Log.playback.error("\(self.apple.name, privacy: .public) failed too: \(error.localizedDescription, privacy: .public)")
                     notice = VoiceNoticeText.cannotRead
                 }
             } else {
