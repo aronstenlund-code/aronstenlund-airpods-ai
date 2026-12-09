@@ -10116,12 +10116,12 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Cloud speech recognition (Scribe)"
+"key": "Cloud speech recognition (ElevenLabs)"
 },
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Lokal röstdetektor före Scribe"
+"key": "Skicka bara tal, inte tystnad"
 },
 {
 "comment": "",
@@ -10131,17 +10131,17 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Hämtar röstdetektorn (Silero, några MB, en gång)…"
+"key": "Hämtar röstdetektorn (några MB, en gång)…"
 },
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Bara tal skickas till Scribe; tystnad och brus stannar på telefonen."
+"key": "Bara tal skickas till ElevenLabs; tystnad och brus stannar på telefonen."
 },
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Röstdetektorn kunde inte laddas (%@). Allt ljud går till Scribe."
+"key": "Röstdetektorn kunde inte laddas (%@). Allt ljud går till ElevenLabs."
 },
 {
 "comment": "",
@@ -10291,12 +10291,12 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”."
+"key": "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet."
 },
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”."
+"key": "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten."
 },
 {
 "comment": "",
@@ -10421,7 +10421,7 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Hands-free: speak, pause, get a tutor-style answer, continue. Talking while it speaks interrupts it. Tuned on device."
+"key": "Hands-free: speak, pause, get a tutor-style answer, continue. Talking while it speaks interrupts it."
 },
 {
 "comment": "",
@@ -10436,7 +10436,7 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "EarMind tells you from the other person by input level. Tuned on device."
+"key": "EarMind tells you from the other person by input level."
 },
 {
 "comment": "",
@@ -11647,6 +11647,11 @@
 "comment": "",
 "file": "LumenShortcuts",
 "key": "Spela ditt band"
+},
+{
+"comment": "",
+"file": "SettingsView",
+"key": "How easily EarMind answers"
 }
 ]
 },

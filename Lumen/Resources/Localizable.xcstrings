@@ -3542,19 +3542,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Bara tal skickas till Scribe; tystnad och brus stannar på telefonen.": {
+    "Bara tal skickas till ElevenLabs; tystnad och brus stannar på telefonen.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Only speech is sent to Scribe; silence and noise stay on the phone."
+            "value": "Only speech is sent to ElevenLabs; silence and noise stay on the phone."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bara tal skickas till Scribe; tystnad och brus stannar på telefonen."
+            "value": "Bara tal skickas till ElevenLabs; tystnad och brus stannar på telefonen."
           }
         }
       },
@@ -4409,24 +4409,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear latency"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Cloud speech recognition (Scribe)": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Taligenkänning i molnet (Scribe)"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Cloud speech recognition (Scribe)"
           }
         }
       },
@@ -6083,7 +6065,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”.": {
+    "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -6095,7 +6077,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”."
+            "value": "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten."
           }
         }
       },
@@ -7880,13 +7862,13 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "EarMind tells you from the other person by input level. Tuned on device.": {
+    "EarMind tells you from the other person by input level.": {
       "extractionState": "manual",
       "localizations": {
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "EarMind skiljer dig från den andra personen på ljudnivån. Justeras på telefonen."
+            "value": "EarMind skiljer dig från den andra personen på ljudnivån."
           }
         }
       }
@@ -11240,13 +11222,13 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Hands-free: speak, pause, get a tutor-style answer, continue. Talking while it speaks interrupts it. Tuned on device.": {
+    "Hands-free: speak, pause, get a tutor-style answer, continue. Talking while it speaks interrupts it.": {
       "extractionState": "manual",
       "localizations": {
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Handsfree: prata, pausa, få ett lärarsvar, fortsätt. Pratar du medan den talar avbryts den. Finjusteras på enhet."
+            "value": "Handsfree: prata, pausa, få ett lärarsvar, fortsätt. Pratar du medan den talar avbryts den."
           }
         }
       }
@@ -11644,6 +11626,23 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "How easily EarMind answers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How easily EarMind answers"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hur lätt EarMind svarar"
+          }
+        }
+      }
+    },
     "Hur delar jag ett prov?": {
       "extractionState": "manual",
       "localizations": {
@@ -11878,19 +11877,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Hämtar röstdetektorn (Silero, några MB, en gång)…": {
+    "Hämtar röstdetektorn (några MB, en gång)…": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Getting the voice detector (Silero, a few MB, once)…"
+            "value": "Getting the voice detector (a few MB, once)…"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hämtar röstdetektorn (Silero, några MB, en gång)…"
+            "value": "Hämtar röstdetektorn (några MB, en gång)…"
           }
         }
       },
@@ -13787,7 +13786,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”.": {
+    "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -13799,7 +13798,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”."
+            "value": "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet."
           }
         }
       },
@@ -16059,24 +16058,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Logga %@, %@"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Lokal röstdetektor före Scribe": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Local voice detector before Scribe"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lokal röstdetektor före Scribe"
           }
         }
       },
@@ -21632,19 +21613,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Röstdetektorn kunde inte laddas (%@). Allt ljud går till Scribe.": {
+    "Röstdetektorn kunde inte laddas (%@). Allt ljud går till ElevenLabs.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "The voice detector couldn't be loaded (%@). All audio goes to Scribe."
+            "value": "The voice detector couldn't be loaded (%@). All audio goes to ElevenLabs."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Röstdetektorn kunde inte laddas (%@). Allt ljud går till Scribe."
+            "value": "Röstdetektorn kunde inte laddas (%@). Allt ljud går till ElevenLabs."
           }
         }
       },
@@ -22652,6 +22633,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skicka"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Skicka bara tal, inte tystnad": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Send only speech, not silence"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skicka bara tal, inte tystnad"
           }
         }
       },
