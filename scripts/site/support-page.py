@@ -82,6 +82,7 @@ T = {
         "c_send": "Send", "c_sending": "Sending …",
         "c_ok": "Thanks! We got your message.",
         "c_short": "Write a few words first.",
+        "c_many": "You've sent several messages in a short time. Try again in an hour.",
         "c_bademail": "Check the email address, or leave it empty.",
         "c_err": "It didn't send. Try again in a while, or write to us in the app: <b>Settings › Feedback and suggestions</b>.",
         "c_fine": "We use your email only to answer you.",
@@ -141,6 +142,7 @@ T = {
         "c_send": "Skicka", "c_sending": "Skickar …",
         "c_ok": "Tack! Vi har fått ditt meddelande.",
         "c_short": "Skriv några ord först.",
+        "c_many": "Du har skickat flera meddelanden på kort tid. Försök igen om en timme.",
         "c_bademail": "Kolla e-postadressen, eller lämna den tom.",
         "c_err": "Det gick inte att skicka. Försök igen om en stund, eller skriv till oss i appen: <b>Inställningar › Feedback och förslag</b>.",
         "c_fine": "Vi använder din e-post bara för att svara dig.",
@@ -204,7 +206,7 @@ def contact(t):
         return ""
     f = FORM["fields"]
     cfg = json.dumps({"url": FORM["endpoint"], "f": f, "extra": FORM.get("extra", {}), "lang": t["lang"],
-                      "t": {k: t[k] for k in ("c_send", "c_sending", "c_ok", "c_short", "c_bademail", "c_err")}},
+                      "t": {k: t[k] for k in ("c_send", "c_sending", "c_ok", "c_short", "c_bademail", "c_many", "c_err")}},
                      ensure_ascii=False).replace("</", "<\\/")
     mx = int(FORM.get("max", 2000))
     return f"""<section class="contact paper" id="contact" aria-labelledby="contact-h">
@@ -212,7 +214,7 @@ def contact(t):
   <p>{html.escape(t['c_p'])}</p>
   <form id="cform" novalidate>
     <label for="cmsg">{html.escape(t['c_msg'])}</label>
-    <textarea id="cmsg" name="message" maxlength="{mx}" required></textarea>
+    <textarea id="cmsg" name="message" minlength="5" maxlength="{mx}" required></textarea>
     <label for="cemail">{html.escape(t['c_email'])} <span>{html.escape(t['c_opt'])}</span></label>
     <input id="cemail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254">
     <div class="hp" aria-hidden="true"><label for="cweb">Website</label><input id="cweb" name="website" tabindex="-1" autocomplete="off"></div>
@@ -225,11 +227,13 @@ def contact(t):
 (function(){{var C={cfg};var F=document.getElementById("cform"),B=document.getElementById("csend"),L=document.getElementById("cmsgline");
 function say(h,e){{L.innerHTML=h;L.className="msg"+(e?" err":"");}}
 F.addEventListener("submit",function(ev){{ev.preventDefault();var m=document.getElementById("cmsg").value.trim(),e=document.getElementById("cemail").value.trim();
-if(m.length<2){{say(C.t.c_short,true);document.getElementById("cmsg").focus();return;}}
+if(m.length<5){{say(C.t.c_short,true);document.getElementById("cmsg").focus();return;}}
 if(e&&!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(e)){{say(C.t.c_bademail,true);document.getElementById("cemail").focus();return;}}
 var b={{}};for(var k in C.extra)b[k]=C.extra[k];b[C.f.message]=m;if(e)b[C.f.email]=e;if(C.f.honeypot)b[C.f.honeypot]=document.getElementById("cweb").value;if(C.f.lang)b[C.f.lang]=C.lang;
 B.disabled=true;B.textContent=C.t.c_sending;say("",false);
-fetch(C.url,{{method:"POST",headers:{{"content-type":"application/json"}},body:JSON.stringify(b)}}).then(function(r){{if(!r.ok)throw 0;F.reset();say(C.t.c_ok,false);}})
+fetch(C.url,{{method:"POST",headers:{{"content-type":"application/json"}},body:JSON.stringify(b)}}).then(function(r){{if(r.ok){{F.reset();say(C.t.c_ok,false);return;}}
+return r.json().catch(function(){{return {{}};}}).then(function(j){{var c=(j&&j.error&&j.error.code)||"";
+say(c==="message_too_short"?C.t.c_short:c==="invalid_email"?C.t.c_bademail:r.status===429?C.t.c_many:C.t.c_err,true);}});}})
 .catch(function(){{say(C.t.c_err,true);}}).then(function(){{B.disabled=false;B.textContent=C.t.c_send;}});}});}})();
 </script>"""
 
