@@ -1093,7 +1093,7 @@
  "Rösten som läser upp svaren, eller tyst.": "The voice that reads the answers aloud, or silent.",
  "Röster": "Voices",
  "Röstkommandon": "Voice commands",
- "Röstmodellen kunde inte laddas. EarMind använder ljudnivån i stället.": "The voice model couldn't be loaded. EarMind uses the sound level instead.",
+ "Röstmodellen kunde inte laddas. EarMind skiljer din röst från andras på hur stark den är i stället.": "The voice model couldn't be loaded. EarMind tells your voice from others by how loud it is instead.",
  "Röstmodellen kunde inte laddas. Försök igen med internet.": "The voice model couldn't be loaded. Try again with internet.",
  "Röstmodellen laddas ner (en gång, cirka 30 MB).": "The voice model is downloading (once, about 30 MB).",
  "Röstprofil": "Voice profile",

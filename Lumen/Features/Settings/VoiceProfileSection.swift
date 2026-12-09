@@ -33,7 +33,7 @@ struct VoiceProfileSection: View {
             if case .loading = speakers.loader.status {
                 Text("Röstmodellen laddas ner (en gång, cirka 30 MB).").font(.footnote).foregroundStyle(.secondary)
             } else if case .unavailable = speakers.loader.status {
-                Text("Röstmodellen kunde inte laddas. EarMind använder ljudnivån i stället.")
+                Text("Röstmodellen kunde inte laddas. EarMind skiljer din röst från andras på hur stark den är i stället.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
             if let notice { Text(notice).font(.footnote).foregroundStyle(.secondary) }

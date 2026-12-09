@@ -90,7 +90,7 @@ Läst i koden och i de tester som finns; inget nytt fel.
 | Samma rad när inte heller iPhonens röst kunde läsa | "No voice installed for sv-SE" med flera | "Det gick inte att läsa upp svaret." |
 | Taligenkänning | "Använder iPhonens taligenkänning: " + vårt skäl | "Använder iPhonens taligenkänning just nu." |
 | Röstdetektorn | "… kunde inte laddas (LumenVAD not linked) …" | "Röstdetektorn kunde inte laddas. Allt ljud går till ElevenLabs." |
-| Röstmodellen | "Röstmodellen kunde inte laddas: " + skälet | "Röstmodellen kunde inte laddas. EarMind använder ljudnivån i stället." |
+| Röstmodellen | "Röstmodellen kunde inte laddas: " + skälet | "Röstmodellen kunde inte laddas. EarMind skiljer din röst från andras på hur stark den är i stället." (Kellys ord 22:15; mitt första förslag var "… använder ljudnivån i stället.") |
 
 Skälen skrivs i loggen i stället. Raderna är på appens språk, svenska och engelska.
 

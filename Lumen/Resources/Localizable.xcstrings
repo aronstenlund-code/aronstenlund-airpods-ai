@@ -21811,19 +21811,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Röstmodellen kunde inte laddas. EarMind använder ljudnivån i stället.": {
+    "Röstmodellen kunde inte laddas. EarMind skiljer din röst från andras på hur stark den är i stället.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "The voice model couldn't be loaded. EarMind uses the sound level instead."
+            "value": "The voice model couldn't be loaded. EarMind tells your voice from others by how loud it is instead."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Röstmodellen kunde inte laddas. EarMind använder ljudnivån i stället."
+            "value": "Röstmodellen kunde inte laddas. EarMind skiljer din röst från andras på hur stark den är i stället."
           }
         }
       },
