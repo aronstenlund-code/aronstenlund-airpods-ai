@@ -9926,7 +9926,7 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har pluggat."
+"key": "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat."
 },
 {
 "comment": "",
@@ -9991,7 +9991,7 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Rösten läser i 0,70 och resten av tiden blir pauser."
+"key": "Rösten läser så långsamt den kan, och resten blir pauser."
 },
 {
 "comment": "",
@@ -11652,6 +11652,11 @@
 "comment": "",
 "file": "SettingsView",
 "key": "How easily EarMind answers"
+},
+{
+"comment": "",
+"file": "SettingsView",
+"key": "Tempo i proven"
 }
 ]
 },

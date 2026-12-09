@@ -21757,19 +21757,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Rösten läser i 0,70 och resten av tiden blir pauser.": {
+    "Rösten läser så långsamt den kan, och resten blir pauser.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "The voice reads at 0.70 and the rest of the time becomes pauses."
+            "value": "The voice reads as slowly as it can, and the rest becomes pauses."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rösten läser i 0,70 och resten av tiden blir pauser."
+            "value": "Rösten läser så långsamt den kan, och resten blir pauser."
           }
         }
       },
@@ -27687,6 +27687,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Tempo i proven": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quiz tempo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo i proven"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Tempo, %@": {
       "extractionState": "manual",
       "localizations": {
@@ -30011,19 +30029,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har pluggat.": {
+    "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Each reminder comes at most once a day, and not on days you have already studied."
+            "value": "Each reminder comes at most once a day, and not on days you have already practiced."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har pluggat."
+            "value": "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat."
           }
         }
       },

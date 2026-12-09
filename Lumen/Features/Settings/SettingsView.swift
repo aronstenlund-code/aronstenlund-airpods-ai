@@ -93,7 +93,7 @@ struct SettingsView: View {
                 // the study plan's older one after it. Nothing is removed.
                 if let repetition = model.repetition {
                     PracticeReminderSection(model: repetition,
-                                            mergedFooter: String(localized: "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har pluggat.")) {
+                                            mergedFooter: String(localized: "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat.")) {
                         studyReminderRows(merged: true)
                     }
                 } else {
@@ -153,9 +153,9 @@ struct SettingsView: View {
                             ForEach(RepetitionModel.tempos, id: \.self) { Text(RepetitionModel.tempoLabel($0)).tag($0) }
                         }
                         .font(.body) // A87: the repetition's settings in the system's text style, as its screens
-                    } header: { Text("Starta prov") } footer: {
+                    } header: { Text("Tempo i proven") } footer: { // Kelly 2026-12-09: "Starta prov" read as a button
                         Text(repetitionTempo < RepetitionPlayer.lowestVoiceRate
-                             ? "Rösten läser i 0,70 och resten av tiden blir pauser."
+                             ? "Rösten läser så långsamt den kan, och resten blir pauser."
                              : "Hur fort frågor och svar läses upp. Gäller nästa gång du startar ett prov.")
                     }
                     Section { // A89 (D162)
