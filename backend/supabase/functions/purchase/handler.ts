@@ -52,11 +52,15 @@ export interface PurchaseDeps {
   /** accepted roots (SHA-256 hex): production only Apple Root CA - G3 */
   roots: string[];
   bundleId: string;
+  /** K137 (D312): every accepted bundle id (the current one and the old ones until TestFlight); default [bundleId] */
+  bundleIds?: string[];
   /** K98 (D224): welcome credits and invitations (App Attest) */
   rewards?: RewardStore;
   attest?: {
     /** "<TEAMID>.<bundle id>"; null = not configured (Aron sets APPLE_TEAM_ID) */
     appId: string | null;
+    /** K137: every accepted "<TEAMID>.<bundle id>"; default [appId] */
+    appIds?: string[];
     allowDevelopment: boolean;
     rootDer: Uint8Array;
     roots: string[];
@@ -84,6 +88,10 @@ const json = (body: unknown, status = 200) =>
 
 export function createPurchaseHandler(deps: PurchaseDeps) {
   const now = deps.now ?? (() => Date.now());
+  // K137 (D312): se.earmind.app first, the old ids still accepted until TestFlight
+  const accepted = deps.bundleIds?.length ? deps.bundleIds : [deps.bundleId];
+  const bundleOk = (b: string) => accepted.includes(b);
+  const appIds = () => deps.attest?.appIds?.length ? deps.attest.appIds : deps.attest?.appId ? [deps.attest.appId] : [];
 
   async function transaction(jws: unknown): Promise<Transaction> {
     if (typeof jws !== "string" || jws.length > 20_000) throw new HttpError(400, "invalid_request", "jws is required");
@@ -94,7 +102,7 @@ export function createPurchaseHandler(deps: PurchaseDeps) {
       if (e instanceof InvalidJws) throw new Refusal(422, "purchase_invalid", "Köpet gick inte att kontrollera.", { reason: e.reason });
       throw e;
     }
-    if (t.bundleId !== deps.bundleId) throw new Refusal(422, "purchase_invalid", "Köpet gick inte att kontrollera.", { reason: "bundle" });
+    if (!bundleOk(t.bundleId)) throw new Refusal(422, "purchase_invalid", "Köpet gick inte att kontrollera.", { reason: "bundle" });
     if (!t.transactionId || !t.productId) throw new Refusal(422, "purchase_invalid", "Köpet gick inte att kontrollera.", { reason: "fields" });
     return t;
   }
@@ -172,7 +180,7 @@ export function createPurchaseHandler(deps: PurchaseDeps) {
       if (e instanceof InvalidJws) return json({ error: { code: "purchase_invalid", message: "invalid", fallback: false }, reason: e.reason }, 422);
       throw e;
     }
-    if (n.data?.bundleId && n.data.bundleId !== deps.bundleId) return json({ ok: true, ignored: "bundle" });
+    if (n.data?.bundleId && !bundleOk(n.data.bundleId)) return json({ ok: true, ignored: "bundle" });
     if (!n.data?.signedTransactionInfo) return json({ ok: true, ignored: "no_transaction" });
     const t = await transaction(n.data.signedTransactionInfo);
     const type = n.notificationType ?? "";
@@ -230,8 +238,9 @@ export function createPurchaseHandler(deps: PurchaseDeps) {
       // K130: what is on, for the agents after a setting (no secrets: the app id is in every copy of the app)
       if (b?.action === "status") {
         return json({
-          attest: { configured: !!deps.attest?.appId, app_id: deps.attest?.appId ?? null, development: !!deps.attest?.allowDevelopment },
+          attest: { configured: !!deps.attest?.appId, app_id: deps.attest?.appId ?? null, app_ids: appIds(), development: !!deps.attest?.allowDevelopment },
           bundle_id: deps.bundleId,
+          bundle_ids: accepted,
           purchase_root: deps.roots.length ? "Apple Root CA - G3 (pinned)" : "none",
         });
       }
@@ -250,7 +259,7 @@ export function createPurchaseHandler(deps: PurchaseDeps) {
         if (!(await deps.attest.useChallenge(user.id, ch))) throw new Refusal(422, "attest_invalid", "Försök igen.", { reason: "challenge" });
         try {
           await verifyAttestation(keyId, Uint8Array.from(atob(att), (c) => c.charCodeAt(0)), new TextEncoder().encode(ch), {
-            roots: deps.attest.roots, rootDer: deps.attest.rootDer, appId: deps.attest.appId, allowDevelopment: deps.attest.allowDevelopment,
+            roots: deps.attest.roots, rootDer: deps.attest.rootDer, appId: deps.attest.appId, appIds: appIds(), allowDevelopment: deps.attest.allowDevelopment,
           });
         } catch (e) {
           if (e instanceof InvalidAttestation) throw new Refusal(422, "attest_invalid", "Telefonen gick inte att kontrollera.", { reason: e.reason });
