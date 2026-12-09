@@ -1749,10 +1749,14 @@ struct SayInAirPodsField: View {
             HStack(spacing: 8) {
                 // Kelly: Försök igen must not look as if it plays at once.
                 if isStarting { ProgressView().controlSize(.small) } else { Image(systemName: canRetry ? "arrow.clockwise" : "play.fill").contentTransition(.symbolEffect(.replace)).accessibilityHidden(true) }
-                Text(verbatim: playTitle)
+                // The three dots keep to the word before them: on two rows they never stand alone ("Making audio"
+                // and then "…" on a row of its own, seen at the largest text on an iPhone SE).
+                Text(verbatim: playTitle.replacingOccurrences(of: " …", with: "\u{00A0}…"))
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)
+                    // Kelly (2026-12-09): with two rows the button is two rows high; the words are never cut.
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .font(.title3.weight(.semibold)) // Ke104 (1): the one filled button, and the biggest words on the card
             .frame(maxWidth: .infinity, minHeight: 34)
