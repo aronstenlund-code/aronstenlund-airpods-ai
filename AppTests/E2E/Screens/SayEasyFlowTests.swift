@@ -197,7 +197,7 @@ final class SayEasyFlowTests: XCTestCase {
         springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
         app = XCUIApplication()
-        expectedSections = 5
+        expectedSections = 6
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launch()
@@ -207,6 +207,7 @@ final class SayEasyFlowTests: XCTestCase {
         guard section("En fråga utan ja: bladet före något skickas, Inte nu, raden, inget svar", { askHelp(dismissBySwipe: false) }) else { return }
         section("Samma fråga igen: bladet igen, svep nedåt är Inte nu, inget svar", { askHelp(dismissBySwipe: true) })
         section("En skriven fråga lämnar fältet när man trycker Skicka", { typedQuestion() })
+        section("En skriven fråga med appens knapp help.send", { typedQuestion(appButton: true) })
     }
 
     /// T72 (Toby (moln), queue row 216, D313): the D269 flow from Angela Schrute 2026-11-27 01:20 through the views.
@@ -376,26 +377,33 @@ final class SayEasyFlowTests: XCTestCase {
 
     /// Runs 47562229533 and 47564185642: a typed question stayed in the field after Skicka and after return; no bubble,
     /// no sheet, no call. It must leave the field and come up in the chat (then the sheet asks; Inte nu here, D282).
-    private func typedQuestion() -> Bool {
+    /// Angela Fable 2026-12-09 22:40 (D316): `find(["Skicka"])` hit the keyboard's send key, which in the field of
+    /// several lines only made a new line; now that key sends too. `appButton`: the app's own button `help.send`,
+    /// which no run had pressed before.
+    private func typedQuestion(appButton: Bool = false) -> Bool {
         if let done = find(["Klar"]) { done.tap(); log.append("TAP Klar (the chat closes)"); pause(1.5) }
         guard reopenHelpChat() else { return miss("the chat did not open again") }
-        let field = app.textFields["Fråga om EarMind"].exists ? app.textFields["Fråga om EarMind"] : app.textViews["Fråga om EarMind"]
+        let byId = app.descendants(matching: .any)["help.field"]
+        let field = byId.exists ? byId : app.textFields["Fråga om EarMind"].exists ? app.textFields["Fråga om EarMind"] : app.textViews["Fråga om EarMind"]
         guard field.waitForExistence(timeout: 8) else { return miss("no field 'Fråga om EarMind'") }
         field.tap()
         pause(0.5)
         field.typeText("Hur gör jag ett prov?")
         pause(0.5)
         let typed = NSPredicate(format: "value CONTAINS[c] 'Hur gör jag ett prov'")
-        guard let send = find(["Skicka"]) else { return miss("no Skicka") }
-        log.append("before Skicka: Skicka enabled \(send.isEnabled), hittable \(send.isHittable)")
+        let appSend = app.buttons["help.send"]
+        guard let send = appButton ? (appSend.exists ? appSend : nil) : find(["Skicka"]) else {
+            return miss(appButton ? "no button help.send" : "no Skicka")
+        }
+        log.append("before \(appButton ? "help.send" : "Skicka"): enabled \(send.isEnabled), hittable \(send.isHittable)")
         send.tap()
-        log.append("TAP Skicka")
+        log.append(appButton ? "TAP help.send (the app's button)" : "TAP Skicka (the first match: the keyboard's key)")
         pause(3)
         let asked = label(containing: "Hur gör jag ett prov") != nil
         let stillTyped = app.textViews.matching(typed).firstMatch.exists || app.textFields.matching(typed).firstMatch.exists
         let sheet = consentSheet()
         log.append("3 s after Skicka: the question in the chat \(asked), still in the field \(stillTyped), sheet \(sheet)")
-        shoot("t71-skriven-fraga")
+        shoot(appButton ? "t71-skriven-fraga-help-send" : "t71-skriven-fraga")
         if sheet, let notNow = sheetButton("ai.notNow", "Inte nu") { notNow.tap(); log.append("TAP Inte nu"); pause(1.5) }
         if !asked && !sheet { return miss("a typed question stayed in the field after Skicka: no question in the chat, no sheet, nothing sent") }
         return true
