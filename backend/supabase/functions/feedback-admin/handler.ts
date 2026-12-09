@@ -59,7 +59,7 @@ export function createAdminHandler(deps: AdminDeps) {
       const url = new URL(req.url);
       const limit = Math.max(1, Math.min(500, Number(url.searchParams.get("limit") ?? "50") || 50));
       const type = url.searchParams.get("type");
-      const filter = type && ["report", "app", "suggestion"].includes(type)
+      const filter = type && ["report", "app", "suggestion", "contact"].includes(type)
         ? `&type=eq.${type}`
         : "";
       const rows = await deps.select(
@@ -70,12 +70,12 @@ export function createAdminHandler(deps: AdminDeps) {
       >[];
       if (url.searchParams.get("format") === "html") {
         const body = rows.map((r) =>
-          `<tr><td>${esc(r.created_at)}</td><td>${esc(r.status)}</td><td>${esc(r.type)}</td><td>${esc(r.mode)}/${
+          `<tr><td>${esc(r.created_at)}</td><td>${esc(r.status)}</td><td>${esc(r.type)}</td><td>${esc(r.source)}</td><td>${esc(r.mode)}/${
             esc(r.persona)
-          }</td><td>${esc(r.fragment)}</td><td>${esc(r.answer)}</td><td>${esc(r.comment)}</td></tr>`
+          }</td><td>${esc(r.fragment)}</td><td>${esc(r.answer)}</td><td>${esc(r.comment)}</td><td>${esc(r.contact_email)}</td></tr>`
         ).join("");
         return new Response(
-          `<!doctype html><meta charset="utf-8"><title>Lumen feedback</title><table border="1" cellpadding="4"><tr><th>tid</th><th>status</th><th>typ</th><th>läge</th><th>fråga</th><th>svar</th><th>kommentar</th></tr>${body}</table>`,
+          `<!doctype html><meta charset="utf-8"><title>Lumen feedback</title><table border="1" cellpadding="4"><tr><th>tid</th><th>status</th><th>typ</th><th>källa</th><th>läge</th><th>fråga</th><th>svar</th><th>kommentar</th><th>e-post</th></tr>${body}</table>`,
           {
             status: 200,
             headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
