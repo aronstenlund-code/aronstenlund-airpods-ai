@@ -1,0 +1,43 @@
+repSayReminder: 10 issues (contrast 1, dynamicType 7, textClipped 2), audit 5 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: (none)
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Påminnelse i morgon 07:00' identifier='say.later' frame={{36, 188}, {272, 88.5}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Nytt prov' identifier='' frame={{20, 624}, {157, 34}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Fotosyntesen' identifier='' frame={{107, 452.5}, {154.5, 79.5}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Ditt band · 2 klipp · ca 1 min' identifier='say.band.summary' frame={{32, 368.5}, {294.5, 72}}
+
+ISSUE 6 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Glosor vecka 12: hund –…' identifier='' frame={{107, 567}, {177.5, 79.5}}
+
+ISSUE 7 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Vad vill du höra i örat?' identifier='say.question' frame={{20, 78}, {245.5, 82}}
+
+ISSUE 8 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='say.later.cancel' frame={{32, 282.5}, {118.5, 44}}
+
+ISSUE 9 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Påminnelse i morgon 07:00' identifier='say.later' frame={{36, 188}, {272, 88.5}}
+
+ISSUE 10 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Glosor vecka 12: hund –…' identifier='' frame={{107, 567}, {177.5, 79.5}}

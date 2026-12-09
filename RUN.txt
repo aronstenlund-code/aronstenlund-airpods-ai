@@ -1,0 +1,4 @@
+run: 48352150796
+commit: 1389fabe6c21c0a19b64e825d0eb3668eab84a4e
+device: iPhone SE (3rd generation)
+text_size: accessibility-extra-extra-extra-large

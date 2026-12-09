@@ -1,0 +1,68 @@
+Attributes: Application, 0x11872bc00, pid: 27539, label: 'EarMind'
+Element subtree:
+ →Application, 0x11872bc00, pid: 27539, label: 'EarMind'
+    Window (Main), 0x11872bd40, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x11872be80, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x11872b0c0, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x11872b200, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x11872b340, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x11872b480, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x11872b5c0, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Nytt prov'
+                  Other, 0x11872b700, {{20.0, 24.0}, {83.5, 36.0}}, label: 'Avbryt'
+                    Other, 0x11872b840, {{20.0, 24.0}, {83.5, 36.0}}
+                      Button, 0x11872c000, {{20.0, 24.0}, {83.5, 36.0}}, label: 'Avbryt'
+                  StaticText, 0x11872c140, {{143.0, 29.0}, {89.0, 26.0}}, label: 'Nytt prov'
+                  Button, 0x11872c280, {{318.5, 24.0}, {36.5, 36.0}}, label: 'Fråga om EarMind'
+                Other, 0x11872c3c0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x11872c500, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x11872c640, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x11872c780, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x11872c8c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x11872ca00, {{-16.0, -1260.0}, {407.0, 1481.5}}
+                          Other, 0x11872cb40, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x11872cc80, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x11872cdc0, {{16.0, 109.0}, {343.0, 95.0}}
+                            Other, 0x11872cf00, {{16.0, 109.0}, {343.0, 95.0}}
+                              Other, 0x11872d040, {{16.0, 109.0}, {343.0, 95.0}}
+                            Other, 0x11872d180, {{16.0, 109.0}, {343.0, 95.0}}
+                              Other, 0x11872d2c0, {{16.0, 109.0}, {343.0, 95.0}}
+                                Other, 0x11872d400, {{16.0, 109.0}, {343.0, 95.0}}
+                                  TextField, 0x11872d540, {{32.0, 124.0}, {311.0, 65.0}}, label: 'Provets namn', placeholderValue: 'Provets namn', value: Biologiprovet
+                          Other, 0x11872d680, {{-16.0, 221.5}, {407.0, 918.5}}
+                          Cell, 0x11872d7c0, {{16.0, 221.5}, {343.0, 83.5}}
+                            Other, 0x11872d900, {{16.0, 221.5}, {343.0, 83.5}}
+                            Other, 0x11872da40, {{16.0, 221.5}, {343.0, 83.5}}
+                              Other, 0x11872db80, {{16.0, 221.5}, {343.0, 83.5}}
+                                Other, 0x11872dcc0, {{16.0, 221.5}, {343.0, 83.5}}
+                                  StaticText, 0x11872de00, {{16.0, 221.5}, {343.0, 83.5}}, label: 'Gör'
+                          Cell, 0x11872df40, {{16.0, 305.0}, {343.0, 59.0}}
+                            Other, 0x11872e080, {{16.0, 305.0}, {343.0, 59.0}}
+                              Other, 0x11872e1c0, {{16.0, 305.0}, {343.0, 59.0}}
+                                Other, 0x11872e300, {{16.0, 305.0}, {343.0, 59.0}}
+                            Other, 0x11872e440, {{16.0, 305.0}, {343.0, 59.0}}
+                              Other, 0x11872e580, {{16.0, 305.0}, {343.0, 59.0}}
+                                Other, 0x11872e6c0, {{16.0, 305.0}, {343.0, 59.0}}
+                                  SegmentedControl, 0x11872e800, {{16.0, 319.0}, {343.0, 31.0}}
+                                    Button, 0x11872e940, {{16.0, 319.0}, {171.0, 32.0}}, label: 'Frågor'
+                                    Button, 0x11872ea80, {{187.0, 319.0}, {172.0, 32.0}}, label: 'Läs upp texten', Selected
+                          Cell, 0x11872ebc0, {{16.0, 364.0}, {343.0, 776.0}}
+                            Other, 0x11872ed00, {{16.0, 364.0}, {343.0, 776.0}}
+                            Other, 0x11872ee40, {{16.0, 364.0}, {343.0, 776.0}}
+                              Other, 0x11872ef80, {{16.0, 364.0}, {343.0, 776.0}}
+                                Other, 0x11872f0c0, {{16.0, 364.0}, {343.0, 776.0}}
+                                  StaticText, 0x11872f200, {{32.0, 372.0}, {306.5, 403.0}}, label: 'EarMind läser upp materialet som en löpande text, utan frågor. Du pausar och hoppar mellan meningar med AirPods.'
+                                  StaticText, 0x11872f340, {{32.0, 781.0}, {282.5, 353.0}}, label: 'Texten räknas som en fråga per påbörjade 800 tecken, ungefär en tredjedel av en boksida.'
+                          Other, 0x11872f480, {{342.0, 74.0}, {30.0, 501.5}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                            Other, 0x11872f5c0, {{369.0, 565.5}, {3.0, 7.0}}
+                          Other, 0x11872f700, {{342.0, 74.0}, {30.0, 501.5}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                            Other, 0x11872f840, {{369.0, 565.5}, {3.0, 7.0}}
+                        Button, 0x11872f980, {{20.0, 595.5}, {335.0, 63.5}}, label: 'Skapa uppläsning'
+                Other, 0x11872fac0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x11872fc00, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x11872bc00, pid: 27539, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'com.rsolutions.lumen'
+  Output: {
+    Application, 0x11872fd40, pid: 27539, label: 'EarMind'
+  }

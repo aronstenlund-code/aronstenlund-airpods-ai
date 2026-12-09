@@ -1,0 +1,64 @@
+Attributes: Application, 0x10526ef80, pid: 14751, label: 'EarMind'
+Element subtree:
+ →Application, 0x10526ef80, pid: 14751, label: 'EarMind'
+    Window (Main), 0x10526f0c0, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x10526f200, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x10526f340, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x10526f480, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x10526f5c0, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x10526f700, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x10526f840, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Prov'
+                  StaticText, 0x10526f980, {{187.0, 41.5}, {1.0, 1.0}}, label: 'Prov'
+                    Other, 0x10526fac0, {{187.0, 41.5}, {1.0, 1.0}}
+                      Other, 0x10526fc00, {{187.0, 41.5}, {1.0, 1.0}}
+                  Button, 0x10526fd40, {{245.0, 24.0}, {47.5, 36.0}}, label: 'Inställningar'
+                  Button, 0x10526fe80, {{308.5, 24.0}, {46.5, 36.0}}, label: 'Mer'
+                Other, 0x1159fc000, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1159fc140, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x1159fc280, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x1159fc3c0, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x1159fc500, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x1159fc640, {{-16.0, -1256.0}, {407.0, 1993.5}}
+                          Other, 0x1159fc780, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x1159fc8c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x1159fca00, {{16.0, 78.0}, {343.0, 653.5}}
+                            Other, 0x1159fcb40, {{16.0, 78.0}, {343.0, 653.5}}
+                              Other, 0x1159fcc80, {{16.0, 78.0}, {343.0, 653.5}}
+                                Other, 0x1159fcdc0, {{16.0, 78.0}, {343.0, 653.5}}
+                            Other, 0x1159fcf00, {{16.0, 78.0}, {343.0, 653.5}}
+                              Other, 0x1159fd040, {{16.0, 78.0}, {343.0, 653.5}}
+                                Other, 0x1159fd180, {{16.0, 78.0}, {343.0, 653.5}}
+                                  StaticText, 0x1159fd2c0, {{20.0, 78.0}, {315.5, 105.0}}, identifier: 'say.question', label: 'Vad vill du höra i örat?'
+                                  Button, 0x1159fd400, {{16.0, 195.0}, {343.0, 219.5}}, identifier: 'say.choice.write', label: 'Skriv eller klistra in, Skriv själv, eller låt oss skriva åt dig.'
+                                    Image, 0x1159fd540, {{31.5, 275.5}, {59.0, 59.0}}, identifier: 'square.and.pencil', label: 'Skapa'
+                                    Other, 0x1159fd680, {{16.0, 195.0}, {343.0, 219.5}}, label: 'Skriv eller klistra in, Skriv själv, eller låt oss skriva åt dig.'
+                                      StaticText, 0x1159fd7c0, {{94.0, 211.0}, {197.0, 187.5}}, label: 'Skriv eller klistra in'
+                                  Button, 0x1159fd900, {{16.0, 424.5}, {343.0, 95.5}}, identifier: 'say.choice.record', label: 'Spela in, Din egen röst, gratis.'
+                                    Image, 0x1159fda40, {{32.0, 442.0}, {48.0, 60.5}}, identifier: 'mic', label: 'Mikrofon'
+                                    Other, 0x1159fdb80, {{16.0, 424.5}, {343.0, 95.5}}, label: 'Spela in, Din egen röst, gratis.'
+                                      StaticText, 0x1159fdcc0, {{94.0, 440.5}, {187.0, 63.5}}, label: 'Spela in'
+                                  Button, 0x1159fde00, {{16.0, 530.0}, {343.0, 157.5}}, identifier: 'say.choice.video', label: 'Bifoga en video, Vi tar ut ljudet och spelar det i dina AirPods.'
+                                    Image, 0x1159fdf40, {{24.0, 585.0}, {68.0, 48.0}}, identifier: 'video', label: 'Video'
+                                    Other, 0x1159fe080, {{16.0, 530.0}, {343.0, 157.5}}, label: 'Bifoga en video, Vi tar ut ljudet och spelar det i dina AirPods.'
+                                      StaticText, 0x1159fe1c0, {{94.0, 546.0}, {199.5, 125.5}}, label: 'Bifoga en video'
+                                  ScrollView, 0x1159fe300, {{16.0, 697.5}, {343.0, 34.0}}
+                                    Other, 0x1159fe440, {{16.0, 697.5}, {534.0, 34.0}}
+                                      StaticText, 0x1159fe580, {{18.0, 700.8}, {80.5, 27.5}}, label: 'Senaste'
+                                      Button, 0x1159fe6c0, {{106.5, 697.5}, {158.0, 34.0}}, identifier: 'say.recent', label: 'Fotosyntesen Växter gör socker och syre av koldioxid, vatten och ljus. Cellandningen Sockret bryts ner i mitokondrierna. - ger energi (ATP) - koldioxid och vatten blir kvar Kom ihåg: provet är på torsdag.'
+                                      Button, 0x1159fe800, {{272.5, 697.5}, {275.5, 34.0}}, identifier: 'say.recent', label: 'Glosor vecka 12: hund – dog, katt – cat.'
+                          Other, 0x1159fe940, {{342.0, 74.0}, {30.0, 533.0}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                            Other, 0x1159fea80, {{369.0, 597.0}, {3.0, 7.0}}
+                          Other, 0x1159febc0, {{342.0, 74.0}, {30.0, 533.0}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                            Other, 0x1159fed00, {{369.0, 597.0}, {3.0, 7.0}}
+                        Button, 0x1159fee40, {{20.0, 624.0}, {157.0, 34.0}}, label: 'Nytt prov'
+                          Image, 0x1159fef80, {{22.5, 626.5}, {29.0, 29.0}}, identifier: 'plus.circle.fill', label: 'Lägg Till'
+                          StaticText, 0x1159ff0c0, {{20.0, 624.0}, {157.0, 34.0}}, label: 'Nytt prov'
+                Other, 0x1159ff200, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1159ff340, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x10526ef80, pid: 14751, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'com.rsolutions.lumen'
+  Output: {
+    Application, 0x1159ff480, pid: 14751, label: 'EarMind'
+  }

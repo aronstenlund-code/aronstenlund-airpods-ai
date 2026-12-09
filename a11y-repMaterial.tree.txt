@@ -1,0 +1,76 @@
+Attributes: Application, 0x118027ac0, pid: 24102, label: 'EarMind'
+Element subtree:
+ →Application, 0x118027ac0, pid: 24102, label: 'EarMind'
+    Window (Main), 0x118027c00, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x118027d40, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x118027e80, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x118026e40, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x1180261c0, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x118026300, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x118026440, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Nytt prov'
+                  Other, 0x118026580, {{20.0, 24.0}, {83.5, 36.0}}, label: 'Avbryt'
+                    Other, 0x1180266c0, {{20.0, 24.0}, {83.5, 36.0}}
+                      Button, 0x118026800, {{20.0, 24.0}, {83.5, 36.0}}, label: 'Avbryt'
+                  StaticText, 0x118027840, {{143.0, 29.0}, {89.0, 26.0}}, label: 'Nytt prov'
+                  Button, 0x118026bc0, {{318.5, 24.0}, {36.5, 36.0}}, label: 'Fråga om EarMind'
+                Other, 0x118025a40, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x118025b80, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x118025cc0, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x118025e00, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x118025f40, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x118026f80, {{-16.0, -1260.0}, {407.0, 1480.5}}
+                          Other, 0x118027200, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x118027340, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x118027480, {{16.0, 109.0}, {343.0, 94.0}}
+                            Other, 0x1180275c0, {{16.0, 109.0}, {343.0, 94.0}}
+                              Other, 0x118027700, {{16.0, 109.0}, {343.0, 94.0}}
+                            Other, 0x118026a80, {{16.0, 109.0}, {343.0, 94.0}}
+                              Other, 0x118026d00, {{16.0, 109.0}, {343.0, 94.0}}
+                                Other, 0x118026080, {{16.0, 109.0}, {343.0, 94.0}}
+                                  TextField, 0x1180270c0, {{32.0, 124.0}, {311.0, 64.0}}, label: 'Provets namn', placeholderValue: 'Provets namn'
+                          Other, 0x118025540, {{-16.0, 220.5}, {407.0, 160.0}}
+                          Cell, 0x118025680, {{16.0, 220.5}, {343.0, 83.5}}
+                            Other, 0x1180257c0, {{16.0, 220.5}, {343.0, 83.5}}
+                            Other, 0x118025900, {{16.0, 220.5}, {343.0, 83.5}}
+                              Other, 0x118030000, {{16.0, 220.5}, {343.0, 83.5}}
+                                Other, 0x118030140, {{16.0, 220.5}, {343.0, 83.5}}
+                                  StaticText, 0x118030280, {{16.0, 220.5}, {343.0, 83.5}}, label: 'Gör'
+                          Cell, 0x1180303c0, {{16.0, 304.0}, {343.0, 59.0}}
+                            Other, 0x118030500, {{16.0, 304.0}, {343.0, 59.0}}
+                              Other, 0x118030640, {{16.0, 304.0}, {343.0, 59.0}}
+                                Other, 0x118030780, {{16.0, 304.0}, {343.0, 59.0}}
+                            Other, 0x1180308c0, {{16.0, 304.0}, {343.0, 59.0}}
+                              Other, 0x118030a00, {{16.0, 304.0}, {343.0, 59.0}}
+                                Other, 0x118030b40, {{16.0, 304.0}, {343.0, 59.0}}
+                                  SegmentedControl, 0x118030c80, {{16.0, 318.0}, {343.0, 31.0}}
+                                    Button, 0x118030dc0, {{16.0, 318.0}, {171.0, 32.0}}, label: 'Frågor', Selected
+                                    Button, 0x118030f00, {{187.0, 318.0}, {172.0, 32.0}}, label: 'Läs upp texten'
+                          Other, 0x118031040, {{-16.0, 380.5}, {407.0, 602.5}}
+                          Cell, 0x118031180, {{16.0, 398.0}, {343.0, 567.5}}
+                            Other, 0x1180312c0, {{16.0, 398.0}, {343.0, 567.5}}
+                              Other, 0x118031400, {{16.0, 398.0}, {343.0, 567.5}}
+                            Other, 0x118031540, {{16.0, 398.0}, {343.0, 567.5}}
+                              Other, 0x118031680, {{16.0, 398.0}, {343.0, 567.5}}
+                                Other, 0x1180317c0, {{16.0, 398.0}, {343.0, 567.5}}
+                                  Button, 0x118031900, {{16.0, 398.0}, {343.0, 567.5}}, identifier: 'newDrill.ownDecks', label: 'Spela in själv – helt gratis'
+                                    Button, 0x118031a40, {{32.0, 413.0}, {311.0, 537.5}}, label: 'Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst.'
+                                      Image, 0x118031b80, {{25.5, 654.0}, {37.5, 55.5}}, identifier: 'mic', label: 'Mikrofon'
+                                      StaticText, 0x118031cc0, {{68.0, 413.0}, {151.0, 125.5}}, label: 'Spela in själv'
+                                      StaticText, 0x118031e00, {{76.0, 545.5}, {198.5, 51.5}}, label: 'Helt gratis'
+                                      StaticText, 0x118031f40, {{68.0, 602.0}, {217.5, 348.5}}, label: 'Skriv frågor och svar och läs in dem med din röst.'
+                                      Image, 0x118032080, {{318.0, 662.5}, {22.5, 39.0}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x1180321c0, {{342.0, 74.0}, {30.0, 437.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x118032300, {{369.0, 501.0}, {3.0, 7.0}}
+                          Other, 0x118032440, {{342.0, 74.0}, {30.0, 437.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x118032580, {{369.0, 501.0}, {3.0, 7.0}}
+                        Button, 0x1180326c0, {{20.0, 531.0}, {335.0, 63.5}}, label: 'Skapa frågor', Disabled
+                        StaticText, 0x118032800, {{55.2, 602.5}, {264.5, 56.5}}, label: 'Lägg till minst en sida, bild eller text.'
+                Other, 0x118032940, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x118032a80, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x118027ac0, pid: 24102, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'com.rsolutions.lumen'
+  Output: {
+    Application, 0x118032bc0, pid: 24102, label: 'EarMind'
+  }

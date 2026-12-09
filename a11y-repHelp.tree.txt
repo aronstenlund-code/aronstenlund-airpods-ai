@@ -1,0 +1,61 @@
+Attributes: Application, 0x118aab840, pid: 28798, label: 'EarMind'
+Element subtree:
+ →Application, 0x118aab840, pid: 28798, label: 'EarMind'
+    Window (Main), 0x118aabe80, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x118aab980, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x118aaad00, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x118aaae40, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x118aaaf80, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x118aab0c0, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x118aab200, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Fråga om EarMind'
+                  StaticText, 0x118aab340, {{100.5, 29.0}, {173.5, 26.0}}, label: 'Fråga om EarMind'
+                  Other, 0x118aab480, {{293.0, 24.0}, {62.0, 36.0}}, label: 'Klar'
+                    Other, 0x118aaa940, {{293.0, 24.0}, {62.0, 36.0}}
+                      Button, 0x118aabd40, {{293.0, 24.0}, {62.0, 36.0}}, label: 'Klar'
+                Other, 0x118aabac0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x118aaabc0, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x118aabc00, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x118aaa080, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x118aaa1c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x118aaa300, {{-16.0, -1260.0}, {407.0, 1822.0}}
+                          Other, 0x118aaa440, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x118aaa580, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x118aaa6c0, {{16.0, 109.0}, {343.0, 435.5}}
+                            Other, 0x118aaa800, {{16.0, 109.0}, {343.0, 435.5}}
+                              Other, 0x118aab700, {{16.0, 109.0}, {343.0, 435.5}}
+                                Other, 0x118ab8000, {{16.0, 109.0}, {343.0, 435.5}}
+                            Other, 0x118ab8140, {{16.0, 109.0}, {343.0, 435.5}}
+                              Other, 0x118ab8280, {{16.0, 109.0}, {343.0, 435.5}}
+                                Other, 0x118ab83c0, {{16.0, 109.0}, {343.0, 435.5}}
+                                  StaticText, 0x118ab8500, {{16.0, 109.0}, {343.0, 435.5}}, label: 'Fråga hur något i EarMind fungerar. Svaren handlar bara om appen.'
+                          Other, 0x118ab8640, {{-16.0, 562.0}, {407.0, 374.5}}
+                          Cell, 0x118ab8780, {{16.0, 562.0}, {343.0, 83.5}}
+                            Other, 0x118ab88c0, {{16.0, 562.0}, {343.0, 83.5}}
+                            Other, 0x118ab8a00, {{16.0, 562.0}, {343.0, 83.5}}
+                              Other, 0x118ab8b40, {{16.0, 562.0}, {343.0, 83.5}}
+                                Other, 0x118ab8c80, {{16.0, 562.0}, {343.0, 83.5}}
+                                  StaticText, 0x118ab8dc0, {{16.0, 562.0}, {343.0, 83.5}}, label: 'Förslag'
+                          Cell, 0x118ab8f00, {{16.0, 645.5}, {343.0, 155.5}}
+                            Other, 0x118ab9040, {{16.0, 645.5}, {343.0, 155.5}}
+                              Other, 0x118ab9180, {{16.0, 645.5}, {343.0, 155.5}}
+                            Other, 0x118ab92c0, {{16.0, 645.5}, {343.0, 155.5}}
+                              Other, 0x118ab9400, {{16.0, 645.5}, {343.0, 155.5}}
+                                Other, 0x118ab9540, {{16.0, 645.5}, {343.0, 155.5}}
+                                  Button, 0x118ab9680, {{16.0, 645.5}, {343.0, 155.5}}, label: 'Hur fungerar trycken?'
+                          Other, 0x118ab97c0, {{342.0, 74.0}, {30.0, 517.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x118ab9900, {{369.0, 581.0}, {3.0, 7.0}}
+                          Other, 0x118ab9a40, {{342.0, 74.0}, {30.0, 517.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x118ab9b80, {{369.0, 581.0}, {3.0, 7.0}}
+                        TextField, 0x118ab9cc0, {{30.0, 616.0}, {262.0, 34.0}}, identifier: 'help.field', placeholderValue: 'Fråga om EarMind'
+                          Other, 0x118ab9e00, {{30.0, 630.0}, {262.0, 17.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                            Other, 0x118ab9f40, {{33.0, 644.0}, {256.0, 3.0}}
+                        Button, 0x118aba080, {{314.0, 616.0}, {45.0, 43.0}}, identifier: 'help.send', label: 'Skicka', Disabled
+                Other, 0x118aba1c0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x118aba300, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x118aab840, pid: 28798, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'com.rsolutions.lumen'
+  Output: {
+    Application, 0x118aba440, pid: 28798, label: 'EarMind'
+  }
