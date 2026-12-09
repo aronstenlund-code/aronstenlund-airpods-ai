@@ -95,7 +95,7 @@ import Testing
         #expect(SayStartText.playTitle(starting: false, sheetIsUp: false, canRetry: false, when: .now, howLong: .quarter) == "Spela i en kvart")
         #expect(SayStartText.playTitle(starting: false, sheetIsUp: false, canRetry: true, when: .now, howLong: .once) == "Försök igen")
         func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
-        #expect(en("Gör ljudet …") == "Creating audio …")
+        #expect(en("Gör ljudet …") == "Making audio …") // Kelly 2026-12-09: "Creating audio" was cut in the button at the largest text
     }
 
     /// Kelly (2026-12-01 21:40): with a clock time and a length chosen the button broke on two rows. The button

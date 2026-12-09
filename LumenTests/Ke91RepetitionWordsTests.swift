@@ -10,7 +10,8 @@ import Testing
     }
 
     @Test func theEnglishSaysAudioCreatePracticeAndSpeed() {
-        let english = ["Gör ljudet …": "Creating audio …", "Gör": "Create", "Gör frågor": "Create questions",
+        // Kelly 2026-12-09: "Making audio …" ("Creating audio" was cut in the Spela button at the largest text).
+        let english = ["Gör ljudet …": "Making audio …", "Gör": "Create", "Gör frågor": "Create questions",
                        "Gör med ChatGPT": "Create with ChatGPT", "Tempo": "Speed", "Tempo, normal": "Speed, normal",
                        "Röster": "Voices", "Att provlyssna": "Under review", "Att öva på": "To practice",
                        "Kom förberedd till provet": "Be ready for your quiz", "Något fel? Skriv det": "Something wrong? Tell us",

@@ -1753,6 +1753,8 @@ struct SayInAirPodsField: View {
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)
+                    // Kelly (2026-12-09): with two rows the button is two rows high; the words are never cut.
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .font(.title3.weight(.semibold)) // Ke104 (1): the one filled button, and the biggest words on the card
             .frame(maxWidth: .infinity, minHeight: 34)
