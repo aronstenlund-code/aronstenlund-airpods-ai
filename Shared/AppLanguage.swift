@@ -102,7 +102,7 @@ final class LanguageChoice: @unchecked Sendable {
     private let swedish: Bundle
 
     init(arguments: [String] = ProcessInfo.processInfo.arguments,
-         stores: [UserDefaults] = [UserDefaults.standard] + [UserDefaults(suiteName: "group.com.rsolutions.lumen")].compactMap { $0 },
+         stores: [UserDefaults] = [UserDefaults.standard] + [UserDefaults(suiteName: "group.se.earmind.app")].compactMap { $0 },
          localizations: [String] = Bundle.main.preferredLocalizations,
          rereads: Bool = Bundle.main.bundlePath.hasSuffix(".appex"),
          systemStore: UserDefaults? = .standard) {

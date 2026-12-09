@@ -102,8 +102,8 @@ final class AIConsent {
 /// could not be done without the yes and the phone has no way of its own.
 enum AIConsentText {
     /// D308: the help chat's line in the place of an answer.
-    static var helpNeedsYes: String { String(localized: "Svaret görs av en AI-tjänst och behöver ditt ja.") }
+    static var helpNeedsYes: String { String(localized: "Svaret görs av en AI-tjänst och behöver ditt ja. Slå på det i Inställningar › Integritet och samtycke.") }
     static var needsYes: String {
-        String(localized: "Det här görs av en AI-tjänst och behöver ditt ja. Du kan spela in själv och bifoga video utan det.")
+        String(localized: "Det här görs av en AI-tjänst och behöver ditt ja. Slå på det i Inställningar › Integritet och samtycke. Du kan spela in själv och bifoga video utan det.")
     }
 }

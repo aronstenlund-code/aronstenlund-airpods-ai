@@ -52,7 +52,7 @@ for PASS in vision lats reserv lopp; do
   sleep 5
   xcrun simctl addmedia "$UDID" "$ROOT/AppTests/E2E/Notes/t64-page.png" || echo "::warning::addmedia failed"
   xcrun simctl spawn "$UDID" log stream --style compact --level info \
-    --predicate 'subsystem == "com.rsolutions.lumen"' > "$OUT/logs/app-$PASS.log" 2>&1 &
+    --predicate 'subsystem == "se.earmind.app"' > "$OUT/logs/app-$PASS.log" 2>&1 &
   LOGPID=$!
   RESULT="$OUT/logs/t64-$PASS.xcresult"
   rm -rf "$RESULT"

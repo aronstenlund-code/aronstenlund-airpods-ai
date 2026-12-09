@@ -105,9 +105,9 @@ jobs:
             xcrun simctl ui "$UDID" appearance "$appearance"
             for screen in $SCREENS; do
               # Swedish, as on Aron's phone (the strings' Swedish translations).
-              xcrun simctl launch --terminate-running-process "$UDID" com.rsolutions.lumen -LumenScreenshot "$screen" -AppleLanguages "(sv)" -AppleLocale sv_SE
+              xcrun simctl launch --terminate-running-process "$UDID" se.earmind.app -LumenScreenshot "$screen" -AppleLanguages "(sv)" -AppleLocale sv_SE
               sleep 9
-              if ! xcrun simctl spawn "$UDID" launchctl list | grep -q com.rsolutions.lumen; then
+              if ! xcrun simctl spawn "$UDID" launchctl list | grep -q se.earmind.app; then
                 echo "::warning::$appearance $screen: the app is not running (crash?)"
               fi
               xcrun simctl io "$UDID" screenshot "shots/${appearance}-${screen}.png"

@@ -15,7 +15,7 @@
           "locale" : "sv"
         }
       ],
-      "productID" : "com.rsolutions.lumen.credits.100",
+      "productID" : "se.earmind.credits.100",
       "referenceName" : "100 krediter",
       "type" : "Consumable"
     },
@@ -30,7 +30,7 @@
           "locale" : "sv"
         }
       ],
-      "productID" : "com.rsolutions.lumen.credits.500",
+      "productID" : "se.earmind.credits.500",
       "referenceName" : "500 krediter",
       "type" : "Consumable"
     },
@@ -45,7 +45,7 @@
           "locale" : "sv"
         }
       ],
-      "productID" : "com.rsolutions.lumen.credits.2000",
+      "productID" : "se.earmind.credits.2000",
       "referenceName" : "2 000 krediter",
       "type" : "Consumable"
     },
@@ -60,7 +60,7 @@
           "locale" : "sv"
         }
       ],
-      "productID" : "com.rsolutions.lumen.credits.100.launch",
+      "productID" : "se.earmind.credits.100.launch",
       "referenceName" : "100 krediter (lansering)",
       "type" : "Consumable"
     },
@@ -75,7 +75,7 @@
           "locale" : "sv"
         }
       ],
-      "productID" : "com.rsolutions.lumen.credits.500.launch",
+      "productID" : "se.earmind.credits.500.launch",
       "referenceName" : "500 krediter (lansering)",
       "type" : "Consumable"
     },
@@ -90,7 +90,7 @@
           "locale" : "sv"
         }
       ],
-      "productID" : "com.rsolutions.lumen.credits.2000.launch",
+      "productID" : "se.earmind.credits.2000.launch",
       "referenceName" : "2 000 krediter (lansering)",
       "type" : "Consumable"
     }
@@ -138,7 +138,7 @@
               "locale" : "sv"
             }
           ],
-          "productID" : "com.rsolutions.lumen.sub.week",
+          "productID" : "se.earmind.sub.week",
           "recurringSubscriptionPeriod" : "P1W",
           "referenceName" : "Veckokort",
           "subscriptionGroupID" : "21700001",

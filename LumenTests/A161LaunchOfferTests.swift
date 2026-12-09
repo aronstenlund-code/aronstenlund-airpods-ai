@@ -12,10 +12,10 @@ import Testing
     static let start = Date(timeIntervalSince1970: 1_796_112_000) // 2026-12-01 08:00 UTC
     static let end = start.addingTimeInterval(7 * 86_400)
     static let week = LaunchOffer(startsAt: start, endsAt: end, percent: 65, productSuffix: ".launch")
-    static let ordinary = ["com.rsolutions.lumen.credits.100": "10,00 kr", "com.rsolutions.lumen.credits.500": "39,00 kr",
-                           "com.rsolutions.lumen.credits.2000": "110,00 kr"]
-    static let launch = ["com.rsolutions.lumen.credits.100.launch": "3,50 kr", "com.rsolutions.lumen.credits.500.launch": "13,65 kr",
-                         "com.rsolutions.lumen.credits.2000.launch": "38,50 kr"]
+    static let ordinary = ["se.earmind.credits.100": "10,00 kr", "se.earmind.credits.500": "39,00 kr",
+                           "se.earmind.credits.2000": "110,00 kr"]
+    static let launch = ["se.earmind.credits.100.launch": "3,50 kr", "se.earmind.credits.500.launch": "13,65 kr",
+                         "se.earmind.credits.2000.launch": "38,50 kr"]
 
     @MainActor final class Front: StoreFront {
         var launchPrices = A161LaunchOfferTests.launch
@@ -92,9 +92,9 @@ import Testing
         #expect(!Self.week.isOn(Self.start.addingTimeInterval(-1)))
         #expect(Self.week.isOn(Self.start) && Self.week.isOn(at(3)) && Self.week.isOn(Self.end.addingTimeInterval(-1)))
         #expect(!Self.week.isOn(Self.end))
-        #expect(StoreCatalog.launchIDs(suffix: ".launch") == ["com.rsolutions.lumen.credits.100.launch",
-                                                             "com.rsolutions.lumen.credits.500.launch",
-                                                             "com.rsolutions.lumen.credits.2000.launch"])
+        #expect(StoreCatalog.launchIDs(suffix: ".launch") == ["se.earmind.credits.100.launch",
+                                                             "se.earmind.credits.500.launch",
+                                                             "se.earmind.credits.2000.launch"])
     }
 
     /// Nobody is signed in for this question, and nothing about the account goes with it.
@@ -119,8 +119,8 @@ import Testing
         await shop.load()
         await shop.loadOffer(now: at(1))
         let packs = shop.packs(now: at(1))
-        #expect(packs.map(\.id) == ["com.rsolutions.lumen.credits.100.launch", "com.rsolutions.lumen.credits.500.launch",
-                                    "com.rsolutions.lumen.credits.2000.launch"])
+        #expect(packs.map(\.id) == ["se.earmind.credits.100.launch", "se.earmind.credits.500.launch",
+                                    "se.earmind.credits.2000.launch"])
         #expect(packs.map(\.displayPrice) == ["3,50 kr", "13,65 kr", "38,50 kr"])
         #expect(packs.map(\.regularPrice) == ["10,00 kr", "39,00 kr", "110,00 kr"])
         #expect(packs.map(\.credits) == [100, 500, 2000], "the same credits as the ordinary packs")
@@ -149,7 +149,7 @@ import Testing
         let (shop, _, _) = try shop(offer: Self.week)
         await shop.load()
         await shop.loadOffer(now: at(6.9))
-        #expect(shop.packs(now: Self.end.addingTimeInterval(-1)).first?.id == "com.rsolutions.lumen.credits.100.launch")
+        #expect(shop.packs(now: Self.end.addingTimeInterval(-1)).first?.id == "se.earmind.credits.100.launch")
         let after = shop.packs(now: Self.end)
         #expect(after.map(\.id) == Array(StoreCatalog.ids.prefix(3)) && after.allSatisfy { $0.regularPrice == nil })
         #expect(shop.activeOffer(now: Self.end) == nil)
@@ -167,10 +167,10 @@ import Testing
         #expect(shop.activeOffer(now: at(1)) == nil && !shop.shouldShowLaunchSheet(now: at(1)))
         #expect(shop.packs(now: at(1)).allSatisfy { $0.regularPrice == nil })
         // One pack's twin is missing: that pack keeps its ordinary price, the others have the launch price.
-        front.launchPrices = ["com.rsolutions.lumen.credits.500.launch": "13,65 kr"]
+        front.launchPrices = ["se.earmind.credits.500.launch": "13,65 kr"]
         await shop.loadOffer(now: at(1))
-        #expect(shop.packs(now: at(1)).map(\.id) == ["com.rsolutions.lumen.credits.100", "com.rsolutions.lumen.credits.500.launch",
-                                                    "com.rsolutions.lumen.credits.2000"])
+        #expect(shop.packs(now: at(1)).map(\.id) == ["se.earmind.credits.100", "se.earmind.credits.500.launch",
+                                                    "se.earmind.credits.2000"])
         #expect(shop.activeOffer(now: at(1)) == Self.week)
     }
 
@@ -180,8 +180,8 @@ import Testing
         await shop.loadOffer(now: at(2))
         let pack = try #require(shop.packs(now: at(2)).dropFirst().first)
         await shop.buy(pack)
-        #expect(front.bought == ["com.rsolutions.lumen.credits.500.launch"])
-        #expect(server.verified == ["jws-com.rsolutions.lumen.credits.500.launch"], "the server gives the ordinary pack's credits (K119)")
+        #expect(front.bought == ["se.earmind.credits.500.launch"])
+        #expect(server.verified == ["jws-se.earmind.credits.500.launch"], "the server gives the ordinary pack's credits (K119)")
     }
 
     // MARK: The weekly pass (Deangelo 2026-11-23 20:55): an introductory offer on the same product

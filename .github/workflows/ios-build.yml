@@ -329,7 +329,7 @@ jobs:
             [ "$B" = "${GITHUB_RUN_ID}" ] || fail "$(basename "$BUNDLE") has build '$B', not this run's id ${GITHUB_RUN_ID}"
           done
           [ "$(plist "$APP/Info.plist" LumenGitSHA)" = "${GITHUB_SHA::7}" ] || fail "The archive does not say which commit it is"
-          [ "$(plist "$APP/Info.plist" CFBundleIdentifier)" = "com.rsolutions.lumen" ] || fail "Unexpected bundle identifier"
+          [ "$(plist "$APP/Info.plist" CFBundleIdentifier)" = "se.earmind.app" ] || fail "Unexpected bundle identifier"
 
           echo "== Export compliance"
           E="$(plist "$APP/Info.plist" ITSAppUsesNonExemptEncryption)"
@@ -348,7 +348,7 @@ jobs:
             GROUP="$(plist "$FILE" com.apple.security.application-groups:0)"
             echo "  $CONFIG: $FILE · app group ${GROUP:-none} · App Attest ${ENV:-not set, so the sandbox while developing}"
             [ -n "$FILE" ] && plutil -lint "$FILE" >/dev/null || fail "$CONFIG has no readable entitlements file"
-            [ "$GROUP" = "group.com.rsolutions.lumen" ] || fail "$CONFIG lacks the app group the widget reads"
+            [ "$GROUP" = "group.se.earmind.app" ] || fail "$CONFIG lacks the app group the widget reads"
             if [ "$CONFIG" = "Release" ]; then
               [ "$ENV" = "production" ] || fail "Release must have App Attest set to production (D243)"
             else

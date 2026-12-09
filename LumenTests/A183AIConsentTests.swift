@@ -224,6 +224,6 @@ enum A183 {
     }
 
     @Test func theWordsAreThere() {
-        #expect(AIConsentText.needsYes == "Det här görs av en AI-tjänst och behöver ditt ja. Du kan spela in själv och bifoga video utan det.")
+        #expect(AIConsentText.needsYes == "Det här görs av en AI-tjänst och behöver ditt ja. Slå på det i Inställningar › Integritet och samtycke. Du kan spela in själv och bifoga video utan det.")
     }
 }
