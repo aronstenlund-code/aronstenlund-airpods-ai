@@ -82,6 +82,21 @@ fast det låg hos Angela Schrute.
 - **VoiceOver i koden:** de tre valen, kortets rubrik och stängknapp, fältet, svaren (med vald-markering),
   huvudknappen, inspelningsknappen, hjulen och bladet har namn; symboler som bara upprepar texten är dolda.
 
+## 3. Kellys textrader ("D313 – tydligare ord", 9 dec)
+
+Sju rader, bara ord. Fyra och en halv ligger i mina vyer och är inlagda (test först); två och en halv ligger i Angela
+Schrutes filer och är lämnade till henne med Kellys ord.
+
+| # | Kellys rad | Läget |
+|---|---|---|
+| 1 | Skriv åt mig, engelska: rubriken kapades ("What should it be abo…") → "What's it about?" | **Inlagt.** |
+| 2 | Medan ljudet görs var Spela grå med bara ett snurrhjul → "Gör ljudet …" / "Creating audio …" | **Inlagt** (`SayStartText.playTitle`). Inte medan bladet om tredjeparts-AI är uppe, och raden ovanför tangentbordet behåller knappens egna ord. |
+| 3 | Spelkortet: "Spelar i AirPods · Astrid · Stycke 2 av 2" → utan röstnamnet | **Inlagt** (`SayText.shownVoice`). **Avvikelse:** "Telefonens röst" visas fortfarande när telefonen läser – det är därför det låter annorlunda, och Tobys NotesFlowTests läser den raden. VoiceOver säger röstens namn som förut ("Spelar i AirPods med Astrid, …"); Tobys T36 läser det. |
+| 4 | Nytt prov: "Provets namn" → "Provets namn (valfritt)" | **Inlagt.** |
+| 5 | Nytt prov, krediter: hela tal ("cirka 2 000 krediter. Du har 1 500.", "3 300 krediter kvar.") | **Hos Angela Schrute** (`CreditText` i kärnan och A154-testerna). |
+| 6 | Inställningar › Avancerat: "Tempo i proven" och fotnoten om rösten | **Hos Angela Schrute** (`SettingsView`). |
+| 7 | Påminnelser: "pluggat" → "övat" / "practiced" i båda | **Min halva inlagd** (`ReminderViews`, två rader). Den sammanslagna fotnoten i `SettingsView` ligger **hos Angela Schrute**. |
+
 ## Tester och bygge
 
 (fylls i.)
