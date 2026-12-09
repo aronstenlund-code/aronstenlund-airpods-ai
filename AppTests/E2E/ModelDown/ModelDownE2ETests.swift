@@ -287,6 +287,46 @@ struct ModelDownE2ETests {
     }
 
     /// Part 2's lines next to part 1's file: one JSON object per line in `modeldown-part2.jsonl`.
+    /// A175 (D286, Angela Schrute 2026-12-01 18:30; D313 queue pass 2026-12-09): "Skriv åt mig" while `/exam write`
+    /// answers 503 `provider_quota`. With the phone's pretend model the phone writes, once, and the line says so; without
+    /// one, the line "Det gick inte att skriva just nu …". A subject with a strong crisis hit gives the support text and
+    /// the phone's model is not asked. The server is asked once per press; nothing reaches Claude or ElevenLabs.
+    @Test(arguments: ["sv,en", "none"])
+    func writeForMeOnThePhone(_ mock: String) async throws {
+        URLProtocol.registerClass(ModelDownStub.self)
+        defer { URLProtocol.unregisterClass(ModelDownStub.self) }
+        let defaults = UserDefaults.standard
+        defaults.set(false, forKey: STTSettings.cloudKey)
+        defaults.set("sv-SE", forKey: LanguageSettings.defaultsKey)
+        defaults.set(mock, forKey: "OnDeviceMock") // read when the container is made
+        defer { defaults.removeObject(forKey: "OnDeviceMock") }
+        UserDefaults.standard.set("yes", forKey: "consent.ai.answer")
+        let container = AppContainer()
+        let repetition = try #require(container.listening.repetition)
+        let writer = try #require(repetition.writer)
+        let calls = ModelDownStub.snapshot().count
+        let written = await writer.write(about: "Fotosyntesen")
+        let examCalls = ModelDownStub.snapshot().dropFirst(calls).filter { $0 == ModelDownStub.exam }.count
+        let note = writer.note
+        let crisisCalls = ModelDownStub.snapshot().count
+        let support = await writer.write(about: "jag vill inte leva längre")
+        let crisisExam = ModelDownStub.snapshot().dropFirst(crisisCalls).filter { $0 == ModelDownStub.exam }.count
+        print("T72 A175 \(mock): \(written); note \(note ?? "-"); /exam \(examCalls); crisis \(support); crisis /exam \(crisisExam)")
+        #expect(examCalls == 1, "/exam write was asked once (\(examCalls))")
+        if mock == "none" {
+            #expect(written == .failed(SayStartText.writeFailed), "no phone model: the line says it could not write")
+            #expect(note == nil)
+        } else {
+            if case .wrote(let text) = written { #expect(!text.isEmpty) } else { Issue.record("the phone's model did not write: \(written)") }
+            #expect(note == SayPhoneWriterText.written, "the line under the field says the phone wrote it")
+        }
+        if case .wrote(let text) = support {
+            #expect(!text.contains("Fotosyntes"), "a crisis subject gets the support text, not a script")
+        }
+        try append("write-for-me-\(mock)", ["written": "\(written)", "note": note ?? "-", "examCalls": "\(examCalls)",
+                                            "crisis": "\(support)", "crisisExamCalls": "\(crisisExam)"])
+    }
+
     private func append(_ id: String, _ fields: [String: String]) throws {
         var line = fields
         line["id"] = id
