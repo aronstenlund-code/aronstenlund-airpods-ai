@@ -399,6 +399,8 @@ struct SayBandCard: View {
         .animation(SayMotion.change(reduceMotion), value: band.clips)
         .animation(SayMotion.change(reduceMotion), value: when)
         .animation(SayMotion.change(reduceMotion), value: answersUnfolded)
+        // D313: the line above Spela ("I 1 tim 30 min. …", the battery's words) comes and goes with the length.
+        .animation(SayMotion.change(reduceMotion), value: storedHowLong)
         .sayDarkCard()
         .modifier(SayWheels(askingTime: $askingTime, askingLength: $askingLength, when: $when, storedHowLong: $storedHowLong))
         .task(id: band.clips) { cost = await band.cost() }

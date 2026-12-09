@@ -554,6 +554,10 @@ struct NewDrillView: View {
                         Button { pages.remove(at: i) } label: {
                             Image(systemName: "xmark.circle.fill").font(.title3)
                                 .foregroundStyle(Color.white, Color.black.opacity(0.6))
+                                // D313: a finger's size to hit (it was the symbol's own 22 points); the symbol
+                                // stands where it stood, in the page's upper corner.
+                                .frame(width: 44, height: 44, alignment: .topTrailing)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("Ta bort sida \(i + 1)")

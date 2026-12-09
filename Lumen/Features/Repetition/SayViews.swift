@@ -414,6 +414,10 @@ struct SayInAirPodsField: View {
         var more = false
         var canUndo = false
         var answers = false
+        /// D313 (the pass for what jumps): the lines under "När?" and above Spela come and go with the answers
+        /// ("Det börjar …", "Du får en påminnelse …", "I 1 tim 30 min. …"); the rows under them moved in one step.
+        var laterLine: String?
+        var underLine: String?
     }
 
     private var shape: CardLook {
@@ -421,7 +425,8 @@ struct SayInAirPodsField: View {
               waitNote: waitNote, picked: picked?.voiceID, materialNote: materialNote, hasPlayed: hasPlayed,
               canRetry: canRetry, isStarting: isStarting, isReading: isReadingMaterial, hasVoices: !model.sayVoices.isEmpty,
                  waitsForSound: playing.map { $0.reader.phase == .waitingForAudio && !$0.reader.hasSounded } ?? false,
-                 more: showsMore, canUndo: compression.canUndo, answers: answersUnfolded)
+                 more: showsMore, canUndo: compression.canUndo, answers: answersUnfolded,
+                 laterLine: SayBandText.laterLine(when, now: Date()), underLine: SayStartText.underLine(when, howLong))
     }
 
     /// A173: a recording and a video are clips, played by the band (A174, `model.band`). Without it (tests and
