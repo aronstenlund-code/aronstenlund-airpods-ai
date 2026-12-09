@@ -30,15 +30,16 @@ genomgången. Beslut: D313 (Aron), D317 (mina val). Del 1: `reports/2026-12-09-2
 | # | Var | Förut | Nu |
 |---|---|---|---|
 | 1 | Lyssnar, raden under svaren när **Rapportera** inte gick fram | serverns rad på engelska, till exempel "Answer service: provider_unconfigured — … (HTTP 503)" eller "Answers need an internet connection" | "Det gick inte att skicka. Försök igen." |
-| 2 | Lyssnar, när handsfree-passet **avslutas efter tystnad** | alltid engelska: "Ended after 10 min of silence; the microphone was switched off." | "Avslutat efter 10 min tystnad. Mikrofonen är avstängd." på appens språk |
-| 3 | **Förberedelser** (Material och Kursmål), när en fil inte går att ta in | engelska och systemets ord: "Could not read the file: …", "No permission to read the file", "The file contains no text", "No usable terms found in that file." | "Filen gick inte att läsa.", "EarMind fick inte öppna filen.", "Filen har ingen text som går att läsa.", "Hittade inga nyckeltermer i texten." Skälet står i loggen |
+| 2 | Lyssnar, när handsfree-passet **avslutas efter tystnad** | alltid engelska: "Ended after 10 min of silence; the microphone was switched off." | "EarMind slutade lyssna efter 10 minuters tystnad." på appens språk (Kellys ord 01:00) |
+| 3 | **Förberedelser** (Material och Kursmål), när en fil inte går att ta in | engelska och systemets ord: "Could not read the file: …", "No permission to read the file", "The file contains no text", "No usable terms found in that file." | "Filen gick inte att läsa.", "EarMind fick inte öppna filen.", "Filen har ingen text som går att läsa.", "Hittade inga viktiga begrepp i texten." (Kellys ord 01:00). Skälet står i loggen |
 | 4 | **En start som inte går** av annat skäl än behörigheten (ett samtal pågår, en annan app har mikrofonen) | ingenting syntes: Start stod kvar, och Lyssnar visade bara "Pausad" | ett kort: "EarMind kunde inte börja lyssna – Mikrofonen gick inte att starta. Pågår ett samtal, eller använder en annan app den? Försök igen när den är ledig." På Start och på Lyssnar. Kortet går bort när en start fungerar |
 
 Punkt 4 är ett nytt kort (`LumenProblem.cannotStart`). Det är ingen ny funktion: det säger vad som redan
 händer. Inget sägs i örat, eftersom det inte finns någon ljudsession då. Kortet finns också i bildscenen
 `errors`, så Kelly kan se det.
 
-Orden är mina. Kelly har en rad i sin kö och får ändra dem.
+Orden var mina. **Tillägg 01:05: Kelly har läst dem – sex godkända, två ändrade (tystnadsraden och raden om
+begrepp); ändringarna är på main.**
 
 ## 3. Det som är genomgånget utan fynd
 
