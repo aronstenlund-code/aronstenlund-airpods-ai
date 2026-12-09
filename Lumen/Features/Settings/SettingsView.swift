@@ -37,6 +37,7 @@ struct SettingsView: View {
 
     @Environment(\.webAuthenticationSession) private var webAuthenticationSession
     @Environment(AppLanguageSettings.self) private var appLanguage: AppLanguageSettings?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Form {
@@ -92,7 +93,7 @@ struct SettingsView: View {
                 // the study plan's older one after it. Nothing is removed.
                 if let repetition = model.repetition {
                     PracticeReminderSection(model: repetition,
-                                            mergedFooter: String(localized: "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har pluggat.")) {
+                                            mergedFooter: String(localized: "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat.")) {
                         studyReminderRows(merged: true)
                     }
                 } else {
@@ -152,9 +153,9 @@ struct SettingsView: View {
                             ForEach(RepetitionModel.tempos, id: \.self) { Text(RepetitionModel.tempoLabel($0)).tag($0) }
                         }
                         .font(.body) // A87: the repetition's settings in the system's text style, as its screens
-                    } header: { Text("Starta prov") } footer: {
+                    } header: { Text("Tempo i proven") } footer: { // Kelly 2026-12-09: "Starta prov" read as a button
                         Text(repetitionTempo < RepetitionPlayer.lowestVoiceRate
-                             ? "Rösten läser i 0,70 och resten av tiden blir pauser."
+                             ? "Rösten läser så långsamt den kan, och resten blir pauser."
                              : "Hur fort frågor och svar läses upp. Gäller nästa gång du startar ett prov.")
                     }
                     Section { // A89 (D162)
@@ -277,11 +278,16 @@ struct SettingsView: View {
     @ViewBuilder private var appLanguageSection: some View {
         if let appLanguage {
             Section {
-                Picker("Språk", selection: Binding(get: { appLanguage.language }, set: { appLanguage.choose($0) })) {
+                let picker = Picker("Språk", selection: Binding(get: { appLanguage.language }, set: { appLanguage.choose($0) })) {
                     ForEach(AppLanguage.allCases) { Text(verbatim: $0.nativeName).tag($0) }
                 }
-                .pickerStyle(.segmented)
                 .accessibilityIdentifier("settings.appLanguage")
+                // Kelly 2026-12-09: the two segments do not grow with the largest text sizes; a menu row does.
+                if dynamicTypeSize.isAccessibilitySize {
+                    picker.pickerStyle(.menu)
+                } else {
+                    picker.pickerStyle(.segmented)
+                }
             } header: {
                 Text(verbatim: SettingsRow.language.title)
             } footer: {
@@ -305,9 +311,10 @@ struct SettingsView: View {
     /// A13.1: Scribe, the local voice detector and the wearer focus (Avancerat).
     private var recognitionSection: some View {
         Section("Taligenkänning") {
-            Toggle("Cloud speech recognition (Scribe)", isOn: cloudBinding)
-            if let failure = model.transcription.cloudFailure {
-                Text("Använder iPhonens taligenkänning: \(failure)") // A42 (Deangelo G4)
+            Toggle("Cloud speech recognition (ElevenLabs)", isOn: cloudBinding)
+            if model.transcription.cloudFailure != nil {
+                // A42 (Deangelo G4). The reason is ours and in the log; the line says what happens.
+                Text("Använder iPhonens taligenkänning just nu.")
                     .font(.footnote)
                     .foregroundStyle(.orange)
             }
@@ -315,7 +322,7 @@ struct SettingsView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             if model.transcription.settings?.useCloud == true {
-                Toggle("Lokal röstdetektor före Scribe", isOn: vadBinding)
+                Toggle("Skicka bara tal, inte tystnad", isOn: vadBinding)
                 Text(vadStatusText)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -466,8 +473,8 @@ struct SettingsView: View {
             Text("Förhör och förklaringar")
         } footer: {
             Text(String(localized: "Provet, datumet och årskursen ändrar du på provkortet på Start. ") + (model.headMotion.isAvailable
-                 ? String(localized: "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”.")
-                 : String(localized: "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”.")))
+                 ? String(localized: "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet.")
+                 : String(localized: "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten.")))
         }
     }
 
@@ -485,9 +492,9 @@ struct SettingsView: View {
     /// D78: what the local detector is doing, including the one-time model download.
     private var vadStatusText: String {
         switch model.transcription.vad?.status {
-        case .loading: String(localized: "Hämtar röstdetektorn (Silero, några MB, en gång)…")
-        case .ready: String(localized: "Bara tal skickas till Scribe; tystnad och brus stannar på telefonen.")
-        case .unavailable(let reason): String(localized: "Röstdetektorn kunde inte laddas (\(reason)). Allt ljud går till Scribe.")
+        case .loading: String(localized: "Hämtar röstdetektorn (några MB, en gång)…")
+        case .ready: String(localized: "Bara tal skickas till ElevenLabs; tystnad och brus stannar på telefonen.")
+        case .unavailable: String(localized: "Röstdetektorn kunde inte laddas. Allt ljud går till ElevenLabs.")
         case .idle, nil: String(localized: "Laddas när du börjar lyssna.")
         }
     }
@@ -551,7 +558,7 @@ struct SettingsView: View {
     @ViewBuilder
     private var activationSection: some View {
         @Bindable var settings = model.activation.settings
-        Section("Questions") {
+        Section("How easily EarMind answers") { // Kelly 2026-12-09: the heading says what is set
             Picker("Sensitivity", selection: $settings.sensitivity) {
                 Text("Low").tag(GateSensitivity.low)
                 Text("Medium").tag(GateSensitivity.medium)
@@ -605,7 +612,7 @@ struct SettingsView: View {
                     Text("Auto-end after \(study.autoEndMinutes) min of silence")
                 }
             }
-            Text("Hands-free: speak, pause, get a tutor-style answer, continue. Talking while it speaks interrupts it. Tuned on device.")
+            Text("Hands-free: speak, pause, get a tutor-style answer, continue. Talking while it speaks interrupts it.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -619,7 +626,7 @@ struct SettingsView: View {
                     .font(.footnote.monospacedDigit())
                     .frame(width: 52, alignment: .trailing)
             }
-            Text("EarMind tells you from the other person by input level. Tuned on device.")
+            Text("EarMind tells you from the other person by input level.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }

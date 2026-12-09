@@ -3087,19 +3087,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Använder iPhonens taligenkänning: %@": {
+    "Använder iPhonens taligenkänning just nu.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Using the iPhone's speech recognition: %@"
+            "value": "Using the iPhone's speech recognition right now."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Använder iPhonens taligenkänning: %@"
+            "value": "Använder iPhonens taligenkänning just nu."
           }
         }
       },
@@ -3542,19 +3542,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Bara tal skickas till Scribe; tystnad och brus stannar på telefonen.": {
+    "Bara tal skickas till ElevenLabs; tystnad och brus stannar på telefonen.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Only speech is sent to Scribe; silence and noise stay on the phone."
+            "value": "Only speech is sent to ElevenLabs; silence and noise stay on the phone."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bara tal skickas till Scribe; tystnad och brus stannar på telefonen."
+            "value": "Bara tal skickas till ElevenLabs; tystnad och brus stannar på telefonen."
           }
         }
       },
@@ -4409,24 +4409,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear latency"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Cloud speech recognition (Scribe)": {
-      "extractionState": "manual",
-      "localizations": {
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Taligenkänning i molnet (Scribe)"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Cloud speech recognition (Scribe)"
           }
         }
       },
@@ -5424,6 +5406,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Det gick inte att läsa upp svaret.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The answer couldn't be read aloud."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det gick inte att läsa upp svaret."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Det gick inte att publicera just nu. Försök igen om en stund.": {
       "extractionState": "manual",
       "localizations": {
@@ -5527,6 +5527,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det gick inte att skriva just nu. Försök igen om en stund, eller skriv själv."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Det gick inte att spara. Försök igen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "It couldn't be saved. Try again."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det gick inte att spara. Försök igen."
           }
         }
       },
@@ -5856,6 +5874,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Det som var sparat här gick inte att läsa.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "What was saved here couldn't be read."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det som var sparat här gick inte att läsa."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Det tar längre tid än vanligt.": {
       "extractionState": "manual",
       "localizations": {
@@ -6083,7 +6119,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”.": {
+    "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -6095,7 +6131,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”."
+            "value": "Dina AirPods stöder inte huvudrörelser just nu: svara på ja–nej-frågor med rösten."
           }
         }
       },
@@ -7880,13 +7916,13 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "EarMind tells you from the other person by input level. Tuned on device.": {
+    "EarMind tells you from the other person by input level.": {
       "extractionState": "manual",
       "localizations": {
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "EarMind skiljer dig från den andra personen på ljudnivån. Justeras på telefonen."
+            "value": "EarMind skiljer dig från den andra personen på ljudnivån."
           }
         }
       }
@@ -11240,13 +11276,13 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Hands-free: speak, pause, get a tutor-style answer, continue. Talking while it speaks interrupts it. Tuned on device.": {
+    "Hands-free: speak, pause, get a tutor-style answer, continue. Talking while it speaks interrupts it.": {
       "extractionState": "manual",
       "localizations": {
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Handsfree: prata, pausa, få ett lärarsvar, fortsätt. Pratar du medan den talar avbryts den. Finjusteras på enhet."
+            "value": "Handsfree: prata, pausa, få ett lärarsvar, fortsätt. Pratar du medan den talar avbryts den."
           }
         }
       }
@@ -11644,6 +11680,23 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "How easily EarMind answers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How easily EarMind answers"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hur lätt EarMind svarar"
+          }
+        }
+      }
+    },
     "Hur delar jag ett prov?": {
       "extractionState": "manual",
       "localizations": {
@@ -11878,19 +11931,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Hämtar röstdetektorn (Silero, några MB, en gång)…": {
+    "Hämtar röstdetektorn (några MB, en gång)…": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Getting the voice detector (Silero, a few MB, once)…"
+            "value": "Getting the voice detector (a few MB, once)…"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hämtar röstdetektorn (Silero, några MB, en gång)…"
+            "value": "Hämtar röstdetektorn (några MB, en gång)…"
           }
         }
       },
@@ -13787,7 +13840,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”.": {
+    "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -13799,7 +13852,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet. Du kan också säga ”EarMind, korta förklaringar” eller ”EarMind, provet är på fredag”."
+            "value": "Ja–nej-frågor kan besvaras med en nick eller en skakning med huvudet."
           }
         }
       },
@@ -16059,24 +16112,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Logga %@, %@"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Lokal röstdetektor före Scribe": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Local voice detector before Scribe"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lokal röstdetektor före Scribe"
           }
         }
       },
@@ -21632,19 +21667,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Röstdetektorn kunde inte laddas (%@). Allt ljud går till Scribe.": {
+    "Röstdetektorn kunde inte laddas. Allt ljud går till ElevenLabs.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "The voice detector couldn't be loaded (%@). All audio goes to Scribe."
+            "value": "The voice detector couldn't be loaded. All audio goes to ElevenLabs."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Röstdetektorn kunde inte laddas (%@). Allt ljud går till Scribe."
+            "value": "Röstdetektorn kunde inte laddas. Allt ljud går till ElevenLabs."
           }
         }
       },
@@ -21663,6 +21698,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rösten fungerar inte just nu"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Rösten fungerar inte just nu. iPhonens röst läser tills den fungerar igen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The voice isn't working right now. The iPhone's voice reads until it works again."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rösten fungerar inte just nu. iPhonens röst läser tills den fungerar igen."
           }
         }
       },
@@ -21704,19 +21757,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Rösten läser i 0,70 och resten av tiden blir pauser.": {
+    "Rösten läser så långsamt den kan, och resten blir pauser.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "The voice reads at 0.70 and the rest of the time becomes pauses."
+            "value": "The voice reads as slowly as it can, and the rest becomes pauses."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rösten läser i 0,70 och resten av tiden blir pauser."
+            "value": "Rösten läser så långsamt den kan, och resten blir pauser."
           }
         }
       },
@@ -21776,6 +21829,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Röstmodellen kunde inte laddas. EarMind använder ljudnivån i stället.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The voice model couldn't be loaded. EarMind uses the sound level instead."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Röstmodellen kunde inte laddas. EarMind använder ljudnivån i stället."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Röstmodellen kunde inte laddas. Försök igen med internet.": {
       "extractionState": "manual",
       "localizations": {
@@ -21789,24 +21860,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Röstmodellen kunde inte laddas. Försök igen med internet."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Röstmodellen kunde inte laddas: %@. EarMind använder ljudnivån i stället.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "The voice model couldn't be loaded: %@. EarMind uses the sound level instead."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Röstmodellen kunde inte laddas: %@. EarMind använder ljudnivån i stället."
           }
         }
       },
@@ -22652,6 +22705,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skicka"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Skicka bara tal, inte tystnad": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Send only speech, not silence"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skicka bara tal, inte tystnad"
           }
         }
       },
@@ -27616,6 +27687,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Tempo i proven": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quiz tempo"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo i proven"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Tempo, %@": {
       "extractionState": "manual",
       "localizations": {
@@ -29940,19 +30029,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har pluggat.": {
+    "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Each reminder comes at most once a day, and not on days you have already studied."
+            "value": "Each reminder comes at most once a day, and not on days you have already practiced."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har pluggat."
+            "value": "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat."
           }
         }
       },

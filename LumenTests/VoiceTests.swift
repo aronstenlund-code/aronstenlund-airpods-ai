@@ -109,8 +109,9 @@ func makeTestVoiceCatalog() -> VoiceCatalog {
         #expect(apple.calls.map(\.text) == ["Roten ur hundra är tio."])
         #expect(apple.calls.first?.voice == .appleDefault)
         #expect(speaker.fallbackCount == 1)
-        #expect(speaker.notice?.contains("Apple") == true)
-        #expect(speaker.notice?.contains("provider_quota") == true)
+        // The release review (2026-12-09): the line is for a person; the server's code is in the log only.
+        #expect(speaker.notice == VoiceNoticeText.phoneVoiceReads)
+        #expect(speaker.notice?.contains("provider_quota") == false)
     }
 
     @Test func nonNetworkFailureIsReportedWithoutFallback() async {
@@ -123,7 +124,7 @@ func makeTestVoiceCatalog() -> VoiceCatalog {
         #expect(await waitUntil { speaker.notice != nil })
         #expect(speaker.spokenCount == 0)
         #expect(speaker.fallbackCount == 0)
-        #expect(speaker.notice == TTSError.noVoice(language: "sv-SE").localizedDescription)
+        #expect(speaker.notice == VoiceNoticeText.cannotRead)
     }
 
     @Test func interruptClearsTheQueueAndStopsPlayback() async {
