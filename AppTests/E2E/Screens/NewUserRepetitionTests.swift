@@ -11,8 +11,8 @@ import XCTest
 ///
 /// The Simulator has no document camera: Fota sidor is tapped and what appears is recorded (that is where the camera
 /// would be), then the test goes on with **Skriv text**, the same Nytt prov. Taps a real user would not make are
-/// counted apart as test taps: the question count down to 3 (D120, about 0.15 USD of voice instead of 0.5), the three
-/// "Hoppa över" on Styr med dina AirPods (no AirPods in the Simulator). Live backend: drill and drill audio.
+/// counted apart as test taps: the question count down to 3 (D120), the three "Hoppa över" on Styr med dina AirPods (no
+/// AirPods in the Simulator). Live backend with the test header (`LUMEN_TEST_HEADER`): fake voice, 0 ElevenLabs (D180).
 ///
 /// `LUMEN_T21` must be set (from `scripts/apptest/newuser.sh`); the T3 screen tour runs this target too.
 /// Simulator only: never a verification on a device. Whether the question is heard is not visible to a UI test.
@@ -64,6 +64,8 @@ final class NewUserRepetitionTests: XCTestCase {
         started = Date()
         // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
         if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
+        // D180 (2026-12-09, D313 queue pass): the test header gives fake voice; without it this test made real voice.
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launch()
         milestone("app opened")
         // In teardown, so the log is written also when XCTest stops the test early (run 43583904414 had none).
@@ -82,13 +84,29 @@ final class NewUserRepetitionTests: XCTestCase {
         }
         guard tap(["Fortsätt"], "Fortsätt on Välkommen") else { return }
 
-        // 2. Nytt prov (first time)
-        guard wait(["Fota sidor"], 10) != nil else {
-            screen("efter-fortsatt", "After Fortsätt: no Fota sidor")
-            fail("Nytt prov with Fota sidor not shown after Fortsätt")
+        // 2. A166 (D266, Angela Schrute 2026-11-26): after Välkommen comes the consent for the listening ("Innan du
+        // börjar") with Senare (`firstStart.later`), then Start; Nytt prov is opened from Start. "Jag förstår, starta
+        // EarMind" would start the listening and ask for the microphone, so the new user's way to the camera is Senare.
+        if wait(["Innan du börjar", "Jag förstår, starta EarMind"], 10) != nil {
+            screen("samtycke", "Skärm 2: Innan du börjar (the consent for the listening)")
+            let later = app.descendants(matching: .any).matching(identifier: "firstStart.later").firstMatch
+            if later.waitForExistence(timeout: 5) { later.tap(); taps += 1; log.append("TAP Senare (firstStart.later)") } else { guard tap(["Senare"], "Senare on the consent") else { return } }
+        } else {
+            note("no 'Innan du börjar' after Fortsätt (A166)")
+        }
+        guard wait(["Nytt prov"], 15) != nil else {
+            screen("efter-samtycke", "After Senare: no Nytt prov on Start")
+            fail("Start with Nytt prov not shown after the consent")
             return
         }
-        screen("nytt-prov", "Skärm 2: Nytt prov")
+        screen("start", "Skärm 3: Start")
+        guard tap(["Nytt prov"], "Nytt prov on Start") else { return }
+        guard wait(["Fota sidor"], 10) != nil else {
+            screen("efter-nytt-prov", "After Nytt prov: no Fota sidor")
+            fail("Nytt prov with Fota sidor not shown")
+            return
+        }
+        screen("nytt-prov", "Skärm 4: Nytt prov")
         if find(["Börja med materialet till ditt nästa prov."]) == nil {
             note("Nytt prov: the line 'Börja med materialet till ditt nästa prov.' is missing")
         }
@@ -208,7 +226,9 @@ final class NewUserRepetitionTests: XCTestCase {
             fail("T23: Start did not come back after Avsluta")
         }
 
-        XCTAssertLessThanOrEqual(screensBeforeCamera ?? 99, 3, "screens before the camera")
+        // A166 (D266) put the consent for the listening and Start before Nytt prov: Välkommen, Innan du börjar, Start,
+        // Nytt prov. T21's "at most 3" was set before that; 4 is the path D266 chose (asked of Deangelo, 2026-12-09).
+        XCTAssertLessThanOrEqual(screensBeforeCamera ?? 99, 4, "screens before the camera")
         XCTAssertTrue(betaSeen.isEmpty, "BETA in the first start: \(betaSeen)")
     }
 
@@ -493,7 +513,7 @@ final class NewUserRepetitionTests: XCTestCase {
         milestone("done")
         var lines = [
             "T21 ny användare (simulator, inte enhet)",
-            "screens before the camera: \(screensBeforeCamera.map(String.init) ?? "not reached") (krav högst 3)",
+            "screens before the camera: \(screensBeforeCamera.map(String.init) ?? "not reached") (krav högst 3, 4 sedan D266)",
             "BETA in the first start: \(betaSeen.isEmpty ? "none" : betaSeen.joined(separator: "; "))",
             "BETA after the first exam was started: \(betaAfter.isEmpty ? "none" : betaAfter.sorted().joined(separator: "; "))",
             "T23 Fler lägen on Start after the first exam: \(moreModesAfter ? "yes" : "no")",
