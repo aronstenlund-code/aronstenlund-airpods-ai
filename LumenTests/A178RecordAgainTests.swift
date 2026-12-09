@@ -76,4 +76,12 @@ import Testing
         #expect(en("Skriv") == "Write" && en("Spela in") == "Record" && en("Video") == "Video")
         #expect(en("Lägg till fler") == "Add more")
     }
+
+    /// D313 (the VoiceOver pass): every clip on the band has the same two buttons, and they all said the same
+    /// ("Lyssna", "Mer om klippet"). Each says which clip it is for.
+    @Test func aClipsButtonsSayWhichClipTheyAreFor() {
+        #expect(SayStartText.spoken(SayStartText.clipActions, clip: "Fotosyntesen") == "Mer om klippet, Fotosyntesen")
+        #expect(SayStartText.spoken(SayStartText.listen, clip: "Inspelning 0:42") == "Lyssna, Inspelning 0:42")
+        #expect(SayStartText.spoken(SayStartText.listen, clip: "  ") == "Lyssna", "a clip without a name: the button's own word")
+    }
 }
