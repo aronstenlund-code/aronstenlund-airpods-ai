@@ -3488,6 +3488,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Avslutat efter %lld min tystnad. Mikrofonen är avstängd.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ended after %lld min of silence. The microphone is off."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avslutat efter %lld min tystnad. Mikrofonen är avstängd."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Avstängt i Inställningar": {
       "extractionState": "manual",
       "localizations": {
@@ -5514,6 +5532,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Det gick inte att skicka. Försök igen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Couldn't send. Try again."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det gick inte att skicka. Försök igen."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Det gick inte att skriva just nu. Försök igen om en stund, eller skriv själv.": {
       "extractionState": "manual",
       "localizations": {
@@ -7178,6 +7214,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "EarMind fick inte öppna filen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "EarMind wasn't allowed to open the file."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EarMind fick inte öppna filen."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "EarMind frågar ut dig och svarar på dina frågor": {
       "extractionState": "manual",
       "localizations": {
@@ -7569,6 +7623,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "EarMind kom inte igång. Tryck igen om en stund."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "EarMind kunde inte börja lyssna": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "EarMind couldn't start listening"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EarMind kunde inte börja lyssna"
           }
         }
       },
@@ -8841,6 +8913,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fel svar?"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Filen gick inte att läsa.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The file couldn't be read."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filen gick inte att läsa."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Filen har ingen text som går att läsa.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The file has no text that can be read."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filen har ingen text som går att läsa."
           }
         }
       },
@@ -11549,6 +11657,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hittade %@ med svar"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Hittade inga nyckeltermer i texten.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No key terms were found in the text."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hittade inga nyckeltermer i texten."
           }
         }
       },
@@ -17772,6 +17898,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mikrofonen används bara medan du spelar in."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Mikrofonen gick inte att starta. Pågår ett samtal, eller använder en annan app den? Försök igen när den är ledig.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The microphone couldn't start. Is a call going on, or is another app using it? Try again when it's free."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonen gick inte att starta. Pågår ett samtal, eller använder en annan app den? Försök igen när den är ledig."
           }
         }
       },

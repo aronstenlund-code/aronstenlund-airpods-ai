@@ -97,6 +97,31 @@ import Testing
 
     /// The line under the voice in Inställningar said "Premium voice unavailable — using Apple's voice (…)" with the
     /// server's code in it. It says what happens, in the app's language.
+    // MARK: A file that cannot be taken in (Material and Kursmål)
+
+    /// The page used to show "Could not read the file: …" with the system's words, or "No usable terms found in
+    /// that file.", in English.
+    @Test func aFileThatCannotBeTakenInGetsALineForAPerson() {
+        let lines = [DocumentText.userLine(for: DocumentText.ImportError.noAccess),
+                     DocumentText.userLine(for: DocumentText.ImportError.unreadable("NSCocoaErrorDomain 260")),
+                     DocumentText.userLine(for: DocumentText.ImportError.empty),
+                     DocumentText.userLine(for: CocoaError(.fileReadNoPermission))]
+        for line in lines {
+            #expect(!line.isEmpty)
+            #expect(!line.contains("Could not") && !line.contains("260") && !line.contains("No permission"))
+        }
+        #expect(Set(lines).count == 3, "three different lines")
+        #expect(lines[1] == lines[3], "an error the app does not know reads as a file that could not be read")
+        #expect(!DocumentText.noTerms.isEmpty && !DocumentText.noTerms.contains("No usable"))
+    }
+
+    @Test func theCardForAStartThatFailedHasNoCode() {
+        let problem = LumenProblem.cannotStart
+        #expect(!problem.title.isEmpty && !problem.text.isEmpty)
+        #expect(!problem.title.contains("HTTP") && !problem.text.contains("audio session"))
+        #expect(problem.stopsAnswers)
+    }
+
     @Test func theVoicesLinesAreForAPerson() {
         #expect(VoiceNoticeText.phoneVoiceReads == "Rösten fungerar inte just nu. iPhonens röst läser tills den fungerar igen.")
         #expect(VoiceNoticeText.cannotRead == "Det gick inte att läsa upp svaret.")

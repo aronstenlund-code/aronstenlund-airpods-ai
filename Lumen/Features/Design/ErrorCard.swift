@@ -17,6 +17,9 @@ enum LumenProblem: Equatable, Sendable {
     case voiceUnavailable
     /// A11: no speech recognition runs (Scribe and the phone both failed); Lumen retries by itself.
     case cannotHear
+    /// D313: the microphone could not start for another reason than the permission (a call is going on, another
+    /// app holds it). The start button is the way on.
+    case cannotStart
 
     var title: String {
         switch self {
@@ -27,6 +30,7 @@ enum LumenProblem: Equatable, Sendable {
         case .overloaded: String(localized: "EarMind kan inte svara just nu")
         case .voiceUnavailable: String(localized: "Rösten fungerar inte just nu")
         case .cannotHear: String(localized: "Jag hör inte just nu")
+        case .cannotStart: String(localized: "EarMind kunde inte börja lyssna")
         }
     }
 
@@ -39,6 +43,7 @@ enum LumenProblem: Equatable, Sendable {
         case .overloaded: String(localized: "Vår server är upptagen.") // Kelly Ke93 (4): the button says Försök igen
         case .voiceUnavailable: String(localized: "Svaren läses med iPhonens röst tills den fungerar igen.")
         case .cannotHear: String(localized: "Taligenkänningen gick ner. EarMind försöker igen av sig själv.")
+        case .cannotStart: String(localized: "Mikrofonen gick inte att starta. Pågår ett samtal, eller använder en annan app den? Försök igen när den är ledig.")
         }
     }
 
@@ -52,6 +57,7 @@ enum LumenProblem: Equatable, Sendable {
         case .overloaded: String(localized: "Försök igen")
         case .voiceUnavailable: nil
         case .cannotHear: nil
+        case .cannotStart: nil // the start button is right there
         }
     }
 
@@ -66,6 +72,7 @@ enum LumenProblem: Equatable, Sendable {
         case .overloaded: "Jag kan inte svara just nu, försök igen om en stund."
         case .voiceUnavailable: nil
         case .cannotHear: "Jag hör inte just nu, försöker igen."
+        case .cannotStart: nil // no audio session to say it in
         }
     }
 
@@ -78,6 +85,7 @@ enum LumenProblem: Equatable, Sendable {
         case .overloaded: "exclamationmark.bubble"
         case .voiceUnavailable: "speaker.slash"
         case .cannotHear: "ear.trianglebadge.exclamationmark"
+        case .cannotStart: "exclamationmark.triangle"
         }
     }
 }
