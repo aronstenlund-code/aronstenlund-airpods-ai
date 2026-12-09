@@ -23,6 +23,15 @@ struct HelpChatView: View {
         hasAnswerOrLine || !sheetIsUp
     }
 
+    /// Toby (T71, 2026-12-05; the app's log in 48345244391): a typed question stayed in the field, and neither Skicka
+    /// nor a submit came. The field has several rows, and there the keyboard's send key gives a new line. So a new
+    /// line typed at the end is the send key: the question before it is returned, to be sent (empty: nothing was
+    /// written). Nil for everything else, also a pasted text with lines in it.
+    nonisolated static func typedSend(old: String, new: String) -> String? {
+        guard new.count == old.count + 1, new.hasSuffix("\n"), new.dropLast() == old[...] else { return nil }
+        return old.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     private struct Message: Identifiable, Equatable {
         let id = UUID()
         var question: String
@@ -176,6 +185,14 @@ struct HelpChatView: View {
                     Log.repetition.info("Help: return pressed in the field (\(draft.count, privacy: .public) characters)")
                     ask(draft)
                 }
+                .onChange(of: draft) { old, new in
+                    // The keyboard's send key, where it comes as a new line and not as a submit (`typedSend`).
+                    guard let question = Self.typedSend(old: old, new: new) else { return }
+                    Log.repetition.info("Help: the keyboard's send key came as a new line (\(question.count, privacy: .public) characters)")
+                    draft = old // never an empty line left in the field
+                    if !question.isEmpty { ask(question) }
+                }
+                .accessibilityIdentifier("help.field")
             Button {
                 Log.repetition.info("Help: Skicka pressed (\(draft.count, privacy: .public) characters)")
                 ask(draft)
@@ -184,6 +201,7 @@ struct HelpChatView: View {
             }
             .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isAsking)
             .accessibilityLabel("Skicka")
+            .accessibilityIdentifier("help.send") // the keyboard's send key has the same word; this is the app's button
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
