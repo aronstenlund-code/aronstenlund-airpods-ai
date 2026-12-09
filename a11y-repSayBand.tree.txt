@@ -1,0 +1,104 @@
+Attributes: Application, 0x117ce26c0, pid: 19882, label: 'EarMind'
+Element subtree:
+ →Application, 0x117ce26c0, pid: 19882, label: 'EarMind'
+    Window (Main), 0x117ce1e00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x117ce2bc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x117ce2800, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x117ce1a40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x117ce2940, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x117ce2f80, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x117ce2d00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Prov'
+                  StaticText, 0x117ce3340, {{200.3, 83.3}, {1.0, 1.3}}, label: 'Prov'
+                    Other, 0x117ce2580, {{200.3, 83.3}, {1.0, 1.3}}
+                      Other, 0x117ce1b80, {{200.3, 83.3}, {1.0, 1.3}}
+                  Button, 0x117ce0dc0, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Inställningar'
+                Other, 0x117ce1f40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x117ce2080, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x117ce12c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x117ce2440, {{0.0, 0.0}, {402.0, 874.0}}
+                        CollectionView, 0x117ce2e40, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x117ce3200, {{-16.0, -1628.0}, {434.0, 2335.0}}
+                          Other, 0x117ce30c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x117ce0a00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Cell, 0x117ce0b40, {{16.0, 120.0}, {370.0, 581.0}}
+                            Other, 0x117ce1cc0, {{16.0, 120.0}, {370.0, 581.0}}
+                              Other, 0x117ce0640, {{16.0, 120.0}, {370.0, 581.0}}
+                                Other, 0x117ce3480, {{16.0, 120.0}, {370.0, 581.0}}
+                            Other, 0x117ce0780, {{16.0, 120.0}, {370.0, 581.0}}
+                              Other, 0x117ce21c0, {{16.0, 120.0}, {370.0, 581.0}}
+                                Other, 0x117ce1400, {{16.0, 120.0}, {370.0, 581.0}}
+                                  StaticText, 0x117ce1540, {{20.0, 120.1}, {223.3, 26.3}}, identifier: 'say.question', label: 'Vad vill du höra i örat?'
+                                  Other, 0x117ce1680, {{16.0, 158.3}, {370.0, 542.7}}, identifier: 'say.band'
+                                    StaticText, 0x117ce17c0, {{32.0, 174.4}, {196.0, 18.0}}, identifier: 'say.band.summary', label: 'Ditt band · 2 klipp · ca 1 min'
+                                    Other, 0x117ce1900, {{32.0, 204.3}, {338.0, 48.0}}, identifier: 'say.band.clip'
+                                      Image, 0x117ce0c80, {{37.7, 219.3}, {18.0, 18.0}}, identifier: 'square.and.pencil', label: 'Skapa'
+                                      StaticText, 0x117ce0f00, {{68.0, 218.2}, {103.0, 20.3}}, label: 'Fotosyntesen'
+                                      StaticText, 0x117ce1040, {{271.3, 220.6}, {44.7, 15.7}}, label: 'ca 15 s'
+                                      Button, 0x117ce1180, {{326.0, 206.3}, {44.0, 44.0}}, identifier: 'say.band.clip.more', label: 'Mer om klippet, Fotosyntesen'
+                                        Button, 0x117ce2300, {{326.0, 206.3}, {44.0, 44.0}}
+                                          Image, 0x117ce2a80, {{326.0, 206.3}, {44.0, 44.0}}, identifier: 'ellipsis', label: 'Mer'
+                                    Other, 0x117ce3700, {{32.0, 252.3}, {338.0, 0.7}}
+                                    Other, 0x117ce3840, {{32.0, 253.0}, {338.0, 48.0}}, identifier: 'say.band.clip'
+                                      Image, 0x117ce3980, {{37.7, 268.0}, {18.0, 18.0}}, identifier: 'square.and.pencil', label: 'Skapa'
+                                      StaticText, 0x117ce3ac0, {{68.0, 266.8}, {195.0, 20.3}}, label: 'Glosor vecka 12: hund –…'
+                                      StaticText, 0x117ce3c00, {{279.7, 269.1}, {36.3, 15.7}}, label: 'ca 5 s'
+                                      Button, 0x117ce3d40, {{326.0, 255.0}, {44.0, 44.0}}, identifier: 'say.band.clip.more', label: 'Mer om klippet, Glosor vecka 12: hund –…'
+                                        Button, 0x117ce3e80, {{326.0, 255.0}, {44.0, 44.0}}
+                                          Image, 0x117d08000, {{326.0, 255.0}, {44.0, 44.0}}, identifier: 'ellipsis', label: 'Mer'
+                                    Other, 0x117d08140, {{32.0, 312.9}, {338.0, 74.1}}, identifier: 'say.band.add'
+                                      StaticText, 0x117d08280, {{32.0, 312.9}, {84.7, 18.0}}, label: 'Lägg till fler'
+                                      Button, 0x117d083c0, {{32.0, 339.0}, {107.3, 48.0}}, identifier: 'say.band.add.write', label: 'Skriv eller klistra in'
+                                        Image, 0x117d08500, {{58.0, 355.0}, {16.3, 16.3}}, identifier: 'square.and.pencil', label: 'Skapa'
+                                        StaticText, 0x117d08640, {{32.0, 339.0}, {107.3, 48.0}}, label: 'Skriv'
+                                      Button, 0x117d08780, {{147.3, 339.0}, {107.3, 48.0}}, identifier: 'say.band.add.record', label: 'Spela in'
+                                        Image, 0x117d088c0, {{164.0, 354.7}, {11.7, 16.7}}, identifier: 'mic', label: 'Mikrofon'
+                                        StaticText, 0x117d08a00, {{147.3, 339.0}, {107.3, 48.0}}, label: 'Spela in'
+                                      Button, 0x117d08b40, {{262.7, 339.0}, {107.3, 48.0}}, identifier: 'say.band.add.video', label: 'Bifoga en video'
+                                        Image, 0x117d08c80, {{284.0, 356.7}, {18.7, 12.7}}, identifier: 'video', label: 'Video'
+                                        StaticText, 0x117d08dc0, {{262.7, 339.0}, {107.3, 48.0}}, label: 'Video'
+                                    StaticText, 0x117d08f00, {{32.0, 398.9}, {34.0, 18.0}}, label: 'När?'
+                                    Other, 0x117d09040, {{32.0, 423.0}, {338.0, 48.0}}, identifier: 'say.when'
+                                      Button, 0x117d09180, {{32.0, 423.0}, {105.7, 48.0}}, label: 'Nu', Selected
+                                      Button, 0x117d092c0, {{143.7, 423.0}, {115.0, 48.0}}, label: 'Om en timme'
+                                      Button, 0x117d09400, {{264.7, 423.0}, {105.3, 48.0}}, identifier: 'say.when.choose', label: 'Välj tid…'
+                                    StaticText, 0x117d09540, {{32.0, 482.9}, {77.3, 18.0}}, label: 'Hur länge?'
+                                    Other, 0x117d09680, {{32.0, 507.0}, {338.0, 102.0}}, identifier: 'say.howLong'
+                                      Button, 0x117d097c0, {{32.0, 507.0}, {108.7, 48.0}}, label: 'En gång', Selected
+                                      Button, 0x117d09900, {{146.7, 507.0}, {108.7, 48.0}}, label: 'I en kvart'
+                                      Button, 0x117d09a40, {{261.3, 507.0}, {108.7, 48.0}}, label: 'I en timme'
+                                      Button, 0x117d09b80, {{32.0, 561.0}, {166.0, 48.0}}, label: 'Tills jag stoppar'
+                                      Button, 0x117d09cc0, {{204.0, 561.0}, {166.0, 48.0}}, identifier: 'say.howLong.choose', label: 'Välj längd…'
+                                    Button, 0x117d09e00, {{32.0, 621.0}, {338.0, 64.0}}, identifier: 'say.play', label: 'Spela nu'
+                                      Image, 0x117d09f40, {{150.7, 644.0}, {15.7, 17.7}}, identifier: 'play.fill', label: 'Spela Upp'
+                                      StaticText, 0x117d0a080, {{32.0, 621.0}, {338.0, 64.0}}, label: 'Spela nu'
+                          Other, 0x117d0a1c0, {{-16.0, 707.0}, {434.0, 244.0}}
+                          Cell, 0x117d0a300, {{16.0, 713.0}, {370.0, 168.3}}
+                            Other, 0x117d0a440, {{16.0, 713.0}, {370.0, 168.3}}
+                              Other, 0x117d0a580, {{16.0, 713.0}, {370.0, 168.3}}
+                            Other, 0x117d0a6c0, {{16.0, 713.0}, {370.0, 168.3}}
+                              Other, 0x117d0a800, {{16.0, 713.0}, {370.0, 168.3}}
+                                Other, 0x117d0a940, {{16.0, 713.0}, {370.0, 168.3}}
+                                  StaticText, 0x117d0aa80, {{32.0, 734.0}, {202.0, 64.0}}, label: 'Nästa prov, Biologiprovet, 5 frågor · cirka 1 min per varv'
+                                    StaticText, 0x117d0abc0, {{32.0, 734.0}, {65.7, 15.7}}, label: 'Nästa prov'
+                                    StaticText, 0x117d0ad00, {{32.0, 751.7}, {136.0, 26.3}}, label: 'Biologiprovet'
+                                    StaticText, 0x117d0ae40, {{32.0, 780.0}, {202.0, 18.0}}, label: '5 frågor · cirka 1 min per varv'
+                                  Button, 0x117d0af80, {{32.0, 810.0}, {338.0, 50.3}}, label: 'Starta prov'
+                                    Image, 0x117d0b0c0, {{147.0, 827.7}, {13.3, 15.0}}, identifier: 'play.fill', label: 'Spela Upp'
+                                    StaticText, 0x117d0b200, {{32.0, 810.0}, {338.0, 50.3}}, label: 'Starta prov'
+                          Other, 0x117d0b340, {{369.0, 116.0}, {30.0, 664.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x117d0b480, {{396.0, 770.0}, {3.0, 7.0}}
+                          Other, 0x117d0b5c0, {{369.0, 116.0}, {30.0, 664.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x117d0b700, {{396.0, 770.0}, {3.0, 7.0}}
+                        Button, 0x117d0b840, {{20.0, 804.0}, {100.3, 20.3}}, label: 'Nytt prov'
+                          Image, 0x117d0b980, {{21.3, 805.3}, {17.3, 17.3}}, identifier: 'plus.circle.fill', label: 'Lägg Till'
+                          StaticText, 0x117d0bac0, {{20.0, 804.0}, {100.3, 20.3}}, label: 'Nytt prov'
+                        Button, 0x117d0bc00, {{295.3, 804.0}, {86.7, 20.3}}, label: 'Öppna länk'
+                Other, 0x117d0bd40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x117d0be80, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x117ce26c0, pid: 19882, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'com.rsolutions.lumen'
+  Output: {
+    Application, 0x117ce08c0, pid: 19882, label: 'EarMind'
+  }
