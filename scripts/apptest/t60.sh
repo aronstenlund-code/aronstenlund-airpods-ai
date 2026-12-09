@@ -42,13 +42,13 @@ run_pass() { # $1 name, $2 extra env (KEY=VALUE or empty)
   return $status
 }
 
-xcrun simctl privacy "$UDID" grant microphone com.rsolutions.lumen || true
+xcrun simctl privacy "$UDID" grant microphone se.earmind.app || true
 run_pass allowed ""
 STATUS=$?
-xcrun simctl privacy "$UDID" revoke microphone com.rsolutions.lumen || true
+xcrun simctl privacy "$UDID" revoke microphone se.earmind.app || true
 run_pass denied "LUMEN_E2E_MIC=denied"
 DENIED=$?
-xcrun simctl privacy "$UDID" grant microphone com.rsolutions.lumen || true
+xcrun simctl privacy "$UDID" grant microphone se.earmind.app || true
 [ "$STATUS" = 0 ] && STATUS=$DENIED
 
 {

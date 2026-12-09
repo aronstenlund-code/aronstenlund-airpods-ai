@@ -154,9 +154,9 @@ jobs:
             for appearance in light dark; do
               xcrun simctl ui "$UDID" appearance "$appearance"
               for screen in $SCREENS; do
-                xcrun simctl launch --terminate-running-process "$UDID" com.rsolutions.lumen -LumenScreenshot "$screen" -AppleLanguages "($language)" -AppleLocale "$REGION"
+                xcrun simctl launch --terminate-running-process "$UDID" se.earmind.app -LumenScreenshot "$screen" -AppleLanguages "($language)" -AppleLocale "$REGION"
                 sleep 9
-                if ! xcrun simctl spawn "$UDID" launchctl list | grep -q com.rsolutions.lumen; then
+                if ! xcrun simctl spawn "$UDID" launchctl list | grep -q se.earmind.app; then
                   echo "::warning::$language $appearance $screen: the app is not running (crash?)"
                 fi
                 shot="shots/${PREFIX}${appearance}-${screen}.png"
@@ -177,7 +177,7 @@ jobs:
           if [ -n "$RECORD" ]; then
             xcrun simctl ui "$UDID" appearance light
             for screen in $RECORD; do
-              xcrun simctl launch --terminate-running-process "$UDID" com.rsolutions.lumen -LumenScreenshot "$screen" -AppleLanguages "(sv)" -AppleLocale sv_SE
+              xcrun simctl launch --terminate-running-process "$UDID" se.earmind.app -LumenScreenshot "$screen" -AppleLanguages "(sv)" -AppleLocale sv_SE
               sleep 1
               xcrun simctl io "$UDID" recordVideo --codec h264 --force "shots/motion-${screen}.mov" &
               REC=$!

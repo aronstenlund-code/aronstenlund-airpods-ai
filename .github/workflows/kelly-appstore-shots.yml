@@ -92,10 +92,10 @@ jobs:
           for language in ${{ inputs.languages || 'sv' }}; do
             if [ "$language" = "sv" ]; then REGION="sv_SE"; PREFIX=""; else REGION="en_US"; PREFIX="${language}-"; fi
             for screen in ${{ inputs.screens }}; do
-              xcrun simctl launch --terminate-running-process "$UDID" com.rsolutions.lumen -LumenScreenshot "$screen" \
+              xcrun simctl launch --terminate-running-process "$UDID" se.earmind.app -LumenScreenshot "$screen" \
                 -say.hasPlayed YES -AppleLanguages "($language)" -AppleLocale "$REGION"
               sleep 10
-              if ! xcrun simctl spawn "$UDID" launchctl list | grep -q com.rsolutions.lumen; then
+              if ! xcrun simctl spawn "$UDID" launchctl list | grep -q se.earmind.app; then
                 echo "::warning::$language $screen: the app is not running (crash?)"
               fi
               xcrun simctl io "$UDID" screenshot "shots/${PREFIX}${screen}.png"

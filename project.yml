@@ -2,7 +2,7 @@
 # Lumen.xcodeproj is NOT committed (D14); CI regenerates it and uploads it as an artifact.
 name: Lumen
 options:
-  bundleIdPrefix: com.rsolutions
+  bundleIdPrefix: se.earmind
   # A157 (D251): English is the base language and Swedish is a translation; the app follows the phone's language
   # (Swedish on a Swedish phone, English on every other). The system's own labels (PasteButton, Back, Done, Search)
   # follow the same choice, because both languages are in the bundle (the String Catalogs).
@@ -71,7 +71,7 @@ targets:
       - target: LumenControls
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.rsolutions.lumen
+        PRODUCT_BUNDLE_IDENTIFIER: se.earmind.app
         # A44: the app group the home screen widget reads its snapshot from (CI builds unsigned and ignores it).
         CODE_SIGN_ENTITLEMENTS: Entitlements/Lumen.entitlements
         # A6.3: empty in the repo. CI passes the repository secret SPOTIFY_CLIENT_ID (a public identifier, not a key).
@@ -118,7 +118,7 @@ targets:
       - path: Shared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.rsolutions.lumen.controls
+        PRODUCT_BUNDLE_IDENTIFIER: se.earmind.app.controls
         CODE_SIGN_ENTITLEMENTS: Entitlements/LumenControls.entitlements # A44
         PRODUCT_NAME: LumenControls
         INFOPLIST_FILE: LumenControls/Info.plist
@@ -140,7 +140,7 @@ targets:
       - target: Lumen
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.rsolutions.lumen.tests
+        PRODUCT_BUNDLE_IDENTIFIER: se.earmind.app.tests
         GENERATE_INFOPLIST_FILE: YES
 
   # A1: Toby's end-to-end tests (WAV files through the real chain in the Simulator). Its own scheme, so they never run
@@ -157,7 +157,7 @@ targets:
       - target: Lumen
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.rsolutions.lumen.e2etests
+        PRODUCT_BUNDLE_IDENTIFIER: se.earmind.app.e2etests
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:

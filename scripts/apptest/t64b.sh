@@ -18,7 +18,7 @@ test -n "$UDID" || { echo "::error::no iPhone 17 simulator"; exit 1; }
 echo "Simulator: $UDID on $RUNTIME"
 xcrun simctl boot "$UDID" >/dev/null 2>&1 || true
 xcrun simctl bootstatus "$UDID" -b >/dev/null
-xcrun simctl privacy "$UDID" grant microphone com.rsolutions.lumen || true
+xcrun simctl privacy "$UDID" grant microphone se.earmind.app || true
 
 echo "::group::Notes (T64 part B)"
 TEST_RUNNER_LUMEN_E2E_NOTES=1 \

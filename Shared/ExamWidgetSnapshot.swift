@@ -5,9 +5,9 @@ import Foundation
 /// extension. Nothing else is shared: no questions, answers or audio. Without the app group (a sideloaded build that
 /// was signed without it) the widget finds nothing and shows "Öppna Lumen".
 struct ExamWidgetSnapshot: Codable, Equatable, Sendable {
-    static let appGroup = "group.com.rsolutions.lumen"
+    static let appGroup = "group.se.earmind.app"
     static let key = "widget.exam"
-    static let kind = "com.rsolutions.lumen.widget.exam"
+    static let kind = "se.earmind.app.widget.exam"
 
     var examName: String?
     var examDate: Date?
