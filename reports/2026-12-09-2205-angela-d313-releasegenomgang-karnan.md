@@ -12,7 +12,8 @@ val). Kellys underlag: `reports/2026-12-09-1800-kelly-d313-textgranskning.md`.
 - **503 från servern (nyckeln saknas): telefonens egen modell tar över** i Skriv åt mig och Sammanfatta, och
   utan modell på telefonen är raderna begripliga. Det finns nu tester för just den svarskoden.
 - **iOS build 48367259005 grön på grenen `angela/d313` (620faaff), hela sviten.** Två textrader till (§1, rad 6 och 7)
-  kom efter det bygget och byggs första gången på main; resultatet skrivs i STATUS.
+  kom efter det bygget. **Tillägg 23:30: main-byggena 48405105729 (90b33772) och 48410209779 (5933fbc9, med Kellys
+  ord för röstmodellen) är gröna, hela sviten.**
 - Inget är provat på telefon. Tre frågor till Deangelo står i §6.
 
 ## 1. Kellys textrader (punkt 1)
@@ -136,7 +137,7 @@ Ingen av raderna visar serverns kod eller engelska.
 | Påstående | Status |
 |---|---|
 | Raderna och 503-vägen | **verifierat i CI**: iOS build 48367259005, `ReleaseReviewTests` 5 av 5, hela sviten grön |
-| Rad 6 och 7 i §1 (rubriken över Tempo, "övat") | bara ord; l10n-kontrollen 0 fel; **inte byggt än** – main-bygget efter landningen |
+| Rad 6 och 7 i §1 (rubriken över Tempo, "övat") | **verifierat i CI**: iOS build 48405105729 på main grön (tillägg 23:30) |
 | Manifestet stämmer med koden | kontrollerat genom läsning och av `privacy_manifest_check.py`; inte granskat av Apple |
 | Utan nät och utan mikrofon | läst i koden och täckt av äldre tester; **inte provat på telefon** |
 | Starttiden på en telefon | **inte mätt** |
