@@ -84,8 +84,8 @@ fast det låg hos Angela Schrute.
 
 ## 3. Kellys textrader ("D313 – tydligare ord", 9 dec)
 
-Sju rader, bara ord. Fyra och en halv ligger i mina vyer och är inlagda (test först); två och en halv ligger i Angela
-Schrutes filer och är lämnade till henne med Kellys ord.
+Sju rader, bara ord. Fyra och en halv ligger i mina vyer och är inlagda (test först). Två och en halv ligger i Angela
+Schrutes filer: en och en halv har hon gjort, och en (hela tal för krediter) väntar på ett beslut.
 
 | # | Kellys rad | Läget |
 |---|---|---|
@@ -93,9 +93,9 @@ Schrutes filer och är lämnade till henne med Kellys ord.
 | 2 | Medan ljudet görs var Spela grå med bara ett snurrhjul → "Gör ljudet …" / "Creating audio …" | **Inlagt** (`SayStartText.playTitle`). Inte medan bladet om tredjeparts-AI är uppe, och raden ovanför tangentbordet behåller knappens egna ord. |
 | 3 | Spelkortet: "Spelar i AirPods · Astrid · Stycke 2 av 2" → utan röstnamnet | **Inlagt** (`SayText.shownVoice`). **Avvikelse:** "Telefonens röst" visas fortfarande när telefonen läser – det är därför det låter annorlunda, och Tobys NotesFlowTests läser den raden. VoiceOver säger röstens namn som förut ("Spelar i AirPods med Astrid, …"); Tobys T36 läser det. |
 | 4 | Nytt prov: "Provets namn" → "Provets namn (valfritt)" | **Inlagt.** |
-| 5 | Nytt prov, krediter: hela tal ("cirka 2 000 krediter. Du har 1 500.", "3 300 krediter kvar.") | **Hos Angela Schrute** (`CreditText` i kärnan och A154-testerna). |
-| 6 | Inställningar › Avancerat: "Tempo i proven" och fotnoten om rösten | **Hos Angela Schrute** (`SettingsView`). |
-| 7 | Påminnelser: "pluggat" → "övat" / "practiced" i båda | **Min halva inlagd** (`ReminderViews`, två rader). Den sammanslagna fotnoten i `SettingsView` ligger **hos Angela Schrute**. |
+| 5 | Nytt prov, krediter: hela tal ("cirka 2 000 krediter. Du har 1 500.", "3 300 krediter kvar.") | **Inte gjort – frågan ligger hos Deangelo eller Aron.** Raden krockar med Arons D222 (17 nov: korta tal för krediter överallt, det exakta talet i kreditbladet). Texten ligger i kärnan (`CreditText`), och Angela Schrute har skrivit frågan till Kelly och i sin rapport. |
+| 6 | Inställningar › Avancerat: "Tempo i proven" och fotnoten om rösten | **Gjort av Angela Schrute**, på main (a9dd2847). |
+| 7 | Påminnelser: "pluggat" → "övat" / "practiced" i båda | **Min halva inlagd** (`ReminderViews`, två rader). Den sammanslagna fotnoten i `SettingsView` är **gjord av Angela Schrute**, på main (a9dd2847). |
 
 ## Tester och bygge
 
@@ -103,7 +103,15 @@ Schrutes filer och är lämnade till henne med Kellys ord.
 
 ## Bilder
 
-I `reports/2026-12-09-d313-bilder/`: `d313-granskning-17pro-fore.jpg` och
+I `reports/2026-12-09-d313-bilder/` (verifierat i CI-bilderna, inte på telefon):
+
+- `d313-kellys-rader-se-storsta-text-1.jpg` – iPhone SE, största text: "What's it about?" ryms i Skriv åt mig,
+  spelkortets rad utan röstnamn ("Spelar i AirPods · Stycke 2 av 2", svenska och engelska), "Provets namn
+  (valfritt)" (Fable screens 48372437014, commit 673e6518).
+- `d313-kellys-rader-se-storsta-text-2.jpg` – påminnelsens fråga och Inställningar › Påminnelser, svenska och
+  engelska. Raden med "övat" står under bildens kant i största text; orden är belagda i katalogen och koden.
+
+Granskningens bilder: `d313-granskning-17pro-fore.jpg` och
 `d313-granskning-se-storsta-text-fore.jpg` (granskningens egna bilder), och `d313-avstangd-knapp-efter-forsoket.jpg`
 (Nytt prov med den avstängda knappen under försöket med egen färg, 17 Pro och SE i största text).
 
