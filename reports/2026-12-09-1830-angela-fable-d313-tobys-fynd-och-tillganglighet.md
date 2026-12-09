@@ -27,11 +27,15 @@ fast det låg hos Angela Schrute.
 - **Vad loggen visade:** för de två tryckta förslagen kom raden "Help: a question …". För den skrivna frågan kom
   **ingen** rad: varken appens Skicka-knapp eller fältets submit anropades. Tangentbordets egen skicka-tangent har
   samma ord ("Skicka") som appens knapp, och fältet har flera rader; där kom tangenten inte som en submit.
-  **Vilken av de två "Skicka" testet träffade är inte belagt.**
 - **Rättat:** (1) en ny rad som skrivs sist i fältet räknas som tangentbordets skicka-tangent, och frågan före den
   skickas (`HelpChatView.typedSend`; en inklistrad text med rader i lämnas); (2) appens egen Skicka-knapp har
   id:t `help.send` och fältet `help.field`, så att ett test kan skilja knappen från tangenten.
-- **Resultat:** (fylls i när T71 har gått igen.)
+- **Resultat: T71 grön 5/5** mot min gren (48352031292, appen från 1389fabe, simulatorn; **verifierat i CI**).
+  Appens logg för den skrivna frågan: "Help: the keyboard's send key came as a new line (21 characters)" →
+  "Help: a question …" → "Third-party AI: the sheet is shown (help)". Testets tryck på "Skicka" träffade alltså
+  **tangentbordets** skicka-tangent, som bara gav en ny rad; nu skickar den frågan, och bladet kommer före något
+  skickas. Appens egen Skicka-knapp blev aldrig tryckt i någon av körningarna, så den har inte visats vara trasig.
+  En körning däremellan fick ingen byggmaskin (noll steg) och startades om.
 
 ## 2. Tillgängligheten i Säg i AirPods och Nytt prov
 
