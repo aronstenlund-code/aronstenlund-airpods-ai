@@ -1,0 +1,49 @@
+name: Apptest settings scroll (T73)
+
+# T73 (Toby, Angela Schrute 2026-12-09 23:55, for Kelly): Inställningar from top to bottom on the small iPhone at the
+# largest text size, Swedish and English (SettingsScrollTests, the app's screenshot scenes, no network, no ElevenLabs,
+# D180). By hand only. Simulator only: never a verification on a device.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: apptest-settings-scroll-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  settings:
+    name: Settings scrolled (Simulator)
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE_APP"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+          xcodebuild -version
+          echo "::group::Device types"; xcrun simctl list devicetypes; echo "::endgroup::"
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Settings scrolled
+        run: |
+          bash scripts/apptest/settings_scroll.sh
+          STATUS=$?
+          cat apptest-out/settings-scroll/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $STATUS
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: apptest-settings-scroll
+          path: |
+            apptest-out/settings-scroll
+            !apptest-out/settings-scroll/logs/*.xcresult
+          retention-days: 14
+          if-no-files-found: warn
