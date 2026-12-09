@@ -1,0 +1,71 @@
+name: Kevin migrate
+
+# Kevin (moln, 2026-12-09, Deangelo 18:31, K136): applies ONE migration file that is already on main in
+# backend/supabase/migrations/ to the project, through the Supabase Management API (the same SUPABASE_ACCESS_TOKEN the
+# deploy uses), inside one transaction, and records it in supabase_migrations.schema_migrations like apply_migration
+# does. Then runs the read-only check scripts/kevin-migrate/checks/<version>.sql, if there is one, and prints the result.
+# Nothing else: no free SQL as input, no secret printed. "check_only" runs only the check.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Migration file name, e.g. 20261205160000_k136_web_contact.sql"
+        required: true
+        type: string
+      check_only:
+        description: "Only run the read-only check"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kevin-migrate
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply and check
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          FILE: ${{ inputs.file }}
+          CHECK_ONLY: ${{ inputs.check_only }}
+        run: |
+          set -eo pipefail
+          [[ "$FILE" =~ ^([0-9]{14})_([a-z0-9_]+)\.sql$ ]] || { echo "bad file name"; exit 1; }
+          version="${BASH_REMATCH[1]}"; name="${BASH_REMATCH[2]}"
+          path="backend/supabase/migrations/$FILE"
+          [ -f "$path" ] || { echo "no such migration on this commit: $path"; exit 1; }
+          api="https://api.supabase.com/v1/projects/xjczbzfkmbjdebwlccki/database/query"
+          run_sql() {  # $1 = SQL text; prints HTTP code and the JSON answer (truncated)
+            jq -n --arg q "$1" '{query: $q}' > req.json
+            code=$(curl -s -o body.json -w "%{http_code}" -X POST "$api" \
+              -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "content-type: application/json" --data @req.json)
+            echo "HTTP $code"
+            jq . body.json 2>/dev/null | head -c 6000 || head -c 600 body.json
+            echo
+            rm -f req.json
+            [ "${code:0:1}" = "2" ]
+          }
+          if [ "$CHECK_ONLY" != "true" ]; then
+            echo "== applying $FILE (sha256 $(sha256sum "$path" | cut -c1-12))"
+            sql="begin;
+          $(cat "$path")
+          insert into supabase_migrations.schema_migrations (version, name) values ('$version', '$name') on conflict (version) do nothing;
+          commit;"
+            run_sql "$sql"
+          fi
+          check="scripts/kevin-migrate/checks/$version.sql"
+          if [ -f "$check" ]; then
+            echo "== check $check (read only)"
+            run_sql "$(cat "$check")"
+          fi
+          echo "== recorded"
+          run_sql "select version, name from supabase_migrations.schema_migrations where version = '$version'"
+          rm -f body.json

@@ -108,7 +108,7 @@ struct LocalWipe {
         let files = FileManager.default
         let folders = [FileManager.SearchPathDirectory.applicationSupportDirectory, .documentDirectory, .cachesDirectory]
             .compactMap { files.urls(for: $0, in: .userDomainMask).first } + [files.temporaryDirectory]
-        var defaults: [(UserDefaults, String)] = [(.standard, Bundle.main.bundleIdentifier ?? "com.rsolutions.lumen")]
+        var defaults: [(UserDefaults, String)] = [(.standard, Bundle.main.bundleIdentifier ?? "se.earmind.app")]
         if let group = UserDefaults(suiteName: ExamWidgetSnapshot.appGroup) { defaults.append((group, ExamWidgetSnapshot.appGroup)) }
         return LocalWipe(folders: folders, defaults: defaults, session: KeychainSessionStore()) {
             let center = UNUserNotificationCenter.current()

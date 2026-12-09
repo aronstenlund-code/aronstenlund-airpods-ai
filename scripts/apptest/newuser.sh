@@ -61,7 +61,7 @@ for ORDER in ${LUMEN_T21_ORDERS:-photo}; do
   xcrun simctl addmedia "$UDID" "$OUT/material.png" || echo "::warning::addmedia failed"
   xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
   xcrun simctl spawn "$UDID" log stream --style compact --level info \
-    --predicate 'subsystem == "com.rsolutions.lumen"' > "$OUT/logs/$ORDER-app.log" 2>&1 &
+    --predicate 'subsystem == "se.earmind.app"' > "$OUT/logs/$ORDER-app.log" 2>&1 &
   LOGPID=$!
   RESULT="$OUT/logs/$ORDER.xcresult"
   rm -rf "$RESULT"

@@ -109,7 +109,7 @@ import Testing
     }
 
     @Test func theWordsAreThere() {
-        #expect(AIConsentText.helpNeedsYes == "Svaret görs av en AI-tjänst och behöver ditt ja.")
+        #expect(AIConsentText.helpNeedsYes == "Svaret görs av en AI-tjänst och behöver ditt ja. Slå på det i Inställningar › Integritet och samtycke.")
         #expect(AIConsent.Use.allCases.count == 7)
     }
 }

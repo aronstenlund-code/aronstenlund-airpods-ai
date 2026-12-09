@@ -100,8 +100,8 @@ import Testing
     // MARK: The products
 
     @Test func theProductsStandInOnePlace() async throws {
-        #expect(StoreCatalog.ids == ["com.rsolutions.lumen.credits.100", "com.rsolutions.lumen.credits.500",
-                                     "com.rsolutions.lumen.credits.2000", "com.rsolutions.lumen.sub.week"])
+        #expect(StoreCatalog.ids == ["se.earmind.credits.100", "se.earmind.credits.500",
+                                     "se.earmind.credits.2000", "se.earmind.sub.week"])
         #expect(StoreCatalog.entries.map(\.credits) == [100, 500, 2000, nil] && StoreCatalog.bestValue == StoreCatalog.ids[2])
         let (shop, front, _, _, _) = try make("a134-items")
         await shop.load()
@@ -406,7 +406,7 @@ import Testing
     }
 
     @Test func theServersAnswerIsRead() throws {
-        let json = #"{"ok":true,"kind":"credits","added":500,"transaction_id":"2000000123","product_id":"com.rsolutions.lumen.credits.500","wallet":{"unit":"chars","remaining":1736,"monthly_free":1236,"purchased":500,"subscription":{"active":false}}}"#
+        let json = #"{"ok":true,"kind":"credits","added":500,"transaction_id":"2000000123","product_id":"se.earmind.credits.500","wallet":{"unit":"chars","remaining":1736,"monthly_free":1236,"purchased":500,"subscription":{"active":false}}}"#
         let reply = try JSONDecoder().decode(PurchaseReply.self, from: Data(json.utf8))
         #expect(reply.ok == true && reply.kind == "credits" && reply.added == 500)
         let welcome = try JSONDecoder().decode(PurchaseReply.self, from: Data(#"{"ok":true,"added":0,"reason":"already"}"#.utf8))

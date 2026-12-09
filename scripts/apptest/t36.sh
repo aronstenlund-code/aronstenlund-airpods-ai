@@ -73,7 +73,7 @@ xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --
 xcrun simctl addmedia "$UDID" "$OUT/material.png" || echo "::warning::addmedia failed"
 xcrun simctl spawn "$UDID" log config --mode "private_data:on" >/dev/null 2>&1 || echo "note: private_data not allowed"
 xcrun simctl spawn "$UDID" log stream --style compact --level info \
-  --predicate 'subsystem == "com.rsolutions.lumen"' > "$OUT/logs/app.log" 2>&1 &
+  --predicate 'subsystem == "se.earmind.app"' > "$OUT/logs/app.log" 2>&1 &
 LOGPID=$!
 echo "::endgroup::"
 
@@ -111,6 +111,20 @@ xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreen
   -only-testing:"LumenScreenTour/SayFlowTests" CODE_SIGNING_ALLOWED=NO \
   > "$OUT/logs/t36-test.log" 2>&1
 STATUS=$?
+# The first launch in a just-erased Simulator can time out before the test does anything (nightly 48326382023,
+# T27): run the test once more, as T62–T71 do.
+if [ $STATUS -ne 0 ] && grep -q "Timed out while launching application" "$OUT/logs/t36-test.log"; then
+  echo "note: the app did not launch the first time; the test runs once more"
+  mv "$OUT/logs/t36-test.log" "$OUT/logs/t36-test-first.log"
+  rm -rf "$RESULT"
+  TEST_RUNNER_LUMEN_T36_HEADER="1" \
+  TEST_RUNNER_LUMEN_T36_OUT="$OUT" \
+  xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreenTour \
+    -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$DD" -resultBundlePath "$RESULT" \
+    -only-testing:"LumenScreenTour/SayFlowTests" CODE_SIGNING_ALLOWED=NO \
+    > "$OUT/logs/t36-test.log" 2>&1
+  STATUS=$?
+fi
 kill "$WATCHER" 2>/dev/null; WATCHER=""
 net_on
 grep -E "error:|failed|passed|skipped" "$OUT/logs/t36-test.log" | tail -n 15

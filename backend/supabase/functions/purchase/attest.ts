@@ -112,6 +112,8 @@ function nonceOf(raw: Uint8Array): Uint8Array | null {
 export interface AttestOptions {
   roots: string[]; // SHA-256 hex of the accepted root DER
   appId: string; // "<TEAMID>.<bundle id>"
+  /** K137 (D312): every accepted app id (the current and the old ones until TestFlight); default [appId] */
+  appIds?: string[];
   allowDevelopment?: boolean;
   /** the root's DER (x5c holds only the leaf and the intermediate) */
   rootDer: Uint8Array;
@@ -146,7 +148,9 @@ export async function verifyAttestation(keyIdB64: string, attestation: Uint8Arra
   if (!eq(keyId, asked)) throw new InvalidAttestation("key");
   // authData: rpIdHash(32) flags(1) counter(4) aaguid(16) credIdLen(2) credId
   if (authData.length < 55) throw new InvalidAttestation("auth_data");
-  if (!eq(authData.subarray(0, 32), await sha256(new TextEncoder().encode(o.appId)))) throw new InvalidAttestation("app");
+  let appOk = false;
+  for (const id of o.appIds?.length ? o.appIds : [o.appId]) if (eq(authData.subarray(0, 32), await sha256(new TextEncoder().encode(id)))) appOk = true;
+  if (!appOk) throw new InvalidAttestation("app");
   const counter = new DataView(authData.buffer, authData.byteOffset + 33, 4).getUint32(0);
   if (counter !== 0) throw new InvalidAttestation("counter");
   const aaguid = new TextDecoder().decode(authData.subarray(37, 53)).replace(/\0+$/, "");

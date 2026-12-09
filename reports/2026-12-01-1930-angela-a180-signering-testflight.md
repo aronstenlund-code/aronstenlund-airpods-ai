@@ -81,7 +81,9 @@ ingen uppladdning.
 
 ## 3. Det Aron och vårdnadshavaren gör (exakta klick)
 
-Ordningen spelar roll. Steg 1–5 kräver att företaget är med i Apple Developer Program (LANSERINGSPLAN, grind Team ID).
+_Uppdaterat 2026-12-09: id:na är de nya enligt D312 (A187). Kontot är vårdnadshavarens eget, som individ (D306)._
+
+Ordningen spelar roll. Steg 1–5 kräver att vårdnadshavaren är med i Apple Developer Program som individ (D306; LANSERINGSPLAN, grind Team ID).
 Den som gör dem ska vara Account Holder eller Admin.
 
 ### 3.1 Team ID
@@ -93,26 +95,26 @@ Den som gör dem ska vara Account Holder eller Admin.
 1. `developer.apple.com/account` → **Certificates, IDs & Profiles** → **Identifiers**.
 2. Tryck på det blå **+**.
 3. Välj **App Groups** → **Continue**.
-4. Description: `EarMind`. Identifier: `group.com.rsolutions.lumen`.
+4. Description: `EarMind`. Identifier: `group.se.earmind.app`.
 5. **Continue** → **Register**.
 
 ### 3.3 App ID för appen
 1. **Identifiers** → **+** → **App IDs** → **Continue** → **App** → **Continue**.
-2. Description: `EarMind`. Bundle ID: **Explicit**, `com.rsolutions.lumen`.
+2. Description: `EarMind`. Bundle ID: **Explicit**, `se.earmind.app`.
 3. Under **Capabilities**: kryssa **App Attest** och **App Groups**.
 4. (Bara om Apple Music ska vara med: fliken **App Services** → **MusicKit**.)
 5. **Continue** → **Register**.
-6. Öppna `com.rsolutions.lumen` i listan igen → raden **App Groups** → **Configure** → kryssa
-   `group.com.rsolutions.lumen` → **Continue** → **Save**.
+6. Öppna `se.earmind.app` i listan igen → raden **App Groups** → **Configure** → kryssa
+   `group.se.earmind.app` → **Continue** → **Save**.
 
 ### 3.4 App ID för widgeten
-Samma som 3.3, med Description `EarMind Controls`, Bundle ID `com.rsolutions.lumen.controls`, och bara
+Samma som 3.3, med Description `EarMind Controls`, Bundle ID `se.earmind.app.controls`, och bara
 **App Groups** ikryssat (steg 6 görs här också).
 
 ### 3.5 Appen i App Store Connect
 Behövs före första uppladdningen.
 1. `appstoreconnect.apple.com` → **Apps** → **+** → **New App**.
-2. Platform: **iOS**. Name: `EarMind`. Primary Language: **Swedish**. Bundle ID: `com.rsolutions.lumen`.
+2. Platform: **iOS**. Name: `EarMind`. Primary Language: **Swedish**. Bundle ID: `se.earmind.app`.
    SKU: `earmind-ios`. User Access: **Full Access**.
 3. **Create**.
 

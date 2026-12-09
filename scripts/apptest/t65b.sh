@@ -18,7 +18,7 @@ test -n "$UDID" || { echo "::error::no iPhone 17 simulator"; exit 1; }
 echo "Simulator: $UDID on $RUNTIME"
 xcrun simctl boot "$UDID" >/dev/null 2>&1 || true
 xcrun simctl bootstatus "$UDID" -b >/dev/null
-xcrun simctl privacy "$UDID" grant microphone com.rsolutions.lumen || true
+xcrun simctl privacy "$UDID" grant microphone se.earmind.app || true
 
 echo "::group::Band (T65 part B)"
 # 46603543056 hung here for an hour without a line: the progress is shown as it comes, and a watchdog stops it.

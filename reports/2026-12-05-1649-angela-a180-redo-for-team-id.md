@@ -10,27 +10,18 @@ Angela Schrute (moln), 2026-12-05 16:49. Uppdrag: Deangelo 16:10, punkt 5 i rele
 - **Inget i repot behöver Team ID.** Det ligger bara i GitHub-miljön `testflight` (för signeringen) och i Supabase
   (Kevin, K130). Därför finns det inget för mig att ändra i appen den timmen; mitt jobb är att starta körningen,
   läsa loggen och rätta det som faller.
-- **En fråga måste vara besvarad innan App ID:na registreras:** bundle-id:t. Se §1.
+- **Bundle-id:t är avgjort (D312):** `se.earmind.app`. Se §1.
 - Exporten och uppladdningen är fortfarande oprövade (går bara med kontot). Räkna med en eller två rättningar.
 
-## 1. Måste avgöras före första klicket hos Apple
+## 1. Bundle-id:t är avgjort (D312, uppdaterat 2026-12-09)
 
-**Bundle-id:t är `com.rsolutions.lumen`.** Det, appgruppen (`group.com.rsolutions.lumen`) och köpens id:n bär
-bolagets namn, och bundle-id:t är offentligt (Apples uppslagstjänst visar det för alla) och **går inte att byta
-efter första uppladdningen**. Oscar har ställt frågan till Deangelo (O112 N1, mot D306). Den måste vara besvarad
-innan vårdnadshavaren registrerar App ID:na, annars görs klicken två gånger.
+Appen heter `se.earmind.app`, tillägget `se.earmind.app.controls`, appgruppen `group.se.earmind.app`, och köpen
+`se.earmind.credits.100` / `.500` / `.2000`, deras lanseringsvarianter `….launch`, och `se.earmind.sub.week`.
+Bytet är gjort i appen och CI (A187, iOS build 48344919615); Kevin byter på servern (K137). **Det är de här id:na som
+vårdnadshavaren skriver in hos Apple** (rapporten 1 dec §3.2–3.5 är uppdaterad).
 
-Om det ska bytas gör jag appens del i en ändring och ett bygge (cirka en timme) när det nya prefixet är sagt:
-
-| Var | Vad |
-|---|---|
-| `project.yml` | prefixet och fyra bundle-id:n (app, widget, två testmål) |
-| `Entitlements/*.entitlements` (3 filer) | appgruppen |
-| `Shared/` och `LumenControls/` | appgruppens namn, widgetarnas och kontrollernas `kind` |
-| `Purchases.swift`, `StoreKit/Lumen.storekit` | köpens id:n (fyra produkter och lanseringsvarianterna) |
-| `SupabaseAuth.swift` | nyckelringens tjänstnamn (den som har appen installerad loggas ut en gång) |
-| `ios-build.yml`, `tools/ci/store-archive.sh` | kontrollerna som jämför bundle-id och appgrupp |
-| Inte mina | Kevin: `purchase/config.ts` och testerna, `store_products`. Toby: bundle-id i cirka 20 skript. Kelly/Deangelo: id:na i TILL-ARON |
+Är `se.earmind.app` upptaget hos Apple: säg till direkt. Då gäller `se.earmind.ios`, och jag gör samma byte en
+gång till (en ändring och ett bygge, ungefär en timme) innan något mer registreras.
 
 ## 2. Den timmen, i ordning
 
@@ -99,7 +90,7 @@ Ingen startar steg 13 utan Arons ja i chatten. Miljön kräver dessutom hans god
 | "Hemligheter saknas i miljön testflight: …" | steg 6, eller hemligheterna lades som repo-hemligheter | Aron: lägg dem i miljön |
 | "… ser inte ut som …" | fel värde i fel ruta | Aron: byt just den hemligheten |
 | 401 eller 403 vid exporten, "cloud signing permission" | nyckeln har inte rollen Admin, eller Apple nekar molnsignering (kod 7495 har drabbat andra) | ny nyckel med Admin; annars reservvägen: distributionscertifikat som hemlighet och manuell signering (inte byggd, cirka en halv dag) |
-| "No profiles for 'com.…' were found" eller en rättighet som inte stämmer | App ID saknas, eller App Groups / App Attest inte ikryssat | vårdnadshavaren: §3.3–3.4 |
+| "No profiles for 'se.earmind.…' were found" eller en rättighet som inte stämmer | App ID saknas, eller App Groups / App Attest inte ikryssat | vårdnadshavaren: §3.3–3.4 |
 | Exporten godtar inte arkivet | det ad hoc-signerade arkivet räcker inte för exporten på vårt Xcode | jag byter till signering i arkivsteget med certifikat som hemlighet (samma reservväg) |
 | Uppladdningen nekas: "No suitable application records" | appen finns inte i App Store Connect | vårdnadshavaren: §3.5 |
 | Uppladdningen nekas: byggnumret finns redan | samma körning laddad två gånger | starta en ny körning (numret är körningens id) |

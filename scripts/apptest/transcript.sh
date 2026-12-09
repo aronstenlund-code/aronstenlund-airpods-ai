@@ -21,7 +21,7 @@ test -n "$UDID" || { echo "::error::no iPhone 17 simulator"; exit 1; }
 echo "Simulator: $UDID on $RUNTIME"
 xcrun simctl boot "$UDID" >/dev/null 2>&1 || true
 xcrun simctl bootstatus "$UDID" -b >/dev/null
-xcrun simctl privacy "$UDID" grant microphone com.rsolutions.lumen || true
+xcrun simctl privacy "$UDID" grant microphone se.earmind.app || true
 
 # Toby's branches name their sets in scripts/apptest/transcript-branch-sets (one runner per set, in parallel).
 if [ -z "${TRANSCRIPT_SETS:-}" ]; then

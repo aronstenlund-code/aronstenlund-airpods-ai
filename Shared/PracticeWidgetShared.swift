@@ -7,7 +7,7 @@ import WidgetKit
 /// audio, and never the said text itself (it can be anything). A tap opens the right place in the app.
 struct PracticeWidgetSnapshot: Codable, Equatable, Sendable {
     static let key = "widget.practice"
-    static let kind = "com.rsolutions.lumen.widget.practice"
+    static let kind = "se.earmind.app.widget.practice"
 
     enum What: String, Codable, Sendable {
         /// A quiz with questions.

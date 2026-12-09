@@ -18,7 +18,7 @@ struct LumenControlsBundle: WidgetBundle {
 /// Opens the app and starts listening (D58).
 struct StartListeningControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "com.rsolutions.lumen.controls.start") {
+        StaticControlConfiguration(kind: "se.earmind.app.controls.start") {
             ControlWidgetButton(action: StartListeningIntent()) {
                 Label("Start EarMind", systemImage: "mic.fill")
             }
@@ -96,7 +96,7 @@ struct ListeningLiveActivity: Widget {
 /// A plain button: the extension cannot read the app's state, so the action is a toggle.
 struct ListeningControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "com.rsolutions.lumen.controls.listening") {
+        StaticControlConfiguration(kind: "se.earmind.app.controls.listening") {
             ControlWidgetButton(action: ToggleListeningIntent()) {
                 Label("Pause or resume", systemImage: "waveform")
             }

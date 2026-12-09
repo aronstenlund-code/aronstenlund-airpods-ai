@@ -37,10 +37,12 @@ Deno.serve(withCors(
     rateLimiter: new SupabaseRateLimiter(db),
     roots: [APPLE_ROOT_G3_SHA256], // never a test root here
     bundleId: cfg.bundleId,
+    bundleIds: cfg.bundleIds, // K137 (D312): se.earmind.app and the old id until TestFlight
     // K98 (D224): welcome credits and invitations; App Attest's app id is "<TEAMID>.<bundle id>" (APPLE_TEAM_ID)
     rewards: rewardStore(db),
     attest: {
       appId: cfg.appId,
+      appIds: cfg.appIds,
       allowDevelopment: cfg.allowDevelopment,
       rootDer: appleAppAttestRoot(),
       roots: [APPLE_APP_ATTEST_ROOT_SHA256],

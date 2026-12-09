@@ -6,16 +6,16 @@ import { MemoryRateLimiter } from "../../backend/supabase/functions/_shared/rate
 import { createPurchaseHandler, type LaunchOffer, type LedgerRow, type Product } from "../../backend/supabase/functions/purchase/handler.ts";
 import { testPki } from "../../backend/supabase/functions/purchase/testpki.ts";
 
-const BUNDLE = "com.rsolutions.lumen";
+const BUNDLE = "se.earmind.app";
 const DAY = 86_400_000;
 const T0 = Date.UTC(2026, 11, 1, 9, 0, 0);
 const WEEK: LaunchOffer = { startsAt: T0, endsAt: T0 + 7 * DAY, percent: 65 };
-const P = "com.rsolutions.lumen.credits.";
+const P = "se.earmind.credits.";
 const PRODUCTS: Product[] = [
   { product_id: P + "100", kind: "credits", credits: 100 },
   { product_id: P + "500", kind: "credits", credits: 500 },
   { product_id: P + "2000", kind: "credits", credits: 2000 },
-  { product_id: "com.rsolutions.lumen.sub.week", kind: "subscription", credits: 0 },
+  { product_id: "se.earmind.sub.week", kind: "subscription", credits: 0 },
 ];
 
 function world(offer: () => Promise<LaunchOffer | null>, now: number, roots: string[], ledger: LedgerRow[] = []) {

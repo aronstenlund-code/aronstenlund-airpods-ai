@@ -74,7 +74,7 @@ for P in "${PATHS[@]}"; do
   # private; private data is asked for in the Simulator, and the log says <private> if the Simulator refuses.
   xcrun simctl spawn "$UDID" log config --mode "private_data:on" >/dev/null 2>&1 || echo "note: private_data not allowed"
   xcrun simctl spawn "$UDID" log stream --style compact --level info \
-    --predicate 'subsystem == "com.rsolutions.lumen"' > "$OUT/logs/$P-app.log" 2>&1 &
+    --predicate 'subsystem == "se.earmind.app"' > "$OUT/logs/$P-app.log" 2>&1 &
   LOGPID=$!
   RESULT="$OUT/logs/$P.xcresult"
   rm -rf "$RESULT"

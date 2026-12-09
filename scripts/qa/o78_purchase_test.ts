@@ -8,8 +8,8 @@ import { APPLE_ROOT_G3_SHA256 } from "../../backend/supabase/functions/purchase/
 import { createPurchaseHandler, type LedgerRow, type Product, type SubRow } from "../../backend/supabase/functions/purchase/handler.ts";
 import { testPki } from "../../backend/supabase/functions/purchase/testpki.ts";
 
-const BUNDLE = "com.rsolutions.lumen";
-const CRED = "com.rsolutions.lumen.credits.500", SUB = "com.rsolutions.lumen.sub.week";
+const BUNDLE = "se.earmind.app";
+const CRED = "se.earmind.credits.500", SUB = "se.earmind.sub.week";
 const PRODUCTS: Product[] = [{ product_id: CRED, kind: "credits", credits: 500 }, { product_id: SUB, kind: "subscription", credits: 0 }];
 const DAY = 864e5;
 
@@ -87,7 +87,7 @@ Deno.test("O78 3: fel bundle-id och okänd produkt nekas, inget läggs till", as
   const pki = await testPki();
   const w = world([pki.rootSha]);
   const a = await w.call({ action: "verify", jws: await pki.sign(tx({ bundleId: "com.evil.app" })) });
-  const b = await w.call({ action: "verify", jws: await pki.sign(tx({ productId: "com.rsolutions.lumen.credits.999999" })) });
+  const b = await w.call({ action: "verify", jws: await pki.sign(tx({ productId: "se.earmind.credits.999999" })) });
   assertEquals([a.status, a.body.reason, b.status, b.body.reason], [422, "bundle", 422, "product"]);
   assertEquals(w.ledger.length, 0);
 });

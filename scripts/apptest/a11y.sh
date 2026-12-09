@@ -103,7 +103,7 @@ while :; do
       kill $PID >/dev/null 2>&1 || true
       sleep 5
       kill -9 $PID >/dev/null 2>&1 || true
-      xcrun simctl terminate "$UDID" com.rsolutions.lumen >/dev/null 2>&1 || true
+      xcrun simctl terminate "$UDID" se.earmind.app >/dev/null 2>&1 || true
       break
     fi
   done

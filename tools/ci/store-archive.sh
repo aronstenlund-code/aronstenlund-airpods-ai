@@ -14,7 +14,7 @@
 set -euo pipefail
 
 ARCHIVE="build/Lumen-store.xcarchive"
-GROUP="group.com.rsolutions.lumen"
+GROUP="group.se.earmind.app"
 
 fail() { echo "::error::$1" >&2; exit 1; }
 plist() { /usr/libexec/PlistBuddy -c "Print :$2" "$1" 2>/dev/null || true; }
@@ -108,8 +108,8 @@ check() {
     [ "$version" = "1.0.0" ] || fail "$(basename "$bundle") has version '$version', not 1.0.0"
     [ "$build" = "${GITHUB_RUN_ID}" ] || fail "$(basename "$bundle") has build '$build', not this run's id ${GITHUB_RUN_ID}"
   done
-  [ "$(plist "$app/Info.plist" CFBundleIdentifier)" = "com.rsolutions.lumen" ] || fail "Unexpected bundle identifier of the app"
-  [ "$(plist "$appex/Info.plist" CFBundleIdentifier)" = "com.rsolutions.lumen.controls" ] || fail "Unexpected bundle identifier of the widget"
+  [ "$(plist "$app/Info.plist" CFBundleIdentifier)" = "se.earmind.app" ] || fail "Unexpected bundle identifier of the app"
+  [ "$(plist "$appex/Info.plist" CFBundleIdentifier)" = "se.earmind.app.controls" ] || fail "Unexpected bundle identifier of the widget"
   [ "$(plist "$app/Info.plist" ITSAppUsesNonExemptEncryption)" = "false" ] || fail "ITSAppUsesNonExemptEncryption must be false"
 
   echo "== What each bundle is signed with"

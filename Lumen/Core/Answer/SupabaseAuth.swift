@@ -24,7 +24,7 @@ final class KeychainSessionStore: SessionStore {
     private let service: String
     private let account = "anonymous-session"
 
-    init(service: String = "com.rsolutions.lumen.supabase") {
+    init(service: String = "se.earmind.app.supabase") {
         self.service = service
     }
 

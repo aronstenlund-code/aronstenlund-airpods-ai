@@ -55,7 +55,7 @@ xcrun simctl boot "$UDID"
 xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl ui "$UDID" appearance light
 xcrun simctl spawn "$UDID" log stream --style compact --level info \
-  --predicate 'subsystem == "com.rsolutions.lumen"' > "$OUT/logs/app.log" 2>&1 &
+  --predicate 'subsystem == "se.earmind.app"' > "$OUT/logs/app.log" 2>&1 &
 LOGPID=$!
 RESULT="$OUT/logs/t69.xcresult"
 rm -rf "$RESULT"
