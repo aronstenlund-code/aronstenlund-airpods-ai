@@ -64,7 +64,7 @@ xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl ui "$UDID" appearance light
 # The app's subsystem before and after A187 (D312).
 xcrun simctl spawn "$UDID" log stream --style compact --level info \
-  --predicate 'subsystem == "se.earmind.app" OR subsystem == "com.rsolutions.lumen"' > "$OUT/logs/app.log" 2>&1 &
+  --predicate 'subsystem == "se.earmind.app" OR subsystem == "se.earmind.app"' > "$OUT/logs/app.log" 2>&1 &
 LOGPID=$!
 RESULT="$OUT/logs/t72.xcresult"
 rm -rf "$RESULT"
