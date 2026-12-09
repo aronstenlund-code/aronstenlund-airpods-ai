@@ -527,7 +527,11 @@ struct WrappingTitleRow: View {
 /// the next step shows without scrolling, with at most one line under it.
 /// A95: the label of a filled (`.borderedProminent`) button. In light mode the accent is dark and the label white
 /// (7.6:1). In dark mode the accent is light (#7F9BFF) and the system's white label on it is 2.6:1, so the label is
-/// `LumenColor.onBlue` (dark, 6.9:1). A disabled button keeps the system's grey label.
+/// `LumenColor.onBlue` (dark, 6.9:1).
+/// D313 (the audit of 2026-12-09, "Contrast failed" for Skapa frågor in Nytt prov): a disabled button had the system's
+/// grey label, which on iOS 26 is about 1.6:1 on the button's pale fill: the title could hardly be read. A button
+/// that cannot be pressed still says what it is (as Spela, A148): the label is the text colour at 60 %, about 6:1 in
+/// light and dark, and still plainly not the filled button.
 struct FilledButtonLabel<Content: View>: View {
     @Environment(\.isEnabled) private var isEnabled
     @ViewBuilder var content: Content
@@ -536,7 +540,7 @@ struct FilledButtonLabel<Content: View>: View {
         if isEnabled {
             content.foregroundStyle(LumenColor.onBlue)
         } else {
-            content
+            content.foregroundStyle(Color.primary.opacity(0.6))
         }
     }
 }
