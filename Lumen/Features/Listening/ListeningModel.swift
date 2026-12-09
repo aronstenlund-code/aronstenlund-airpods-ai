@@ -591,8 +591,10 @@ final class ListeningModel: TranscriptSink, AnswerSink {
         await controller.start()
         logMicrophone()
         updateDebugAudio() // A76
-        if !isListening, case .error(let message) = state, message.localizedCaseInsensitiveContains("permission") {
-            problem = .microphoneDenied // A12: shown on Start as well, not only on the first-question screen
+        if !isListening, case .error(let message) = state {
+            // A12: shown on Start as well, not only on the first-question screen. D313: a start that failed for
+            // another reason (a call, another app has the microphone) says so too; it did nothing before.
+            problem = message.localizedCaseInsensitiveContains("permission") ? .microphoneDenied : .cannotStart
         }
     }
 
@@ -766,8 +768,11 @@ final class ListeningModel: TranscriptSink, AnswerSink {
             problem = .airPodsLostPaused // Deangelo 2026-11-27: paused, so the card says so and how to go on
         case .error(let message) where message.localizedCaseInsensitiveContains("permission"):
             problem = .microphoneDenied
+        case .error:
+            problem = .cannotStart // D313: the microphone could not start or went down; said, not silent
         case .listening:
-            if problem == .microphoneDenied || problem == .airPodsDisconnected || problem == .airPodsLostPaused { problem = nil }
+            if problem == .microphoneDenied || problem == .cannotStart || problem == .airPodsDisconnected
+                || problem == .airPodsLostPaused { problem = nil }
         default:
             break
         }
@@ -1321,7 +1326,7 @@ final class ListeningModel: TranscriptSink, AnswerSink {
         showActivity()
         transcription.setInputGated(false)
         if bySilence {
-            studyNotice = "Ended after \(study.settings.autoEndMinutes) min of silence; the microphone was switched off."
+            studyNotice = ListeningNoticeText.endedBySilence(minutes: study.settings.autoEndMinutes)
             controller.log("Hands-free session auto-ended after silence")
             Task { await stopListening() }
         } else {
@@ -2363,7 +2368,7 @@ final class ListeningModel: TranscriptSink, AnswerSink {
         case .overloaded, .offline:
             self.problem = nil
             askFailedQuestionAgain()
-        case .cannotHear:
+        case .cannotHear, .cannotStart:
             self.problem = nil
         }
     }
@@ -3234,7 +3239,7 @@ final class ListeningModel: TranscriptSink, AnswerSink {
             reportNotice = language == .swedish ? "Skickat" : "Sent"
             return true
         } catch {
-            reportNotice = error.localizedDescription
+            reportNotice = ListeningNoticeText.reportFailed
             controller.log("Report failed: \(error.localizedDescription)")
             return false
         }

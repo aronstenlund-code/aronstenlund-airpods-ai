@@ -231,6 +231,9 @@ struct HomeView: View {
         if model.problem == .microphoneDenied {
             // A12: a start that cannot get the microphone says so here (it did nothing before).
             ErrorCard(problem: .microphoneDenied) { ErrorCard.openSettings() }
+        } else if model.problem == .cannotStart {
+            // D313: a start that failed for another reason says so here too.
+            ErrorCard(problem: .cannotStart) { model.act(on: .cannotStart) }
         }
         startCard
         LumenCanDoAll { showsCapabilities = true }

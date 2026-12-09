@@ -140,10 +140,10 @@ struct PrepView: View {
                 do {
                     goals.set(text: try DocumentText.read(url))
                 } catch {
-                    importError = error.localizedDescription
+                    importError = importFailed(error)
                 }
             case .failure(let error):
-                importError = error.localizedDescription
+                importError = importFailed(error)
             }
         }
         .fileImporter(isPresented: $isImporting, allowedContentTypes: [.pdf, .plainText, .text]) { result in
@@ -151,7 +151,7 @@ struct PrepView: View {
             case .success(let url):
                 importFile(url)
             case .failure(let error):
-                importError = error.localizedDescription
+                importError = importFailed(error)
             }
         }
     }
@@ -159,11 +159,17 @@ struct PrepView: View {
     private func addPasted() {
         importError = nil
         if store.add(title: pastedTitle, text: pastedText) == nil {
-            importError = "No usable terms found in that text."
+            importError = DocumentText.noTerms
             return
         }
         pastedText = ""
         pastedTitle = ""
+    }
+
+    /// D313: a line for a person on the page, the reason in the log.
+    private func importFailed(_ error: any Error) -> String {
+        Log.diagnostics.error("Material: a file was not taken in: \(error.localizedDescription, privacy: .private)")
+        return DocumentText.userLine(for: error)
     }
 
     private func importFile(_ url: URL) {
@@ -171,10 +177,10 @@ struct PrepView: View {
         do {
             let text = try DocumentText.read(url)
             if store.add(title: url.deletingPathExtension().lastPathComponent, text: text) == nil {
-                importError = "No usable terms found in that file."
+                importError = DocumentText.noTerms
             }
         } catch {
-            importError = error.localizedDescription
+            importError = importFailed(error)
         }
     }
 }

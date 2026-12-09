@@ -322,6 +322,8 @@ import Testing
         #expect(!rig.study.isActive)
         #expect(rig.study.endedBySilence)
         #expect(rig.model.studyNotice?.contains("10 min") == true)
+        // D313: in the app's language ("Ended after 10 min of silence; the microphone was switched off." before).
+        #expect(rig.model.studyNotice == ListeningNoticeText.endedBySilence(minutes: 10))
         #expect(await waitUntil { !rig.model.isListening }, "sparläge: the microphone is switched off")
     }
 
