@@ -209,6 +209,137 @@ final class SayEasyFlowTests: XCTestCase {
         section("En skriven fråga lämnar fältet när man trycker Skicka", { typedQuestion() })
     }
 
+    /// T72 (Toby (moln), queue row 216, D313): the D269 flow from Angela Schrute 2026-11-27 01:20 through the views.
+    /// (1) Avsluta on Lyssnar lands on Fler lägen (the page with Starta EarMind), not on Start; again from Start ›
+    /// Fler lägen › Starta EarMind. (2) Lyssnar › Mer (⋯) › Historik opens Historik as a sheet with Klar and a search
+    /// field; Klar goes back to Lyssnar. Silent WAV files instead of the microphone (`LUMEN_AUDIO_FILES`, A1), the test
+    /// header on (D180: 0 ElevenLabs; nothing is said, so no question and no model call). Simulator only.
+    func testListeningBackToMoreModes() throws {
+        continueAfterFailure = true
+        let env = ProcessInfo.processInfo.environment
+        guard let folder = env["LUMEN_T72_OUT"], let silence = env["LUMEN_T72_AUDIO"] else {
+            throw XCTSkip("T72 runs from scripts/apptest/t72.sh")
+        }
+        out = URL(fileURLWithPath: folder)
+        logName = "t72-log.txt"
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
+        app = XCUIApplication()
+        expectedSections = 5
+        app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        app.launchEnvironment["LUMEN_AUDIO_FILES"] = silence
+        app.launchEnvironment["LUMEN_AUDIO_LOOP"] = "1"
+        app.launch()
+
+        guard section("Första starten: Jag förstår, starta EarMind → Lyssnar", { firstStartListening() }) else { return }
+        guard section("Avsluta på Lyssnar → Fler lägen", { endLands(on: "fler-lagen-efter-forsta") }) else { return }
+        guard section("Start › Fler lägen › Starta EarMind → Lyssnar", { startFromMoreModes() }) else { return }
+        section("Lyssnar › Mer › Historik: ett blad med Klar och sök, Klar tillbaka till Lyssnar", { historySheet() })
+        section("Avsluta igen → Fler lägen", { endLands(on: "fler-lagen-igen") })
+    }
+
+    /// Welcome → Fortsätt → "Innan du börjar" → "Jag förstår, starta EarMind" (A166, D266); iOS may ask about the
+    /// microphone (the WAV files are used, but the app still asks).
+    private func firstStartListening() -> Bool {
+        guard wait(["Välkommen till EarMind"], 60) != nil else { return miss("Välkommen not shown") }
+        tap(["Fortsätt"])
+        guard let consent = wait(["Jag förstår, starta EarMind"], 15) else {
+            log.append("TEXTS: \(texts())")
+            return miss("no 'Jag förstår, starta EarMind' after Fortsätt")
+        }
+        consent.tap()
+        log.append("TAP Jag förstår, starta EarMind")
+        pause(2)
+        systemAlerts()
+        return onListening("lyssnar-forsta")
+    }
+
+    /// Lyssnar: the ⋯ menu ("Mer") and Avsluta are there.
+    private func onListening(_ shot: String) -> Bool {
+        guard wait(["Mer"], 20) != nil else {
+            log.append("TEXTS: \(texts())")
+            shoot(shot)
+            return miss("no Lyssnar (no 'Mer') within 20 s")
+        }
+        guard find(["Avsluta"]) != nil else { shoot(shot); return miss("Lyssnar has no Avsluta") }
+        log.append("on Lyssnar: \(texts().prefix(300))")
+        shoot(shot)
+        return true
+    }
+
+    /// Avsluta → the page with Starta EarMind (title Fler lägen), not Start (`say.question`).
+    private func endLands(on shot: String) -> Bool {
+        guard let end = find(["Avsluta"]) else { return miss("no Avsluta") }
+        end.tap()
+        log.append("TAP Avsluta")
+        guard let start = wait(["Starta EarMind"], 15) else {
+            log.append("TEXTS: \(texts())")
+            shoot(shot)
+            return miss("no 'Starta EarMind' within 15 s after Avsluta (Start has say.question: \(element("say.question").exists))")
+        }
+        let title = app.navigationBars["Fler lägen"].exists || find(["Fler lägen"]) != nil
+        log.append("after Avsluta: Starta EarMind \(start.exists), title Fler lägen \(title), say.question \(element("say.question").exists)")
+        shoot(shot)
+        return title || miss("Starta EarMind is there but not under the title Fler lägen")
+    }
+
+    /// Back to Start, the row "Fler lägen", then Starta EarMind.
+    private func startFromMoreModes() -> Bool {
+        let back = app.navigationBars.buttons.firstMatch
+        if back.exists { back.tap(); log.append("TAP back (\(back.label))"); pause(1.5) }
+        guard element("say.question").waitForExistence(timeout: 10) else {
+            log.append("TEXTS: \(texts())")
+            return miss("back from Fler lägen did not reach Start (say.question)")
+        }
+        var row = find(["Fler lägen"])
+        for _ in 0..<6 where row == nil || row?.isHittable != true {
+            app.swipeUp(velocity: .slow); pause(0.5)
+            row = find(["Fler lägen"])
+        }
+        guard let row else { log.append("TEXTS: \(texts())"); return miss("no Fler lägen on Start after the first listening") }
+        row.tap()
+        log.append("TAP Fler lägen")
+        guard let start = wait(["Starta EarMind"], 10) else { return miss("no Starta EarMind on Fler lägen") }
+        start.tap()
+        log.append("TAP Starta EarMind")
+        pause(1)
+        systemAlerts()
+        return onListening("lyssnar-fran-fler-lagen")
+    }
+
+    /// Mer › Historik: a sheet with Klar and a search field that takes text; Klar → Lyssnar again.
+    private func historySheet() -> Bool {
+        guard let more = find(["Mer"]) else { return miss("no Mer") }
+        more.tap()
+        log.append("TAP Mer")
+        guard let history = wait(["Historik"], 5) else { log.append("TEXTS: \(texts())"); return miss("no Historik in Mer") }
+        history.tap()
+        log.append("TAP Historik")
+        guard let done = wait(["Klar"], 8) else { log.append("TEXTS: \(texts())"); shoot("historik"); return miss("Historik has no Klar") }
+        let titled = app.navigationBars["Historik"].exists
+        let search = app.searchFields.firstMatch
+        var ok = titled || miss("no title Historik on the sheet")
+        if search.waitForExistence(timeout: 3) {
+            search.tap()
+            search.typeText("fotosyntes")
+            pause(1)
+            log.append("search field: '\(search.value as? String ?? "-")'")
+        } else {
+            app.swipeDown(velocity: .slow) // the search field can sit under the title until the list is pulled
+            pause(0.5)
+            if search.exists { log.append("search field after a pull") } else { ok = miss("Historik has no search field") }
+        }
+        shoot("historik")
+        // The keyboard can cover nothing at the top; Klar is in the bar.
+        if done.isHittable { done.tap() } else if let again = find(["Klar"]) { again.tap() }
+        log.append("TAP Klar")
+        pause(1.5)
+        if find(["Klar"]) != nil, app.navigationBars["Historik"].exists { return miss("Klar did not close Historik") }
+        return onListening("lyssnar-efter-historik") && ok
+    }
+
     /// Runs 47562229533 and 47564185642: a typed question stayed in the field after Skicka and after return; no bubble,
     /// no sheet, no call. It must leave the field and come up in the chat (then the sheet asks; Inte nu here, D282).
     private func typedQuestion() -> Bool {
@@ -1422,7 +1553,7 @@ final class SayEasyFlowTests: XCTestCase {
     private func shoot(_ name: String) {
         shots += 1
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        attachment.name = String(format: "%@-%02d-%@", logName.hasPrefix("t66") ? "t66" : "t65", shots, name)
+        attachment.name = String(format: "%@-%02d-%@", logName.hasPrefix("t72") ? "t72" : logName.hasPrefix("t66") ? "t66" : "t65", shots, name)
         attachment.lifetime = .keepAlways
         add(attachment)
         log.append(String(format: "shot %@ at %.0f s", attachment.name ?? name, Date().timeIntervalSince(started)))
@@ -1454,7 +1585,9 @@ final class SayEasyFlowTests: XCTestCase {
     }
 
     private func writeLog() {
-        let title = logName.hasPrefix("t67") ? "T67 Ta bort och spela in igen (simulator, not a device)"
+        let title = logName.hasPrefix("t72") ? "T72 Lyssnar tillbaka till Fler lägen, Historik som blad (simulator, not a device)"
+            : logName.hasPrefix("t71") ? "T71 Hjälpchatten bakom bladet (simulator, not a device)"
+            : logName.hasPrefix("t67") ? "T67 Ta bort och spela in igen (simulator, not a device)"
             : logName.hasPrefix("t66") ? "T66 När som helst och hur länge som helst (simulator, not a device)"
             : "T65 Säg i AirPods enkelt through the views (simulator, not a device)"
         let text = ([title, "", "Sections:"] + sections + ["", "Log:"] + log).joined(separator: "\n")
