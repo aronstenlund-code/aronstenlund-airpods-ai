@@ -1,0 +1,91 @@
+repSayLater: 22 issues (contrast 3, dynamicType 17, textClipped 2), audit 31 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='3 dagar i rad' identifier='' frame={{16, 773}, {370, 31}}
+
+ISSUE 2 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Andra prov' identifier='' frame={{16, 804}, {370, 40.333333333333371}}
+
+ISSUE 3 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Historiaprovet' identifier='' frame={{32, 859.33333333333337}, {107, 20.333333333333258}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Glosor vecka 12: hund –…' identifier='' frame={{68, 404.41666666666669}, {195, 20.333333333333258}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Starta prov' identifier='' frame={{32, 649.66666666666674}, {338, 50.333333333333258}}
+
+ISSUE 6 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Skriv' identifier='' frame={{32, 476.66666666666669}, {107.33333333333331, 47.999999999999943}}
+
+ISSUE 7 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Spela in' identifier='' frame={{147.33333333333331, 476.66666666666669}, {107.33333333333331, 47.999999999999943}}
+
+ISSUE 8 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Nästa prov' identifier='' frame={{32, 573.66666666666674}, {65.666666666666671, 15.666666666666629}}
+
+ISSUE 9 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Biologiprovet' identifier='' frame={{32, 591.33333333333337}, {136, 26.333333333333371}}
+
+ISSUE 10 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Nytt prov' identifier='' frame={{20, 804}, {100.33333333333333, 20.333333333333371}}
+
+ISSUE 11 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='say.later.cancel' frame={{32, 226}, {75.333333333333329, 44}}
+
+ISSUE 12 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Fotosyntesen' identifier='' frame={{68, 355.91666666666669}, {103, 20.333333333333314}}
+
+ISSUE 13 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Ha dina AirPods i.' identifier='' frame={{32, 204.41666666666663}, {107, 15.666666666666714}}
+
+ISSUE 14 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Startar om 60 min' identifier='say.later' frame={{31, 173.33332824707031}, {206.33332824707031, 26}}
+
+ISSUE 15 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='5 frågor · cirka 1 min per varv' identifier='' frame={{32, 619.66666666666674}, {202, 18}}
+
+ISSUE 16 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Ditt band · 2 klipp · ca 1 min' identifier='say.band.summary' frame={{32, 312.08333333333331}, {196, 18}}
+
+ISSUE 17 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Lägg till fler' identifier='' frame={{32, 450.58333333333331}, {84.666666666666671, 18}}
+
+ISSUE 18 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Vad vill du höra i örat?' identifier='say.question' frame={{20, 120.08333333333331}, {223.33333333333334, 26.333333333333343}}
+
+ISSUE 19 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Frågor och svar' identifier='' frame={{32, 737}, {338, 20.333333333333371}}
+
+ISSUE 20 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Video' identifier='' frame={{262.66666666666663, 476.66666666666669}, {107.33333333333337, 47.999999999999943}}
+
+ISSUE 21 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Startar om 60 min' identifier='say.later' frame={{31, 173.33332824707031}, {206.33332824707031, 26}}
+
+ISSUE 22 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Glosor vecka 12: hund –…' identifier='' frame={{68, 404.41666666666669}, {195, 20.333333333333258}}

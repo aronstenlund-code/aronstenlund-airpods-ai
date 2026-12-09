@@ -1,0 +1,57 @@
+Attributes: Application, 0x11ee0fc00, pid: 41361, label: 'EarMind'
+Element subtree:
+ →Application, 0x11ee0fc00, pid: 41361, label: 'EarMind'
+    Window (Main), 0x11ee0fd40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11ee0fe80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11ee0d900, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11ee0da40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11ee0db80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11ee0dcc0, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x11ee0de00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Integritet och samtycke'
+                  StaticText, 0x11ee0df40, {{107.0, 73.7}, {188.0, 20.7}}, label: 'Integritet och samtycke'
+                Other, 0x11ee0f980, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11ee0e300, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11ee0f0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11ee0ee40, {{0.0, 0.0}, {402.0, 874.0}}
+                        ScrollView, 0x11ee0ef80, {{0.0, 0.0}, {402.0, 749.7}}
+                          Other, 0x11ee0f200, {{0.0, 0.0}, {402.0, 749.7}}
+                            Other, 0x11ee0f340, {{0.0, 0.0}, {402.0, 170.8}}
+                          Other, 0x11ee0f480, {{0.0, 0.0}, {402.0, 749.7}}
+                          Other, 0x11ee0f5c0, {{0.0, 116.0}, {402.0, 1453.3}}
+                            Other, 0x11ee0f700, {{20.0, 136.0}, {362.0, 320.7}}, identifier: 'settings.ai'
+                              StaticText, 0x11ee0f840, {{36.0, 152.0}, {196.7, 20.3}}, label: 'Så görs ljudet och texten'
+                              StaticText, 0x11ee0e1c0, {{36.0, 184.3}, {330.0, 98.0}}, label: 'Det du skriver läses upp av ElevenLabs. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av Claude från Anthropic. De får texten, eller bilden du fotar, bara för att göra det.'
+                              StaticText, 0x11ee0e440, {{36.0, 294.3}, {318.0, 78.0}}, label: 'Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto. Din egen inspelning, videor och telefonens egen modell stannar på telefonen.'
+                              Switch, 0x11ee0e580, {{36.0, 397.5}, {330.0, 42.3}}, identifier: 'settings.ai.switch', label: 'Låt ElevenLabs och Claude göra ljud och text', value: 1
+                                StaticText, 0x11ee0e6c0, {{36.0, 397.5}, {248.7, 42.3}}, label: 'Låt ElevenLabs och Claude göra ljud och text'
+                                Switch, 0x11ee0e800, {{305.0, 404.7}, {63.0, 28.0}}, value: 1
+                            StaticText, 0x11ee0e940, {{20.0, 480.7}, {196.0, 33.7}}, label: 'Innan du börjar'
+                            StaticText, 0x11ee0ea80, {{20.0, 522.3}, {362.0, 64.3}}, label: 'EarMind är en pluggkompis som lyssnar genom dina AirPods och svarar på det du frågar. Så här gör den med ljud och text.'
+                            StaticText, 0x11ee0ebc0, {{62.0, 610.7}, {277.0, 20.3}}, label: 'Lyssnar bara när du har startat den'
+                            StaticText, 0x11ee0ed00, {{62.0, 635.0}, {320.0, 61.3}}, label: 'Du startar och stoppar själv. När mikrofonen är på syns en blå lyssnarbricka i appen, och iOS visar sin egen mikrofonsymbol.'
+                            StaticText, 0x11ee10000, {{62.0, 714.3}, {227.0, 20.3}}, label: 'Talet skrivs ut av ElevenLabs'
+                            StaticText, 0x11ee10140, {{62.0, 738.7}, {314.3, 124.3}}, label: 'Medan EarMind lyssnar skickas ljudet till ElevenLabs, som skriver ut det. Svaren läses också upp med en röst från ElevenLabs. Ljudet blir text och sparas inte av EarMind. Sömnläget sparar klippen bara på din telefon.'
+                            StaticText, 0x11ee10280, {{62.0, 881.0}, {220.3, 20.3}}, label: 'Svaren kommer från Claude'
+                            StaticText, 0x11ee103c0, {{62.0, 905.3}, {316.7, 103.3}}, label: 'Texten skickas via EarMinds server till Claude från Anthropic, som tar fram svaret. Kan servern inte svara, svarar telefonens egen modell där den finns, och då stannar texten på telefonen.'
+                            StaticText, 0x11ee10500, {{62.0, 1026.7}, {242.0, 20.3}}, label: 'Frågor och svar skickas till oss'
+                            StaticText, 0x11ee10640, {{62.0, 1051.0}, {320.0, 103.3}}, label: 'Dina frågor och EarMinds svar skickas till oss så att vi kan göra EarMind bättre. Ljudet blir text och sparas inte av EarMind. Sömnläget sparar klippen bara på din telefon. Texten raderas när vi har läst den.'
+                            StaticText, 0x11ee10780, {{62.0, 1172.3}, {272.7, 20.3}}, label: 'Andras ord kan också komma med'
+                            StaticText, 0x11ee108c0, {{62.0, 1196.7}, {320.0, 145.3}}, label: 'I Standardläge svarar EarMind också på frågor som någon annan ställer, till exempel läraren. Då skrivs deras ord ut och skickas på samma sätt. Berätta för dem runt dig att du använder EarMind, och använd den inte där inspelning inte är tillåten, till exempel på prov.'
+                            StaticText, 0x11ee10a00, {{62.0, 1360.0}, {165.0, 20.3}}, label: 'Historik på telefonen'
+                            StaticText, 0x11ee10b40, {{62.0, 1384.3}, {317.3, 61.3}}, label: 'Dina frågor och svar sparas också i Historik på den här telefonen i högst två år. Du kan radera dem i Inställningar när du vill.'
+                            StaticText, 0x11ee10c80, {{62.0, 1463.7}, {178.3, 20.3}}, label: 'Du kan sluta när du vill'
+                            StaticText, 0x11ee10dc0, {{62.0, 1488.0}, {309.7, 61.3}}, label: 'Ett tryck stoppar mikrofonen. Du kan ta tillbaka samtycket under Integritet och samtycke, och då visas den här sidan igen.'
+                          Other, 0x11ee10f00, {{369.0, 116.0}, {30.0, 633.7}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                            Other, 0x11ee11040, {{396.0, 119.0}, {3.0, 300.0}}
+                          Other, 0x11ee11180, {{369.0, 116.0}, {30.0, 633.7}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                            Other, 0x11ee112c0, {{396.0, 119.0}, {3.0, 300.0}}
+                        Button, 0x11ee11400, {{20.0, 769.7}, {362.0, 50.3}}, label: 'Ta tillbaka samtycket'
+                Other, 0x11ee11540, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11ee11680, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x11ee0fc00, pid: 41361, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'com.rsolutions.lumen'
+  Output: {
+    Application, 0x11ee117c0, pid: 41361, label: 'EarMind'
+  }

@@ -1,0 +1,55 @@
+repTextNew: 13 issues (contrast 4, dynamicType 9), audit 8 s
+
+
+
+ISSUE 1 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='EarMind läser upp materialet som en löpande text, utan frågor. Du pausar och hoppar mellan meningar med AirPods.' identifier='' frame={{32, 321}, {337.33333333333331, 47.666666666666686}}
+
+ISSUE 2 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Texten räknas som en fråga per påbörjade 800 tecken, ungefär en tredjedel av en boksida.' identifier='' frame={{32, 374.66666666666669}, {334.66666666666669, 31.666666666666629}}
+
+ISSUE 3 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Material' identifier='' frame={{16, 537.33333333333326}, {370, 40.333333333333371}}
+
+ISSUE 4 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Klistra in länk' identifier='' frame={{74, 837.83333333333337}, {100.66666666666666, 20.333333333333258}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Spela in själv' identifier='' frame={{68, 444.66666666666669}, {98.333333333333314, 20.333333333333314}}
+
+ISSUE 6 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Material' identifier='' frame={{16, 537.33333333333326}, {370, 40.333333333333371}}
+
+ISSUE 7 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Skapa uppläsning' identifier='' frame={{20, 781.66666666666663}, {362, 50.333333333333371}}
+
+ISSUE 8 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Helt gratis' identifier='' frame={{182.33333333333334, 447.66666666666669}, {61.666666666666629, 14.333333333333314}}
+
+ISSUE 9 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Skriv text' identifier='' frame={{74, 717.5}, {71, 20.333333333333371}}
+
+ISSUE 10 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Fota sidor' identifier='' frame={{74, 597.50000000000011}, {76, 20.333333333333258}}
+
+ISSUE 11 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Välj bilder' identifier='' frame={{74, 657.5}, {74.333333333333314, 20.333333333333258}}
+
+ISSUE 12 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Skriv frågor och svar och läs in dem med din röst.' identifier='' frame={{68, 467}, {248.33333333333331, 38}}
+
+ISSUE 13 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999993, 66}, {73.333333333333314, 36}}

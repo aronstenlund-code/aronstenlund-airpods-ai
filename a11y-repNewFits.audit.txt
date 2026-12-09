@@ -1,0 +1,31 @@
+repNewFits: 7 issues (contrast 2, dynamicType 5), audit 6 s
+
+
+
+ISSUE 1 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: (none)
+
+ISSUE 2 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Lägg till dokument' identifier='' frame={{74, 834.83333333333337}, {141, 20.333333333333258}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Välj bilder' identifier='' frame={{74, 714.83333333333337}, {74.333333333333314, 20.333333333333258}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Skapa 5 frågor' identifier='' frame={{20, 758}, {362, 50.333333333333371}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999993, 66}, {73.333333333333314, 36}}
+
+ISSUE 6 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Fota sidor' identifier='' frame={{74, 654.83333333333337}, {76, 20.333333333333258}}
+
+ISSUE 7 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='3,3k krediter kvar.' identifier='' frame={{146.5, 816.33333333333337}, {109, 15.666666666666629}}
