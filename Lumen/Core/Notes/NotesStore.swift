@@ -104,7 +104,8 @@ final class NotesStore {
             decoder.dateDecodingStrategy = .iso8601
             notes = try decoder.decode([Note].self, from: data).sorted { $0.createdAt > $1.createdAt }
         } catch {
-            lastError = "Could not read notes: \(error.localizedDescription)"
+            Log.diagnostics.error("Could not read notes: \(error.localizedDescription, privacy: .public)")
+            lastError = StoredDataText.unreadable // the system's words go to the log, never to the screen
         }
     }
 
@@ -117,7 +118,8 @@ final class NotesStore {
             try encoder.encode(notes).write(to: fileURL, options: [.atomic, .completeFileProtection])
             lastError = nil
         } catch {
-            lastError = "Could not save notes: \(error.localizedDescription)"
+            Log.diagnostics.error("Could not save notes: \(error.localizedDescription, privacy: .public)")
+            lastError = StoredDataText.unsaved
         }
     }
 }

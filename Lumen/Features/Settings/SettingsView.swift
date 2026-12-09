@@ -312,8 +312,9 @@ struct SettingsView: View {
     private var recognitionSection: some View {
         Section("Taligenkänning") {
             Toggle("Cloud speech recognition (ElevenLabs)", isOn: cloudBinding)
-            if let failure = model.transcription.cloudFailure {
-                Text("Använder iPhonens taligenkänning: \(failure)") // A42 (Deangelo G4)
+            if model.transcription.cloudFailure != nil {
+                // A42 (Deangelo G4). The reason is ours and in the log; the line says what happens.
+                Text("Använder iPhonens taligenkänning just nu.")
                     .font(.footnote)
                     .foregroundStyle(.orange)
             }
@@ -493,7 +494,7 @@ struct SettingsView: View {
         switch model.transcription.vad?.status {
         case .loading: String(localized: "Hämtar röstdetektorn (några MB, en gång)…")
         case .ready: String(localized: "Bara tal skickas till ElevenLabs; tystnad och brus stannar på telefonen.")
-        case .unavailable(let reason): String(localized: "Röstdetektorn kunde inte laddas (\(reason)). Allt ljud går till ElevenLabs.")
+        case .unavailable: String(localized: "Röstdetektorn kunde inte laddas. Allt ljud går till ElevenLabs.")
         case .idle, nil: String(localized: "Laddas när du börjar lyssna.")
         }
     }

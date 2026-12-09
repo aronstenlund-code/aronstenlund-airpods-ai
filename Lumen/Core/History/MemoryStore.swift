@@ -56,7 +56,8 @@ final class MemoryStore {
         do {
             items = (try file.load([MemoryItem].self) ?? []).sorted { $0.confirmedAt > $1.confirmedAt }
         } catch {
-            lastError = "Could not read memories: \(error.localizedDescription)"
+            Log.diagnostics.error("Could not read memories: \(error.localizedDescription, privacy: .public)")
+            lastError = StoredDataText.unreadable // the system's words go to the log, never to the screen
         }
         purgeExpired(now: now)
     }
@@ -146,7 +147,8 @@ final class MemoryStore {
             try file.save(items)
             lastError = nil
         } catch {
-            lastError = "Could not save memories: \(error.localizedDescription)"
+            Log.diagnostics.error("Could not save memories: \(error.localizedDescription, privacy: .public)")
+            lastError = StoredDataText.unsaved
         }
     }
 }

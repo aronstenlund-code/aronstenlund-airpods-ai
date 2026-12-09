@@ -55,7 +55,8 @@ final class CommandStore {
             decoder.dateDecodingStrategy = .iso8601
             commands = try decoder.decode([UserCommand].self, from: data)
         } catch {
-            lastError = "Could not read commands: \(error.localizedDescription)"
+            Log.diagnostics.error("Could not read commands: \(error.localizedDescription, privacy: .public)")
+            lastError = StoredDataText.unreadable // the system's words go to the log, never to the screen
         }
     }
 
@@ -68,7 +69,8 @@ final class CommandStore {
             try encoder.encode(commands).write(to: fileURL, options: [.atomic, .completeFileProtection])
             lastError = nil
         } catch {
-            lastError = "Could not save commands: \(error.localizedDescription)"
+            Log.diagnostics.error("Could not save commands: \(error.localizedDescription, privacy: .public)")
+            lastError = StoredDataText.unsaved
         }
     }
 }

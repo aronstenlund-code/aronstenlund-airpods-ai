@@ -236,7 +236,7 @@ final class Speaker {
                     onQuotaOut?() // Toby T59 (1): the screen says the phone's voice reads
                 }
                 fallbackCount += 1
-                notice = "Premium voice unavailable — using Apple's voice (\(error.localizedDescription))"
+                notice = VoiceNoticeText.phoneVoiceReads // the reason is in the log, not on the screen
                 onVoiceFallback?(error.localizedDescription)
                 status = .speaking(provider: apple.name)
                 awaitingFirstAudio = apple.name
@@ -244,11 +244,19 @@ final class Speaker {
                     try await apple.speak(request.text, language: request.language, voice: .appleDefault)
                     spokenCount += 1
                 } catch {
-                    notice = error.localizedDescription
+                    Log.playback.error("\(apple.name, privacy: .public) failed too: \(error.localizedDescription, privacy: .public)")
+                    notice = VoiceNoticeText.cannotRead
                 }
             } else {
-                notice = error.localizedDescription
+                notice = VoiceNoticeText.cannotRead
             }
         }
     }
+}
+
+/// The release review (2026-12-09): the line under the voice in Inställningar. It said "Premium voice unavailable —
+/// using Apple's voice (…)" with the server's code in it.
+enum VoiceNoticeText {
+    static var phoneVoiceReads: String { String(localized: "Rösten fungerar inte just nu. iPhonens röst läser tills den fungerar igen.") }
+    static var cannotRead: String { String(localized: "Det gick inte att läsa upp svaret.") }
 }

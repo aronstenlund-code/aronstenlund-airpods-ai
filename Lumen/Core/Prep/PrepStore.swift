@@ -97,7 +97,8 @@ final class PrepStore {
             decoder.dateDecodingStrategy = .iso8601
             materials = try decoder.decode([PrepMaterial].self, from: data).sorted { $0.createdAt > $1.createdAt }
         } catch {
-            lastError = "Could not read prep material: \(error.localizedDescription)"
+            Log.diagnostics.error("Could not read prep material: \(error.localizedDescription, privacy: .public)")
+            lastError = StoredDataText.unreadable // the system's words go to the log, never to the screen
         }
     }
 
@@ -110,7 +111,8 @@ final class PrepStore {
             try encoder.encode(materials).write(to: fileURL, options: [.atomic, .completeFileProtection])
             lastError = nil
         } catch {
-            lastError = "Could not save prep material: \(error.localizedDescription)"
+            Log.diagnostics.error("Could not save prep material: \(error.localizedDescription, privacy: .public)")
+            lastError = StoredDataText.unsaved
         }
         onChange?()
     }
