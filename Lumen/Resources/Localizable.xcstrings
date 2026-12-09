@@ -5622,19 +5622,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Det här görs av en AI-tjänst och behöver ditt ja. Du kan spela in själv och bifoga video utan det.": {
+    "Det här görs av en AI-tjänst och behöver ditt ja. Slå på det i Inställningar › Integritet och samtycke. Du kan spela in själv och bifoga video utan det.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "This is made by an AI service and needs your yes. You can still record yourself and attach videos without it."
+            "value": "This is made by an AI service and needs your OK. Turn it on in Settings › Privacy and consent. You can still record yourself and attach videos without it."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Det här görs av en AI-tjänst och behöver ditt ja. Du kan spela in själv och bifoga video utan det."
+            "value": "Det här görs av en AI-tjänst och behöver ditt ja. Slå på det i Inställningar › Integritet och samtycke. Du kan spela in själv och bifoga video utan det."
           }
         }
       },
@@ -26147,19 +26147,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Svaret görs av en AI-tjänst och behöver ditt ja.": {
+    "Svaret görs av en AI-tjänst och behöver ditt ja. Slå på det i Inställningar › Integritet och samtycke.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "The answer is made by an AI service and needs your yes."
+            "value": "The answer is made by an AI service and needs your OK. Turn it on in Settings › Privacy and consent."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Svaret görs av en AI-tjänst och behöver ditt ja."
+            "value": "Svaret görs av en AI-tjänst och behöver ditt ja. Slå på det i Inställningar › Integritet och samtycke."
           }
         }
       },
