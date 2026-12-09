@@ -32,8 +32,8 @@ struct VoiceProfileSection: View {
             Toggle("Visa vem som pratar (Du / Talare 1, 2)", isOn: $speakers.showsLabels)
             if case .loading = speakers.loader.status {
                 Text("Röstmodellen laddas ner (en gång, cirka 30 MB).").font(.footnote).foregroundStyle(.secondary)
-            } else if case .unavailable(let why) = speakers.loader.status {
-                Text("Röstmodellen kunde inte laddas: \(why). EarMind använder ljudnivån i stället.")
+            } else if case .unavailable = speakers.loader.status {
+                Text("Röstmodellen kunde inte laddas. EarMind använder ljudnivån i stället.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
             if let notice { Text(notice).font(.footnote).foregroundStyle(.secondary) }

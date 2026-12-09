@@ -127,7 +127,8 @@ final class HistoryStore {
         do {
             entries = (try file.load([HistoryEntry].self) ?? []).sorted { $0.createdAt > $1.createdAt }
         } catch {
-            lastError = "Could not read history: \(error.localizedDescription)"
+            Log.diagnostics.error("Could not read history: \(error.localizedDescription, privacy: .public)")
+            lastError = StoredDataText.unreadable // the system's words go to the log, never to the screen
         }
         purgeExpired(now: now)
     }
@@ -174,7 +175,8 @@ final class HistoryStore {
             try file.save(entries)
             lastError = nil
         } catch {
-            lastError = "Could not save history: \(error.localizedDescription)"
+            Log.diagnostics.error("Could not save history: \(error.localizedDescription, privacy: .public)")
+            lastError = StoredDataText.unsaved
         }
     }
 }

@@ -85,7 +85,8 @@ final class GoalsStore {
             decoder.dateDecodingStrategy = .iso8601
             stored = try decoder.decode(Stored.self, from: data)
         } catch {
-            lastError = "Could not read the course goals: \(error.localizedDescription)"
+            Log.diagnostics.error("Could not read the course goals: \(error.localizedDescription, privacy: .public)")
+            lastError = StoredDataText.unreadable // the system's words go to the log, never to the screen
         }
     }
 
@@ -101,7 +102,8 @@ final class GoalsStore {
             }
             lastError = nil
         } catch {
-            lastError = "Could not save the course goals: \(error.localizedDescription)"
+            Log.diagnostics.error("Could not save the course goals: \(error.localizedDescription, privacy: .public)")
+            lastError = StoredDataText.unsaved
         }
     }
 }
