@@ -285,8 +285,19 @@ final class SayEasyFlowTests: XCTestCase {
         return title || miss("Starta EarMind is there but not under the title Fler lägen")
     }
 
+    /// A166: after the first listening the app asks once about sharing the history (`ShareHistoryPromptView`, run
+    /// 48376063766: it came over Fler lägen after Avsluta). "Dela inte" is the plain choice.
+    private func answerSharingQuestion() {
+        guard let no = wait(["Dela inte", "Don't share"], 5) else { log.append("no sharing question"); return }
+        shoot("dela-fragan")
+        no.tap()
+        log.append("TAP Dela inte (A166 sharing question)")
+        pause(1.5)
+    }
+
     /// Back to Start, the row "Fler lägen", then Starta EarMind.
     private func startFromMoreModes() -> Bool {
+        answerSharingQuestion()
         let back = app.navigationBars.buttons.firstMatch
         if back.exists { back.tap(); log.append("TAP back (\(back.label))"); pause(1.5) }
         guard element("say.question").waitForExistence(timeout: 10) else {
