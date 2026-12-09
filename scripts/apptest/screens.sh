@@ -102,9 +102,9 @@ for config in "${CONFIGS[@]}"; do
   xcrun simctl ui "$UDID" appearance "$APPEARANCE"
   xcrun simctl ui "$UDID" content_size "$SIZE" || echo "::warning::content_size $SIZE not set"
   if [ "$MIC" = "deny" ]; then
-    xcrun simctl privacy "$UDID" revoke microphone com.rsolutions.lumen || true
+    xcrun simctl privacy "$UDID" revoke microphone se.earmind.app || true
   else
-    xcrun simctl privacy "$UDID" grant microphone com.rsolutions.lumen || true
+    xcrun simctl privacy "$UDID" grant microphone se.earmind.app || true
   fi
   # Clean status bar, so screenshots compare.
   xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true

@@ -17,7 +17,7 @@ targets:
       - target: Lumen
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.rsolutions.lumen.screentour
+        PRODUCT_BUNDLE_IDENTIFIER: se.earmind.app.screentour
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: Lumen
         CODE_SIGNING_ALLOWED: NO

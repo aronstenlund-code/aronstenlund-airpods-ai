@@ -70,7 +70,7 @@ xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl ui "$UDID" appearance light
 xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 xcrun simctl spawn "$UDID" log stream --style compact --level info \
-  --predicate 'subsystem == "com.rsolutions.lumen"' > "$OUT/logs/app.log" 2>&1 &
+  --predicate 'subsystem == "se.earmind.app"' > "$OUT/logs/app.log" 2>&1 &
 LOGPID=$!
 echo "::endgroup::"
 

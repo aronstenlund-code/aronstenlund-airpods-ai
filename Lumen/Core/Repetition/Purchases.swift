@@ -17,14 +17,14 @@ enum StoreCatalog {
         var credits: Int?
     }
 
-    static let weekly = "com.rsolutions.lumen.sub.week"
-    static let entries = [Entry(id: "com.rsolutions.lumen.credits.100", credits: 100),
-                          Entry(id: "com.rsolutions.lumen.credits.500", credits: 500),
-                          Entry(id: "com.rsolutions.lumen.credits.2000", credits: 2000),
+    static let weekly = "se.earmind.sub.week"
+    static let entries = [Entry(id: "se.earmind.credits.100", credits: 100),
+                          Entry(id: "se.earmind.credits.500", credits: 500),
+                          Entry(id: "se.earmind.credits.2000", credits: 2000),
                           Entry(id: weekly, credits: nil)]
     static var ids: [String] { entries.map(\.id) }
     /// Ke77 (D224): the pack marked "Bäst värde".
-    static let bestValue = "com.rsolutions.lumen.credits.2000"
+    static let bestValue = "se.earmind.credits.2000"
 
     /// A161 (D259): the packs' launch twins (`….credits.<n>.launch`): the same credits at the launch price. The
     /// weekly pass has none.

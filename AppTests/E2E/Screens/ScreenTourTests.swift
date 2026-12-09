@@ -68,7 +68,7 @@ final class ScreenTourTests: XCTestCase {
 
     private func welcome() {
         // Run 45605345750 (T58, pro-light, the first config on a just-created simulator): the first launch never
-        // reached the screen and XCUITest then said "Application com.rsolutions.lumen is not running"; the same build
+        // reached the screen and XCUITest then said "Application se.earmind.app is not running"; the same build
         // was green in the six other configs. If the app is not running after the wait, launch it once more and wait
         // again; the tour log says so, so a launch that fails twice is still red.
         var shown = waitFor(["Välkommen till EarMind"], timeout: 25) != nil

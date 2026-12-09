@@ -3,7 +3,7 @@ import OSLog
 
 /// Logger / signpost categories (Phase 1 §3.7). Extended in later phases for the end-to-end latency budget.
 enum Log {
-    static let subsystem = "com.rsolutions.lumen"
+    static let subsystem = "se.earmind.app"
 
     static let session = Logger(subsystem: subsystem, category: "audio.session")
     static let capture = Logger(subsystem: subsystem, category: "audio.capture")
