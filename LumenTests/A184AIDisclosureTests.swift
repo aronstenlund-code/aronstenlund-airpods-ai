@@ -129,6 +129,15 @@ import Testing
         #expect(desk.consent?.isGranted == false && consent.wouldAsk, "taken back in Inställningar: asked again")
     }
 
+    /// Toby (T71): "EarMind skriver" stood in the help chat under the sheet while it asked, although nothing had been
+    /// sent. While the sheet is up the answer's place is not shown; with an answer or a line it always is.
+    @Test func theHelpChatSaysNothingIsBeingWrittenWhileTheSheetIsUp() {
+        #expect(!HelpChatView.showsAnswerPlace(hasAnswerOrLine: false, sheetIsUp: true))
+        #expect(HelpChatView.showsAnswerPlace(hasAnswerOrLine: false, sheetIsUp: false), "really waiting for an answer")
+        #expect(HelpChatView.showsAnswerPlace(hasAnswerOrLine: true, sheetIsUp: true))
+        #expect(HelpChatView.showsAnswerPlace(hasAnswerOrLine: true, sheetIsUp: false))
+    }
+
     /// The block is on in the app now that there is a way to say yes (A183 left it off until the sheet was there).
     @Test func theBlockIsOnInTheApp() {
         #expect(AIConsent.isRequiredInApp)
