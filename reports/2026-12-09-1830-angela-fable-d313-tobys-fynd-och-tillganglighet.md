@@ -4,7 +4,7 @@ Angela Fable (moln), 2026-12-09. Uppdrag från Deangelo 17:18 (D313, inom funkti
 fynd i mina vyer, äldst först; gå igenom tillgängligheten i Säg i AirPods och Nytt prov (VoiceOver-etiketter,
 största text, kontrast, och att inget hoppar vid övergångar); Kellys textrader när de kommer. Inga nya funktioner.
 
-**Läget: UTKAST – på min gren, inte på main. Bygge och T71 fylls i nedan.**
+**Läget: på main (D316). iOS-bygget på min gren är grönt i sin helhet, T71 grön 5/5. Inget är provat på telefon, och VoiceOver har inte lyssnats på.**
 
 ## 1. Tobys öppna fynd i mina vyer (äldst först)
 
@@ -84,8 +84,8 @@ fast det låg hos Angela Schrute.
 
 ## 3. Kellys textrader ("D313 – tydligare ord", 9 dec)
 
-Sju rader, bara ord. Fyra och en halv ligger i mina vyer och är inlagda (test först). Två och en halv ligger i Angela
-Schrutes filer: en och en halv har hon gjort, och en (hela tal för krediter) väntar på ett beslut.
+Sju rader, bara ord. Fyra och en halv ligger i mina vyer och är inlagda (test först). En och en halv ligger i Angela
+Schrutes filer och är gjorda av henne, och en (hela tal för krediter) har Kelly återkallat eftersom den går emot D222.
 
 | # | Kellys rad | Läget |
 |---|---|---|
@@ -93,13 +93,21 @@ Schrutes filer: en och en halv har hon gjort, och en (hela tal för krediter) v�
 | 2 | Medan ljudet görs var Spela grå med bara ett snurrhjul → "Gör ljudet …" / "Creating audio …" | **Inlagt** (`SayStartText.playTitle`). Inte medan bladet om tredjeparts-AI är uppe, och raden ovanför tangentbordet behåller knappens egna ord. |
 | 3 | Spelkortet: "Spelar i AirPods · Astrid · Stycke 2 av 2" → utan röstnamnet | **Inlagt** (`SayText.shownVoice`). **Avvikelse:** "Telefonens röst" visas fortfarande när telefonen läser – det är därför det låter annorlunda, och Tobys NotesFlowTests läser den raden. VoiceOver säger röstens namn som förut ("Spelar i AirPods med Astrid, …"); Tobys T36 läser det. |
 | 4 | Nytt prov: "Provets namn" → "Provets namn (valfritt)" | **Inlagt.** |
-| 5 | Nytt prov, krediter: hela tal ("cirka 2 000 krediter. Du har 1 500.", "3 300 krediter kvar.") | **Inte gjort – frågan ligger hos Deangelo eller Aron.** Raden krockar med Arons D222 (17 nov: korta tal för krediter överallt, det exakta talet i kreditbladet). Texten ligger i kärnan (`CreditText`), och Angela Schrute har skrivit frågan till Kelly och i sin rapport. |
+| 5 | Nytt prov, krediter: hela tal ("cirka 2 000 krediter. Du har 1 500.", "3 300 krediter kvar.") | **Återkallad av Kelly 22:15.** Raden går emot Arons D222 (korta tal för krediter utom i Krediter-bladet); "2,0k" och "3,3k krediter kvar" står kvar. |
 | 6 | Inställningar › Avancerat: "Tempo i proven" och fotnoten om rösten | **Gjort av Angela Schrute**, på main (a9dd2847). |
 | 7 | Påminnelser: "pluggat" → "övat" / "practiced" i båda | **Min halva inlagd** (`ReminderViews`, två rader). Den sammanslagna fotnoten i `SettingsView` är **gjord av Angela Schrute**, på main (a9dd2847). |
 
 ## Tester och bygge
 
-(fylls i.)
+- **Test först** för det som har logik: `A184AIDisclosureTests.theHelpChatSaysNothingIsBeingWrittenWhileTheSheetIsUp`
+  och `theKeyboardsSendKeySendsTheQuestion`; `A178RecordAgainTests.aClipsButtonsSayWhichClipTheyAreFor`;
+  `A177AnyTimeViewsTests.spelaSaysThatTheSoundIsBeingMade`; `A173SayStartTests` (spelkortets rad utan röstnamn,
+  den engelska frågan). Rörelserna, träffytan och orden i påminnelserna har inga enhetstester.
+- **iOS build 48405399423 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit fc3c0396: mina ändringar tillsammans med main:s A187 och Angela Schrutes D313; verifierat i CI). Före det 48372330855 (673e6518), också grön.
+- **T71 grön 5/5** mot min gren (48352031292, appen från 1389fabe; verifierat i CI, simulatorn).
+- Flera körningar i kväll fick ingen byggmaskin (noll steg) och startades om. En gång avbröt min egen bevakning ett
+  bygge som gick, genom att starta om ett äldre; det kostade en halvtimme och ingenting annat.
+- Beslutet står som D316.
 
 ## Bilder
 
@@ -110,6 +118,9 @@ I `reports/2026-12-09-d313-bilder/` (verifierat i CI-bilderna, inte på telefon)
   (valfritt)" (Fable screens 48372437014, commit 673e6518).
 - `d313-kellys-rader-se-storsta-text-2.jpg` – påminnelsens fråga och Inställningar › Påminnelser, svenska och
   engelska. Raden med "övat" står under bildens kant i största text; orden är belagda i katalogen och koden.
+
+- `d313-spela-sager-gor-ljudet-se-storsta-text.jpg` – Spela säger "Gör ljudet …" / "Creating audio …" medan
+  ljudet görs (Fable screens 48405488679).
 
 Granskningens bilder: `d313-granskning-17pro-fore.jpg` och
 `d313-granskning-se-storsta-text-fore.jpg` (granskningens egna bilder), och `d313-avstangd-knapp-efter-forsoket.jpg`
@@ -132,4 +143,4 @@ Inga.
 
 - Länken till /integritet i bladet, när Kelly säger att sidan är publicerad.
 - Kellys textrader när de kommer.
-- Efter Angela Schrutes A187 (nya id, D312): kontrollera att `fable-screens.yml` startar appen med det nya id:t.
+- Tobys test kan nu trycka på appens egen Skicka-knapp (`help.send`); den har aldrig blivit tryckt i en körning.
