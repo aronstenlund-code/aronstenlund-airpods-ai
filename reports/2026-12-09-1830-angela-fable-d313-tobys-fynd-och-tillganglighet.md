@@ -49,15 +49,23 @@ fast det låg hos Angela Schrute.
 
 ### Rättat
 
-1. **En avstängd huvudknapp gick knappt att läsa** ("Skapa frågor" i Nytt prov innan något material finns;
-   granskningen: "Contrast failed", och i bilden cirka 1,6:1). Titeln har nu textfärgen i 60 %, cirka 6:1 i ljust
-   och mörkt (`FilledButtonLabel`, som alla fyllda huvudknappar använder). Den ser fortfarande avstängd ut.
-2. **Raderna under När? och Hur länge? hoppade** när en rad kom eller gick ("Det börjar …", "Du får en påminnelse
+1. **Raderna under När? och Hur länge? hoppade** när en rad kom eller gick ("Det börjar …", "Du får en påminnelse
    …", "I 1 tim 30 min. …"). De rör sig nu med kortets vanliga mjuka rörelse, i skrivkortet och på bandet, och
    med Minska rörelse blir det en kort toning.
-3. **Krysset som tar bort en fotad sida i Nytt prov** hade en träffyta på symbolens 22 punkter; den är nu 44.
-4. **Klippens knappar på bandet sa samma sak för varje klipp** ("Lyssna", "Mer om klippet"). De säger nu vilket
+2. **Krysset som tar bort en fotad sida i Nytt prov** hade en träffyta på symbolens 22 punkter; den är nu 44.
+3. **Klippens knappar på bandet sa samma sak för varje klipp** ("Lyssna", "Mer om klippet"). De säger nu vilket
    klipp: "Mer om klippet, Fotosyntesen".
+
+### Försökt och taget tillbaka
+
+- **Titeln på en avstängd huvudknapp** ("Skapa frågor" i Nytt prov innan något material finns) går knappt att
+  läsa; granskningen säger "Contrast failed", och i bilden är den cirka 1,6:1. Jag gav titeln en egen färg
+  (textfärgen i 60 %), men en andra granskning (48361324722) visade att det inte hjälpte: systemet tonar ner hela
+  titeln på en avstängd fylld knapp oavsett färg, så min färg gjorde den snarare blekare. **Ändringen är
+  tillbakatagen; knappen ser ut som före.** Att få den läsbar kräver en egen knapp i stället för systemets, och
+  den används på 16 skärmar – det gör jag inte under funktionsstoppet utan ett beslut. Raden under knappen säger i
+  full textfärg varför den är avstängd ("Lägg till minst en sida, bild eller text."), och utseendet är systemets
+  eget för en avstängd knapp. Bild: `d313-avstangd-knapp-efter-forsoket.jpg`.
 
 ### Granskat utan ändring
 
@@ -81,15 +89,15 @@ fast det låg hos Angela Schrute.
 ## Bilder
 
 I `reports/2026-12-09-d313-bilder/`: `d313-granskning-17pro-fore.jpg` och
-`d313-granskning-se-storsta-text-fore.jpg` (granskningens egna bilder, före rättningen av den avstängda knappen).
-Efter-bilder: (fylls i.)
+`d313-granskning-se-storsta-text-fore.jpg` (granskningens egna bilder), och `d313-avstangd-knapp-efter-forsoket.jpg`
+(Nytt prov med den avstängda knappen under försöket med egen färg, 17 Pro och SE i största text).
 
 ## Kända brister och risker
 
 - **Inget är provat på telefon, och VoiceOver har inte lyssnats på.** Det som sägs om etiketter kommer ur koden
   och ur granskningens träd.
 - Rörelserna (punkt 2) är inte sedda i en inspelning.
-- Ändringen av den avstängda knappens titel gäller alla fyllda huvudknappar i appen, inte bara Nytt prov.
+- Den avstängda huvudknappens titel är fortfarande svår att läsa (se ovan); frågan om en egen knapp ligger öppen.
 - Nattsvitens T27 och T29 var röda 8 december. Ingen appkod har ändrats sedan 5 december, så felet ligger inte i
   appens kod; Toby har fått en rad.
 
