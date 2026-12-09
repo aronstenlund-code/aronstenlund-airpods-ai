@@ -134,6 +134,37 @@ final class FakeDeviceConditions: DeviceConditions {
         #expect(model.problem?.text.contains("Inställningar") == true)
     }
 
+    // MARK: The microphone could not start (D313)
+
+    /// A start that fails for another reason than the permission (a call is going on, another app holds the
+    /// microphone) used to do nothing the user could see. It says so on a card, without the system's code, and the
+    /// card goes away when a start works.
+    @Test func aStartThatFailsSaysSoAndGoesAwayWhenItWorks() async {
+        let h = ControllerHarness()
+        h.session.activationError = .sessionActivation(detail: "561017449")
+        let (model, _) = makeModel(h)
+        await model.startListening()
+        #expect(await waitUntil { model.problem == .cannotStart })
+        #expect(!model.isListening)
+        #expect(model.problem?.title.contains("561017449") == false && model.problem?.text.contains("561017449") == false)
+        #expect(model.problem?.actionTitle == nil, "the start button is the way on")
+        #expect(model.problem?.spoken == nil, "no audio session to say it in")
+
+        h.session.activationError = nil
+        await model.startListening()
+        #expect(await waitUntil { model.isListening })
+        #expect(model.problem == nil)
+        await model.stopListening()
+    }
+
+    @Test func aRefusedMicrophoneIsStillItsOwnCard() async {
+        let h = ControllerHarness()
+        h.session.permissionGranted = false
+        let (model, _) = makeModel(h)
+        await model.startListening()
+        #expect(await waitUntil { model.problem == .microphoneDenied })
+    }
+
     // MARK: No network
 
     @Test func withoutANetworkTheLineSaysWhatHappensToTheAnswers() async {

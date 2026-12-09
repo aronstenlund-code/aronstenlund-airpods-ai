@@ -84,7 +84,9 @@ import Testing
         provider.events = [.meta(AnswerMeta(isQuestion: false)), .done(AnswerDone(answered: false, report: true))]
         model.submitText("rapportera")
 
-        #expect(await waitUntil { model.reportNotice?.contains("down") == true })
+        // D313: a line for a person, never the server's code ("Answer service: down (HTTP 503)" before).
+        #expect(await waitUntil { model.reportNotice == ListeningNoticeText.reportFailed })
+        #expect(model.reportNotice?.contains("down") == false && model.reportNotice?.contains("HTTP") == false)
         try? await Task.sleep(for: .milliseconds(30))
         #expect(!apple.calls.contains { $0.text == "Skickat" })
     }

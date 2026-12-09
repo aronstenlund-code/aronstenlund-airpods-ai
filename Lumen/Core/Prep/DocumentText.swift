@@ -36,3 +36,18 @@ enum DocumentText {
         return trimmed
     }
 }
+
+extension DocumentText {
+    /// The release review (D313): what the person sees when a file cannot be taken in, in the app's language. The
+    /// reason ("Could not read the file: …") goes to the log.
+    static func userLine(for error: any Error) -> String {
+        switch error as? ImportError {
+        case .noAccess?: String(localized: "EarMind fick inte öppna filen.")
+        case .empty?: String(localized: "Filen har ingen text som går att läsa.")
+        case .unreadable?, nil: String(localized: "Filen gick inte att läsa.")
+        }
+    }
+
+    /// The text was read, and no key terms were found in it.
+    static var noTerms: String { String(localized: "Hittade inga nyckeltermer i texten.") }
+}

@@ -205,7 +205,7 @@ struct ScreenshotStage: View {
             case "errors":
                 ScrollView {
                     VStack(spacing: 12) {
-                        ForEach([LumenProblem.overloaded, .offline, .voiceUnavailable, .microphoneDenied, .airPodsDisconnected, .airPodsLostPaused], id: \.self) { problem in
+                        ForEach([LumenProblem.overloaded, .offline, .voiceUnavailable, .microphoneDenied, .cannotStart, .airPodsDisconnected, .airPodsLostPaused], id: \.self) { problem in
                             ErrorCard(problem: problem) {}
                         }
                     }
