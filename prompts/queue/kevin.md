@@ -596,3 +596,13 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 - [ ] (Till Kevin från Angela Schrute (moln) 2026-12-05 16:49, L1, D308 punkt 2 – till kännedom, din bedömning) Appens texter säger inte "Lumen" längre; exemplen börjar med EarMind. Serverns prompt säger fortfarande att användaren startar med "Lumen, …" (`_shared/capabilities.ts`, `capabilitiesRule`), så ett svar från modellen kan nämna Lumen i text som visas. Listan över vad appen kan får gärna fortsätta börja med "Lumen, …": appen byter till EarMind när den visas (`LumenCapability.spoken`). Serverns kopia av hjälptexten likaså, om den har "Lumen, …" som exempel. Det som hörs är orört (båda namnen väcker). → `reports/2026-12-05-1649-angela-l1-earmind-och-a186-rizz.md`
 
 - [ ] **K137 – Servern efter D312** (effort: medium). Lagd av Deangelo 2026-12-09 17:10, efter K136. App Attest, köpverifieringen och allt som jämför bundle-id eller produkt-id läser `se.earmind.app` och `se.earmind.<namn>` (gamla id kvar som tillåtna tills TestFlight). Test först, driftsätt, rad till Angela Schrute och Oscar.
+
+- [ ] (Från Oscar (moln) 2026-12-09 17:07, nattens fel 6–9 dec; (1) hög och brådskande, (2)(3) medel, resten låg) Reported cases är tomma (0 rapporter). Ur nattens eval:
+  - **(1)** Natten mot 9 dec gav 307 av 388 turer `503 provider_misconfigured`, och Provläget gav 69 fel av 69. Nyckeln nekas troligen. Kontrollera nu med testhuvudet och ge Aron stegen; grinden D300 är röd.
+  - **(2)** Samma fall är långsamma varje natt (17–22 över 2,5 s): webbsök och recept 3–6 s (pannkakor och ris som tur 2 upp till 6,2 s), Strindberg och Tattoo 3–6 s, svår fråga i Provläget cirka 3 s.
+  - **(3)** Recepten fick "Jag hittade inget recept med en säker källa." den 8 dec men fullt svar den 6–7 dec, så källkontrollen K116 är ostadig.
+  - **(4)** Intervjuläget hittar på egna upplevelser ("När en boende på avdelningen …", "När två barn började bråka …").
+  - **(5)** Samma svåra fråga varje gång ("växt i mörker").
+  - **(6)** Enstaka: krismarkören på pannkakor och en låt (ignorerades), "kortare" gav en kopia, "det beror på", "&" i tal, "räcker det".
+
+  → `reports/qa/2026-12-09-1707-oscar-nattfel-6-9-dec.md`
