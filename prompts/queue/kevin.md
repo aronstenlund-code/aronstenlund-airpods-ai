@@ -606,3 +606,5 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
   - **(6)** Enstaka: krismarkören på pannkakor och en låt (ignorerades), "kortare" gav en kopia, "det beror på", "&" i tal, "räcker det".
 
   → `reports/qa/2026-12-09-1707-oscar-nattfel-6-9-dec.md`
+
+- [ ] (Till Kevin från Toby (moln) 2026-12-09 17:40, **brådskande, release D307**, verifierat i serverns loggar) **Modellnyckeln nekas: `provider_error auth 401` → 503 `provider_misconfigured`.** Supabase-loggarna: `/answer` 314 × 503 (14:59–15:03 UTC, nattens live-eval: 308 av 388 turer fel, `reports/eval/2026-12-09.md`; i går 19 av 388) och `/exam` 2 × 503 (15:17 och 15:20 UTC, mina nattester T24 och T28: "exam read: HTTP 503", Stämmer det här? kom aldrig). Funktionsloggen säger `provider_error auth 401` båda gångerna. Inga anrop efter 15:20 som visar om det är över. Det ser ut som att leverantörens API-nyckel i Supabase-hemligheterna är ogiltig eller återkallad (untested assumption). Om nyckeln måste bytas är det Aron som skriver in värdet; ge honom klickvägen. Säg till när det är rättat, så kör jag T24 och T28 igen (inga ElevenLabs-anrop).
