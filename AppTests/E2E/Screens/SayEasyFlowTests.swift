@@ -235,7 +235,8 @@ final class SayEasyFlowTests: XCTestCase {
 
         guard section("Första starten: Jag förstår, starta EarMind → Lyssnar", { firstStartListening() }) else { return }
         guard section("Avsluta på Lyssnar → Fler lägen", { endLands(on: "fler-lagen-efter-forsta") }) else { return }
-        guard section("Start › Fler lägen › Starta EarMind → Lyssnar", { startFromMoreModes() }) else { return }
+        section("Start › Fler lägen › Starta EarMind → Lyssnar", { startFromMoreModes() })
+        guard find(["Mer"]) != nil else { return } // not on Lyssnar: the Historik sections cannot run
         section("Lyssnar › Mer › Historik: ett blad med Klar och sök, Klar tillbaka till Lyssnar", { historySheet() })
         section("Avsluta igen → Fler lägen", { endLands(on: "fler-lagen-igen") })
     }
@@ -295,29 +296,51 @@ final class SayEasyFlowTests: XCTestCase {
         pause(1.5)
     }
 
-    /// Back to Start, the row "Fler lägen", then Starta EarMind.
+    /// The navigation bars on screen, for the log (run 48405353161: the first bar button was Start's "Inställningar").
+    private func bars() -> String {
+        app.navigationBars.allElementsBoundByIndex.map { $0.identifier }.joined(separator: ", ")
+    }
+
+    /// Back to Start, the row "Fler lägen", then Starta EarMind. Lyssnar should come up (D269 (1)); run 48405353161
+    /// saw the session start ("Tillbaka till EarMind") with Fler lägen still on screen. Then this section is red and
+    /// "Tillbaka till EarMind" opens Lyssnar, so the Historik sections still run.
     private func startFromMoreModes() -> Bool {
         answerSharingQuestion()
-        let back = app.navigationBars.buttons.firstMatch
-        if back.exists { back.tap(); log.append("TAP back (\(back.label))"); pause(1.5) }
+        log.append("bars after the sharing question: \(bars())")
+        if app.navigationBars["Fler lägen"].exists {
+            let back = app.navigationBars["Fler lägen"].buttons.element(boundBy: 0)
+            if back.exists { log.append("TAP back on Fler lägen (\(back.label))"); back.tap(); pause(1.5) }
+        }
         guard element("say.question").waitForExistence(timeout: 10) else {
             log.append("TEXTS: \(texts())")
-            return miss("back from Fler lägen did not reach Start (say.question)")
+            return miss("back from Fler lägen did not reach Start (say.question); bars: \(bars())")
         }
-        var row = find(["Fler lägen"])
+        log.append("on Start; bars: \(bars())")
+        var row = app.buttons["Fler lägen"].exists ? app.buttons["Fler lägen"] : find(["Fler lägen"])
         for _ in 0..<6 where row == nil || row?.isHittable != true {
             app.swipeUp(velocity: .slow); pause(0.5)
-            row = find(["Fler lägen"])
+            row = app.buttons["Fler lägen"].exists ? app.buttons["Fler lägen"] : find(["Fler lägen"])
         }
-        guard let row else { log.append("TEXTS: \(texts())"); return miss("no Fler lägen on Start after the first listening") }
+        guard let row else { log.append("TEXTS: \(texts())"); return miss("no button Fler lägen on Start after the first listening") }
         row.tap()
         log.append("TAP Fler lägen")
-        guard let start = wait(["Starta EarMind"], 10) else { return miss("no Starta EarMind on Fler lägen") }
+        guard let start = wait(["Starta EarMind"], 10) else { return miss("no Starta EarMind on Fler lägen; bars: \(bars())") }
+        log.append("on Fler lägen; bars: \(bars())")
         start.tap()
         log.append("TAP Starta EarMind")
         pause(1)
         systemAlerts()
-        return onListening("lyssnar-fran-fler-lagen")
+        if onListening("lyssnar-fran-fler-lagen") { return true }
+        // The finding: the session runs, Lyssnar is not on screen.
+        let back = find(["Tillbaka till EarMind"])
+        log.append("after Starta EarMind: Tillbaka till EarMind \(back != nil), bars: \(bars())")
+        if let back {
+            back.tap()
+            log.append("TAP Tillbaka till EarMind (to go on to Historik)")
+            pause(1.5)
+            log.append("Lyssnar after Tillbaka till EarMind: \(find(["Mer"]) != nil); bars: \(bars())")
+        }
+        return miss("Starta EarMind on Fler lägen (from Start) started the session but did not show Lyssnar")
     }
 
     /// Mer › Historik: a sheet with Klar and a search field that takes text; Klar → Lyssnar again.
