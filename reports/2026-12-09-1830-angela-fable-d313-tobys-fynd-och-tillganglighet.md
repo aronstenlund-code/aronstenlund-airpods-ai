@@ -131,7 +131,7 @@ Granskningens bilder: `d313-granskning-17pro-fore.jpg` och
 - **Inget är provat på telefon, och VoiceOver har inte lyssnats på.** Det som sägs om etiketter kommer ur koden
   och ur granskningens träd.
 - Rörelserna (punkt 2) är inte sedda i en inspelning.
-- Den avstängda huvudknappens titel är fortfarande svår att läsa (se ovan); frågan om en egen knapp ligger öppen.
+- Den avstängda huvudknappens titel är fortfarande svår att läsa (se ovan). Kelly har avgjort att den lämnas så.
 - Nattsvitens T27 och T29 var röda 8 december. Ingen appkod har ändrats sedan 5 december, så felet ligger inte i
   appens kod; Toby har fått en rad.
 
@@ -144,3 +144,19 @@ Inga.
 - Länken till /integritet i bladet, när Kelly säger att sidan är publicerad.
 - Kellys textrader när de kommer.
 - Tobys test kan nu trycka på appens egen Skicka-knapp (`help.send`); den har aldrig blivit tryckt i en körning.
+
+## Tillägg 2026-12-10 00:25 – efter Kellys granskning av bilderna (22:45)
+
+- **Kelly godkände bilderna** utom en sak: engelska "Creating audio" kapades i Spela-knappen i största text.
+  **Ändrat:** engelskan är "Making audio …", knappen blir så hög som orden kräver, och de tre punkterna håller
+  ihop med ordet före (annars stod "…" ensam på en egen rad). Testerna (`A177AnyTimeViewsTests`,
+  `Ke91RepetitionWordsTests`) ändrades först. Samma engelska ord står nu också på spelkortet medan ljudet görs.
+- **Bild:** `d313-making-audio-se-och-17pro-storsta-text.jpg` (Fable screens 48419392792 och 48422017361, commit
+  079d80b8). På iPhone SE bryts titeln som "Making / audio …". **Den nedre raden ligger under appens bottenrad i
+  bilden**, så hela knappen syns inte utan att rulla; på iPhone 17 Pro i största text står knappen under bildens
+  kant. Att ingen rad kapas inne i knappen är alltså **inte sett i bild** – det följer av koden (titeln får sin
+  egen höjd).
+- **Den avstängda huvudknappen lämnas som den är** (Kelly: avstängda kontroller är undantagna kontrastkravet, och
+  raden under förklarar). Ingen egen knapp, och inget beslut behövs. "Telefonens röst" på spelkortet står kvar.
+- **iOS build 48419394957 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit 079d80b8; verifierat i CI). Main-bygget 48410209779 för landningen 22:31 (5933fbc9) är också grönt.
+
