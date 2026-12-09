@@ -169,6 +169,11 @@ enum SayText {
     /// A140 (D223): "Spelar i AirPods · Astrid" while it plays.
     static func playingLine(voice: String?) -> String { voice.map { String(localized: "Spelar i AirPods · \($0)") } ?? String(localized: "Spelar i AirPods") }
 
+    /// Kelly (2026-12-09): the card's line does not show a voice's own name ("Astrid" says nothing to a new user, and
+    /// the line became three rows); the name stands where the voice is chosen. That the phone's own voice reads is
+    /// still shown: it is why it sounds different (Toby's T64).
+    static func shownVoice(_ name: String?, phoneReads: Bool) -> String? { phoneReads ? name : nil }
+
     /// A171 (Ke98 §5): with the part that is being read, "Spelar i AirPods · Stycke 2 av 6".
     static func playingLine(voice: String?, part: (part: Int, of: Int)?) -> String {
         guard let part else { return playingLine(voice: voice) }
@@ -414,6 +419,10 @@ struct SayInAirPodsField: View {
         var more = false
         var canUndo = false
         var answers = false
+        /// D313 (the pass for what jumps): the lines under "När?" and above Spela come and go with the answers
+        /// ("Det börjar …", "Du får en påminnelse …", "I 1 tim 30 min. …"); the rows under them moved in one step.
+        var laterLine: String?
+        var underLine: String?
     }
 
     private var shape: CardLook {
@@ -421,7 +430,8 @@ struct SayInAirPodsField: View {
               waitNote: waitNote, picked: picked?.voiceID, materialNote: materialNote, hasPlayed: hasPlayed,
               canRetry: canRetry, isStarting: isStarting, isReading: isReadingMaterial, hasVoices: !model.sayVoices.isEmpty,
                  waitsForSound: playing.map { $0.reader.phase == .waitingForAudio && !$0.reader.hasSounded } ?? false,
-                 more: showsMore, canUndo: compression.canUndo, answers: answersUnfolded)
+                 more: showsMore, canUndo: compression.canUndo, answers: answersUnfolded,
+                 laterLine: SayBandText.laterLine(when, now: Date()), underLine: SayStartText.underLine(when, howLong))
     }
 
     /// A173: a recording and a video are clips, played by the band (A174, `model.band`). Without it (tests and
@@ -787,7 +797,9 @@ struct SayInAirPodsField: View {
     /// button: the same words, the same press. In the style row there is room for the symbol only.
     @ViewBuilder
     private func keyboardPlay(compact: Bool) -> some View {
-        let title = playTitle
+        // The row above the keyboard keeps the button's own words (on a narrow screen it shows the first word only,
+        // and "Gör" would say nothing); the keyboard goes down when Spela is pressed.
+        let title = SayStartText.playTitle(starting: false, sheetIsUp: false, canRetry: canRetry, when: when, howLong: howLong)
         let narrow = SayKeyboard.isNarrow(cardWidth: cardWidth, largeText: typeSize.isAccessibilitySize)
         let cost = compact ? nil : keyboardCost
         if creditsShort, !compact {
@@ -1003,7 +1015,8 @@ struct SayInAirPodsField: View {
                 // A140 (D223): which voice speaks now (the part's own when they are mixed).
                 Text(verbatim: waiting ? String(localized: "Gör ljudet …")
                      : model.playingBandClip.map { SayStartText.playing(clip: $0.clip, of: $0.of) } // A173: "Klipp 2 av 3"
-                     ?? SayText.playingLine(voice: speaker(drill, reader), part: model.sayingPart))
+                     ?? SayText.playingLine(voice: SayText.shownVoice(speaker(drill, reader), phoneReads: model.isReadByPhone(drill)),
+                                            part: model.sayingPart))
                     .font(.footnote.weight(.semibold))
             }
             .foregroundStyle(SayText.accent)
@@ -1724,7 +1737,9 @@ struct SayInAirPodsField: View {
 
     /// What the button says: exactly what happens ("Spela nu", "Spela i en kvart"); after a Spela that gave up,
     /// "Försök igen".
-    private var playTitle: String { canRetry ? String(localized: "Försök igen") : SayStartText.button(when, howLong) }
+    private var playTitle: String {
+        SayStartText.playTitle(starting: isStarting, sheetIsUp: aiDesk?.flow.isAsking == true, canRetry: canRetry, when: when, howLong: howLong)
+    }
 
     /// A173 (Ke99 §5; D215.1): the one big filled button, the whole width, there when there is a text to play.
     private var mainButton: some View {

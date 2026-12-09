@@ -60,3 +60,6 @@ verify_jwt = false                 # K43 test-mode audio; code verifies the user
 
 [functions.purchase]
 verify_jwt = false                 # K94: App Store Server Notifications carry no user; verify checks the JWT in code
+
+[functions.contact]
+verify_jwt = false                 # K136: the public contact form on earmind.vercel.app/support; CORS, IP limits and the honeypot are in code

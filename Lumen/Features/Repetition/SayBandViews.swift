@@ -399,6 +399,8 @@ struct SayBandCard: View {
         .animation(SayMotion.change(reduceMotion), value: band.clips)
         .animation(SayMotion.change(reduceMotion), value: when)
         .animation(SayMotion.change(reduceMotion), value: answersUnfolded)
+        // D313: the line above Spela ("I 1 tim 30 min. …", the battery's words) comes and goes with the length.
+        .animation(SayMotion.change(reduceMotion), value: storedHowLong)
         .sayDarkCard()
         .modifier(SayWheels(askingTime: $askingTime, askingLength: $askingLength, when: $when, storedHowLong: $storedHowLong))
         .task(id: band.clips) { cost = await band.cost() }
@@ -427,6 +429,7 @@ struct SayBandCard: View {
     /// One clip: its kind, its first words (or "Inspelning 0:42", "Video 2:14"), and for one's own sound "Lyssna".
     private func row(_ clip: SayClip, at index: Int) -> some View {
         let listens = band.previewing == clip.id
+        let name = clip.kind == .text ? SayText.name(clip.text ?? "") : clip.line
         // At the largest text sizes the length stands under the name, so the name has the row's width.
         let stacks = typeSize.isAccessibilitySize
         let length = Text(verbatim: NoteText.about(clip.seconds)).font(.footnote).foregroundStyle(SayText.dim).monospacedDigit()
@@ -437,7 +440,7 @@ struct SayBandCard: View {
                 .accessibilityHidden(true)
             // Kelly (review of A173): a text is called by its first line only.
             VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: clip.kind == .text ? SayText.name(clip.text ?? "") : clip.line)
+                Text(verbatim: name)
                     .font(.body)
                     .lineLimit(stacks ? 2 : 1)
                 if stacks, clip.kind == .text { length }
@@ -457,7 +460,7 @@ struct SayBandCard: View {
                 }
                 .buttonStyle(.pressFeedbackRound)
                 .foregroundStyle(SayText.accent)
-                .accessibilityLabel(listens ? SayStartText.stopListening : SayStartText.listen)
+                .accessibilityLabel(SayStartText.spoken(listens ? SayStartText.stopListening : SayStartText.listen, clip: name))
                 .accessibilityIdentifier("say.band.listen")
             }
             Menu {
@@ -469,7 +472,7 @@ struct SayBandCard: View {
                     .contentShape(Rectangle())
             }
             .foregroundStyle(SayText.ink)
-            .accessibilityLabel(SayStartText.clipActions)
+            .accessibilityLabel(SayStartText.spoken(SayStartText.clipActions, clip: name))
             .accessibilityIdentifier("say.band.clip.more")
         }
         .frame(minHeight: 48)

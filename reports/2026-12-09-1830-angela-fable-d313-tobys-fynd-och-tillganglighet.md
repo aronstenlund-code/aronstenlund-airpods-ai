@@ -1,0 +1,146 @@
+# D313: Tobys öppna fynd i mina vyer, och tillgängligheten i Säg i AirPods och Nytt prov
+
+Angela Fable (moln), 2026-12-09. Uppdrag från Deangelo 17:18 (D313, inom funktionsstoppet D307): ta Tobys öppna
+fynd i mina vyer, äldst först; gå igenom tillgängligheten i Säg i AirPods och Nytt prov (VoiceOver-etiketter,
+största text, kontrast, och att inget hoppar vid övergångar); Kellys textrader när de kommer. Inga nya funktioner.
+
+**Läget: på main (D316). iOS-bygget på min gren är grönt i sin helhet, T71 grön 5/5. Inget är provat på telefon, och VoiceOver har inte lyssnats på.**
+
+## 1. Tobys öppna fynd i mina vyer (äldst först)
+
+Det fanns inga öppna fel riktade till mig, men fem anteckningar som rör mina vyer, och ett fynd i en vy som är min
+fast det låg hos Angela Schrute.
+
+| När | Vad | Vad jag gjorde |
+|---|---|---|
+| 2 dec | Sista raden i Nytt prov ("Gör med ChatGPT") står till hälften under knappen innan man rullar | **Inte ändrat.** Listan är längre än skärmen; den halva raden visar att det går att rulla, och raden nås med en rullning. |
+| 5 dec | Ingen "Du kan låsa telefonen"-rad före första Spela | **Avsett.** Raden sägs inte förrän det är provat på telefon (Kelly Ke93, D209; `SayText.saysLockLine = false`). |
+| 5 dec | "Fota sidor" saknas i +-menyn | **Avsett.** Den heter "Fota anteckningar" sedan A171 (Ke98). |
+| 5 dec | Texten från en länk började inte spela | **Avsett.** Texten läggs i fältet, och Spela är ett eget tryck. |
+| 5 dec | "EarMind skriver" står under bladet medan det frågar, fast inget har skickats | **Rättat.** Svarets plats visas inte medan bladet om tredjeparts-AI är uppe (`HelpChatView.showsAnswerPlace`). Sett i T71 (48345244391): "'EarMind skriver' seen false". |
+| 5 dec (T71) | En skriven fråga i hjälpchatten blir kvar i fältet efter Skicka | **Rättat så långt loggen räcker – se nedan.** |
+
+### Den skrivna frågan i hjälpchatten (T71)
+
+- **Orsaken söktes först.** Jag lade in loggrader i `HelpChatView` (trycket på Skicka, retur i fältet, och vad en
+  fråga gör – bara längden, aldrig orden) och körde Tobys `apptest-t71.yml` mot min gren (48345244391).
+- **Vad loggen visade:** för de två tryckta förslagen kom raden "Help: a question …". För den skrivna frågan kom
+  **ingen** rad: varken appens Skicka-knapp eller fältets submit anropades. Tangentbordets egen skicka-tangent har
+  samma ord ("Skicka") som appens knapp, och fältet har flera rader; där kom tangenten inte som en submit.
+- **Rättat:** (1) en ny rad som skrivs sist i fältet räknas som tangentbordets skicka-tangent, och frågan före den
+  skickas (`HelpChatView.typedSend`; en inklistrad text med rader i lämnas); (2) appens egen Skicka-knapp har
+  id:t `help.send` och fältet `help.field`, så att ett test kan skilja knappen från tangenten.
+- **Resultat: T71 grön 5/5** mot min gren (48352031292, appen från 1389fabe, simulatorn; **verifierat i CI**).
+  Appens logg för den skrivna frågan: "Help: the keyboard's send key came as a new line (21 characters)" →
+  "Help: a question …" → "Third-party AI: the sheet is shown (help)". Testets tryck på "Skicka" träffade alltså
+  **tangentbordets** skicka-tangent, som bara gav en ny rad; nu skickar den frågan, och bladet kommer före något
+  skickas. Appens egen Skicka-knapp blev aldrig tryckt i någon av körningarna, så den har inte visats vara trasig.
+  En körning däremellan fick ingen byggmaskin (noll steg) och startades om.
+
+## 2. Tillgängligheten i Säg i AirPods och Nytt prov
+
+### Hur det granskades
+
+- **Automatiskt:** XCTests tillgänglighetsgranskning (samma kontroller som Accessibility Inspector) på 19 scener, på
+  iPhone 17 Pro i vanlig text och iPhone SE i största text (`a11y-pictures.yml`, körning 48352150796, commit
+  1389fabe; fynd, träd och bilder på grenarna `fable/a11y-d313-17pro` och `fable/a11y-d313-se-ax5`).
+- **I koden:** etiketter, träffytor och vad som animeras, och kontrasten i det mörka Säg-kortet räknad ur färgerna.
+- **Inget på telefon, och VoiceOver har inte lyssnats på.**
+
+### Rättat
+
+1. **Raderna under När? och Hur länge? hoppade** när en rad kom eller gick ("Det börjar …", "Du får en påminnelse
+   …", "I 1 tim 30 min. …"). De rör sig nu med kortets vanliga mjuka rörelse, i skrivkortet och på bandet, och
+   med Minska rörelse blir det en kort toning.
+2. **Krysset som tar bort en fotad sida i Nytt prov** hade en träffyta på symbolens 22 punkter; den är nu 44.
+3. **Klippens knappar på bandet sa samma sak för varje klipp** ("Lyssna", "Mer om klippet"). De säger nu vilket
+   klipp: "Mer om klippet, Fotosyntesen".
+
+### Försökt och taget tillbaka
+
+- **Titeln på en avstängd huvudknapp** ("Skapa frågor" i Nytt prov innan något material finns) går knappt att
+  läsa; granskningen säger "Contrast failed", och i bilden är den cirka 1,6:1. Jag gav titeln en egen färg
+  (textfärgen i 60 %), men en andra granskning (48361324722) visade att det inte hjälpte: systemet tonar ner hela
+  titeln på en avstängd fylld knapp oavsett färg, så min färg gjorde den snarare blekare. **Ändringen är
+  tillbakatagen; knappen ser ut som före.** Att få den läsbar kräver en egen knapp i stället för systemets, och
+  den används på 16 skärmar – det gör jag inte under funktionsstoppet utan ett beslut. Raden under knappen säger i
+  full textfärg varför den är avstängd ("Lägg till minst en sida, bild eller text."), och utseendet är systemets
+  eget för en avstängd knapp. Bild: `d313-avstangd-knapp-efter-forsoket.jpg`.
+
+### Granskat utan ändring
+
+- **Kontrasten i det mörka Säg-kortet** (räknad): text 15,3:1, andratext 9,9:1, accentfärgad text 7,1:1, text på
+  upphöjd yta 12,0:1, på vald yta 10,3:1, svart på Spela-knappen 8,0:1, platshållare 6,1:1. Allt över 4,5:1.
+- **Granskningens övriga kontrastfynd** är text som delvis ligger under den genomskinliga bottenraden när sidan
+  inte är rullad ("Mer", "Lägg till fler", sista raderna i Nytt prov), fältet i Säg (dess egen text är genomskinlig
+  medan den skarpa texten visas ovanpå, Ke104), och rubriker och andratext på Start utanför de två skärmarna.
+- **"Text kapad"** gäller etiketter med symbol ("eller fota en sida", "Lägg till fler", "Välj video", väntekortets
+  rad), som i bilderna står hela, och namn som kapas med avsikt (klippets första rad, texten på spelkortet).
+- **"Textstorleken kan inte ändras"** (flest fynd) är de avsiktliga taken: kortets knappar växer till den andra
+  tillgänglighetsstorleken och bottenraderna till den första, som systemets egna rader (A95, A148, A153).
+- **Väljaren Frågor / Läs upp texten** i Nytt prov växer inte med texten. Den är systemets egen kontroll.
+- **VoiceOver i koden:** de tre valen, kortets rubrik och stängknapp, fältet, svaren (med vald-markering),
+  huvudknappen, inspelningsknappen, hjulen och bladet har namn; symboler som bara upprepar texten är dolda.
+
+## 3. Kellys textrader ("D313 – tydligare ord", 9 dec)
+
+Sju rader, bara ord. Fyra och en halv ligger i mina vyer och är inlagda (test först). En och en halv ligger i Angela
+Schrutes filer och är gjorda av henne, och en (hela tal för krediter) har Kelly återkallat eftersom den går emot D222.
+
+| # | Kellys rad | Läget |
+|---|---|---|
+| 1 | Skriv åt mig, engelska: rubriken kapades ("What should it be abo…") → "What's it about?" | **Inlagt.** |
+| 2 | Medan ljudet görs var Spela grå med bara ett snurrhjul → "Gör ljudet …" / "Creating audio …" | **Inlagt** (`SayStartText.playTitle`). Inte medan bladet om tredjeparts-AI är uppe, och raden ovanför tangentbordet behåller knappens egna ord. |
+| 3 | Spelkortet: "Spelar i AirPods · Astrid · Stycke 2 av 2" → utan röstnamnet | **Inlagt** (`SayText.shownVoice`). **Avvikelse:** "Telefonens röst" visas fortfarande när telefonen läser – det är därför det låter annorlunda, och Tobys NotesFlowTests läser den raden. VoiceOver säger röstens namn som förut ("Spelar i AirPods med Astrid, …"); Tobys T36 läser det. |
+| 4 | Nytt prov: "Provets namn" → "Provets namn (valfritt)" | **Inlagt.** |
+| 5 | Nytt prov, krediter: hela tal ("cirka 2 000 krediter. Du har 1 500.", "3 300 krediter kvar.") | **Återkallad av Kelly 22:15.** Raden går emot Arons D222 (korta tal för krediter utom i Krediter-bladet); "2,0k" och "3,3k krediter kvar" står kvar. |
+| 6 | Inställningar › Avancerat: "Tempo i proven" och fotnoten om rösten | **Gjort av Angela Schrute**, på main (a9dd2847). |
+| 7 | Påminnelser: "pluggat" → "övat" / "practiced" i båda | **Min halva inlagd** (`ReminderViews`, två rader). Den sammanslagna fotnoten i `SettingsView` är **gjord av Angela Schrute**, på main (a9dd2847). |
+
+## Tester och bygge
+
+- **Test först** för det som har logik: `A184AIDisclosureTests.theHelpChatSaysNothingIsBeingWrittenWhileTheSheetIsUp`
+  och `theKeyboardsSendKeySendsTheQuestion`; `A178RecordAgainTests.aClipsButtonsSayWhichClipTheyAreFor`;
+  `A177AnyTimeViewsTests.spelaSaysThatTheSoundIsBeingMade`; `A173SayStartTests` (spelkortets rad utan röstnamn,
+  den engelska frågan). Rörelserna, träffytan och orden i påminnelserna har inga enhetstester.
+- **iOS build 48405399423 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit fc3c0396: mina ändringar tillsammans med main:s A187 och Angela Schrutes D313; verifierat i CI). Före det 48372330855 (673e6518), också grön.
+- **T71 grön 5/5** mot min gren (48352031292, appen från 1389fabe; verifierat i CI, simulatorn).
+- Flera körningar i kväll fick ingen byggmaskin (noll steg) och startades om. En gång avbröt min egen bevakning ett
+  bygge som gick, genom att starta om ett äldre; det kostade en halvtimme och ingenting annat.
+- Beslutet står som D316.
+
+## Bilder
+
+I `reports/2026-12-09-d313-bilder/` (verifierat i CI-bilderna, inte på telefon):
+
+- `d313-kellys-rader-se-storsta-text-1.jpg` – iPhone SE, största text: "What's it about?" ryms i Skriv åt mig,
+  spelkortets rad utan röstnamn ("Spelar i AirPods · Stycke 2 av 2", svenska och engelska), "Provets namn
+  (valfritt)" (Fable screens 48372437014, commit 673e6518).
+- `d313-kellys-rader-se-storsta-text-2.jpg` – påminnelsens fråga och Inställningar › Påminnelser, svenska och
+  engelska. Raden med "övat" står under bildens kant i största text; orden är belagda i katalogen och koden.
+
+- `d313-spela-sager-gor-ljudet-se-storsta-text.jpg` – Spela säger "Gör ljudet …" / "Creating audio …" medan
+  ljudet görs (Fable screens 48405488679).
+
+Granskningens bilder: `d313-granskning-17pro-fore.jpg` och
+`d313-granskning-se-storsta-text-fore.jpg` (granskningens egna bilder), och `d313-avstangd-knapp-efter-forsoket.jpg`
+(Nytt prov med den avstängda knappen under försöket med egen färg, 17 Pro och SE i största text).
+
+## Kända brister och risker
+
+- **Inget är provat på telefon, och VoiceOver har inte lyssnats på.** Det som sägs om etiketter kommer ur koden
+  och ur granskningens träd.
+- Rörelserna (punkt 2) är inte sedda i en inspelning.
+- Den avstängda huvudknappens titel är fortfarande svår att läsa (se ovan); frågan om en egen knapp ligger öppen.
+- Nattsvitens T27 och T29 var röda 8 december. Ingen appkod har ändrats sedan 5 december, så felet ligger inte i
+  appens kod; Toby har fått en rad.
+
+## Farhågor
+
+Inga.
+
+## Kvar / nästa session
+
+- Länken till /integritet i bladet, när Kelly säger att sidan är publicerad.
+- Kellys textrader när de kommer.
+- Tobys test kan nu trycka på appens egen Skicka-knapp (`help.send`); den har aldrig blivit tryckt i en körning.

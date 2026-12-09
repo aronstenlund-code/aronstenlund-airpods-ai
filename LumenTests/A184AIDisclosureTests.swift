@@ -129,6 +129,27 @@ import Testing
         #expect(desk.consent?.isGranted == false && consent.wouldAsk, "taken back in Inställningar: asked again")
     }
 
+    /// Toby (T71): "EarMind skriver" stood in the help chat under the sheet while it asked, although nothing had been
+    /// sent. While the sheet is up the answer's place is not shown; with an answer or a line it always is.
+    @Test func theHelpChatSaysNothingIsBeingWrittenWhileTheSheetIsUp() {
+        #expect(!HelpChatView.showsAnswerPlace(hasAnswerOrLine: false, sheetIsUp: true))
+        #expect(HelpChatView.showsAnswerPlace(hasAnswerOrLine: false, sheetIsUp: false), "really waiting for an answer")
+        #expect(HelpChatView.showsAnswerPlace(hasAnswerOrLine: true, sheetIsUp: true))
+        #expect(HelpChatView.showsAnswerPlace(hasAnswerOrLine: true, sheetIsUp: false))
+    }
+
+    /// Toby (T71): a typed question stayed in the field. The app's log (48345244391) showed that neither Skicka nor a
+    /// submit ever came: the keyboard's send key gives a field of several rows a new line. A new line typed at the
+    /// end is the send key, and the question before it is what is sent; lines inside a pasted text are left alone.
+    @Test func theKeyboardsSendKeySendsTheQuestion() {
+        #expect(HelpChatView.typedSend(old: "Hur gör jag ett prov?", new: "Hur gör jag ett prov?\n") == "Hur gör jag ett prov?")
+        #expect(HelpChatView.typedSend(old: "  Hur?  ", new: "  Hur?  \n") == "Hur?")
+        #expect(HelpChatView.typedSend(old: "", new: "\n") == "", "nothing written: nothing to send, and no empty line is kept")
+        #expect(HelpChatView.typedSend(old: "Hur", new: "Hur g") == nil, "an ordinary letter")
+        #expect(HelpChatView.typedSend(old: "", new: "Rad ett\nRad två\n") == nil, "a pasted text keeps its lines")
+        #expect(HelpChatView.typedSend(old: "Hur\n", new: "Hur") == nil, "a line taken away")
+    }
+
     /// The block is on in the app now that there is a way to say yes (A183 left it off until the sheet was there).
     @Test func theBlockIsOnInTheApp() {
         #expect(AIConsent.isRequiredInApp)

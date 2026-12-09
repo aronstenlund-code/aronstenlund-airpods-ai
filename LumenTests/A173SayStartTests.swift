@@ -186,6 +186,12 @@ import Testing
     @Test func whileThePhoneReadsTheCardSaysThePhonesVoice() {
         #expect(SayText.phoneVoiceName == "Telefonens röst")
         #expect(SayText.playingLine(voice: SayText.phoneVoiceName, part: (2, 3)) == "Spelar i AirPods · Telefonens röst · Stycke 2 av 3")
+        // Kelly (2026-12-09): a voice's own name ("Astrid") says nothing to a new user and made the line three rows:
+        // the card does not show it. That the phone's own voice reads is still said (it is why it sounds different).
+        #expect(SayText.shownVoice("Astrid", phoneReads: false) == nil)
+        #expect(SayText.shownVoice(SayText.phoneVoiceName, phoneReads: true) == "Telefonens röst")
+        #expect(SayText.shownVoice(nil, phoneReads: false) == nil)
+        #expect(SayText.playingLine(voice: SayText.shownVoice("Astrid", phoneReads: false), part: (2, 2)) == "Spelar i AirPods · Stycke 2 av 2")
     }
 
     // MARK: The wait after Spela (Toby's T64 finding, 2026-12-01)
@@ -263,7 +269,7 @@ import Testing
         #expect(en("Vi tar ut ljudet och spelar det i dina AirPods.") == "We take out the sound and play it in your AirPods.")
         #expect(en("Skriv eller klistra in här") == "Type or paste here")
         #expect(en("Skriv åt mig") == "Write it for me" && en("Sammanfatta") == "Summarize")
-        #expect(en("Vad ska det handla om?") == "What should it be about?")
+        #expect(en("Vad ska det handla om?") == "What's it about?") // Kelly 2026-12-09: the longer one was cut on an iPhone SE
         #expect(en("eller fota en sida") == "or snap a page")
         #expect(en("Nu") == "Now" && en("Om en timme") == "In an hour")
         #expect(en("En gång") == "Once" && en("I en kvart") == "For 15 minutes" && en("I en timme") == "For an hour")

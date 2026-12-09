@@ -14,6 +14,23 @@ struct HelpChatView: View {
     /// Opens the place an answer points at ("Öppna Styr med dina AirPods"). Without it the link is not shown.
     var onOpen: ((HelpPlace) -> Void)?
     @Environment(\.dismiss) private var dismiss
+    /// D308: the sheet about third-party AI comes before a question is sent; while it is up nothing is being written.
+    @Environment(AIDisclosureDesk.self) private var aiDesk: AIDisclosureDesk?
+
+    /// Toby (T71, 2026-12-05): "EarMind skriver" stood under the sheet while it asked, although nothing had been sent.
+    /// The answer's place is shown when there is an answer or a line, or while one is really being waited for.
+    nonisolated static func showsAnswerPlace(hasAnswerOrLine: Bool, sheetIsUp: Bool) -> Bool {
+        hasAnswerOrLine || !sheetIsUp
+    }
+
+    /// Toby (T71, 2026-12-05; the app's log in 48345244391): a typed question stayed in the field, and neither Skicka
+    /// nor a submit came. The field has several rows, and there the keyboard's send key gives a new line. So a new
+    /// line typed at the end is the send key: the question before it is returned, to be sent (empty: nothing was
+    /// written). Nil for everything else, also a pasted text with lines in it.
+    nonisolated static func typedSend(old: String, new: String) -> String? {
+        guard new.count == old.count + 1, new.hasSuffix("\n"), new.dropLast() == old[...] else { return nil }
+        return old.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 
     private struct Message: Identifiable, Equatable {
         let id = UUID()
@@ -124,6 +141,8 @@ struct HelpChatView: View {
             .padding(.leading, 48)
             .accessibilityLabel("Du: \(message.question)")
 
+        if Self.showsAnswerPlace(hasAnswerOrLine: message.answer != nil || message.problem != nil,
+                                 sheetIsUp: aiDesk?.flow.isAsking == true) {
         VStack(alignment: .leading, spacing: 8) {
             if let answer = message.answer {
                 Text(verbatim: answer.text).accessibilityLabel("EarMind: \(answer.text)") // A95: who says it
@@ -149,6 +168,7 @@ struct HelpChatView: View {
         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18))
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.trailing, 48)
+        }
     }
 
     // MARK: The field
@@ -161,14 +181,27 @@ struct HelpChatView: View {
                 .padding(.vertical, 9)
                 .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 20))
                 .submitLabel(.send)
-                .onSubmit { ask(draft) }
+                .onSubmit {
+                    Log.repetition.info("Help: return pressed in the field (\(draft.count, privacy: .public) characters)")
+                    ask(draft)
+                }
+                .onChange(of: draft) { old, new in
+                    // The keyboard's send key, where it comes as a new line and not as a submit (`typedSend`).
+                    guard let question = Self.typedSend(old: old, new: new) else { return }
+                    Log.repetition.info("Help: the keyboard's send key came as a new line (\(question.count, privacy: .public) characters)")
+                    draft = old // never an empty line left in the field
+                    if !question.isEmpty { ask(question) }
+                }
+                .accessibilityIdentifier("help.field")
             Button {
+                Log.repetition.info("Help: Skicka pressed (\(draft.count, privacy: .public) characters)")
                 ask(draft)
             } label: {
                 Image(systemName: "arrow.up.circle.fill").font(.title)
             }
             .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isAsking)
             .accessibilityLabel("Skicka")
+            .accessibilityIdentifier("help.send") // the keyboard's send key has the same word; this is the app's button
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
@@ -183,6 +216,9 @@ struct HelpChatView: View {
 
     private func ask(_ question: String) {
         let text = question.trimmingCharacters(in: .whitespacesAndNewlines)
+        // Toby (T71, 2026-12-05): a typed question stayed in the field after Skicka and nothing told why. What a
+        // question did is in the log, one line (as Spela's, T36): its length only, never its words.
+        Log.repetition.info("Help: a question (\(text.count, privacy: .public) characters, already asking \(isAsking, privacy: .public), a helper \(model.help != nil, privacy: .public))")
         guard !text.isEmpty, !isAsking, let help = model.help else { return }
         draft = ""
         // The server answers each question on its own; the earlier turns are kept for the screen.

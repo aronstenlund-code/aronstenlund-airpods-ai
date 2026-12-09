@@ -86,6 +86,18 @@ import Testing
         #expect(SayStart.showsChoiceLine(largeText: true, hasDraft: true) && SayStart.showsChoiceLine(largeText: false, hasDraft: true))
     }
 
+    /// Kelly (2026-12-09): while the sound is made Spela was grey with only a spinner. It says "Gör ljudet …" then;
+    /// not while the sheet about third-party AI is up (nothing is made before the answer), and never when it is
+    /// "Försök igen".
+    @Test func spelaSaysThatTheSoundIsBeingMade() {
+        #expect(SayStartText.playTitle(starting: true, sheetIsUp: false, canRetry: false, when: .now, howLong: .once) == "Gör ljudet …")
+        #expect(SayStartText.playTitle(starting: true, sheetIsUp: true, canRetry: false, when: .now, howLong: .once) == "Spela nu")
+        #expect(SayStartText.playTitle(starting: false, sheetIsUp: false, canRetry: false, when: .now, howLong: .quarter) == "Spela i en kvart")
+        #expect(SayStartText.playTitle(starting: false, sheetIsUp: false, canRetry: true, when: .now, howLong: .once) == "Försök igen")
+        func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
+        #expect(en("Gör ljudet …") == "Creating audio …")
+    }
+
     /// Kelly (2026-12-01 21:40): with a clock time and a length chosen the button broke on two rows. The button
     /// then says the time only, and the length stands in the line above it, before the battery's words.
     @Test func withAChosenTimeTheButtonSaysTheTimeAndTheLineTheLength() {

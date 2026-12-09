@@ -254,6 +254,12 @@ enum SayStartText {
         }
     }
     static var clipActions: String { String(localized: "Mer om klippet") }
+    /// D313 (the VoiceOver pass): a clip's button says which clip it is for ("Mer om klippet, Fotosyntesen"): every
+    /// row of the band has the same buttons, and they all said the same.
+    static func spoken(_ action: String, clip name: String) -> String {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return name.isEmpty ? action : "\(action), \(name)"
+    }
     static var addMore: String { String(localized: "Lägg till fler") }
     static var addToBand: String { String(localized: "Lägg till") }
     static var moveUp: String { String(localized: "Flytta upp") }
@@ -386,6 +392,14 @@ enum SayStartText {
         case .minutes(let minutes): String(localized: "I \(length(minutes)).")
         case .untilStopped: String(localized: "Tills du stoppar.")
         }
+    }
+
+    /// What Spela says. Kelly (2026-12-09): while the sound is made the button was grey with only a spinner; it says
+    /// "Gör ljudet …" then. Not while the sheet about third-party AI is up: nothing is made before the answer.
+    static func playTitle(starting: Bool, sheetIsUp: Bool, canRetry: Bool, when: SayWhen, howLong: SayHowLong) -> String {
+        if canRetry { return String(localized: "Försök igen") }
+        if starting, !sheetIsUp { return String(localized: "Gör ljudet …") }
+        return button(when, howLong)
     }
 
     /// D287: the card while it repeats with no end.

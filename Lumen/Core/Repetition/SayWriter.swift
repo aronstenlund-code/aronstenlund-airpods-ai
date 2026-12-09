@@ -58,7 +58,10 @@ final class SayWriter {
     @ObservationIgnored private let phone: any OnDeviceModel
     /// D286 (K129): the server's crisis layer as the app carries it. Nil: nothing can be checked, so the phone's own
     /// model neither writes nor summarizes.
-    @ObservationIgnored private let crisis: CrisisCheck?
+    /// The release review (2026-12-09): read at the first use, not when the app starts. The file's words are a
+    /// dozen patterns to compile, and the writer is made on the way to the first screen.
+    @ObservationIgnored private lazy var crisis: CrisisCheck? = loadCrisis()
+    @ObservationIgnored private let loadCrisis: () -> CrisisCheck?
     @ObservationIgnored private let language: @MainActor () -> String
 
     /// D286: the line after a Skriv åt mig or a Sammanfatta that the phone's own model made ("Skrivet med telefonens
@@ -66,11 +69,12 @@ final class SayWriter {
     /// the support answer.
     private(set) var note: String?
 
-    init(server: any TextWriting, phone: any OnDeviceModel, crisis: CrisisCheck? = CrisisCheck.bundled,
+    init(server: any TextWriting, phone: any OnDeviceModel,
+         crisis: @autoclosure @escaping () -> CrisisCheck? = CrisisCheck.bundled,
          language: @escaping @MainActor () -> String = { AppLanguage.current.code }) {
         self.server = server
         self.phone = phone
-        self.crisis = crisis
+        self.loadCrisis = crisis
         self.language = language
     }
 
@@ -130,7 +134,7 @@ final class SayWriter {
     /// no script. Without the file, or without a model for the language, the line is today's.
     private func writeOnPhone(about topic: String, otherwise line: String = SayStartText.writeFailed) async -> Written {
         let code = language()
-        guard let crisis else { return .failed(line) }
+        guard let crisis = self.crisis else { return .failed(line) }
         switch await safety(of: topic, with: crisis, language: code) {
         case .support(let answer):
             Log.repetition.info("Write: the support answer, from the phone's own check (no text is written)")
@@ -192,7 +196,7 @@ final class SayWriter {
             let failed = SayCompressor.Outcome.failed(why == .offline ? NetworkStatus.noNetworkLine
                 : why == .notAllowed ? AIConsentText.needsYes : SayStartText.summarizeFailed) // A183: no yes, no model
             let code = language()
-            guard let crisis else { return failed }
+            guard let crisis = self.crisis else { return failed }
             switch await safety(of: original, with: crisis, language: code) {
             case .support(let answer):
                 Log.repetition.info("Summarize: the support answer, from the phone's own check (no summary is made)")
