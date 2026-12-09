@@ -35,7 +35,7 @@ struct PracticeReminderQuestion: View {
                     .minimumScaleFactor(0.8)
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
-                Text("EarMind kan påminna dig klockan \(ReminderText.clock(LumenNotifications.practiceMinutes)) de dagar du inte har pluggat. Högst en gång om dagen.")
+                Text(String(localized: "EarMind kan påminna dig klockan \(ReminderText.clock(LumenNotifications.practiceMinutes)) de dagar du inte har övat. Högst en gång om dagen."))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
@@ -135,7 +135,7 @@ struct PracticeReminderSection<Other: View>: View {
                 if let mergedFooter {
                     Text(verbatim: mergedFooter)
                 } else if !(isOn && isDenied) {
-                    Text("Högst en gång om dagen, och bara de dagar du inte har pluggat.")
+                    Text(String(localized: "Högst en gång om dagen, och bara de dagar du inte har övat."))
                 }
             }
         }

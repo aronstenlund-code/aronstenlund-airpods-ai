@@ -5786,16 +5786,6 @@
 {
 "comment": "",
 "file": "NewDrillView",
-"key": "Provets namn"
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "Provets namn"
-},
-{
-"comment": "",
-"file": "NewDrillView",
 "key": "Gör"
 },
 {
@@ -7971,11 +7961,6 @@
 {
 "comment": "",
 "file": "ReminderViews",
-"key": "EarMind kan påminna dig klockan %@ de dagar du inte har pluggat. Högst en gång om dagen."
-},
-{
-"comment": "",
-"file": "ReminderViews",
 "key": "Du kan ändra tiden eller stänga av det i Inställningar."
 },
 {
@@ -8012,11 +7997,6 @@
 "comment": "",
 "file": "ReminderViews",
 "key": "Notiser är avstängda för EarMind."
-},
-{
-"comment": "",
-"file": "ReminderViews",
-"key": "Högst en gång om dagen, och bara de dagar du inte har pluggat."
 },
 {
 "comment": "",

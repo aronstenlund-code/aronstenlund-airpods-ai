@@ -7502,19 +7502,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "EarMind kan påminna dig klockan %@ de dagar du inte har pluggat. Högst en gång om dagen.": {
+    "EarMind kan påminna dig klockan %@ de dagar du inte har övat. Högst en gång om dagen.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "EarMind can remind you at %@ on days you haven't studied. At most once a day."
+            "value": "EarMind can remind you at %@ on days you haven't practiced. At most once a day."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "EarMind kan påminna dig klockan %@ de dagar du inte har pluggat. Högst en gång om dagen."
+            "value": "EarMind kan påminna dig klockan %@ de dagar du inte har övat. Högst en gång om dagen."
           }
         }
       },
@@ -11986,19 +11986,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Högst en gång om dagen, och bara de dagar du inte har pluggat.": {
+    "Högst en gång om dagen, och bara de dagar du inte har övat.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "At most once a day, and only on days you haven't studied."
+            "value": "At most once a day, and only on days you haven't practiced."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Högst en gång om dagen, och bara de dagar du inte har pluggat."
+            "value": "Högst en gång om dagen, och bara de dagar du inte har övat."
           }
         }
       },
@@ -20124,24 +20124,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Provet, datumet och årskursen ändrar du på provkortet på Start. "
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Provets namn": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Quiz name (optional)"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Provets namn"
           }
         }
       },
@@ -29622,7 +29604,7 @@
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "What should it be about?"
+            "value": "What's it about?"
           }
         },
         "sv": {

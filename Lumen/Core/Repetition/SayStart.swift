@@ -394,6 +394,14 @@ enum SayStartText {
         }
     }
 
+    /// What Spela says. Kelly (2026-12-09): while the sound is made the button was grey with only a spinner; it says
+    /// "Gör ljudet …" then. Not while the sheet about third-party AI is up: nothing is made before the answer.
+    static func playTitle(starting: Bool, sheetIsUp: Bool, canRetry: Bool, when: SayWhen, howLong: SayHowLong) -> String {
+        if canRetry { return String(localized: "Försök igen") }
+        if starting, !sheetIsUp { return String(localized: "Gör ljudet …") }
+        return button(when, howLong)
+    }
+
     /// D287: the card while it repeats with no end.
     static var untilStopped: String { String(localized: "Upprepas tills du stoppar") }
 

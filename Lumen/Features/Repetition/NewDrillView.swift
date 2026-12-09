@@ -257,8 +257,9 @@ struct NewDrillView: View {
 
             if !isFirstStart {
                 Section {
-                    TextField("Provets namn", text: $title)
-                        .accessibilityLabel("Provets namn") // A95: a name of its own, not only the placeholder
+                    // Kelly (2026-12-09): the name is optional here too, and the English already said so.
+                    TextField("Provets namn (valfritt)", text: $title)
+                        .accessibilityLabel("Provets namn, valfritt") // A95: a name of its own, not only the placeholder
                 }
             }
 
