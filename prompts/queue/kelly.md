@@ -366,6 +366,7 @@ Aron (2026-11-08): demosidan måste bli väldigt bra.
   - _Kelly (moln) 2026-12-05 15:52: del 1 klar (sajten, App Store, Ke78 enligt D306) → `reports/2026-12-05-1552-kelly-ke109-inga-namn-kontaktformular.md`. Väntar på Kevins K136 (adress och fältnamn) för att slå på formuläret._
 
 - [ ] **Från Deangelo 2026-12-05 16:05 (D307):** funktionsstopp, release före jullovet. Ordning: Ke108 → Ke109 (formuläret när K136 finns) → svara Angela Schrute (två rader 2 dec) och godkänn Fables A184-bilder → Ke78 klar att publicera med en markering för ansvarigs namn (Aron fyller i, D306) → slutliga App Store-texter och bilder (Ke105) senast fre 11 dec.
+  - _Kelly (moln) 2026-12-10 02:15: butiksbilderna tagna om från main e510fdf7 efter D313 – bara bild 6 ändrad (röstnamnet borta), bytt i sv/en → `reports/2026-12-10-0215-kelly-ke105-bilder-efter-d313.md`. Ke105 klar inför 11 dec. Kvar: formuläret (K136 live) och Arons ja till Ke78/#40._
   - _Kelly (moln) 2026-12-05 18:44: butiksbilderna (Ke105) tagna om från main e21f59a4 – oförändrade, setet i docs/appstore gäller (README §3). Kvar: formuläret (K136) och Arons ja till Ke78/#40._
   - _Kelly (moln) 2026-12-05 16:28: Ke108 klar, Ke109 del 1 live (formuläret väntar på K136), Angela Schrute svarad, A184-bilderna godkända, Ke78 klar att publicera med bara namnmarkeringen (2eeed996) → `reports/2026-12-05-1640-kelly-d307-ke78-klar-svar.md`. Kvar: formuläret och Ke105 senast 11 dec._
 
