@@ -1,0 +1,51 @@
+Attributes: Application, 0x115514280, pid: 25371, label: 'EarMind'
+Element subtree:
+ →Application, 0x115514280, pid: 25371, label: 'EarMind'
+    Window (Main), 0x1155143c0, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x115514500, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x115514640, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x115514780, {{-375.0, -667.0}, {1125.0, 2001.0}}
+          Other, 0x1155148c0, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x115514a00, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x115514b40, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x115514c80, {{-375.0, -667.0}, {1125.0, 2001.0}}
+        Other, 0x115514dc0, {{0.0, 30.0}, {375.0, 637.0}}
+          Other, 0x115514f00, {{0.0, 30.0}, {375.0, 637.0}}
+            Other, 0x115515040, {{0.0, 30.0}, {375.0, 637.0}}
+              Other, 0x115515180, {{0.0, 30.0}, {375.0, 637.0}}
+                Other, 0x1155152c0, {{0.0, 30.0}, {375.0, 637.0}}
+                  Other, 0x115515400, {{0.0, 30.0}, {375.0, 637.0}}, identifier: 'noteCheck.sheet'
+                    NavigationBar, 0x115515540, {{0.0, 46.0}, {375.0, 54.0}}, identifier: 'Kolla texten'
+                      Other, 0x115515680, {{20.0, 50.0}, {83.5, 36.0}}, label: 'Avbryt'
+                        Other, 0x1155157c0, {{20.0, 50.0}, {83.5, 36.0}}
+                          Button, 0x115515900, {{20.0, 50.0}, {83.5, 36.0}}, label: 'Avbryt'
+                      StaticText, 0x115515a40, {{131.5, 55.0}, {112.0, 26.0}}, label: 'Kolla texten'
+                      Other, 0x115515b80, {{293.0, 50.0}, {62.0, 36.0}}, identifier: 'noteCheck.done', label: 'Klar'
+                        Other, 0x115515cc0, {{293.0, 50.0}, {62.0, 36.0}}
+                          Button, 0x115515e00, {{293.0, 50.0}, {62.0, 36.0}}, identifier: 'noteCheck.done', label: 'Klar', Disabled
+                    Other, 0x115515f40, {{0.0, 30.0}, {375.0, 637.0}}
+                      Other, 0x115516080, {{0.0, 30.0}, {375.0, 637.0}}
+                        Other, 0x1155161c0, {{0.0, 30.0}, {375.0, 637.0}}
+                          Other, 0x115516300, {{0.0, 30.0}, {375.0, 637.0}}
+                            ScrollView, 0x115516440, {{0.0, 30.0}, {375.0, 637.0}}
+                              Other, 0x115516580, {{0.0, 30.0}, {375.0, 637.0}}
+                                Other, 0x1155166c0, {{0.0, 30.0}, {375.0, 124.8}}
+                              Other, 0x115516800, {{0.0, 30.0}, {375.0, 637.0}}
+                              Other, 0x115516940, {{0.0, 100.0}, {375.0, 450.5}}
+                                StaticText, 0x115516a80, {{48.2, 116.0}, {278.5, 331.0}}, label: 'Ingen text hittades. Fota rakt ovanifrån i bra ljus.'
+                                Button, 0x115516bc0, {{39.5, 466.0}, {296.0, 68.5}}, identifier: 'noteCheck.again', label: 'Fota igen'
+                                  Image, 0x115516d00, {{64.5, 481.0}, {47.0, 36.5}}, identifier: 'camera', label: 'Kamera'
+                                  StaticText, 0x115516e40, {{39.5, 466.0}, {296.0, 68.5}}, label: 'Fota igen'
+                              Other, 0x115516f80, {{342.0, 100.0}, {30.0, 567.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                                Other, 0x1155170c0, {{369.0, 219.5}, {3.0, 424.5}}
+                              Other, 0x115517200, {{342.0, 100.0}, {30.0, 567.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                                Other, 0x115517340, {{369.0, 219.5}, {3.0, 424.5}}
+                    Other, 0x115517480, {{0.0, 30.0}, {375.0, 637.0}}
+                      Other, 0x1155175c0, {{0.0, 30.0}, {375.0, 637.0}}
+Path to element:
+ →Application, 0x115514280, pid: 25371, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x115514140, pid: 25371, label: 'EarMind'
+  }

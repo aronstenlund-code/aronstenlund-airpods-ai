@@ -1,0 +1,78 @@
+Attributes: Application, 0x1085a5f40, pid: 24715, label: 'EarMind'
+Element subtree:
+ →Application, 0x1085a5f40, pid: 24715, label: 'EarMind'
+    Window (Main), 0x1085a7200, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1085a5180, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1085a52c0, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x1085a5400, {{-375.0, -667.0}, {1125.0, 2001.0}}
+          Other, 0x1085a5540, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x1085a5680, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x1085a57c0, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x1085a5900, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Prov'
+                  StaticText, 0x1085a5a40, {{187.0, 41.5}, {1.0, 1.0}}, label: 'Prov'
+                    Other, 0x1085a5b80, {{187.0, 41.5}, {1.0, 1.0}}
+                      Other, 0x1085a6d00, {{187.0, 41.5}, {1.0, 1.0}}
+                  Button, 0x1085a70c0, {{245.0, 24.0}, {47.5, 36.0}}, label: 'Inställningar'
+                  Button, 0x1085a6f80, {{308.5, 24.0}, {46.5, 36.0}}, label: 'Mer'
+                Other, 0x1085a6080, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1085a61c0, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x1085a6300, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x1085a6440, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x1085a6580, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x1085a66c0, {{-16.0, -1256.0}, {407.0, 1949.5}}
+                          Other, 0x1085a6800, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x1085a6940, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x1085a6a80, {{16.0, 78.0}, {343.0, 609.5}}
+                            Other, 0x1085a6bc0, {{16.0, 78.0}, {343.0, 609.5}}
+                              Other, 0x1085a5e00, {{16.0, 78.0}, {343.0, 609.5}}
+                                Other, 0x1085a7340, {{16.0, 78.0}, {343.0, 609.5}}
+                            Other, 0x1085a7480, {{16.0, 78.0}, {343.0, 609.5}}
+                              Other, 0x1085a75c0, {{16.0, 78.0}, {343.0, 609.5}}
+                                Other, 0x1085a7700, {{16.0, 78.0}, {343.0, 609.5}}
+                                  StaticText, 0x1085a7840, {{20.0, 78.0}, {315.5, 105.0}}, identifier: 'say.question', label: 'Vad vill du höra i örat?'
+                                  Button, 0x1085a7980, {{16.0, 195.0}, {343.0, 219.5}}, identifier: 'say.choice.write', label: 'Skriv eller klistra in, Skriv själv, eller låt oss skriva åt dig.'
+                                    Image, 0x1085a7ac0, {{31.5, 275.5}, {59.0, 59.0}}, identifier: 'square.and.pencil', label: 'Skapa'
+                                    Other, 0x1085a7c00, {{16.0, 195.0}, {343.0, 219.5}}, label: 'Skriv eller klistra in, Skriv själv, eller låt oss skriva åt dig.'
+                                      StaticText, 0x1085a7d40, {{94.0, 211.0}, {197.0, 187.5}}, label: 'Skriv eller klistra in'
+                                  Button, 0x1085a7e80, {{16.0, 424.5}, {343.0, 95.5}}, identifier: 'say.choice.record', label: 'Spela in, Din egen röst, gratis.'
+                                    Image, 0x1085e0000, {{32.0, 442.0}, {48.0, 60.5}}, identifier: 'mic', label: 'Mikrofon'
+                                    Other, 0x1085e0140, {{16.0, 424.5}, {343.0, 95.5}}, label: 'Spela in, Din egen röst, gratis.'
+                                      StaticText, 0x1085e0280, {{94.0, 440.5}, {187.0, 63.5}}, label: 'Spela in'
+                                  Button, 0x1085e03c0, {{16.0, 530.0}, {343.0, 157.5}}, identifier: 'say.choice.video', label: 'Bifoga en video, Vi tar ut ljudet och spelar det i dina AirPods.'
+                                    Image, 0x1085e0500, {{24.0, 585.0}, {68.0, 48.0}}, identifier: 'video', label: 'Video'
+                                    Other, 0x1085e0640, {{16.0, 530.0}, {343.0, 157.5}}, label: 'Bifoga en video, Vi tar ut ljudet och spelar det i dina AirPods.'
+                                      StaticText, 0x1085e0780, {{94.0, 546.0}, {199.5, 125.5}}, label: 'Bifoga en video'
+                          Other, 0x1085e08c0, {{342.0, 74.0}, {30.0, 533.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x1085e0a00, {{369.0, 597.0}, {3.0, 7.0}}
+                          Other, 0x1085e0b40, {{342.0, 74.0}, {30.0, 533.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x1085e0c80, {{369.0, 597.0}, {3.0, 7.0}}
+                        Button, 0x1085e0dc0, {{20.0, 624.0}, {157.0, 34.0}}, label: 'Nytt prov'
+                          Image, 0x1085e0f00, {{22.5, 626.5}, {29.0, 29.0}}, identifier: 'plus.circle.fill', label: 'Lägg Till'
+                          StaticText, 0x1085e1040, {{20.0, 624.0}, {157.0, 34.0}}, label: 'Nytt prov'
+                Other, 0x1085e1180, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1085e12c0, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1085e1400, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1085e1540, {{-375.0, -667.0}, {1125.0, 2001.0}}
+        Other, 0x1085e1680, {{0.0, 30.0}, {375.0, 637.0}}
+          Button, 0x1085e17c0, {{149.5, 25.0}, {76.0, 25.0}}, label: 'Handtag för blad', value: Utvidgad
+          Other, 0x1085e1900, {{0.0, 30.0}, {375.0, 637.0}}
+            Other, 0x1085e1a40, {{0.0, 30.0}, {375.0, 637.0}}
+              Other, 0x1085e1b80, {{0.0, 30.0}, {375.0, 637.0}}
+                Other, 0x1085e1cc0, {{0.0, 30.0}, {375.0, 637.0}}
+                  ScrollView, 0x1085e1e00, {{0.0, 30.0}, {375.0, 637.0}}, identifier: 'ownDecks.offer'
+                    Other, 0x1085e1f40, {{0.0, 30.0}, {375.0, 785.5}}
+                      StaticText, 0x1085e2080, {{76.5, 134.0}, {222.0, 133.0}}, label: 'Slut på krediter?'
+                      StaticText, 0x1085e21c0, {{24.0, 281.0}, {327.0, 249.5}}, label: 'Spela in dina egna frågor och svar – helt gratis.'
+                      Button, 0x1085e2300, {{24.0, 562.5}, {327.0, 155.5}}, identifier: 'ownDecks.offer.open', label: 'Spela in själv'
+                      Button, 0x1085e2440, {{24.0, 732.0}, {327.0, 63.5}}, identifier: 'ownDecks.offer.notNow', label: 'Inte nu'
+                    Other, 0x1085e2580, {{342.0, 68.0}, {30.0, 599.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                      Other, 0x1085e26c0, {{369.0, 637.0}, {3.0, 7.0}}
+                    Other, 0x1085e2800, {{342.0, 68.0}, {30.0, 599.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                      Other, 0x1085e2940, {{369.0, 637.0}, {3.0, 7.0}}
+Path to element:
+ →Application, 0x1085a5f40, pid: 24715, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x1085e2a80, pid: 24715, label: 'EarMind'
+  }

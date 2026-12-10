@@ -1,0 +1,35 @@
+repReminderAsk: 8 issues (contrast 2, dynamicType 3, textClipped 3), audit 3 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Inte nu' identifier='' frame={{20, 554.5}, {335, 44}}
+
+ISSUE 2 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Du kan ändra tiden eller stänga av det i Inställningar.' identifier='' frame={{20, 602.5}, {335, 56.5}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Påminn mig' identifier='' frame={{20, 487}, {335, 63.5}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Du kan ändra tiden eller stänga av det i Inställningar.' identifier='' frame={{20, 602.5}, {335, 56.5}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Inte nu' identifier='' frame={{20, 554.5}, {335, 44}}
+
+ISSUE 6 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 9 label='Inte nu' identifier='' frame={{20, 554.5}, {335, 44}}
+
+ISSUE 7 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 9 label='Påminn mig' identifier='' frame={{20, 487}, {335, 63.5}}
+
+ISSUE 8 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Du kan ändra tiden eller stänga av det i Inställningar.' identifier='' frame={{20, 602.5}, {335, 56.5}}
