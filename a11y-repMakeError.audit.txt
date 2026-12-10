@@ -1,0 +1,15 @@
+repMakeError: 3 issues (dynamicType 2, textClipped 1), audit 6 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999996, 24}, {83.5, 36}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Skapa frågor' identifier='' frame={{20, 595.5}, {335, 63.5}}
+
+ISSUE 3 [textClipped] Text clipped
+  Text of this UITextField may be clipped at larger Dynamic Type sizes.
+  element: 49 label='Provets namn, valfritt' identifier='' frame={{32, 532}, {311, 64}}

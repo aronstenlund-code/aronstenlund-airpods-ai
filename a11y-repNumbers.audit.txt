@@ -1,0 +1,35 @@
+repNumbers: 8 issues (contrast 4, dynamicType 3, textClipped 1), audit 8 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Gör ljudet …' identifier='' frame={{20, 507.5}, {335, 87}}
+
+ISSUE 2 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Frågor' identifier='' frame={{16, 508.5}, {343, 83.5}}
+
+ISSUE 3 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: (none)
+
+ISSUE 4 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: (none)
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Ljudet görs. Du kan starta när första frågan är klar.' identifier='' frame={{40, 602.5}, {295, 56.5}}
+
+ISSUE 6 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Gör ljudet …' identifier='' frame={{20, 507.5}, {335, 87}}
+
+ISSUE 7 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Matteprovet' identifier='' frame={{16, 109}, {343, 142}}
+
+ISSUE 8 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Matteprovet' identifier='' frame={{16, 109}, {343, 142}}

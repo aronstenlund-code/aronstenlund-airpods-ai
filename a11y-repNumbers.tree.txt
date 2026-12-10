@@ -1,0 +1,77 @@
+Attributes: Application, 0x115ad1400, pid: 35725, label: 'EarMind'
+Element subtree:
+ →Application, 0x115ad1400, pid: 35725, label: 'EarMind'
+    Window (Main), 0x115ad2f80, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x115ad0dc0, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x115ad2080, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x115ad21c0, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x115ad12c0, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x115ad2580, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x115ad0500, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Matteprovet'
+                  StaticText, 0x115ad0640, {{16.0, 29.0}, {117.5, 26.0}}, label: 'Matteprovet'
+                  Button, 0x115ad0780, {{247.5, 24.0}, {45.0, 36.0}}, label: 'Dela', Disabled
+                  Button, 0x115ad08c0, {{308.5, 24.0}, {46.5, 36.0}}, label: 'Mer'
+                Other, 0x115ad0a00, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x115ad0b40, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x115ad0c80, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x115ad1f40, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x115ad2a80, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x115ad2e40, {{-16.0, -1260.0}, {407.0, 1768.5}}
+                          Other, 0x115ad2d00, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x115ad1540, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x115ad1680, {{16.0, 109.0}, {343.0, 142.0}}
+                            Other, 0x115ad17c0, {{16.0, 109.0}, {343.0, 142.0}}
+                              Other, 0x115ad1900, {{16.0, 109.0}, {343.0, 142.0}}
+                                Other, 0x115ad1a40, {{16.0, 109.0}, {343.0, 142.0}}
+                            Other, 0x115ad1b80, {{16.0, 109.0}, {343.0, 142.0}}
+                              Other, 0x115ad1cc0, {{16.0, 109.0}, {343.0, 142.0}}
+                                Other, 0x115ad1e00, {{16.0, 109.0}, {343.0, 142.0}}
+                                  StaticText, 0x115ad0f00, {{16.0, 109.0}, {343.0, 142.0}}, label: 'Matteprovet'
+                          Cell, 0x115ad1180, {{16.0, 251.0}, {343.0, 240.0}}
+                            Other, 0x115ad2440, {{16.0, 251.0}, {343.0, 240.0}}
+                              Other, 0x115ad26c0, {{16.0, 251.0}, {343.0, 240.0}}
+                                Other, 0x115ad2800, {{16.0, 251.0}, {343.0, 240.0}}
+                            Other, 0x115ad2940, {{16.0, 251.0}, {343.0, 240.0}}
+                              Other, 0x115ad2300, {{16.0, 251.0}, {343.0, 240.0}}
+                                Other, 0x115ad30c0, {{16.0, 251.0}, {343.0, 240.0}}
+                                  ProgressIndicator, 0x115ad3200, {{16.0, 251.0}, {343.0, 240.0}}, label: '3 frågor · åk 9, Ljud: 0 av 9 klara · Görs i spelordning', value: 0 %
+                                    StaticText, 0x115ad3340, {{20.0, 255.0}, {257.5, 53.0}}, label: '3 frågor · åk 9'
+                                    StaticText, 0x115ad3480, {{20.0, 314.0}, {325.5, 157.0}}, label: 'Ljud: 0 av 9 klara · Görs i spelordning'
+                                    ProgressIndicator, 0x115ad35c0, {{20.0, 483.0}, {335.0, 4.0}}, value: 0 %
+                                      ProgressIndicator, 0x115ad3700, {{20.0, 473.0}, {335.0, 24.0}}, value: 0 %
+                          Other, 0x115ad3840, {{-16.0, 508.5}, {407.0, 680.0}}
+                          Cell, 0x115ad3980, {{16.0, 508.5}, {343.0, 83.5}}
+                            Other, 0x115ad3ac0, {{16.0, 508.5}, {343.0, 83.5}}
+                            Other, 0x115ad3c00, {{16.0, 508.5}, {343.0, 83.5}}
+                              Other, 0x115ad3d40, {{16.0, 508.5}, {343.0, 83.5}}
+                                Other, 0x115ad3e80, {{16.0, 508.5}, {343.0, 83.5}}
+                                  StaticText, 0x115af4000, {{16.0, 508.5}, {343.0, 83.5}}, label: 'Frågor'
+                          Cell, 0x115af4140, {{16.0, 592.0}, {343.0, 402.0}}
+                            Other, 0x115af4280, {{16.0, 592.0}, {343.0, 402.0}}
+                              Other, 0x115af43c0, {{16.0, 592.0}, {343.0, 402.0}}
+                            Other, 0x115af4500, {{16.0, 592.0}, {343.0, 402.0}}
+                              Other, 0x115af4640, {{16.0, 592.0}, {343.0, 402.0}}
+                                Other, 0x115af4780, {{16.0, 592.0}, {343.0, 402.0}}
+                                  Button, 0x115af48c0, {{16.0, 592.0}, {343.0, 402.0}}, label: 'Fråga 1, Vad säger Pythagoras sats?, a² + b² = c²'
+                                    StaticText, 0x115af4a00, {{32.0, 607.0}, {32.5, 63.5}}, label: 'Fråga 1'
+                                    StaticText, 0x115af4b40, {{76.5, 607.0}, {160.5, 311.5}}, label: 'Vad säger Pythagoras sats?'
+                                    StaticText, 0x115af4c80, {{76.5, 920.5}, {200.5, 58.5}}, label: 'a² + b² = c²'
+                                    Image, 0x115af4dc0, {{318.0, 622.5}, {22.5, 39.0}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x115af4f00, {{342.0, 74.0}, {30.0, 413.5}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                            Other, 0x115af5040, {{369.0, 477.5}, {3.0, 7.0}}
+                          Other, 0x115af5180, {{342.0, 74.0}, {30.0, 413.5}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                            Other, 0x115af52c0, {{369.0, 477.5}, {3.0, 7.0}}
+                        Button, 0x115af5400, {{20.0, 507.5}, {335.0, 87.0}}, label: 'Gör ljudet …', Disabled
+                          ActivityIndicator, 0x115af5540, {{81.0, 522.5}, {57.0, 57.0}}, value: 1, Disabled
+                            ActivityIndicator, 0x115af5680, {{81.0, 522.5}, {57.0, 57.0}}, value: 1
+                          StaticText, 0x115af57c0, {{20.0, 507.5}, {335.0, 87.0}}, label: 'Gör ljudet …', Disabled
+                        StaticText, 0x115af5900, {{40.0, 602.5}, {295.0, 56.5}}, label: 'Ljudet görs. Du kan starta när första frågan är klar.'
+                Other, 0x115af5a40, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x115af5b80, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x115ad1400, pid: 35725, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x115af5cc0, pid: 35725, label: 'EarMind'
+  }

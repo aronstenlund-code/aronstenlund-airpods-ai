@@ -1,0 +1,51 @@
+Attributes: Application, 0x1156f4b40, pid: 34085, label: 'EarMind'
+Element subtree:
+ →Application, 0x1156f4b40, pid: 34085, label: 'EarMind'
+    Window (Main), 0x1156f4c80, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1156f4dc0, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1156f4f00, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x1156f5040, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x1156f5180, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x1156f52c0, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x1156f5400, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Styr med dina AirPods'
+                  Other, 0x1156f5540, {{20.0, 24.0}, {83.5, 36.0}}, label: 'Avbryt'
+                    Other, 0x1156f5680, {{20.0, 24.0}, {83.5, 36.0}}
+                      Button, 0x1156f57c0, {{20.0, 24.0}, {83.5, 36.0}}, label: 'Avbryt'
+                  StaticText, 0x1156f5900, {{119.5, 29.0}, {212.5, 26.0}}, label: 'Styr med dina AirPods'
+                Other, 0x1156f5a40, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1156f5b80, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x1156f5cc0, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x1156f5e00, {{0.0, 0.0}, {375.0, 667.0}}
+                        ScrollView, 0x1156f5f40, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x1156f6080, {{0.0, 0.0}, {375.0, 667.0}}
+                            Other, 0x1156f61c0, {{0.0, 0.0}, {375.0, 128.8}}
+                          Other, 0x1156f6300, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x1156f6440, {{0.0, 74.0}, {375.0, 1572.0}}
+                            StaticText, 0x1156f6580, {{68.8, 82.0}, {237.5, 137.5}}, label: 'Tryck en gång nu'
+                            StaticText, 0x1156f66c0, {{32.8, 227.5}, {309.5, 187.5}}, label: 'på skaftet, som när du pausar musik.'
+                            StaticText, 0x1156f6800, {{36.0, 439.0}, {299.5, 116.5}}, label: 'Medan frågan spelas:'
+                            StaticText, 0x1156f6940, {{22.0, 573.5}, {290.5, 249.5}}, label: 'Tryck 1 gång för frågans A-svar.', value: Väntar på ditt tryck
+                              ActivityIndicator, 0x1156f6a80, {{22.0, 670.0}, {56.5, 56.5}}, value: 1
+                                ActivityIndicator, 0x1156f6bc0, {{22.0, 670.0}, {56.5, 56.5}}, value: 1
+                              StaticText, 0x1156f6d00, {{76.0, 573.5}, {236.5, 249.5}}, label: 'Tryck 1 gång för frågans A-svar.'
+                            StaticText, 0x1156f6e40, {{22.5, 844.0}, {294.5, 373.5}}, label: 'Tryck 2 gånger för ett kort A-svar på en till två meningar.'
+                              Image, 0x1156f6f80, {{22.5, 1003.5}, {55.0, 55.0}}, identifier: 'circle', label: 'circle'
+                              StaticText, 0x1156f70c0, {{76.0, 844.0}, {241.0, 373.5}}, label: 'Tryck 2 gånger för ett kort A-svar på en till två meningar.'
+                            StaticText, 0x1156f7200, {{22.5, 1238.5}, {294.5, 373.5}}, label: 'Tryck 3 gånger för att pausa. Tryck igen för att fortsätta.'
+                              Image, 0x1156f7340, {{22.5, 1398.0}, {55.0, 55.0}}, identifier: 'circle', label: 'circle'
+                              StaticText, 0x1156f7480, {{76.0, 1238.5}, {241.0, 373.5}}, label: 'Tryck 3 gånger för att pausa. Tryck igen för att fortsätta.'
+                          Other, 0x1156f75c0, {{342.0, 74.0}, {30.0, 453.5}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x1156f7700, {{369.0, 77.0}, {3.0, 167.0}}
+                          Other, 0x1156f7840, {{342.0, 74.0}, {30.0, 453.5}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x1156f7980, {{369.0, 77.0}, {3.0, 167.0}}
+                        Button, 0x1156f7ac0, {{20.0, 547.5}, {335.0, 63.5}}, label: 'Starta prov', Disabled
+                        Button, 0x1156f7c00, {{118.0, 620.5}, {139.5, 33.5}}, label: 'Hoppa över'
+                Other, 0x1156f7d40, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1156f7e80, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x1156f4b40, pid: 34085, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x1156f4a00, pid: 34085, label: 'EarMind'
+  }

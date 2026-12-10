@@ -1,0 +1,72 @@
+Attributes: Application, 0x116297ac0, pid: 37348, label: 'EarMind'
+Element subtree:
+ →Application, 0x116297ac0, pid: 37348, label: 'EarMind'
+    Window (Main), 0x116297d40, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x116297e80, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x116298000, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x116298140, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x116298280, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x1162983c0, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x116298500, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Historiaprovet'
+                  StaticText, 0x116298640, {{16.0, 29.0}, {136.0, 26.0}}, label: 'Historiaprovet'
+                  Button, 0x116298780, {{247.5, 24.0}, {45.0, 36.0}}, label: 'Dela', Disabled
+                  Button, 0x1162988c0, {{308.5, 24.0}, {46.5, 36.0}}, label: 'Mer'
+                Other, 0x116298a00, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x116298b40, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x116298c80, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x116298dc0, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x116298f00, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x116299040, {{-16.0, -1260.0}, {407.0, 1589.5}}
+                          Other, 0x116299180, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x1162992c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x116299400, {{16.0, 109.0}, {343.0, 142.0}}
+                            Other, 0x116299540, {{16.0, 109.0}, {343.0, 142.0}}
+                              Other, 0x116299680, {{16.0, 109.0}, {343.0, 142.0}}
+                                Other, 0x1162997c0, {{16.0, 109.0}, {343.0, 142.0}}
+                            Other, 0x116299900, {{16.0, 109.0}, {343.0, 142.0}}
+                              Other, 0x116299a40, {{16.0, 109.0}, {343.0, 142.0}}
+                                Other, 0x116299b80, {{16.0, 109.0}, {343.0, 142.0}}
+                                  StaticText, 0x116299cc0, {{16.0, 109.0}, {343.0, 142.0}}, label: 'Historiaprovet'
+                          Cell, 0x116299e00, {{16.0, 251.0}, {343.0, 61.0}}
+                            Other, 0x116299f40, {{16.0, 251.0}, {343.0, 61.0}}
+                              Other, 0x11629a080, {{16.0, 251.0}, {343.0, 61.0}}
+                                Other, 0x11629a1c0, {{16.0, 251.0}, {343.0, 61.0}}
+                            Other, 0x11629a300, {{16.0, 251.0}, {343.0, 61.0}}
+                              Other, 0x11629a440, {{16.0, 251.0}, {343.0, 61.0}}
+                                Other, 0x11629a580, {{16.0, 251.0}, {343.0, 61.0}}
+                                  StaticText, 0x11629a6c0, {{16.0, 251.0}, {343.0, 61.0}}, label: '2 frågor · åk 9'
+                          Other, 0x11629a800, {{-16.0, 329.5}, {407.0, 1789.0}}
+                          Cell, 0x11629a940, {{16.0, 329.5}, {343.0, 83.5}}
+                            Other, 0x11629aa80, {{16.0, 329.5}, {343.0, 83.5}}
+                            Other, 0x11629abc0, {{16.0, 329.5}, {343.0, 83.5}}
+                              Other, 0x11629ad00, {{16.0, 329.5}, {343.0, 83.5}}
+                                Other, 0x11629ae40, {{16.0, 329.5}, {343.0, 83.5}}
+                                  StaticText, 0x11629af80, {{16.0, 329.5}, {343.0, 83.5}}, label: 'Frågor'
+                          Cell, 0x11629b0c0, {{16.0, 413.0}, {343.0, 1570.0}}
+                            Other, 0x11629b200, {{16.0, 413.0}, {343.0, 1570.0}}
+                              Other, 0x11629b340, {{16.0, 413.0}, {343.0, 1570.0}}
+                            Other, 0x11629b480, {{16.0, 413.0}, {343.0, 1570.0}}
+                              Other, 0x11629b5c0, {{16.0, 413.0}, {343.0, 1570.0}}
+                                Other, 0x11629b700, {{16.0, 413.0}, {343.0, 1570.0}}
+                                  Button, 0x11629b840, {{16.0, 413.0}, {343.0, 1570.0}}, label: 'Fråga 1, Varför började industrialiseringen i England?, England hade kol, järn, kapital och kolonier som köpte varorna. Dessutom fanns många arbetare som flyttat från landsbygden.'
+                                    StaticText, 0x11629b980, {{32.0, 428.0}, {32.5, 63.5}}, label: 'Fråga 1'
+                                    StaticText, 0x11629bac0, {{76.5, 428.0}, {202.5, 435.5}}, label: 'Varför började industrialiseringen i England?'
+                                    StaticText, 0x11629bc00, {{76.5, 865.5}, {193.5, 1102.5}}, label: 'England hade kol, järn, kapital och kolonier som köpte varorna. Dessutom fanns många arbetare som flyttat från landsbygden.'
+                                    Image, 0x11629bd40, {{318.0, 443.5}, {22.5, 39.0}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x11629be80, {{342.0, 74.0}, {30.0, 408.0}}, label: 'Vertikal rullningslist, 6 sidor', value: 0 %
+                            Other, 0x1162bc000, {{369.0, 472.0}, {3.0, 7.0}}
+                          Other, 0x1162bc140, {{342.0, 74.0}, {30.0, 408.0}}, label: 'Vertikal rullningslist, 6 sidor', value: 0 %
+                            Other, 0x1162bc280, {{369.0, 472.0}, {3.0, 7.0}}
+                        Button, 0x1162bc3c0, {{20.0, 502.0}, {335.0, 63.5}}, label: 'Starta prov'
+                          Image, 0x1162bc500, {{105.5, 524.0}, {17.5, 19.5}}, identifier: 'play.fill', label: 'Spela Upp'
+                          StaticText, 0x1162bc640, {{20.0, 502.0}, {335.0, 63.5}}, label: 'Starta prov'
+                        StaticText, 0x1162bc780, {{33.0, 573.5}, {309.0, 85.5}}, label: 'Uppläsningen är tillfälligt avstängd. Texten fungerar som vanligt.'
+                Other, 0x1162bc8c0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1162bca00, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x116297ac0, pid: 37348, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x1162bcb40, pid: 37348, label: 'EarMind'
+  }

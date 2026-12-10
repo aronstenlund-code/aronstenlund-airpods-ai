@@ -1,0 +1,29 @@
+Attributes: Application, 0x116aede00, pid: 39296, label: 'EarMind'
+Element subtree:
+ →Application, 0x116aede00, pid: 39296, label: 'EarMind'
+    Window (Main), 0x116aedf40, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x116aee080, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x116aee1c0, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x116aee300, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x116aee440, {{0.0, 0.0}, {375.0, 667.0}}
+              ScrollView, 0x116aee580, {{0.0, 0.0}, {375.0, 667.0}}
+                Other, 0x116aee6c0, {{0.0, 20.0}, {375.0, 2636.0}}
+                  Other, 0x116aee800, {{16.0, 36.0}, {343.0, 2604.0}}, identifier: 'settings.ai'
+                    StaticText, 0x116aee940, {{32.0, 52.0}, {243.5, 187.5}}, label: 'Så görs ljudet och texten'
+                    StaticText, 0x116aeea80, {{32.0, 251.5}, {311.0, 928.5}}, label: 'Det du skriver läses upp av ElevenLabs. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av Claude från Anthropic. De får texten, eller bilden du fotar, bara för att göra det.'
+                    StaticText, 0x116aeebc0, {{32.0, 1192.0}, {290.0, 812.5}}, label: 'Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto. Din egen inspelning, videor och telefonens egen modell stannar på telefonen.'
+                    Switch, 0x116aeed00, {{32.0, 2029.5}, {311.0, 373.5}}, identifier: 'settings.ai.switch', label: 'Låt ElevenLabs och Claude göra ljud och text', value: 0
+                      StaticText, 0x116aeee40, {{32.0, 2029.5}, {216.5, 373.5}}, label: 'Låt ElevenLabs och Claude göra ljud och text'
+                      Switch, 0x116aeef80, {{282.0, 2202.5}, {63.0, 28.0}}, value: 0
+                    StaticText, 0x116aef0c0, {{32.0, 2415.0}, {298.5, 209.0}}, identifier: 'ai.notNow.line', label: 'Du kan spela in själv och bifoga video utan det här.'
+                Other, 0x116aef200, {{342.0, 20.0}, {30.0, 647.0}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                  Other, 0x116aef340, {{369.0, 23.0}, {3.0, 161.0}}
+                Other, 0x116aef480, {{342.0, 20.0}, {30.0, 647.0}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                  Other, 0x116aef5c0, {{369.0, 23.0}, {3.0, 161.0}}
+Path to element:
+ →Application, 0x116aede00, pid: 39296, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x116aedcc0, pid: 39296, label: 'EarMind'
+  }

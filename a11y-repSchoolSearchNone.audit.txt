@@ -1,0 +1,11 @@
+repSchoolSearchNone: 2 issues (dynamicType 1, textClipped 1), audit 3 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999996, 24}, {83.5, 36}}
+
+ISSUE 2 [textClipped] Text clipped
+  Text of this UISearchBarTextField may be clipped at larger Dynamic Type sizes.
+  element: 45 label='Sök skola eller ort' identifier='' frame={{16, 75}, {343, 124}}

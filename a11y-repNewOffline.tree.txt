@@ -1,0 +1,46 @@
+Attributes: Application, 0x117507d40, pid: 43643, label: 'EarMind'
+Element subtree:
+ →Application, 0x117507d40, pid: 43643, label: 'EarMind'
+    Window (Main), 0x117507e80, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x117508000, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x117508140, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x117508280, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x1175083c0, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x117508500, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x117508640, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Nytt prov'
+                  Other, 0x117508780, {{20.0, 24.0}, {83.5, 36.0}}, label: 'Avbryt'
+                    Other, 0x1175088c0, {{20.0, 24.0}, {83.5, 36.0}}
+                      Button, 0x117508a00, {{20.0, 24.0}, {83.5, 36.0}}, label: 'Avbryt'
+                  StaticText, 0x117508b40, {{143.0, 29.0}, {89.0, 26.0}}, label: 'Nytt prov'
+                  Button, 0x117508c80, {{318.5, 24.0}, {36.5, 36.0}}, label: 'Fråga om EarMind'
+                Other, 0x117508dc0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x117508f00, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x117509040, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x117509180, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x1175092c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x117509400, {{-16.0, -1260.0}, {407.0, 1976.0}}
+                          Other, 0x117509540, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x117509680, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x1175097c0, {{16.0, 109.0}, {343.0, 589.5}}
+                            Other, 0x117509900, {{16.0, 109.0}, {343.0, 589.5}}
+                              Other, 0x117509a40, {{16.0, 109.0}, {343.0, 589.5}}
+                            Other, 0x117509b80, {{16.0, 109.0}, {343.0, 589.5}}
+                              Other, 0x117509cc0, {{16.0, 109.0}, {343.0, 589.5}}
+                                Other, 0x117509e00, {{16.0, 109.0}, {343.0, 589.5}}
+                                  Image, 0x117509f40, {{42.0, 131.0}, {47.5, 43.5}}, identifier: 'wifi.slash', label: 'Wi-Fi Av'
+                                  StaticText, 0x11750a080, {{16.0, 109.0}, {343.0, 589.5}}, label: 'Ingen internetanslutning. Du kan lägga till material nu och skapa frågorna när du är uppkopplad.'
+                          Other, 0x11750a1c0, {{342.0, 74.0}, {30.0, 466.0}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                            Other, 0x11750a300, {{369.0, 530.0}, {3.0, 7.0}}
+                          Other, 0x11750a440, {{342.0, 74.0}, {30.0, 466.0}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                            Other, 0x11750a580, {{369.0, 530.0}, {3.0, 7.0}}
+                        Button, 0x11750a6c0, {{20.0, 560.0}, {335.0, 63.5}}, label: 'Skapa frågor', Disabled
+                        StaticText, 0x11750a800, {{47.5, 631.5}, {280.0, 27.5}}, label: 'Skapa frågor kräver internet.'
+                Other, 0x11750a940, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x11750aa80, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x117507d40, pid: 43643, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x11750abc0, pid: 43643, label: 'EarMind'
+  }

@@ -1,0 +1,44 @@
+Attributes: Application, 0x114eabd40, pid: 31086, label: 'EarMind'
+Element subtree:
+ →Application, 0x114eabd40, pid: 31086, label: 'EarMind'
+    Window (Main), 0x114eabe80, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x114ed0000, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x114ed0140, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x114ed0280, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x114ed03c0, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x114ed0500, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x114ed0640, {{0.0, 20.0}, {375.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                  Other, 0x114ed0780, {{20.0, 24.0}, {78.0, 36.0}}, label: 'Stäng'
+                    Other, 0x114ed08c0, {{20.0, 24.0}, {78.0, 36.0}}
+                      Button, 0x114ed0a00, {{20.0, 24.0}, {78.0, 36.0}}, label: 'Stäng'
+                Other, 0x114ed0b40, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x114ed0c80, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x114ed0dc0, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x114ed0f00, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x114ed1040, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x114ed1180, {{-16.0, -1260.0}, {407.0, 2002.5}}
+                          Other, 0x114ed12c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x114ed1400, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x114ed1540, {{16.0, 109.0}, {343.0, 616.0}}
+                            Other, 0x114ed1680, {{16.0, 109.0}, {343.0, 616.0}}
+                              Other, 0x114ed17c0, {{16.0, 109.0}, {343.0, 616.0}}
+                            Other, 0x114ed1900, {{16.0, 109.0}, {343.0, 616.0}}
+                              Other, 0x114ed1a40, {{16.0, 109.0}, {343.0, 616.0}}
+                                Other, 0x114ed1b80, {{16.0, 109.0}, {343.0, 616.0}}
+                                  StaticText, 0x114ed1cc0, {{32.0, 128.0}, {286.5, 133.0}}, label: 'Biologiprovet'
+                                  StaticText, 0x114ed1e00, {{32.0, 265.0}, {311.0, 311.5}}, label: 'Biologi · tis 15 dec · Kungsholmens gymnasium'
+                                  StaticText, 0x114ed1f40, {{32.0, 580.5}, {250.5, 125.5}}, label: '20 frågor · plugghajen'
+                          Other, 0x114ed2080, {{342.0, 74.0}, {30.0, 501.5}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x114ed21c0, {{369.0, 565.5}, {3.0, 7.0}}
+                          Other, 0x114ed2300, {{342.0, 74.0}, {30.0, 501.5}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x114ed2440, {{369.0, 565.5}, {3.0, 7.0}}
+                        Button, 0x114ed2580, {{20.0, 595.5}, {335.0, 63.5}}, label: 'Lägg till i mina prov'
+                Other, 0x114ed26c0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x114ed2800, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x114eabd40, pid: 31086, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x114ed2940, pid: 31086, label: 'EarMind'
+  }

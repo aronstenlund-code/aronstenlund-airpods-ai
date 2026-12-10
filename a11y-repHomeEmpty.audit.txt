@@ -1,0 +1,7 @@
+repHomeEmpty: 1 issues (dynamicType 1), audit 2 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Vad vill du höra i örat?' identifier='say.question' frame={{20, 82}, {315.5, 105}}

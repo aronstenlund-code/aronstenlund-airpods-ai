@@ -1,0 +1,72 @@
+Attributes: Application, 0x1152a4000, pid: 32412, label: 'EarMind'
+Element subtree:
+ →Application, 0x1152a4000, pid: 32412, label: 'EarMind'
+    Window (Main), 0x1152a4140, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1152a4280, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1152a43c0, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x1152a4500, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x1152a4640, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x1152a4780, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x1152a48c0, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Biologiprovet'
+                  StaticText, 0x1152a4a00, {{16.0, 29.0}, {126.5, 26.0}}, label: 'Biologiprovet'
+                  Button, 0x1152a4b40, {{247.5, 24.0}, {45.0, 36.0}}, label: 'Dela'
+                  Button, 0x1152a4c80, {{308.5, 24.0}, {46.5, 36.0}}, label: 'Mer'
+                Other, 0x1152a4dc0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1152a4f00, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x1152a5040, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x1152a5180, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x1152a52c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x1152a5400, {{-16.0, -1260.0}, {407.0, 1641.5}}
+                          Other, 0x1152a5540, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x1152a5680, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x1152a57c0, {{16.0, 109.0}, {343.0, 142.0}}
+                            Other, 0x1152a5900, {{16.0, 109.0}, {343.0, 142.0}}
+                              Other, 0x1152a5a40, {{16.0, 109.0}, {343.0, 142.0}}
+                                Other, 0x1152a5b80, {{16.0, 109.0}, {343.0, 142.0}}
+                            Other, 0x1152a5cc0, {{16.0, 109.0}, {343.0, 142.0}}
+                              Other, 0x1152a5e00, {{16.0, 109.0}, {343.0, 142.0}}
+                                Other, 0x1152a5f40, {{16.0, 109.0}, {343.0, 142.0}}
+                                  StaticText, 0x1152a6080, {{16.0, 109.0}, {343.0, 142.0}}, label: 'Biologiprovet'
+                          Cell, 0x1152a61c0, {{16.0, 251.0}, {343.0, 113.0}}
+                            Other, 0x1152a6300, {{16.0, 251.0}, {343.0, 113.0}}
+                              Other, 0x1152a6440, {{16.0, 251.0}, {343.0, 113.0}}
+                                Other, 0x1152a6580, {{16.0, 251.0}, {343.0, 113.0}}
+                            Other, 0x1152a66c0, {{16.0, 251.0}, {343.0, 113.0}}
+                              Other, 0x1152a6800, {{16.0, 251.0}, {343.0, 113.0}}
+                                Other, 0x1152a6940, {{16.0, 251.0}, {343.0, 113.0}}
+                                  StaticText, 0x1152a6a80, {{16.0, 251.0}, {343.0, 113.0}}, label: '5 frågor · åk 9 · ljud klart'
+                          Other, 0x1152a6bc0, {{-16.0, 381.5}, {407.0, 1079.0}}
+                          Cell, 0x1152a6d00, {{16.0, 381.5}, {343.0, 83.5}}
+                            Other, 0x1152a6e40, {{16.0, 381.5}, {343.0, 83.5}}
+                            Other, 0x1152a6f80, {{16.0, 381.5}, {343.0, 83.5}}
+                              Other, 0x1152a70c0, {{16.0, 381.5}, {343.0, 83.5}}
+                                Other, 0x1152a7200, {{16.0, 381.5}, {343.0, 83.5}}
+                                  StaticText, 0x1152a7340, {{16.0, 381.5}, {343.0, 83.5}}, label: 'Frågor'
+                          Cell, 0x1152a7480, {{16.0, 465.0}, {343.0, 340.0}}
+                            Other, 0x1152a75c0, {{16.0, 465.0}, {343.0, 340.0}}
+                              Other, 0x1152a7700, {{16.0, 465.0}, {343.0, 340.0}}
+                            Other, 0x1152a7840, {{16.0, 465.0}, {343.0, 340.0}}
+                              Other, 0x1152a7980, {{16.0, 465.0}, {343.0, 340.0}}
+                                Other, 0x1152a7ac0, {{16.0, 465.0}, {343.0, 340.0}}
+                                  Button, 0x1152a7c00, {{16.0, 465.0}, {343.0, 340.0}}, label: 'Fråga 1, Varför behövs klorofyll?, Klorofyll fångar ljuset som fotosyntesen behöver.'
+                                    StaticText, 0x1152a7d40, {{32.0, 480.0}, {32.5, 63.5}}, label: 'Fråga 1'
+                                    StaticText, 0x1152a7e80, {{76.5, 480.0}, {188.5, 249.5}}, label: 'Varför behövs klorofyll?'
+                                    StaticText, 0x1152bc000, {{76.5, 731.5}, {196.5, 58.5}}, label: 'Klorofyll fångar ljuset som fotosyntesen behöver.'
+                                    Image, 0x1152bc140, {{318.0, 495.5}, {22.5, 39.0}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x1152bc280, {{342.0, 74.0}, {30.0, 437.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x1152bc3c0, {{369.0, 501.0}, {3.0, 7.0}}
+                          Other, 0x1152bc500, {{342.0, 74.0}, {30.0, 437.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x1152bc640, {{369.0, 501.0}, {3.0, 7.0}}
+                        Button, 0x1152bc780, {{20.0, 531.0}, {335.0, 63.5}}, label: 'Starta prov'
+                          Image, 0x1152bc8c0, {{105.5, 553.0}, {17.5, 19.5}}, identifier: 'play.fill', label: 'Spela Upp'
+                          StaticText, 0x1152bca00, {{20.0, 531.0}, {335.0, 63.5}}, label: 'Starta prov'
+                        StaticText, 0x1152bcb40, {{20.8, 602.5}, {333.5, 56.5}}, label: 'Spelas i dina AirPods. Mikrofonen används inte.'
+                Other, 0x1152bcc80, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1152bcdc0, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x1152a4000, pid: 32412, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x1152bcf00, pid: 32412, label: 'EarMind'
+  }

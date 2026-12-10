@@ -1,0 +1,19 @@
+repExamOffline: 4 issues (dynamicType 3, textClipped 1), audit 4 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Starta prov' identifier='' frame={{20, 531}, {335, 63.5}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Biologiprovet' identifier='' frame={{16, 109}, {343, 142}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Spelas i dina AirPods. Mikrofonen används inte.' identifier='' frame={{20.75, 602.5}, {333.5, 56.5}}
+
+ISSUE 4 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Biologiprovet' identifier='' frame={{16, 109}, {343, 142}}

@@ -1,0 +1,64 @@
+Attributes: Application, 0x115d2f0c0, pid: 36322, label: 'EarMind'
+Element subtree:
+ →Application, 0x115d2f0c0, pid: 36322, label: 'EarMind'
+    Window (Main), 0x115d2f200, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x115d2f480, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x115d2f5c0, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x115d2f700, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x115d2f840, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x115d2f980, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x115d2fac0, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Historiaprovet'
+                  StaticText, 0x115d2fc00, {{16.0, 29.0}, {136.0, 26.0}}, label: 'Historiaprovet'
+                  Button, 0x115d2fd40, {{247.5, 24.0}, {45.0, 36.0}}, label: 'Dela', Disabled
+                  Button, 0x115d30000, {{308.5, 24.0}, {46.5, 36.0}}, label: 'Mer'
+                Other, 0x115d30140, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x115d30280, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x115d303c0, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x115d30500, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x115d30640, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x115d30780, {{-16.0, -1260.0}, {407.0, 1804.5}}
+                          Other, 0x115d308c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x115d30a00, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x115d30b40, {{16.0, 109.0}, {343.0, 142.0}}
+                            Other, 0x115d30c80, {{16.0, 109.0}, {343.0, 142.0}}
+                              Other, 0x115d30dc0, {{16.0, 109.0}, {343.0, 142.0}}
+                                Other, 0x115d30f00, {{16.0, 109.0}, {343.0, 142.0}}
+                            Other, 0x115d31040, {{16.0, 109.0}, {343.0, 142.0}}
+                              Other, 0x115d31180, {{16.0, 109.0}, {343.0, 142.0}}
+                                Other, 0x115d312c0, {{16.0, 109.0}, {343.0, 142.0}}
+                                  StaticText, 0x115d31400, {{16.0, 109.0}, {343.0, 142.0}}, label: 'Historiaprovet'
+                          Cell, 0x115d31540, {{16.0, 251.0}, {343.0, 276.0}}
+                            Other, 0x115d31680, {{16.0, 251.0}, {343.0, 276.0}}
+                              Other, 0x115d317c0, {{16.0, 251.0}, {343.0, 276.0}}
+                                Other, 0x115d31900, {{16.0, 251.0}, {343.0, 276.0}}
+                            Other, 0x115d31a40, {{16.0, 251.0}, {343.0, 276.0}}
+                              Other, 0x115d31b80, {{16.0, 251.0}, {343.0, 276.0}}
+                                Other, 0x115d31cc0, {{16.0, 251.0}, {343.0, 276.0}}
+                                  StaticText, 0x115d31e00, {{16.0, 251.0}, {343.0, 276.0}}, label: '2 frågor · åk 9, Ljud: 4 av 6 klara. Resten görs den 1 januari, när du har frågor kvar.'
+                                    StaticText, 0x115d31f40, {{20.0, 255.0}, {256.5, 53.0}}, label: '2 frågor · åk 9'
+                                    StaticText, 0x115d32080, {{20.0, 314.0}, {333.0, 209.0}}, label: 'Ljud: 4 av 6 klara. Resten görs den 1 januari, när du har frågor kvar.'
+                          Other, 0x115d321c0, {{-16.0, 544.5}, {407.0, 780.0}}
+                          Cell, 0x115d32300, {{16.0, 562.0}, {343.0, 527.5}}
+                            Other, 0x115d32440, {{16.0, 562.0}, {343.0, 527.5}}
+                              Other, 0x115d32580, {{16.0, 562.0}, {343.0, 527.5}}
+                            Other, 0x115d326c0, {{16.0, 562.0}, {343.0, 527.5}}
+                              Other, 0x115d32800, {{16.0, 562.0}, {343.0, 527.5}}
+                                Other, 0x115d32940, {{16.0, 562.0}, {343.0, 527.5}}
+                                  StaticText, 0x115d32a80, {{16.0, 562.0}, {343.0, 527.5}}, label: 'Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 januari.'
+                          Other, 0x115d32bc0, {{342.0, 74.0}, {30.0, 437.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x115d32d00, {{369.0, 501.0}, {3.0, 7.0}}
+                          Other, 0x115d32e40, {{342.0, 74.0}, {30.0, 437.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x115d32f80, {{369.0, 501.0}, {3.0, 7.0}}
+                        Button, 0x115d330c0, {{20.0, 531.0}, {335.0, 63.5}}, label: 'Starta prov'
+                          Image, 0x115d33200, {{105.5, 553.0}, {17.5, 19.5}}, identifier: 'play.fill', label: 'Spela Upp'
+                          StaticText, 0x115d33340, {{20.0, 531.0}, {335.0, 63.5}}, label: 'Starta prov'
+                        StaticText, 0x115d33480, {{20.8, 602.5}, {333.5, 56.5}}, label: 'Spelas i dina AirPods. Mikrofonen används inte.'
+                Other, 0x115d335c0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x115d33700, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x115d2f0c0, pid: 36322, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x115d33840, pid: 36322, label: 'EarMind'
+  }

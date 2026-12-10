@@ -1,0 +1,23 @@
+repUnstarted: 5 issues (contrast 1, dynamicType 3, textClipped 1), audit 7 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: (none)
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Starta prov' identifier='' frame={{20, 531}, {335, 63.5}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Räknas som 2 av dina 12 frågor kvar.' identifier='' frame={{63.25, 602.5}, {248.5, 56.5}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Fysikprovet' identifier='' frame={{16, 109}, {343, 72}}
+
+ISSUE 5 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Fysikprovet' identifier='' frame={{16, 109}, {343, 72}}

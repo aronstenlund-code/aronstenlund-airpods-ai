@@ -1,0 +1,53 @@
+Attributes: Application, 0x113b27840, pid: 24774, label: 'EarMind'
+Element subtree:
+ →Application, 0x113b27840, pid: 24774, label: 'EarMind'
+    Window (Main), 0x113b27980, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x113b27ac0, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x113b27c00, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x113b27d40, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x113b27e80, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x113b28000, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x113b28140, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Fråga om EarMind'
+                  StaticText, 0x113b28280, {{100.5, 29.0}, {173.5, 26.0}}, label: 'Fråga om EarMind'
+                  Other, 0x113b283c0, {{293.0, 24.0}, {62.0, 36.0}}, label: 'Klar'
+                    Other, 0x113b28500, {{293.0, 24.0}, {62.0, 36.0}}
+                      Button, 0x113b28640, {{293.0, 24.0}, {62.0, 36.0}}, label: 'Klar'
+                Other, 0x113b28780, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x113b288c0, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x113b28a00, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x113b28b40, {{0.0, 0.0}, {375.0, 667.0}}
+                        ScrollView, 0x113b28c80, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x113b28dc0, {{0.0, -978.5}, {375.0, 1569.5}}
+                            StaticText, 0x113b28f00, {{130.0, -966.5}, {229.0, 205.5}}, label: 'Du: Hur fungerar trycken?'
+                            StaticText, 0x113b29040, {{30.0, -742.0}, {243.5, 1117.5}}, label: 'EarMind: Medan frågan spelas: tryck 1 gång för frågans A-svar. Tryck 2 gånger för ett kort A-svar på en till två meningar. Tryck 3 gånger för att pausa. Tryck igen för att fortsätta.'
+                            Button, 0x113b29180, {{30.0, 383.5}, {266.5, 187.5}}, label: 'Öppna Styr med dina AirPods'
+                          Other, 0x113b292c0, {{0.0, 0.0}, {375.0, 667.0}}
+                            Other, 0x113b29400, {{0.0, 0.0}, {375.0, 128.8}}
+                          Other, 0x113b29540, {{0.0, 0.0}, {375.0, 667.0}}
+                            Other, 0x113b29680, {{0.0, 0.0}, {375.0, 128.8}}
+                              Image, 0x113b297c0, {{-120.0, -124.0}, {615.0, 248.0}}, identifier: 'AdditionalDimmingOverlay'
+                              Other, 0x113b29900, {{0.0, 0.0}, {375.0, 64.0}}
+                              Other, 0x113b29a40, {{0.0, 0.0}, {375.0, 128.8}}
+                                Other, 0x113b29b80, {{0.0, 0.0}, {375.0, 128.8}}
+                              Other, 0x113b29cc0, {{0.0, 0.0}, {375.0, 128.8}}
+                                Other, 0x113b29e00, {{0.0, 0.0}, {375.0, 128.8}}
+                              Other, 0x113b29f40, {{0.0, 0.0}, {375.0, 128.8}}
+                                Other, 0x113b2a080, {{0.0, 0.0}, {375.0, 128.8}}
+                                Other, 0x113b2a1c0, {{0.0, 0.0}, {375.0, 128.8}}
+                          Other, 0x113b2a300, {{342.0, 74.0}, {30.0, 517.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 100 %
+                            Other, 0x113b2a440, {{369.0, 390.0}, {3.0, 198.0}}
+                          Other, 0x113b2a580, {{342.0, 74.0}, {30.0, 517.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 100 %
+                            Other, 0x113b2a6c0, {{369.0, 390.0}, {3.0, 198.0}}
+                        TextField, 0x113b2a800, {{30.0, 616.0}, {262.0, 34.0}}, identifier: 'help.field', placeholderValue: 'Fråga om EarMind'
+                          Other, 0x113b2a940, {{30.0, 630.0}, {262.0, 17.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                            Other, 0x113b2aa80, {{33.0, 644.0}, {256.0, 3.0}}
+                        Button, 0x113b2abc0, {{314.0, 616.0}, {45.0, 43.0}}, identifier: 'help.send', label: 'Skicka', Disabled
+                Other, 0x113b2ad00, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x113b2ae40, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x113b27840, pid: 24774, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x113b2af80, pid: 24774, label: 'EarMind'
+  }

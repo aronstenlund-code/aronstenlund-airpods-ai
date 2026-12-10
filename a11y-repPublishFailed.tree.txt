@@ -1,0 +1,66 @@
+Attributes: Application, 0x114bdf840, pid: 30555, label: 'EarMind'
+Element subtree:
+ →Application, 0x114bdf840, pid: 30555, label: 'EarMind'
+    Window (Main), 0x114bdf980, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x114bdfac0, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x114bdfc00, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x114bdfd40, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x114bdfe80, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x114bdea80, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x114bdebc0, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Publicera prov'
+                  Other, 0x114bded00, {{20.0, 24.0}, {83.5, 36.0}}, label: 'Avbryt'
+                    Other, 0x114bdee40, {{20.0, 24.0}, {83.5, 36.0}}
+                      Button, 0x114bdef80, {{20.0, 24.0}, {83.5, 36.0}}, label: 'Avbryt'
+                  StaticText, 0x114bdf0c0, {{119.5, 29.0}, {137.5, 26.0}}, label: 'Publicera prov'
+                Other, 0x114bdf200, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x114bdf340, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x114bdf480, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x114be0000, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x114be0140, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x114be0280, {{-16.0, -1260.0}, {407.0, 2002.0}}
+                          Other, 0x114be03c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x114be0500, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x114be0640, {{16.0, 109.0}, {343.0, 285.0}}
+                            Other, 0x114be0780, {{16.0, 109.0}, {343.0, 285.0}}
+                              Other, 0x114be08c0, {{16.0, 109.0}, {343.0, 285.0}}
+                            Other, 0x114be0a00, {{16.0, 109.0}, {343.0, 285.0}}
+                              Other, 0x114be0b40, {{16.0, 109.0}, {343.0, 285.0}}
+                                Other, 0x114be0c80, {{16.0, 109.0}, {343.0, 285.0}}
+                                  Button, 0x114be0dc0, {{16.0, 109.0}, {343.0, 285.0}}, label: 'Skola, Kungsholmens gymnasium'
+                                    StaticText, 0x114be0f00, {{32.0, 124.0}, {123.0, 63.5}}, label: 'Skola'
+                                    StaticText, 0x114be1040, {{32.0, 124.0}, {261.0, 255.0}}, label: 'Skola, Kungsholmens gymnasium'
+                          Cell, 0x114be1180, {{16.0, 394.0}, {343.0, 175.0}}
+                            Other, 0x114be12c0, {{16.0, 394.0}, {343.0, 175.0}}
+                              Other, 0x114be1400, {{16.0, 394.0}, {343.0, 175.0}}
+                            Other, 0x114be1540, {{16.0, 394.0}, {343.0, 175.0}}
+                              Other, 0x114be1680, {{16.0, 394.0}, {343.0, 175.0}}
+                                Other, 0x114be17c0, {{16.0, 394.0}, {343.0, 175.0}}
+                                  StaticText, 0x114be1900, {{32.0, 409.0}, {133.0, 63.5}}, label: 'Ämne'
+                                  Button, 0x114be1a40, {{32.0, 409.0}, {206.0, 145.0}}, label: 'Ämne, Biologi'
+                                    StaticText, 0x114be1b80, {{44.0, 483.5}, {152.5, 63.5}}, label: 'Biologi'
+                          Other, 0x114be1cc0, {{32.0, 393.0}, {311.0, 1.0}}
+                          Cell, 0x114be1e00, {{16.0, 569.0}, {343.0, 155.5}}
+                            Other, 0x114be1f40, {{16.0, 569.0}, {343.0, 155.5}}
+                              Other, 0x114be2080, {{16.0, 569.0}, {343.0, 155.5}}
+                            Other, 0x114be21c0, {{16.0, 569.0}, {343.0, 155.5}}
+                              Other, 0x114be2300, {{16.0, 569.0}, {343.0, 155.5}}
+                                Other, 0x114be2440, {{16.0, 569.0}, {343.0, 155.5}}
+                                  Button, 0x114be2580, {{16.0, 569.0}, {343.0, 155.5}}, label: 'Provdatum, Välj datum'
+                                    StaticText, 0x114be26c0, {{32.0, 584.0}, {144.0, 125.5}}, label: 'Provdatum'
+                                    StaticText, 0x114be2800, {{199.0, 584.0}, {144.0, 125.5}}, label: 'Välj datum'
+                          Other, 0x114be2940, {{32.0, 568.0}, {311.0, 1.0}}
+                          Other, 0x114be2a80, {{342.0, 74.0}, {30.0, 437.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x114be2bc0, {{369.0, 501.0}, {3.0, 7.0}}
+                          Other, 0x114be2d00, {{342.0, 74.0}, {30.0, 437.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x114be2e40, {{369.0, 501.0}, {3.0, 7.0}}
+                        Button, 0x114be2f80, {{20.0, 531.0}, {335.0, 63.5}}, label: 'Publicera prov', Disabled
+                        StaticText, 0x114be30c0, {{21.0, 602.5}, {333.0, 56.5}}, label: 'Det gick inte att publicera just nu. Försök igen om en stund.'
+                Other, 0x114be3200, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x114be3340, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x114bdf840, pid: 30555, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x114be3480, pid: 30555, label: 'EarMind'
+  }

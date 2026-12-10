@@ -1,0 +1,23 @@
+repNewOffline: 5 issues (contrast 1, dynamicType 3, textClipped 1), audit 4 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Skapa frågor' identifier='' frame={{20, 560}, {335, 63.5}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Skapa frågor' identifier='' frame={{20, 560}, {335, 63.5}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Skapa frågor kräver internet.' identifier='' frame={{47.5, 631.5}, {280, 27.5}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999996, 24}, {83.5, 36}}
+
+ISSUE 5 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Ingen internetanslutning. Du kan lägga till material nu och skapa frågorna när du är uppkopplad.' identifier='' frame={{16, 109}, {343, 589.5}}

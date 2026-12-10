@@ -1,0 +1,11 @@
+repPublication: 2 issues (dynamicType 2), audit 3 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Lägg till i mina prov' identifier='' frame={{20, 595.5}, {335, 63.5}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Stäng' identifier='' frame={{20.000000000000004, 24}, {78, 36}}

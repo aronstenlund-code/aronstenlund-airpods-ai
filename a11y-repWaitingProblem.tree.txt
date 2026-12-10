@@ -1,0 +1,31 @@
+Attributes: Application, 0x117152940, pid: 42282, label: 'EarMind'
+Element subtree:
+ →Application, 0x117152940, pid: 42282, label: 'EarMind'
+    Window (Main), 0x117152a80, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x117152bc0, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x117152d00, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x117152e40, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x117152f80, {{0.0, 0.0}, {375.0, 667.0}}
+              StaticText, 0x1171530c0, {{20.0, 32.0}, {335.0, 70.5}}, label: 'Fråga 4 av 5'
+                StaticText, 0x117153200, {{20.0, 32.0}, {269.5, 58.5}}, label: 'Fråga 4 av 5'
+                ProgressIndicator, 0x117153340, {{20.0, 98.5}, {335.0, 4.0}}, value: 80 %
+                  ProgressIndicator, 0x117153480, {{20.0, 88.5}, {335.0, 24.0}}, value: 80 %
+              StaticText, 0x1171535c0, {{20.8, 127.8}, {333.5, 83.5}}, label: 'Varför behöver cellen mitokondrier?'
+              ScrollView, 0x117153700, {{20.0, 238.5}, {335.0, 110.0}}
+                Other, 0x117153840, {{20.0, 238.5}, {335.0, 683.5}}
+                  StaticText, 0x117153980, {{20.0, 238.5}, {335.0, 683.5}}, label: 'Där sker cellandningen som ger cellen energi. Mitokondrierna gör om socker och syre till energi i form av ATP, koldioxid och vatten.'
+                Other, 0x117153ac0, {{322.0, 238.5}, {30.0, 110.0}}, label: 'Vertikal rullningslist, 7 sidor', value: 0 %
+                  Other, 0x117153c00, {{349.0, 338.5}, {3.0, 7.0}}
+                Other, 0x117153d40, {{322.0, 238.5}, {30.0, 110.0}}, label: 'Vertikal rullningslist, 7 sidor', value: 0 %
+                  Other, 0x117153e80, {{349.0, 338.5}, {3.0, 7.0}}
+              StaticText, 0x117168000, {{20.0, 360.5}, {335.0, 101.5}}, label: 'Uppläsningen är tillfälligt avstängd. Texten fungerar som vanligt.'
+              Button, 0x117168140, {{20.0, 482.0}, {161.5, 97.5}}, label: 'Förra frågan'
+              Button, 0x117168280, {{193.5, 482.0}, {161.5, 97.5}}, label: 'Nästa fråga'
+              Button, 0x1171683c0, {{20.0, 595.5}, {335.0, 63.5}}, label: 'Avsluta'
+Path to element:
+ →Application, 0x117152940, pid: 42282, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x117168500, pid: 42282, label: 'EarMind'
+  }

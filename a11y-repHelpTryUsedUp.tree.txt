@@ -1,0 +1,50 @@
+Attributes: Application, 0x113be9180, pid: 25967, label: 'EarMind'
+Element subtree:
+ →Application, 0x113be9180, pid: 25967, label: 'EarMind'
+    Window (Main), 0x113be92c0, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x113be9400, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x113be9540, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x113be9680, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x113be97c0, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x113be9900, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x113be9a40, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Prova på en kort text'
+                  StaticText, 0x113be9b80, {{89.5, 29.0}, {196.0, 26.0}}, label: 'Prova på en kort text'
+                Other, 0x113be9cc0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x113be9e00, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x113be9f40, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x113bea080, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x113bea1c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x113bea300, {{-16.0, -1260.0}, {407.0, 3406.5}}
+                          Other, 0x113bea440, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x113bea580, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x113bea6c0, {{16.0, 109.0}, {343.0, 279.5}}
+                            Other, 0x113bea800, {{16.0, 109.0}, {343.0, 279.5}}
+                              Other, 0x113bea940, {{16.0, 109.0}, {343.0, 279.5}}
+                            Other, 0x113beaa80, {{16.0, 109.0}, {343.0, 279.5}}
+                              Other, 0x113beabc0, {{16.0, 109.0}, {343.0, 279.5}}
+                                Other, 0x113bead00, {{16.0, 109.0}, {343.0, 279.5}}
+                                  TextField, 0x113beae40, {{32.0, 124.0}, {311.0, 249.5}}, placeholderValue: 'Text', Disabled
+                                    Other, 0x113beaf80, {{42.0, 340.5}, {291.0, 30.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                      Other, 0x113beb0c0, {{45.0, 367.5}, {285.0, 3.0}}
+                          Cell, 0x113beb200, {{16.0, 388.5}, {343.0, 424.0}}
+                            Other, 0x113beb340, {{16.0, 388.5}, {343.0, 424.0}}
+                            Other, 0x113beb480, {{16.0, 388.5}, {343.0, 424.0}}
+                              Other, 0x113beb5c0, {{16.0, 388.5}, {343.0, 424.0}}
+                                Other, 0x113beb700, {{16.0, 388.5}, {343.0, 424.0}}
+                                  StaticText, 0x113beb840, {{32.0, 396.5}, {273.0, 253.0}}, label: 'Klistra in eller skriv några meningar. Räknas som 3 av dina frågor.'
+                                  StaticText, 0x113beb980, {{32.0, 653.5}, {266.5, 153.0}}, label: '0 av 15 frågor kvar den här månaden.'
+                          Other, 0x113bebac0, {{342.0, 74.0}, {30.0, 437.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x113bebc00, {{369.0, 501.0}, {3.0, 7.0}}
+                          Other, 0x113bebd40, {{342.0, 74.0}, {30.0, 437.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x113bebe80, {{369.0, 501.0}, {3.0, 7.0}}
+                        Button, 0x113bfc000, {{20.0, 531.0}, {335.0, 63.5}}, label: 'Gör frågor', Disabled
+                        StaticText, 0x113bfc140, {{86.0, 602.5}, {203.0, 56.5}}, label: 'Inga frågor kvar den här månaden.'
+                Other, 0x113bfc280, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x113bfc3c0, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x113be9180, pid: 25967, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x113bfc500, pid: 25967, label: 'EarMind'
+  }

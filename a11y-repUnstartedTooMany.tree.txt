@@ -1,0 +1,73 @@
+Attributes: Application, 0x1143b9f40, pid: 27959, label: 'EarMind'
+Element subtree:
+ →Application, 0x1143b9f40, pid: 27959, label: 'EarMind'
+    Window (Main), 0x1143bbac0, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1143b9900, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1143babc0, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x1143bad00, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x1143b9e00, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x1143bb0c0, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x1143b92c0, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Fysikprovet'
+                  StaticText, 0x1143b9040, {{131.5, 29.0}, {111.5, 26.0}}, label: 'Fysikprovet'
+                  Button, 0x1143b9180, {{318.5, 24.0}, {36.5, 36.0}}, label: 'Mer'
+                Other, 0x1143b9400, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1143b9540, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x1143b9680, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x1143b97c0, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x1143baa80, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x1143bb5c0, {{-16.0, -1260.0}, {407.0, 1630.5}}
+                          Other, 0x1143bb980, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x1143bb840, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x1143ba080, {{16.0, 109.0}, {343.0, 72.0}}
+                            Other, 0x1143ba1c0, {{16.0, 109.0}, {343.0, 72.0}}
+                              Other, 0x1143ba300, {{16.0, 109.0}, {343.0, 72.0}}
+                                Other, 0x1143ba440, {{16.0, 109.0}, {343.0, 72.0}}
+                            Other, 0x1143ba580, {{16.0, 109.0}, {343.0, 72.0}}
+                              Other, 0x1143ba6c0, {{16.0, 109.0}, {343.0, 72.0}}
+                                Other, 0x1143ba800, {{16.0, 109.0}, {343.0, 72.0}}
+                                  StaticText, 0x1143ba940, {{16.0, 109.0}, {343.0, 72.0}}, label: 'Fysikprovet'
+                          Cell, 0x1143b9a40, {{16.0, 181.0}, {343.0, 172.0}}
+                            Other, 0x1143b9cc0, {{16.0, 181.0}, {343.0, 172.0}}
+                              Other, 0x1143baf80, {{16.0, 181.0}, {343.0, 172.0}}
+                                Other, 0x1143bb200, {{16.0, 181.0}, {343.0, 172.0}}
+                            Other, 0x1143bb340, {{16.0, 181.0}, {343.0, 172.0}}
+                              Other, 0x1143bb480, {{16.0, 181.0}, {343.0, 172.0}}
+                                Other, 0x1143bae40, {{16.0, 181.0}, {343.0, 172.0}}
+                                  StaticText, 0x1143bbc00, {{16.0, 181.0}, {343.0, 172.0}}, label: '2 frågor · åk 9, Ljudet görs när du startar provet.'
+                                    StaticText, 0x1143bbd40, {{20.0, 185.0}, {256.5, 53.0}}, label: '2 frågor · åk 9'
+                                    StaticText, 0x1143bbe80, {{20.0, 244.0}, {315.5, 105.0}}, label: 'Ljudet görs när du startar provet.'
+                          Other, 0x1143d0000, {{-16.0, 370.5}, {407.0, 778.0}}
+                          Cell, 0x1143d0140, {{16.0, 370.5}, {343.0, 83.5}}
+                            Other, 0x1143d0280, {{16.0, 370.5}, {343.0, 83.5}}
+                            Other, 0x1143d03c0, {{16.0, 370.5}, {343.0, 83.5}}
+                              Other, 0x1143d0500, {{16.0, 370.5}, {343.0, 83.5}}
+                                Other, 0x1143d0640, {{16.0, 370.5}, {343.0, 83.5}}
+                                  StaticText, 0x1143d0780, {{16.0, 370.5}, {343.0, 83.5}}, label: 'Frågor'
+                          Cell, 0x1143d08c0, {{16.0, 454.0}, {343.0, 216.0}}
+                            Other, 0x1143d0a00, {{16.0, 454.0}, {343.0, 216.0}}
+                              Other, 0x1143d0b40, {{16.0, 454.0}, {343.0, 216.0}}
+                            Other, 0x1143d0c80, {{16.0, 454.0}, {343.0, 216.0}}
+                              Other, 0x1143d0dc0, {{16.0, 454.0}, {343.0, 216.0}}
+                                Other, 0x1143d0f00, {{16.0, 454.0}, {343.0, 216.0}}
+                                  Button, 0x1143d1040, {{16.0, 454.0}, {343.0, 216.0}}, label: 'Fråga 1, Vad är en kraft?, En kraft är något som kan ändra ett föremåls rörelse eller form.'
+                                    StaticText, 0x1143d1180, {{32.0, 469.0}, {32.5, 63.5}}, label: 'Fråga 1'
+                                    StaticText, 0x1143d12c0, {{76.5, 469.0}, {208.0, 125.5}}, label: 'Vad är en kraft?'
+                                    StaticText, 0x1143d1400, {{76.5, 596.5}, {188.0, 58.5}}, label: 'En kraft är något som kan ändra ett föremåls rörelse eller form.'
+                                    Image, 0x1143d1540, {{318.0, 484.5}, {22.5, 39.0}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x1143d1680, {{342.0, 74.0}, {30.0, 408.0}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                            Other, 0x1143d17c0, {{369.0, 472.0}, {3.0, 7.0}}
+                          Other, 0x1143d1900, {{342.0, 74.0}, {30.0, 408.0}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                            Other, 0x1143d1a40, {{369.0, 472.0}, {3.0, 7.0}}
+                        Button, 0x1143d1b80, {{20.0, 502.0}, {335.0, 63.5}}, label: 'Starta prov', Disabled
+                          Image, 0x1143d1cc0, {{105.5, 524.0}, {17.5, 19.5}}, identifier: 'play.fill', label: 'Spela Upp', Disabled
+                          StaticText, 0x1143d1e00, {{20.0, 502.0}, {335.0, 63.5}}, label: 'Starta prov', Disabled
+                        StaticText, 0x1143d1f40, {{23.2, 573.5}, {328.5, 85.5}}, label: 'Provet har 2 frågor och du har 1 kvar den här månaden. Ta bort frågor eller vänta till den 1 januari.'
+                Other, 0x1143d2080, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1143d21c0, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x1143b9f40, pid: 27959, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x1143d2300, pid: 27959, label: 'EarMind'
+  }

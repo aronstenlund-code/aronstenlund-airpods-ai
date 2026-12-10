@@ -1,0 +1,54 @@
+Attributes: Application, 0x1156ff5c0, pid: 34712, label: 'EarMind'
+Element subtree:
+ →Application, 0x1156ff5c0, pid: 34712, label: 'EarMind'
+    Window (Main), 0x1156ff700, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1156ff840, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1156ff980, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x1156ffac0, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x1156ffc00, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x1156ffd40, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x1156ffe80, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Styr med dina AirPods'
+                  Other, 0x115704000, {{20.0, 24.0}, {83.5, 36.0}}, label: 'Avbryt'
+                    Other, 0x115704140, {{20.0, 24.0}, {83.5, 36.0}}
+                      Button, 0x115704280, {{20.0, 24.0}, {83.5, 36.0}}, label: 'Avbryt'
+                  StaticText, 0x1157043c0, {{119.5, 29.0}, {212.5, 26.0}}, label: 'Styr med dina AirPods'
+                Other, 0x115704500, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x115704640, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x115704780, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x1157048c0, {{0.0, 0.0}, {375.0, 667.0}}
+                        ScrollView, 0x115704a00, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x115704b40, {{0.0, 0.0}, {375.0, 667.0}}
+                            Other, 0x115704c80, {{0.0, 0.0}, {375.0, 128.8}}
+                          Other, 0x115704dc0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x115704f00, {{0.0, 74.0}, {375.0, 2727.0}}
+                            StaticText, 0x115705040, {{24.0, 82.0}, {327.0, 273.5}}, label: 'Dina AirPods har dubbeltryck per lur'
+                            StaticText, 0x115705180, {{26.5, 363.5}, {322.0, 745.5}}, label: 'Ställ in Vänster på Nästa spår och Höger på Spela/pausa, så fungerar alla tre. Inställningar › Bluetooth › ⓘ vid dina AirPods › Dubbeltryck.'
+                            Button, 0x1157052c0, {{30.0, 1133.0}, {315.5, 139.5}}, label: 'Öppna Inställningar'
+                            StaticText, 0x115705400, {{36.0, 1296.5}, {299.5, 116.5}}, label: 'Medan frågan spelas:'
+                            StaticText, 0x115705540, {{22.5, 1431.0}, {290.0, 310.0}}, label: 'Tryck 1 gång för frågans A-svar., Kom fram'
+                              Image, 0x115705680, {{22.5, 1558.5}, {55.0, 55.0}}, identifier: 'checkmark.circle.fill', label: 'Markerat', Selected
+                              StaticText, 0x1157057c0, {{76.0, 1431.0}, {236.5, 249.5}}, label: 'Tryck 1 gång för frågans A-svar.'
+                              StaticText, 0x115705900, {{76.0, 1682.5}, {200.0, 58.5}}, label: 'Kom fram'
+                            StaticText, 0x115705a40, {{22.5, 1762.0}, {294.5, 492.0}}, label: 'Tryck 2 gånger för ett kort A-svar på en till två meningar., Kom inte fram'
+                              Image, 0x115705b80, {{22.5, 1980.5}, {55.0, 55.0}}, identifier: 'minus.circle', label: 'Ta Bort'
+                              StaticText, 0x115705cc0, {{76.0, 1762.0}, {241.0, 373.5}}, label: 'Tryck 2 gånger för ett kort A-svar på en till två meningar.'
+                              StaticText, 0x115705e00, {{76.0, 2137.5}, {192.0, 116.5}}, label: 'Kom inte fram'
+                            StaticText, 0x115705f40, {{22.5, 2275.0}, {294.5, 492.0}}, label: 'Tryck 3 gånger för att pausa. Tryck igen för att fortsätta., Kom inte fram'
+                              Image, 0x115706080, {{22.5, 2493.5}, {55.0, 55.0}}, identifier: 'minus.circle', label: 'Ta Bort'
+                              StaticText, 0x1157061c0, {{76.0, 2275.0}, {241.0, 373.5}}, label: 'Tryck 3 gånger för att pausa. Tryck igen för att fortsätta.'
+                              StaticText, 0x115706300, {{76.0, 2650.5}, {192.0, 116.5}}, label: 'Kom inte fram'
+                          Other, 0x115706440, {{342.0, 74.0}, {30.0, 453.5}}, label: 'Vertikal rullningslist, 7 sidor', value: 0 %
+                            Other, 0x115706580, {{369.0, 77.0}, {3.0, 101.5}}
+                          Other, 0x1157066c0, {{342.0, 74.0}, {30.0, 453.5}}, label: 'Vertikal rullningslist, 7 sidor', value: 0 %
+                            Other, 0x115706800, {{369.0, 77.0}, {3.0, 101.5}}
+                        Button, 0x115706940, {{20.0, 547.5}, {335.0, 63.5}}, label: 'Starta ändå'
+                        Button, 0x115706a80, {{124.5, 620.5}, {126.0, 33.5}}, label: 'Prova igen'
+                Other, 0x115706bc0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x115706d00, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x1156ff5c0, pid: 34712, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x115706e40, pid: 34712, label: 'EarMind'
+  }

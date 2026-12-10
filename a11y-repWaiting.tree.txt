@@ -1,0 +1,22 @@
+Attributes: Application, 0x117150780, pid: 41752, label: 'EarMind'
+Element subtree:
+ →Application, 0x117150780, pid: 41752, label: 'EarMind'
+    Window (Main), 0x1171508c0, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x117150a00, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x117150b40, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x117150c80, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x117150dc0, {{0.0, 0.0}, {375.0, 667.0}}
+              StaticText, 0x117150f00, {{20.0, 32.0}, {335.0, 70.5}}, label: 'Fråga 4 av 5'
+                StaticText, 0x117151040, {{20.0, 32.0}, {269.5, 58.5}}, label: 'Fråga 4 av 5'
+                ProgressIndicator, 0x117151180, {{20.0, 98.5}, {335.0, 4.0}}, value: 80 %
+                  ProgressIndicator, 0x1171512c0, {{20.0, 88.5}, {335.0, 24.0}}, value: 80 %
+              StaticText, 0x117151400, {{26.0, 131.2}, {323.0, 352.0}}, label: 'Varför behöver cellen mitokondrier?'
+              StaticText, 0x117151540, {{49.2, 512.0}, {276.5, 63.5}}, label: 'Gör ljudet …'
+              Button, 0x117151680, {{20.0, 595.5}, {335.0, 63.5}}, label: 'Avsluta'
+Path to element:
+ →Application, 0x117150780, pid: 41752, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x117150640, pid: 41752, label: 'EarMind'
+  }

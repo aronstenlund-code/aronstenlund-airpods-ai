@@ -1,0 +1,55 @@
+Attributes: Application, 0x116c9c000, pid: 40984, label: 'EarMind'
+Element subtree:
+ →Application, 0x116c9c000, pid: 40984, label: 'EarMind'
+    Window, 0x116c9c140, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x116c9c280, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x116c9c3c0, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x116c9c500, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x116c9c640, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x116c9c780, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x116c9c8c0, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x116c9ca00, {{0.0, 0.0}, {375.0, 667.0}}
+            StaticText, 0x116c9cb40, {{20.0, 32.0}, {335.0, 128.5}}, label: 'Fråga 2 av 5 · Varv 2'
+              StaticText, 0x116c9cc80, {{20.0, 32.0}, {301.5, 116.5}}, label: 'Fråga 2 av 5 · Varv 2'
+              ProgressIndicator, 0x116c9cdc0, {{20.0, 156.5}, {335.0, 4.0}}, value: 40 %
+                ProgressIndicator, 0x116c9cf00, {{20.0, 146.5}, {335.0, 24.0}}, value: 40 %
+            StaticText, 0x116c9d040, {{38.0, 195.2}, {299.0, 282.0}}, label: 'Vad bildas vid fotosyntesen?'
+            StaticText, 0x116c9d180, {{63.8, 512.0}, {247.5, 63.5}}, label: 'Långt svar'
+            Button, 0x116c9d2c0, {{20.0, 595.5}, {335.0, 63.5}}, label: 'Avsluta'
+    Window (Main), 0x116c9d400, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x116c9d540, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x116c9d680, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x116c9d7c0, {{-375.0, -667.0}, {1125.0, 2001.0}}
+          Other, 0x116c9d900, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x116c9da40, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x116c9db80, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x116c9dcc0, {{-375.0, -667.0}, {1125.0, 2001.0}}
+        Other, 0x116c9de00, {{0.0, 30.0}, {375.0, 637.0}}
+          Button, 0x116c9df40, {{149.5, 25.0}, {76.0, 25.0}}, label: 'Handtag för blad', value: Utvidgad
+          Other, 0x116c9e080, {{0.0, 30.0}, {375.0, 637.0}}
+            Other, 0x116c9e1c0, {{0.0, 30.0}, {375.0, 637.0}}
+              Other, 0x116c9e300, {{0.0, 30.0}, {375.0, 637.0}}
+                Other, 0x116c9e440, {{0.0, 30.0}, {375.0, 637.0}}
+                  ScrollView, 0x116c9e580, {{0.0, 30.0}, {375.0, 637.0}}, identifier: 'ai.sheet'
+                    Other, 0x116c9e6c0, {{0.0, 30.0}, {375.0, 2254.5}}
+                      StaticText, 0x116c9e800, {{20.0, 58.0}, {264.5, 199.0}}, identifier: 'ai.title', label: 'Så görs ljudet och texten'
+                      StaticText, 0x116c9e940, {{20.0, 273.0}, {335.0, 993.5}}, identifier: 'ai.body', label: 'Det du skriver läses upp av ElevenLabs. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av Claude från Anthropic. De får texten, eller bilden du fotar, bara för att göra det.'
+                      StaticText, 0x116c9ea80, {{39.0, 1296.5}, {293.5, 464.5}}, identifier: 'ai.saved', label: 'Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.'
+                        Image, 0x116c9ebc0, {{39.0, 1300.5}, {55.0, 55.0}}, identifier: 'person.crop.circle', label: 'Konto'
+                        StaticText, 0x116c9ed00, {{111.0, 1296.5}, {221.5, 464.5}}, label: 'Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.'
+                      StaticText, 0x116c9ee40, {{44.5, 1790.0}, {289.5, 464.5}}, identifier: 'ai.stays', label: 'Din egen inspelning, videor och telefonens egen modell stannar på telefonen.'
+                        Image, 0x116c9ef80, {{44.5, 1794.0}, {35.0, 57.0}}, identifier: 'iphone', label: 'iphone'
+                        StaticText, 0x116c9f0c0, {{102.0, 1790.0}, {232.0, 464.5}}, label: 'Din egen inspelning, videor och telefonens egen modell stannar på telefonen.'
+                    Other, 0x116c9f200, {{342.0, 68.0}, {30.0, 463.5}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                      Other, 0x116c9f340, {{369.0, 71.0}, {3.0, 122.0}}
+                    Other, 0x116c9f480, {{342.0, 68.0}, {30.0, 463.5}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                      Other, 0x116c9f5c0, {{369.0, 71.0}, {3.0, 122.0}}
+                  Button, 0x116c9f700, {{20.0, 541.5}, {335.0, 69.5}}, identifier: 'ai.sheet', label: 'Jag förstår, fortsätt'
+                  Button, 0x116c9f840, {{20.0, 615.0}, {335.0, 44.0}}, identifier: 'ai.sheet', label: 'Inte nu'
+Path to element:
+ →Application, 0x116c9c000, pid: 40984, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x116c9f980, pid: 40984, label: 'EarMind'
+  }

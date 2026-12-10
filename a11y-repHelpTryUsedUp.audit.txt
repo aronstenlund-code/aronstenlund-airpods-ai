@@ -1,0 +1,23 @@
+repHelpTryUsedUp: 5 issues (contrast 3, dynamicType 2), audit 25 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Gör frågor' identifier='' frame={{20, 531}, {335, 63.5}}
+
+ISSUE 2 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Klistra in eller skriv några meningar. Räknas som 3 av dina frågor.' identifier='' frame={{32, 396.5}, {273, 253}}
+
+ISSUE 3 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='0 av 15 frågor kvar den här månaden.' identifier='' frame={{32, 653.5}, {266.5, 153}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Gör frågor' identifier='' frame={{20, 531}, {335, 63.5}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Inga frågor kvar den här månaden.' identifier='' frame={{86, 602.5}, {203, 56.5}}

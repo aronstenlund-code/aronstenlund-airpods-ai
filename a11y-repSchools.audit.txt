@@ -1,0 +1,15 @@
+repSchools: 3 issues (dynamicType 1, textClipped 2), audit 3 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Skolans prov' identifier='' frame={{16, 109}, {343, 142}}
+
+ISSUE 2 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Kungsholmens gymnasium' identifier='' frame={{32, 301}, {213, 249.5}}
+
+ISSUE 3 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Skolans prov' identifier='' frame={{16, 109}, {343, 142}}
