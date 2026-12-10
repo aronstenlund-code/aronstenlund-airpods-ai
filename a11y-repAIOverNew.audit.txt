@@ -1,0 +1,11 @@
+repAIOverNew: 2 issues (dynamicType 2), audit 4 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Inte nu' identifier='ai.sheet' frame={{20, 615}, {335, 44}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Jag förstår, fortsätt' identifier='ai.sheet' frame={{20, 541.5}, {335, 69.5}}

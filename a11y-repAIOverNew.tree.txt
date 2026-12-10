@@ -1,0 +1,114 @@
+Attributes: Application, 0x1187ca800, pid: 36446, label: 'EarMind'
+Element subtree:
+ →Application, 0x1187ca800, pid: 36446, label: 'EarMind'
+    Window, 0x1187cb5c0, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1187c9f40, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1187ca080, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x1187ca1c0, {{-375.0, -667.0}, {1125.0, 2001.0}}
+          Other, 0x1187ca300, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x1187ca440, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1187cb0c0, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1187cb480, {{-375.0, -667.0}, {1125.0, 2001.0}}
+        Other, 0x1187cb340, {{0.0, 30.0}, {375.0, 637.0}}
+          Other, 0x1187ca940, {{0.0, 30.0}, {375.0, 637.0}}
+            Other, 0x1187caa80, {{0.0, 30.0}, {375.0, 637.0}}
+              Other, 0x1187cabc0, {{0.0, 30.0}, {375.0, 637.0}}
+                Other, 0x1187cad00, {{0.0, 30.0}, {375.0, 637.0}}
+                  Other, 0x1187cae40, {{0.0, 30.0}, {375.0, 637.0}}
+                    NavigationBar, 0x1187caf80, {{0.0, 46.0}, {375.0, 54.0}}, identifier: 'Nytt prov'
+                      Other, 0x1187ca6c0, {{20.0, 50.0}, {83.5, 36.0}}, label: 'Avbryt'
+                        Other, 0x1187cb700, {{20.0, 50.0}, {83.5, 36.0}}
+                          Button, 0x1187cb840, {{20.0, 50.0}, {83.5, 36.0}}, label: 'Avbryt'
+                      StaticText, 0x1187cb980, {{143.0, 55.0}, {89.0, 26.0}}, label: 'Nytt prov'
+                      Button, 0x1187cbac0, {{318.5, 50.0}, {36.5, 36.0}}, label: 'Fråga om EarMind'
+                    Other, 0x1187cbc00, {{0.0, 30.0}, {375.0, 637.0}}
+                      Other, 0x1187cbd40, {{0.0, 30.0}, {375.0, 637.0}}
+                        Other, 0x1187cbe80, {{0.0, 30.0}, {375.0, 637.0}}
+                          Other, 0x1187d8000, {{0.0, 30.0}, {375.0, 637.0}}
+                            CollectionView, 0x1187d8140, {{0.0, 30.0}, {375.0, 637.0}}
+                              Other, 0x1187d8280, {{-16.0, -1174.0}, {407.0, 1420.5}}
+                              Other, 0x1187d83c0, {{0.0, 30.0}, {375.0, 637.0}}
+                              Other, 0x1187d8500, {{0.0, 30.0}, {375.0, 637.0}}
+                              Cell, 0x1187d8640, {{16.0, 135.0}, {343.0, 94.0}}
+                                Other, 0x1187d8780, {{16.0, 135.0}, {343.0, 94.0}}
+                                  Other, 0x1187d88c0, {{16.0, 135.0}, {343.0, 94.0}}
+                                Other, 0x1187d8a00, {{16.0, 135.0}, {343.0, 94.0}}
+                                  Other, 0x1187d8b40, {{16.0, 135.0}, {343.0, 94.0}}
+                                    Other, 0x1187d8c80, {{16.0, 135.0}, {343.0, 94.0}}
+                                      TextField, 0x1187d8dc0, {{32.0, 150.0}, {311.0, 64.0}}, label: 'Provets namn, valfritt', placeholderValue: 'Provets namn (valfritt)'
+                              Other, 0x1187d8f00, {{-16.0, 246.5}, {407.0, 160.0}}
+                              Cell, 0x1187d9040, {{16.0, 246.5}, {343.0, 83.5}}
+                                Other, 0x1187d9180, {{16.0, 246.5}, {343.0, 83.5}}
+                                Other, 0x1187d92c0, {{16.0, 246.5}, {343.0, 83.5}}
+                                  Other, 0x1187d9400, {{16.0, 246.5}, {343.0, 83.5}}
+                                    Other, 0x1187d9540, {{16.0, 246.5}, {343.0, 83.5}}
+                                      StaticText, 0x1187d9680, {{16.0, 246.5}, {343.0, 83.5}}, label: 'Gör'
+                              Cell, 0x1187d97c0, {{16.0, 330.0}, {343.0, 59.0}}
+                                Other, 0x1187d9900, {{16.0, 330.0}, {343.0, 59.0}}
+                                  Other, 0x1187d9a40, {{16.0, 330.0}, {343.0, 59.0}}
+                                    Other, 0x1187d9b80, {{16.0, 330.0}, {343.0, 59.0}}
+                                Other, 0x1187d9cc0, {{16.0, 330.0}, {343.0, 59.0}}
+                                  Other, 0x1187d9e00, {{16.0, 330.0}, {343.0, 59.0}}
+                                    Other, 0x1187d9f40, {{16.0, 330.0}, {343.0, 59.0}}
+                                      SegmentedControl, 0x1187da080, {{16.0, 344.0}, {343.0, 31.0}}
+                                        Button, 0x1187da1c0, {{16.0, 344.0}, {171.0, 32.0}}, label: 'Frågor', Selected
+                                        Button, 0x1187da300, {{187.0, 344.0}, {172.0, 32.0}}, label: 'Läs upp texten'
+                              Other, 0x1187da440, {{-16.0, 406.5}, {407.0, 602.5}}
+                              Cell, 0x1187da580, {{16.0, 424.0}, {343.0, 567.5}}
+                                Other, 0x1187da6c0, {{16.0, 424.0}, {343.0, 567.5}}
+                                  Other, 0x1187da800, {{16.0, 424.0}, {343.0, 567.5}}
+                                Other, 0x1187da940, {{16.0, 424.0}, {343.0, 567.5}}
+                                  Other, 0x1187daa80, {{16.0, 424.0}, {343.0, 567.5}}
+                                    Other, 0x1187dabc0, {{16.0, 424.0}, {343.0, 567.5}}
+                                      Button, 0x1187dad00, {{16.0, 424.0}, {343.0, 567.5}}, identifier: 'newDrill.ownDecks', label: 'Spela in själv – helt gratis'
+                                        Button, 0x1187dae40, {{32.0, 439.0}, {311.0, 537.5}}, label: 'Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst.'
+                                          Image, 0x1187daf80, {{25.5, 680.0}, {37.5, 55.5}}, identifier: 'mic', label: 'Mikrofon'
+                                          StaticText, 0x1187db0c0, {{68.0, 439.0}, {151.0, 125.5}}, label: 'Spela in själv'
+                                          StaticText, 0x1187db200, {{76.0, 571.5}, {198.5, 51.5}}, label: 'Helt gratis'
+                                          StaticText, 0x1187db340, {{68.0, 628.0}, {217.5, 348.5}}, label: 'Skriv frågor och svar och läs in dem med din röst.'
+                                          Image, 0x1187db480, {{318.0, 688.5}, {22.5, 39.0}}, identifier: 'chevron.right', label: 'Framåt'
+                              Other, 0x1187db5c0, {{342.0, 100.0}, {30.0, 411.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                                Other, 0x1187db700, {{369.0, 501.0}, {3.0, 7.0}}
+                              Other, 0x1187db840, {{342.0, 100.0}, {30.0, 411.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                                Other, 0x1187db980, {{369.0, 501.0}, {3.0, 7.0}}
+                            Button, 0x1187dbac0, {{20.0, 531.0}, {335.0, 63.5}}, label: 'Skapa frågor', Disabled
+                            StaticText, 0x1187dbc00, {{55.2, 602.5}, {264.5, 56.5}}, label: 'Lägg till minst en sida, bild eller text.'
+                    Other, 0x1187dbd40, {{0.0, 30.0}, {375.0, 637.0}}
+                      Other, 0x1187dbe80, {{0.0, 30.0}, {375.0, 637.0}}
+    Window (Main), 0x1187dc000, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1187dc140, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1187dc280, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x1187dc3c0, {{-375.0, -667.0}, {1125.0, 2001.0}}
+          Other, 0x1187dc500, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x1187dc640, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1187dc780, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1187dc8c0, {{-375.0, -667.0}, {1125.0, 2001.0}}
+        Other, 0x1187dca00, {{0.0, 30.0}, {375.0, 637.0}}
+          Button, 0x1187dcb40, {{149.5, 25.0}, {76.0, 25.0}}, label: 'Handtag för blad', value: Utvidgad
+          Other, 0x1187dcc80, {{0.0, 30.0}, {375.0, 637.0}}
+            Other, 0x1187dcdc0, {{0.0, 30.0}, {375.0, 637.0}}
+              Other, 0x1187dcf00, {{0.0, 30.0}, {375.0, 637.0}}
+                Other, 0x1187dd040, {{0.0, 30.0}, {375.0, 637.0}}
+                  ScrollView, 0x1187dd180, {{0.0, 30.0}, {375.0, 637.0}}, identifier: 'ai.sheet'
+                    Other, 0x1187dd2c0, {{0.0, 30.0}, {375.0, 2254.5}}
+                      StaticText, 0x1187dd400, {{20.0, 58.0}, {264.5, 199.0}}, identifier: 'ai.title', label: 'Så görs ljudet och texten'
+                      StaticText, 0x1187dd540, {{20.0, 273.0}, {335.0, 993.5}}, identifier: 'ai.body', label: 'Det du skriver läses upp av ElevenLabs. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av Claude från Anthropic. De får texten, eller bilden du fotar, bara för att göra det.'
+                      StaticText, 0x1187dd680, {{39.0, 1296.5}, {293.5, 464.5}}, identifier: 'ai.saved', label: 'Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.'
+                        Image, 0x1187dd7c0, {{39.0, 1300.5}, {55.0, 55.0}}, identifier: 'person.crop.circle', label: 'Konto'
+                        StaticText, 0x1187dd900, {{111.0, 1296.5}, {221.5, 464.5}}, label: 'Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.'
+                      StaticText, 0x1187dda40, {{44.5, 1790.0}, {289.5, 464.5}}, identifier: 'ai.stays', label: 'Din egen inspelning, videor och telefonens egen modell stannar på telefonen.'
+                        Image, 0x1187ddb80, {{44.5, 1794.0}, {35.0, 57.0}}, identifier: 'iphone', label: 'iphone'
+                        StaticText, 0x1187ddcc0, {{102.0, 1790.0}, {232.0, 464.5}}, label: 'Din egen inspelning, videor och telefonens egen modell stannar på telefonen.'
+                    Other, 0x1187dde00, {{342.0, 68.0}, {30.0, 463.5}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                      Other, 0x1187ddf40, {{369.0, 71.0}, {3.0, 122.0}}
+                    Other, 0x1187de080, {{342.0, 68.0}, {30.0, 463.5}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                      Other, 0x1187de1c0, {{369.0, 71.0}, {3.0, 122.0}}
+                  Button, 0x1187de300, {{20.0, 541.5}, {335.0, 69.5}}, identifier: 'ai.sheet', label: 'Jag förstår, fortsätt'
+                  Button, 0x1187de440, {{20.0, 615.0}, {335.0, 44.0}}, identifier: 'ai.sheet', label: 'Inte nu'
+Path to element:
+ →Application, 0x1187ca800, pid: 36446, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x1187de580, pid: 36446, label: 'EarMind'
+  }

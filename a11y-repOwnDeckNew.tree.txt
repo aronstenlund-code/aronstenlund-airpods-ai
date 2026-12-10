@@ -1,0 +1,77 @@
+Attributes: Application, 0x1181d52c0, pid: 33526, label: 'EarMind'
+Element subtree:
+ →Application, 0x1181d52c0, pid: 33526, label: 'EarMind'
+    Window (Main), 0x1181d5040, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1181d5180, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1181d5400, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x1181d5540, {{-375.0, -667.0}, {1125.0, 2001.0}}
+          Other, 0x1181d5680, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x1181d57c0, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1181d5900, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1181d5a40, {{-375.0, -667.0}, {1125.0, 2001.0}}
+        Other, 0x1181d5b80, {{0.0, 30.0}, {375.0, 637.0}}
+          Other, 0x1181d5cc0, {{0.0, 30.0}, {375.0, 637.0}}
+            Other, 0x1181d6f80, {{0.0, 30.0}, {375.0, 637.0}}
+              Other, 0x1181d7200, {{0.0, 30.0}, {375.0, 637.0}}
+                Other, 0x1181d5e00, {{0.0, 30.0}, {375.0, 637.0}}
+                  Other, 0x1181d75c0, {{0.0, 30.0}, {375.0, 637.0}}
+                    NavigationBar, 0x1181d6e40, {{0.0, 46.0}, {375.0, 54.0}}, identifier: 'Spela in själv'
+                      StaticText, 0x1181d5f40, {{125.5, 55.0}, {124.0, 26.0}}, label: 'Spela in själv'
+                      Other, 0x1181d6080, {{293.0, 50.0}, {62.0, 36.0}}, identifier: 'ownDeck.done', label: 'Klar'
+                        Other, 0x1181d61c0, {{293.0, 50.0}, {62.0, 36.0}}
+                          Button, 0x1181d6300, {{293.0, 50.0}, {62.0, 36.0}}, identifier: 'ownDeck.done', label: 'Klar'
+                    Other, 0x1181d6440, {{0.0, 30.0}, {375.0, 637.0}}
+                      Other, 0x1181d6580, {{0.0, 30.0}, {375.0, 637.0}}
+                        Other, 0x1181d66c0, {{0.0, 30.0}, {375.0, 637.0}}
+                          Other, 0x1181d6800, {{0.0, 30.0}, {375.0, 637.0}}
+                            CollectionView, 0x1181d6940, {{0.0, 30.0}, {375.0, 637.0}}
+                              Other, 0x1181d6a80, {{-16.0, -1174.0}, {407.0, 1457.5}}
+                              Other, 0x1181d6bc0, {{0.0, 30.0}, {375.0, 637.0}}
+                              Other, 0x1181d6d00, {{0.0, 30.0}, {375.0, 637.0}}
+                              Cell, 0x1181d7480, {{16.0, 100.0}, {343.0, 83.5}}
+                                Other, 0x1181d7700, {{16.0, 100.0}, {343.0, 83.5}}
+                                Other, 0x1181d7840, {{16.0, 100.0}, {343.0, 83.5}}
+                                  Other, 0x1181d7980, {{16.0, 100.0}, {343.0, 83.5}}
+                                    Other, 0x1181d7ac0, {{16.0, 100.0}, {343.0, 83.5}}
+                                      StaticText, 0x1181d7c00, {{16.0, 100.0}, {343.0, 83.5}}, label: 'Namn'
+                              Cell, 0x1181d7d40, {{16.0, 183.5}, {343.0, 94.0}}
+                                Other, 0x1181d7e80, {{16.0, 183.5}, {343.0, 94.0}}
+                                  Other, 0x1181e4000, {{16.0, 183.5}, {343.0, 94.0}}
+                                Other, 0x1181e4140, {{16.0, 183.5}, {343.0, 94.0}}
+                                  Other, 0x1181e4280, {{16.0, 183.5}, {343.0, 94.0}}
+                                    Other, 0x1181e43c0, {{16.0, 183.5}, {343.0, 94.0}}
+                                      TextField, 0x1181e4500, {{32.0, 198.5}, {311.0, 64.0}}, identifier: 'ownDeck.name', label: 'Namn', placeholderValue: 'T.ex. Glosor vecka 12'
+                                        Other, 0x1181e4640, {{42.0, 229.5}, {291.0, 30.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                          Other, 0x1181e4780, {{45.0, 256.5}, {285.0, 3.0}}
+                              Other, 0x1181e48c0, {{-16.0, 283.5}, {407.0, 879.5}}
+                              Cell, 0x1181e4a00, {{16.0, 283.5}, {343.0, 368.5}}
+                                Other, 0x1181e4b40, {{16.0, 283.5}, {343.0, 368.5}}
+                                Other, 0x1181e4c80, {{16.0, 283.5}, {343.0, 368.5}}
+                                  Other, 0x1181e4dc0, {{16.0, 283.5}, {343.0, 368.5}}
+                                    Other, 0x1181e4f00, {{16.0, 283.5}, {343.0, 368.5}}
+                                      StaticText, 0x1181e5040, {{16.0, 283.5}, {343.0, 368.5}}, identifier: 'ownDeck.firstSteps', label: 'Skriv frågan och svaret. Tryck Spela in och läs upp dem. Tryck sedan Öva.'
+                              Cell, 0x1181e5180, {{16.0, 652.0}, {343.0, 94.0}}
+                                Other, 0x1181e52c0, {{16.0, 652.0}, {343.0, 94.0}}
+                                  Other, 0x1181e5400, {{16.0, 652.0}, {343.0, 94.0}}
+                                Other, 0x1181e5540, {{16.0, 652.0}, {343.0, 94.0}}
+                                  Other, 0x1181e5680, {{16.0, 652.0}, {343.0, 94.0}}
+                                    Other, 0x1181e57c0, {{16.0, 652.0}, {343.0, 94.0}}
+                                      TextField, 0x1181e5900, {{32.0, 667.0}, {311.0, 64.0}}, identifier: 'ownCard.question', label: 'Fråga 1', placeholderValue: 'Fråga'
+                                        Other, 0x1181e5a40, {{32.0, 698.0}, {311.0, 30.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                          Other, 0x1181e5b80, {{35.0, 725.0}, {305.0, 3.0}}
+                              Other, 0x1181e5cc0, {{342.0, 100.0}, {30.0, 475.5}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                                Other, 0x1181e5e00, {{369.0, 565.5}, {3.0, 7.0}}
+                              Other, 0x1181e5f40, {{342.0, 100.0}, {30.0, 475.5}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                                Other, 0x1181e6080, {{369.0, 565.5}, {3.0, 7.0}}
+                            Button, 0x1181e61c0, {{0.0, 583.5}, {375.0, 83.5}}, identifier: 'ownDeck.practise', label: 'Öva', Disabled
+                              Image, 0x1181e6300, {{150.5, 617.5}, {17.5, 19.5}}, identifier: 'play.fill', label: 'Spela Upp', Disabled
+                              StaticText, 0x1181e6440, {{20.0, 595.5}, {335.0, 63.5}}, label: 'Öva', Disabled
+                    Other, 0x1181e6580, {{0.0, 30.0}, {375.0, 637.0}}
+                      Other, 0x1181e66c0, {{0.0, 30.0}, {375.0, 637.0}}
+Path to element:
+ →Application, 0x1181d52c0, pid: 33526, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x1181e6800, pid: 33526, label: 'EarMind'
+  }

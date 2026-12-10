@@ -1,0 +1,11 @@
+repSayTimeWheel: 2 issues (contrast 1, textClipped 1), audit 10 s
+
+
+
+ISSUE 1 [textClipped] Text clipped
+  Text of this element may be clipped at larger Dynamic Type sizes.
+  element: (none)
+
+ISSUE 2 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: (none)

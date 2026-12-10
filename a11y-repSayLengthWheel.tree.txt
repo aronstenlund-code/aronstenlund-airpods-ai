@@ -1,0 +1,199 @@
+Attributes: Application, 0x118aaf5c0, pid: 37846, label: 'EarMind'
+Element subtree:
+ →Application, 0x118aaf5c0, pid: 37846, label: 'EarMind'
+    Window (Main), 0x118aaf700, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x118aaf840, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x118aaf980, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x118aafac0, {{-375.0, -667.0}, {1125.0, 2001.0}}, identifier: 'PopoverDismissRegion', label: 'avfärda popup'
+          Other, 0x118aafc00, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x118aafd40, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x118aafe80, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x118ad4000, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Prov'
+                  Other, 0x118ad4140, {{20.0, 24.0}, {172.5, 36.0}}, label: '1,2k krediter kvar'
+                    Other, 0x118ad4280, {{20.0, 24.0}, {172.5, 36.0}}
+                      Button, 0x118ad43c0, {{20.0, 24.0}, {172.5, 36.0}}, label: '1,2k krediter kvar'
+                  StaticText, 0x118ad4500, {{208.5, 41.5}, {1.0, 1.0}}, label: 'Prov'
+                    Other, 0x118ad4640, {{208.5, 41.5}, {1.0, 1.0}}
+                      Other, 0x118ad4780, {{208.5, 41.5}, {1.0, 1.0}}
+                  Button, 0x118ad48c0, {{245.0, 24.0}, {47.5, 36.0}}, label: 'Inställningar'
+                  Button, 0x118ad4a00, {{308.5, 24.0}, {46.5, 36.0}}, label: 'Mer'
+                Other, 0x118ad4b40, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x118ad4c80, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x118ad4dc0, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x118ad4f00, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x118ad5040, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x118ad5180, {{-16.0, -1256.0}, {407.0, 2114.5}}
+                          Other, 0x118ad52c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x118ad5400, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x118ad5540, {{16.0, 78.0}, {343.0, 774.5}}
+                            Other, 0x118ad5680, {{16.0, 78.0}, {343.0, 774.5}}
+                              Other, 0x118ad57c0, {{16.0, 78.0}, {343.0, 774.5}}
+                                Other, 0x118ad5900, {{16.0, 78.0}, {343.0, 774.5}}
+                            Other, 0x118ad5a40, {{16.0, 78.0}, {343.0, 774.5}}
+                              Other, 0x118ad5b80, {{16.0, 78.0}, {343.0, 774.5}}
+                                Other, 0x118ad5cc0, {{16.0, 78.0}, {343.0, 774.5}}
+                                  StaticText, 0x118ad5e00, {{20.0, 78.1}, {245.5, 82.0}}, identifier: 'say.question', label: 'Vad vill du höra i örat?'
+                                  Image, 0x118ad5f40, {{41.5, 196.5}, {55.5, 55.5}}, identifier: 'square.and.pencil', label: 'Skapa'
+                                  StaticText, 0x118ad6080, {{105.0, 188.1}, {140.0, 72.0}}, label: 'Skriv eller klistra in'
+                                  Button, 0x118ad61c0, {{299.0, 202.0}, {44.0, 44.0}}, identifier: 'say.choice.close', label: 'Tillbaka till valen'
+                                  StaticText, 0x118ad6300, {{32.0, 270.1}, {25.0, 48.0}}, label: '›'
+                                  TextField, 0x118ad6440, {{65.0, 270.0}, {278.0, 96.0}}, label: 'Säg i AirPods', value: Fotosyntesen
+Växte...
+                                    Other, 0x118ad6580, {{65.0, 333.0}, {278.0, 30.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                      Other, 0x118ad66c0, {{68.0, 360.0}, {269.0, 3.0}}
+                                  StaticText, 0x118ad6800, {{65.0, 270.1}, {247.5, 96.0}}, label: 'Säg i AirPods'
+                                  Button, 0x118ad6940, {{32.0, 376.0}, {195.0, 44.0}}, identifier: 'say.writeForMe', label: 'Skriv åt mig'
+                                    Image, 0x118ad6a80, {{48.5, 384.0}, {23.5, 28.5}}, identifier: 'sparkles', label: 'Glitter'
+                                    StaticText, 0x118ad6bc0, {{32.0, 376.0}, {195.0, 44.0}}, label: 'Skriv åt mig'
+                                  Button, 0x118ad6d00, {{32.0, 428.0}, {180.5, 44.0}}, identifier: 'say.summarize', label: 'Sammanfatta'
+                                  Button, 0x118ad6e40, {{32.0, 482.0}, {268.0, 36.0}}, identifier: 'say.snap', label: 'eller fota en sida'
+                                    Image, 0x118ad6f80, {{36.0, 485.5}, {36.0, 28.0}}, identifier: 'camera', label: 'Kamera'
+                                    StaticText, 0x118ad70c0, {{32.0, 482.0}, {268.0, 36.0}}, label: 'eller fota en sida'
+                                  Other, 0x118ad7200, {{32.0, 527.9}, {311.0, 72.0}}, identifier: 'say.answers'
+                                    StaticText, 0x118ad7340, {{32.0, 527.9}, {129.5, 72.0}}, identifier: 'say.answers.words', label: 'Nu · 1 tim 30 min'
+                                    Button, 0x118ad7480, {{232.5, 542.0}, {110.5, 44.0}}, identifier: 'say.answers.change', label: 'Ändra'
+                                  Button, 0x118ad75c0, {{32.0, 610.0}, {311.0, 118.5}}, identifier: 'say.play', label: 'Spela nu, i 1 tim 30 min'
+                                    Image, 0x118ad7700, {{73.5, 656.0}, {23.0, 26.0}}, identifier: 'play.fill', label: 'Spela Upp'
+                                    StaticText, 0x118ad7840, {{32.0, 610.0}, {311.0, 118.5}}, label: 'Spela nu, i 1 tim 30 min'
+                                  Button, 0x118ad7980, {{32.0, 738.5}, {311.0, 44.0}}, identifier: 'say.band.add', label: 'Lägg till fler'
+                                    Image, 0x118ad7ac0, {{88.0, 748.0}, {25.0, 25.0}}, identifier: 'plus', label: 'Lägg Till'
+                                    StaticText, 0x118ad7c00, {{32.0, 738.5}, {311.0, 44.0}}, label: 'Lägg till fler'
+                                  Button, 0x118ad7d40, {{32.0, 792.5}, {311.0, 44.0}}, identifier: 'say.more', label: 'Mer'
+                                    StaticText, 0x118ad7e80, {{32.0, 792.5}, {311.0, 44.0}}, label: 'Mer'
+                                    Image, 0x118ad8000, {{205.5, 808.5}, {21.5, 12.5}}, identifier: 'chevron.down', label: 'Gå Nedåt'
+                          Other, 0x118ad8140, {{342.0, 74.0}, {30.0, 533.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x118ad8280, {{369.0, 597.0}, {3.0, 7.0}}
+                          Other, 0x118ad83c0, {{342.0, 74.0}, {30.0, 533.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x118ad8500, {{369.0, 597.0}, {3.0, 7.0}}
+                        Button, 0x118ad8640, {{20.0, 624.0}, {157.0, 34.0}}, label: 'Nytt prov'
+                          Image, 0x118ad8780, {{22.5, 626.5}, {29.0, 29.0}}, identifier: 'plus.circle.fill', label: 'Lägg Till'
+                          StaticText, 0x118ad88c0, {{20.0, 624.0}, {157.0, 34.0}}, label: 'Nytt prov'
+                Other, 0x118ad8a00, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x118ad8b40, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x118ad8c80, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x118ad8dc0, {{-375.0, -667.0}, {1125.0, 2001.0}}, identifier: 'PopoverDismissRegion', label: 'avfärda popup'
+        Other, 0x118ad8f00, {{8.0, 352.7}, {359.0, 306.3}}
+          Button, 0x118ad9040, {{151.1, 347.9}, {72.8, 23.9}}, label: 'Handtag för blad', value: Halv skärm
+          Other, 0x118ad9180, {{8.0, 352.7}, {359.0, 306.3}}
+            Other, 0x118ad92c0, {{8.0, 352.7}, {359.0, 306.3}}
+              Other, 0x118ad9400, {{8.0, 352.7}, {359.0, 306.3}}
+                Other, 0x118ad9540, {{8.0, 352.7}, {359.0, 306.3}}
+                  Other, 0x118ad9680, {{8.0, 352.7}, {359.0, 306.3}}, identifier: 'say.howLong.sheet'
+                    NavigationBar, 0x118ad97c0, {{8.0, 368.0}, {359.0, 51.7}}, identifier: 'Hur länge?'
+                      Other, 0x118ad9900, {{27.1, 371.8}, {79.9, 34.5}}, label: 'Avbryt'
+                        Other, 0x118ad9a40, {{27.1, 371.8}, {79.9, 34.5}}
+                          Button, 0x118ad9b80, {{27.1, 371.8}, {79.9, 34.5}}, label: 'Avbryt'
+                      StaticText, 0x118ad9cc0, {{137.7, 376.6}, {99.1, 24.9}}, label: 'Hur länge?'
+                      Other, 0x118ad9e00, {{288.5, 371.8}, {59.4, 34.5}}, identifier: 'say.howLong.done', label: 'Klar'
+                        Other, 0x118ad9f40, {{288.5, 371.8}, {59.4, 34.5}}
+                          Button, 0x118ada080, {{288.5, 371.8}, {59.4, 34.5}}, identifier: 'say.howLong.done', label: 'Klar'
+                    Other, 0x118ada1c0, {{8.0, 352.7}, {359.0, 306.3}}
+                      Other, 0x118ada300, {{8.0, 352.7}, {359.0, 306.3}}
+                        Other, 0x118ada440, {{8.0, 352.7}, {359.0, 306.3}}
+                          Other, 0x118ada580, {{8.0, 352.7}, {359.0, 306.3}}
+                            Picker, 0x118ada6c0, {{8.0, 435.9}, {179.5, 206.8}}, identifier: 'say.howLong.hours', label: 'tim'
+                              PickerWheel, 0x118ada800, {{8.0, 435.9}, {179.5, 206.8}}, value: 1 tim
+                                Other, 0x118ada940, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adaa80, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adabc0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adad00, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adae40, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adaf80, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adb0c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adb200, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adb340, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adb480, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adb5c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adb700, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adb840, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adb980, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adbac0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adbc00, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adbd40, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adbe80, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adc000, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adc140, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adc280, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adc3c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adc500, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adc640, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adc780, {{0.0, 0.0}, {0.0, 0.0}}
+                            Picker, 0x118adc8c0, {{187.5, 435.9}, {179.5, 206.8}}, identifier: 'say.howLong.minutes', label: 'min'
+                              PickerWheel, 0x118adca00, {{187.5, 435.9}, {179.5, 206.8}}, value: 30 min
+                                Other, 0x118adcb40, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adcc80, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adcdc0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adcf00, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118add040, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118add180, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118add2c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118add400, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118add540, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118add680, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118add7c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118add900, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adda40, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118addb80, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118addcc0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adde00, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118addf40, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118ade080, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118ade1c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118ade300, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118ade440, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118ade580, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118ade6c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118ade800, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118ade940, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adea80, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adebc0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118aded00, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adee40, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adef80, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adf0c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adf200, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adf340, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adf480, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adf5c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adf700, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adf840, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adf980, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adfac0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adfc00, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adfd40, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118adfe80, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af0000, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af0140, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af0280, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af03c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af0500, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af0640, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af0780, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af08c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af0a00, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af0b40, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af0c80, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af0dc0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af0f00, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af1040, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af1180, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af12c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af1400, {{0.0, 0.0}, {0.0, 0.0}}
+                                Other, 0x118af1540, {{0.0, 0.0}, {0.0, 0.0}}
+                    Other, 0x118af1680, {{8.0, 352.7}, {359.0, 306.3}}
+                      Other, 0x118af17c0, {{8.0, 352.7}, {359.0, 306.3}}
+          Other, 0x118af1900, {{8.0, 352.7}, {359.0, 306.3}}
+            Other, 0x118af1a40, {{8.0, 352.7}, {359.0, 306.3}}
+              Other, 0x118af1b80, {{8.0, 352.7}, {359.0, 306.3}}
+                Other, 0x118af1cc0, {{8.0, 352.7}, {359.0, 306.3}}
+                  Other, 0x118af1e00, {{8.0, 352.7}, {359.0, 306.3}}
+                    Other, 0x118af1f40, {{8.0, 352.7}, {359.0, 306.3}}
+                Other, 0x118af2080, {{8.0, 352.7}, {359.0, 306.3}}
+                  Other, 0x118af21c0, {{8.0, 352.7}, {359.0, 306.3}}
+Path to element:
+ →Application, 0x118aaf5c0, pid: 37846, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x118af2300, pid: 37846, label: 'EarMind'
+  }

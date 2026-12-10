@@ -1,0 +1,15 @@
+repOwnDeck: 3 issues (contrast 1, dynamicType 2), audit 7 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: (none)
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Klar' identifier='ownDeck.done' frame={{293, 50.000000000000007}, {62, 35.999999999999993}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Öva' identifier='' frame={{20, 595.5}, {335, 63.5}}
