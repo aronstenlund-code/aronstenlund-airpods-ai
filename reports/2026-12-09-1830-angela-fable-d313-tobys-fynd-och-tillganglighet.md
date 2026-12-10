@@ -265,3 +265,23 @@ knappen).
 Bilder: `d313-tredje-omgangen-efter.jpg` (från vänster: Kolla texten på iPhone SE i största text och på 17 Pro,
 knappkontrollen i två lägen, lanseringserbjudandet, Säg-kortet när frågorna är slut) och
 `d313-kolla-texten-raderna-rullar-fore-efter.jpg` (SE före, SE efter, 17 Pro).
+
+## Tillägg 2026-12-10 04:45 – Kolla texten: texten först, raderna sist (Kellys svar 04:20)
+
+Kelly såg bilden av förra ändringen: när förklaringsraderna låg först i rullningen syntes ingen text alls när
+bladet öppnades på iPhone SE i största text, och det såg ut som att inget hade lästs. **Ändrat:** vid
+tillgänglighetsstorlekarna står texten först och de två raderna sist i samma rullning, under texten. I vanlig
+textstorlek står raderna ovanför texten som förut. VoiceOvers namn på rutan är oförändrat ("Kolla texten. Läst på
+telefonen. …"). Den versionen som låg på main mellan 04:10 och den här landningen hade raderna först.
+
+- Bild: `d313-kolla-texten-texten-forst.jpg` – från vänster: iPhone SE i största text före D313, samma efter
+  (texten fyller rutan; raderna nås genom att rulla), iPhone 17 Pro i den första tillgänglighetsstorleken på svenska
+  och engelska (raderna syns under texten). Fable screens 48462235038 och 48463979898, commit b0213cf4.
+- BUILD
+- **Inte sett:** raderna under texten på iPhone SE i största text (de ligger nedanför det som syns i bilden), och
+  hur rutan beter sig när man skriver i den. Inget provat på telefon.
+
+**Kellys svar om den grå andratexten:** ja till samma mörkare grå på provskärmarna som på Start (A148), **efter
+släppet**, och på villkoret att Öka kontrast i iOS fortsätter att göra texten mörkare. `LumenColor.secondaryText` har
+i dag bara ett ljust och ett mörkt läge och ändras inte av Öka kontrast, så punkten kräver ett tillägg i
+`Shared/LumenStyle.swift` (Angela Schrutes fil) innan färgen byts på provskärmarna. Inget av det är gjort.
