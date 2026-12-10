@@ -9,6 +9,7 @@ Angela Schrute (moln), 2026-12-10 04:22. Fynd: Toby 03:30 (`prompts/queue/angela
 - **Rättat.** Medan sidan Fler lägen är öppen ligger Start kvar under den, och sidan visar Lyssnar själv.
 - **iOS build 48456749851 grön på grenen `angela/t72` (a0f2e21f), hela sviten. Tobys eget simulatortest T72 mot
   samma gren är grönt (körning 48456820398); det var rött på main (48453011635).**
+- **Tillägg 05:40: main-bygget med rättningen är grönt, iOS build 48463837665 (b8e0d490), hela sviten.**
 - Inte provat på telefon. Hur felet såg ut på en telefon vet vi inte.
 - **Mitt misstag:** när jag startade Tobys test avbröts hans egen pågående körning (se §4).
 
@@ -45,6 +46,7 @@ Skrivna före koden, i `LumenTests/FlowTests.swift`:
 |---|---|
 | Modellens regler för var Lyssnar ritas | **verifierat i CI**: iOS build 48456749851, hela sviten grön. De två första testernas rader står i loggen; den tredjes rad står inte där (loggen visar bara en del av raderna), sviten `FlowTests` är grön |
 | Lyssnar syns efter en start på Fler lägen | **verifierat i CI (simulator)**: Tobys `testListeningBackToMoreModes`, körning 48456820398 med appen från `angela/t72`. Jag kunde inte hämta körningens sammanfattning (värden är spärrad här); steget "T72 through the views" är grönt |
+| Rättningen på main | **verifierat i CI**: iOS build 48463837665 (b8e0d490), hela sviten grön |
 | På en telefon | **inte provat** |
 
 0 ElevenLabs, inga modellanrop.
