@@ -1,0 +1,15 @@
+repNotesNothing: 3 issues (contrast 1, dynamicType 2), audit 2 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Klar' identifier='noteCheck.done' frame={{326.33333333333331, 82}, {55.666666666666686, 36}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999993, 82}, {73.333333333333314, 36}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Klar' identifier='noteCheck.done' frame={{326.33333333333331, 82}, {55.666666666666686, 36}}
