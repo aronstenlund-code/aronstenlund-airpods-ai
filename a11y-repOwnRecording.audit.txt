@@ -1,0 +1,63 @@
+repOwnRecording: 15 issues (contrast 10, dynamicType 4, textClipped 1), audit 16 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Klar' identifier='ownDeck.done' frame={{326.33333333333331, 82}, {55.666666666666686, 36}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Stoppa' identifier='' frame={{313, 674.16666666666674}, {57, 20.333333333333258}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='0:04' identifier='' frame={{54, 674.16666666666674}, {35.666666666666671, 20.333333333333258}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Öva' identifier='' frame={{20, 758}, {362, 50.333333333333371}}
+
+ISSUE 5 [textClipped] Text clipped
+  Text of this element may be clipped at larger Dynamic Type sizes.
+  element: (none)
+
+ISSUE 6 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Öva' identifier='' frame={{20, 758}, {362, 50.333333333333371}}
+
+ISSUE 7 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Namn' identifier='' frame={{16, 132}, {370, 40.333333333333343}}
+
+ISSUE 8 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Inte inspelad · läses av telefonen' identifier='' frame={{172.66666666666666, 794.5}, {197.33333333333334, 15.666666666666629}}
+
+ISSUE 9 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='0:03' identifier='' frame={{32, 304.33333333333337}, {75.666666666666671, 20.333333333333314}}
+
+ISSUE 10 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Spela in igen' identifier='' frame={{233, 304.33333333333337}, {137, 20.333333333333314}}
+
+ISSUE 11 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='0:06' identifier='' frame={{32, 430.33333333333331}, {75.666666666666671, 20.333333333333371}}
+
+ISSUE 12 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Spela in igen' identifier='' frame={{233, 430.33333333333331}, {137, 20.333333333333371}}
+
+ISSUE 13 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='0:02' identifier='' frame={{32, 546.33333333333326}, {75.666666666666671, 20.333333333333371}}
+
+ISSUE 14 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Spela in igen' identifier='' frame={{233, 546.33333333333326}, {137, 20.333333333333371}}
+
+ISSUE 15 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Spela in' identifier='' frame={{32, 792.33333333333337}, {100.33333333333331, 20.333333333333258}}

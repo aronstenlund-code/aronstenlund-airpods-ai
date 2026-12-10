@@ -1,0 +1,35 @@
+repAISheet: 8 issues (dynamicType 2, textClipped 6), audit 12 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Jag förstår, fortsätt' identifier='ai.sheet' frame={{27.203980099502488, 718.1293532338309}, {347.59203980099511, 61.452736318407915}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Inte nu' identifier='ai.sheet' frame={{27.203980099502488, 783.42288557213942}, {347.59203980099511, 42.248756218905442}}
+
+ISSUE 3 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Så görs ljudet och texten' identifier='ai.title' frame={{27.203980099502488, 387.82089552238807}, {242.93034825870649, 25.285240464344952}}
+
+ISSUE 4 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Din egen inspelning, videor och telefonens egen modell stannar på telefonen.' identifier='' frame={{79.054726368159209, 624.99004975124376}, {282.29850746268659, 36.487562189054756}}
+
+ISSUE 5 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Det du skriver läses upp av ElevenLabs. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av Claude från Anthropic. De får texten, eller bilden du fotar, bara för att göra det.' identifier='ai.body' frame={{27.203980099502488, 428.469320066335}, {347.59203980099511, 104.02155887230509}}
+
+ISSUE 6 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.' identifier='' frame={{79.054726368159209, 561.29684908789386}, {267.57545605306797, 36.487562189054756}}
+
+ISSUE 7 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 9 label='Jag förstår, fortsätt' identifier='ai.sheet' frame={{27.203980099502488, 718.1293532338309}, {347.59203980099511, 61.452736318407915}}
+
+ISSUE 8 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 9 label='Inte nu' identifier='ai.sheet' frame={{27.203980099502488, 783.42288557213942}, {347.59203980099511, 42.248756218905442}}

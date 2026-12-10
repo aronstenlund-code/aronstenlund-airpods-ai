@@ -1,0 +1,127 @@
+Attributes: Application, 0x1178de940, pid: 34835, label: 'EarMind'
+Element subtree:
+ →Application, 0x1178de940, pid: 34835, label: 'EarMind'
+    Window (Main), 0x1178df480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1178df0c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1178dea80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1178de1c0, {{-402.0, -874.0}, {1206.0, 2622.0}}, identifier: 'PopoverDismissRegion', label: 'avfärda popup'
+          Other, 0x1178df200, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1178def80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1178de440, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x1178de580, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Prov'
+                  Other, 0x1178de6c0, {{20.0, 66.0}, {144.7, 36.0}}, label: '1,2k krediter kvar'
+                    Other, 0x1178dee40, {{20.0, 66.0}, {144.7, 36.0}}
+                      Button, 0x1178df700, {{20.0, 66.0}, {144.7, 36.0}}, label: '1,2k krediter kvar'
+                  StaticText, 0x1178df340, {{200.3, 83.3}, {1.0, 1.3}}, label: 'Prov'
+                    Other, 0x1178df5c0, {{200.3, 83.3}, {1.0, 1.3}}
+                      Other, 0x1178de080, {{200.3, 83.3}, {1.0, 1.3}}
+                  Button, 0x1178ded00, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Inställningar'
+                Other, 0x1178de300, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1178ddcc0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1178df840, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1178dde00, {{0.0, 0.0}, {402.0, 874.0}}
+                        CollectionView, 0x1178ddb80, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1178debc0, {{-16.0, -1628.0}, {434.0, 2512.0}}
+                          Other, 0x1178dda40, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1178df980, {{0.0, 0.0}, {402.0, 874.0}}
+                          Cell, 0x1178dfac0, {{16.0, 120.0}, {370.0, 758.0}}
+                            Other, 0x1178dfc00, {{16.0, 120.0}, {370.0, 758.0}}
+                              Other, 0x1178dfd40, {{16.0, 120.0}, {370.0, 758.0}}
+                                Other, 0x1178dfe80, {{16.0, 120.0}, {370.0, 758.0}}
+                            Other, 0x117908000, {{16.0, 120.0}, {370.0, 758.0}}
+                              Other, 0x117908140, {{16.0, 120.0}, {370.0, 758.0}}
+                                Other, 0x117908280, {{16.0, 120.0}, {370.0, 758.0}}
+                                  StaticText, 0x1179083c0, {{20.0, 120.0}, {223.3, 26.3}}, identifier: 'say.question', label: 'Vad vill du höra i örat?'
+                                  Image, 0x117908500, {{35.0, 187.3}, {18.0, 18.0}}, identifier: 'square.and.pencil', label: 'Skapa'
+                                  StaticText, 0x117908640, {{61.0, 187.4}, {136.0, 18.0}}, label: 'Skriv eller klistra in'
+                                  Button, 0x117908780, {{326.0, 174.3}, {44.0, 44.0}}, identifier: 'say.choice.close', label: 'Tillbaka till valen'
+                                  StaticText, 0x1179088c0, {{32.0, 228.4}, {10.7, 20.3}}, label: '›'
+                                  TextField, 0x117908a00, {{50.7, 228.3}, {319.3, 64.3}}, label: 'Säg i AirPods', value: Fotosyntesen
+Växte...
+                                    Other, 0x117908b40, {{50.7, 259.7}, {319.3, 30.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                      Other, 0x117908c80, {{53.7, 286.7}, {310.3, 3.0}}
+                                  StaticText, 0x117908dc0, {{50.7, 228.4}, {315.3, 64.3}}, label: 'Säg i AirPods'
+                                  Button, 0x117908f00, {{32.0, 302.7}, {135.3, 44.0}}, identifier: 'say.writeForMe', label: 'Skriv åt mig'
+                                    Image, 0x117909040, {{47.3, 316.3}, {14.0, 17.0}}, identifier: 'sparkles', label: 'Glitter'
+                                    StaticText, 0x117909180, {{32.0, 302.7}, {135.3, 44.0}}, label: 'Skriv åt mig'
+                                  Button, 0x1179092c0, {{175.3, 302.7}, {124.0, 44.0}}, identifier: 'say.summarize', label: 'Sammanfatta'
+                                  Button, 0x117909400, {{32.0, 356.7}, {153.0, 44.0}}, identifier: 'say.snap', label: 'eller fota en sida'
+                                    Image, 0x117909540, {{32.7, 369.7}, {23.0, 18.0}}, identifier: 'camera', label: 'Kamera'
+                                    StaticText, 0x117909680, {{32.0, 356.7}, {153.0, 44.0}}, label: 'eller fota en sida'
+                                  StaticText, 0x1179097c0, {{32.0, 410.6}, {34.0, 18.0}}, label: 'När?'
+                                  Other, 0x117909900, {{32.0, 434.7}, {338.0, 48.0}}, identifier: 'say.when'
+                                    Button, 0x117909a40, {{32.0, 434.7}, {105.7, 48.0}}, label: 'Nu'
+                                    Button, 0x117909b80, {{143.7, 434.7}, {115.0, 48.0}}, label: 'Om en timme'
+                                    Button, 0x117909cc0, {{264.7, 434.7}, {105.3, 48.0}}, identifier: 'say.when.choose', label: '07:00', Selected
+                                  StaticText, 0x117909e00, {{32.0, 488.6}, {338.0, 33.7}}, label: 'Du får en påminnelse 07:00. Tryck på den, så börjar det i dina AirPods.'
+                                  StaticText, 0x117909f40, {{32.0, 532.3}, {77.3, 18.0}}, label: 'Hur länge?'
+                                  Other, 0x11790a080, {{32.0, 556.3}, {338.0, 102.0}}, identifier: 'say.howLong'
+                                    Button, 0x11790a1c0, {{32.0, 556.3}, {108.7, 48.0}}, label: 'En gång'
+                                    Button, 0x11790a300, {{146.7, 556.3}, {108.7, 48.0}}, label: 'I en kvart'
+                                    Button, 0x11790a440, {{261.3, 556.3}, {108.7, 48.0}}, label: 'I en timme'
+                                    Button, 0x11790a580, {{32.0, 610.3}, {166.0, 48.0}}, label: 'Tills jag stoppar'
+                                    Button, 0x11790a6c0, {{204.0, 610.3}, {166.0, 48.0}}, identifier: 'say.howLong.choose', label: '1 tim 30 min', Selected
+                                  StaticText, 0x11790a800, {{32.0, 664.3}, {84.7, 15.7}}, identifier: 'say.battery', label: 'I 1 tim 30 min.'
+                                  Button, 0x11790a940, {{32.0, 690.0}, {338.0, 64.0}}, identifier: 'say.play', label: 'Spela 07:00'
+                                    Image, 0x11790aa80, {{135.0, 713.0}, {15.7, 17.7}}, identifier: 'play.fill', label: 'Spela Upp'
+                                    StaticText, 0x11790abc0, {{32.0, 690.0}, {338.0, 64.0}}, label: 'Spela 07:00'
+                                  Button, 0x11790ad00, {{32.0, 764.0}, {338.0, 44.0}}, identifier: 'say.band.add', label: 'Lägg till fler'
+                                    Image, 0x11790ae40, {{142.7, 778.0}, {16.0, 16.0}}, identifier: 'plus', label: 'Lägg Till'
+                                    StaticText, 0x11790af80, {{32.0, 764.0}, {338.0, 44.0}}, label: 'Lägg till fler'
+                                  Button, 0x11790b0c0, {{32.0, 818.0}, {338.0, 44.0}}, identifier: 'say.more', label: 'Mer'
+                                    StaticText, 0x11790b200, {{32.0, 818.0}, {338.0, 44.0}}, label: 'Mer'
+                                    Image, 0x11790b340, {{212.3, 837.3}, {9.7, 5.7}}, identifier: 'chevron.down', label: 'Gå Nedåt'
+                          Other, 0x11790b480, {{369.0, 116.0}, {30.0, 664.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x11790b5c0, {{396.0, 770.0}, {3.0, 7.0}}
+                          Other, 0x11790b700, {{369.0, 116.0}, {30.0, 664.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x11790b840, {{396.0, 770.0}, {3.0, 7.0}}
+                        Button, 0x11790b980, {{20.0, 804.0}, {100.3, 20.3}}, label: 'Nytt prov'
+                          Image, 0x11790bac0, {{21.3, 805.3}, {17.3, 17.3}}, identifier: 'plus.circle.fill', label: 'Lägg Till'
+                          StaticText, 0x11790bc00, {{20.0, 804.0}, {100.3, 20.3}}, label: 'Nytt prov'
+                        Button, 0x11790bd40, {{295.3, 804.0}, {86.7, 20.3}}, label: 'Öppna länk'
+                Other, 0x11790be80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11790c000, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11790c140, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11790c280, {{-402.0, -874.0}, {1206.0, 2622.0}}, identifier: 'PopoverDismissRegion', label: 'avfärda popup'
+        Other, 0x11790c3c0, {{8.0, 526.1}, {386.0, 339.9}}
+          Button, 0x11790c500, {{164.5, 521.3}, {73.0, 24.0}}, label: 'Handtag för blad', value: Halv skärm
+          Other, 0x11790c640, {{8.0, 526.1}, {386.0, 339.9}}
+            Other, 0x11790c780, {{8.0, 526.1}, {386.0, 339.9}}
+              Other, 0x11790c8c0, {{8.0, 526.1}, {386.0, 339.9}}
+                Other, 0x11790ca00, {{8.0, 526.1}, {386.0, 339.9}}
+                  Other, 0x11790cb40, {{8.0, 526.1}, {386.0, 339.9}}, identifier: 'say.when.sheet'
+                    NavigationBar, 0x11790cc80, {{8.0, 541.5}, {386.0, 51.9}}, identifier: 'När ska det börja?'
+                      Other, 0x11790cdc0, {{27.2, 545.3}, {70.4, 34.6}}, label: 'Avbryt'
+                        Other, 0x11790cf00, {{27.2, 545.3}, {70.4, 34.6}}
+                          Button, 0x11790d040, {{27.2, 545.3}, {70.4, 34.6}}, label: 'Avbryt'
+                      StaticText, 0x11790d180, {{131.9, 552.7}, {138.3, 19.8}}, label: 'När ska det börja?'
+                        Other, 0x11790d2c0, {{131.9, 552.7}, {138.3, 19.8}}
+                          StaticText, 0x11790d400, {{131.9, 552.8}, {138.3, 19.5}}, label: 'När ska det börja?'
+                      Other, 0x11790d540, {{321.3, 545.3}, {53.5, 34.6}}, identifier: 'say.when.done', label: 'Klar'
+                        Other, 0x11790d680, {{321.3, 545.3}, {53.5, 34.6}}
+                          Button, 0x11790d7c0, {{321.3, 545.3}, {53.5, 34.6}}, identifier: 'say.when.done', label: 'Klar'
+                    Other, 0x11790d900, {{8.0, 526.1}, {386.0, 339.9}}
+                      Other, 0x11790da40, {{8.0, 526.1}, {386.0, 339.9}}
+                        Other, 0x11790db80, {{8.0, 526.1}, {386.0, 339.9}}
+                          Other, 0x11790dcc0, {{8.0, 526.1}, {386.0, 339.9}}
+                            DatePicker, 0x11790de00, {{47.4, 609.6}, {307.3, 207.4}}, identifier: 'say.when.wheel', label: 'När ska det börja?'
+                              Picker, 0x11790df40, {{47.4, 609.6}, {307.3, 207.4}}
+                                PickerWheel, 0x11790e080, {{146.3, 573.6}, {56.7, 279.4}}, value: klockan 07
+                                PickerWheel, 0x11790e1c0, {{207.7, 573.6}, {48.0, 279.4}}, value: 00 minuter
+                    Other, 0x11790e300, {{8.0, 526.1}, {386.0, 339.9}}
+                      Other, 0x11790e440, {{8.0, 526.1}, {386.0, 339.9}}
+          Other, 0x11790e580, {{8.0, 526.1}, {386.0, 339.9}}
+            Other, 0x11790e6c0, {{8.0, 526.1}, {386.0, 339.9}}
+              Other, 0x11790e800, {{8.0, 526.1}, {386.0, 339.9}}
+                Other, 0x11790e940, {{8.0, 526.1}, {386.0, 339.9}}
+                  Other, 0x11790ea80, {{8.0, 526.1}, {386.0, 339.9}}
+                    Other, 0x11790ebc0, {{8.0, 526.1}, {386.0, 339.9}}
+                Other, 0x11790ed00, {{8.0, 526.1}, {386.0, 339.9}}
+                  Other, 0x11790ee40, {{8.0, 526.1}, {386.0, 339.9}}
+Path to element:
+ →Application, 0x1178de940, pid: 34835, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x11790ef80, pid: 34835, label: 'EarMind'
+  }

@@ -1,0 +1,183 @@
+Attributes: Application, 0x1164f70c0, pid: 31145, label: 'EarMind'
+Element subtree:
+ →Application, 0x1164f70c0, pid: 31145, label: 'EarMind'
+    Window (Main), 0x1164f7200, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1164f7340, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1164f7480, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1164f7c00, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x1164f6580, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1164f75c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1164f7980, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1164f7ac0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x1164f7840, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x1164f57c0, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x1164f5900, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x1164f5a40, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x1164f5b80, {{0.0, 62.0}, {402.0, 812.0}}
+                  Other, 0x1164f5cc0, {{0.0, 62.0}, {402.0, 812.0}}
+                    NavigationBar, 0x1164f5e00, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'Spela in själv'
+                      StaticText, 0x1164f5f40, {{149.3, 89.7}, {103.0, 20.7}}, label: 'Spela in själv'
+                      Other, 0x1164f6080, {{326.3, 82.0}, {55.7, 36.0}}, identifier: 'ownDeck.done', label: 'Klar'
+                        Other, 0x1164f61c0, {{326.3, 82.0}, {55.7, 36.0}}
+                          Button, 0x1164f6300, {{326.3, 82.0}, {55.7, 36.0}}, identifier: 'ownDeck.done', label: 'Klar'
+                    Other, 0x1164f6440, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x1164f7700, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x1164f7e80, {{0.0, 62.0}, {402.0, 812.0}}
+                          Other, 0x1164f7d40, {{0.0, 62.0}, {402.0, 812.0}}
+                            CollectionView, 0x1164f66c0, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x1164f6800, {{-16.0, -1492.0}, {434.0, 1722.3}}
+                              Other, 0x1164f6940, {{0.0, 62.0}, {402.0, 812.0}}
+                              Other, 0x1164f6a80, {{0.0, 62.0}, {402.0, 812.0}}
+                              Cell, 0x1164f6bc0, {{16.0, 132.0}, {370.0, 40.3}}
+                                Other, 0x1164f6d00, {{16.0, 132.0}, {370.0, 40.3}}
+                                Other, 0x1164fc000, {{16.0, 132.0}, {370.0, 40.3}}
+                                  Other, 0x1164fc140, {{16.0, 132.0}, {370.0, 40.3}}
+                                    Other, 0x1164fc280, {{16.0, 132.0}, {370.0, 40.3}}
+                                      StaticText, 0x1164fc3c0, {{16.0, 132.0}, {370.0, 40.3}}, label: 'Namn'
+                              Cell, 0x1164fc500, {{16.0, 172.3}, {370.0, 52.0}}
+                                Other, 0x1164fc640, {{16.0, 172.3}, {370.0, 52.0}}
+                                  Other, 0x1164fc780, {{16.0, 172.3}, {370.0, 52.0}}
+                                Other, 0x1164fc8c0, {{16.0, 172.3}, {370.0, 52.0}}
+                                  Other, 0x1164fca00, {{16.0, 172.3}, {370.0, 52.0}}
+                                    Other, 0x1164fcb40, {{16.0, 172.3}, {370.0, 52.0}}
+                                      TextField, 0x1164fcc80, {{32.0, 187.3}, {338.0, 22.0}}, identifier: 'ownDeck.name', label: 'Namn', value: Biologi kapitel 3
+                                        Other, 0x1164fcdc0, {{42.0, 195.3}, {318.0, 11.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                          Other, 0x1164fcf00, {{45.0, 203.3}, {312.0, 3.0}}
+                              Other, 0x1164fd040, {{-16.0, 230.3}, {434.0, 242.0}}
+                              Cell, 0x1164fd180, {{16.0, 236.3}, {370.0, 52.0}}
+                                Other, 0x1164fd2c0, {{16.0, 236.3}, {370.0, 52.0}}
+                                  Other, 0x1164fd400, {{16.0, 236.3}, {370.0, 52.0}}
+                                Other, 0x1164fd540, {{16.0, 236.3}, {370.0, 52.0}}
+                                  Other, 0x1164fd680, {{16.0, 236.3}, {370.0, 52.0}}
+                                    Other, 0x1164fd7c0, {{16.0, 236.3}, {370.0, 52.0}}
+                                      TextField, 0x1164fd900, {{32.0, 251.3}, {338.0, 22.0}}, identifier: 'ownCard.question', label: 'Fråga 1', value: Vad gör mitokondri...
+                                        Other, 0x1164fda40, {{32.0, 259.3}, {338.0, 11.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                          Other, 0x1164fdb80, {{35.0, 267.3}, {332.0, 3.0}}
+                              Cell, 0x1164fdcc0, {{16.0, 288.3}, {370.0, 52.0}}
+                                Other, 0x1164fde00, {{16.0, 288.3}, {370.0, 52.0}}
+                                  Other, 0x1164fdf40, {{16.0, 288.3}, {370.0, 52.0}}
+                                Other, 0x1164fe080, {{16.0, 288.3}, {370.0, 52.0}}
+                                  Other, 0x1164fe1c0, {{16.0, 288.3}, {370.0, 52.0}}
+                                    Other, 0x1164fe300, {{16.0, 288.3}, {370.0, 52.0}}
+                                      Button, 0x1164fe440, {{32.0, 304.3}, {75.7, 20.3}}, identifier: 'ownCard.recordQuestion.play', label: 'Spela upp frågan, 3 sekunder', Disabled
+                                        Image, 0x1164fe580, {{37.0, 305.3}, {16.0, 18.0}}, identifier: 'play.fill', label: 'Spela Upp', Disabled
+                                        StaticText, 0x1164fe6c0, {{32.0, 304.3}, {75.7, 20.3}}, label: '0:03', Disabled
+                                      Button, 0x1164fe800, {{233.0, 304.3}, {137.0, 20.3}}, identifier: 'ownCard.recordQuestion', label: 'Spela in frågan igen', Disabled
+                                        Image, 0x1164fe940, {{235.7, 303.0}, {19.0, 23.0}}, identifier: 'arrow.counterclockwise', label: 'arrow.counterclockwise', Disabled
+                                        StaticText, 0x1164fea80, {{233.0, 304.3}, {137.0, 20.3}}, label: 'Spela in igen', Disabled
+                              Other, 0x1164febc0, {{32.0, 287.3}, {338.0, 1.0}}
+                              Cell, 0x1164fed00, {{16.0, 340.3}, {370.0, 74.0}}
+                                Other, 0x1164fee40, {{16.0, 340.3}, {370.0, 74.0}}
+                                  Other, 0x1164fef80, {{16.0, 340.3}, {370.0, 74.0}}
+                                Other, 0x1164ff0c0, {{16.0, 340.3}, {370.0, 74.0}}
+                                  Other, 0x1164ff200, {{16.0, 340.3}, {370.0, 74.0}}
+                                    Other, 0x1164ff340, {{16.0, 340.3}, {370.0, 74.0}}
+                                      TextField, 0x1164ff480, {{32.0, 355.3}, {338.0, 44.0}}, identifier: 'ownCard.answer', label: 'Svar 1', value: Den omvandlar näri...
+                                        Other, 0x1164ff5c0, {{32.0, 374.3}, {338.0, 22.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                          Other, 0x1164ff700, {{35.0, 393.3}, {332.0, 3.0}}
+                              Other, 0x1164ff840, {{32.0, 339.3}, {338.0, 1.0}}
+                              Cell, 0x1164ff980, {{16.0, 414.3}, {370.0, 52.0}}
+                                Other, 0x1164ffac0, {{16.0, 414.3}, {370.0, 52.0}}
+                                  Other, 0x1164ffc00, {{16.0, 414.3}, {370.0, 52.0}}
+                                Other, 0x1164ffd40, {{16.0, 414.3}, {370.0, 52.0}}
+                                  Other, 0x1164ffe80, {{16.0, 414.3}, {370.0, 52.0}}
+                                    Other, 0x116508000, {{16.0, 414.3}, {370.0, 52.0}}
+                                      Button, 0x116508140, {{32.0, 430.3}, {75.7, 20.3}}, identifier: 'ownCard.recordAnswer.play', label: 'Spela upp svaret, 6 sekunder', Disabled
+                                        Image, 0x116508280, {{37.0, 431.3}, {16.0, 18.0}}, identifier: 'play.fill', label: 'Spela Upp', Disabled
+                                        StaticText, 0x1165083c0, {{32.0, 430.3}, {75.7, 20.3}}, label: '0:06', Disabled
+                                      Button, 0x116508500, {{233.0, 430.3}, {137.0, 20.3}}, identifier: 'ownCard.recordAnswer', label: 'Spela in svaret igen', Disabled
+                                        Image, 0x116508640, {{235.7, 429.0}, {19.0, 23.0}}, identifier: 'arrow.counterclockwise', label: 'arrow.counterclockwise', Disabled
+                                        StaticText, 0x116508780, {{233.0, 430.3}, {137.0, 20.3}}, label: 'Spela in igen', Disabled
+                              Other, 0x1165088c0, {{32.0, 413.3}, {338.0, 1.0}}
+                              Other, 0x116508a00, {{-16.0, 472.3}, {434.0, 246.0}}
+                              Cell, 0x116508b40, {{16.0, 478.3}, {370.0, 52.0}}
+                                Other, 0x116508c80, {{16.0, 478.3}, {370.0, 52.0}}
+                                  Other, 0x116508dc0, {{16.0, 478.3}, {370.0, 52.0}}
+                                Other, 0x116508f00, {{16.0, 478.3}, {370.0, 52.0}}
+                                  Other, 0x116509040, {{16.0, 478.3}, {370.0, 52.0}}
+                                    Other, 0x116509180, {{16.0, 478.3}, {370.0, 52.0}}
+                                      TextField, 0x1165092c0, {{32.0, 493.3}, {338.0, 22.0}}, identifier: 'ownCard.question', label: 'Fråga 2', value: Vad är fotosyntes?
+                                        Other, 0x116509400, {{32.0, 501.3}, {338.0, 11.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                          Other, 0x116509540, {{35.0, 509.3}, {332.0, 3.0}}
+                              Cell, 0x116509680, {{16.0, 530.3}, {370.0, 52.0}}
+                                Other, 0x1165097c0, {{16.0, 530.3}, {370.0, 52.0}}
+                                  Other, 0x116509900, {{16.0, 530.3}, {370.0, 52.0}}
+                                Other, 0x116509a40, {{16.0, 530.3}, {370.0, 52.0}}
+                                  Other, 0x116509b80, {{16.0, 530.3}, {370.0, 52.0}}
+                                    Other, 0x116509cc0, {{16.0, 530.3}, {370.0, 52.0}}
+                                      Button, 0x116509e00, {{32.0, 546.3}, {75.7, 20.3}}, identifier: 'ownCard.recordQuestion.play', label: 'Spela upp frågan, 2 sekunder', Disabled
+                                        Image, 0x116509f40, {{37.0, 547.3}, {16.0, 18.0}}, identifier: 'play.fill', label: 'Spela Upp', Disabled
+                                        StaticText, 0x11650a080, {{32.0, 546.3}, {75.7, 20.3}}, label: '0:02', Disabled
+                                      Button, 0x11650a1c0, {{233.0, 546.3}, {137.0, 20.3}}, identifier: 'ownCard.recordQuestion', label: 'Spela in frågan igen', Disabled
+                                        Image, 0x11650a300, {{235.7, 545.0}, {19.0, 23.0}}, identifier: 'arrow.counterclockwise', label: 'arrow.counterclockwise', Disabled
+                                        StaticText, 0x11650a440, {{233.0, 546.3}, {137.0, 20.3}}, label: 'Spela in igen', Disabled
+                              Other, 0x11650a580, {{32.0, 529.3}, {338.0, 1.0}}
+                              Cell, 0x11650a6c0, {{16.0, 582.3}, {370.0, 74.0}}
+                                Other, 0x11650a800, {{16.0, 582.3}, {370.0, 74.0}}
+                                  Other, 0x11650a940, {{16.0, 582.3}, {370.0, 74.0}}
+                                Other, 0x11650aa80, {{16.0, 582.3}, {370.0, 74.0}}
+                                  Other, 0x11650abc0, {{16.0, 582.3}, {370.0, 74.0}}
+                                    Other, 0x11650ad00, {{16.0, 582.3}, {370.0, 74.0}}
+                                      TextField, 0x11650ae40, {{32.0, 597.3}, {338.0, 44.0}}, identifier: 'ownCard.answer', label: 'Svar 2', value: Växter gör socker ...
+                                        Other, 0x11650af80, {{32.0, 616.3}, {338.0, 22.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                          Other, 0x11650b0c0, {{35.0, 635.3}, {332.0, 3.0}}
+                              Other, 0x11650b200, {{32.0, 581.3}, {338.0, 1.0}}
+                              Cell, 0x11650b340, {{16.0, 656.3}, {370.0, 56.0}}
+                                Other, 0x11650b480, {{16.0, 656.3}, {370.0, 56.0}}
+                                  Other, 0x11650b5c0, {{16.0, 656.3}, {370.0, 56.0}}
+                                Other, 0x11650b700, {{16.0, 656.3}, {370.0, 56.0}}
+                                  Other, 0x11650b840, {{16.0, 656.3}, {370.0, 56.0}}
+                                    Other, 0x11650b980, {{16.0, 656.3}, {370.0, 56.0}}
+                                      Button, 0x11650bac0, {{16.0, 656.3}, {370.0, 56.0}}, identifier: 'ownCard.recordAnswer.stop', label: 'Stoppa inspelningen', value: 4 sekunder
+                                        StaticText, 0x11650bc00, {{54.0, 674.2}, {35.7, 20.3}}, label: '0:04'
+                                        Other, 0x11650bd40, {{99.7, 672.3}, {32.0, 24.0}}
+                                        StaticText, 0x11650be80, {{313.0, 674.2}, {57.0, 20.3}}, label: 'Stoppa'
+                              Other, 0x116510000, {{32.0, 655.3}, {338.0, 1.0}}
+                              Other, 0x116510140, {{-16.0, 718.3}, {434.0, 220.0}}
+                              Cell, 0x116510280, {{16.0, 724.3}, {370.0, 52.0}}
+                                Other, 0x1165103c0, {{16.0, 724.3}, {370.0, 52.0}}
+                                  Other, 0x116510500, {{16.0, 724.3}, {370.0, 52.0}}
+                                Other, 0x116510640, {{16.0, 724.3}, {370.0, 52.0}}
+                                  Other, 0x116510780, {{16.0, 724.3}, {370.0, 52.0}}
+                                    Other, 0x1165108c0, {{16.0, 724.3}, {370.0, 52.0}}
+                                      TextField, 0x116510a00, {{32.0, 739.3}, {338.0, 22.0}}, identifier: 'ownCard.question', label: 'Fråga 3', value: Vad är skillnaden ...
+                                        Other, 0x116510b40, {{32.0, 747.3}, {338.0, 11.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                          Other, 0x116510c80, {{35.0, 755.3}, {332.0, 3.0}}
+                              Cell, 0x116510dc0, {{16.0, 776.3}, {370.0, 52.0}}
+                                Other, 0x116510f00, {{16.0, 776.3}, {370.0, 52.0}}
+                                  Other, 0x116511040, {{16.0, 776.3}, {370.0, 52.0}}
+                                Other, 0x116511180, {{16.0, 776.3}, {370.0, 52.0}}
+                                  Other, 0x1165112c0, {{16.0, 776.3}, {370.0, 52.0}}
+                                    Other, 0x116511400, {{16.0, 776.3}, {370.0, 52.0}}
+                                      Button, 0x116511540, {{16.0, 776.3}, {370.0, 52.0}}, identifier: 'ownCard.recordQuestion', label: 'Spela in frågan', value: Inte inspelad · lä..., Disabled
+                                        Image, 0x116511680, {{37.3, 795.7}, {13.7, 13.7}}, identifier: 'circle.fill', label: 'Cirkel', Disabled
+                                        StaticText, 0x1165117c0, {{32.0, 792.3}, {100.3, 20.3}}, label: 'Spela in', Disabled
+                                      StaticText, 0x116511900, {{172.7, 794.5}, {197.3, 15.7}}, label: 'Inte inspelad · läses av telefonen'
+                              Other, 0x116511a40, {{32.0, 775.3}, {338.0, 1.0}}
+                              Cell, 0x116511b80, {{16.0, 828.3}, {370.0, 52.0}}
+                                Other, 0x116511cc0, {{16.0, 828.3}, {370.0, 52.0}}
+                                  Other, 0x116511e00, {{16.0, 828.3}, {370.0, 52.0}}
+                                Other, 0x116511f40, {{16.0, 828.3}, {370.0, 52.0}}
+                                  Other, 0x116512080, {{16.0, 828.3}, {370.0, 52.0}}
+                                    Other, 0x1165121c0, {{16.0, 828.3}, {370.0, 52.0}}
+                                      TextField, 0x116512300, {{32.0, 843.3}, {338.0, 22.0}}, identifier: 'ownCard.answer', label: 'Svar 3', value: DNA lagrar arvet, ...
+                                        Other, 0x116512440, {{43.0, 851.3}, {316.0, 11.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                          Other, 0x116512580, {{46.0, 859.3}, {310.0, 3.0}}
+                              Other, 0x1165126c0, {{32.0, 827.3}, {338.0, 1.0}}
+                              Other, 0x116512800, {{369.0, 132.0}, {30.0, 606.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                                Other, 0x116512940, {{396.0, 728.0}, {3.0, 7.0}}
+                              Other, 0x116512a80, {{369.0, 132.0}, {30.0, 606.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                                Other, 0x116512bc0, {{396.0, 728.0}, {3.0, 7.0}}
+                            Button, 0x116512d00, {{20.0, 758.0}, {362.0, 50.3}}, identifier: 'ownDeck.practise', label: 'Öva', Disabled
+                              Image, 0x116512e40, {{175.7, 775.7}, {13.3, 15.0}}, identifier: 'play.fill', label: 'Spela Upp', Disabled
+                              StaticText, 0x116512f80, {{20.0, 758.0}, {362.0, 50.3}}, label: 'Öva', Disabled
+                            StaticText, 0x1165130c0, {{77.5, 816.3}, {247.0, 15.7}}, identifier: 'ownDeck.practise', label: 'Helt gratis. Ljudet stannar på din telefon.'
+                    Other, 0x116513200, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x116513340, {{0.0, 62.0}, {402.0, 812.0}}
+Path to element:
+ →Application, 0x1164f70c0, pid: 31145, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x116513480, pid: 31145, label: 'EarMind'
+  }

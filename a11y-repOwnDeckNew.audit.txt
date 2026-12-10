@@ -1,0 +1,43 @@
+repOwnDeckNew: 10 issues (contrast 4, dynamicType 3, elementDetection 1, textClipped 2), audit 12 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Klar' identifier='ownDeck.done' frame={{326.33333333333331, 82}, {55.666666666666686, 36}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Öva' identifier='' frame={{20, 758}, {362, 50.333333333333371}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Mikrofonen används bara medan du spelar in.' identifier='' frame={{16, 602.33333333333326}, {370, 29.666666666666629}}
+
+ISSUE 4 [textClipped] Text clipped
+  Text of this element may be clipped at larger Dynamic Type sizes.
+  element: (none)
+
+ISSUE 5 [textClipped] Text clipped
+  Text of this element may be clipped at larger Dynamic Type sizes.
+  element: (none)
+
+ISSUE 6 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Öva' identifier='' frame={{20, 758}, {362, 50.333333333333371}}
+
+ISSUE 7 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Namn' identifier='' frame={{16, 132}, {370, 40.333333333333343}}
+
+ISSUE 8 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Inte inspelad' identifier='' frame={{292.66666666666669, 504.5}, {77.333333333333314, 15.666666666666629}}
+
+ISSUE 9 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Spela in' identifier='' frame={{32, 502.33333333333331}, {100.33333333333331, 20.333333333333314}}
+
+ISSUE 10 [elementDetection] Potentially inaccessible text
+  This element appears to display text that should be represented using the accessibility API.
+  element: (none)

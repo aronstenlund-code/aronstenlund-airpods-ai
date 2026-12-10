@@ -1,0 +1,23 @@
+repSayTimeWheel: 5 issues (contrast 2, elementDetection 3), audit 14 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{27.203980099502484, 545.29353233830841}, {70.414593698175793, 34.567164179104452}}
+
+ISSUE 2 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Klar' identifier='say.when.done' frame={{321.34494195688222, 545.29353233830841}, {53.451077943615246, 34.567164179104452}}
+
+ISSUE 3 [elementDetection] Potentially inaccessible text
+  This element appears to display text that should be represented using the accessibility API.
+  element: (none)
+
+ISSUE 4 [elementDetection] Potentially inaccessible text
+  This element appears to display text that should be represented using the accessibility API.
+  element: (none)
+
+ISSUE 5 [elementDetection] Potentially inaccessible text
+  This element appears to display text that should be represented using the accessibility API.
+  element: (none)
