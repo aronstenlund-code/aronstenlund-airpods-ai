@@ -1,0 +1,5 @@
+run: 48462235038
+commit: b0213cf47d8bdd752bcf31fd100e8cbd27211e9a
+device: iPhone 17 Pro
+text_size: accessibility-medium
+languages: sv en
