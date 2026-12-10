@@ -10,7 +10,9 @@ struct ListeningView: View {
 
     var body: some View {
         Group {
-            if model.isActiveSession, model.showsListeningScreen {
+            // Toby T72 (D313): not while the page Fler lägen is open. The page is Start's, so Start stays under it,
+            // and the page draws Lyssnar itself (`HomeView.moreModesPage`).
+            if model.showsListeningAtRoot {
                 ListeningScreen(model: model) { model.showsListeningScreen = false }
             } else {
                 VStack(spacing: 0) {
