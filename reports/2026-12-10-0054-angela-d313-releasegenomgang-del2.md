@@ -11,8 +11,8 @@ genomgången. Beslut: D313 (Aron), D317 (mina val). Del 1: `reports/2026-12-09-2
   rad alls.** De är rättade, med testerna skrivna först.
 - **Inget fel hittat** i testkrokarna (inga i Release), i loggarna (ingen användartext skrivs öppet), i
   behörigheterna, i rättigheterna (entitlements) eller i startvägen (inga tvingade krascher).
-- **iOS build 48429181848 grön på grenen `angela/d313b` (e700f143), hela sviten.** Main-bygget efter landningen
-  skrivs i STATUS.
+- **iOS build 48429181848 grön på grenen `angela/d313b` (e700f143), hela sviten.** **Tillägg 01:52: main-bygget 48435119345
+  (9de2bd57, med Kellys två omskrivna rader) är grönt, hela sviten.**
 - Inget är provat på telefon. Tre frågor till Deangelo står i §5.
 
 ## 1. Kellys rader (punkt 1)
