@@ -277,7 +277,8 @@ telefonen. …"). Den versionen som låg på main mellan 04:10 och den här land
 - Bild: `d313-kolla-texten-texten-forst.jpg` – från vänster: iPhone SE i största text före D313, samma efter
   (texten fyller rutan; raderna nås genom att rulla), iPhone 17 Pro i den första tillgänglighetsstorleken på svenska
   och engelska (raderna syns under texten). Fable screens 48462235038 och 48463979898, commit b0213cf4.
-- BUILD
+- iOS build 48466359720 på min gren (dd423e44, med det senaste från main) grön i sin helhet: enhetsbygge utan
+  varningar, alla enhetstester, App Store-arkivet. *Verifierat i CI.*
 - **Inte sett:** raderna under texten på iPhone SE i största text (de ligger nedanför det som syns i bilden), och
   hur rutan beter sig när man skriver i den. Inget provat på telefon.
 
