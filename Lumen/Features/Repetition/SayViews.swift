@@ -1636,12 +1636,15 @@ struct SayInAirPodsField: View {
             if refused == SayBandText.needsReminders { SayNotificationsButton() } // D298 (Ke107 §4)
             // A134 (D218): the server said the credits do not cover it; the packs are one tap away.
             if model.shop != nil, tooMany || SayText.isAboutCredits(refused) {
-                Button(ShopText.refill) { showsCredits = true }
-                    .font(.footnote.weight(.semibold))
-                    .buttonStyle(.pressFeedback)
-                    .foregroundStyle(SayText.accent)
-                    .frame(minHeight: 44)
-                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                // D313: the 44 points are in the label, so the whole height takes the tap (outside the button it
+                // only made room).
+                Button { showsCredits = true } label: {
+                    Text(verbatim: ShopText.refill).frame(minHeight: 44).contentShape(Rectangle())
+                }
+                .font(.footnote.weight(.semibold))
+                .buttonStyle(.pressFeedback)
+                .foregroundStyle(SayText.accent)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             }
         } else if readingAloudOff {
             Text(verbatim: CloudDrillAudio.unavailableLine).font(.footnote).foregroundStyle(SayText.dim).fixedSize(horizontal: false, vertical: true)
