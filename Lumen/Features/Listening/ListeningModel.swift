@@ -320,6 +320,14 @@ final class ListeningModel: TranscriptSink, AnswerSink {
     /// Kelly B2: the page with the listening modes ("Fler lägen") is open on Start. Here and not in the view, so
     /// Avsluta on Lyssnar comes back to the page with Starta EarMind, where the listening was started.
     var showsMoreModes = false
+    /// Toby T72 (D313): the first start listens on Start's own screen; the page is opened when that session ends
+    /// (`firstStartConsentGiven`), not pushed under Lyssnar while it listens.
+    @ObservationIgnored private var returnsToMoreModes = false
+    /// Toby T72 (D313): where Lyssnar is drawn. On the page Fler lägen while that page is open, else as Start's own
+    /// screen. The page is Start's (`HomeView`), so Start must stay under it: before, Start was replaced by Lyssnar
+    /// under the page, and the page stayed on top with nothing to take it away.
+    var showsListeningOnMoreModes: Bool { isActiveSession && showsListeningScreen && showsMoreModes }
+    var showsListeningAtRoot: Bool { isActiveSession && showsListeningScreen && !showsMoreModes }
     var isShowingNotes = false
     var isShowingPrep = false
     var isShowingCommands = false
@@ -543,9 +551,9 @@ final class ListeningModel: TranscriptSink, AnswerSink {
         consent.grant()
         beginFreshPass()
         await startMode(.standard)
-        // The flow: after Avsluta (or without the microphone), the page where EarMind starts again. Set after the
-        // start, so Start does not first push the page under Lyssnar.
-        showsMoreModes = true
+        // The flow: after Avsluta (or without the microphone), the page where EarMind starts again. While it listens
+        // Lyssnar is Start's own screen (T72): the page opens when the session ends (`sessionStateChanged`).
+        if isActiveSession { returnsToMoreModes = true } else { showsMoreModes = true }
     }
 
     /// "Jag förstår, starta EarMind" on the consent sheet: the consent, then the start that asked for it.
@@ -753,6 +761,10 @@ final class ListeningModel: TranscriptSink, AnswerSink {
     }
 
     private func sessionStateChanged(_ state: SessionState) {
+        if returnsToMoreModes, !controller.isActiveSession {
+            returnsToMoreModes = false
+            showsMoreModes = true // the first start's session is over: the page with Starta EarMind (Kelly B2)
+        }
         if state.isListening, !cuedListening { cue(.start) } // A34: started or resumed
         cuedListening = state.isListening
         if state != .listening, study.isActive {

@@ -103,10 +103,46 @@ import Testing
         #expect(!model.showsMoreModes)
         await model.firstStartConsentGiven()
         #expect(await waitUntil { model.isActiveSession })
-        #expect(model.showsMoreModes)
+        // Toby T72 (D313): while it listens, Lyssnar is Start's own screen; the page is not pushed under or over it.
+        #expect(!model.showsMoreModes)
+        #expect(model.showsListeningAtRoot && !model.showsListeningOnMoreModes)
         await model.endSession()
         #expect(!model.isActiveSession)
         #expect(model.showsMoreModes, "Avsluta lands on the page with Starta EarMind, not on the exams")
+    }
+
+    /// Toby T72 (D313): Start › Fler lägen › Starta EarMind started the session, and the page Fler lägen stayed on
+    /// top, so Lyssnar was never seen; "Tillbaka till EarMind" changed nothing. Lyssnar is drawn on the page
+    /// itself while the page is open, so nothing has to be taken away first.
+    @Test func aStartOnTheModesPageShowsLyssnarThere() async {
+        let (_, model) = makeModel(FakeAnswerProvider())
+        model.showsMoreModes = true // Fler lägen on Start
+        #expect(!model.showsListeningOnMoreModes && !model.showsListeningAtRoot)
+        await model.startSelectedMode()
+        #expect(await waitUntil { model.isActiveSession })
+        #expect(model.showsListeningOnMoreModes, "Lyssnar is seen, on the page that is on top")
+        #expect(!model.showsListeningAtRoot, "Start stays under the page, so the page is still Start's")
+
+        model.showsListeningScreen = false // Tillbaka on Lyssnar: the page with "Tillbaka till EarMind"
+        #expect(!model.showsListeningOnMoreModes && !model.showsListeningAtRoot)
+        model.showsListeningScreen = true // "Tillbaka till EarMind"
+        #expect(model.showsListeningOnMoreModes)
+
+        model.showsMoreModes = false // the page is left while it listens: Lyssnar is Start's screen again
+        #expect(model.showsListeningAtRoot && !model.showsListeningOnMoreModes)
+        model.showsMoreModes = true
+
+        await model.endSession()
+        #expect(model.showsMoreModes, "Avsluta lands on the page with Starta EarMind")
+        #expect(!model.showsListeningOnMoreModes && !model.showsListeningAtRoot)
+    }
+
+    @Test func aFirstStartWithoutTheMicrophoneOpensTheModesPageAtOnce() async {
+        let (h, model) = makeModel(FakeAnswerProvider(), consent: false)
+        h.session.permissionGranted = false
+        await model.firstStartConsentGiven()
+        #expect(!model.isActiveSession)
+        #expect(model.showsMoreModes, "the page where EarMind starts again, with the card that says why")
     }
 
     @Test func theModesPageStaysOpenThroughASession() async {
