@@ -370,12 +370,23 @@ final class SayEasyFlowTests: XCTestCase {
         shoot("historik")
         // Run 48443847301: with the search active, iOS hides the title and Klar, the tap missed, and the sheet stayed
         // over Lyssnar (its empty text was still there after Avsluta). Close the search first, then Klar.
-        let cancel = app.buttons.matching(NSPredicate(format: "label ==[c] 'Avbryt' OR label ==[c] 'Cancel'")).firstMatch
-        if cancel.exists, cancel.isHittable { cancel.tap(); log.append("TAP Avbryt (the search)"); pause(1) }
+        // Run 48453011635: while the search is active the sheet shows no bar and Klar is not hittable. Log what is
+        // there, try the buttons that end a search, and if Klar is still hidden, close and reopen without searching.
+        log.append("buttons while searching: \(app.buttons.allElementsBoundByIndex.prefix(25).map { $0.label.isEmpty ? $0.identifier : $0.label }.joined(separator: " | "))")
+        let cancel = app.buttons.matching(NSPredicate(format: "label ==[c] 'Avbryt' OR label ==[c] 'Cancel' OR label ==[c] 'Stäng' OR label ==[c] 'Close'")).firstMatch
+        if cancel.exists, cancel.isHittable { log.append("TAP \(cancel.label) (the search)"); cancel.tap(); pause(1) }
+        if !(done.exists && done.isHittable) {
+            log.append("NOTE: Klar hidden while searching; bars: '\(bars())'")
+            app.swipeDown(velocity: .fast)
+            pause(1.5)
+            if let more = find(["Mer"]) { more.tap(); pause(1) }
+            if let again = wait(["Historik"], 5) { again.tap(); log.append("TAP Historik again (no search)"); pause(1.5) }
+        }
         let historyText = NSPredicate(format: "label BEGINSWITH 'Ingen historik' OR label BEGINSWITH 'Sparas bara på den här iPhonen'")
         let historyShown = { self.app.staticTexts.matching(historyText).firstMatch.exists || self.app.navigationBars["Historik"].exists }
-        log.append("before Klar: Klar hittable \(done.exists && done.isHittable), bars: \(bars())")
-        if done.exists, done.isHittable { done.tap() } else if let again = find(["Klar"]) { again.tap() }
+        log.append("before Klar: Klar hittable \(app.buttons["Klar"].firstMatch.isHittable), bars: \(bars())")
+        let doneNow = app.buttons["Klar"].firstMatch
+        if doneNow.exists, doneNow.isHittable { doneNow.tap() } else if let again = find(["Klar"]) { again.tap() }
         log.append("TAP Klar")
         pause(1.5)
         if historyShown() {
