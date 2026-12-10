@@ -1,0 +1,104 @@
+Attributes: Application, 0x113f83d40, pid: 20944, label: 'EarMind'
+Element subtree:
+ →Application, 0x113f83d40, pid: 20944, label: 'EarMind'
+    Window (Main), 0x113f830c0, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x113f82440, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x113f82580, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x113f826c0, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x113f82800, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x113f82940, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x113f82a80, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Prov'
+                  Other, 0x113f82bc0, {{20.0, 24.0}, {172.5, 36.0}}, label: '1,2k krediter kvar'
+                    Other, 0x113f82d00, {{20.0, 24.0}, {172.5, 36.0}}
+                      Button, 0x113f82e40, {{20.0, 24.0}, {172.5, 36.0}}, label: '1,2k krediter kvar'
+                  StaticText, 0x113f82f80, {{208.5, 41.5}, {1.0, 1.0}}, label: 'Prov'
+                    Other, 0x113f82300, {{208.5, 41.5}, {1.0, 1.0}}
+                      Other, 0x113f83e80, {{208.5, 41.5}, {1.0, 1.0}}
+                  Button, 0x113f83200, {{245.0, 24.0}, {47.5, 36.0}}, label: 'Inställningar'
+                  Button, 0x113f83340, {{308.5, 24.0}, {46.5, 36.0}}, label: 'Mer'
+                Other, 0x113f83480, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x113f835c0, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x113f83700, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x113f83840, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x113f83980, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x113f94000, {{-16.0, -1256.0}, {407.0, 2682.0}}
+                          Other, 0x113f94140, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x113f94280, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x113f943c0, {{16.0, 78.0}, {343.0, 1342.0}}
+                            Other, 0x113f94500, {{16.0, 78.0}, {343.0, 1342.0}}
+                              Other, 0x113f94640, {{16.0, 78.0}, {343.0, 1342.0}}
+                                Other, 0x113f94780, {{16.0, 78.0}, {343.0, 1342.0}}
+                            Other, 0x113f948c0, {{16.0, 78.0}, {343.0, 1342.0}}
+                              Other, 0x113f94a00, {{16.0, 78.0}, {343.0, 1342.0}}
+                                Other, 0x113f94b40, {{16.0, 78.0}, {343.0, 1342.0}}
+                                  StaticText, 0x113f94c80, {{20.0, 81.5}, {245.5, 82.0}}, identifier: 'say.question', label: 'Vad vill du höra i örat?'
+                                  Image, 0x113f94dc0, {{41.5, 199.5}, {55.5, 55.5}}, identifier: 'square.and.pencil', label: 'Skapa'
+                                  StaticText, 0x113f94f00, {{105.0, 191.5}, {140.0, 72.0}}, label: 'Skriv eller klistra in'
+                                  Button, 0x113f95040, {{299.0, 205.5}, {44.0, 44.0}}, identifier: 'say.choice.close', label: 'Tillbaka till valen'
+                                  StaticText, 0x113f95180, {{32.0, 273.5}, {25.0, 48.0}}, label: '›'
+                                  TextField, 0x113f952c0, {{65.0, 273.5}, {278.0, 95.5}}, label: 'Säg i AirPods', value: Fotosyntesen
+Växte...
+                                    Other, 0x113f95400, {{65.0, 336.0}, {278.0, 30.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                      Other, 0x113f95540, {{68.0, 363.0}, {269.0, 3.0}}
+                                  StaticText, 0x113f95680, {{65.0, 273.5}, {247.5, 96.0}}, label: 'Säg i AirPods'
+                                  Button, 0x113f957c0, {{32.0, 379.0}, {195.0, 44.0}}, identifier: 'say.writeForMe', label: 'Skriv åt mig'
+                                    Image, 0x113f95900, {{48.5, 387.0}, {23.5, 28.5}}, identifier: 'sparkles', label: 'Glitter'
+                                    StaticText, 0x113f95a40, {{32.0, 379.0}, {195.0, 44.0}}, label: 'Skriv åt mig'
+                                  Button, 0x113f95b80, {{32.0, 431.0}, {180.5, 44.0}}, identifier: 'say.summarize', label: 'Sammanfatta'
+                                  Button, 0x113f95cc0, {{32.0, 485.0}, {268.0, 36.0}}, identifier: 'say.snap', label: 'eller fota en sida'
+                                    Image, 0x113f95e00, {{36.0, 488.5}, {36.0, 28.0}}, identifier: 'camera', label: 'Kamera'
+                                    StaticText, 0x113f95f40, {{32.0, 485.0}, {268.0, 36.0}}, label: 'eller fota en sida'
+                                  Other, 0x113f96080, {{32.0, 531.0}, {311.0, 44.0}}, identifier: 'say.answers'
+                                    StaticText, 0x113f961c0, {{32.0, 535.2}, {169.0, 36.0}}, identifier: 'say.answers.words', label: 'Nu · En gång'
+                                    Button, 0x113f96300, {{232.5, 531.0}, {110.5, 44.0}}, identifier: 'say.answers.change', label: 'Ändra'
+                                  Button, 0x113f96440, {{32.0, 585.0}, {311.0, 67.0}}, identifier: 'say.play', label: 'Spela nu'
+                                    Image, 0x113f96580, {{101.5, 605.5}, {23.0, 26.0}}, identifier: 'play.fill', label: 'Spela Upp'
+                                    StaticText, 0x113f966c0, {{32.0, 585.0}, {311.0, 67.0}}, label: 'Spela nu'
+                                  StaticText, 0x113f96800, {{33.2, 661.9}, {308.5, 65.5}}, identifier: 'say.phoneVoice', label: 'Läses med telefonens röst – gratis'
+                                  Button, 0x113f96940, {{32.0, 737.5}, {311.0, 44.0}}, identifier: 'say.band.add', label: 'Lägg till fler'
+                                    Image, 0x113f96a80, {{88.0, 747.0}, {25.0, 25.0}}, identifier: 'plus', label: 'Lägg Till'
+                                    StaticText, 0x113f96bc0, {{32.0, 737.5}, {311.0, 44.0}}, label: 'Lägg till fler'
+                                  Other, 0x113f96d00, {{32.0, 791.5}, {311.0, 1.0}}
+                                  TextField, 0x113f96e40, {{32.0, 802.5}, {311.0, 44.0}}, label: 'Hur ska det låta?', placeholderValue: 'Hur ska det låta?'
+                                  Button, 0x113f96f80, {{32.0, 856.5}, {94.0, 43.5}}, label: 'Lägg till material'
+                                    Button, 0x113f970c0, {{32.0, 856.5}, {94.0, 43.5}}
+                                      Image, 0x113f97200, {{52.5, 868.0}, {20.5, 20.5}}, identifier: 'plus', label: 'Lägg Till'
+                                      StaticText, 0x113f97340, {{32.0, 856.5}, {94.0, 43.5}}, label: 'Lägg till fil'
+                                  Button, 0x113f97480, {{134.0, 858.0}, {186.0, 40.0}}, label: 'Tempo, normal'
+                                    Button, 0x113f975c0, {{134.0, 858.0}, {186.0, 40.0}}
+                                      StaticText, 0x113f97700, {{134.0, 858.0}, {186.0, 40.0}}, label: 'Hastighet 1,0×'
+                                  StaticText, 0x113f97840, {{32.0, 909.9}, {257.0, 65.5}}, identifier: 'say.round', label: '3 stycken · ett varv ca 1 min'
+                                  Button, 0x113f97980, {{32.0, 985.5}, {311.0, 44.0}}, identifier: 'say.more', label: 'Mindre'
+                                    StaticText, 0x113f97ac0, {{32.0, 985.5}, {311.0, 44.0}}, label: 'Mindre'
+                                    Image, 0x113f97c00, {{226.5, 1001.5}, {21.5, 12.5}}, identifier: 'chevron.down', label: 'Gå Nedåt'
+                                  StaticText, 0x113f97d40, {{20.0, 1056.5}, {134.5, 32.5}}, label: 'Stycken · 3'
+                                  Button, 0x113f97e80, {{16.0, 1095.0}, {343.0, 118.0}}, identifier: 'notes.part', label: 'Stycke 1 av 3. Fotosyntesen. ca 5 s'
+                                    StaticText, 0x114134000, {{32.0, 1105.0}, {167.0, 63.5}}, label: 'Fotosyntesen'
+                                    StaticText, 0x114134140, {{32.0, 1170.5}, {182.0, 32.5}}, label: 'Växter gör socker och syre av koldioxid, vatten och ljus.'
+                                    StaticText, 0x114134280, {{243.0, 1137.8}, {69.5, 32.5}}, label: 'ca 5 s'
+                                    Image, 0x1141343c0, {{327.5, 1142.0}, {14.0, 24.0}}, identifier: 'chevron.right', label: 'Framåt'
+                                  Button, 0x114134500, {{16.0, 1214.0}, {343.0, 118.0}}, identifier: 'notes.part', label: 'Stycke 2 av 3. Cellandningen. ca 5 s'
+                                    StaticText, 0x114134640, {{32.0, 1224.0}, {184.5, 63.5}}, label: 'Cellandningen'
+                                    StaticText, 0x114134780, {{32.0, 1289.5}, {171.0, 32.5}}, label: 'Sockret bryts ner i mitokondrierna. - ger energi (ATP…'
+                                    StaticText, 0x1141348c0, {{243.0, 1256.8}, {69.5, 32.5}}, label: 'ca 5 s'
+                                    Image, 0x114134a00, {{327.5, 1261.0}, {14.0, 24.0}}, identifier: 'chevron.right', label: 'Framåt'
+                                  Button, 0x114134b40, {{16.0, 1333.0}, {343.0, 83.5}}, identifier: 'notes.part', label: 'Stycke 3 av 3. Kom ihåg: provet är på torsdag.. ca 5 s'
+                                    StaticText, 0x114134c80, {{32.0, 1343.0}, {165.0, 63.5}}, label: 'Kom ihåg: provet är på torsdag.'
+                                    StaticText, 0x114134dc0, {{243.0, 1358.5}, {69.5, 32.5}}, label: 'ca 5 s'
+                                    Image, 0x114134f00, {{327.5, 1363.0}, {14.0, 24.0}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x114135040, {{342.0, 74.0}, {30.0, 533.0}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                            Other, 0x114135180, {{369.0, 597.0}, {3.0, 7.0}}
+                          Other, 0x1141352c0, {{342.0, 74.0}, {30.0, 533.0}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                            Other, 0x114135400, {{369.0, 597.0}, {3.0, 7.0}}
+                        Button, 0x114135540, {{20.0, 624.0}, {157.0, 34.0}}, label: 'Nytt prov'
+                          Image, 0x114135680, {{22.5, 626.5}, {29.0, 29.0}}, identifier: 'plus.circle.fill', label: 'Lägg Till'
+                          StaticText, 0x1141357c0, {{20.0, 624.0}, {157.0, 34.0}}, label: 'Nytt prov'
+                Other, 0x114135900, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x114135a40, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x113f83d40, pid: 20944, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x114135b80, pid: 20944, label: 'EarMind'
+  }
