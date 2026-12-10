@@ -58,7 +58,7 @@ xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreen
   > "$OUT/logs/t65-test.log" 2>&1
 STATUS=$?
 # Like T62/T63: the first launch in a just-erased Simulator can time out before the test does anything.
-if [ $STATUS -ne 0 ] && grep -qE "Timed out while launching application|Timed out while acquiring background assertion" "$OUT/logs/t65-test.log"; then
+if [ $STATUS -ne 0 ] && grep -qE "Timed out while launching application|Timed out while acquiring background assertion|Timed out while requesting launch progress" "$OUT/logs/t65-test.log"; then
   echo "note: the app did not launch the first time; the test runs once more"
   mv "$OUT/logs/t65-test.log" "$OUT/logs/t65-test-first.log"
   rm -rf "$RESULT"

@@ -110,18 +110,28 @@ for config in "${CONFIGS[@]}"; do
   xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 
   RESULT="$OUT/logs/$NAME.xcresult"
-  rm -rf "$RESULT"
-  TEST_RUNNER_LUMEN_SHOT_PREFIX="$NAME" \
-  TEST_RUNNER_LUMEN_TOUR_MIC="$([ "$MIC" = "deny" ] && echo denied || echo granted)" \
-  xcodebuild test-without-building \
-    -project LumenE2E.xcodeproj \
-    -scheme LumenScreenTour \
-    -destination "platform=iOS Simulator,id=$UDID" \
-    -derivedDataPath "$DD" \
-    -resultBundlePath "$RESULT" \
-    CODE_SIGNING_ALLOWED=NO \
-    > "$OUT/logs/$NAME-test.log" 2>&1
+  run_tour() {
+    rm -rf "$RESULT"
+    TEST_RUNNER_LUMEN_SHOT_PREFIX="$NAME" \
+    TEST_RUNNER_LUMEN_TOUR_MIC="$([ "$MIC" = "deny" ] && echo denied || echo granted)" \
+    xcodebuild test-without-building \
+      -project LumenE2E.xcodeproj \
+      -scheme LumenScreenTour \
+      -destination "platform=iOS Simulator,id=$UDID" \
+      -derivedDataPath "$DD" \
+      -resultBundlePath "$RESULT" \
+      CODE_SIGNING_ALLOWED=NO \
+      > "$OUT/logs/$NAME-test.log" 2>&1
+  }
+  run_tour
   STATUS=$?
+  # The first launch in a just-erased Simulator can time out before the tour does anything (nightly 12-10, pro-light).
+  if [ $STATUS -ne 0 ] && grep -qE "Timed out while (launching application|acquiring background assertion|requesting launch progress)" "$OUT/logs/$NAME-test.log"; then
+    echo "note: the app did not launch the first time ($NAME); the tour runs once more"
+    mv "$OUT/logs/$NAME-test.log" "$OUT/logs/$NAME-test-first.log"
+    run_tour
+    STATUS=$?
+  fi
   grep -E "error:|XCTAssert|failed|passed" "$OUT/logs/$NAME-test.log" | tail -n 40
 
   mkdir -p "$OUT/$NAME"

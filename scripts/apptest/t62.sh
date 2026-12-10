@@ -33,7 +33,7 @@ STATUS=$?
 # 46207511300 (T63 on main): "Timed out while launching application via Xcode" on a just-erased Simulator, before
 # the test did anything (the screen tour has the same first-launch trouble, T58). Once more, and said so; a second
 # timeout stays red.
-if [ $STATUS -ne 0 ] && grep -qE "Timed out while launching application|Timed out while acquiring background assertion" "$OUT/logs/t62-$LABEL.log"; then
+if [ $STATUS -ne 0 ] && grep -qE "Timed out while launching application|Timed out while acquiring background assertion|Timed out while requesting launch progress" "$OUT/logs/t62-$LABEL.log"; then
   echo "note: the app did not launch the first time (Timed out while launching); the test runs once more"
   mv "$OUT/logs/t62-$LABEL.log" "$OUT/logs/t62-$LABEL-first.log"
   rm -rf "$OUT/logs/t62-$LABEL.xcresult"
