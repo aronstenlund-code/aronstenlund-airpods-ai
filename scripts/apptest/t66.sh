@@ -62,7 +62,7 @@ date "+simulator clock at the start: %H:%M:%S %Z"
 run_test
 STATUS=$?
 # Like T62/T63/T65: the first launch in a just-erased Simulator can time out before the test does anything.
-if [ $STATUS -ne 0 ] && grep -q "Timed out while launching application" "$OUT/logs/t66-test.log"; then
+if [ $STATUS -ne 0 ] && grep -qE "Timed out while launching application|Timed out while acquiring background assertion" "$OUT/logs/t66-test.log"; then
   echo "note: the app did not launch the first time; the test runs once more"
   mv "$OUT/logs/t66-test.log" "$OUT/logs/t66-test-first.log"
   rm -rf "$RESULT"
