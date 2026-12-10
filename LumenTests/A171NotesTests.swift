@@ -237,7 +237,8 @@ import Testing
     }
 
     /// D313 (Kelly 10 Dec): at the accessibility text sizes the two lines about the page took half an iPhone SE, and
-    /// the text to check got one row. There they stand first in what scrolls, and VoiceOver still says them.
+    /// the text to check got one row. There they stand last in what scrolls, under the text, and VoiceOver still
+    /// says them.
     @Test func theLinesAboutThePageScrollWithTheTextAtTheLargestSizes() {
         #expect(CheckTextSheet.scrollingLines(largeText: false, uncertain: true) == nil)
         #expect(CheckTextSheet.scrollingLines(largeText: true, uncertain: false) == "Läst på telefonen. Bilden sparas inte.")

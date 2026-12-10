@@ -50,9 +50,9 @@ struct CheckTextSheet: View {
 
     private var found: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
-    /// D313 (Kelly 10 Dec): the lines about the page as they stand first in what scrolls, at the accessibility text
-    /// sizes. Fixed above the text they took half an iPhone SE there, and the text to check got one row. Nil at the
-    /// other sizes: the lines stand above the text as before.
+    /// D313 (Kelly 10 Dec): the lines about the page as they stand last in what scrolls, under the text, at the
+    /// accessibility text sizes. Fixed above the text they took half an iPhone SE there, and the text to check got
+    /// one row. Nil at the other sizes: the lines stand above the text as before.
     nonisolated static func scrollingLines(largeText: Bool, uncertain: Bool) -> String? {
         guard largeText else { return nil }
         return uncertain ? NoteText.readOnPhone + "\n" + NoteText.uncertainHint : NoteText.readOnPhone
@@ -238,7 +238,7 @@ struct NoteCamera: View {
 struct CheckedTextView: UIViewRepresentable {
     @Binding var text: String
     let scan: ScannedText
-    /// D313: lines drawn first in what scrolls (the accessibility text sizes), or nil.
+    /// D313: lines drawn last in what scrolls, under the text (the accessibility text sizes), or nil.
     var lines: String?
 
     func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
@@ -290,12 +290,14 @@ struct CheckedTextView: UIViewRepresentable {
     }
 }
 
-/// The text view of "Kolla texten" with lines of its own first in what scrolls (D313, Kelly 10 Dec): at the
-/// accessibility text sizes the lines about the page roll away as one reads, instead of standing fixed above the
-/// text. The lines are drawn in the room the text leaves at the top; they are not part of the text and cannot be
-/// edited. VoiceOver gets them in the view's name (`CheckTextSheet.spokenTitle`).
+/// The text view of "Kolla texten" with lines of its own last in what scrolls (D313, Kelly 10 Dec): at the
+/// accessibility text sizes the lines about the page stand under the text and are reached by scrolling, instead of
+/// standing fixed above it (where they took half an iPhone SE). First in what scrolls they hid the text when the
+/// sheet opened, and it looked as if nothing had been read. The lines are drawn in the room the text leaves at the
+/// bottom; they are not part of the text and cannot be edited. VoiceOver gets them in the view's name
+/// (`CheckTextSheet.spokenTitle`).
 final class LinedTextView: UITextView {
-    private static let top: CGFloat = 12
+    private static let edge: CGFloat = 12
     private static let gap: CGFloat = 10
     private let label = UILabel()
     private var measured: (width: CGFloat, size: CGFloat, text: String?, height: CGFloat)?
@@ -306,6 +308,11 @@ final class LinedTextView: UITextView {
             label.isHidden = (lines ?? "").isEmpty
             setNeedsLayout()
         }
+    }
+
+    /// The text grew or shrank: the lines follow its end.
+    override var contentSize: CGSize {
+        didSet { if contentSize != oldValue, !label.isHidden { setNeedsLayout() } }
     }
 
     override init(frame: CGRect, textContainer: NSTextContainer?) {
@@ -330,7 +337,7 @@ final class LinedTextView: UITextView {
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        var inset = Self.top
+        var inset = Self.edge
         if !label.isHidden {
             let side = textContainerInset.left + textContainer.lineFragmentPadding
             let width = max(0, bounds.width - 2 * side)
@@ -339,10 +346,13 @@ final class LinedTextView: UITextView {
                 measured = (width, label.font.pointSize, label.text, height) // not again for every scrolled point
             }
             let height = measured?.height ?? 0
-            label.frame = CGRect(x: side, y: Self.top, width: width, height: height)
-            inset += height + Self.gap
+            inset += Self.gap + height
+            // The content ends with the bottom inset: the lines stand in it, a gap under the text's last row.
+            if textContainerInset.bottom == inset {
+                label.frame = CGRect(x: side, y: contentSize.height - inset + Self.gap, width: width, height: height)
+            }
         }
-        if textContainerInset.top != inset { textContainerInset.top = inset } // the text starts under the lines
+        if textContainerInset.bottom != inset { textContainerInset.bottom = inset } // lays out again, then places the lines
     }
 }
 
