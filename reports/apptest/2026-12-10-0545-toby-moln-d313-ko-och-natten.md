@@ -49,6 +49,18 @@ Allt nedan är **verifierat i CI (simulatorn)** om inget annat står. Inget är 
   - T27 föll på en start som tog för lång tid. Omstarten för det är nu på main.
 - Nattens körning 12-10 har inte gått än; de schemalagda körningarna kommer timmar sent (cirka 14–15 UTC). T3 och T27 bör bli gröna. T24 och T28 förblir röda tills nyckeln är bytt. **Untested assumption** tills körningen finns.
 
+## Tillägg 22:25: nattsviten 12-10 på main (simulatorn, inte enhet, 0 ElevenLabs)
+Den schemalagda körningen startade först 17:43 svensk tid (48596396732, main 77a3b26c). Resultat per test:
+- **Gröna:** T27 (omstarten vid långsam start fungerade), T29, T36 och T30 (omkörd, 48645663988).
+- **T24 röd** av samma skäl som 12-09: "Stämmer det här?" kommer inte på 180 s, och därefter hittar konto B inte provet. Det väntar på att Aron byter `ANTHROPIC_API_KEY` i Supabase.
+- **T28** fick ingen macOS-maskin hos GitHub tre gånger (48596396732, 48630666965, 48645663988; avbruten utan steg). Den behöver också nyckeln, så jag kör den igen först när nyckeln är bytt.
+
+**T3, skärmrundan (48600696761):**
+- 6 av 7 lägen gröna med 48 bilder och 0 onåbara vardera. Rättningen av Säg-kortet håller.
+- pro-light föll redan vid första starten: "Timed out while requesting launch progress".
+- `screens.sh` hade ingen omstart alls. Nu startar det om en gång, och alla 13 skript fångar också det nya felet (fc0949b4).
+- pro-light omkörd på main: grön, 48 bilder, 0 onåbara (48633906236).
+
 ## Kända problem och risker
 - **Nyckeln, gäller Aron:**
   - T24 och T28 väntar på "Stämmer det här?" i 180 s och får inget svar, eftersom `ANTHROPIC_API_KEY` i Supabase inte fungerar (Kevin, rad 292).
