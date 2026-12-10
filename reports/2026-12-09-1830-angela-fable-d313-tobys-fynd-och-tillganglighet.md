@@ -187,6 +187,23 @@ körning 48438112973, commit c5106bd3; grenarna `fable/a11y-d313c-17pro` och `fa
 - Övriga kontrastfynd är rubriker och andratext på Start under den genomskinliga bottenraden, som i första
   omgången.
 
-Bilder före: `d313-nyare-vyer-17pro-fore.jpg` och `d313-nyare-vyer-se-storsta-text-fore.jpg`. Bygge och bilder
-efter: (fylls i.)
+Bilder före: `d313-nyare-vyer-17pro-fore.jpg` och `d313-nyare-vyer-se-storsta-text-fore.jpg`. Bild efter:
+`d313-nyare-vyer-efter.jpg` (från vänster: Kolla texten på iPhone SE i största text och på iPhone 17 Pro,
+erbjudandet om Spela in själv på 17 Pro och på SE i största text, frågan om påminnelse).
+
+**Bygge och granskning efter (verifierat i CI, inget provat på telefon):**
+
+- iOS build 48443558066 på min gren (f53fd621) grön i sin helhet: enhetsbygge utan varningar, alla enhetstester,
+  App Store-arkivet.
+- Granskningen körd om på de fyra scenerna (48443556934, grenarna `fable/a11y-d313d-17pro` och `-se-ax5`):
+  "Inte nu" i erbjudandet är 340 × 42 pt på 17 Pro (hela radens bredd; varningen om träffytan är borta) och
+  erbjudandet har 0 fynd på SE i största text; "Inte nu" i frågan om påminnelse är 348 × 42 pt på 17 Pro och
+  335 × 44 pt på SE; Kolla texten har inga kapade texter kvar på någon av telefonerna (kvar: två rader om
+  textstorlek för knapparna Avbryt/Klar i verktygsraden, som är systemets).
+- Höjden 42 pt på 17 Pro är mätt på den nedskalade simulatorbilden; i koden är minsta höjden 44 pt.
+- Seendet i sig är oförändrat i erbjudandet och i frågan om påminnelse; bara ytan man kan trycka på är större.
+- VoiceOver är inte avlyssnat på telefon; det är fortfarande Arons prov eller Tobys.
+- **Känd begränsning (sedd i granskningens trädfil):** knapparna i erbjudandet om Spela in själv visas med bladets
+  id `ownDecks.offer`; deras egna id i koden (`ownDecks.offer.open`, `ownDecks.offer.notNow`) syns inte för
+  testerna. Inget test använder dem. Toby har fått en rad; ändras bara om han behöver det.
 
