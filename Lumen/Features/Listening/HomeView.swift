@@ -259,21 +259,36 @@ struct HomeView: View {
     }
 
     /// The page behind "Fler lägen": the ingress, then what Start was before D142.
+    @ViewBuilder
     private var moreModesPage: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                BetaModesHeader()
-                listeningContent
-                Text("Lyssnande lägen använder mikrofonen. Starta prov gör det aldrig.")
-                    .font(LumenFont.text(14))
-                    .foregroundStyle(LumenColor.muted)
+        if model.showsListeningOnMoreModes {
+            // Toby T72 (D313): a session started here (or opened again from here) is shown here. Before, Lyssnar took
+            // Start's place under this page, and this page stayed on top.
+            ListeningScreen(model: model) { model.showsListeningScreen = false }
+        } else {
+            VStack(spacing: 0) {
+                // The same line as above Start: the microphone is never on unseen while this page is open.
+                ListeningIndicatorBar(state: model.state,
+                                      onStop: { Task { await model.endSession() } },
+                                      onResume: { Task { await model.resume() } },
+                                      onOpen: { model.showsListeningScreen = true },
+                                      testMode: model.isRecordingDebugAudio)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
+                        BetaModesHeader()
+                        listeningContent
+                        Text("Lyssnande lägen använder mikrofonen. Starta prov gör det aldrig.")
+                            .font(LumenFont.text(14))
+                            .foregroundStyle(LumenColor.muted)
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
+                }
             }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 12)
+            .lumenScreen()
+            .navigationTitle("Fler lägen")
+            .navigationBarTitleDisplayMode(.inline)
         }
-        .lumenScreen()
-        .navigationTitle("Fler lägen")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     // MARK: Start (A50, D124)

@@ -113,10 +113,20 @@ final class ScreenTourTests: XCTestCase {
     /// Säg i AirPods with a text: the cost and, with the keyboard up, Spela above it (A153). Nothing is played.
     private func sayText() {
         // SayFlowTests' field: "Säg i AirPods" as a text field, or a text view when it has grown.
+        // A173/A174: Start asks "Vad vill du höra i örat?" (`say.question`) and the field comes after Skriv
+        // (`say.choice.write`). Nightly T3 was red on every config from 2026-12-03 to 2026-12-08 ("no field on Start").
+        let question = app.descendants(matching: .any)["say.question"]
+        if question.waitForExistence(timeout: 5) {
+            shoot("sag-fragan", note: "Säg i AirPods: Vad vill du höra i örat? (A173)")
+            let write = app.descendants(matching: .any)["say.choice.write"]
+            if write.exists { write.tap(); record("tap: Skriv (say.choice.write)"); pause(1) }
+        }
         let predicate = NSPredicate(format: "label BEGINSWITH[c] 'Säg i AirPods'")
         let asField = app.textFields.matching(predicate).firstMatch
-        let field = asField.waitForExistence(timeout: 5) ? asField : app.textViews.matching(predicate).firstMatch
-        guard field.exists else { miss("Säg i AirPods: no field on Start"); return }
+        let asView = app.textViews.matching(predicate).firstMatch
+        var field = asField.waitForExistence(timeout: 5) ? asField : asView
+        if !field.exists { field = app.textViews.firstMatch.exists ? app.textViews.firstMatch : app.textFields.firstMatch }
+        guard field.exists else { miss("Säg i AirPods: no field on Start (after Skriv)"); return }
         field.tap()
         pause(1)
         guard app.keyboards.count > 0 || app.buttons["retur"].exists || app.buttons["return"].exists else {
