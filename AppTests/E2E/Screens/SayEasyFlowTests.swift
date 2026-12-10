@@ -235,10 +235,11 @@ final class SayEasyFlowTests: XCTestCase {
         app.launch()
 
         guard section("Första starten: Jag förstår, starta EarMind → Lyssnar", { firstStartListening() }) else { return }
-        guard section("Avsluta på Lyssnar → Fler lägen", { endLands(on: "fler-lagen-efter-forsta") }) else { return }
-        section("Start › Fler lägen › Starta EarMind → Lyssnar", { startFromMoreModes() })
-        guard find(["Mer"]) != nil else { return } // not on Lyssnar: the Historik sections cannot run
+        // Runs 48405353161 and 48434850697: a session started from Start › Fler lägen did not show Lyssnar, so
+        // Historik is tried in the first session, where Lyssnar is known to show.
         section("Lyssnar › Mer › Historik: ett blad med Klar och sök, Klar tillbaka till Lyssnar", { historySheet() })
+        guard section("Avsluta på Lyssnar → Fler lägen", { endLands(on: "fler-lagen-efter-forsta") }) else { return }
+        guard section("Start › Fler lägen › Starta EarMind → Lyssnar", { startFromMoreModes() }) else { return }
         section("Avsluta igen → Fler lägen", { endLands(on: "fler-lagen-igen") })
     }
 
