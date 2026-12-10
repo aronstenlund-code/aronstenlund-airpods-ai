@@ -225,8 +225,11 @@ struct ControlCheckView: View {
             .controlSize(.large)
             .disabled(!check.isDone)
             if check.step != nil {
-                Button("Hoppa över") { check.skip() }
-                    .frame(minHeight: 44)
+                // D313 (the audit of 2026-12-10): the frame stood outside the button, so only the words took the
+                // tap. The label is the whole row, a finger high.
+                Button { check.skip() } label: {
+                    Text("Hoppa över").frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
+                }
             } else if check.allWork {
                 Text(forText ? String(localized: "Avsluta på telefonen.") : String(localized: "Avsluta på telefonen. Annars börjar listan om."))
                     .font(.footnote)
@@ -234,8 +237,9 @@ struct ControlCheckView: View {
                     .multilineTextAlignment(.center)
                     .padding(.top, 4)
             } else {
-                Button("Prova igen") { check.restart() }
-                    .frame(minHeight: 44)
+                Button { check.restart() } label: {
+                    Text("Prova igen").frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
+                }
             }
         }
         .padding(.horizontal, 20)

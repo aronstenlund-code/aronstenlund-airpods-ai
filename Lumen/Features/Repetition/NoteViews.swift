@@ -50,6 +50,21 @@ struct CheckTextSheet: View {
 
     private var found: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
+    /// D313 (Kelly 10 Dec): the lines about the page as they stand first in what scrolls, at the accessibility text
+    /// sizes. Fixed above the text they took half an iPhone SE there, and the text to check got one row. Nil at the
+    /// other sizes: the lines stand above the text as before.
+    nonisolated static func scrollingLines(largeText: Bool, uncertain: Bool) -> String? {
+        guard largeText else { return nil }
+        return uncertain ? NoteText.readOnPhone + "\n" + NoteText.uncertainHint : NoteText.readOnPhone
+    }
+
+    /// What VoiceOver calls the text: its title, and the lines when they scroll with it (they are drawn inside the
+    /// text view there, which is one element).
+    nonisolated static func spokenTitle(lines: String?) -> String {
+        guard let lines else { return NoteText.checkTitle }
+        return NoteText.checkTitle + ". " + lines.replacingOccurrences(of: "\n", with: " ")
+    }
+
     var body: some View {
         NavigationStack {
             Group {
@@ -106,21 +121,23 @@ struct CheckTextSheet: View {
     }
 
     private var checked: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                // D313 (the audit of 2026-12-10, iPhone SE at the largest text): the two lines were cut ("Bilden sparas
-                // int…"). The text under them gives way; the lines are never cut.
-                Text(verbatim: NoteText.readOnPhone).fixedSize(horizontal: false, vertical: true)
-                if !scan.uncertain.isEmpty { Text(verbatim: NoteText.uncertainHint).fixedSize(horizontal: false, vertical: true) }
+        let lines = Self.scrollingLines(largeText: typeSize.isAccessibilitySize, uncertain: !scan.uncertain.isEmpty)
+        return VStack(alignment: .leading, spacing: 10) {
+            if lines == nil {
+                VStack(alignment: .leading, spacing: 2) {
+                    // D313 (the audit of 2026-12-10): the two lines are never cut; the text under them gives way.
+                    Text(verbatim: NoteText.readOnPhone).fixedSize(horizontal: false, vertical: true)
+                    if !scan.uncertain.isEmpty { Text(verbatim: NoteText.uncertainHint).fixedSize(horizontal: false, vertical: true) }
+                }
+                .font(.footnote)
+                .foregroundStyle(LumenColor.secondaryText)
+                .padding(.horizontal, 20)
             }
-            .font(.footnote)
-            .foregroundStyle(LumenColor.secondaryText)
-            .padding(.horizontal, 20)
-            CheckedTextView(text: $text, scan: scan)
+            CheckedTextView(text: $text, scan: scan, lines: lines)
                 .padding(.horizontal, 12)
                 .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .padding(.horizontal, 16)
-                .accessibilityLabel(NoteText.checkTitle)
+                .accessibilityLabel(Self.spokenTitle(lines: lines))
                 .accessibilityIdentifier("noteCheck.text")
             if let cameraNote {
                 Text(verbatim: cameraNote).font(.footnote).padding(.horizontal, 20)
@@ -221,11 +238,13 @@ struct NoteCamera: View {
 struct CheckedTextView: UIViewRepresentable {
     @Binding var text: String
     let scan: ScannedText
+    /// D313: lines drawn first in what scrolls (the accessibility text sizes), or nil.
+    var lines: String?
 
     func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
 
-    func makeUIView(context: Context) -> UITextView {
-        let view = UITextView()
+    func makeUIView(context: Context) -> LinedTextView {
+        let view = LinedTextView()
         view.delegate = context.coordinator
         view.backgroundColor = .clear
         view.adjustsFontForContentSizeCategory = true
@@ -236,7 +255,8 @@ struct CheckedTextView: UIViewRepresentable {
         return view
     }
 
-    func updateUIView(_ view: UITextView, context: Context) {
+    func updateUIView(_ view: LinedTextView, context: Context) {
+        if view.lines != lines { view.lines = lines }
         guard context.coordinator.shown != scan else { return } // only a newly read page replaces what is there
         context.coordinator.shown = scan
         view.attributedText = Self.attributed(scan)
@@ -267,6 +287,62 @@ struct CheckedTextView: UIViewRepresentable {
         func textViewDidChange(_ textView: UITextView) { text.wrappedValue = textView.text }
 
         func textViewDidChangeSelection(_ textView: UITextView) { textView.typingAttributes = CheckedTextView.plain }
+    }
+}
+
+/// The text view of "Kolla texten" with lines of its own first in what scrolls (D313, Kelly 10 Dec): at the
+/// accessibility text sizes the lines about the page roll away as one reads, instead of standing fixed above the
+/// text. The lines are drawn in the room the text leaves at the top; they are not part of the text and cannot be
+/// edited. VoiceOver gets them in the view's name (`CheckTextSheet.spokenTitle`).
+final class LinedTextView: UITextView {
+    private static let top: CGFloat = 12
+    private static let gap: CGFloat = 10
+    private let label = UILabel()
+    private var measured: (width: CGFloat, size: CGFloat, text: String?, height: CGFloat)?
+
+    var lines: String? {
+        didSet {
+            label.text = lines
+            label.isHidden = (lines ?? "").isEmpty
+            setNeedsLayout()
+        }
+    }
+
+    override init(frame: CGRect, textContainer: NSTextContainer?) {
+        super.init(frame: frame, textContainer: textContainer)
+        setUp()
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        setUp()
+    }
+
+    private func setUp() {
+        label.numberOfLines = 0
+        label.font = .preferredFont(forTextStyle: .footnote)
+        label.adjustsFontForContentSizeCategory = true
+        label.textColor = UIColor(LumenColor.secondaryText) // as the lines above the text at the other sizes (A148)
+        label.isAccessibilityElement = false
+        label.isHidden = true
+        addSubview(label)
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        var inset = Self.top
+        if !label.isHidden {
+            let side = textContainerInset.left + textContainer.lineFragmentPadding
+            let width = max(0, bounds.width - 2 * side)
+            if measured?.width != width || measured?.size != label.font.pointSize || measured?.text != label.text {
+                let height = ceil(label.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height)
+                measured = (width, label.font.pointSize, label.text, height) // not again for every scrolled point
+            }
+            let height = measured?.height ?? 0
+            label.frame = CGRect(x: side, y: Self.top, width: width, height: height)
+            inset += height + Self.gap
+        }
+        if textContainerInset.top != inset { textContainerInset.top = inset } // the text starts under the lines
     }
 }
 

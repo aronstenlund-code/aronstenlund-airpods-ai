@@ -55,8 +55,11 @@ struct LaunchOfferSheet: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            Button(LaunchOfferText.notNow) { dismiss() }
-                .frame(minHeight: 44) // A167: the whole of a 44-point row takes the tap
+            // A167: the whole of a 44-point row takes the tap. D313: the frame is in the label – outside the button
+            // it only made room, and the words alone took the tap.
+            Button { dismiss() } label: {
+                Text(verbatim: LaunchOfferText.notNow).frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
+            }
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 20)

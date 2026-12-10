@@ -207,3 +207,61 @@ erbjudandet om Spela in själv på 17 Pro och på SE i största text, frågan om
   id `ownDecks.offer`; deras egna id i koden (`ownDecks.offer.open`, `ownDecks.offer.notNow`) syns inte för
   testerna. Inget test använder dem. Toby har fått en rad; ändras bara om han behöver det.
 
+## Tillägg 2026-12-10 03:30 – tredje omgången: resten av mina vyer, och Kellys rad om Kolla texten
+
+**Granskat:** 46 scener till på iPhone 17 Pro i vanlig text och iPhone SE i största text (`a11y-pictures.yml`,
+körning 48447584579, commit 53a63d4f; grenarna `fable/a11y-d313e-17pro` och `fable/a11y-d313e-se-ax5`): Start i fem
+lägen, hjälpchatten, provsidan (ostartad, för många frågor, ljudet görs, utan nät), Redigera, skolor, Publicera, Dela,
+sammanfattningen efter ett pass, knappkontrollen, påminnelsens inställningar, bladet om tredjeparts-AI i
+Inställningar och ovanpå spelaren. Dessutom läste jag koden efter samma fel som i förra omgången (en ram utanför
+knappen).
+
+**Rättat (fem saker, alla på main):**
+
+1. **"Hoppa över" och "Prova igen" i knappkontrollen** ("Styr med dina AirPods"): bara orden tog trycket,
+   88 × 20 och 80 × 20 pt i granskningens träd. Nu hela raden: 362 × 44 pt på iPhone 17 Pro, 335 × 44 pt på iPhone SE.
+2. **"Inte nu" i lanseringserbjudandet:** samma fel i koden. Nu hela raden (340 × 42 pt mätt på den nedskalade
+   bilden av 17 Pro, 327 × 64 pt på SE i största text; i koden minst 44 pt).
+3. **"Fyll på" i Säg-kortet** när krediterna inte räcker: höjden 44 pt ligger nu i knappen (202 × 44 pt mätt
+   efteråt; före-värdet är inte mätt, felet är läst i koden).
+4. **Kolla texten i största text (Kellys rad 02:35):** de två förklaringsraderna tog halva skärmen på iPhone SE, och
+   texten man ska kolla fick en rad. Vid tillgänglighetsstorlekarna ligger raderna nu överst i det som rullar, inne i
+   textrutan, och rullar bort när man läser. I vanlig textstorlek står de kvar ovanför som förut. VoiceOver får
+   raderna i textrutans namn där ("Kolla texten. Läst på telefonen. Bilden sparas inte. Prickade rader var svåra att
+   läsa." – så står det i granskningens träd på SE). Test: `theLinesAboutThePageScrollWithTheTextAtTheLargestSizes`.
+   **Följd att veta om:** på iPhone SE i den allra största storleken fyller raderna rutan när bladet öppnas, så
+   texten börjar först när man rullar (bilden). Kelly får bilden och avgör om det är rätt avvägning.
+
+**Granskat utan ändring:**
+
+- **Grå andratext på de äldre skärmarna** (provsidan, Redigera, Publicera, skolor, knappkontrollen, Röst,
+  påminnelsens inställningar): det är systemets grå, mätt i bilderna till 3,3–3,7:1 mot bakgrunden och 3,6–3,9:1 på
+  vita kort (kravet för liten text är 4,5:1). Start, spelarna, kreditbladet och köpdelen har sedan A148 den mörkare
+  `LumenColor.secondaryText` (6,6:1 på vitt). Kelly skrev i Ke79 att systemets grå ska behållas, eftersom Öka
+  kontrast i iOS gör den mörkare. Skärmarna är alltså olika i dag. Att byta på alla provskärmar ändrar utseendet på
+  många ställen två dagar före släppet, så det är **inte ändrat**; frågan är ställd till Kelly.
+- **Krysset "Rensa text" i sökfältet i Välj skola** (20 × 20 pt): systemets sökfält.
+- **Rubriker och provnamn i största text** ("Biologipro-vet"): bryts över två rader, kapas inte.
+- **"Kan kapas vid större text"** på 17 Pro (sammanfattningen, bladet ovanpå spelaren, erbjudandet): på iPhone SE i
+  största text har samma scener inga sådana fynd.
+- Kontrastfynd på avstängda knappar och på text under den genomskinliga bottenraden, som i de tidigare omgångarna.
+
+**Bygge och granskning efter (verifierat i CI, inget provat på telefon):**
+
+- iOS build 48448187465 på min gren (2e05e1f9) grön i sin helhet: enhetsbygge utan varningar, alla enhetstester,
+  App Store-arkivet.
+- Granskning efter: 48452726230 (grenarna `fable/a11y-d313f-17pro` och `-se-ax5`).
+- **En scen fastnade två gånger i testmaskinen:** `repNotesNothing` (Kolla texten när inget hittades) gav inget
+  resultat på iPhone 17 Pro i 48452726230 och i omkörningen 48455551140 (appen kom inte upp; på iPhone SE gick samma
+  scen igenom båda gångerna). Tredje körningen (48459010156) gick igenom på båda telefonerna med samma tre fynd som
+  före ändringen, och en vanlig bild av scenen på iPhone 17 Pro (Fable screens 48459006111) visar bladet som det ska.
+  Ändringen i Kolla texten körs inte i det läget (rutan finns bara när text hittades). Jag bedömer det som
+  testmaskinen, men orsaken till att just den scenen fastnade är inte utredd.
+- **"Fyll på" mätt** (48455686149, scenerna `repShopShort` och `repShopRefused`): 202 × 44 pt på iPhone 17 Pro,
+  307 × 66 pt på iPhone SE i största text.
+- VoiceOver är inte avlyssnat, och att raderna i Kolla texten rullar bort är inte sett i rörelse: bilden visar
+  bara läget när bladet öppnas. Att skriva i rutan i största text är inte provat.
+
+Bilder: `d313-tredje-omgangen-efter.jpg` (från vänster: Kolla texten på iPhone SE i största text och på 17 Pro,
+knappkontrollen i två lägen, lanseringserbjudandet, Säg-kortet när frågorna är slut) och
+`d313-kolla-texten-raderna-rullar-fore-efter.jpg` (SE före, SE efter, 17 Pro).
