@@ -235,4 +235,16 @@ import Testing
         let en = AppLanguage.en.bundle.localizedString(forKey: "Läses med telefonens röst – gratis", value: "(missing)", table: nil)
         #expect(en == "Read with the phone's voice – free")
     }
+
+    /// D313 (Kelly 10 Dec): at the accessibility text sizes the two lines about the page took half an iPhone SE, and
+    /// the text to check got one row. There they stand first in what scrolls, and VoiceOver still says them.
+    @Test func theLinesAboutThePageScrollWithTheTextAtTheLargestSizes() {
+        #expect(CheckTextSheet.scrollingLines(largeText: false, uncertain: true) == nil)
+        #expect(CheckTextSheet.scrollingLines(largeText: true, uncertain: false) == "Läst på telefonen. Bilden sparas inte.")
+        #expect(CheckTextSheet.scrollingLines(largeText: true, uncertain: true)
+            == "Läst på telefonen. Bilden sparas inte.\nPrickade rader var svåra att läsa.")
+        #expect(CheckTextSheet.spokenTitle(lines: nil) == "Kolla texten")
+        #expect(CheckTextSheet.spokenTitle(lines: "Läst på telefonen. Bilden sparas inte.\nPrickade rader var svåra att läsa.")
+            == "Kolla texten. Läst på telefonen. Bilden sparas inte. Prickade rader var svåra att läsa.")
+    }
 }
