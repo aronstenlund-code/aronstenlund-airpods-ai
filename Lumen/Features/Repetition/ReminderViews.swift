@@ -57,11 +57,16 @@ struct PracticeReminderQuestion: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .disabled(isAsking)
-                Button("Inte nu") {
+                // D313: the frame stood outside the button, so only the words could be hit (as "Inte nu" in the offer
+                // of Spela in själv, 49 × 19 points in the audit). The button is the whole row, a finger high.
+                Button {
                     model.declinePracticeReminders()
                     dismiss()
+                } label: {
+                    Text("Inte nu")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
-                .frame(minHeight: 44)
                 Text("Du kan ändra tiden eller stänga av det i Inställningar.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)

@@ -378,8 +378,14 @@ struct OwnDeckOfferSheet: View {
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .accessibilityIdentifier("ownDecks.offer.open")
-            Button(OwnDeckText.notNow, action: onClose)
-                .frame(minHeight: 44)
+            // D313 (the audit of 2026-12-10, "Hit area is too small", 49 × 19 points): the frame stood outside the
+            // button, so only the words could be hit. The button itself is the whole row, a finger high.
+            Button(action: onClose) {
+                Text(verbatim: OwnDeckText.notNow)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityIdentifier("ownDecks.offer.notNow")
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 20)
