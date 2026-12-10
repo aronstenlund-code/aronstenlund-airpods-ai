@@ -222,8 +222,8 @@ knappen).
    88 × 20 och 80 × 20 pt i granskningens träd. Nu hela raden: 362 × 44 pt på iPhone 17 Pro, 335 × 44 pt på iPhone SE.
 2. **"Inte nu" i lanseringserbjudandet:** samma fel i koden. Nu hela raden (340 × 42 pt mätt på den nedskalade
    bilden av 17 Pro, 327 × 64 pt på SE i största text; i koden minst 44 pt).
-3. **"Fyll på" i Säg-kortet** när krediterna inte räcker: höjden 44 pt ligger nu i knappen. *Inte mätt:* ingen av
-   scenerna jag körde visar knappen, så det här är kontrollerat i koden och i bygget, inte i bild.
+3. **"Fyll på" i Säg-kortet** när krediterna inte räcker: höjden 44 pt ligger nu i knappen (202 × 44 pt mätt
+   efteråt; före-värdet är inte mätt, felet är läst i koden).
 4. **Kolla texten i största text (Kellys rad 02:35):** de två förklaringsraderna tog halva skärmen på iPhone SE, och
    texten man ska kolla fick en rad. Vid tillgänglighetsstorlekarna ligger raderna nu överst i det som rullar, inne i
    textrutan, och rullar bort när man läser. I vanlig textstorlek står de kvar ovanför som förut. VoiceOver får
@@ -251,8 +251,14 @@ knappen).
 - iOS build 48448187465 på min gren (2e05e1f9) grön i sin helhet: enhetsbygge utan varningar, alla enhetstester,
   App Store-arkivet.
 - Granskning efter: 48452726230 (grenarna `fable/a11y-d313f-17pro` och `-se-ax5`).
-- I den körningen gav scenen `repNotesNothing` inget resultat på iPhone 17 Pro (appen fanns inte när bilden skulle
-  tas; på iPhone SE gick samma scen igenom). Anteckningsscenerna körs om: 48455551140. (Resultatet fylls i.)
+- **En scen fastnade två gånger i testmaskinen:** `repNotesNothing` (Kolla texten när inget hittades) gav inget
+  resultat på iPhone 17 Pro i 48452726230 och i omkörningen 48455551140 (appen kom inte upp; på iPhone SE gick samma
+  scen igenom båda gångerna). Tredje körningen (48459010156) gick igenom på båda telefonerna med samma tre fynd som
+  före ändringen, och en vanlig bild av scenen på iPhone 17 Pro (Fable screens 48459006111) visar bladet som det ska.
+  Ändringen i Kolla texten körs inte i det läget (rutan finns bara när text hittades). Jag bedömer det som
+  testmaskinen, men orsaken till att just den scenen fastnade är inte utredd.
+- **"Fyll på" mätt** (48455686149, scenerna `repShopShort` och `repShopRefused`): 202 × 44 pt på iPhone 17 Pro,
+  307 × 66 pt på iPhone SE i största text.
 - VoiceOver är inte avlyssnat, och att raderna i Kolla texten rullar bort är inte sett i rörelse: bilden visar
   bara läget när bladet öppnas. Att skriva i rutan i största text är inte provat.
 
