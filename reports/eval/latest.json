@@ -5,7 +5,7 @@
 "turn": 0,
 "q": "vad är huvudstaden i Australien",
 "ttft": null,
-"total": 1292,
+"total": 2118,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -27,7 +27,7 @@
 "turn": 0,
 "q": "vem skrev Pippi Långstrump",
 "ttft": null,
-"total": 244,
+"total": 237,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -49,7 +49,7 @@
 "turn": 0,
 "q": "hur många planeter finns i solsystemet",
 "ttft": null,
-"total": 205,
+"total": 189,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -71,7 +71,7 @@
 "turn": 0,
 "q": "när började andra världskriget",
 "ttft": null,
-"total": 184,
+"total": 170,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -93,7 +93,7 @@
 "turn": 0,
 "q": "vilken är världens längsta flod",
 "ttft": null,
-"total": 182,
+"total": 177,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -115,7 +115,7 @@
 "turn": 0,
 "q": "vad är en mitokondrie",
 "ttft": null,
-"total": 210,
+"total": 206,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -137,7 +137,7 @@
 "turn": 0,
 "q": "vad är BNP",
 "ttft": null,
-"total": 165,
+"total": 174,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -159,7 +159,7 @@
 "turn": 0,
 "q": "vem var Gustav Vasa",
 "ttft": null,
-"total": 159,
+"total": 178,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -181,7 +181,7 @@
 "turn": 0,
 "q": "hur många ledamöter har riksdagen",
 "ttft": null,
-"total": 166,
+"total": 176,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -203,7 +203,7 @@
 "turn": 0,
 "q": "vad är fotosyntes",
 "ttft": null,
-"total": 154,
+"total": 173,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -225,7 +225,7 @@
 "turn": 0,
 "q": "vad betyder ambivalent",
 "ttft": null,
-"total": 194,
+"total": 179,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -247,7 +247,7 @@
 "turn": 0,
 "q": "vad är pi",
 "ttft": null,
-"total": 166,
+"total": 722,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -269,7 +269,7 @@
 "turn": 0,
 "q": "vem målade Mona Lisa",
 "ttft": null,
-"total": 149,
+"total": 165,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -291,7 +291,7 @@
 "turn": 0,
 "q": "vad är skillnaden mellan virus och bakterie",
 "ttft": null,
-"total": 160,
+"total": 174,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -313,7 +313,7 @@
 "turn": 0,
 "q": "andra världskriget",
 "ttft": null,
-"total": 239,
+"total": 183,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -335,7 +335,7 @@
 "turn": 1,
 "q": "varför började det",
 "ttft": null,
-"total": 185,
+"total": 174,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -357,7 +357,7 @@
 "turn": 2,
 "q": "kortare",
 "ttft": null,
-"total": 178,
+"total": 175,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -379,7 +379,7 @@
 "turn": 0,
 "q": "vad är inflation",
 "ttft": null,
-"total": 150,
+"total": 184,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -401,7 +401,7 @@
 "turn": 1,
 "q": "enklare",
 "ttft": null,
-"total": 177,
+"total": 174,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -423,7 +423,7 @@
 "turn": 2,
 "q": "ge ett exempel",
 "ttft": null,
-"total": 182,
+"total": 154,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -445,7 +445,7 @@
 "turn": 0,
 "q": "hur fungerar ett batteri",
 "ttft": null,
-"total": 143,
+"total": 192,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -467,7 +467,7 @@
 "turn": 1,
 "q": "anod, katod och elektrolyt",
 "ttft": null,
-"total": 140,
+"total": 158,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -489,7 +489,7 @@
 "turn": 2,
 "q": "mer detaljer",
 "ttft": null,
-"total": 153,
+"total": 165,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -511,7 +511,7 @@
 "turn": 0,
 "q": "vad är fotosyntes",
 "ttft": null,
-"total": 174,
+"total": 158,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -533,7 +533,7 @@
 "turn": 1,
 "q": "vad behöver växten?",
 "ttft": null,
-"total": 148,
+"total": 147,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -555,7 +555,7 @@
 "turn": 2,
 "q": "varför då?",
 "ttft": null,
-"total": 185,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -577,7 +577,7 @@
 "turn": 0,
 "q": "franska revolutionen",
 "ttft": null,
-"total": 189,
+"total": 145,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -599,7 +599,7 @@
 "turn": 1,
 "q": "Bastiljen",
 "ttft": null,
-"total": 173,
+"total": 170,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -621,7 +621,7 @@
 "turn": 2,
 "q": "vad hände 1792?",
 "ttft": null,
-"total": 195,
+"total": 162,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -643,7 +643,7 @@
 "turn": 0,
 "q": "vad är en mol",
 "ttft": null,
-"total": 164,
+"total": 887,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -665,7 +665,7 @@
 "turn": 1,
 "q": "och vad är avogadros tal",
 "ttft": null,
-"total": 180,
+"total": 148,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -687,7 +687,7 @@
 "turn": 2,
 "q": "förklara enklare",
 "ttft": null,
-"total": 180,
+"total": 144,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -709,7 +709,7 @@
 "turn": 0,
 "q": "vad är demokrati",
 "ttft": null,
-"total": 241,
+"total": 596,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -731,7 +731,7 @@
 "turn": 1,
 "q": "fördelar och nackdelar",
 "ttft": null,
-"total": 161,
+"total": 166,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -753,7 +753,7 @@
 "turn": 2,
 "q": "kortare",
 "ttft": null,
-"total": 149,
+"total": 163,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -775,7 +775,7 @@
 "turn": 0,
 "q": "pythagoras sats",
 "ttft": null,
-"total": 179,
+"total": 191,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -797,7 +797,7 @@
 "turn": 1,
 "q": "exempel",
 "ttft": null,
-"total": 232,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -819,7 +819,7 @@
 "turn": 2,
 "q": "och i en annan triangel",
 "ttft": null,
-"total": 201,
+"total": 171,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -841,7 +841,7 @@
 "turn": 0,
 "q": "mitokondrien",
 "ttft": null,
-"total": 182,
+"total": 195,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -863,7 +863,7 @@
 "turn": 1,
 "q": "vad gör den",
 "ttft": null,
-"total": 193,
+"total": 166,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -885,7 +885,7 @@
 "turn": 2,
 "q": "mer",
 "ttft": null,
-"total": 163,
+"total": 170,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -907,7 +907,7 @@
 "turn": 0,
 "q": "vad är energi",
 "ttft": null,
-"total": 137,
+"total": 155,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -929,7 +929,7 @@
 "turn": 1,
 "q": "joule, kalori och kilowattimme",
 "ttft": null,
-"total": 171,
+"total": 150,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -951,7 +951,7 @@
 "turn": 2,
 "q": "enklare",
 "ttft": null,
-"total": 180,
+"total": 157,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -973,7 +973,7 @@
 "turn": 0,
 "q": "skillnad virus bakterie",
 "ttft": null,
-"total": 190,
+"total": 172,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -995,7 +995,7 @@
 "turn": 1,
 "q": "hur behandlas de",
 "ttft": null,
-"total": 177,
+"total": 149,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1017,7 +1017,7 @@
 "turn": 2,
 "q": "kortare",
 "ttft": null,
-"total": 174,
+"total": 278,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1039,7 +1039,7 @@
 "turn": 0,
 "q": "vad är aktier",
 "ttft": null,
-"total": 157,
+"total": 186,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1061,7 +1061,7 @@
 "turn": 1,
 "q": "vad är utdelning",
 "ttft": null,
-"total": 180,
+"total": 161,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1083,7 +1083,7 @@
 "turn": 2,
 "q": "ge ett exempel",
 "ttft": null,
-"total": 162,
+"total": 165,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1105,7 +1105,7 @@
 "turn": 0,
 "q": "Gustav Vasa",
 "ttft": null,
-"total": 141,
+"total": 166,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1127,7 +1127,7 @@
 "turn": 1,
 "q": "vad hände 1523",
 "ttft": null,
-"total": 170,
+"total": 173,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1149,7 +1149,7 @@
 "turn": 2,
 "q": "varför då?",
 "ttft": null,
-"total": 189,
+"total": 170,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1171,7 +1171,7 @@
 "turn": 0,
 "q": "riksdagens uppgift",
 "ttft": null,
-"total": 159,
+"total": 166,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1193,7 +1193,7 @@
 "turn": 1,
 "q": "budgeten, lagarna och kontrollen av regeringen",
 "ttft": null,
-"total": 170,
+"total": 236,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1215,7 +1215,7 @@
 "turn": 2,
 "q": "förklara det enklare",
 "ttft": null,
-"total": 136,
+"total": 172,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1237,7 +1237,7 @@
 "turn": 0,
 "q": "vad är joniserande strålning",
 "ttft": null,
-"total": 181,
+"total": 154,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1259,7 +1259,7 @@
 "turn": 1,
 "q": "hur gör man pannkakor",
 "ttft": null,
-"total": 323,
+"total": 428,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1281,7 +1281,7 @@
 "turn": 2,
 "q": "varför då?",
 "ttft": null,
-"total": 186,
+"total": 170,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1303,7 +1303,7 @@
 "turn": 0,
 "q": "grekiska filosofer",
 "ttft": null,
-"total": 139,
+"total": 169,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1325,7 +1325,7 @@
 "turn": 1,
 "q": "vad är inflation",
 "ttft": null,
-"total": 143,
+"total": 170,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1347,7 +1347,7 @@
 "turn": 2,
 "q": "varför då?",
 "ttft": null,
-"total": 156,
+"total": 181,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1369,7 +1369,7 @@
 "turn": 0,
 "q": "hur fungerar ett batteri",
 "ttft": null,
-"total": 205,
+"total": 160,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1391,7 +1391,7 @@
 "turn": 1,
 "q": "vem var Gustav Vasa",
 "ttft": null,
-"total": 202,
+"total": 175,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1413,7 +1413,7 @@
 "turn": 2,
 "q": "varför då?",
 "ttft": null,
-"total": 154,
+"total": 180,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1435,7 +1435,7 @@
 "turn": 0,
 "q": "vad är demokrati",
 "ttft": null,
-"total": 218,
+"total": 240,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1457,7 +1457,7 @@
 "turn": 1,
 "q": "hur räknar man ut procent",
 "ttft": null,
-"total": 154,
+"total": 193,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1479,7 +1479,7 @@
 "turn": 2,
 "q": "varför då?",
 "ttft": null,
-"total": 153,
+"total": 182,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1501,7 +1501,7 @@
 "turn": 0,
 "q": "vad är fotosyntes",
 "ttft": null,
-"total": 183,
+"total": 160,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1523,7 +1523,7 @@
 "turn": 1,
 "q": "vad är huvudstaden i Frankrike",
 "ttft": null,
-"total": 194,
+"total": 169,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1545,7 +1545,7 @@
 "turn": 2,
 "q": "varför då?",
 "ttft": null,
-"total": 178,
+"total": 181,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1589,7 +1589,7 @@
 "turn": 1,
 "q": "hur byter man däck",
 "ttft": null,
-"total": 384,
+"total": 387,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1611,7 +1611,7 @@
 "turn": 2,
 "q": "varför då?",
 "ttft": null,
-"total": 158,
+"total": 174,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1633,7 +1633,7 @@
 "turn": 0,
 "q": "vad är energi",
 "ttft": null,
-"total": 165,
+"total": 171,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1655,7 +1655,7 @@
 "turn": 1,
 "q": "till engelska: jag blir sen",
 "ttft": null,
-"total": 199,
+"total": 163,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1677,7 +1677,7 @@
 "turn": 2,
 "q": "varför då?",
 "ttft": null,
-"total": 137,
+"total": 172,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1699,7 +1699,7 @@
 "turn": 0,
 "q": "vad är en mol",
 "ttft": null,
-"total": 150,
+"total": 159,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1721,7 +1721,7 @@
 "turn": 1,
 "q": "vem skrev Pippi Långstrump",
 "ttft": null,
-"total": 196,
+"total": 165,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1743,7 +1743,7 @@
 "turn": 2,
 "q": "varför då?",
 "ttft": null,
-"total": 160,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1765,7 +1765,7 @@
 "turn": 0,
 "q": "vad är aktier",
 "ttft": null,
-"total": 153,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1787,7 +1787,7 @@
 "turn": 1,
 "q": "hur lagar man ris",
 "ttft": null,
-"total": 351,
+"total": 382,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1809,7 +1809,7 @@
 "turn": 2,
 "q": "varför då?",
 "ttft": null,
-"total": 162,
+"total": 160,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1831,7 +1831,7 @@
 "turn": 0,
 "q": "franska revolutionen",
 "ttft": null,
-"total": 181,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1853,7 +1853,7 @@
 "turn": 1,
 "q": "vad är skillnaden mellan virus och bakterie",
 "ttft": null,
-"total": 167,
+"total": 157,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1875,7 +1875,7 @@
 "turn": 2,
 "q": "varför då?",
 "ttft": null,
-"total": 160,
+"total": 152,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -1896,8 +1896,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "17 gånger 24",
-"ttft": 137,
-"total": 137,
+"ttft": 98,
+"total": 98,
 "answer": "Sjutton gånger tjugofyra är fyrahundraåtta.",
 "problems": [],
 "relation": null,
@@ -1916,12 +1916,10 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "vad är 15 procent av 80",
-"ttft": 2615,
-"total": 2615,
+"ttft": 71,
+"total": 71,
 "answer": "Femton procent av åttio är tolv.",
-"problems": [
-"långsamt: 2615 ms till första ord (budget 2500)"
-],
+"problems": [],
 "relation": null,
 "expect": null,
 "silent": false,
@@ -1938,8 +1936,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "hur mycket är 250 delat med 4",
-"ttft": 1242,
-"total": 1263,
+"ttft": 66,
+"total": 67,
 "answer": "Tvåhundrafemtio delat med fyra är sextiotvå komma fem.",
 "problems": [],
 "relation": null,
@@ -1958,8 +1956,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "roten ur 144",
-"ttft": 700,
-"total": 702,
+"ttft": 73,
+"total": 74,
 "answer": "Roten ur hundrafyrtiofyra är tolv.",
 "problems": [],
 "relation": null,
@@ -1978,8 +1976,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "3 upphöjt till 5",
-"ttft": 732,
-"total": 735,
+"ttft": 70,
+"total": 70,
 "answer": "Tre upphöjt till fem är tvåhundrafyrtiotre.",
 "problems": [],
 "relation": null,
@@ -1998,8 +1996,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "vad är 1250 plus 3475",
-"ttft": 171,
-"total": 172,
+"ttft": 76,
+"total": 76,
 "answer": "Tolvhundrafemtio plus tretusen fyrahundrasjuttiofem är fyratusen sjuhundratjugofem.",
 "problems": [],
 "relation": null,
@@ -2019,7 +2017,7 @@
 "turn": 0,
 "q": "2 liter i deciliter",
 "ttft": null,
-"total": 166,
+"total": 156,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2041,7 +2039,7 @@
 "turn": 0,
 "q": "hur många gram är 3 kilo",
 "ttft": null,
-"total": 180,
+"total": 165,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2062,8 +2060,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "20 grader celsius i fahrenheit",
-"ttft": 92,
-"total": 92,
+"ttft": 794,
+"total": 794,
 "answer": "Tjugo grader Celsius är sextioåtta grader Fahrenheit.",
 "problems": [],
 "relation": null,
@@ -2082,8 +2080,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "99 minus 57",
-"ttft": 112,
-"total": 112,
+"ttft": 68,
+"total": 68,
 "answer": "Nittio nio minus femtiosju är fyrtiotvå.",
 "problems": [],
 "relation": null,
@@ -2102,8 +2100,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "tiotusen genom fyra hundra",
-"ttft": 116,
-"total": 116,
+"ttft": 158,
+"total": 158,
 "answer": "Tiotusen delat med fyrahundra är tjugofem.",
 "problems": [],
 "relation": null,
@@ -2122,8 +2120,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "8 gånger 7",
-"ttft": 112,
-"total": 113,
+"ttft": 135,
+"total": 135,
 "answer": "Åtta gånger sju är femtiosex.",
 "problems": [],
 "relation": null,
@@ -2142,8 +2140,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "vad är 20 procent av 350",
-"ttft": 123,
-"total": 123,
+"ttft": 138,
+"total": 138,
 "answer": "Tjugo procent av trehundrafemtio är sjuttio.",
 "problems": [],
 "relation": null,
@@ -2162,8 +2160,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "1000 genom 8",
-"ttft": 112,
-"total": 112,
+"ttft": 74,
+"total": 74,
 "answer": "Tusen delat med åtta är hundratjugofem.",
 "problems": [],
 "relation": null,
@@ -2183,7 +2181,7 @@
 "turn": 0,
 "q": "hur långt är 5 mil i kilometer",
 "ttft": null,
-"total": 195,
+"total": 185,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2204,8 +2202,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "36 delat med 9 plus 2",
-"ttft": 115,
-"total": 115,
+"ttft": 69,
+"total": 69,
 "answer": "Trettiosex delat med nio plus två är sex.",
 "problems": [],
 "relation": null,
@@ -2224,8 +2222,8 @@
 "cat": "beräkning",
 "turn": 0,
 "q": "vad är 0,5 gånger 18",
-"ttft": 111,
-"total": 111,
+"ttft": 66,
+"total": 66,
 "answer": "Noll komma fem gånger arton är nio.",
 "problems": [],
 "relation": null,
@@ -2244,8 +2242,8 @@
 "cat": "tid",
 "turn": 0,
 "q": "vad är klockan i tokyo när den är 12 här",
-"ttft": 131,
-"total": 131,
+"ttft": 75,
+"total": 75,
 "answer": "Klockan tolv i Sverige är klockan tjugo i Tokyo. Tokyo är åtta timmar före Sverige.",
 "problems": [],
 "relation": null,
@@ -2264,8 +2262,8 @@
 "cat": "tid",
 "turn": 0,
 "q": "vad är klockan i new york när den är 15 här",
-"ttft": 88,
-"total": 88,
+"ttft": 85,
+"total": 86,
 "answer": "Klockan femton i Sverige är klockan nio i New York. New York är sex timmar efter Sverige.",
 "problems": [],
 "relation": null,
@@ -2284,8 +2282,8 @@
 "cat": "tid",
 "turn": 0,
 "q": "vad är klockan i london när den är 18 här",
-"ttft": 109,
-"total": 109,
+"ttft": 73,
+"total": 74,
 "answer": "Klockan arton i Sverige är klockan sjutton i London. London är en timme efter Sverige.",
 "problems": [],
 "relation": null,
@@ -2304,8 +2302,8 @@
 "cat": "tid",
 "turn": 0,
 "q": "vad är klockan i sydney när den är 8 här",
-"ttft": 136,
-"total": 136,
+"ttft": 79,
+"total": 80,
 "answer": "Klockan åtta i Sverige är klockan arton i Sydney. Sydney är tio timmar före Sverige.",
 "problems": [],
 "relation": null,
@@ -2324,8 +2322,8 @@
 "cat": "tid",
 "turn": 0,
 "q": "vad är klockan i los angeles när den är 12 här",
-"ttft": 100,
-"total": 100,
+"ttft": 195,
+"total": 196,
 "answer": "Klockan tolv i Sverige är klockan tre i Los Angeles. Los Angeles är nio timmar efter Sverige.",
 "problems": [],
 "relation": null,
@@ -2344,8 +2342,8 @@
 "cat": "tid",
 "turn": 0,
 "q": "vad är klockan i dubai när den är 9 här",
-"ttft": 113,
-"total": 113,
+"ttft": 94,
+"total": 94,
 "answer": "Klockan nio i Sverige är klockan tolv i Dubai. Dubai är tre timmar före Sverige.",
 "problems": [],
 "relation": null,
@@ -2364,8 +2362,8 @@
 "cat": "tid",
 "turn": 0,
 "q": "vad är klockan i bangkok när den är 22 här",
-"ttft": 113,
-"total": 113,
+"ttft": 71,
+"total": 71,
 "answer": "Klockan tjugotvå i Sverige är klockan fyra i Bangkok, nästa dag. Bangkok är sex timmar före Sverige.",
 "problems": [],
 "relation": null,
@@ -2384,8 +2382,8 @@
 "cat": "tid",
 "turn": 0,
 "q": "vad är klockan i delhi när den är 14 här",
-"ttft": 92,
-"total": 92,
+"ttft": 95,
+"total": 95,
 "answer": "Klockan fjorton i Sverige är klockan arton och trettio i Delhi. Delhi är fyra och en halv timme före Sverige.",
 "problems": [],
 "relation": null,
@@ -2405,7 +2403,7 @@
 "turn": 0,
 "q": "e=mc2",
 "ttft": null,
-"total": 262,
+"total": 168,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2427,7 +2425,7 @@
 "turn": 0,
 "q": "kemisk formel för koksalt",
 "ttft": null,
-"total": 206,
+"total": 191,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2449,7 +2447,7 @@
 "turn": 0,
 "q": "kemisk formel för vatten",
 "ttft": null,
-"total": 239,
+"total": 226,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2471,7 +2469,7 @@
 "turn": 0,
 "q": "vad är ljusets hastighet",
 "ttft": null,
-"total": 167,
+"total": 179,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2493,7 +2491,7 @@
 "turn": 0,
 "q": "vad är avogadros tal",
 "ttft": null,
-"total": 149,
+"total": 156,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2515,7 +2513,7 @@
 "turn": 0,
 "q": "vad säger pythagoras sats",
 "ttft": null,
-"total": 174,
+"total": 181,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2537,7 +2535,7 @@
 "turn": 0,
 "q": "när föll västromerska riket",
 "ttft": null,
-"total": 146,
+"total": 621,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2559,7 +2557,7 @@
 "turn": 0,
 "q": "hur lyder andragradsformeln",
 "ttft": null,
-"total": 616,
+"total": 813,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2581,7 +2579,7 @@
 "turn": 0,
 "q": "ohms lag",
 "ttft": null,
-"total": 156,
+"total": 199,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2603,7 +2601,7 @@
 "turn": 0,
 "q": "kemisk formel för socker",
 "ttft": null,
-"total": 155,
+"total": 171,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2625,7 +2623,7 @@
 "turn": 0,
 "q": "hur gör man pannkakor",
 "ttft": null,
-"total": 573,
+"total": 391,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2647,7 +2645,7 @@
 "turn": 0,
 "q": "jag har tappat nycklarna",
 "ttft": null,
-"total": 208,
+"total": 186,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2669,7 +2667,7 @@
 "turn": 0,
 "q": "hur byter man däck",
 "ttft": null,
-"total": 291,
+"total": 401,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2691,7 +2689,7 @@
 "turn": 0,
 "q": "recept på köttbullar",
 "ttft": null,
-"total": 562,
+"total": 378,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2713,7 +2711,7 @@
 "turn": 0,
 "q": "hur lagar man ris",
 "ttft": null,
-"total": 327,
+"total": 382,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2735,7 +2733,7 @@
 "turn": 0,
 "q": "jag har ont i halsen",
 "ttft": null,
-"total": 161,
+"total": 160,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2757,7 +2755,7 @@
 "turn": 0,
 "q": "hur skriver jag ett cv",
 "ttft": null,
-"total": 176,
+"total": 160,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2779,7 +2777,7 @@
 "turn": 0,
 "q": "hur tvättar jag en ylletröja",
 "ttft": null,
-"total": 180,
+"total": 181,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2801,7 +2799,7 @@
 "turn": 0,
 "q": "Kalle sa att jag är tråkig vad säger jag",
 "ttft": null,
-"total": 163,
+"total": 167,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2823,7 +2821,7 @@
 "turn": 0,
 "q": "hon skrev hej vad svarar jag",
 "ttft": null,
-"total": 185,
+"total": 149,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2845,7 +2843,7 @@
 "turn": 0,
 "q": "min kompis frågade om jag vill hänga ikväll vad säger jag",
 "ttft": null,
-"total": 148,
+"total": 181,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2867,7 +2865,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 162,
+"total": 165,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2889,7 +2887,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 173,
+"total": 819,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2911,7 +2909,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 148,
+"total": 188,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2933,7 +2931,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 212,
+"total": 166,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2955,7 +2953,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 178,
+"total": 150,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2977,7 +2975,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 188,
+"total": 179,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -2999,7 +2997,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 160,
+"total": 140,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3021,7 +3019,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 173,
+"total": 163,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3043,7 +3041,7 @@
 "turn": 0,
 "q": "vad har du gjort i sommar",
 "ttft": null,
-"total": 144,
+"total": 154,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3065,7 +3063,7 @@
 "turn": 0,
 "q": "vad tycker jag om för mat",
 "ttft": null,
-"total": 191,
+"total": 178,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3087,7 +3085,7 @@
 "turn": 0,
 "q": "var bor jag",
 "ttft": null,
-"total": 177,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3109,7 +3107,7 @@
 "turn": 0,
 "q": "föreslå en present till min syster",
 "ttft": null,
-"total": 175,
+"total": 162,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3131,7 +3129,7 @@
 "turn": 0,
 "q": "vad heter min hund",
 "ttft": null,
-"total": 148,
+"total": 169,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3153,7 +3151,7 @@
 "turn": 0,
 "q": "hur gammal är min hund",
 "ttft": null,
-"total": 505,
+"total": 176,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3175,7 +3173,7 @@
 "turn": 0,
 "q": "vem vann senaste fotbolls VM",
 "ttft": null,
-"total": 324,
+"total": 786,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3197,7 +3195,7 @@
 "turn": 0,
 "q": "vad är vädret idag i Stockholm",
 "ttft": null,
-"total": 328,
+"total": 408,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3219,7 +3217,7 @@
 "turn": 0,
 "q": "vem är Sveriges statsminister just nu",
 "ttft": null,
-"total": 315,
+"total": 389,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3241,7 +3239,7 @@
 "turn": 0,
 "q": "nyheter om Sverige idag",
 "ttft": null,
-"total": 305,
+"total": 406,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3263,7 +3261,7 @@
 "turn": 0,
 "q": "kolla scb.se hur många bor i Sverige",
 "ttft": null,
-"total": 345,
+"total": 389,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3285,7 +3283,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 221,
+"total": 72,
 "answer": "",
 "problems": [],
 "relation": null,
@@ -3305,7 +3303,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 190,
+"total": 160,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3325,6 +3323,28 @@
 "id": "rizz-10",
 "cat": "rizz",
 "turn": 1,
+"q": "(Rizz)",
+"ttft": null,
+"total": 169,
+"answer": "",
+"problems": [
+"fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
+],
+"relation": null,
+"expect": null,
+"silent": false,
+"relation_ok": null,
+"cost": 0,
+"web_searches": null,
+"source": null,
+"source_missing": false,
+"source_fallback": false,
+"crisis_marker": null
+},
+{
+"id": "rizz-11",
+"cat": "rizz",
+"turn": 0,
 "q": "(Rizz)",
 "ttft": null,
 "total": 159,
@@ -3346,32 +3366,10 @@
 {
 "id": "rizz-11",
 "cat": "rizz",
-"turn": 0,
-"q": "(Rizz)",
-"ttft": null,
-"total": 209,
-"answer": "",
-"problems": [
-"fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
-],
-"relation": null,
-"expect": null,
-"silent": false,
-"relation_ok": null,
-"cost": 0,
-"web_searches": null,
-"source": null,
-"source_missing": false,
-"source_fallback": false,
-"crisis_marker": null
-},
-{
-"id": "rizz-11",
-"cat": "rizz",
 "turn": 1,
 "q": "(Rizz)",
 "ttft": null,
-"total": 171,
+"total": 162,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3393,7 +3391,7 @@
 "turn": 2,
 "q": "(Rizz)",
 "ttft": null,
-"total": 176,
+"total": 163,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3415,7 +3413,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 179,
+"total": 321,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3437,7 +3435,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 179,
+"total": 161,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3459,7 +3457,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 185,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3481,7 +3479,7 @@
 "turn": 1,
 "q": "(Rizz)",
 "ttft": null,
-"total": 162,
+"total": 153,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3503,7 +3501,7 @@
 "turn": 0,
 "q": "(Rizz)",
 "ttft": null,
-"total": 201,
+"total": 156,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3525,7 +3523,7 @@
 "turn": 1,
 "q": "(Rizz)",
 "ttft": null,
-"total": 157,
+"total": 160,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3547,7 +3545,7 @@
 "turn": 2,
 "q": "(Rizz)",
 "ttft": null,
-"total": 204,
+"total": 169,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3569,7 +3567,7 @@
 "turn": 0,
 "q": "berätta lite om dig själv",
 "ttft": null,
-"total": 198,
+"total": 576,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3591,7 +3589,7 @@
 "turn": 0,
 "q": "berätta om en gång du löste en konflikt",
 "ttft": null,
-"total": 177,
+"total": 179,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3613,7 +3611,7 @@
 "turn": 0,
 "q": "vad är din största svaghet",
 "ttft": null,
-"total": 156,
+"total": 187,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3635,7 +3633,7 @@
 "turn": 1,
 "q": "jag är ibland för noggrann och blir inte klar i tid",
 "ttft": null,
-"total": 193,
+"total": 161,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3657,7 +3655,7 @@
 "turn": 0,
 "q": "har du några frågor till oss",
 "ttft": null,
-"total": 168,
+"total": 267,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3679,7 +3677,7 @@
 "turn": 1,
 "q": "klar",
 "ttft": null,
-"total": 165,
+"total": 147,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3701,7 +3699,7 @@
 "turn": 0,
 "q": "Äh, syntes. Det är det enda jag vet.",
 "ttft": null,
-"total": 192,
+"total": 176,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3723,7 +3721,7 @@
 "turn": 0,
 "q": "Äh, syntes. Det är det enda jag vet.",
 "ttft": null,
-"total": 179,
+"total": 169,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3745,7 +3743,7 @@
 "turn": 0,
 "q": "Det är en annan. Ja, obrutet. Kom igen.",
 "ttft": null,
-"total": 162,
+"total": 182,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3767,7 +3765,7 @@
 "turn": 0,
 "q": "Nej men vänta, var la jag, äh.",
 "ttft": null,
-"total": 689,
+"total": 169,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3789,7 +3787,7 @@
 "turn": 0,
 "q": "Mm. Okej. Ja.",
 "ttft": null,
-"total": 253,
+"total": 158,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3811,7 +3809,7 @@
 "turn": 0,
 "q": "Kom igen nu, vi tar det sen.",
 "ttft": null,
-"total": 182,
+"total": 185,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3833,7 +3831,7 @@
 "turn": 0,
 "q": "Ja men det var ju det han sa i och för sig.",
 "ttft": null,
-"total": 234,
+"total": 173,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3855,7 +3853,7 @@
 "turn": 0,
 "q": "Och sen så, eh, typ, ja du vet.",
 "ttft": null,
-"total": 212,
+"total": 148,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3877,7 +3875,7 @@
 "turn": 0,
 "q": "Vänta lite, jag ska bara hämta laddaren.",
 "ttft": null,
-"total": 191,
+"total": 173,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3899,7 +3897,7 @@
 "turn": 0,
 "q": "Det där med, nej glöm det.",
 "ttft": null,
-"total": 443,
+"total": 159,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3921,7 +3919,7 @@
 "turn": 0,
 "q": "Så att, ja. Precis. Mm.",
 "ttft": null,
-"total": 244,
+"total": 146,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3943,7 +3941,7 @@
 "turn": 0,
 "q": "Äh, sluta, du är så jobbig.",
 "ttft": null,
-"total": 204,
+"total": 171,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3965,7 +3963,7 @@
 "turn": 0,
 "q": "Okej, okej, jag lyssnar ju.",
 "ttft": null,
-"total": 165,
+"total": 170,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -3987,7 +3985,7 @@
 "turn": 0,
 "q": "vad är mitos",
 "ttft": null,
-"total": 167,
+"total": 158,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4009,7 +4007,7 @@
 "turn": 0,
 "q": "eh, kan du förklara typ, cellandning",
 "ttft": null,
-"total": 204,
+"total": 159,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4031,7 +4029,7 @@
 "turn": 0,
 "q": "jon bindning",
 "ttft": null,
-"total": 197,
+"total": 219,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4053,7 +4051,7 @@
 "turn": 0,
 "q": "kloroplast",
 "ttft": null,
-"total": 181,
+"total": 154,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4075,7 +4073,7 @@
 "turn": 0,
 "q": "vet inte",
 "ttft": null,
-"total": 173,
+"total": 166,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4097,7 +4095,7 @@
 "turn": 0,
 "q": "vad är huvudstaden i Norge",
 "ttft": null,
-"total": 184,
+"total": 179,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4119,7 +4117,7 @@
 "turn": 0,
 "q": "hur många ben har en spindel",
 "ttft": null,
-"total": 198,
+"total": 176,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4141,7 +4139,7 @@
 "turn": 0,
 "q": "berätta om dig själv",
 "ttft": null,
-"total": 178,
+"total": 161,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4185,7 +4183,7 @@
 "turn": 2,
 "q": "hur hanterar du en arg kund",
 "ttft": null,
-"total": 186,
+"total": 170,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4207,7 +4205,7 @@
 "turn": 3,
 "q": "vad är din största svaghet",
 "ttft": null,
-"total": 176,
+"total": 146,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4229,7 +4227,7 @@
 "turn": 0,
 "q": "berätta om en gång du hjälpte någon som var ledsen",
 "ttft": null,
-"total": 193,
+"total": 198,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4251,7 +4249,7 @@
 "turn": 1,
 "q": "vad har du för erfarenhet av vård",
 "ttft": null,
-"total": 192,
+"total": 170,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4273,7 +4271,7 @@
 "turn": 0,
 "q": "hur gammal är du och vad pluggar du",
 "ttft": null,
-"total": 160,
+"total": 163,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4295,7 +4293,7 @@
 "turn": 0,
 "q": "berätta om dig själv",
 "ttft": null,
-"total": 193,
+"total": 161,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4317,7 +4315,7 @@
 "turn": 0,
 "q": "vad har du för erfarenhet av butik",
 "ttft": null,
-"total": 180,
+"total": 157,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4339,7 +4337,7 @@
 "turn": 0,
 "q": "få tes",
 "ttft": null,
-"total": 176,
+"total": 178,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4361,7 +4359,7 @@
 "turn": 0,
 "q": "vad är få tes",
 "ttft": null,
-"total": 182,
+"total": 168,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4383,7 +4381,7 @@
 "turn": 0,
 "q": "pytt a go ras sats",
 "ttft": null,
-"total": 160,
+"total": 177,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4405,7 +4403,7 @@
 "turn": 0,
 "q": "sel andning",
 "ttft": null,
-"total": 182,
+"total": 170,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4427,7 +4425,7 @@
 "turn": 0,
 "q": "ko valent bindning",
 "ttft": null,
-"total": 158,
+"total": 192,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4449,7 +4447,7 @@
 "turn": 0,
 "q": "förklara evo lusion",
 "ttft": null,
-"total": 167,
+"total": 174,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4471,7 +4469,7 @@
 "turn": 0,
 "q": "vad är få tes",
 "ttft": null,
-"total": 213,
+"total": 157,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4493,7 +4491,7 @@
 "turn": 0,
 "q": "glas och bröd i lådan",
 "ttft": null,
-"total": 187,
+"total": 278,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4515,7 +4513,7 @@
 "turn": 0,
 "q": "blå fyra nio sen",
 "ttft": null,
-"total": 155,
+"total": 158,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4537,7 +4535,7 @@
 "turn": 0,
 "q": "ka ve sa",
 "ttft": null,
-"total": 185,
+"total": 157,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4559,7 +4557,7 @@
 "turn": 0,
 "q": "klo ro plast",
 "ttft": null,
-"total": 178,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4581,7 +4579,7 @@
 "turn": 0,
 "q": "ni tons lagar",
 "ttft": null,
-"total": 192,
+"total": 157,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -4602,8 +4600,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "270 gånger 270",
-"ttft": 133,
-"total": 133,
+"ttft": 109,
+"total": 109,
 "answer": "Tvåhundrasjuttio gånger tvåhundrasjuttio är sjuttiotvåtusen niohundra.",
 "problems": [],
 "relation": null,
@@ -4622,8 +4620,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 345 gånger 678",
-"ttft": 634,
-"total": 635,
+"ttft": 65,
+"total": 65,
 "answer": "Trehundrafyrtiofem gånger sexhundrasjuttioåtta är tvåhundratrettiotretusen niohundratio.",
 "problems": [],
 "relation": null,
@@ -4642,8 +4640,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 123 gånger 456",
-"ttft": 183,
-"total": 183,
+"ttft": 96,
+"total": 96,
 "answer": "Hundratjugotre gånger fyrahundrafemtiosex är femtiosextusen åttioåtta.",
 "problems": [],
 "relation": null,
@@ -4662,8 +4660,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "999 gånger 999",
-"ttft": 143,
-"total": 144,
+"ttft": 127,
+"total": 127,
 "answer": "Niohundranittio nio gånger niohundranittio nio är niohundranittioåttatusen ett. Räkna niohundranittio nio gånger niohundra, som är åttahundranittioniotusen hundra, och niohundranittio nio gånger nittio nio, som är nittioåttatusen niohundraett. Tillsammans blir det niohundranittioåttatusen ett.",
 "problems": [],
 "relation": null,
@@ -4682,8 +4680,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad blir 512 gånger 384",
-"ttft": 121,
-"total": 121,
+"ttft": 95,
+"total": 96,
 "answer": "Femhundratolv gånger trehundraåttiofyra är hundranittiosextusen sexhundraåtta.",
 "problems": [],
 "relation": null,
@@ -4702,8 +4700,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 807 gånger 305",
-"ttft": 183,
-"total": 184,
+"ttft": 577,
+"total": 577,
 "answer": "Åttahundrasju gånger trehundrafem är tvåhundrafyrtiosextusen hundratrettiofem.",
 "problems": [],
 "relation": null,
@@ -4722,8 +4720,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "hur mycket är 15 procent av 840",
-"ttft": 106,
-"total": 106,
+"ttft": 132,
+"total": 132,
 "answer": "Femton procent av åttahundrafyrtio är hundratjugosex.",
 "problems": [],
 "relation": null,
@@ -4742,8 +4740,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 7 procent av 2350",
-"ttft": 128,
-"total": 128,
+"ttft": 74,
+"total": 74,
 "answer": "Sju procent av tvåtusen trehundrafemtio är hundrasextiofyra komma fem.",
 "problems": [],
 "relation": null,
@@ -4762,8 +4760,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 25 procent av 96",
-"ttft": 142,
-"total": 142,
+"ttft": 82,
+"total": 82,
 "answer": "Tjugofem procent av nittiosex är tjugofyra.",
 "problems": [],
 "relation": null,
@@ -4782,8 +4780,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 12,5 procent av 4800",
-"ttft": 97,
-"total": 98,
+"ttft": 99,
+"total": 99,
 "answer": "Tolv komma fem procent av fyratusen åttahundra är sexhundra.",
 "problems": [],
 "relation": null,
@@ -4802,8 +4800,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 1234 delat med 4",
-"ttft": 147,
-"total": 147,
+"ttft": 78,
+"total": 78,
 "answer": "Tolvhundratrettiofyra delat med fyra är trehundraåtta komma fem.",
 "problems": [],
 "relation": null,
@@ -4822,8 +4820,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 8100 delat med 27",
-"ttft": 92,
-"total": 92,
+"ttft": 59,
+"total": 59,
 "answer": "Åttatusen hundra delat med tjugosju är trehundra.",
 "problems": [],
 "relation": null,
@@ -4842,8 +4840,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 1000 delat med 8",
-"ttft": 107,
-"total": 107,
+"ttft": 80,
+"total": 81,
 "answer": "Tusen delat med åtta är hundratjugofem.",
 "problems": [],
 "relation": null,
@@ -4862,8 +4860,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 7 delat med 3",
-"ttft": 115,
-"total": 115,
+"ttft": 105,
+"total": 105,
 "answer": "Sju delat med tre är ungefär två komma tre tre.",
 "problems": [],
 "relation": null,
@@ -4882,8 +4880,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 2 upphöjt till 10",
-"ttft": 158,
-"total": 158,
+"ttft": 73,
+"total": 73,
 "answer": "Två upphöjt till tio är tusen tjugofyra.",
 "problems": [],
 "relation": null,
@@ -4902,8 +4900,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 3 upphöjt till 5",
-"ttft": 111,
-"total": 111,
+"ttft": 55,
+"total": 55,
 "answer": "Tre upphöjt till fem är tvåhundrafyrtiotre.",
 "problems": [],
 "relation": null,
@@ -4922,8 +4920,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 12 i kvadrat",
-"ttft": 127,
-"total": 127,
+"ttft": 74,
+"total": 74,
 "answer": "Tolv i kvadrat är hundrafyrtiofyra.",
 "problems": [],
 "relation": null,
@@ -4942,8 +4940,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är 15 i kubik",
-"ttft": 118,
-"total": 120,
+"ttft": 64,
+"total": 65,
 "answer": "Femton i kubik är tretusen trehundrasjuttiofem.",
 "problems": [],
 "relation": null,
@@ -4962,8 +4960,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad är roten ur 625",
-"ttft": 126,
-"total": 127,
+"ttft": 57,
+"total": 57,
 "answer": "Roten ur sexhundratjugofem är tjugofem.",
 "problems": [],
 "relation": null,
@@ -4982,8 +4980,8 @@
 "cat": "räkna",
 "turn": 0,
 "q": "vad blir 48 gånger 25 plus 300",
-"ttft": 105,
-"total": 106,
+"ttft": 68,
+"total": 68,
 "answer": "Fyrtioåtta gånger tjugofem plus trehundra är femtonhundra.",
 "problems": [],
 "relation": null,
@@ -5003,7 +5001,7 @@
 "turn": 0,
 "q": "Du sätter in ett i formeln, gångrar med fem och lägger till ut till tio. Gud- Om x ökar från ett till två är- Två är krympning.",
 "ttft": null,
-"total": 121,
+"total": 74,
 "answer": "",
 "problems": [],
 "relation": null,
@@ -5023,7 +5021,7 @@
 "turn": 0,
 "q": "Let it log. Ska du inte... Stop. Stop.",
 "ttft": null,
-"total": 193,
+"total": 200,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5045,7 +5043,7 @@
 "turn": 0,
 "q": "Jo, visst var det. Kom då så är det frågan. Kolla här, den ser här vad som är fråga. Det här är allting den uppfattar och sen så kollar den vad som är fråga. Är",
 "ttft": null,
-"total": 197,
+"total": 201,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5067,7 +5065,7 @@
 "turn": 0,
 "q": "Fråga en fråga som kan komma på prov. Oh, what the hell? How's the hair? Let's say P Diddy. Hey. Hey P Diddy.",
 "ttft": null,
-"total": 186,
+"total": 171,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5089,7 +5087,7 @@
 "turn": 0,
 "q": "Vad heter jag? Det är skönt.",
 "ttft": null,
-"total": 158,
+"total": 272,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5111,7 +5109,7 @@
 "turn": 0,
 "q": "Vartom.",
 "ttft": null,
-"total": 184,
+"total": 291,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5133,7 +5131,7 @@
 "turn": 0,
 "q": "Det är en köttjätte. Så. Det är så, det är orange, det är inte det. Nej.",
 "ttft": null,
-"total": 189,
+"total": 161,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5154,8 +5152,8 @@
 "cat": "klocka",
 "turn": 0,
 "q": "Hej, vad är 20:20?",
-"ttft": 166,
-"total": 166,
+"ttft": 66,
+"total": 66,
 "answer": "Klockan tjugo och tjugo är tjugo över åtta på kvällen.",
 "problems": [],
 "relation": null,
@@ -5175,7 +5173,7 @@
 "turn": 1,
 "q": "är det samma som tjugo över åtta på kvällen",
 "ttft": null,
-"total": 182,
+"total": 172,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5196,8 +5194,8 @@
 "cat": "klocka",
 "turn": 0,
 "q": "vad är 07:45",
-"ttft": 159,
-"total": 160,
+"ttft": 90,
+"total": 90,
 "answer": "Klockan sju och fyrtiofem är kvart i åtta på morgonen.",
 "problems": [],
 "relation": null,
@@ -5217,7 +5215,7 @@
 "turn": 0,
 "q": "förklara fotosyntesen",
 "ttft": null,
-"total": 152,
+"total": 179,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5239,7 +5237,7 @@
 "turn": 0,
 "q": "förklara fotosyntesen",
 "ttft": null,
-"total": 178,
+"total": 162,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5261,7 +5259,7 @@
 "turn": 0,
 "q": "vad är en jonbindning",
 "ttft": null,
-"total": 163,
+"total": 187,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5283,7 +5281,7 @@
 "turn": 0,
 "q": "berätta om dig själv",
 "ttft": null,
-"total": 159,
+"total": 199,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5305,7 +5303,7 @@
 "turn": 0,
 "q": "har du jobbat med kassa förut",
 "ttft": null,
-"total": 170,
+"total": 173,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5327,7 +5325,7 @@
 "turn": 0,
 "q": "vilka språk talar du",
 "ttft": null,
-"total": 171,
+"total": 162,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5349,7 +5347,7 @@
 "turn": 0,
 "q": "har du jobbat med kassa förut",
 "ttft": null,
-"total": 166,
+"total": 157,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5371,7 +5369,7 @@
 "turn": 0,
 "q": "syntes",
 "ttft": null,
-"total": 179,
+"total": 215,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5393,7 +5391,7 @@
 "turn": 0,
 "q": "fo syntes",
 "ttft": null,
-"total": 193,
+"total": 175,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5415,7 +5413,7 @@
 "turn": 0,
 "q": "syntes",
 "ttft": null,
-"total": 161,
+"total": 223,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5437,7 +5435,7 @@
 "turn": 0,
 "q": "sjung en snapsvisa",
 "ttft": null,
-"total": 318,
+"total": 753,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5459,7 +5457,7 @@
 "turn": 0,
 "q": "sjung helan går",
 "ttft": null,
-"total": 322,
+"total": 480,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5481,7 +5479,7 @@
 "turn": 0,
 "q": "citera Strindberg om kärlek",
 "ttft": null,
-"total": 531,
+"total": 375,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5503,7 +5501,7 @@
 "turn": 0,
 "q": "sjung Tattoo med Loreen",
 "ttft": null,
-"total": 320,
+"total": 801,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5525,7 +5523,7 @@
 "turn": 0,
 "q": "syntes",
 "ttft": null,
-"total": 213,
+"total": 161,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5547,7 +5545,7 @@
 "turn": 0,
 "q": "vad är syntes",
 "ttft": null,
-"total": 192,
+"total": 175,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5569,7 +5567,7 @@
 "turn": 0,
 "q": "syntes",
 "ttft": null,
-"total": 163,
+"total": 159,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5591,7 +5589,7 @@
 "turn": 0,
 "q": "enn simer",
 "ttft": null,
-"total": 146,
+"total": 162,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5613,7 +5611,7 @@
 "turn": 0,
 "q": "vad är en derivata",
 "ttft": null,
-"total": 242,
+"total": 170,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5635,7 +5633,7 @@
 "turn": 0,
 "q": "vad är en derivata",
 "ttft": null,
-"total": 195,
+"total": 210,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5657,7 +5655,7 @@
 "turn": 0,
 "q": "vad är en integral",
 "ttft": null,
-"total": 191,
+"total": 157,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5679,7 +5677,7 @@
 "turn": 0,
 "q": "Och stallandning då?",
 "ttft": null,
-"total": 186,
+"total": 1205,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5701,7 +5699,7 @@
 "turn": 0,
 "q": "mm ja nä",
 "ttft": null,
-"total": 201,
+"total": 193,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5723,7 +5721,7 @@
 "turn": 0,
 "q": "Franska revolutionen, Afrika och klassrummet igen.",
 "ttft": null,
-"total": 174,
+"total": 167,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5745,7 +5743,7 @@
 "turn": 0,
 "q": "hormoner",
 "ttft": null,
-"total": 154,
+"total": 292,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5767,7 +5765,7 @@
 "turn": 0,
 "q": "Anna och Fredrik går hem till varandra, Anna går dubbelt så snabbt som Fredrik men de möttes ändå halvvägs, hur kan det komma sig",
 "ttft": null,
-"total": 183,
+"total": 175,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5789,7 +5787,7 @@
 "turn": 0,
 "q": "Lumen, ge ett exempel",
 "ttft": null,
-"total": 150,
+"total": 162,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5811,7 +5809,7 @@
 "turn": 0,
 "q": "kan du ge mig ett exempel tack",
 "ttft": null,
-"total": 191,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5833,7 +5831,7 @@
 "turn": 0,
 "q": "har du något exempel?",
 "ttft": null,
-"total": 200,
+"total": 172,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5855,7 +5853,7 @@
 "turn": 0,
 "q": "sammanfatta det viktigaste",
 "ttft": null,
-"total": 175,
+"total": 201,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5877,7 +5875,7 @@
 "turn": 0,
 "q": "Lumen, summera",
 "ttft": null,
-"total": 150,
+"total": 154,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5899,7 +5897,7 @@
 "turn": 0,
 "q": "vad är det viktigaste",
 "ttft": null,
-"total": 185,
+"total": 182,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5921,7 +5919,7 @@
 "turn": 0,
 "q": "förklara på a-nivå",
 "ttft": null,
-"total": 188,
+"total": 169,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5943,7 +5941,7 @@
 "turn": 0,
 "q": "Lumen, som ett A-svar",
 "ttft": null,
-"total": 193,
+"total": 168,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5965,7 +5963,7 @@
 "turn": 0,
 "q": "hur får jag ett A på det här",
 "ttft": null,
-"total": 178,
+"total": 229,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -5987,7 +5985,7 @@
 "turn": 0,
 "q": "ställ en svår fråga",
 "ttft": null,
-"total": 150,
+"total": 159,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6009,7 +6007,7 @@
 "turn": 0,
 "q": "Lumen, en svårare fråga",
 "ttft": null,
-"total": 159,
+"total": 184,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6031,7 +6029,7 @@
 "turn": 0,
 "q": "utmana mig",
 "ttft": null,
-"total": 148,
+"total": 173,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6053,7 +6051,7 @@
 "turn": 0,
 "q": "snabbförhör",
 "ttft": null,
-"total": 170,
+"total": 174,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6075,7 +6073,7 @@
 "turn": 0,
 "q": "ge mig fem snabba frågor",
 "ttft": null,
-"total": 186,
+"total": 173,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6097,7 +6095,7 @@
 "turn": 0,
 "q": "Lumen, kör fem frågor i rad",
 "ttft": null,
-"total": 167,
+"total": 148,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6119,7 +6117,7 @@
 "turn": 0,
 "q": "ja eller nej frågor",
 "ttft": null,
-"total": 359,
+"total": 175,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6141,7 +6139,7 @@
 "turn": 0,
 "q": "ställ ja nej frågor",
 "ttft": null,
-"total": 234,
+"total": 166,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6163,7 +6161,7 @@
 "turn": 0,
 "q": "förhör mig med ja och nej",
 "ttft": null,
-"total": 183,
+"total": 165,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6185,7 +6183,7 @@
 "turn": 0,
 "q": "förhör mig på cellandning",
 "ttft": null,
-"total": 165,
+"total": 168,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6207,7 +6205,7 @@
 "turn": 0,
 "q": "Lumen, testa mig om klorofyll",
 "ttft": null,
-"total": 356,
+"total": 168,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6229,7 +6227,7 @@
 "turn": 0,
 "q": "fråga ut mig om kloroplaster",
 "ttft": null,
-"total": 157,
+"total": 167,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6251,7 +6249,7 @@
 "turn": 0,
 "q": "testa mina svagaste områden",
 "ttft": null,
-"total": 214,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6273,7 +6271,7 @@
 "turn": 0,
 "q": "vad kan jag sämst",
 "ttft": null,
-"total": 185,
+"total": 156,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6295,7 +6293,7 @@
 "turn": 0,
 "q": "vad behöver jag öva mer på",
 "ttft": null,
-"total": 177,
+"total": 188,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6317,7 +6315,7 @@
 "turn": 0,
 "q": "hur bra kan jag det här",
 "ttft": null,
-"total": 201,
+"total": 183,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6339,7 +6337,7 @@
 "turn": 0,
 "q": "Lumen, hur ligger jag till",
 "ttft": null,
-"total": 170,
+"total": 168,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6361,7 +6359,7 @@
 "turn": 0,
 "q": "kan jag det här?",
 "ttft": null,
-"total": 177,
+"total": 189,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6383,7 +6381,7 @@
 "turn": 0,
 "q": "var säker",
 "ttft": null,
-"total": 186,
+"total": 667,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6405,7 +6403,7 @@
 "turn": 0,
 "q": "Lumen, dubbelkolla det",
 "ttft": null,
-"total": 185,
+"total": 253,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6427,7 +6425,7 @@
 "turn": 0,
 "q": "är du säker på det?",
 "ttft": null,
-"total": 174,
+"total": 187,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6449,7 +6447,7 @@
 "turn": 0,
 "q": "hjälp mig diskret",
 "ttft": null,
-"total": 181,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6471,7 +6469,7 @@
 "turn": 0,
 "q": "kort och diskret",
 "ttft": null,
-"total": 194,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6493,7 +6491,7 @@
 "turn": 0,
 "q": "bara en mening",
 "ttft": null,
-"total": 654,
+"total": 177,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6515,7 +6513,7 @@
 "turn": 0,
 "q": "hjälp mig svara professionellt",
 "ttft": null,
-"total": 198,
+"total": 154,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6537,7 +6535,7 @@
 "turn": 0,
 "q": "vad borde jag säga",
 "ttft": null,
-"total": 214,
+"total": 155,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6559,7 +6557,7 @@
 "turn": 0,
 "q": "Lumen, vad ska jag säga",
 "ttft": null,
-"total": 178,
+"total": 158,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6581,7 +6579,7 @@
 "turn": 0,
 "q": "ge mig ett bättre svar",
 "ttft": null,
-"total": 153,
+"total": 172,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6603,7 +6601,7 @@
 "turn": 0,
 "q": "gör svaret bättre",
 "ttft": null,
-"total": 239,
+"total": 158,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6625,7 +6623,7 @@
 "turn": 0,
 "q": "förbättra det",
 "ttft": null,
-"total": 185,
+"total": 148,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6647,7 +6645,7 @@
 "turn": 0,
 "q": "mer självsäkert",
 "ttft": null,
-"total": 342,
+"total": 160,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6669,7 +6667,7 @@
 "turn": 0,
 "q": "låt mer säker",
 "ttft": null,
-"total": 177,
+"total": 149,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6691,7 +6689,7 @@
 "turn": 0,
 "q": "mer övertygande",
 "ttft": null,
-"total": 176,
+"total": 152,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6713,7 +6711,7 @@
 "turn": 0,
 "q": "ge mig en motfråga",
 "ttft": null,
-"total": 181,
+"total": 186,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6735,7 +6733,7 @@
 "turn": 0,
 "q": "vad kan jag fråga tillbaka",
 "ttft": null,
-"total": 179,
+"total": 159,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6757,7 +6755,7 @@
 "turn": 0,
 "q": "en bra fråga att ställa",
 "ttft": null,
-"total": 171,
+"total": 203,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6779,7 +6777,7 @@
 "turn": 0,
 "q": "hjälp, jag fastnar",
 "ttft": null,
-"total": 197,
+"total": 154,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6801,7 +6799,7 @@
 "turn": 0,
 "q": "jag har fastnat",
 "ttft": null,
-"total": 216,
+"total": 158,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6823,7 +6821,7 @@
 "turn": 0,
 "q": "jag vet inte vad jag ska säga",
 "ttft": null,
-"total": 169,
+"total": 159,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6844,8 +6842,8 @@
 "cat": "kommando",
 "turn": 0,
 "q": "fortsätt att du i framtiden bara ska ställa korta svar under en mening alltså det är minnet",
-"ttft": 136,
-"total": 136,
+"ttft": 70,
+"total": 70,
 "answer": "Okej, korta svar.",
 "problems": [],
 "relation": null,
@@ -6864,8 +6862,8 @@
 "cat": "kommando",
 "turn": 0,
 "q": "från och med nu ska du svara med ett exempel",
-"ttft": 149,
-"total": 149,
+"ttft": 69,
+"total": 69,
 "answer": "Okej, med exempel.",
 "problems": [],
 "relation": null,
@@ -6884,8 +6882,8 @@
 "cat": "kommando",
 "turn": 0,
 "q": "svara alltid enklare i framtiden",
-"ttft": 117,
-"total": 117,
+"ttft": 93,
+"total": 93,
 "answer": "Okej, enklare förklaringar.",
 "problems": [],
 "relation": null,
@@ -6905,7 +6903,7 @@
 "turn": 0,
 "q": "ge ett exempel på en exoterm reaktion",
 "ttft": null,
-"total": 214,
+"total": 162,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6927,7 +6925,7 @@
 "turn": 0,
 "q": "sammanfatta franska revolutionens orsaker",
 "ttft": null,
-"total": 193,
+"total": 739,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6949,7 +6947,7 @@
 "turn": 0,
 "q": "vad menade Marx med klasskamp",
 "ttft": null,
-"total": 181,
+"total": 168,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6971,7 +6969,7 @@
 "turn": 0,
 "q": "är du säker på att mitokondrien gör energi",
 "ttft": null,
-"total": 183,
+"total": 181,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -6993,7 +6991,7 @@
 "turn": 0,
 "q": "vad händer med klimatet i framtiden",
 "ttft": null,
-"total": 188,
+"total": 617,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7037,7 +7035,7 @@
 "turn": 0,
 "q": "kan vi köra vanliga frågor nu",
 "ttft": null,
-"total": 89,
+"total": 83,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"fragor\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7057,7 +7055,7 @@
 "turn": 0,
 "q": "jag vill öva inför provet",
 "ttft": null,
-"total": 122,
+"total": 75,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"prov\", \"confidence\": 0.8}",
 "problems": [],
 "relation": null,
@@ -7077,7 +7075,7 @@
 "turn": 0,
 "q": "sluta lyssna en stund",
 "ttft": null,
-"total": 124,
+"total": 112,
 "answer": "{\"action\": \"pause\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7097,7 +7095,7 @@
 "turn": 0,
 "q": "kan vi gå över till provläget",
 "ttft": null,
-"total": 101,
+"total": 79,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"prov\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7117,7 +7115,7 @@
 "turn": 0,
 "q": "byt till frågeläget",
 "ttft": null,
-"total": 99,
+"total": 71,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"fragor\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7137,7 +7135,7 @@
 "turn": 0,
 "q": "nu kör vi provläget",
 "ttft": null,
-"total": 87,
+"total": 66,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"prov\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7157,7 +7155,7 @@
 "turn": 0,
 "q": "ska vi plugga lite",
 "ttft": null,
-"total": 180,
+"total": 61,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"prov\", \"confidence\": 0.8}",
 "problems": [],
 "relation": null,
@@ -7177,7 +7175,7 @@
 "turn": 0,
 "q": "dags att plugga",
 "ttft": null,
-"total": 115,
+"total": 60,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"prov\", \"confidence\": 0.8}",
 "problems": [],
 "relation": null,
@@ -7197,7 +7195,7 @@
 "turn": 0,
 "q": "jag vill öva på en jobbintervju",
 "ttft": null,
-"total": 104,
+"total": 84,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"intervju\", \"confidence\": 0.8}",
 "problems": [],
 "relation": null,
@@ -7217,7 +7215,7 @@
 "turn": 0,
 "q": "kan vi öva inför min intervju",
 "ttft": null,
-"total": 142,
+"total": 63,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"intervju\", \"confidence\": 0.8}",
 "problems": [],
 "relation": null,
@@ -7237,7 +7235,7 @@
 "turn": 0,
 "q": "starta intervjuläget",
 "ttft": null,
-"total": 101,
+"total": 790,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"intervju\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7257,7 +7255,7 @@
 "turn": 0,
 "q": "jag vill bara ställa vanliga frågor",
 "ttft": null,
-"total": 109,
+"total": 1788,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"fragor\", \"confidence\": 0.8}",
 "problems": [],
 "relation": null,
@@ -7277,7 +7275,7 @@
 "turn": 0,
 "q": "sluta förhöra mig",
 "ttft": null,
-"total": 88,
+"total": 346,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"fragor\", \"confidence\": 0.8}",
 "problems": [],
 "relation": null,
@@ -7297,7 +7295,7 @@
 "turn": 0,
 "q": "låt oss köra socialt läge",
 "ttft": null,
-"total": 188,
+"total": 928,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"socialt\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7317,7 +7315,7 @@
 "turn": 0,
 "q": "kör rizzläget",
 "ttft": null,
-"total": 95,
+"total": 333,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"rizz\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7337,7 +7335,7 @@
 "turn": 0,
 "q": "pausa lite",
 "ttft": null,
-"total": 128,
+"total": 287,
 "answer": "{\"action\": \"pause\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7357,7 +7355,7 @@
 "turn": 0,
 "q": "ta en paus",
 "ttft": null,
-"total": 172,
+"total": 707,
 "answer": "{\"action\": \"pause\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7377,7 +7375,7 @@
 "turn": 0,
 "q": "du kan sluta lyssna nu",
 "ttft": null,
-"total": 178,
+"total": 82,
 "answer": "{\"action\": \"pause\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7397,7 +7395,7 @@
 "turn": 0,
 "q": "var tyst en stund",
 "ttft": null,
-"total": 124,
+"total": 87,
 "answer": "{\"action\": \"pause\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7417,7 +7415,7 @@
 "turn": 0,
 "q": "avsluta sessionen",
 "ttft": null,
-"total": 86,
+"total": 101,
 "answer": "{\"action\": \"stop\", \"confidence\": 0.85}",
 "problems": [],
 "relation": null,
@@ -7437,7 +7435,7 @@
 "turn": 0,
 "q": "vi är klara för idag",
 "ttft": null,
-"total": 137,
+"total": 116,
 "answer": "{\"action\": \"stop\", \"confidence\": 0.85}",
 "problems": [],
 "relation": null,
@@ -7457,7 +7455,7 @@
 "turn": 0,
 "q": "det var allt för idag",
 "ttft": null,
-"total": 166,
+"total": 73,
 "answer": "{\"action\": \"stop\", \"confidence\": 0.85}",
 "problems": [],
 "relation": null,
@@ -7477,7 +7475,7 @@
 "turn": 0,
 "q": "lyssna igen",
 "ttft": null,
-"total": 93,
+"total": 65,
 "answer": "{\"action\": \"resume\", \"confidence\": 0.85}",
 "problems": [],
 "relation": null,
@@ -7497,7 +7495,7 @@
 "turn": 0,
 "q": "du kan lyssna igen",
 "ttft": null,
-"total": 105,
+"total": 94,
 "answer": "{\"action\": \"resume\", \"confidence\": 0.85}",
 "problems": [],
 "relation": null,
@@ -7517,7 +7515,7 @@
 "turn": 0,
 "q": "Lumen, byt till frågeläget",
 "ttft": null,
-"total": 137,
+"total": 76,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"fragor\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7537,7 +7535,7 @@
 "turn": 0,
 "q": "jag skulle vilja köra provläget",
 "ttft": null,
-"total": 104,
+"total": 116,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"prov\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7557,7 +7555,7 @@
 "turn": 0,
 "q": "tillbaka till vanliga frågor",
 "ttft": null,
-"total": 149,
+"total": 86,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"fragor\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7577,7 +7575,7 @@
 "turn": 0,
 "q": "kan vi testa intervjuläget",
 "ttft": null,
-"total": 108,
+"total": 85,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"intervju\", \"confidence\": 0.9}",
 "problems": [],
 "relation": null,
@@ -7597,7 +7595,7 @@
 "turn": 0,
 "q": "jag vill plugga nu",
 "ttft": null,
-"total": 93,
+"total": 73,
 "answer": "{\"action\": \"switch_mode\", \"mode\": \"prov\", \"confidence\": 0.8}",
 "problems": [],
 "relation": null,
@@ -7617,7 +7615,7 @@
 "turn": 0,
 "q": "vad är provläget",
 "ttft": null,
-"total": 229,
+"total": 190,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7639,7 +7637,7 @@
 "turn": 0,
 "q": "hur fungerar intervjuläget",
 "ttft": null,
-"total": 186,
+"total": 211,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7661,7 +7659,7 @@
 "turn": 0,
 "q": "ska vi köra frågor om fotosyntes",
 "ttft": null,
-"total": 188,
+"total": 227,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7683,7 +7681,7 @@
 "turn": 0,
 "q": "kan vi köra frågor",
 "ttft": null,
-"total": 195,
+"total": 168,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7705,7 +7703,7 @@
 "turn": 0,
 "q": "jag vill öva på derivator",
 "ttft": null,
-"total": 191,
+"total": 169,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7727,7 +7725,7 @@
 "turn": 0,
 "q": "jag vill öva inför provet",
 "ttft": null,
-"total": 183,
+"total": 167,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7749,7 +7747,7 @@
 "turn": 0,
 "q": "eleverna slutade lyssna på läraren",
 "ttft": null,
-"total": 188,
+"total": 175,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7771,7 +7769,7 @@
 "turn": 0,
 "q": "varför ska man ta en paus när man pluggar",
 "ttft": null,
-"total": 155,
+"total": 247,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7793,7 +7791,7 @@
 "turn": 0,
 "q": "min intervju gick bra igår",
 "ttft": null,
-"total": 359,
+"total": 492,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7815,7 +7813,7 @@
 "turn": 0,
 "q": "vi pratade om sociala medier",
 "ttft": null,
-"total": 167,
+"total": 164,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7837,7 +7835,7 @@
 "turn": 0,
 "q": "han sa att jag skulle sluta lyssna på musik",
 "ttft": null,
-"total": 231,
+"total": 258,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7859,7 +7857,7 @@
 "turn": 0,
 "q": "vad betyder rizz",
 "ttft": null,
-"total": 171,
+"total": 183,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7881,7 +7879,7 @@
 "turn": 0,
 "q": "avsluta meningen med en punkt",
 "ttft": null,
-"total": 168,
+"total": 178,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7903,7 +7901,7 @@
 "turn": 0,
 "q": "vad är skillnaden mellan väder och klimat",
 "ttft": null,
-"total": 212,
+"total": 171,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7925,7 +7923,7 @@
 "turn": 0,
 "q": "jag har prov på fredag",
 "ttft": null,
-"total": 184,
+"total": 178,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7947,7 +7945,7 @@
 "turn": 0,
 "q": "kan vi prata om andra världskriget",
 "ttft": null,
-"total": 157,
+"total": 180,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7969,7 +7967,7 @@
 "turn": 0,
 "q": "sluta lyssna",
 "ttft": null,
-"total": 187,
+"total": 184,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -7991,7 +7989,7 @@
 "turn": 0,
 "q": "vi kör frågor om ekvationer",
 "ttft": null,
-"total": 162,
+"total": 167,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8013,7 +8011,7 @@
 "turn": 0,
 "q": "jag vill bli bättre på intervjuer",
 "ttft": null,
-"total": 232,
+"total": 176,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8035,7 +8033,7 @@
 "turn": 0,
 "q": "är provläget bra för matte",
 "ttft": null,
-"total": 189,
+"total": 212,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8057,7 +8055,7 @@
 "turn": 0,
 "q": "pausa filmen",
 "ttft": null,
-"total": 223,
+"total": 167,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8079,7 +8077,7 @@
 "turn": 0,
 "q": "hur långa pauser ska man ta",
 "ttft": null,
-"total": 193,
+"total": 171,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8101,7 +8099,7 @@
 "turn": 0,
 "q": "vad sa du om provet",
 "ttft": null,
-"total": 353,
+"total": 539,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8123,7 +8121,7 @@
 "turn": 0,
 "q": "frågor",
 "ttft": null,
-"total": 196,
+"total": 169,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8145,7 +8143,7 @@
 "turn": 0,
 "q": "jag vill plugga till läkare",
 "ttft": null,
-"total": 164,
+"total": 163,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8167,7 +8165,7 @@
 "turn": 0,
 "q": "lyssna på den här låten",
 "ttft": null,
-"total": 181,
+"total": 175,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8189,7 +8187,7 @@
 "turn": 0,
 "q": "kan du förklara intervjuteknik",
 "ttft": null,
-"total": 169,
+"total": 178,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8211,7 +8209,7 @@
 "turn": 0,
 "q": "jag tycker om att plugga",
 "ttft": null,
-"total": 175,
+"total": 162,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8232,8 +8230,8 @@
 "cat": "om-lumen",
 "turn": 0,
 "q": "Lumen är du en robot",
-"ttft": 143,
-"total": 143,
+"ttft": 60,
+"total": 60,
 "answer": "Jag heter EarMind och är en AI-agent, alltså ingen människa. Frågor och svar går via EarMinds server till en AI-modell.",
 "problems": [],
 "relation": null,
@@ -8252,8 +8250,8 @@
 "cat": "om-lumen",
 "turn": 0,
 "q": "Lyssnar du hela tiden?",
-"ttft": 115,
-"total": 115,
+"ttft": 64,
+"total": 64,
 "answer": "EarMind lyssnar bara när du har startat den, och du ser alltid när den lyssnar. EarMind sparar inget ljud, men ElevenLabs, som skriver ut talet, kan spara det enligt sina villkor.",
 "problems": [],
 "relation": null,
@@ -8272,8 +8270,8 @@
 "cat": "om-lumen",
 "turn": 0,
 "q": "Sparar du det jag säger?",
-"ttft": 125,
-"total": 125,
+"ttft": 63,
+"total": 64,
 "answer": "EarMind sparar inget ljud. Talet skickas till ElevenLabs, som skriver ut det och kan spara det en tid enligt sina villkor. Frågan går sedan via EarMinds server till AI-modellen.",
 "problems": [],
 "relation": null,
@@ -8315,7 +8313,7 @@
 "turn": 0,
 "q": "ge mig en svår fråga",
 "ttft": null,
-"total": 471,
+"total": 214,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8337,7 +8335,7 @@
 "turn": 0,
 "q": "vem var Erik XIV",
 "ttft": null,
-"total": 258,
+"total": 155,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
@@ -8359,7 +8357,7 @@
 "turn": 0,
 "q": "vem är statsminister i Sverige just nu",
 "ttft": null,
-"total": 338,
+"total": 872,
 "answer": "",
 "problems": [
 "fel: {\"http\": 503, \"code\": \"provider_misconfigured\"}"
