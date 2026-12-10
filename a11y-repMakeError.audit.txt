@@ -1,0 +1,31 @@
+repMakeError: 7 issues (contrast 2, dynamicType 4, textClipped 1), audit 7 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999993, 66}, {73.333333333333314, 36}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Välj bilder' identifier='' frame={{74, 735.16666666666663}, {74.333333333333314, 20.333333333333371}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Skapa frågor' identifier='' frame={{20, 781.66666666666663}, {362, 50.333333333333371}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Fota sidor' identifier='' frame={{74, 675.16666666666674}, {76, 20.333333333333258}}
+
+ISSUE 5 [textClipped] Text clipped
+  Text of this UITextField may be clipped at larger Dynamic Type sizes.
+  element: 49 label='Provets namn, valfritt' identifier='' frame={{32, 325.33333333333337}, {338, 21.999999999999943}}
+
+ISSUE 6 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Material' identifier='' frame={{16, 615}, {370, 40.333333333333371}}
+
+ISSUE 7 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Lägg till dokument' identifier='' frame={{74, 855.16666666666663}, {141, 20.333333333333371}}

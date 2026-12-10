@@ -1,0 +1,71 @@
+repSummary: 17 issues (contrast 2, dynamicType 8, textClipped 7), audit 10 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Varför behöver cellen mitokondrier?' identifier='' frame={{32.325042724609375, 556.495849609375}, {285.81924438476562, 19.5240478515625}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Öva de 3 igen' identifier='' frame={{31.044776119402986, 710.12769485903812}, {339.91044776119406, 48.33001658374792}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Vad är en näringskedja?' identifier='' frame={{32.325042724609375, 583.70147705078125}, {199.08126831054688, 19.5240478515625}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Vad bildas vid fotosyntesen?' identifier='' frame={{32.325042724609375, 529.29022216796875}, {233.6484375, 19.5240478515625}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Biologiprovet · du hörde 5 frågor' identifier='' frame={{31.044776119402986, 463.35655058043113}, {236.5290215588723, 19.52404643449421}}
+
+ISSUE 6 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Du bad om svaret på 3 frågor' identifier='' frame={{31.044776119402986, 496.32338308457719}, {221.48590381426203, 19.524046434494096}}
+
+ISSUE 7 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Bra jobbat' identifier='' frame={{31.044776119402986, 434.23051409618574}, {98.260364842454393, 25.285240464344952}}
+
+ISSUE 8 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Klar' identifier='practiceSummary.done' frame={{31.044776119402986, 771.90049751243771}, {339.91044776119406, 42.248756218905555}}
+
+ISSUE 9 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Varför behöver cellen mitokondrier?' identifier='' frame={{32.325042724609375, 556.495849609375}, {285.81924438476562, 19.5240478515625}}
+
+ISSUE 10 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Vad är en näringskedja?' identifier='' frame={{32.325042724609375, 583.70147705078125}, {199.08126831054688, 19.5240478515625}}
+
+ISSUE 11 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Öva de 3 igen' identifier='' frame={{31.044776119402986, 710.12769485903812}, {339.91044776119406, 48.33001658374792}}
+
+ISSUE 12 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Vad bildas vid fotosyntesen?' identifier='' frame={{32.325042724609375, 529.29022216796875}, {233.6484375, 19.5240478515625}}
+
+ISSUE 13 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Biologiprovet · du hörde 5 frågor' identifier='' frame={{31.044776119402986, 463.35655058043113}, {236.5290215588723, 19.52404643449421}}
+
+ISSUE 14 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Du bad om svaret på 3 frågor' identifier='' frame={{31.044776119402986, 496.32338308457719}, {221.48590381426203, 19.524046434494096}}
+
+ISSUE 15 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Bra jobbat' identifier='' frame={{31.044776119402986, 434.23051409618574}, {98.260364842454393, 25.285240464344952}}
+
+ISSUE 16 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Vad bildas vid fotosyntesen?' identifier='' frame={{32.325042724609375, 529.29022216796875}, {233.6484375, 19.5240478515625}}
+
+ISSUE 17 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Klar' identifier='practiceSummary.done' frame={{31.044776119402986, 771.90049751243771}, {339.91044776119406, 42.248756218905555}}

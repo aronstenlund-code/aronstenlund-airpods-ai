@@ -1,0 +1,80 @@
+Attributes: Application, 0x11d2ab0c0, pid: 53855, label: 'EarMind'
+Element subtree:
+ →Application, 0x11d2ab0c0, pid: 53855, label: 'EarMind'
+    Window, 0x11d2a92c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11d2a9a40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11d2a9f40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11d2a9e00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11d2abd40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11d2a9400, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11d2a9cc0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11d2a9680, {{0.0, 0.0}, {402.0, 874.0}}
+            ScrollView, 0x11d2a9b80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11d2ab340, {{0.0, 62.0}, {402.0, 668.0}}
+                StaticText, 0x11d2aa1c0, {{20.0, 82.0}, {362.0, 30.0}}, label: 'Fråga 2 av 5 · Varv 2, Biologiprovet'
+                  StaticText, 0x11d2abac0, {{20.0, 82.0}, {145.7, 18.0}}, label: 'Fråga 2 av 5 · Varv 2'
+                  StaticText, 0x11d2abc00, {{292.0, 82.0}, {90.0, 18.0}}, label: 'Biologiprovet'
+                  ProgressIndicator, 0x11d2a9900, {{20.0, 108.0}, {362.0, 4.0}}, value: 40 %
+                    ProgressIndicator, 0x11d2aae40, {{20.0, 98.0}, {362.0, 24.0}}, value: 40 %
+                StaticText, 0x11d2aad00, {{86.2, 330.7}, {229.7, 81.7}}, label: 'Vad bildas vid fotosyntesen?'
+                StaticText, 0x11d2aaf80, {{22.0, 426.3}, {358.0, 64.3}}, label: 'Långt svar: Socker och syre bildas av koldioxid och vatten. Sockret ger växten energi och byggmaterial, och syret används av djur i cellandningen.'
+                Other, 0x11d2aa080, {{147.3, 510.7}, {109.5, 20.3}}, label: 'Långt svar'
+                  Image, 0x11d2aa440, {{147.3, 512.0}, {16.3, 18.0}}, identifier: 'waveform', label: 'waveform'
+                  StaticText, 0x11d2aa300, {{147.3, 510.7}, {109.5, 20.3}}, label: 'Långt svar'
+              Other, 0x11d2aa6c0, {{369.0, 62.0}, {30.0, 668.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                Other, 0x11d2aa800, {{396.0, 65.0}, {3.0, 662.0}}
+              Other, 0x11d2aa940, {{369.0, 62.0}, {30.0, 668.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                Other, 0x11d2aaa80, {{396.0, 65.0}, {3.0, 662.0}}
+            StaticText, 0x11d2ab700, {{70.0, 750.0}, {262.0, 15.7}}, label: 'Långt svar: 1 tryck. Kort svar: 2 tryck. Paus: 3 tryck.'
+              StaticText, 0x11d2aa580, {{70.0, 751.2}, {10.3, 13.3}}, label: 'Långt svar, 1 tryck på AirPods'
+              StaticText, 0x11d2ab980, {{86.3, 750.0}, {66.3, 15.7}}, label: 'Långt svar, 1 tryck på AirPods'
+              StaticText, 0x11d2a97c0, {{168.7, 751.2}, {20.7, 13.3}}, label: 'Kort svar, 2 tryck på AirPods'
+              StaticText, 0x11d2a9540, {{195.3, 750.0}, {54.3, 15.7}}, label: 'Kort svar, 2 tryck på AirPods'
+              StaticText, 0x11d2aabc0, {{265.7, 751.2}, {31.0, 13.3}}, label: 'Paus, 3 tryck på AirPods'
+              StaticText, 0x11d2ab840, {{302.7, 750.0}, {29.3, 15.7}}, label: 'Paus, 3 tryck på AirPods'
+            Button, 0x11d2ab5c0, {{20.0, 781.7}, {362.0, 50.3}}, label: 'Avsluta'
+    Window (Main), 0x11d2abe80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11d2ac000, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11d2ac140, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11d2ac280, {{-402.0, -874.0}, {1206.0, 2622.0}}, identifier: 'PopoverDismissRegion', label: 'avfärda popup'
+          Other, 0x11d2ac3c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11d2ac500, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11d2ac640, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11d2ac780, {{-402.0, -874.0}, {1206.0, 2622.0}}, identifier: 'PopoverDismissRegion', label: 'avfärda popup'
+        Other, 0x11d2ac8c0, {{8.0, 295.6}, {386.0, 570.4}}
+          Button, 0x11d2aca00, {{164.5, 290.8}, {73.0, 24.0}}, label: 'Handtag för blad', value: Halv skärm
+          Other, 0x11d2acb40, {{8.0, 295.6}, {386.0, 570.4}}
+            Other, 0x11d2acc80, {{8.0, 295.6}, {386.0, 570.4}}
+              Other, 0x11d2acdc0, {{8.0, 295.6}, {386.0, 570.4}}
+                Other, 0x11d2acf00, {{8.0, 295.6}, {386.0, 570.4}}
+                  ScrollView, 0x11d2ad040, {{8.0, 295.6}, {386.0, 570.4}}, identifier: 'ai.sheet'
+                    Other, 0x11d2ad180, {{8.0, 295.6}, {386.0, 394.6}}
+                      StaticText, 0x11d2ad2c0, {{27.2, 387.8}, {242.9, 25.3}}, identifier: 'ai.title', label: 'Så görs ljudet och texten'
+                      StaticText, 0x11d2ad400, {{27.2, 428.5}, {347.6, 104.0}}, identifier: 'ai.body', label: 'Det du skriver läses upp av ElevenLabs. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av Claude från Anthropic. De får texten, eller bilden du fotar, bara för att göra det.'
+                      StaticText, 0x11d2ad540, {{44.5, 561.3}, {302.1, 36.5}}, identifier: 'ai.saved', label: 'Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.'
+                        Image, 0x11d2ad680, {{44.5, 562.6}, {19.2, 19.2}}, identifier: 'person.crop.circle', label: 'Konto'
+                        StaticText, 0x11d2ad7c0, {{79.1, 561.3}, {267.6, 36.5}}, label: 'Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.'
+                      StaticText, 0x11d2ad900, {{48.0, 625.0}, {313.3, 36.5}}, identifier: 'ai.stays', label: 'Din egen inspelning, videor och telefonens egen modell stannar på telefonen.'
+                        Image, 0x11d2ada40, {{48.0, 626.3}, {12.2, 20.2}}, identifier: 'iphone', label: 'iphone'
+                        StaticText, 0x11d2adb80, {{79.1, 625.0}, {282.3, 36.5}}, label: 'Din egen inspelning, videor och telefonens egen modell stannar på telefonen.'
+                    Other, 0x11d2adcc0, {{362.3, 332.1}, {28.8, 376.4}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                      Other, 0x11d2ade00, {{388.2, 353.3}, {2.9, 352.4}}
+                    Other, 0x11d2adf40, {{362.3, 332.1}, {28.8, 376.4}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                      Other, 0x11d2ae080, {{388.2, 353.3}, {2.9, 352.4}}
+                  Button, 0x11d2ae1c0, {{27.2, 718.1}, {347.6, 61.5}}, identifier: 'ai.sheet', label: 'Jag förstår, fortsätt'
+                  Button, 0x11d2ae300, {{27.2, 783.4}, {347.6, 42.2}}, identifier: 'ai.sheet', label: 'Inte nu'
+          Other, 0x11d2ae440, {{8.0, 295.6}, {386.0, 570.4}}
+            Other, 0x11d2ae580, {{8.0, 295.6}, {386.0, 570.4}}
+              Other, 0x11d2ae6c0, {{8.0, 295.6}, {386.0, 570.4}}
+                Other, 0x11d2ae800, {{8.0, 295.6}, {386.0, 570.4}}
+                  Other, 0x11d2ae940, {{8.0, 295.6}, {386.0, 570.4}}
+                    Other, 0x11d2aea80, {{8.0, 295.6}, {386.0, 570.4}}
+                Other, 0x11d2aebc0, {{8.0, 295.6}, {386.0, 570.4}}
+                  Other, 0x11d2aed00, {{8.0, 295.6}, {386.0, 570.4}}
+Path to element:
+ →Application, 0x11d2ab0c0, pid: 53855, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x11d2aee40, pid: 53855, label: 'EarMind'
+  }

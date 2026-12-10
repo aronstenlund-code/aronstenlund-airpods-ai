@@ -1,0 +1,72 @@
+Attributes: Application, 0x11f665400, pid: 59865, label: 'EarMind'
+Element subtree:
+ →Application, 0x11f665400, pid: 59865, label: 'EarMind'
+    Window (Main), 0x11f665540, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11f665f40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11f666080, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11f665900, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11f665a40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11f666440, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x11f665cc0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Stämmer det här?'
+                  StaticText, 0x11f665e00, {{129.7, 73.7}, {142.3, 20.7}}, label: 'Stämmer det här?'
+                Other, 0x11f665180, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11f6652c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11f6661c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11f666300, {{0.0, 0.0}, {402.0, 874.0}}
+                        CollectionView, 0x11f665680, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11f6657c0, {{-16.0, -1632.0}, {434.0, 3768.0}}
+                          Other, 0x11f6666c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11f666800, {{0.0, 0.0}, {402.0, 874.0}}
+                          Cell, 0x11f666940, {{16.0, 116.0}, {370.0, 40.3}}
+                            Other, 0x11f666a80, {{16.0, 116.0}, {370.0, 40.3}}
+                            Other, 0x11f666bc0, {{16.0, 116.0}, {370.0, 40.3}}
+                              Other, 0x11f666d00, {{16.0, 116.0}, {370.0, 40.3}}
+                                Other, 0x11f666e40, {{16.0, 116.0}, {370.0, 40.3}}
+                                  StaticText, 0x11f666f80, {{16.0, 116.0}, {370.0, 40.3}}, label: 'Röst'
+                          Cell, 0x11f6670c0, {{16.0, 156.3}, {370.0, 62.0}}
+                            Other, 0x11f667200, {{16.0, 156.3}, {370.0, 62.0}}
+                              Other, 0x11f667340, {{16.0, 156.3}, {370.0, 62.0}}
+                            Other, 0x11f667480, {{16.0, 156.3}, {370.0, 62.0}}
+                              Other, 0x11f6675c0, {{16.0, 156.3}, {370.0, 62.0}}
+                                Other, 0x11f667700, {{16.0, 156.3}, {370.0, 62.0}}
+                                  Button, 0x11f667840, {{32.0, 177.3}, {297.3, 20.3}}, label: 'Röst A', Selected
+                                    StaticText, 0x11f667980, {{32.0, 177.3}, {297.3, 20.3}}, label: 'Röst A'
+                                    Image, 0x11f667ac0, {{313.0, 180.3}, {14.3, 14.3}}, identifier: 'checkmark', label: 'Markerat', Selected
+                                  Button, 0x11f667c00, {{337.3, 171.3}, {32.7, 32.0}}, identifier: 'play.circle.fill', label: 'Lyssna på röst A'
+                          Cell, 0x11f667d40, {{16.0, 218.3}, {370.0, 62.0}}
+                            Other, 0x11f667e80, {{16.0, 218.3}, {370.0, 62.0}}
+                              Other, 0x11f6a0000, {{16.0, 218.3}, {370.0, 62.0}}
+                            Other, 0x11f6a0140, {{16.0, 218.3}, {370.0, 62.0}}
+                              Other, 0x11f6a0280, {{16.0, 218.3}, {370.0, 62.0}}
+                                Other, 0x11f6a03c0, {{16.0, 218.3}, {370.0, 62.0}}
+                                  Button, 0x11f6a0500, {{32.0, 239.3}, {305.3, 20.3}}, label: 'Röst B'
+                                  Button, 0x11f6a0640, {{337.3, 233.3}, {32.7, 32.0}}, identifier: 'play.circle.fill', label: 'Lyssna på röst B'
+                          Other, 0x11f6a0780, {{32.0, 217.3}, {338.0, 1.0}}
+                          Cell, 0x11f6a08c0, {{16.0, 280.3}, {370.0, 62.0}}
+                            Other, 0x11f6a0a00, {{16.0, 280.3}, {370.0, 62.0}}
+                              Other, 0x11f6a0b40, {{16.0, 280.3}, {370.0, 62.0}}
+                            Other, 0x11f6a0c80, {{16.0, 280.3}, {370.0, 62.0}}
+                              Other, 0x11f6a0dc0, {{16.0, 280.3}, {370.0, 62.0}}
+                                Other, 0x11f6a0f00, {{16.0, 280.3}, {370.0, 62.0}}
+                                  Button, 0x11f6a1040, {{32.0, 301.3}, {305.3, 20.3}}, label: 'Röst C'
+                                  Button, 0x11f6a1180, {{337.3, 295.3}, {32.7, 32.0}}, identifier: 'play.circle.fill', label: 'Lyssna på röst C'
+                          Other, 0x11f6a12c0, {{32.0, 279.3}, {338.0, 1.0}}
+                          Cell, 0x11f6a1400, {{16.0, 342.3}, {370.0, 45.7}}
+                            Other, 0x11f6a1540, {{16.0, 342.3}, {370.0, 45.7}}
+                            Other, 0x11f6a1680, {{16.0, 342.3}, {370.0, 45.7}}
+                              Other, 0x11f6a17c0, {{16.0, 342.3}, {370.0, 45.7}}
+                                Other, 0x11f6a1900, {{16.0, 342.3}, {370.0, 45.7}}
+                                  StaticText, 0x11f6a1a40, {{16.0, 342.3}, {370.0, 45.7}}, label: 'Rösten går inte att byta efteråt, eftersom ljudet görs med den.'
+                          Other, 0x11f6a1b80, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                            Other, 0x11f6a1cc0, {{396.0, 802.0}, {3.0, 7.0}}
+                          Other, 0x11f6a1e00, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                            Other, 0x11f6a1f40, {{396.0, 802.0}, {3.0, 7.0}}
+                Other, 0x11f6a2080, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11f6a21c0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x11f665400, pid: 59865, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x11f6a2300, pid: 59865, label: 'EarMind'
+  }

@@ -1,0 +1,23 @@
+repSummaryNone: 5 issues (contrast 2, textClipped 3), audit 4 s
+
+
+
+ISSUE 1 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Bra jobbat' identifier='' frame={{31.044776119402986, 434.23051409618569}, {98.260364842454393, 25.285240464344952}}
+
+ISSUE 2 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Biologiprovet · du hörde 5 frågor' identifier='' frame={{31.044776119402986, 463.35655058043113}, {236.5290215588723, 19.52404643449421}}
+
+ISSUE 3 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Du bad inte om något svar. Spela provet igen när du vill.' identifier='' frame={{31.044776119402986, 496.32338308457707}, {330.30845771144283, 40.648424543946874}}
+
+ISSUE 4 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Du bad inte om något svar. Spela provet igen när du vill.' identifier='' frame={{31.044776119402986, 496.32338308457707}, {330.30845771144283, 40.648424543946874}}
+
+ISSUE 5 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Klar' identifier='practiceSummary.done' frame={{31.044776119402986, 771.90049751243771}, {339.91044776119406, 42.248756218905555}}

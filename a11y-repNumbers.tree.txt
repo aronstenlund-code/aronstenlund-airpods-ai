@@ -1,0 +1,123 @@
+Attributes: Application, 0x11ae93200, pid: 47112, label: 'EarMind'
+Element subtree:
+ →Application, 0x11ae93200, pid: 47112, label: 'EarMind'
+    Window (Main), 0x11ae93340, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11ae93480, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11ae935c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11ae93700, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11ae93840, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11ae93980, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x11ae93ac0, {{0.0, 62.0}, {402.0, 106.0}}, identifier: 'Matteprovet'
+                  Button, 0x11ae93c00, {{287.3, 66.0}, {38.7, 36.0}}, label: 'Dela', Disabled
+                  Button, 0x11ae93d40, {{342.0, 66.0}, {40.0, 36.0}}, label: 'Mer'
+                  StaticText, 0x11ae93e80, {{16.0, 119.7}, {193.7, 40.7}}, label: 'Matteprovet'
+                Other, 0x11ae92940, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11ae92a80, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11ae92bc0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11ae92d00, {{0.0, 0.0}, {402.0, 874.0}}
+                        CollectionView, 0x11ae92e40, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11ae98000, {{-16.0, -1580.0}, {434.0, 1827.0}}
+                          Other, 0x11ae98140, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11ae98280, {{0.0, 0.0}, {402.0, 874.0}}
+                          Cell, 0x11ae983c0, {{16.0, 168.0}, {370.0, 61.3}}
+                            Other, 0x11ae98500, {{16.0, 168.0}, {370.0, 61.3}}
+                              Other, 0x11ae98640, {{16.0, 168.0}, {370.0, 61.3}}
+                                Other, 0x11ae98780, {{16.0, 168.0}, {370.0, 61.3}}
+                            Other, 0x11ae988c0, {{16.0, 168.0}, {370.0, 61.3}}
+                              Other, 0x11ae98a00, {{16.0, 168.0}, {370.0, 61.3}}
+                                Other, 0x11ae98b40, {{16.0, 168.0}, {370.0, 61.3}}
+                                  ProgressIndicator, 0x11ae98c80, {{16.0, 168.0}, {370.0, 61.3}}, label: '3 frågor · åk 9, Ljud: 0 av 9 klara · Görs i spelordning', value: 0 %
+                                    StaticText, 0x11ae98dc0, {{20.0, 172.0}, {85.7, 15.7}}, label: '3 frågor · åk 9'
+                                    StaticText, 0x11ae98f00, {{20.0, 193.7}, {224.7, 15.7}}, label: 'Ljud: 0 av 9 klara · Görs i spelordning'
+                                    ProgressIndicator, 0x11ae99040, {{20.0, 221.3}, {362.0, 4.0}}, value: 0 %
+                                      ProgressIndicator, 0x11ae99180, {{20.0, 211.3}, {362.0, 24.0}}, value: 0 %
+                          Other, 0x11ae992c0, {{-16.0, 247.0}, {434.0, 377.0}}
+                          Cell, 0x11ae99400, {{16.0, 247.0}, {370.0, 40.3}}
+                            Other, 0x11ae99540, {{16.0, 247.0}, {370.0, 40.3}}
+                            Other, 0x11ae99680, {{16.0, 247.0}, {370.0, 40.3}}
+                              Other, 0x11ae997c0, {{16.0, 247.0}, {370.0, 40.3}}
+                                Other, 0x11ae99900, {{16.0, 247.0}, {370.0, 40.3}}
+                                  StaticText, 0x11ae99a40, {{16.0, 247.0}, {370.0, 40.3}}, label: 'Frågor'
+                          Cell, 0x11ae99b80, {{16.0, 287.3}, {370.0, 70.3}}
+                            Other, 0x11ae99cc0, {{16.0, 287.3}, {370.0, 70.3}}
+                              Other, 0x11ae99e00, {{16.0, 287.3}, {370.0, 70.3}}
+                            Other, 0x11ae99f40, {{16.0, 287.3}, {370.0, 70.3}}
+                              Other, 0x11ae9a080, {{16.0, 287.3}, {370.0, 70.3}}
+                                Other, 0x11ae9a1c0, {{16.0, 287.3}, {370.0, 70.3}}
+                                  Button, 0x11ae9a300, {{16.0, 287.3}, {370.0, 70.3}}, label: 'Fråga 1, Vad säger Pythagoras sats?, a² + b² = c²'
+                                    StaticText, 0x11ae9a440, {{32.0, 302.3}, {10.3, 20.3}}, label: 'Fråga 1'
+                                    StaticText, 0x11ae9a580, {{54.3, 302.3}, {221.0, 20.3}}, label: 'Vad säger Pythagoras sats?'
+                                    StaticText, 0x11ae9a6c0, {{54.3, 324.7}, {74.3, 18.0}}, label: 'a² + b² = c²'
+                                    Image, 0x11ae9a800, {{362.7, 308.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Cell, 0x11ae9a940, {{16.0, 357.7}, {370.0, 92.3}}
+                            Other, 0x11ae9aa80, {{16.0, 357.7}, {370.0, 92.3}}
+                              Other, 0x11ae9abc0, {{16.0, 357.7}, {370.0, 92.3}}
+                            Other, 0x11ae9ad00, {{16.0, 357.7}, {370.0, 92.3}}
+                              Other, 0x11ae9ae40, {{16.0, 357.7}, {370.0, 92.3}}
+                                Other, 0x11ae9af80, {{16.0, 357.7}, {370.0, 92.3}}
+                                  Button, 0x11ae9b0c0, {{16.0, 357.7}, {370.0, 92.3}}, label: 'Fråga 2, Hur räknar man ut arean av en cirkel?, A = π · r²'
+                                    StaticText, 0x11ae9b200, {{32.0, 372.7}, {10.3, 20.3}}, label: 'Fråga 2'
+                                    StaticText, 0x11ae9b340, {{54.3, 372.7}, {218.7, 42.3}}, label: 'Hur räknar man ut arean av en cirkel?'
+                                    StaticText, 0x11ae9b480, {{54.3, 417.0}, {60.3, 18.0}}, label: 'A = π · r²'
+                                    Image, 0x11ae9b5c0, {{362.7, 378.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x11ae9b700, {{32.0, 356.7}, {338.0, 1.0}}
+                          Cell, 0x11ae9b840, {{16.0, 450.0}, {370.0, 92.3}}
+                            Other, 0x11ae9b980, {{16.0, 450.0}, {370.0, 92.3}}
+                              Other, 0x11ae9bac0, {{16.0, 450.0}, {370.0, 92.3}}
+                            Other, 0x11ae9bc00, {{16.0, 450.0}, {370.0, 92.3}}
+                              Other, 0x11ae9bd40, {{16.0, 450.0}, {370.0, 92.3}}
+                                Other, 0x11ae9be80, {{16.0, 450.0}, {370.0, 92.3}}
+                                  Button, 0x11b004000, {{16.0, 450.0}, {370.0, 92.3}}, label: 'Fråga 3, När fick Sverige sin första järnväg för persontrafik?, 1856'
+                                    StaticText, 0x11b004140, {{32.0, 465.0}, {10.3, 20.3}}, label: 'Fråga 3'
+                                    StaticText, 0x11b004280, {{54.3, 465.0}, {270.7, 42.3}}, label: 'När fick Sverige sin första järnväg för persontrafik?'
+                                    StaticText, 0x11b0043c0, {{54.3, 509.3}, {34.7, 18.0}}, label: '1856'
+                                    Image, 0x11b004500, {{362.7, 470.7}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x11b004640, {{32.0, 449.0}, {338.0, 1.0}}
+                          Cell, 0x11b004780, {{16.0, 542.3}, {370.0, 52.0}}
+                            Other, 0x11b0048c0, {{16.0, 542.3}, {370.0, 52.0}}
+                              Other, 0x11b004a00, {{16.0, 542.3}, {370.0, 52.0}}
+                            Other, 0x11b004b40, {{16.0, 542.3}, {370.0, 52.0}}
+                              Other, 0x11b004c80, {{16.0, 542.3}, {370.0, 52.0}}
+                                Other, 0x11b004dc0, {{16.0, 542.3}, {370.0, 52.0}}
+                                  Button, 0x11b004f00, {{16.0, 542.3}, {370.0, 52.0}}, label: 'Lägg till fråga'
+                                    Image, 0x11b005040, {{33.3, 557.7}, {21.7, 21.7}}, identifier: 'plus.circle.fill', label: 'Lägg Till'
+                                    StaticText, 0x11b005180, {{33.3, 557.7}, {142.3, 21.7}}, label: 'Lägg till fråga'
+                          Other, 0x11b0052c0, {{32.0, 541.3}, {338.0, 1.0}}
+                          Cell, 0x11b005400, {{16.0, 594.3}, {370.0, 29.7}}
+                            Other, 0x11b005540, {{16.0, 594.3}, {370.0, 29.7}}
+                            Other, 0x11b005680, {{16.0, 594.3}, {370.0, 29.7}}
+                              Other, 0x11b0057c0, {{16.0, 594.3}, {370.0, 29.7}}
+                                Other, 0x11b005900, {{16.0, 594.3}, {370.0, 29.7}}
+                                  StaticText, 0x11b005a40, {{16.0, 594.3}, {370.0, 29.7}}, label: 'Delas när ljudet är klart (0 av 9).'
+                          Other, 0x11b005b80, {{-16.0, 624.0}, {434.0, 1860.3}}
+                          Cell, 0x11b005cc0, {{16.0, 624.0}, {370.0, 40.3}}
+                            Other, 0x11b005e00, {{16.0, 624.0}, {370.0, 40.3}}
+                            Other, 0x11b005f40, {{16.0, 624.0}, {370.0, 40.3}}
+                              Other, 0x11b006080, {{16.0, 624.0}, {370.0, 40.3}}
+                                Other, 0x11b0061c0, {{16.0, 624.0}, {370.0, 40.3}}
+                                  StaticText, 0x11b006300, {{16.0, 624.0}, {370.0, 40.3}}, label: 'Sammanfattning'
+                          Cell, 0x11b006440, {{16.0, 664.3}, {370.0, 52.0}}
+                            Other, 0x11b006580, {{16.0, 664.3}, {370.0, 52.0}}
+                              Other, 0x11b0066c0, {{16.0, 664.3}, {370.0, 52.0}}
+                            Other, 0x11b006800, {{16.0, 664.3}, {370.0, 52.0}}
+                              Other, 0x11b006940, {{16.0, 664.3}, {370.0, 52.0}}
+                                Other, 0x11b006a80, {{16.0, 664.3}, {370.0, 52.0}}
+                                  StaticText, 0x11b006bc0, {{16.0, 664.3}, {370.0, 52.0}}, label: 'Geometri och historia om talen.'
+                          Other, 0x11b006d00, {{369.0, 116.0}, {30.0, 605.3}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x11b006e40, {{396.0, 711.3}, {3.0, 7.0}}
+                          Other, 0x11b006f80, {{369.0, 116.0}, {30.0, 605.3}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x11b0070c0, {{396.0, 711.3}, {3.0, 7.0}}
+                        Button, 0x11b007200, {{20.0, 741.3}, {362.0, 67.0}}, label: 'Gör ljudet …', Disabled
+                          ActivityIndicator, 0x11b007340, {{130.0, 756.3}, {37.0, 37.0}}, value: 1, Disabled
+                            ActivityIndicator, 0x11b007480, {{130.0, 756.3}, {37.0, 37.0}}, value: 1
+                          StaticText, 0x11b0075c0, {{20.0, 741.3}, {362.0, 67.0}}, label: 'Gör ljudet …', Disabled
+                        StaticText, 0x11b007700, {{48.5, 816.3}, {305.0, 15.7}}, label: 'Ljudet görs. Du kan starta när första frågan är klar.'
+                Other, 0x11b007840, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11b007980, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x11ae93200, pid: 47112, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x11b007ac0, pid: 47112, label: 'EarMind'
+  }

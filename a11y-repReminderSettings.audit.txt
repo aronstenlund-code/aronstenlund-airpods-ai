@@ -1,0 +1,11 @@
+repReminderSettings: 2 issues (contrast 2), audit 2 s
+
+
+
+ISSUE 1 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Påminnelser' identifier='' frame={{16, 116}, {370, 40.333333333333343}}
+
+ISSUE 2 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Högst en gång om dagen, och bara de dagar du inte har övat.' identifier='' frame={{16, 274.33333333333337}, {370, 45.666666666666686}}

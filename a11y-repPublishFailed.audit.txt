@@ -1,0 +1,27 @@
+repPublishFailed: 6 issues (contrast 3, dynamicType 3), audit 5 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999993, 66}, {73.333333333333314, 36}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Publicera prov' identifier='' frame={{20, 758}, {362, 50.333333333333371}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Det gick inte att publicera just nu. Försök igen om en stund.' identifier='' frame={{20.666666666666686, 816.33333333333337}, {360.66666666666663, 15.666666666666629}}
+
+ISSUE 4 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Publicera prov' identifier='' frame={{20, 758}, {362, 50.333333333333371}}
+
+ISSUE 5 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Alla som söker på skolan kan lägga till provet och plugga på det. Frågor, svar och ljud publiceras. Aldrig foton, dokument eller ditt namn.' identifier='' frame={{16, 307}, {370, 61.666666666666686}}
+
+ISSUE 6 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Av: provet visas utan namn.' identifier='' frame={{16, 438}, {370, 29.666666666666686}}

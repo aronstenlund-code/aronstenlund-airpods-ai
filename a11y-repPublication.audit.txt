@@ -1,0 +1,51 @@
+repPublication: 12 issues (contrast 8, dynamicType 4), audit 6 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Lägg till i mina prov' identifier='' frame={{20, 781.66666666666663}, {362, 50.333333333333371}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='och 16 frågor till' identifier='' frame={{16, 625.33333333333326}, {370, 52}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Stäng' identifier='' frame={{20, 66}, {68.666666666666671, 36}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Lyssna på första frågan' identifier='' frame={{33.333332061767578, 692.66668701171875}, {215.66667175292969, 21.66668701171875}}
+
+ISSUE 5 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Biologi · tis 15 dec · Kungsholmens gymnasium' identifier='' frame={{32, 200.33333333333334}, {204.33333333333334, 42.333333333333314}}
+
+ISSUE 6 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='20 frågor · plugghajen' identifier='' frame={{32, 246.66666666666666}, {168.33333333333334, 20.333333333333343}}
+
+ISSUE 7 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Frågor' identifier='' frame={{16, 303.66666666666663}, {370, 40.333333333333314}}
+
+ISSUE 8 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='och 16 frågor till' identifier='' frame={{16, 625.33333333333326}, {370, 52}}
+
+ISSUE 9 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Växter gör socker av ljus, vatten och koldioxid.' identifier='' frame={{32, 381.33333333333331}, {316.66666666666669, 18}}
+
+ISSUE 10 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='I kloroplasterna i bladens celler.' identifier='' frame={{32, 451.66666666666669}, {215.66666666666666, 18}}
+
+ISSUE 11 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Socker och syre.' identifier='' frame={{32, 522}, {114, 18}}
+
+ISSUE 12 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Något naturen gör som vi har nytta av.' identifier='' frame={{32, 592.33333333333337}, {261, 18}}

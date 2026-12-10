@@ -1,0 +1,16 @@
+Attributes: Application, 0x11dc7d900, pid: 54296, label: 'EarMind'
+Element subtree:
+ →Application, 0x11dc7d900, pid: 54296, label: 'EarMind'
+    Window (Main), 0x11dc7cf00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11dc7dcc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11dc7cc80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11dc7e300, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11dc7d7c0, {{0.0, 0.0}, {402.0, 874.0}}
+              StaticText, 0x11dc7d2c0, {{121.5, 440.8}, {159.0, 20.3}}, label: 'Okänd skärm: repOff'
+Path to element:
+ →Application, 0x11dc7d900, pid: 54296, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x11dc7e1c0, pid: 54296, label: 'EarMind'
+  }

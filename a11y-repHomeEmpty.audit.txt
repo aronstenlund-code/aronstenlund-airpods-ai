@@ -1,0 +1,11 @@
+repHomeEmpty: 2 issues (contrast 1, dynamicType 1), audit 5 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Vad vill du höra i örat?' identifier='say.question' frame={{20, 124}, {343.33333333333331, 40.666666666666657}}
+
+ISSUE 2 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods.' identifier='' frame={{39.833333333333371, 684}, {322.33333333333331, 38}}

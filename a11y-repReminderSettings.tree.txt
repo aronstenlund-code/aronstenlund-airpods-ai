@@ -1,0 +1,63 @@
+Attributes: Application, 0x11c97e440, pid: 50738, label: 'EarMind'
+Element subtree:
+ →Application, 0x11c97e440, pid: 50738, label: 'EarMind'
+    Window (Main), 0x11c97d540, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11c97f480, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11c97ebc0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11c97d7c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11c97e1c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11c97d900, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x11c97ef80, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Inställningar'
+                  StaticText, 0x11c97db80, {{151.7, 73.7}, {98.3, 20.7}}, label: 'Inställningar'
+                Other, 0x11c97f0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11c97ee40, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11c97ea80, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11c97e300, {{0.0, 0.0}, {402.0, 874.0}}
+                        CollectionView, 0x11c97fe80, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11c97f200, {{-16.0, -1632.0}, {434.0, 3700.0}}
+                          Other, 0x11c97de00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11c97ed00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Cell, 0x11c97fd40, {{16.0, 116.0}, {370.0, 40.3}}
+                            Other, 0x11c97e940, {{16.0, 116.0}, {370.0, 40.3}}
+                            Other, 0x11c97f340, {{16.0, 116.0}, {370.0, 40.3}}
+                              Other, 0x11c97e6c0, {{16.0, 116.0}, {370.0, 40.3}}
+                                Other, 0x11c97e800, {{16.0, 116.0}, {370.0, 40.3}}
+                                  StaticText, 0x11c97da40, {{16.0, 116.0}, {370.0, 40.3}}, label: 'Påminnelser'
+                          Cell, 0x11c97d180, {{16.0, 156.3}, {370.0, 52.0}}
+                            Other, 0x11c97d680, {{16.0, 156.3}, {370.0, 52.0}}
+                              Other, 0x11c97f5c0, {{16.0, 156.3}, {370.0, 52.0}}
+                            Other, 0x11c97dcc0, {{16.0, 156.3}, {370.0, 52.0}}
+                              Other, 0x11c97e080, {{16.0, 156.3}, {370.0, 52.0}}
+                                Other, 0x11c97e580, {{16.0, 156.3}, {370.0, 52.0}}
+                                  Switch, 0x11c97d400, {{16.0, 156.3}, {370.0, 52.0}}, label: 'Påminn mig att plugga', value: 1
+                                    StaticText, 0x11c97f700, {{32.0, 172.2}, {170.0, 20.3}}, label: 'Påminn mig att plugga'
+                                    Switch, 0x11c97f840, {{309.0, 168.3}, {63.0, 28.0}}, value: 1
+                          Cell, 0x11c97d2c0, {{16.0, 208.3}, {370.0, 66.0}}
+                            Other, 0x11c97fc00, {{16.0, 208.3}, {370.0, 66.0}}
+                              Other, 0x11c97fac0, {{16.0, 208.3}, {370.0, 66.0}}
+                            Other, 0x11cc00000, {{16.0, 208.3}, {370.0, 66.0}}
+                              Other, 0x11cc00140, {{16.0, 208.3}, {370.0, 66.0}}
+                                Other, 0x11cc00280, {{16.0, 208.3}, {370.0, 66.0}}
+                                  StaticText, 0x11cc003c0, {{32.0, 231.2}, {24.0, 20.3}}, label: 'Tid'
+                                  DatePicker, 0x11cc00500, {{300.0, 223.3}, {70.0, 36.0}}
+                                    Button, 0x11cc00640, {{300.0, 223.3}, {70.0, 36.0}}, label: 'Tidväljare', value: 18:00
+                          Other, 0x11cc00780, {{32.0, 207.3}, {338.0, 1.0}}
+                          Cell, 0x11cc008c0, {{16.0, 274.3}, {370.0, 45.7}}
+                            Other, 0x11cc00a00, {{16.0, 274.3}, {370.0, 45.7}}
+                            Other, 0x11cc00b40, {{16.0, 274.3}, {370.0, 45.7}}
+                              Other, 0x11cc00c80, {{16.0, 274.3}, {370.0, 45.7}}
+                                Other, 0x11cc00dc0, {{16.0, 274.3}, {370.0, 45.7}}
+                                  StaticText, 0x11cc00f00, {{16.0, 274.3}, {370.0, 45.7}}, label: 'Högst en gång om dagen, och bara de dagar du inte har övat.'
+                          Other, 0x11cc01040, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                            Other, 0x11cc01180, {{396.0, 802.0}, {3.0, 7.0}}
+                          Other, 0x11cc012c0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                            Other, 0x11cc01400, {{396.0, 802.0}, {3.0, 7.0}}
+                Other, 0x11cc01540, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11cc01680, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x11c97e440, pid: 50738, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x11cc017c0, pid: 50738, label: 'EarMind'
+  }

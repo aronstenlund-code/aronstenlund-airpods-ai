@@ -1,0 +1,15 @@
+repSchoolsEmpty: 3 issues (textClipped 3), audit 3 s
+
+
+
+ISSUE 1 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 9 label='Hämta igen' identifier='' frame={{157.33333333333334, 519.66666666666674}, {87.333333333333314, 20.333333333333258}}
+
+ISSUE 2 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Publicera ditt nästa prov, så kan klasskompisarna plugga på samma frågor.' identifier='' frame={{79.5, 441.66666666666669}, {243, 58}}
+
+ISSUE 3 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Inga prov här än' identifier='' frame={{119.16666412353516, 341.33334350585938}, {163.66668701171875, 97.333343505859375}}

@@ -1,0 +1,23 @@
+repSchoolSearchNone: 5 issues (contrast 2, dynamicType 1, hitRegion 1, textClipped 1), audit 4 s
+
+
+
+ISSUE 1 [hitRegion] Hit area is too small
+  The size of this _UITextFieldClearButton is too small for user to interact.
+  element: 9 label='Rensa text' identifier='' frame={{351.66666666666669, 128.66666666666669}, {20, 20}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999993, 66}, {73.333333333333314, 36}}
+
+ISSUE 3 [textClipped] Text clipped
+  Text of this UISearchBarTextField may be clipped at larger Dynamic Type sizes.
+  element: 45 label='Sök skola eller ort' identifier='' frame={{16, 117}, {370, 44}}
+
+ISSUE 4 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Sök på orten i stället.' identifier='' frame={{128.83333333333334, 339.33333333333331}, {144.33333333333329, 18}}
+
+ISSUE 5 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Hittar du inte skolan? Sök på orten.' identifier='' frame={{16, 408.33333333333331}, {370, 29.666666666666742}}

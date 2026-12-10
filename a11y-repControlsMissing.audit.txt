@@ -1,0 +1,31 @@
+repControlsMissing: 7 issues (contrast 4, dynamicType 3), audit 4 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999993, 66}, {73.333333333333314, 36}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Starta ändå' identifier='' frame={{20, 733.66666666666663}, {362, 50.333333333333371}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Prova igen' identifier='' frame={{161.33333333333331, 800}, {79.666666666666657, 20.333333333333371}}
+
+ISSUE 4 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Ställ in Vänster på Nästa spår och Höger på Spela/pausa, så fungerar alla tre. Inställningar › Bluetooth › ⓘ vid dina AirPods › Dubbeltryck.' identifier='' frame={{24, 355.66666666666669}, {354, 86.333333333333314}}
+
+ISSUE 5 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Medan frågan spelas:' identifier='' frame={{36, 524.33333333333326}, {147.33333333333334, 18}}
+
+ISSUE 6 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Kom fram' identifier='' frame={{76, 582.66666666666663}, {66.333333333333314, 18}}
+
+ISSUE 7 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Kom inte fram' identifier='' frame={{76, 665.33333333333326}, {95.666666666666657, 18.000000000000114}}

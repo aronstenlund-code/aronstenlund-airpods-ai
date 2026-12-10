@@ -1,0 +1,11 @@
+repVoice: 2 issues (contrast 2), audit 2 s
+
+
+
+ISSUE 1 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Röst' identifier='' frame={{16, 116}, {370, 40.333333333333343}}
+
+ISSUE 2 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Rösten går inte att byta efteråt, eftersom ljudet görs med den.' identifier='' frame={{16, 342.33333333333331}, {370, 45.666666666666742}}

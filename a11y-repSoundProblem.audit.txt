@@ -1,0 +1,35 @@
+repSoundProblem: 8 issues (contrast 4, dynamicType 4), audit 6 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Tryck på en fråga för att ändra frågan eller svaret.' identifier='' frame={{16, 644.66666666666674}, {370, 29.666666666666629}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Starta prov' identifier='' frame={{20, 740}, {362, 50.333333333333371}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Sammanfattning' identifier='' frame={{16, 674.33333333333326}, {370, 40.333333333333371}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Uppläsningen är tillfälligt avstängd. Texten fungerar som vanligt.' identifier='' frame={{43.333333333333343, 798.33333333333337}, {315.33333333333337, 33.666666666666629}}
+
+ISSUE 5 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Uppläsningen är tillfälligt avstängd. Texten fungerar som vanligt.' identifier='' frame={{43.333333333333343, 798.33333333333337}, {315.33333333333337, 33.666666666666629}}
+
+ISSUE 6 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='2 frågor · åk 9' identifier='' frame={{16, 220}, {370, 52}}
+
+ISSUE 7 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Tryck på en fråga för att ändra frågan eller svaret.' identifier='' frame={{16, 644.66666666666674}, {370, 29.666666666666629}}
+
+ISSUE 8 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Lägg till fråga' identifier='' frame={{33.333332061767578, 608}, {142.33332824707031, 21.66668701171875}}

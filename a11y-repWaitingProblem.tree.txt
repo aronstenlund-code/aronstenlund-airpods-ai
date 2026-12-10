@@ -1,0 +1,32 @@
+Attributes: Application, 0x11dd46940, pid: 55308, label: 'EarMind'
+Element subtree:
+ →Application, 0x11dd46940, pid: 55308, label: 'EarMind'
+    Window (Main), 0x11dd46a80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11dd46bc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11dd46d00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11dd46e40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11dd46f80, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x11dd470c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11dd47200, {{0.0, 62.0}, {402.0, 633.3}}
+                  StaticText, 0x11dd47340, {{20.0, 82.0}, {362.0, 30.0}}, label: 'Fråga 4 av 5, Biologiprovet'
+                    StaticText, 0x11dd47480, {{20.0, 82.0}, {87.7, 18.0}}, label: 'Fråga 4 av 5'
+                    StaticText, 0x11dd475c0, {{292.0, 82.0}, {90.0, 18.0}}, label: 'Biologiprovet'
+                    ProgressIndicator, 0x11dd47700, {{20.0, 108.0}, {362.0, 4.0}}, value: 80 %
+                      ProgressIndicator, 0x11dd47840, {{20.0, 98.0}, {362.0, 24.0}}, value: 80 %
+                  StaticText, 0x11dd47980, {{29.5, 287.3}, {343.0, 81.7}}, label: 'Varför behöver cellen mitokondrier?'
+                  StaticText, 0x11dd47ac0, {{32.5, 383.0}, {337.0, 99.0}}, label: 'Där sker cellandningen som ger cellen energi. Mitokondrierna gör om socker och syre till energi i form av ATP, koldioxid och vatten.'
+                  StaticText, 0x11dd47c00, {{23.0, 502.0}, {356.0, 38.0}}, label: 'Uppläsningen är tillfälligt avstängd. Texten fungerar som vanligt.'
+                Other, 0x11dd47d40, {{369.0, 62.0}, {30.0, 633.3}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                  Other, 0x11dd47e80, {{396.0, 65.0}, {3.0, 627.3}}
+                Other, 0x11dc7db80, {{369.0, 62.0}, {30.0, 633.3}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                  Other, 0x11de98000, {{396.0, 65.0}, {3.0, 627.3}}
+              Button, 0x11de98140, {{20.0, 715.3}, {175.0, 50.3}}, label: 'Förra frågan'
+              Button, 0x11de98280, {{207.0, 715.3}, {175.0, 50.3}}, label: 'Nästa fråga'
+              Button, 0x11de983c0, {{20.0, 781.7}, {362.0, 50.3}}, label: 'Avsluta'
+Path to element:
+ →Application, 0x11dd46940, pid: 55308, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x11de98500, pid: 55308, label: 'EarMind'
+  }

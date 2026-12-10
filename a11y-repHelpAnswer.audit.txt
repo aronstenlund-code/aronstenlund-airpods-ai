@@ -1,0 +1,15 @@
+repHelpAnswer: 3 issues (dynamicType 2, textClipped 1), audit 5 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Klar' identifier='' frame={{326.33333333333331, 66}, {55.666666666666686, 36}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this UILabel
+  element: (none)
+
+ISSUE 3 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='EarMind: Medan frågan spelas: tryck 1 gång för frågans A-svar. Tryck 2 gånger för ett kort A-svar på en till två meningar. Tryck 3 gånger för att pausa. Tryck igen för att fortsätta.' identifier='' frame={{30, 185.33333333333334}, {290.33333333333331, 108.33333333333329}}

@@ -1,0 +1,39 @@
+repSchools: 9 issues (contrast 8, textClipped 1), audit 7 s
+
+
+
+ISSUE 1 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Kungsholmens gymnasium' identifier='' frame={{32, 183.83333333333334}, {204.33333333333334, 20.333333333333314}}
+
+ISSUE 2 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Kommande prov' identifier='' frame={{16, 289.66666666666669}, {370, 40.333333333333314}}
+
+ISSUE 3 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Tidigare' identifier='' frame={{16, 528}, {370, 40.333333333333371}}
+
+ISSUE 4 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Biologi · tis 15 dec' identifier='' frame={{32, 367.33333333333331}, {124, 18}}
+
+ISSUE 5 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='20 frågor · plugghajen' identifier='' frame={{32, 387.33333333333331}, {152, 18}}
+
+ISSUE 6 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Historia · tis 22 dec' identifier='' frame={{32, 457.66666666666669}, {132.33333333333331, 18}}
+
+ISSUE 7 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='15 frågor' identifier='' frame={{32, 477.66666666666669}, {61.666666666666671, 18}}
+
+ISSUE 8 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Matematik · lör 31 okt' identifier='' frame={{32, 605.66666666666663}, {147.33333333333334, 18}}
+
+ISSUE 9 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='12 frågor' identifier='' frame={{32, 625.66666666666663}, {61.333333333333329, 18}}

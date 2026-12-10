@@ -1,0 +1,35 @@
+repEdit: 8 issues (contrast 4, dynamicType 4), audit 6 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Sparar du en ändring görs nytt ljud bara för den här frågan.' identifier='' frame={{16, 497.66666666666669}, {370, 45.666666666666686}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Spara' identifier='' frame={{311.33333333333331, 66}, {70.666666666666686, 36}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999993, 66}, {73.333333333333314, 36}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Kort svar (2 tryck): Klorofyll fångar ljuset som fotosyntesen behöver.' identifier='' frame={{16, 382.66666666666669}, {370, 45.666666666666629}}
+
+ISSUE 5 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Fråga · 3 ord' identifier='' frame={{16, 116}, {370, 40.333333333333343}}
+
+ISSUE 6 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Svar · 18 ord' identifier='' frame={{16, 226}, {370, 40.333333333333314}}
+
+ISSUE 7 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Kort svar (2 tryck): Klorofyll fångar ljuset som fotosyntesen behöver.' identifier='' frame={{16, 382.66666666666669}, {370, 45.666666666666629}}
+
+ISSUE 8 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Sparar du en ändring görs nytt ljud bara för den här frågan.' identifier='' frame={{16, 497.66666666666669}, {370, 45.666666666666686}}

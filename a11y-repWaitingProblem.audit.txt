@@ -1,0 +1,7 @@
+repWaitingProblem: 1 issues (contrast 1), audit 2 s
+
+
+
+ISSUE 1 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Uppläsningen är tillfälligt avstängd. Texten fungerar som vanligt.' identifier='' frame={{23, 502}, {356, 38}}

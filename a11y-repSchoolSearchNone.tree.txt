@@ -1,0 +1,53 @@
+Attributes: Application, 0x117e02800, pid: 38095, label: 'EarMind'
+Element subtree:
+ →Application, 0x117e02800, pid: 38095, label: 'EarMind'
+    Window (Main), 0x117e02bc0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x117e02a80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x117e01680, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x117e017c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x117e01900, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x117e01a40, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x117e01b80, {{0.0, 62.0}, {402.0, 114.0}}, identifier: 'Välj skola'
+                  Other, 0x117e01cc0, {{20.0, 66.0}, {73.3, 36.0}}, label: 'Avbryt'
+                    Other, 0x117e01e00, {{20.0, 66.0}, {73.3, 36.0}}
+                      Button, 0x117e01f40, {{20.0, 66.0}, {73.3, 36.0}}, label: 'Avbryt'
+                  StaticText, 0x117e02080, {{164.0, 73.7}, {74.0, 20.7}}, label: 'Välj skola'
+                  SearchField, 0x117e021c0, {{16.0, 117.0}, {370.0, 44.0}}, label: 'Sök skola eller ort', placeholderValue: 'Sök skola eller ort', value: Kungsh
+                    Image, 0x117e02300, {{28.0, 129.3}, {20.3, 18.7}}, identifier: 'magnifyingglass', label: 'Sök'
+                    Button, 0x117e02440, {{351.7, 129.7}, {19.7, 19.0}}, label: 'Rensa text'
+                Other, 0x117e01040, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x117e01400, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x117e012c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x117e02940, {{0.0, 0.0}, {402.0, 874.0}}
+                        CollectionView, 0x117e01540, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x117e02d00, {{-16.0, -1572.0}, {434.0, 3758.0}}
+                          Other, 0x117e00280, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x117e003c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Cell, 0x117e00500, {{16.0, 211.0}, {370.0, 197.3}}
+                            Other, 0x117e00640, {{16.0, 211.0}, {370.0, 197.3}}
+                              Other, 0x117e00780, {{16.0, 211.0}, {370.0, 197.3}}
+                            Other, 0x117e008c0, {{16.0, 211.0}, {370.0, 197.3}}
+                              Other, 0x117e00a00, {{16.0, 211.0}, {370.0, 197.3}}
+                                Other, 0x117e00b40, {{16.0, 211.0}, {370.0, 197.3}}
+                                  Image, 0x117e00c80, {{178.0, 245.3}, {46.0, 46.3}}, identifier: 'magnifyingglass', label: 'Sök'
+                                  StaticText, 0x117e00dc0, {{98.8, 245.3}, {204.3, 91.0}}, label: 'Ingen skola heter så'
+                                  StaticText, 0x117e00f00, {{128.8, 339.3}, {144.3, 18.0}}, label: 'Sök på orten i stället.'
+                          Cell, 0x117e026c0, {{16.0, 408.3}, {370.0, 29.7}}
+                            Other, 0x117e02e40, {{16.0, 408.3}, {370.0, 29.7}}
+                            Other, 0x117e02f80, {{16.0, 408.3}, {370.0, 29.7}}
+                              Other, 0x117e030c0, {{16.0, 408.3}, {370.0, 29.7}}
+                                Other, 0x117e03200, {{16.0, 408.3}, {370.0, 29.7}}
+                                  StaticText, 0x117e03340, {{16.0, 408.3}, {370.0, 29.7}}, label: 'Hittar du inte skolan? Sök på orten.'
+                          Other, 0x117e03480, {{369.0, 176.0}, {30.0, 636.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                            Other, 0x117e035c0, {{396.0, 802.0}, {3.0, 7.0}}
+                          Other, 0x117e03700, {{369.0, 176.0}, {30.0, 636.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                            Other, 0x117e03840, {{396.0, 802.0}, {3.0, 7.0}}
+                Other, 0x117e03980, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x117e03ac0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x117e02800, pid: 38095, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x117e01180, pid: 38095, label: 'EarMind'
+  }

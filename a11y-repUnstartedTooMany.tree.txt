@@ -1,0 +1,108 @@
+Attributes: Application, 0x11736b840, pid: 36524, label: 'EarMind'
+Element subtree:
+ →Application, 0x11736b840, pid: 36524, label: 'EarMind'
+    Window (Main), 0x11736b980, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11736bac0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11736bc00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11736bd40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11736be80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11736c000, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x11736c140, {{0.0, 62.0}, {402.0, 106.0}}, identifier: 'Fysikprovet'
+                  Button, 0x11736c280, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Mer'
+                  StaticText, 0x11736c3c0, {{16.0, 119.7}, {184.0, 40.7}}, label: 'Fysikprovet'
+                Other, 0x11736c500, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11736c640, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11736c780, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11736c8c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        CollectionView, 0x11736ca00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11736cb40, {{-16.0, -1580.0}, {434.0, 1817.7}}
+                          Other, 0x11736cc80, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11736cdc0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Cell, 0x11736cf00, {{16.0, 168.0}, {370.0, 52.0}}
+                            Other, 0x11736d040, {{16.0, 168.0}, {370.0, 52.0}}
+                              Other, 0x11736d180, {{16.0, 168.0}, {370.0, 52.0}}
+                                Other, 0x11736d2c0, {{16.0, 168.0}, {370.0, 52.0}}
+                            Other, 0x11736d400, {{16.0, 168.0}, {370.0, 52.0}}
+                              Other, 0x11736d540, {{16.0, 168.0}, {370.0, 52.0}}
+                                Other, 0x11736d680, {{16.0, 168.0}, {370.0, 52.0}}
+                                  StaticText, 0x11736d7c0, {{16.0, 168.0}, {370.0, 52.0}}, label: '2 frågor · åk 9, Ljudet görs när du startar provet.'
+                                    StaticText, 0x11736d900, {{20.0, 175.3}, {85.3, 15.7}}, label: '2 frågor · åk 9'
+                                    StaticText, 0x11736da40, {{20.0, 197.0}, {200.0, 15.7}}, label: 'Ljudet görs när du startar provet.'
+                          Other, 0x11736db80, {{-16.0, 237.7}, {434.0, 282.3}}
+                          Cell, 0x11736dcc0, {{16.0, 237.7}, {370.0, 40.3}}
+                            Other, 0x11736de00, {{16.0, 237.7}, {370.0, 40.3}}
+                            Other, 0x11736df40, {{16.0, 237.7}, {370.0, 40.3}}
+                              Other, 0x11736e080, {{16.0, 237.7}, {370.0, 40.3}}
+                                Other, 0x11736e1c0, {{16.0, 237.7}, {370.0, 40.3}}
+                                  StaticText, 0x11736e300, {{16.0, 237.7}, {370.0, 40.3}}, label: 'Frågor'
+                          Cell, 0x11736e440, {{16.0, 278.0}, {370.0, 70.3}}
+                            Other, 0x11736e580, {{16.0, 278.0}, {370.0, 70.3}}
+                              Other, 0x11736e6c0, {{16.0, 278.0}, {370.0, 70.3}}
+                            Other, 0x11736e800, {{16.0, 278.0}, {370.0, 70.3}}
+                              Other, 0x11736e940, {{16.0, 278.0}, {370.0, 70.3}}
+                                Other, 0x11736ea80, {{16.0, 278.0}, {370.0, 70.3}}
+                                  Button, 0x11736ebc0, {{16.0, 278.0}, {370.0, 70.3}}, label: 'Fråga 1, Vad är en kraft?, En kraft är något som kan ändra ett föremåls rörelse eller form.'
+                                    StaticText, 0x11736ed00, {{32.0, 293.0}, {10.3, 20.3}}, label: 'Fråga 1'
+                                    StaticText, 0x11736ee40, {{54.3, 293.0}, {125.0, 20.3}}, label: 'Vad är en kraft?'
+                                    StaticText, 0x11736ef80, {{54.3, 315.3}, {275.7, 18.0}}, label: 'En kraft är något som kan ändra ett föremåls rörelse eller form.'
+                                    Image, 0x11736f0c0, {{362.7, 298.7}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Cell, 0x11736f200, {{16.0, 348.3}, {370.0, 70.3}}
+                            Other, 0x11736f340, {{16.0, 348.3}, {370.0, 70.3}}
+                              Other, 0x11736f480, {{16.0, 348.3}, {370.0, 70.3}}
+                            Other, 0x11736f5c0, {{16.0, 348.3}, {370.0, 70.3}}
+                              Other, 0x11736f700, {{16.0, 348.3}, {370.0, 70.3}}
+                                Other, 0x11736f840, {{16.0, 348.3}, {370.0, 70.3}}
+                                  Button, 0x11736f980, {{16.0, 348.3}, {370.0, 70.3}}, label: 'Fråga 2, Vad säger Newtons första lag?, Ett föremål fortsätter som förut om ingen kraft verkar på det.'
+                                    StaticText, 0x11736fac0, {{32.0, 363.3}, {10.3, 20.3}}, label: 'Fråga 2'
+                                    StaticText, 0x11736fc00, {{54.3, 363.3}, {241.7, 20.3}}, label: 'Vad säger Newtons första lag?'
+                                    StaticText, 0x11736fd40, {{54.3, 385.7}, {274.7, 18.0}}, label: 'Ett föremål fortsätter som förut om ingen kraft verkar på det.'
+                                    Image, 0x11736fe80, {{362.7, 369.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x1173c8000, {{32.0, 347.3}, {338.0, 1.0}}
+                          Cell, 0x1173c8140, {{16.0, 418.7}, {370.0, 52.0}}
+                            Other, 0x1173c8280, {{16.0, 418.7}, {370.0, 52.0}}
+                              Other, 0x1173c83c0, {{16.0, 418.7}, {370.0, 52.0}}
+                            Other, 0x1173c8500, {{16.0, 418.7}, {370.0, 52.0}}
+                              Other, 0x1173c8640, {{16.0, 418.7}, {370.0, 52.0}}
+                                Other, 0x1173c8780, {{16.0, 418.7}, {370.0, 52.0}}
+                                  Button, 0x1173c88c0, {{16.0, 418.7}, {370.0, 52.0}}, label: 'Lägg till fråga'
+                                    Image, 0x1173c8a00, {{33.3, 434.0}, {21.7, 21.7}}, identifier: 'plus.circle.fill', label: 'Lägg Till'
+                                    StaticText, 0x1173c8b40, {{33.3, 434.0}, {142.3, 21.7}}, label: 'Lägg till fråga'
+                          Other, 0x1173c8c80, {{32.0, 417.7}, {338.0, 1.0}}
+                          Cell, 0x1173c8dc0, {{16.0, 470.7}, {370.0, 49.3}}
+                            Other, 0x1173c8f00, {{16.0, 470.7}, {370.0, 49.3}}
+                            Other, 0x1173c9040, {{16.0, 470.7}, {370.0, 49.3}}
+                              Other, 0x1173c9180, {{16.0, 470.7}, {370.0, 49.3}}
+                                Other, 0x1173c92c0, {{16.0, 470.7}, {370.0, 49.3}}
+                                  StaticText, 0x1173c9400, {{32.0, 478.7}, {300.3, 15.7}}, label: 'Tryck på en fråga för att ändra frågan eller svaret.'
+                                  StaticText, 0x1173c9540, {{32.0, 498.3}, {228.3, 15.7}}, label: 'Starta provet först så kan du dela det.'
+                          Other, 0x1173c9680, {{-16.0, 520.0}, {434.0, 1860.3}}
+                          Cell, 0x1173c97c0, {{16.0, 520.0}, {370.0, 40.3}}
+                            Other, 0x1173c9900, {{16.0, 520.0}, {370.0, 40.3}}
+                            Other, 0x1173c9a40, {{16.0, 520.0}, {370.0, 40.3}}
+                              Other, 0x1173c9b80, {{16.0, 520.0}, {370.0, 40.3}}
+                                Other, 0x1173c9cc0, {{16.0, 520.0}, {370.0, 40.3}}
+                                  StaticText, 0x1173c9e00, {{16.0, 520.0}, {370.0, 40.3}}, label: 'Sammanfattning'
+                          Cell, 0x1173c9f40, {{16.0, 560.3}, {370.0, 52.0}}
+                            Other, 0x1173ca080, {{16.0, 560.3}, {370.0, 52.0}}
+                              Other, 0x1173ca1c0, {{16.0, 560.3}, {370.0, 52.0}}
+                            Other, 0x1173ca300, {{16.0, 560.3}, {370.0, 52.0}}
+                              Other, 0x1173ca440, {{16.0, 560.3}, {370.0, 52.0}}
+                                Other, 0x1173ca580, {{16.0, 560.3}, {370.0, 52.0}}
+                                  StaticText, 0x1173ca6c0, {{16.0, 560.3}, {370.0, 52.0}}, label: 'Kraft och rörelse.'
+                          Other, 0x1173ca800, {{369.0, 116.0}, {30.0, 604.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                            Other, 0x1173ca940, {{396.0, 710.0}, {3.0, 7.0}}
+                          Other, 0x1173caa80, {{369.0, 116.0}, {30.0, 604.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                            Other, 0x1173cabc0, {{396.0, 710.0}, {3.0, 7.0}}
+                        Button, 0x1173cad00, {{20.0, 740.0}, {362.0, 50.3}}, label: 'Starta prov', Disabled
+                          Image, 0x1173cae40, {{147.0, 757.7}, {13.3, 15.0}}, identifier: 'play.fill', label: 'Spela Upp', Disabled
+                          StaticText, 0x1173caf80, {{20.0, 740.0}, {362.0, 50.3}}, label: 'Starta prov', Disabled
+                        StaticText, 0x1173cb0c0, {{23.7, 798.3}, {354.7, 33.7}}, label: 'Provet har 2 frågor och du har 1 kvar den här månaden. Ta bort frågor eller vänta till den 1 januari.'
+                Other, 0x1173cb200, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1173cb340, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x11736b840, pid: 36524, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x1173cb480, pid: 36524, label: 'EarMind'
+  }

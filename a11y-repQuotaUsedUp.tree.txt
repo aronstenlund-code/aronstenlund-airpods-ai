@@ -1,0 +1,140 @@
+Attributes: Application, 0x11bc63e80, pid: 48438, label: 'EarMind'
+Element subtree:
+ →Application, 0x11bc63e80, pid: 48438, label: 'EarMind'
+    Window (Main), 0x11bc62f80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11bc630c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11bc63200, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11bc63340, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11bc63480, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11bc635c0, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x11bc63700, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Nytt prov'
+                  Other, 0x11bc63840, {{20.0, 66.0}, {73.3, 36.0}}, label: 'Avbryt'
+                    Other, 0x11bc63980, {{20.0, 66.0}, {73.3, 36.0}}
+                      Button, 0x11bc63ac0, {{20.0, 66.0}, {73.3, 36.0}}, label: 'Avbryt'
+                  StaticText, 0x11bc64000, {{163.7, 73.7}, {74.3, 20.7}}, label: 'Nytt prov'
+                  Button, 0x11bc64140, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Fråga om EarMind'
+                Other, 0x11bc64280, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11bc643c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11bc64500, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11bc64640, {{0.0, 0.0}, {402.0, 874.0}}
+                        CollectionView, 0x11bc64780, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11bc648c0, {{-16.0, -1632.0}, {434.0, 1873.0}}
+                          Other, 0x11bc64a00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11bc64b40, {{0.0, 0.0}, {402.0, 874.0}}
+                          Cell, 0x11bc64c80, {{16.0, 151.0}, {370.0, 72.3}}
+                            Other, 0x11bc64dc0, {{16.0, 151.0}, {370.0, 72.3}}
+                              Other, 0x11bc64f00, {{16.0, 151.0}, {370.0, 72.3}}
+                            Other, 0x11bc65040, {{16.0, 151.0}, {370.0, 72.3}}
+                              Other, 0x11bc65180, {{16.0, 151.0}, {370.0, 72.3}}
+                                Other, 0x11bc652c0, {{16.0, 151.0}, {370.0, 72.3}}
+                                  StaticText, 0x11bc65400, {{16.0, 151.0}, {370.0, 72.3}}, label: 'Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 januari.'
+                          Other, 0x11bc65540, {{-16.0, 241.0}, {434.0, 87.0}}
+                          Cell, 0x11bc65680, {{16.0, 258.3}, {370.0, 52.0}}
+                            Other, 0x11bc657c0, {{16.0, 258.3}, {370.0, 52.0}}
+                              Other, 0x11bc65900, {{16.0, 258.3}, {370.0, 52.0}}
+                            Other, 0x11bc65a40, {{16.0, 258.3}, {370.0, 52.0}}
+                              Other, 0x11bc65b80, {{16.0, 258.3}, {370.0, 52.0}}
+                                Other, 0x11bc65cc0, {{16.0, 258.3}, {370.0, 52.0}}
+                                  TextField, 0x11bc65e00, {{32.0, 273.3}, {338.0, 22.0}}, label: 'Provets namn, valfritt', placeholderValue: 'Provets namn (valfritt)'
+                          Other, 0x11bc65f40, {{-16.0, 328.0}, {434.0, 110.0}}
+                          Cell, 0x11bc66080, {{16.0, 328.0}, {370.0, 40.3}}
+                            Other, 0x11bc661c0, {{16.0, 328.0}, {370.0, 40.3}}
+                            Other, 0x11bc66300, {{16.0, 328.0}, {370.0, 40.3}}
+                              Other, 0x11bc66440, {{16.0, 328.0}, {370.0, 40.3}}
+                                Other, 0x11bc66580, {{16.0, 328.0}, {370.0, 40.3}}
+                                  StaticText, 0x11bc666c0, {{16.0, 328.0}, {370.0, 40.3}}, label: 'Gör'
+                          Cell, 0x11bc66800, {{16.0, 368.3}, {370.0, 52.0}}
+                            Other, 0x11bc66940, {{16.0, 368.3}, {370.0, 52.0}}
+                              Other, 0x11bc66a80, {{16.0, 368.3}, {370.0, 52.0}}
+                                Other, 0x11bc66bc0, {{16.0, 368.3}, {370.0, 52.0}}
+                            Other, 0x11bc66d00, {{16.0, 368.3}, {370.0, 52.0}}
+                              Other, 0x11bc66e40, {{16.0, 368.3}, {370.0, 52.0}}
+                                Other, 0x11bc66f80, {{16.0, 368.3}, {370.0, 52.0}}
+                                  SegmentedControl, 0x11bc670c0, {{16.0, 379.0}, {370.0, 31.0}}
+                                    Button, 0x11bc67200, {{16.0, 379.0}, {185.0, 32.0}}, label: 'Frågor', Selected
+                                    Button, 0x11bc67340, {{201.0, 379.0}, {185.0, 32.0}}, label: 'Läs upp texten'
+                          Other, 0x11bc67480, {{-16.0, 437.7}, {434.0, 125.3}}
+                          Cell, 0x11bc675c0, {{16.0, 455.0}, {370.0, 90.3}}
+                            Other, 0x11bc67700, {{16.0, 455.0}, {370.0, 90.3}}
+                              Other, 0x11bc67840, {{16.0, 455.0}, {370.0, 90.3}}
+                            Other, 0x11bc67980, {{16.0, 455.0}, {370.0, 90.3}}
+                              Other, 0x11bc67ac0, {{16.0, 455.0}, {370.0, 90.3}}
+                                Other, 0x11bc67c00, {{16.0, 455.0}, {370.0, 90.3}}
+                                  Button, 0x11bc67d40, {{16.0, 455.0}, {370.0, 90.3}}, identifier: 'newDrill.ownDecks', label: 'Spela in själv – helt gratis'
+                                    Button, 0x11bc67e80, {{32.0, 470.0}, {338.0, 60.3}}, label: 'Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst.'
+                                      Image, 0x11bcec000, {{38.0, 491.0}, {12.0, 18.0}}, identifier: 'mic', label: 'Mikrofon'
+                                      StaticText, 0x11bcec140, {{68.0, 470.0}, {98.3, 20.3}}, label: 'Spela in själv'
+                                      StaticText, 0x11bcec280, {{182.3, 473.0}, {61.7, 14.3}}, label: 'Helt gratis'
+                                      StaticText, 0x11bcec3c0, {{68.0, 492.3}, {248.3, 38.0}}, label: 'Skriv frågor och svar och läs in dem med din röst.'
+                                      Image, 0x11bcec500, {{362.7, 494.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x11bcec640, {{-16.0, 563.0}, {434.0, 448.3}}
+                          Cell, 0x11bcec780, {{16.0, 563.0}, {370.0, 40.3}}
+                            Other, 0x11bcec8c0, {{16.0, 563.0}, {370.0, 40.3}}
+                            Other, 0x11bceca00, {{16.0, 563.0}, {370.0, 40.3}}
+                              Other, 0x11bcecb40, {{16.0, 563.0}, {370.0, 40.3}}
+                                Other, 0x11bcecc80, {{16.0, 563.0}, {370.0, 40.3}}
+                                  StaticText, 0x11bcecdc0, {{16.0, 563.0}, {370.0, 40.3}}, label: 'Material'
+                          Cell, 0x11bcecf00, {{16.0, 603.3}, {370.0, 60.0}}
+                            Other, 0x11bced040, {{16.0, 603.3}, {370.0, 60.0}}
+                              Other, 0x11bced180, {{16.0, 603.3}, {370.0, 60.0}}
+                            Other, 0x11bced2c0, {{16.0, 603.3}, {370.0, 60.0}}
+                              Other, 0x11bced400, {{16.0, 603.3}, {370.0, 60.0}}
+                                Other, 0x11bced540, {{16.0, 603.3}, {370.0, 60.0}}
+                                  Button, 0x11bced680, {{16.0, 603.3}, {370.0, 60.0}}, label: 'Fota sidor'
+                                    Image, 0x11bced7c0, {{32.0, 618.3}, {30.0, 30.0}}, identifier: 'camera.fill', label: 'Kamera'
+                                    StaticText, 0x11bced900, {{74.0, 623.2}, {76.0, 20.3}}, label: 'Fota sidor'
+                          Cell, 0x11bceda40, {{16.0, 663.3}, {370.0, 60.0}}
+                            Other, 0x11bcedb80, {{16.0, 663.3}, {370.0, 60.0}}
+                              Other, 0x11bcedcc0, {{16.0, 663.3}, {370.0, 60.0}}
+                            Other, 0x11bcede00, {{16.0, 663.3}, {370.0, 60.0}}
+                              Other, 0x11bcedf40, {{16.0, 663.3}, {370.0, 60.0}}
+                                Other, 0x11bcee080, {{16.0, 663.3}, {370.0, 60.0}}
+                                  Button, 0x11bcee1c0, {{16.0, 663.3}, {370.0, 60.0}}, label: 'Välj bilder'
+                                    Image, 0x11bcee300, {{32.0, 678.3}, {30.0, 30.0}}, identifier: 'photo.fill', label: 'Bild'
+                                    StaticText, 0x11bcee440, {{74.0, 683.2}, {74.3, 20.3}}, label: 'Välj bilder'
+                          Other, 0x11bcee580, {{74.0, 662.3}, {296.0, 1.0}}
+                          Cell, 0x11bcee6c0, {{16.0, 723.3}, {370.0, 60.0}}
+                            Other, 0x11bcee800, {{16.0, 723.3}, {370.0, 60.0}}
+                              Other, 0x11bcee940, {{16.0, 723.3}, {370.0, 60.0}}
+                            Other, 0x11bceea80, {{16.0, 723.3}, {370.0, 60.0}}
+                              Other, 0x11bceebc0, {{16.0, 723.3}, {370.0, 60.0}}
+                                Other, 0x11bceed00, {{16.0, 723.3}, {370.0, 60.0}}
+                                  Button, 0x11bceee40, {{16.0, 723.3}, {370.0, 60.0}}, label: 'Skriv text'
+                                    Image, 0x11bceef80, {{32.0, 738.3}, {30.0, 30.0}}, identifier: 'text.alignleft', label: 'Vänsterjustera'
+                                    StaticText, 0x11bcef0c0, {{74.0, 743.2}, {71.0, 20.3}}, label: 'Skriv text'
+                          Other, 0x11bcef200, {{74.0, 722.3}, {296.0, 1.0}}
+                          Cell, 0x11bcef340, {{16.0, 783.3}, {370.0, 60.0}}
+                            Other, 0x11bcef480, {{16.0, 783.3}, {370.0, 60.0}}
+                              Other, 0x11bcef5c0, {{16.0, 783.3}, {370.0, 60.0}}
+                            Other, 0x11bcef700, {{16.0, 783.3}, {370.0, 60.0}}
+                              Other, 0x11bcef840, {{16.0, 783.3}, {370.0, 60.0}}
+                                Other, 0x11bcef980, {{16.0, 783.3}, {370.0, 60.0}}
+                                  Button, 0x11bcefac0, {{16.0, 783.3}, {370.0, 60.0}}, label: 'Lägg till dokument'
+                                    Image, 0x11bcefc00, {{32.0, 798.3}, {30.0, 30.0}}, identifier: 'doc.fill', label: 'Dokument'
+                                    StaticText, 0x11bcefd40, {{74.0, 803.2}, {141.0, 20.3}}, label: 'Lägg till dokument'
+                          Other, 0x11bcefe80, {{74.0, 782.3}, {296.0, 1.0}}
+                          Cell, 0x11bcfc000, {{16.0, 843.3}, {370.0, 60.0}}
+                            Other, 0x11bcfc140, {{16.0, 843.3}, {370.0, 60.0}}
+                              Other, 0x11bcfc280, {{16.0, 843.3}, {370.0, 60.0}}
+                            Other, 0x11bcfc3c0, {{16.0, 843.3}, {370.0, 60.0}}
+                              Other, 0x11bcfc500, {{16.0, 843.3}, {370.0, 60.0}}
+                                Other, 0x11bcfc640, {{16.0, 843.3}, {370.0, 60.0}}
+                                  Button, 0x11bcfc780, {{16.0, 843.3}, {370.0, 60.0}}, label: 'Klistra in länk'
+                                    Image, 0x11bcfc8c0, {{32.0, 858.3}, {30.0, 30.0}}, identifier: 'link', label: 'Länk'
+                                    StaticText, 0x11bcfca00, {{74.0, 863.2}, {100.7, 20.3}}, label: 'Klistra in länk'
+                          Other, 0x11bcfcb40, {{74.0, 842.3}, {296.0, 1.0}}
+                          Other, 0x11bcfcc80, {{369.0, 116.0}, {30.0, 622.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x11bcfcdc0, {{396.0, 728.0}, {3.0, 7.0}}
+                          Other, 0x11bcfcf00, {{369.0, 116.0}, {30.0, 622.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x11bcfd040, {{396.0, 728.0}, {3.0, 7.0}}
+                        Button, 0x11bcfd180, {{20.0, 758.0}, {362.0, 50.3}}, label: 'Skapa frågor', Disabled
+                        StaticText, 0x11bcfd2c0, {{96.8, 816.3}, {208.3, 15.7}}, label: 'Inga frågor kvar den här månaden.'
+                Other, 0x11bcfd400, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11bcfd540, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x11bc63e80, pid: 48438, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x11bcfd680, pid: 48438, label: 'EarMind'
+  }

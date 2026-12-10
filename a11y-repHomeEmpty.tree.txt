@@ -1,0 +1,72 @@
+Attributes: Application, 0x116117840, pid: 24233, label: 'EarMind'
+Element subtree:
+ →Application, 0x116117840, pid: 24233, label: 'EarMind'
+    Window (Main), 0x116117980, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x116117ac0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x116117c00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x116117d40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x116117e80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11613c000, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x11613c140, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Prov'
+                  StaticText, 0x11613c280, {{200.3, 83.3}, {1.0, 1.3}}, label: 'Prov'
+                    Other, 0x11613c3c0, {{200.3, 83.3}, {1.0, 1.3}}
+                      Other, 0x11613c500, {{200.3, 83.3}, {1.0, 1.3}}
+                  Button, 0x11613c640, {{346.0, 66.0}, {36.0, 36.0}}, label: 'Inställningar'
+                Other, 0x11613c780, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11613c8c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11613ca00, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11613cb40, {{0.0, 0.0}, {402.0, 874.0}}
+                        ScrollView, 0x11613cc80, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11613cdc0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x11613cf00, {{0.0, 0.0}, {402.0, 170.8}}
+                          Other, 0x11613d040, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11613d180, {{0.0, 116.0}, {402.0, 919.3}}
+                            StaticText, 0x11613d2c0, {{20.0, 124.0}, {343.3, 40.7}}, identifier: 'say.question', label: 'Vad vill du höra i örat?'
+                            StaticText, 0x11613d400, {{20.0, 176.7}, {350.0, 58.0}}, label: 'Du kan spela in här vad du vill säga, eller så kan du bifoga en video, så tar vi ut ljudet och spelar det i dina AirPods.'
+                            Button, 0x11613d540, {{16.0, 244.7}, {370.0, 93.3}}, identifier: 'say.choice.write', label: 'Skriv eller klistra in, Skriv själv, eller låt oss skriva åt dig.'
+                              Image, 0x11613d680, {{32.0, 267.3}, {48.0, 48.0}}, identifier: 'square.and.pencil', label: 'Skapa'
+                              Other, 0x11613d7c0, {{16.0, 244.7}, {370.0, 93.3}}, label: 'Skriv eller klistra in, Skriv själv, eller låt oss skriva åt dig.'
+                                StaticText, 0x11613d900, {{94.0, 260.7}, {150.3, 20.3}}, label: 'Skriv eller klistra in'
+                                StaticText, 0x11613da40, {{94.0, 284.0}, {201.7, 38.0}}, label: 'Skriv själv, eller låt oss skriva åt dig.'
+                              Image, 0x11613db80, {{361.3, 284.7}, {7.7, 13.3}}, identifier: 'chevron.right', label: 'Framåt'
+                            Button, 0x11613dcc0, {{16.0, 348.0}, {370.0, 80.0}}, identifier: 'say.choice.record', label: 'Spela in, Din egen röst, gratis.'
+                              Image, 0x11613de00, {{32.0, 364.0}, {48.0, 48.0}}, identifier: 'mic', label: 'Mikrofon'
+                              Other, 0x11613df40, {{16.0, 348.0}, {370.0, 80.0}}, label: 'Spela in, Din egen röst, gratis.'
+                                StaticText, 0x11613e080, {{94.0, 367.3}, {63.0, 20.3}}, label: 'Spela in'
+                                StaticText, 0x11613e1c0, {{94.0, 390.7}, {142.7, 18.0}}, label: 'Din egen röst, gratis.'
+                              Image, 0x11613e300, {{361.3, 381.3}, {7.7, 13.3}}, identifier: 'chevron.right', label: 'Framåt'
+                            Button, 0x11613e440, {{16.0, 438.0}, {370.0, 93.3}}, identifier: 'say.choice.video', label: 'Bifoga en video, Vi tar ut ljudet och spelar det i dina AirPods.'
+                              Image, 0x11613e580, {{32.0, 460.7}, {48.0, 48.0}}, identifier: 'video', label: 'Video'
+                              Other, 0x11613e6c0, {{16.0, 438.0}, {370.0, 93.3}}, label: 'Bifoga en video, Vi tar ut ljudet och spelar det i dina AirPods.'
+                                StaticText, 0x11613e800, {{94.0, 454.0}, {122.0, 20.3}}, label: 'Bifoga en video'
+                                StaticText, 0x11613e940, {{94.0, 477.3}, {209.3, 38.0}}, label: 'Vi tar ut ljudet och spelar det i dina AirPods.'
+                              Image, 0x11613ea80, {{361.3, 478.0}, {7.7, 13.3}}, identifier: 'chevron.right', label: 'Framåt'
+                            StaticText, 0x11613ebc0, {{74.2, 586.0}, {253.7, 95.0}}, label: 'Kom förberedd till provet'
+                            StaticText, 0x11613ed00, {{39.8, 684.0}, {322.3, 38.0}}, label: 'Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods.'
+                            Button, 0x11613ee40, {{81.0, 742.0}, {240.0, 50.3}}, label: 'Nytt prov'
+                            Button, 0x11613ef80, {{32.0, 862.7}, {338.0, 60.3}}, identifier: 'home.ownDecks', label: 'Spela in själv – helt gratis'
+                              Button, 0x11613f0c0, {{32.0, 862.7}, {338.0, 60.3}}, label: 'Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst.'
+                                Image, 0x11613f200, {{38.0, 884.0}, {12.0, 18.0}}, identifier: 'mic', label: 'Mikrofon'
+                                StaticText, 0x11613f340, {{68.0, 862.7}, {98.3, 20.3}}, label: 'Spela in själv'
+                                StaticText, 0x11613f480, {{182.3, 865.7}, {61.7, 14.3}}, label: 'Helt gratis'
+                                StaticText, 0x11613f5c0, {{68.0, 885.0}, {248.3, 38.0}}, label: 'Skriv frågor och svar och läs in dem med din röst.'
+                                Image, 0x11613f700, {{362.7, 887.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                            Button, 0x11613f840, {{32.0, 945.3}, {338.0, 20.3}}, label: 'Prov från din skola'
+                              StaticText, 0x11613f980, {{32.0, 945.3}, {338.0, 20.3}}, label: 'Prov från din skola'
+                              Image, 0x11613fac0, {{362.7, 949.7}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                            Button, 0x11613fc00, {{32.0, 988.0}, {338.0, 20.3}}, label: 'Öppna länk'
+                              StaticText, 0x11613fd40, {{32.0, 988.0}, {338.0, 20.3}}, label: 'Öppna länk'
+                              Image, 0x11613fe80, {{362.7, 992.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x116174000, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x116174140, {{396.0, 119.0}, {3.0, 564.0}}
+                          Other, 0x116174280, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x1161743c0, {{396.0, 119.0}, {3.0, 564.0}}
+                Other, 0x116174500, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x116174640, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x116117840, pid: 24233, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x116174780, pid: 24233, label: 'EarMind'
+  }

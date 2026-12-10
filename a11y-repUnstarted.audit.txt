@@ -1,0 +1,47 @@
+repUnstarted: 11 issues (contrast 4, dynamicType 6, textClipped 1), audit 9 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Tryck på en fråga för att ändra frågan eller svaret.' identifier='' frame={{32, 530.66666666666674}, {300.33333333333331, 15.666666666666629}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Kraft och rörelse.' identifier='' frame={{16, 612.33333333333326}, {370, 52}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Räknas som 2 av dina 12 frågor kvar.' identifier='' frame={{90.5, 816.33333333333337}, {221, 15.666666666666629}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Starta prov' identifier='' frame={{20, 758}, {362, 50.333333333333371}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Sammanfattning' identifier='' frame={{16, 572}, {370, 40.333333333333371}}
+
+ISSUE 6 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Starta provet först så kan du dela det.' identifier='' frame={{32, 550.33333333333337}, {228.33333333333331, 15.666666666666742}}
+
+ISSUE 7 [textClipped] Text clipped
+  Text of this element may be clipped at larger Dynamic Type sizes.
+  element: (none)
+
+ISSUE 8 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Tryck på en fråga för att ändra frågan eller svaret.' identifier='' frame={{32, 530.66666666666674}, {300.33333333333331, 15.666666666666629}}
+
+ISSUE 9 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Starta provet först så kan du dela det.' identifier='' frame={{32, 550.33333333333337}, {228.33333333333331, 15.666666666666742}}
+
+ISSUE 10 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Ljudet görs när du startar provet.' identifier='' frame={{20, 249}, {200, 15.666666666666686}}
+
+ISSUE 11 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Lägg till fråga' identifier='' frame={{33.333332061767578, 486}, {142.33332824707031, 21.666656494140625}}

@@ -1,0 +1,39 @@
+Attributes: Application, 0x11dc7da40, pid: 55033, label: 'EarMind'
+Element subtree:
+ →Application, 0x11dc7da40, pid: 55033, label: 'EarMind'
+    Window (Main), 0x11dc7d540, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11dc7c8c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11dc7e440, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11dc7ca00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11dc7de00, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x11dc7d180, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11dc7c780, {{0.0, 62.0}, {402.0, 668.0}}
+                  StaticText, 0x11dc7e580, {{20.0, 82.0}, {362.0, 30.0}}, label: 'Fråga 4 av 5, Biologiprovet'
+                    StaticText, 0x11dc7e6c0, {{20.0, 82.0}, {87.7, 18.0}}, label: 'Fråga 4 av 5'
+                    StaticText, 0x11dc7e800, {{292.0, 82.0}, {90.0, 18.0}}, label: 'Biologiprovet'
+                    ProgressIndicator, 0x11dc7e940, {{20.0, 108.0}, {362.0, 4.0}}, value: 80 %
+                      ProgressIndicator, 0x11dc7ea80, {{20.0, 98.0}, {362.0, 24.0}}, value: 80 %
+                  StaticText, 0x11dc7ebc0, {{29.5, 370.0}, {343.0, 81.7}}, label: 'Varför behöver cellen mitokondrier?'
+                  ActivityIndicator, 0x11dc7ed00, {{141.0, 471.7}, {120.2, 20.3}}, label: 'Gör ljudet …', value: 1
+                    ActivityIndicator, 0x11dc7ee40, {{141.0, 472.0}, {20.0, 20.0}}, value: 1
+                      ActivityIndicator, 0x11dc7ef80, {{141.0, 472.0}, {20.0, 20.0}}, value: 1
+                    StaticText, 0x11dc7f0c0, {{168.8, 471.7}, {92.3, 20.3}}, label: 'Gör ljudet …'
+                Other, 0x11dc7f200, {{369.0, 62.0}, {30.0, 668.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                  Other, 0x11dc7f340, {{396.0, 65.0}, {3.0, 662.0}}
+                Other, 0x11dc7f480, {{369.0, 62.0}, {30.0, 668.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                  Other, 0x11dc7f5c0, {{396.0, 65.0}, {3.0, 662.0}}
+              StaticText, 0x11dc7f700, {{71.5, 750.0}, {259.0, 15.7}}, label: 'Långt svar: 1 tryck. Kort svar: 2 tryck. Paus: 3 tryck.'
+                StaticText, 0x11dc7f840, {{71.5, 751.2}, {10.3, 13.3}}, label: 'Långt svar, 1 tryck på AirPods'
+                StaticText, 0x11dc7f980, {{87.8, 750.0}, {63.3, 15.7}}, label: 'Långt svar, 1 tryck på AirPods'
+                StaticText, 0x11dc7fac0, {{167.2, 751.2}, {20.7, 13.3}}, label: 'Kort svar, 2 tryck på AirPods'
+                StaticText, 0x11dc7fc00, {{193.8, 750.0}, {54.3, 15.7}}, label: 'Kort svar, 2 tryck på AirPods'
+                StaticText, 0x11dc7fd40, {{264.2, 751.2}, {31.0, 13.3}}, label: 'Paus, 3 tryck på AirPods'
+                StaticText, 0x11dc7fe80, {{301.2, 750.0}, {29.3, 15.7}}, label: 'Paus, 3 tryck på AirPods'
+              Button, 0x11dd44000, {{20.0, 781.7}, {362.0, 50.3}}, label: 'Avsluta'
+Path to element:
+ →Application, 0x11dc7da40, pid: 55033, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x11dd44140, pid: 55033, label: 'EarMind'
+  }

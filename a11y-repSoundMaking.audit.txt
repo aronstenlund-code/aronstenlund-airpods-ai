@@ -1,0 +1,63 @@
+repSoundMaking: 15 issues (contrast 8, dynamicType 5, textClipped 2), audit 8 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Ljudet görs. Du kan starta när första frågan är klar.' identifier='' frame={{48.5, 816.33333333333337}, {305, 15.666666666666629}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Syror och baser.' identifier='' frame={{16, 479.66666666666669}, {370, 52.000000000000057}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Gör ljudet …' identifier='' frame={{20, 741.33333333333337}, {362, 67}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Delas när ljudet är klart (0 av 3).' identifier='' frame={{16, 409.66666666666669}, {370, 29.666666666666629}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Sammanfattning' identifier='' frame={{16, 439.33333333333331}, {370, 40.333333333333371}}
+
+ISSUE 6 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Ett ämne som lämnar ifrån sig vätejoner i vatten.' identifier='' frame={{54.333333333333336, 324.66666666666669}, {277, 18}}
+
+ISSUE 7 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Fråga 1' identifier='' frame={{32, 302.33333333333337}, {10.333333333333329, 20.333333333333314}}
+
+ISSUE 8 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Gör ljudet …' identifier='' frame={{20, 741.33333333333337}, {362, 67}}
+
+ISSUE 9 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Frågor' identifier='' frame={{16, 247}, {370, 40.333333333333314}}
+
+ISSUE 10 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Delas när ljudet är klart (0 av 3).' identifier='' frame={{16, 409.66666666666669}, {370, 29.666666666666629}}
+
+ISSUE 11 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Sammanfattning' identifier='' frame={{16, 439.33333333333331}, {370, 40.333333333333371}}
+
+ISSUE 12 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='1 fråga · åk 9' identifier='' frame={{20, 172}, {78, 15.666666666666657}}
+
+ISSUE 13 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Ljud: 0 av 3 klara · Görs i spelordning' identifier='' frame={{20, 193.66666666666666}, {224.66666666666666, 15.666666666666686}}
+
+ISSUE 14 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Fråga 1' identifier='' frame={{32, 302.33333333333337}, {10.333333333333329, 20.333333333333314}}
+
+ISSUE 15 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Ett ämne som lämnar ifrån sig vätejoner i vatten.' identifier='' frame={{54.333333333333336, 324.66666666666669}, {277, 18}}
