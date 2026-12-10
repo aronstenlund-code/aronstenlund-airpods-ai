@@ -368,11 +368,23 @@ final class SayEasyFlowTests: XCTestCase {
             if search.exists { log.append("search field after a pull") } else { ok = miss("Historik has no search field") }
         }
         shoot("historik")
-        // The keyboard can cover nothing at the top; Klar is in the bar.
-        if done.isHittable { done.tap() } else if let again = find(["Klar"]) { again.tap() }
+        // Run 48443847301: with the search active, iOS hides the title and Klar, the tap missed, and the sheet stayed
+        // over Lyssnar (its empty text was still there after Avsluta). Close the search first, then Klar.
+        let cancel = app.buttons.matching(NSPredicate(format: "label ==[c] 'Avbryt' OR label ==[c] 'Cancel'")).firstMatch
+        if cancel.exists, cancel.isHittable { cancel.tap(); log.append("TAP Avbryt (the search)"); pause(1) }
+        let historyText = NSPredicate(format: "label BEGINSWITH 'Ingen historik' OR label BEGINSWITH 'Sparas bara på den här iPhonen'")
+        let historyShown = { self.app.staticTexts.matching(historyText).firstMatch.exists || self.app.navigationBars["Historik"].exists }
+        log.append("before Klar: Klar hittable \(done.exists && done.isHittable), bars: \(bars())")
+        if done.exists, done.isHittable { done.tap() } else if let again = find(["Klar"]) { again.tap() }
         log.append("TAP Klar")
         pause(1.5)
-        if find(["Klar"]) != nil, app.navigationBars["Historik"].exists { return miss("Klar did not close Historik") }
+        if historyShown() {
+            log.append("Historik still shown after Klar; bars: \(bars()); TEXTS: \(texts().prefix(300))")
+            shoot("historik-kvar")
+            app.swipeDown(velocity: .fast) // so the next sections start from Lyssnar
+            pause(1.5)
+            return miss("Klar did not close Historik")
+        }
         return onListening("lyssnar-efter-historik") && ok
     }
 
