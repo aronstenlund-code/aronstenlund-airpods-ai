@@ -27,6 +27,7 @@ struct CheckTextSheet: View {
     @State private var isTaking = false
     @State private var cameraNote: String?
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(pages: [Data], reader: any NoteReading, onDone: @escaping (String) -> Void) {
         self.reader = reader
@@ -107,8 +108,10 @@ struct CheckTextSheet: View {
     private var checked: some View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: NoteText.readOnPhone)
-                if !scan.uncertain.isEmpty { Text(verbatim: NoteText.uncertainHint) }
+                // D313 (the audit of 2026-12-10, iPhone SE at the largest text): the two lines were cut ("Bilden sparas
+                // int…"). The text under them gives way; the lines are never cut.
+                Text(verbatim: NoteText.readOnPhone).fixedSize(horizontal: false, vertical: true)
+                if !scan.uncertain.isEmpty { Text(verbatim: NoteText.uncertainHint).fixedSize(horizontal: false, vertical: true) }
             }
             .font(.footnote)
             .foregroundStyle(LumenColor.secondaryText)
@@ -122,24 +125,31 @@ struct CheckTextSheet: View {
             if let cameraNote {
                 Text(verbatim: cameraNote).font(.footnote).padding(.horizontal, 20)
             }
-            HStack(spacing: 12) {
+            // D313: at the largest text the button was cut beside the page count ("Fot a…"). There the count stands
+            // under the button, and the button's words may take two rows.
+            let stacks = typeSize.isAccessibilitySize
+            let row = stacks ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 12))
+            row {
                 Button { takeAnother() } label: {
                     HStack(spacing: 6) {
                         if isReading { ProgressView().controlSize(.small).accessibilityHidden(true) }
                         Label(NoteText.another, systemImage: "camera")
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .buttonStyle(.bordered)
-                .buttonBorderShape(.capsule)
+                .buttonBorderShape(stacks ? .roundedRectangle(radius: 18) : .capsule)
                 .tint(.accentColor)
                 .disabled(isReading)
                 .accessibilityIdentifier("noteCheck.another")
-                Spacer(minLength: 8)
+                if !stacks { Spacer(minLength: 8) }
                 Text(verbatim: NoteText.pages(pages))
                     .font(.footnote)
                     .foregroundStyle(LumenColor.secondaryText)
                     .monospacedDigit()
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 20)
             .padding(.bottom, 12)
         }

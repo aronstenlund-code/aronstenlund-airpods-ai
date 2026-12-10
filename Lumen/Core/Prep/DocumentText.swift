@@ -49,5 +49,5 @@ extension DocumentText {
     }
 
     /// The text was read, and no key terms were found in it.
-    static var noTerms: String { String(localized: "Hittade inga nyckeltermer i texten.") }
+    static var noTerms: String { String(localized: "Hittade inga viktiga begrepp i texten.") }
 }

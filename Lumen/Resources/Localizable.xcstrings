@@ -3488,24 +3488,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Avslutat efter %lld min tystnad. Mikrofonen är avstängd.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Ended after %lld min of silence. The microphone is off."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avslutat efter %lld min tystnad. Mikrofonen är avstängd."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Avstängt i Inställningar": {
       "extractionState": "manual",
       "localizations": {
@@ -7988,6 +7970,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "EarMind slutade lyssna efter %lld minuters tystnad.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "EarMind stopped listening after %lld minutes of silence."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EarMind slutade lyssna efter %lld minuters tystnad."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "EarMind tells you from the other person by input level.": {
       "extractionState": "manual",
       "localizations": {
@@ -11662,7 +11662,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Hittade inga nyckeltermer i texten.": {
+    "Hittade inga viktiga begrepp i texten.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -11674,7 +11674,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hittade inga nyckeltermer i texten."
+            "value": "Hittade inga viktiga begrepp i texten."
           }
         }
       },

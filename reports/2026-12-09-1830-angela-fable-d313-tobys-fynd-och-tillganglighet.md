@@ -160,3 +160,50 @@ Inga.
   raden under förklarar). Ingen egen knapp, och inget beslut behövs. "Telefonens röst" på spelkortet står kvar.
 - **iOS build 48419394957 på min gren grön i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet)** (commit 079d80b8; verifierat i CI). Main-bygget 48410209779 för landningen 22:31 (5933fbc9) är också grönt.
 
+## Tillägg 2026-12-10 02:10 – samma granskning av mina nyare vyer
+
+Efter Deangelos rad 00:15 ("resten av tillgänglighetsgenomgången"): anteckningarna, Spela in själv, hjulen, bladet
+om tredjeparts-AI och väntelägena, 17 scener på iPhone 17 Pro och iPhone SE i största text (`a11y-pictures.yml`,
+körning 48438112973, commit c5106bd3; grenarna `fable/a11y-d313c-17pro` och `fable/a11y-d313c-se-ax5`).
+
+**Rättat (fyra verkliga fynd):**
+
+1. **"Inte nu" i erbjudandet om Spela in själv** ("Slut på krediter?") hade en träffyta på 49 × 19 punkter
+   (granskningen: "Hit area is too small"). Ramen på 44 punkter låg utanför knappen, så bara orden gick att träffa.
+   Knappen är nu hela raden, en finger hög.
+2. **Samma fel i påminnelsens fråga** ("Vill du ha en påminnelse?" › Inte nu), hittat i koden med samma mönster.
+3. **Bladet "Kolla texten" efter ett foto, största text:** de två raderna överst kapades ("Bilden sparas int…",
+   "Prickade rader v…"). De kapas aldrig nu; texten under ger vika.
+4. **Samma blad:** knappen "Fota en sida till" kapades till "Fot a…" bredvid sidantalet. I de största
+   textstorlekarna står sidantalet under knappen, och knappens ord får ta två rader.
+
+**Granskat utan ändring:**
+
+- **Bladet om tredjeparts-AI på iPhone 17 Pro:** sex varningar "kan kapas vid större text". På de större
+  storlekarna tar bladet hela höjden och rullar; granskningen på iPhone SE i största text har ingen sådan varning.
+- **Spela in själv medan ett kort spelas in:** de andra kortens "Spela in igen" och tider är grå. De är avstängda
+  just då (undantagna kontrastkravet, som den avstängda huvudknappen).
+- **Hjulen:** "text som inte nås" gäller hjulens grannrader, som systemet tonar ut.
+- Övriga kontrastfynd är rubriker och andratext på Start under den genomskinliga bottenraden, som i första
+  omgången.
+
+Bilder före: `d313-nyare-vyer-17pro-fore.jpg` och `d313-nyare-vyer-se-storsta-text-fore.jpg`. Bild efter:
+`d313-nyare-vyer-efter.jpg` (från vänster: Kolla texten på iPhone SE i största text och på iPhone 17 Pro,
+erbjudandet om Spela in själv på 17 Pro och på SE i största text, frågan om påminnelse).
+
+**Bygge och granskning efter (verifierat i CI, inget provat på telefon):**
+
+- iOS build 48443558066 på min gren (f53fd621) grön i sin helhet: enhetsbygge utan varningar, alla enhetstester,
+  App Store-arkivet.
+- Granskningen körd om på de fyra scenerna (48443556934, grenarna `fable/a11y-d313d-17pro` och `-se-ax5`):
+  "Inte nu" i erbjudandet är 340 × 42 pt på 17 Pro (hela radens bredd; varningen om träffytan är borta) och
+  erbjudandet har 0 fynd på SE i största text; "Inte nu" i frågan om påminnelse är 348 × 42 pt på 17 Pro och
+  335 × 44 pt på SE; Kolla texten har inga kapade texter kvar på någon av telefonerna (kvar: två rader om
+  textstorlek för knapparna Avbryt/Klar i verktygsraden, som är systemets).
+- Höjden 42 pt på 17 Pro är mätt på den nedskalade simulatorbilden; i koden är minsta höjden 44 pt.
+- Seendet i sig är oförändrat i erbjudandet och i frågan om påminnelse; bara ytan man kan trycka på är större.
+- VoiceOver är inte avlyssnat på telefon; det är fortfarande Arons prov eller Tobys.
+- **Känd begränsning (sedd i granskningens trädfil):** knapparna i erbjudandet om Spela in själv visas med bladets
+  id `ownDecks.offer`; deras egna id i koden (`ownDecks.offer.open`, `ownDecks.offer.notNow`) syns inte för
+  testerna. Inget test använder dem. Toby har fått en rad; ändras bara om han behöver det.
+

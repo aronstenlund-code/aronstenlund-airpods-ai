@@ -8,6 +8,6 @@ enum ListeningNoticeText {
 
     /// The hands-free session ended itself after the silence the user chose (D71).
     static func endedBySilence(minutes: Int) -> String {
-        String(localized: "Avslutat efter \(minutes) min tystnad. Mikrofonen är avstängd.")
+        String(localized: "EarMind slutade lyssna efter \(minutes) minuters tystnad.")
     }
 }
