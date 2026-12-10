@@ -1,0 +1,47 @@
+repShopLaunchOffer: 11 issues (contrast 1, dynamicType 5, textClipped 5), audit 8 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Inte nu' identifier='launchOffer.sheet' frame={{31.044776119402986, 771.90049751243771}, {339.91044776119406, 42.248756218905555}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Lanseringsrabatt' identifier='launchOffer.sheet' frame={{119.22305140961858, 554.09535655058039}, {163.55389718076287, 25.285240464344952}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Inte nu' identifier='launchOffer.sheet' frame={{31.044776119402986, 771.90049751243771}, {339.91044776119406, 42.248756218905555}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Slutar om 2 dagar 4 tim' identifier='launchOffer.sheet' frame={{121.94361525704811, 625.79021558872307}, {158.11276948590381, 17.283582089552169}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Se paketen' identifier='launchOffer.sheet' frame={{31.044776119402986, 710.12769485903812}, {339.91044776119406, 48.33001658374792}}
+
+ISSUE 6 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='65 % rabatt på allt den här veckan.' identifier='launchOffer.sheet' frame={{73.773631840796028, 592.82338308457702}, {254.45273631840797, 19.524046434494267}}
+
+ISSUE 7 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Lanseringsrabatt' identifier='launchOffer.sheet' frame={{119.22305140961858, 554.09535655058039}, {163.55389718076287, 25.285240464344952}}
+
+ISSUE 8 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 9 label='Inte nu' identifier='launchOffer.sheet' frame={{31.044776119402986, 771.90049751243771}, {339.91044776119406, 42.248756218905555}}
+
+ISSUE 9 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Slutar om 2 dagar 4 tim' identifier='launchOffer.sheet' frame={{121.94361525704811, 625.79021558872307}, {158.11276948590381, 17.283582089552169}}
+
+ISSUE 10 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 9 label='Se paketen' identifier='launchOffer.sheet' frame={{31.044776119402986, 710.12769485903812}, {339.91044776119406, 48.33001658374792}}
+
+ISSUE 11 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='65 % rabatt på allt den här veckan.' identifier='launchOffer.sheet' frame={{73.773631840796028, 592.82338308457702}, {254.45273631840797, 19.524046434494267}}

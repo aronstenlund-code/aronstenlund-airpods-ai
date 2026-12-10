@@ -1,0 +1,31 @@
+repControls: 7 issues (contrast 4, dynamicType 3), audit 5 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Starta prov' identifier='' frame={{20, 733.66666666666663}, {362, 50.333333333333371}}
+
+ISSUE 2 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Hoppa över' identifier='' frame={{20, 788}, {362, 44}}
+
+ISSUE 3 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='på skaftet, som när du pausar musik.' identifier='' frame={{61, 321.66666666666663}, {280, 20.333333333333371}}
+
+ISSUE 4 [contrast] Contrast nearly passed
+  Contrast is not high enough for SwiftUI.AccessibilityNode unless font size is larger.
+  element: 48 label='Medan frågan spelas:' identifier='' frame={{36, 366}, {147.33333333333334, 18}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999993, 66}, {73.333333333333314, 36}}
+
+ISSUE 6 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Hoppa över' identifier='' frame={{20, 788}, {362, 44}}
+
+ISSUE 7 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Starta prov' identifier='' frame={{20, 733.66666666666663}, {362, 50.333333333333371}}
