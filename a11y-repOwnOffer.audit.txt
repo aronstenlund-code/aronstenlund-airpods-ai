@@ -1,0 +1,43 @@
+repOwnOffer: 10 issues (contrast 2, dynamicType 4, textClipped 4), audit 7 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Spela in dina egna frågor och svar – helt gratis.' identifier='ownDecks.offer' frame={{68.332504145936994, 596.18407960198999}, {265.33499170812604, 40.64842454394693}}
+
+ISSUE 2 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Inte nu' identifier='ownDecks.offer' frame={{31.044776119402986, 771.90049751243771}, {339.91044776119406, 42.248756218905555}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Slut på krediter?' identifier='ownDecks.offer' frame={{122.58374792703152, 557.45605306799325}, {156.83250414593692, 25.285240464344952}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Spela in själv' identifier='ownDecks.offer' frame={{31.044776119402986, 710.12769485903812}, {339.91044776119406, 48.33001658374792}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Inte nu' identifier='ownDecks.offer' frame={{31.044776119402986, 771.90049751243771}, {339.91044776119406, 42.248756218905555}}
+
+ISSUE 6 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Spela in dina egna frågor och svar – helt gratis.' identifier='ownDecks.offer' frame={{68.332504145936994, 596.18407960198999}, {265.33499170812604, 40.64842454394693}}
+
+ISSUE 7 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Spela in dina egna frågor och svar – helt gratis.' identifier='ownDecks.offer' frame={{68.332504145936994, 596.18407960198999}, {265.33499170812604, 40.64842454394693}}
+
+ISSUE 8 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 9 label='Inte nu' identifier='ownDecks.offer' frame={{31.044776119402986, 771.90049751243771}, {339.91044776119406, 42.248756218905555}}
+
+ISSUE 9 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Slut på krediter?' identifier='ownDecks.offer' frame={{122.58374792703152, 557.45605306799325}, {156.83250414593692, 25.285240464344952}}
+
+ISSUE 10 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 9 label='Spela in själv' identifier='ownDecks.offer' frame={{31.044776119402986, 710.12769485903812}, {339.91044776119406, 48.33001658374792}}

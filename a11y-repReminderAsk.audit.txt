@@ -1,0 +1,39 @@
+repReminderAsk: 9 issues (contrast 2, dynamicType 3, textClipped 4), audit 5 s
+
+
+
+ISSUE 1 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 9 label='Inte nu' identifier='' frame={{27.203980099502488, 764.53897180762851}, {347.59203980099511, 42.248756218905669}}
+
+ISSUE 2 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='Du kan ändra tiden eller stänga av det i Inställningar.' identifier='' frame={{49.288557213930353, 810.62852404643445}, {303.42288557213931, 15.043117744610299}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Påminn mig' identifier='' frame={{27.203980099502488, 712.3681592039801}, {347.59203980099511, 48.33001658374792}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Inte nu' identifier='' frame={{27.203980099502488, 764.53897180762851}, {347.59203980099511, 42.248756218905669}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Du kan ändra tiden eller stänga av det i Inställningar.' identifier='' frame={{49.288557213930353, 810.62852404643445}, {303.42288557213931, 15.043117744610299}}
+
+ISSUE 6 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 9 label='Inte nu' identifier='' frame={{27.203980099502488, 764.53897180762851}, {347.59203980099511, 42.248756218905669}}
+
+ISSUE 7 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Du kan ändra tiden eller stänga av det i Inställningar.' identifier='' frame={{49.288557213930353, 810.62852404643445}, {303.42288557213931, 15.043117744610299}}
+
+ISSUE 8 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 9 label='Påminn mig' identifier='' frame={{27.203980099502488, 712.3681592039801}, {347.59203980099511, 48.33001658374792}}
+
+ISSUE 9 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='EarMind kan påminna dig klockan 18 de dagar du inte har övat. Högst en gång om dagen.' identifier='' frame={{31.844941956882266, 585.62189054726366}, {338.3101160862355, 40.64842454394693}}
