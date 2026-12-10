@@ -197,7 +197,7 @@ final class SayEasyFlowTests: XCTestCase {
         springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
         app = XCUIApplication()
-        expectedSections = 5
+        expectedSections = 6
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launch()
@@ -207,30 +207,227 @@ final class SayEasyFlowTests: XCTestCase {
         guard section("En fråga utan ja: bladet före något skickas, Inte nu, raden, inget svar", { askHelp(dismissBySwipe: false) }) else { return }
         section("Samma fråga igen: bladet igen, svep nedåt är Inte nu, inget svar", { askHelp(dismissBySwipe: true) })
         section("En skriven fråga lämnar fältet när man trycker Skicka", { typedQuestion() })
+        section("En skriven fråga med appens knapp help.send", { typedQuestion(appButton: true) })
+    }
+
+    /// T72 (Toby (moln), queue row 216, D313): the D269 flow from Angela Schrute 2026-11-27 01:20 through the views.
+    /// (1) Avsluta on Lyssnar lands on Fler lägen (the page with Starta EarMind), not on Start; again from Start ›
+    /// Fler lägen › Starta EarMind. (2) Lyssnar › Mer (⋯) › Historik opens Historik as a sheet with Klar and a search
+    /// field; Klar goes back to Lyssnar. Silent WAV files instead of the microphone (`LUMEN_AUDIO_FILES`, A1), the test
+    /// header on (D180: 0 ElevenLabs; nothing is said, so no question and no model call). Simulator only.
+    func testListeningBackToMoreModes() throws {
+        continueAfterFailure = true
+        let env = ProcessInfo.processInfo.environment
+        guard let folder = env["LUMEN_T72_OUT"], let silence = env["LUMEN_T72_AUDIO"] else {
+            throw XCTSkip("T72 runs from scripts/apptest/t72.sh")
+        }
+        out = URL(fileURLWithPath: folder)
+        logName = "t72-log.txt"
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
+        app = XCUIApplication()
+        expectedSections = 5
+        app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        app.launchEnvironment["LUMEN_AUDIO_FILES"] = silence
+        app.launchEnvironment["LUMEN_AUDIO_LOOP"] = "1"
+        app.launch()
+
+        guard section("Första starten: Jag förstår, starta EarMind → Lyssnar", { firstStartListening() }) else { return }
+        // Runs 48405353161 and 48434850697: a session started from Start › Fler lägen did not show Lyssnar, so
+        // Historik is tried in the first session, where Lyssnar is known to show.
+        section("Lyssnar › Mer › Historik: ett blad med Klar och sök, Klar tillbaka till Lyssnar", { historySheet() })
+        guard section("Avsluta på Lyssnar → Fler lägen", { endLands(on: "fler-lagen-efter-forsta") }) else { return }
+        guard section("Start › Fler lägen › Starta EarMind → Lyssnar", { startFromMoreModes() }) else { return }
+        section("Avsluta igen → Fler lägen", { endLands(on: "fler-lagen-igen") })
+    }
+
+    /// Welcome → Fortsätt → "Innan du börjar" → "Jag förstår, starta EarMind" (A166, D266); iOS may ask about the
+    /// microphone (the WAV files are used, but the app still asks).
+    private func firstStartListening() -> Bool {
+        guard wait(["Välkommen till EarMind"], 60) != nil else { return miss("Välkommen not shown") }
+        tap(["Fortsätt"])
+        guard let consent = wait(["Jag förstår, starta EarMind"], 15) else {
+            log.append("TEXTS: \(texts())")
+            return miss("no 'Jag förstår, starta EarMind' after Fortsätt")
+        }
+        consent.tap()
+        log.append("TAP Jag förstår, starta EarMind")
+        pause(2)
+        systemAlerts()
+        return onListening("lyssnar-forsta")
+    }
+
+    /// Lyssnar: the ⋯ menu ("Mer") and Avsluta are there.
+    private func onListening(_ shot: String) -> Bool {
+        guard wait(["Mer"], 20) != nil else {
+            log.append("TEXTS: \(texts())")
+            shoot(shot)
+            return miss("no Lyssnar (no 'Mer') within 20 s")
+        }
+        guard find(["Avsluta"]) != nil else { shoot(shot); return miss("Lyssnar has no Avsluta") }
+        log.append("on Lyssnar: \(texts().prefix(300))")
+        shoot(shot)
+        return true
+    }
+
+    /// Avsluta → the page with Starta EarMind (title Fler lägen), not Start (`say.question`).
+    private func endLands(on shot: String) -> Bool {
+        guard let end = find(["Avsluta"]) else { return miss("no Avsluta") }
+        end.tap()
+        log.append("TAP Avsluta")
+        guard let start = wait(["Starta EarMind"], 15) else {
+            log.append("TEXTS: \(texts())")
+            shoot(shot)
+            return miss("no 'Starta EarMind' within 15 s after Avsluta (Start has say.question: \(element("say.question").exists))")
+        }
+        let title = app.navigationBars["Fler lägen"].exists || find(["Fler lägen"]) != nil
+        log.append("after Avsluta: Starta EarMind \(start.exists), title Fler lägen \(title), say.question \(element("say.question").exists)")
+        shoot(shot)
+        return title || miss("Starta EarMind is there but not under the title Fler lägen")
+    }
+
+    /// A166: after the first listening the app asks once about sharing the history (`ShareHistoryPromptView`, run
+    /// 48376063766: it came over Fler lägen after Avsluta). "Dela inte" is the plain choice.
+    private func answerSharingQuestion() {
+        guard let no = wait(["Dela inte", "Don't share"], 5) else { log.append("no sharing question"); return }
+        shoot("dela-fragan")
+        no.tap()
+        log.append("TAP Dela inte (A166 sharing question)")
+        pause(1.5)
+    }
+
+    /// The navigation bars on screen, for the log (run 48405353161: the first bar button was Start's "Inställningar").
+    private func bars() -> String {
+        app.navigationBars.allElementsBoundByIndex.map { $0.identifier }.joined(separator: ", ")
+    }
+
+    /// Back to Start, the row "Fler lägen", then Starta EarMind. Lyssnar should come up (D269 (1)); run 48405353161
+    /// saw the session start ("Tillbaka till EarMind") with Fler lägen still on screen. Then this section is red and
+    /// "Tillbaka till EarMind" opens Lyssnar, so the Historik sections still run.
+    private func startFromMoreModes() -> Bool {
+        answerSharingQuestion()
+        log.append("bars after the sharing question: \(bars())")
+        if app.navigationBars["Fler lägen"].exists {
+            let back = app.navigationBars["Fler lägen"].buttons.element(boundBy: 0)
+            if back.exists { log.append("TAP back on Fler lägen (\(back.label))"); back.tap(); pause(1.5) }
+        }
+        guard element("say.question").waitForExistence(timeout: 10) else {
+            log.append("TEXTS: \(texts())")
+            return miss("back from Fler lägen did not reach Start (say.question); bars: \(bars())")
+        }
+        log.append("on Start; bars: \(bars())")
+        var row = app.buttons["Fler lägen"].exists ? app.buttons["Fler lägen"] : find(["Fler lägen"])
+        for _ in 0..<6 where row == nil || row?.isHittable != true {
+            app.swipeUp(velocity: .slow); pause(0.5)
+            row = app.buttons["Fler lägen"].exists ? app.buttons["Fler lägen"] : find(["Fler lägen"])
+        }
+        guard let row else { log.append("TEXTS: \(texts())"); return miss("no button Fler lägen on Start after the first listening") }
+        row.tap()
+        log.append("TAP Fler lägen")
+        guard let start = wait(["Starta EarMind"], 10) else { return miss("no Starta EarMind on Fler lägen; bars: \(bars())") }
+        log.append("on Fler lägen; bars: \(bars())")
+        start.tap()
+        log.append("TAP Starta EarMind")
+        pause(1)
+        systemAlerts()
+        if onListening("lyssnar-fran-fler-lagen") { return true }
+        // The finding: the session runs, Lyssnar is not on screen.
+        let back = find(["Tillbaka till EarMind"])
+        log.append("after Starta EarMind: Tillbaka till EarMind \(back != nil), bars: \(bars())")
+        if let back {
+            back.tap()
+            log.append("TAP Tillbaka till EarMind (to go on to Historik)")
+            pause(1.5)
+            log.append("Lyssnar after Tillbaka till EarMind: \(find(["Mer"]) != nil); bars: \(bars())")
+        }
+        return miss("Starta EarMind on Fler lägen (from Start) started the session but did not show Lyssnar")
+    }
+
+    /// Mer › Historik: a sheet with Klar and a search field that takes text; Klar → Lyssnar again.
+    private func historySheet() -> Bool {
+        guard let more = find(["Mer"]) else { return miss("no Mer") }
+        more.tap()
+        log.append("TAP Mer")
+        guard let history = wait(["Historik"], 5) else { log.append("TEXTS: \(texts())"); return miss("no Historik in Mer") }
+        history.tap()
+        log.append("TAP Historik")
+        guard let done = wait(["Klar"], 8) else { log.append("TEXTS: \(texts())"); shoot("historik"); return miss("Historik has no Klar") }
+        let titled = app.navigationBars["Historik"].exists
+        let search = app.searchFields.firstMatch
+        var ok = titled || miss("no title Historik on the sheet")
+        if search.waitForExistence(timeout: 3) {
+            search.tap()
+            search.typeText("fotosyntes")
+            pause(1)
+            log.append("search field: '\(search.value as? String ?? "-")'")
+        } else {
+            app.swipeDown(velocity: .slow) // the search field can sit under the title until the list is pulled
+            pause(0.5)
+            if search.exists { log.append("search field after a pull") } else { ok = miss("Historik has no search field") }
+        }
+        shoot("historik")
+        // Run 48443847301: with the search active, iOS hides the title and Klar, the tap missed, and the sheet stayed
+        // over Lyssnar (its empty text was still there after Avsluta). Close the search first, then Klar.
+        // Run 48453011635: while the search is active the sheet shows no bar and Klar is not hittable. Log what is
+        // there, try the buttons that end a search, and if Klar is still hidden, close and reopen without searching.
+        log.append("buttons while searching: \(app.buttons.allElementsBoundByIndex.prefix(25).map { $0.label.isEmpty ? $0.identifier : $0.label }.joined(separator: " | "))")
+        let cancel = app.buttons.matching(NSPredicate(format: "label ==[c] 'Avbryt' OR label ==[c] 'Cancel' OR label ==[c] 'Stäng' OR label ==[c] 'Close'")).firstMatch
+        if cancel.exists, cancel.isHittable { log.append("TAP \(cancel.label) (the search)"); cancel.tap(); pause(1) }
+        if !(done.exists && done.isHittable) {
+            log.append("NOTE: Klar hidden while searching; bars: '\(bars())'")
+            app.swipeDown(velocity: .fast)
+            pause(1.5)
+            if let more = find(["Mer"]) { more.tap(); pause(1) }
+            if let again = wait(["Historik"], 5) { again.tap(); log.append("TAP Historik again (no search)"); pause(1.5) }
+        }
+        let historyText = NSPredicate(format: "label BEGINSWITH 'Ingen historik' OR label BEGINSWITH 'Sparas bara på den här iPhonen'")
+        let historyShown = { self.app.staticTexts.matching(historyText).firstMatch.exists || self.app.navigationBars["Historik"].exists }
+        log.append("before Klar: Klar hittable \(app.buttons["Klar"].firstMatch.isHittable), bars: \(bars())")
+        let doneNow = app.buttons["Klar"].firstMatch
+        if doneNow.exists, doneNow.isHittable { doneNow.tap() } else if let again = find(["Klar"]) { again.tap() }
+        log.append("TAP Klar")
+        pause(1.5)
+        if historyShown() {
+            log.append("Historik still shown after Klar; bars: \(bars()); TEXTS: \(texts().prefix(300))")
+            shoot("historik-kvar")
+            app.swipeDown(velocity: .fast) // so the next sections start from Lyssnar
+            pause(1.5)
+            return miss("Klar did not close Historik")
+        }
+        return onListening("lyssnar-efter-historik") && ok
     }
 
     /// Runs 47562229533 and 47564185642: a typed question stayed in the field after Skicka and after return; no bubble,
     /// no sheet, no call. It must leave the field and come up in the chat (then the sheet asks; Inte nu here, D282).
-    private func typedQuestion() -> Bool {
+    /// Angela Fable 2026-12-09 22:40 (D316): `find(["Skicka"])` hit the keyboard's send key, which in the field of
+    /// several lines only made a new line; now that key sends too. `appButton`: the app's own button `help.send`,
+    /// which no run had pressed before.
+    private func typedQuestion(appButton: Bool = false) -> Bool {
         if let done = find(["Klar"]) { done.tap(); log.append("TAP Klar (the chat closes)"); pause(1.5) }
         guard reopenHelpChat() else { return miss("the chat did not open again") }
-        let field = app.textFields["Fråga om EarMind"].exists ? app.textFields["Fråga om EarMind"] : app.textViews["Fråga om EarMind"]
+        let byId = app.descendants(matching: .any)["help.field"]
+        let field = byId.exists ? byId : app.textFields["Fråga om EarMind"].exists ? app.textFields["Fråga om EarMind"] : app.textViews["Fråga om EarMind"]
         guard field.waitForExistence(timeout: 8) else { return miss("no field 'Fråga om EarMind'") }
         field.tap()
         pause(0.5)
         field.typeText("Hur gör jag ett prov?")
         pause(0.5)
         let typed = NSPredicate(format: "value CONTAINS[c] 'Hur gör jag ett prov'")
-        guard let send = find(["Skicka"]) else { return miss("no Skicka") }
-        log.append("before Skicka: Skicka enabled \(send.isEnabled), hittable \(send.isHittable)")
+        let appSend = app.buttons["help.send"]
+        guard let send = appButton ? (appSend.exists ? appSend : nil) : find(["Skicka"]) else {
+            return miss(appButton ? "no button help.send" : "no Skicka")
+        }
+        log.append("before \(appButton ? "help.send" : "Skicka"): enabled \(send.isEnabled), hittable \(send.isHittable)")
         send.tap()
-        log.append("TAP Skicka")
+        log.append(appButton ? "TAP help.send (the app's button)" : "TAP Skicka (the first match: the keyboard's key)")
         pause(3)
         let asked = label(containing: "Hur gör jag ett prov") != nil
         let stillTyped = app.textViews.matching(typed).firstMatch.exists || app.textFields.matching(typed).firstMatch.exists
         let sheet = consentSheet()
         log.append("3 s after Skicka: the question in the chat \(asked), still in the field \(stillTyped), sheet \(sheet)")
-        shoot("t71-skriven-fraga")
+        shoot(appButton ? "t71-skriven-fraga-help-send" : "t71-skriven-fraga")
         if sheet, let notNow = sheetButton("ai.notNow", "Inte nu") { notNow.tap(); log.append("TAP Inte nu"); pause(1.5) }
         if !asked && !sheet { return miss("a typed question stayed in the field after Skicka: no question in the chat, no sheet, nothing sent") }
         return true
@@ -1422,7 +1619,7 @@ final class SayEasyFlowTests: XCTestCase {
     private func shoot(_ name: String) {
         shots += 1
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        attachment.name = String(format: "%@-%02d-%@", logName.hasPrefix("t66") ? "t66" : "t65", shots, name)
+        attachment.name = String(format: "%@-%02d-%@", logName.hasPrefix("t72") ? "t72" : logName.hasPrefix("t66") ? "t66" : "t65", shots, name)
         attachment.lifetime = .keepAlways
         add(attachment)
         log.append(String(format: "shot %@ at %.0f s", attachment.name ?? name, Date().timeIntervalSince(started)))
@@ -1454,7 +1651,9 @@ final class SayEasyFlowTests: XCTestCase {
     }
 
     private func writeLog() {
-        let title = logName.hasPrefix("t67") ? "T67 Ta bort och spela in igen (simulator, not a device)"
+        let title = logName.hasPrefix("t72") ? "T72 Lyssnar tillbaka till Fler lägen, Historik som blad (simulator, not a device)"
+            : logName.hasPrefix("t71") ? "T71 Hjälpchatten bakom bladet (simulator, not a device)"
+            : logName.hasPrefix("t67") ? "T67 Ta bort och spela in igen (simulator, not a device)"
             : logName.hasPrefix("t66") ? "T66 När som helst och hur länge som helst (simulator, not a device)"
             : "T65 Säg i AirPods enkelt through the views (simulator, not a device)"
         let text = ([title, "", "Sections:"] + sections + ["", "Log:"] + log).joined(separator: "\n")

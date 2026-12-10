@@ -9,12 +9,7 @@ on:
       paths:
         description: "Paths: skip, exam or 'skip exam' (D120: each path costs Scribe and /tts)"
         default: "skip"
-  push:
-    branches: ["toby/**"]
-    paths:
-      - "AppTests/E2E/Screens/FirstUserTests.swift"
-      - "scripts/apptest/firstuser.sh"
-      - ".github/workflows/apptest-firstuser.yml"
+  # No push trigger (D180, 2026-12-09): this test reaches the live backend; it runs only when started by hand.
 
 concurrency:
   group: apptest-firstuser-${{ github.ref }}

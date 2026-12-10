@@ -56,6 +56,9 @@ final class FirstUserTests: XCTestCase {
         started = Date()
         // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
         if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
+        // D180 (2026-12-09, D313 queue pass): the test header gives the fake transcript and fake voice; without it this
+        // test used live Scribe and ElevenLabs.
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launch()
         milestone("app opened")
 

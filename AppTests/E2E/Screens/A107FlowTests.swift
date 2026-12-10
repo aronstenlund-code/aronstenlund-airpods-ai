@@ -439,13 +439,22 @@ final class A107FlowTests: XCTestCase {
             if let again = find(labels) { element = again }
         }
         if swipes > 0 { note("\(step): '\(labels[0])' was below the screen (\(swipes) swipes)") }
+        // Nightly 48066038307: "Hoppa över" went away between finding it and tapping it, and the query that failed
+        // stopped the whole test. Look once more right before the tap.
+        guard element.exists else { log.append("GONE: \(step): '\(labels[0])' went away before the tap"); return false }
         guard element.isHittable else { log.append("MISS: \(step): '\(labels[0])' not hittable"); return false }
         tapElement(element, step, counted: counted)
         return true
     }
 
     private func tapElement(_ element: XCUIElement, _ step: String, counted: Bool = true) {
-        element.tap()
+        // Nightly 48066038307: a button that went away between finding and tapping failed the whole test. A snapshot
+        // throws instead; tap where it was, or say it was gone.
+        guard let shot = try? element.snapshot(), !shot.frame.isEmpty else {
+            log.append("GONE: \(step) went away before the tap")
+            return
+        }
+        app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: shot.frame.midX, dy: shot.frame.midY)).tap()
         if counted { taps += 1 } else { testTaps += 1 }
         log.append(String(format: "%@ at %6.1f s: %@", counted ? "TAP \(taps)" : "TEST TAP", Date().timeIntervalSince(started), step))
     }
