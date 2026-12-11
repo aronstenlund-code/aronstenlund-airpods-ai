@@ -182,10 +182,19 @@ final class SayFlowTests: XCTestCase {
     private func openWrite() {
         guard !field.exists else { return }
         let write = app.descendants(matching: .any).matching(identifier: "say.choice.write").firstMatch
-        if write.waitForExistence(timeout: 5), write.isHittable {
+        _ = app.descendants(matching: .any).matching(identifier: "say.question").firstMatch.waitForExistence(timeout: 15)
+        // Nightly 2026-12-11: the tap on Skriv came in a slow Simulator and the choices stayed, with no field in 10 s.
+        // Tap again (up to three times) until the field is there.
+        for attempt in 1...3 {
+            guard write.waitForExistence(timeout: 10), write.isHittable else {
+                log.append("NOTE Skriv (say.choice.write) not hittable, try \(attempt)")
+                pause(2)
+                continue
+            }
             write.tap()
-            log.append("TAP Skriv (say.choice.write, A173)")
-            pause(1)
+            log.append("TAP Skriv (say.choice.write, A173), try \(attempt)")
+            if field.waitForExistence(timeout: 10) { return }
+            log.append("NOTE no field 10 s after Skriv, try \(attempt)")
         }
     }
 
