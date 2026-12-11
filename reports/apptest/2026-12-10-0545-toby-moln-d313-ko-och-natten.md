@@ -61,6 +61,18 @@ Den schemalagda körningen startade först 17:43 svensk tid (48596396732, main 7
 - `screens.sh` hade ingen omstart alls. Nu startar det om en gång, och alla 13 skript fångar också det nya felet (fc0949b4).
 - pro-light omkörd på main: grön, 48 bilder, 0 onåbara (48633906236).
 
+## Tillägg 2026-12-11 22:50: nattsviten 12-11 på main (simulatorn, inte enhet, 0 ElevenLabs)
+Körningen 48841972912 (main c450cfe6) startade 18:57 svensk tid. Alla jobb fick en maskin.
+- **Gröna:** T27, T29 och T30. **T3 7/7** (48847858091).
+- **T24 och T28 röda** av samma skäl som förut: "Stämmer det här?" kommer inte på 180 s. De väntar på att Aron byter `ANTHROPIC_API_KEY`.
+- **T36 röd för första gången.** Appen var oförändrad sedan den gröna körningen 12-10; simulatorn var långsam.
+  - Trycket på "Skriv" öppnade inte fältet, och valen låg kvar.
+  - Rättning 1 (e22204ea): testet trycker igen, upp till tre gånger, tills fältet finns.
+  - Kontrollkörningen 48869184299 visade nästa svaga ställe. Efter ett tryck på en text i Senaste stoppades inte uppspelningen ("14 minuter kvar"), så det långa trycket träffade det spelande kortet, och "Lägg i fältet" kom aldrig.
+  - Rättning 2 (1e5b52b6): `stopOnCard` försöker upp till tre gånger, faller tillbaka på en vanlig sökning och väntar tills "Spelar i AirPods" är borta.
+  - **T36 grön 13/13 på toby/t60 med båda rättningarna (48875872872).** De ligger på main sedan 22:50.
+- Inget av detta är ett appfel; det är testets tålamod med en långsam simulator.
+
 ## Kända problem och risker
 - **Nyckeln, gäller Aron:**
   - T24 och T28 väntar på "Stämmer det här?" i 180 s och får inget svar, eftersom `ANTHROPIC_API_KEY` i Supabase inte fungerar (Kevin, rad 292).
