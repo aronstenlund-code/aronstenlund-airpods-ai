@@ -634,3 +634,4 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
   - **(3)** Reserven efter 3,5 s kan ge två debiteringar för samma text (antagande, inte prövat).
 
   `real-users.yml` gör inga modellanrop. → `reports/qa/2026-12-12-1737-oscar-d323-l2-och-nattjobb.md`
+- **D327 (12 dec 18:00):** stäng schemat i reported-cases.yml (och andra schemalagda flöden som når riktiga modellen), bara workflow_dispatch. live-eval mot riktiga modellen bara för hand med egen tagg och Arons ja. Effort: låg.
