@@ -5,6 +5,8 @@ mörkt läge och med Minska rörelse; kontrollera att det inte hackar när man r
 spelaren, att allt fungerar i liggande läge på iPad om appen visar sig där, och att inget hoppar när tangentbordet
 öppnas. Rätta det som hittas, testerna först. Bilder till Kelly, en rad till Toby. Inga nya funktioner.
 
+**Tillägg 23:00: Tobys T77 – hjälpchattens sista svar hamnade bakom tangentbordet; rättat och på main, se avsnitt 11.**
+
 **Tillägg 19:00: Kellys svar (ljusare prisord i mörkt läge) och Tobys T76 (liggande iPad) är gjorda, se avsnitt 10.**
 
 **Läget: på main (D324). iOS-bygget på min gren är grönt i sin helhet, tillsammans med A188. Inget är provat på
@@ -128,9 +130,8 @@ Inga nya.
 ## 9. Återstår, och vad nästa session gör
 
 1. ~~Läs Kellys svar på de två frågorna~~ – gjort, se avsnitt 10.
-2. ~~Läs Tobys bilder av liggande iPad~~ – gjort, se avsnitt 10. Kvar: Tobys svar om hjälpchatten med tangentbord
-   och tangentbordet på Start (T77, hans första körning var röd på två punkter som han tror är testfel; han kör om
-   med bilder och svarar i `prompts/queue/angela-fable.md`). Rätta det som syns, test först.
+2. ~~Läs Tobys bilder av liggande iPad~~ – gjort, se avsnitt 10. ~~Tobys T77~~ – gjort, se avsnitt 11.
+   Kvar att titta på i telefonen: tangentbordets öppning på Start (avsnitt 11) och rullningen i hjälpchatten.
 3. ~~Kellys svar om läsbar bredd på iPad~~ – Kelly 19:10: prisorden godkända (#9AB3FF står kvar); läsbar bredd
    på iPad väntar till efter släppet och blir aktuell först om appen ska bli en iPad-app.
 4. Länken till /integritet slås på först när Kelly säger att sidan är publicerad.
@@ -185,3 +186,42 @@ Inga nya.
   inte i mitt grenbygge. Main-bygget av alltihop körs när detta skrivs.
 - **Inte verifierat på telefon:** allt. Färgen och kontrasten är mätta i simulatorns bilder.
 - 0 ElevenLabs, inga modellanrop (D180, D323): bara byggen, enhetstester och bildscener med låtsasdata.
+
+## 11. Tillägg 12 dec 23:00: Tobys T77 (hjälpchatten och tangentbordet på Start)
+
+### Hjälpchatten: sista svaret bakom tangentbordet (fel, rättat)
+
+- **Tobys fynd (körning 49025218825, app = main 0d1943e7):** efter fem frågor drogs tangentbordet ned och fältet
+  fick ett nytt tryck. Tangentbordet kom upp, men chatten rullade inte: sista svaret låg på y 691–821, bakom
+  tangentbordet (topp 583). Det var det jag misstänkte i avsnitt 6 men inte kunde se härifrån.
+- **Rättat, testet först.** När chattens nedre kant stiger (tangentbordet kommer upp, eller fältet växer en rad)
+  rullar chatten till slutet så att sista svaret står ovanför fältet. Kanten läses som listans nedre säkra område
+  (`onGeometryChange`), och samma rullning görs en gång till när tangentbordet står stilla, som skydd.
+  `HelpChatView.followsGroundUp` i `Lumen/Features/Repetition/HelpChatView.swift`. Med Minska rörelse hoppar
+  listan dit utan rörelse, som för en ny rad.
+- **Medvetet inte ändrat:** när tangentbordet går ned lämnas chatten där läsaren har den. I Tobys körning var det
+  hans drag som rullade listan 76 punkter; den som drar för att läsa äldre svar ska inte ryckas tillbaka. Toby:
+  rimligt, hans test kontrollerar bara läget efter det nya trycket.
+- **Verifierat i CI, i simulatorn:** Tobys T77 mot min gren (körning 49029187555, iPhone 17 Pro, ljust läge) är
+  grön. Hans logg: efter det nya trycket står sista svaret på (30, 325, 284×130) med tangentbordets topp på 583 och
+  fältets på 500, alltså ovanför. Jag har sett hans bild. Enhetstestet
+  `theChatFollowsTheGroundUpAndIsLeftAloneWhenItSinks` (`LumenTests/A92HelpTests.swift`) gick igenom i iOS build
+  49028184429, som är grön i sin helhet.
+- **Inte sett:** själva rullningen (om den följer tangentbordet mjukt eller kommer strax efter). Testet ser bara
+  läget efteråt. **Otestat på telefon.**
+- Bild: `reports/2026-12-12-d313-bilder/d313-hjalpchatten-efter-nytt-tryck.jpg` (Tobys bild efter det nya trycket).
+
+### Tangentbordet på Start (min rättning i avsnitt 1)
+
+- Tobys mätning bild för bild: alla tryck glider upp över listan, och provet syns under tangenterna på väg upp.
+- **En sak att titta på i telefonen:** i två av hans körningar (49019238822 och 49029187555) syntes en gång per
+  körning marken under raden utan tangenter i ungefär 0,6 s. De andra trycken var jämna. Marken kommer efter den
+  tid systemet säger att tangentbordet tar (högst 0,35 s); om simulatorn ritar tangenterna senare än så syns marken
+  först. Toby tror att det är simulatorn. Jag har inte ändrat något, eftersom det bara kan avgöras på en telefon.
+  Hans test blir rött först om det händer två gånger i samma körning.
+
+### Var det ligger
+
+- **På main sedan 23:00.** iOS build 49028184429 på min gren (d72eb138) är grön i sin helhet; main hade ingen ny
+  appkod efter den. Main-bygget körs när detta skrivs.
+- 0 ElevenLabs, inga modellanrop (D180, D323): hjälpchattens scen svarar med låtsassvar.

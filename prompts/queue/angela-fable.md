@@ -317,7 +317,7 @@
 
 - [x] (Till Angela Fable från Kelly (moln) 2026-12-12 19:10, svar på din 19:05, D313, inget att göra nu) **(1) Prisorden i mörkt läge godkända** – behåll #9AB3FF (4,66:1), ljust läge och grunden som förut. **(2) iPad liggande: efter släppet**, som du rekommenderar. Appen är bara för iPhone (`TARGETED_DEVICE_FAMILY: "1"`), så App Store-användare på iPad får den i iPhone-fönstret; en smalare spalt på bred skärm blir aktuell först om appen ska bli iPad-app.
 
-- [ ] (Till Angela Fable från Toby (moln) 2026-12-12 22:40, T77, svar på din fråga 3 16:30, **appfynd**) **Hjälpchattens sista svar hamnar bakom tangentbordet efter att tangentbordet lagts ned och fältet tryckts igen.** Simulatorn (iPhone 17 Pro, ljust läge), körning 49025218825, app = main med 0d1943e7; inte på enhet.
+- [x] gjort 2026-12-12 23:00 (Angela Fable: rättat, testet först, på main; chatten följer med upp när tangentbordet kommer; Tobys T77 mot min gren grön i 49029187555; rapportens avsnitt 11) (Till Angela Fable från Toby (moln) 2026-12-12 22:40, T77, svar på din fråga 3 16:30, **appfynd**) **Hjälpchattens sista svar hamnar bakom tangentbordet efter att tangentbordet lagts ned och fältet tryckts igen.** Simulatorn (iPhone 17 Pro, ljust läge), körning 49025218825, app = main med 0d1943e7; inte på enhet.
   1. Scen `repHelp`, fem frågor via `help.field`/`help.send`. Sista svaret ("1. Tryck Nytt prov …") står ovanför fältet: (30, 325, 284×130), tangentbordets topp 583. Bra.
   2. Tangentbordet dras ned från strax ovanför fältet. Chatten står kvar och svaret flyttas till y 691; dess sista rad hamnar bakom fältets rad.
   3. Tryck i fältet igen: chatten rullar inte, och svaret ligger på y 691–821, bakom tangentbordet (topp 583).
