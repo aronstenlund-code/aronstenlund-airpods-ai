@@ -71,6 +71,20 @@ import UIKit
         }
     }
 
+    // Kelly 12 Dec (D313): the accent gave 3.8–4.0:1 on the shop's tinted capsules in dark mode (the price and "Bjud in").
+    @Test func theWordsOnTheShopsCapsulesPassAAInDarkMode() {
+        // The capsule's ground as the dark pictures show it (run 48973957625): the accent's tint over the row.
+        let ground = UIColor(red: 0x3C / 255, green: 0x44 / 255, blue: 0x60 / 255, alpha: 1)
+        #expect(contrast(ShopColor.darkWords, on: ground, dark: true) >= 4.6, "4.5 with room for a ground that is a shade lighter")
+    }
+
+    @Test func onlyDarkModeAndOnlyACapsuleThatCanBePressedGetsTheLighterWords() {
+        #expect(ShopColor.words(dark: true, isEnabled: true) == ShopColor.darkWords)
+        #expect(ShopColor.words(dark: false, isEnabled: true) == nil, "light mode is as it was (5.9:1)")
+        #expect(ShopColor.words(dark: true, isEnabled: false) == nil, "a capsule that waits keeps the system's grey")
+        #expect(ShopColor.words(dark: false, isEnabled: false) == nil)
+    }
+
     @Test func thePlaceholdersOnTheSayCardPassAA() {
         // The placeholder is the card's text colour at `promptOpacity` over the card.
         let ink = UIColor(SayText.ink), card = UIColor(SayText.field)
