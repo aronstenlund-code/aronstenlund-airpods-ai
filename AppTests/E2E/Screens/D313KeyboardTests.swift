@@ -102,7 +102,7 @@ final class D313KeyboardTests: XCTestCase {
         let x = field.frame.midX
         let from = origin.withOffset(CGVector(dx: x, dy: field.frame.minY - 12))
         let to = origin.withOffset(CGVector(dx: x, dy: app.windows.firstMatch.frame.maxY - 10))
-        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldFor: 0.1)
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.1)
         pause(1.5)
         log.append("keyboard after dragging it down: \(keyboard.exists); the last answer \(describe(last.frame))")
         guard !keyboard.exists else {
