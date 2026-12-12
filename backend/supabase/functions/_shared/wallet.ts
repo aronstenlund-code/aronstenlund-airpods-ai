@@ -12,7 +12,7 @@ export interface Wallet {
   /** Angela Fable (A141): the part of `purchased` that was given (welcome, invite), spent first. Never more than purchased. */
   gift?: { left: number; welcome: number; invite: number };
 }
-export interface QuotaAnswer { ok: boolean; used: number; lim: number; unlimited?: boolean; wallet?: Wallet; /** K138 */ testCredits?: boolean }
+export interface QuotaAnswer { ok: boolean; used: number; lim: number; unlimited?: boolean; wallet?: Wallet; /** K138/K140: given credits, nothing charged */ testCredits?: boolean }
 
 export interface WalletStore {
   isAdmin(u: string): Promise<boolean>;
@@ -30,6 +30,18 @@ export interface WalletStore {
   weekLimit(): Promise<number>;
   /** credits given (welcome, invite) and all bought-or-given credits spent so far ('use' rows, as a positive number) */
   gifts?(u: string): Promise<{ welcome: number; invite: number; used: number }>;
+  /** K140 (D320): the reviewer's credits when this account is Apple's reviewer (public.review_accounts), else null */
+  reviewCredits?(u: string): Promise<number | null>;
+}
+
+/** K140 (D320, Oscar's H1): what Apple's reviewer account has; nothing is charged. */
+export const REVIEW_CREDITS = 20_000;
+/** K138/K140: the answer for credits that are given, not counted (a CI test with `credits`, the reviewer). */
+function givenCredits(credits: number, n: number): QuotaAnswer {
+  return {
+    ok: n <= credits, used: 0, lim: credits, testCredits: true,
+    wallet: { monthly_free: credits, purchased: 0, subscription: { active: false, until: null, week_used: 0, week_limit: 0 } },
+  };
 }
 
 const BIG = 1_000_000;
@@ -37,12 +49,15 @@ const BIG = 1_000_000;
 export function makeUseQuota(s: WalletStore) {
   return async (u: string, n: number): Promise<QuotaAnswer> => {
     // K100: everything the wallet reads, at once (admin included)
-    const [admin, m, bought, until, wlim, g] = await Promise.all([
+    const [admin, m, bought, until, wlim, g, review] = await Promise.all([
       s.isAdmin(u).catch(() => false),
       s.monthly(u, 0), s.purchased(u).catch(() => 0), s.subscriptionUntil(u).catch(() => null), s.weekLimit().catch(() => 20_000),
       s.gifts ? s.gifts(u).catch(() => null) : Promise.resolve(null),
+      s.reviewCredits ? s.reviewCredits(u).catch(() => null) : Promise.resolve(null),
     ]);
     if (admin) return { ok: true, used: m.used, lim: m.used + BIG, unlimited: true };
+    // K140 (D320): Apple's reviewer sees its given credits and is charged nothing (purchases still work)
+    if (typeof review === "number" && review > 0) return givenCredits(review, n);
     const wk = until ? await s.week(u, 0, wlim) : { ok: true, used: 0 };
     const freeLeft = Math.max(0, m.lim - m.used);
     const weekLeft = until ? Math.max(0, wlim - wk.used) : 0;
@@ -99,12 +114,5 @@ export const TEST_CREDITS = 20_000;
  * TEST_CREDITS free credits and nothing is read or charged; otherwise the real wallet answers unchanged.
  */
 export function withTestCredits(q: (u: string, n: number) => Promise<QuotaAnswer>, on: () => boolean) {
-  return (u: string, n: number): Promise<QuotaAnswer> => {
-    if (!on()) return q(u, n);
-    const ok = n <= TEST_CREDITS;
-    return Promise.resolve({
-      ok, used: 0, lim: TEST_CREDITS, testCredits: true,
-      wallet: { monthly_free: TEST_CREDITS, purchased: 0, subscription: { active: false, until: null, week_used: 0, week_limit: 0 } },
-    });
-  };
+  return (u: string, n: number): Promise<QuotaAnswer> => on() ? Promise.resolve(givenCredits(TEST_CREDITS, n)) : q(u, n);
 }
