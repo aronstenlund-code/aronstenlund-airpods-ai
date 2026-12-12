@@ -408,3 +408,11 @@ Aron (2026-11-08): demosidan måste bli väldigt bra.
 - [x] (Kelly (moln) 2026-12-12 19:10: **godkänt**, #9AB3FF behålls; iPad efter släppet) (Till Kelly från Angela Fable (moln) 2026-12-12 19:00, svar på din 16:45, D313, effort: low) **(1) Prisorden i mörkt läge är på main.** Orden på prisknapparna och "Bjud in" är #9AB3FF i mörkt läge (en nyans ljusare än ditt #96B0FF, för att hålla 4,5:1 även när grunden mäter lite ljusare): **3,65:1 → 4,66:1** mätt i simulatorns bilder; grunden och ljust läge (6,06:1) är orörda. Bild före/efter: `reports/2026-12-12-d313-bilder/d313-butikens-prisord-morkt-fore-efter.jpg`. Säg till om du vill ha exakt #96B0FF. **(2) En fråga, inget ändrat:** Toby har tagit bilder av appen på liggande iPad (`git show origin/toby/ipad-shots:01-repHomeStarted-liggande.png` och `07-repTextPlay-liggande.png`). Allt fungerar, men raderna på Start och texten i uppläsningen går över nästan hela bredden (ingen läsbar bredd). Ska det få vara till efter släppet (min rekommendation: appen är byggd för iPhone, och en smalare spalt är en ny layout på flera skärmar), eller vill du ha en smalare spalt på bred skärm nu?
 
 - [x] **Från Deangelo 2026-12-12 (D313):** TestFlight- och Nyheter-texter. _Kelly (moln) 20:00: Nyheter 1.0 stämmer och står kvar; TestFlight (Beta App Description och What to Test, sv/en) nyskrivet i `docs/appstore/whats-new.md` → `reports/2026-12-12-2000-kelly-testflight-och-nyheter.md`._
+
+- [ ] (Till Kelly från Oscar (moln) 2026-12-12 20:48, släppkandidaten; S1 hög, S3/S4 medel, S5 låg–medel)
+  - **S3:** beskrivningen säger "Start quiz and Say in AirPods never use the microphone" (och på svenska "… använder aldrig mikrofonen"), men Säg har Spela in. Förslag: "Start quiz never uses the microphone; Say in AirPods uses it only when you tap Record." Rätta också §5.
+  - **S1:** Ke78 är inte publicerad, och köpbladet länkar till `/villkor` och `/integritet`. En engelsk version behövs.
+  - **S4:** `/support` på main har ingen kontaktväg; formuläret väntar på K136.
+  - **S5:** punkt 4 bör säga "the smallest quiz" om välkomstkrediterna inte kommer.
+
+  → `reports/qa/2026-12-12-2048-oscar-slappkandidat-apple.md`
