@@ -1,4 +1,4 @@
-name: Apptest nightly (T24, T27, T28, T29, T30, T36, T74, T75, T77)
+name: Apptest nightly (T75, T77; T24, T27, T28, T29, T30, T36, T74 only with model_calls, D323)
 
 # T31 (Toby (moln), Deangelo 2026-11-15 22:15): every night about 03:00 Swedish time, without any session awake, the
 # repetition flow's app tests run in the Simulator with fake audio only (D180: LUMEN_TEST_HEADER / x-earmind-test,
@@ -22,6 +22,10 @@ on:
         description: "Only these tests, e.g. 'T24 T30' (empty = all). The other lines in the day's file are kept."
         required: false
         default: ""
+      model_calls:
+        description: "D323: tests that reach the real model via the server run only with 'ja-D323' (Aron's or Deangelo's yes, or Kevin's fake model live)."
+        required: false
+        default: ""
 
 concurrency:
   # One group per app branch (T33): a group keeps only one pending run, so main and a branch must not share one.
@@ -38,6 +42,7 @@ jobs:
       - id: pick
         env:
           ONLY: ${{ inputs.only }}
+          MODEL_CALLS: ${{ inputs.model_calls }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
@@ -53,7 +58,12 @@ jobs:
               {"id": "T74", "title": "Säg i AirPods i mörkt läge med Minska rörelse (D319)", "script": "t74.sh", "out": "t74"},
           ]
           only = os.environ.get("ONLY", "").split()
-          pick = [t for t in all if not only or t["id"] in only]
+          # D323 (Deangelo 2026-12-12): no real Anthropic calls in nightly runs. x-earmind-test only fakes ElevenLabs; the
+          # server's model is real, so these tests (Nytt prov, Gör med ChatGPT, styles) would spend Aron's API credits once
+          # the new key is set. They run only with model_calls=ja-D323, until Kevin's fake model for test traffic is live.
+          model = {"T24", "T27", "T28", "T29", "T30", "T36", "T74"}
+          allow = os.environ.get("MODEL_CALLS", "") == "ja-D323"
+          pick = [t for t in all if (not only or t["id"] in only) and (allow or t["id"] not in model)]
           print("matrix=" + json.dumps({"include": pick}))
           PY
 
@@ -163,6 +173,8 @@ jobs:
             echo
             for id in T24 T27 T28 T29 T30 T36 T74 T75 T77; do
               if [ -f "status/$id.md" ]; then cat "status/$id.md"
+              elif [ "${{ inputs.model_calls }}" != "ja-D323" ] && echo " T24 T27 T28 T29 T30 T36 T74 " | grep -q " $id "; then
+                echo "- **$id**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)"
               elif [ -n "${{ inputs.only }}" ] && [ -f "$FILE" ] && grep -q "^- \*\*$id\*\*" "$FILE"; then grep "^- \*\*$id\*\*" "$FILE" | head -n 1
               else echo "- **$id**: ingen status (jobbet startade inte)"; fi
             done
