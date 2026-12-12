@@ -20,7 +20,9 @@ Ny rad, samma på alla ställen:
 | `site/sv.html` | Fler lägen: "Starta prov använder aldrig mikrofonen."; FAQ-schemat om prov: "Mikrofonen används inte." | stämde redan (handlar bara om provet), orört |
 | Ke78 `docs/legal/integritet.md` (gren `kelly/ke78-integritet`) | "Mikrofonen används bara när du spelar in din egen röst och i lägena som lyssnar. Uppläsning av text och Starta prov använder den aldrig." | stämmer redan, orört |
 
-Sajtändringarna är på redan publicerade sidor (`/`, `/support`, `/sv/support`) och går ut via main. Kontaktformuläret och Ke78 ligger kvar på sina grenar.
+Sajtändringarna är på redan publicerade sidor (`/`, `/support`, `/sv/support`) och går ut via main.
+
+**Inte live än.** Vercels status på main 3e2fc778 är "Deployment rate limited — retry in 24 hours" (dagens gräns för deploys är nådd; varje push till main räknas). kelly-site-check körning 49024795456 (20:51 UTC) visar därför de gamla storlekarna: `/` 44 215, `/support` 15 449 och `/sv/support` 15 499 byte (lokalt 44 249, 15 481 och 15 540). Alla sidor svarar 200 och har ingen sidledsskroll vid 393 px. Första lyckade deployen efter gränsen tar med ändringen, inget mer behöver göras. Nästa Kelly-runda kör kelly-site-check igen och jämför storlekarna. *(verifierat i docs: commit-status och körningens results.txt)* Kontaktformuläret och Ke78 ligger kvar på sina grenar.
 
 ### S5: punkt 4 när välkomstkrediterna inte kommer
 Tillägg i granskningsanteckningen, punkt 4 (en):
