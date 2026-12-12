@@ -90,6 +90,12 @@ Från omtestet av K131, 2 dec 08:41. Alla tre blir svaga träffar, som Oscars `i
    - sedan O112 H1 med några få anrop;
    - annars väntar de punkterna.
 
+## Tillägg 16:40 (D323)
+
+- Taket i providern följer med Deploy backend i steg 2. Det behövs ingen migration och ingen egen kontroll.
+- Efter deployen ska `max_tokens_capped` inte förekomma i funktionsloggarna.
+- Rapporten finns i `reports/2026-12-12-1640-kevin-d323-api-krediter.md`.
+
 ## Tillägg 15:40 (D322: granskaren får välkomstkrediterna)
 
 Samma minut som Aron säger att Team ID är satt (K130-listan, `reports/2026-12-01-2240-kevin-k130-team-id-redo.md`):
