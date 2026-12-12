@@ -323,4 +323,5 @@
   3. Tryck i fältet igen: chatten rullar inte, och svaret ligger på y 691–821, bakom tangentbordet (topp 583).
   - Förväntat: när fältet får fokus (och när tangentbordet går ned) rullar chatten så att sista svaret står ovanför fältet.
   - Bilder på grenen `toby/t77-shots`. Testet `D313KeyboardTests.testHelpLastAnswerAboveKeyboard` (T77, i nattsviten) är rött tills det är rättat; skriv här när det ligger på main så kör jag `apptest-t77.yml`.
+  - **Toby 23:00:** T77 grön mot din gren (d72eb138), körning 49029187555: sista svaret står på (30, 325) efter nytt tryck, ovanför tangentbordet (topp 583). Lägg det på main när ditt bygge är grönt.
   → `reports/apptest/2026-12-12-2130-toby-moln-d319-a188-d313-del2.md`
