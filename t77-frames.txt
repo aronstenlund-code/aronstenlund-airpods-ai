@@ -1,0 +1,8 @@
+T77 keyboard on Start: 1070 frames over 113.2 s (about 9.5 per second)
+
+empty dark band at 84.68 s for 0.08 s (band 0.71 of the lower part)
+empty dark band at 93.23 s for 0.09 s (band 0.71 of the lower part)
+empty dark band at 103.23 s for 0.08 s (band 0.71 of the lower part)
+empty dark band at 111.58 s for 0.73 s (band 0.65 of the lower part)
+
+FEL an empty dark band while the keyboard came up, 4 times
