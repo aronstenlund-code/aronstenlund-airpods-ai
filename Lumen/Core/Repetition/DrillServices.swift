@@ -503,7 +503,8 @@ final class DrillClient: DrillMaking {
     }
 
     /// A85: the real cause is logged (status or URLError code, bytes sent, time, network), a dropped connection is tried
-    /// once more, and "offline" is said only when the phone has no network at all.
+    /// once more (D326: never after a time-out for `drill`, `drill_answers` and `drill_one`), and "offline" is said only when the
+    /// phone has no network at all.
     private func call(_ body: [String: Any], timeout: TimeInterval) async throws(DrillMakingError) -> Reply {
         let action = body["action"] as? String ?? ""
         let payload: Data
@@ -544,7 +545,7 @@ final class DrillClient: DrillMaking {
                 let network = NetworkStatus.shared.interface
                 Log.repetition.error("exam \(action, privacy: .public): URLError \(error.code.rawValue, privacy: .public), \(payload.count, privacy: .public) bytes, \(ms, privacy: .public) ms, try \(attempt, privacy: .public), network \(online ? network : "none", privacy: .public)")
                 if !online || error.code == .notConnectedToInternet || error.code == .dataNotAllowed { throw .offline }
-                if attempt < 2, Self.isTransient(error.code) {
+                if attempt < 2, Self.isWorthOneMoreTry(error.code, action: action) {
                     try? await Task.sleep(for: .seconds(1))
                     continue
                 }
@@ -559,6 +560,18 @@ final class DrillClient: DrillMaking {
     /// A connection that broke on the way (5G, a server that closed it) is worth one more try.
     static func isTransient(_ code: URLError.Code) -> Bool {
         [.networkConnectionLost, .timedOut, .cannotConnectToHost, .secureConnectionFailed].contains(code)
+    }
+
+    /// D326 (Oscar's M1): making an exam and writing its answers are chains of model calls that can take longer than
+    /// the app waits, and the server does not know a second try from a new exam. After the app's own time limit the
+    /// whole chain would be paid for again, so these say so at once. `drill_one` too (Oscar, 2026-12-12): the app and
+    /// the server's model call both wait 60 s, so an answer that comes just too late would be paid for twice.
+    static let notAskedAgainAfterTimeOut: Set<String> = ["drill", "drill_answers", "drill_one"]
+
+    /// One more try for a connection that broke; for the calls above never after a time-out (D326).
+    static func isWorthOneMoreTry(_ code: URLError.Code, action: String) -> Bool {
+        if code == .timedOut, notAskedAgainAfterTimeOut.contains(action) { return false }
+        return isTransient(code)
     }
 
     /// K45's refusals carry a Swedish message for the user (`{"error": {"code", "message"}}`, 413, 429 …).

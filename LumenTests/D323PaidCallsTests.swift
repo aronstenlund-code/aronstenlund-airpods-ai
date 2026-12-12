@@ -76,9 +76,11 @@ import Testing
         #expect(down.requests.count == 1)
     }
 
-    /// A connection that is slow or breaks is tried once more, a second later, and never a third time.
-    @Test func anExamThatTimesOutIsTriedOnceMoreAfterAPauseAndThenSaysSo() async {
-        let http = FakeHTTP([timedOut, timedOut, .init(status: 200, body: "{}")])
+    /// A connection that breaks is tried once more, a second later, and never a third time. After the app's own
+    /// time limit the calls that ask the model are not tried again (D326, `D326ExamTimeoutTests`).
+    @Test func anExamCallWhoseConnectionBreaksIsTriedOnceMoreAfterAPauseAndThenSaysSo() async {
+        let lost = FakeHTTP.Response(status: 0, body: "", error: URLError(.networkConnectionLost))
+        let http = FakeHTTP([lost, lost, .init(status: 200, body: "{}")])
         let started = ContinuousClock.now
         let error = await makeOne(http)
         let waited = started.duration(to: .now)
@@ -87,7 +89,7 @@ import Testing
             #expect(error == .offline && http.requests.count == 1)
             return
         }
-        #expect(error == .server("URLError -1001"))
+        #expect(error == .server("URLError -1005"))
         #expect(http.requests.count == 2, "the first call and one more try")
         #expect(http.responses.count == 1, "no third call")
         #expect(waited >= .milliseconds(900), "a pause before the second try")

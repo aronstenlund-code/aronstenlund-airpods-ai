@@ -1,5 +1,6 @@
 import { redactSecrets } from "../../_shared/secrets.ts";
 import { type LLMChunk, type LLMProvider, LLMProviderError, type LLMRequest } from "./types.ts";
+import { blockTestCall } from "./fake.ts";
 
 export interface AnthropicConfig {
   apiKey: string;
@@ -209,6 +210,7 @@ export class AnthropicProvider implements LLMProvider {
   }
 
   async *stream(req: LLMRequest): AsyncIterable<LLMChunk> {
+    blockTestCall(this.name, req); // D326: a test request never leaves the server
     // maxRetries 0: a retry would double latency; the app has its own fallback.
     const timeoutMs = req.timeoutMs ?? (req.images?.length ? 120_000 : (req.tools ?? []).some((t) => typeof (t as { type?: unknown })?.type === "string") ? 45_000 : 20_000); // a web search turn takes several seconds
     const signal = req.signal

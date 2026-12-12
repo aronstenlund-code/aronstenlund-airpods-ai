@@ -146,6 +146,7 @@ struct ShopSections: View {
             } label: {
                 // A150 (D231): the price keeps its place while the spinner shows, so the button never changes width.
                 Text(verbatim: item.displayPrice).font(.subheadline.weight(.semibold)).monospacedDigit().lineLimit(1)
+                    .modifier(ShopCapsuleWords())
                     .opacity(shop.buying == item.id ? 0 : 1)
                     .overlay { if shop.buying == item.id { ProgressView().controlSize(.small).transition(SayMotion.appear) } }
                     .animation(SayMotion.change(reduceMotion), value: shop.buying)
@@ -173,17 +174,21 @@ struct ShopSections: View {
             if let url = shop.invite?.shareURL {
                 ShareLink(item: url, message: Text(verbatim: CreditShop.inviteText)) {
                     Text(verbatim: ShopText.inviteButton).font(.subheadline.weight(.semibold)).lineLimit(1)
+                        .modifier(ShopCapsuleWords())
                 }
                 .buttonStyle(.bordered)
                 .buttonBorderShape(.capsule)
                 .tint(.accentColor)
             } else {
                 // The link is not here yet (or the server has none): the button waits.
-                Button(ShopText.inviteButton) { Task { await shop.loadInvite() } }
-                    .font(.subheadline.weight(.semibold))
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.capsule)
-                    .tint(.accentColor)
+                Button {
+                    Task { await shop.loadInvite() }
+                } label: {
+                    Text(verbatim: ShopText.inviteButton).font(.subheadline.weight(.semibold)).modifier(ShopCapsuleWords())
+                }
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .tint(.accentColor)
             }
         }
     }
@@ -266,3 +271,27 @@ final class StagedPurchaseServer: PurchaseServing {
     func claimInvite(_ code: String) async throws(DrillCloudError) {}
 }
 #endif
+
+/// The colour of the words on the shop's tinted capsules (the price and "Bjud in").
+enum ShopColor {
+    /// Kelly 12 Dec (D313): in dark mode the accent on its own tint gave 3.8–4.0:1; these words give 4.7:1 on the
+    /// same ground. The ground, and light mode (5.9:1), are as they were.
+    static let darkWords = Color(red: 0x9A / 255, green: 0xB3 / 255, blue: 0xFF / 255)
+
+    /// `nil`: the capsule's own colour (the accent, or the system's grey while it cannot be pressed).
+    static func words(dark: Bool, isEnabled: Bool) -> Color? {
+        dark && isEnabled ? darkWords : nil
+    }
+}
+
+/// Gives the words on a tinted capsule `ShopColor.words`. Without a colour of its own the words keep the button's
+/// (`.primary` is the first level of the style the button gives its label).
+private struct ShopCapsuleWords: ViewModifier {
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.isEnabled) private var isEnabled
+
+    func body(content: Content) -> some View {
+        content.foregroundStyle(ShopColor.words(dark: scheme == .dark, isEnabled: isEnabled).map { AnyShapeStyle($0) }
+                                    ?? AnyShapeStyle(.primary))
+    }
+}

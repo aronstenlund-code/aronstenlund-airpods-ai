@@ -82,6 +82,13 @@ i stället för att avbryta det första anropet, eftersom servern redan har bör
 Deangelo och Aron: svara på frågan om svar i förväg (§4 punkt 1). Toby: raden i hans kö. Aron: inget att göra på
 telefonen för det här.
 
+## Tillägg 18:45: main-bygget
+
+Main-bygget 48996333078 (b96ec824) blev rött i första försöket: testvärden startade aldrig i simulatorn (exit 65
+direkt efter "Testing started") och inget test kördes. Appkoden var densamma som i det gröna grenbygget. Jag
+körde om det misslyckade jobbet, och andra försöket är **grönt, hela sviten (verifierat i CI)**. Varför testvärden
+inte startade vet jag inte; den råa loggen går inte att hämta härifrån.
+
 ## Concerns
 
 Inga.

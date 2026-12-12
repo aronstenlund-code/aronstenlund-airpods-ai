@@ -112,4 +112,12 @@ import UIKit
         geometry.keyboardTop = nil
         #expect(!geometry.hidesPlay)
     }
+
+    // Toby T76 (12 Dec): the button in the row above the keyboard had no name, so a UI test could only find it by
+    // its words.
+    @Test func theRowsButtonsHaveNamesOfTheirOwnForTheUITests() {
+        #expect(SayKeyboard.rowButtonID(leadsToCredits: false) == "say.keyboardPlay")
+        #expect(SayKeyboard.rowButtonID(leadsToCredits: true) == "say.keyboardRefill", "Fyll på is not Spela")
+        #expect(SayKeyboard.rowButtonID(leadsToCredits: false) != "say.play", "the card's own Spela keeps its name")
+    }
 }

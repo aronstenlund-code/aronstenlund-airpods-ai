@@ -5,6 +5,8 @@ mörkt läge och med Minska rörelse; kontrollera att det inte hackar när man r
 spelaren, att allt fungerar i liggande läge på iPad om appen visar sig där, och att inget hoppar när tangentbordet
 öppnas. Rätta det som hittas, testerna först. Bilder till Kelly, en rad till Toby. Inga nya funktioner.
 
+**Tillägg 19:00: Kellys svar (ljusare prisord i mörkt läge) och Tobys T76 (liggande iPad) är gjorda, se avsnitt 10.**
+
 **Läget: på main (D324). iOS-bygget på min gren är grönt i sin helhet, tillsammans med A188. Inget är provat på
 telefon. Allt nedan som är "sett" är sett i simulatorn i GitHub Actions (iPhone 17 Pro och iPad (A16), iOS 26).**
 
@@ -125,7 +127,61 @@ Inga nya.
 
 ## 9. Återstår, och vad nästa session gör
 
-1. Läs Kellys svar på de två frågorna (prisknapparna i mörkt läge, kortet under klockan) i `prompts/queue/`.
-2. Läs Tobys bilder av liggande iPad och hans svar om hjälpchatten med tangentbord; rätta det som syns, test först.
-3. Länken till /integritet slås på först när Kelly säger att sidan är publicerad.
-4. Efter släppet: den grå andratexten i ljust läge.
+1. ~~Läs Kellys svar på de två frågorna~~ – gjort, se avsnitt 10.
+2. ~~Läs Tobys bilder av liggande iPad~~ – gjort, se avsnitt 10. Kvar: Tobys svar om hjälpchatten med tangentbord
+   och tangentbordet på Start (T77, hans första körning var röd på två punkter som han tror är testfel; han kör om
+   med bilder och svarar i `prompts/queue/angela-fable.md`). Rätta det som syns, test först.
+3. ~~Kellys svar om läsbar bredd på iPad~~ – Kelly 19:10: prisorden godkända (#9AB3FF står kvar); läsbar bredd
+   på iPad väntar till efter släppet och blir aktuell först om appen ska bli en iPad-app.
+4. Länken till /integritet slås på först när Kelly säger att sidan är publicerad.
+5. Efter släppet: den grå andratexten i ljust läge.
+
+## 10. Tillägg 12 dec 19:00: Kellys svar och Tobys T76
+
+### Butikens prisknappar och "Bjud in" i mörkt läge (Kelly 16:45: ja, ljusare ord, bara i mörkt läge)
+
+- **Gjort, testet först.** Orden på butikens tonade kapslar (priserna och "Bjud in") är #9AB3FF i mörkt läge, och
+  bara när knappen går att trycka på. Grunden (systemets ton av accenten) och ljust läge är orörda; en knapp som
+  väntar under ett köp har systemets grå som förut. `ShopColor` och `ShopCapsuleWords` i
+  `Lumen/Features/Repetition/ShopViews.swift`; inget i `Shared/` är rört.
+- Kelly skrev "ungefär #96B0FF så att de når 4,5:1". #96B0FF ger 4,55:1 på den grund jag mätte först (#3C4460) men
+  4,4:1 om grunden är en nyans ljusare, så jag tog #9AB3FF för att ha marginal.
+- **Mätt i bilderna (Fable screens 48992227406, iPhone 17 Pro, simulatorn): mörkt läge 3,65:1 → 4,66:1** (orden
+  #819EFE → #9DB6FE på grunden #3F4662, samma grund före och efter). **Ljust läge 6,06:1 före och efter** (orden
+  #1840C8 på #D8DFF5). Alla fem kapslarna på bilden mäter lika. (I avsnitt 2 står 3,8–4,0:1 för läget före; det
+  var mätt med ett annat verktyg i en förminskad bild. Siffrorna här är mätta i fullstor bild, punkt för punkt.)
+- De fem andra butiksbilderna i mörkt läge (veckokortet, lanseringsrabatten och dess blad, belöningen,
+  välkomstkrediterna) är genomsedda och ser rätt ut.
+- Bild: `reports/2026-12-12-d313-bilder/d313-butikens-prisord-morkt-fore-efter.jpg`.
+- Tester: `theWordsOnTheShopsCapsulesPassAAInDarkMode`, `onlyDarkModeAndOnlyACapsuleThatCanBePressedGetsTheLighterWords`
+  i `LumenTests/A148AccessibilityTests.swift`. **Verifierat i CI** (48992212719, 48999045661, 49003991423).
+- **Kortet under klockan:** Kelly: låt vara, det är systemets sätt. Inget ändrat.
+
+### Tobys T76: liggande iPad (hans körning 48996277973, bilder på grenen `toby/ipad-shots`)
+
+- Appen fyller iPad-fönstret både stående och liggande (820×1180 och 1180×820). Jag har sett hans nio liggande
+  bilder: Start, Nytt prov, spelaren, uppläsningen, Krediter och bladet om tredjeparts-AI fungerar och ser rätt ut.
+- **Säg-kortet med tangentbordet, liggande:** tangentbordet tar 364 av 820 punkter, så kortets egen Spela hamnar
+  bakom det. Det är det läge raden ovanför tangenterna finns för (A153): där står "Spela nu 120 krediter" och
+  "Klar", och det går att skriva och spela. Appen gör alltså rätt. Kortet får en smal remsa, och "eller fota en
+  sida" skärs av raden. Inte ändrat: det stoppar ingenting, och att lägga om kortet för liggande iPad är en ny
+  layout, inte en rättning.
+- **Rättat, testet först (Tobys fynd):** knappen i raden ovanför tangenterna hade inget namn för UI-testerna. Den
+  heter nu `say.keyboardPlay`, och "Fyll på" i samma rad `say.keyboardRefill` (`SayKeyboard.rowButtonID`). Kortets
+  egen Spela heter `say.play` som förut. Test: `theRowsButtonsHaveNamesOfTheirOwnForTheUITests` i
+  `LumenTests/A153KeyboardTests.swift`. **Verifierat i CI** (48999045661, 49003991423).
+- **Stilfältet med tangentbordet, liggande:** innehållet rullar in under statusraden och kapseln "1,2k krediter
+  kvar". Det är samma sak som kortet under klockan, som Kelly sagt får vara.
+- **Fråga till Kelly, inte ändrat:** på den breda skärmen går raderna på Start och texten i uppläsningen över
+  nästan hela bredden (ingen läsbar bredd). Det fungerar, men raderna blir långa. Appen är byggd för iPhone
+  (`TARGETED_DEVICE_FAMILY: "1"`) och visas ändå i fullt fönster på iPad med iOS 26. Min rekommendation: låt vara
+  till efter släppet, eftersom en smalare spalt är en ny layout på flera skärmar.
+
+### Var det ligger
+
+- **På main sedan 19:00.** iOS-bygget på min gren med allt detta tillsammans med main fram till Angela Schrutes
+  D326 (49003991423, 2342ba3e) är grönt i sin helhet. Main hade sedan fått hennes uppföljning (08f23a29, 9 rader i
+  `DrillServices.swift` och tester, grön på hennes gren i 49001304120); den är med i det som ligger på main men
+  inte i mitt grenbygge. Main-bygget av alltihop körs när detta skrivs.
+- **Inte verifierat på telefon:** allt. Färgen och kontrasten är mätta i simulatorns bilder.
+- 0 ElevenLabs, inga modellanrop (D180, D323): bara byggen, enhetstester och bildscener med låtsasdata.

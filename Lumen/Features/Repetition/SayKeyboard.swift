@@ -28,6 +28,12 @@ enum SayKeyboard {
         cardWidth < (largeText ? widthForAllSuggestions : narrowCard)
     }
 
+    /// Toby T76: what the UI tests call the button in the row above the keyboard. The card's own Spela is
+    /// "say.play"; it is hidden while this one stands in the row, so the two need names of their own.
+    static func rowButtonID(leadsToCredits: Bool) -> String {
+        leadsToCredits ? "say.keyboardRefill" : "say.keyboardPlay"
+    }
+
     /// Kelly (2026-11-19): the cost stands in the row above the keyboard, since the card's own is behind the keys
     /// at the largest text. The card's words; on a narrow screen their first part ("120 krediter" of
     /// "120 krediter · du har 88").

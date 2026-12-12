@@ -821,6 +821,7 @@ struct SayInAirPodsField: View {
             .buttonBorderShape(.capsule)
             .tint(SayText.accent)
             .accessibilityLabel(cost.map { "\(SayText.spokenCost($0)). \(ShopText.refill)" } ?? ShopText.refill)
+            .accessibilityIdentifier(SayKeyboard.rowButtonID(leadsToCredits: true))
         } else {
             Button {
                 play()
@@ -847,6 +848,7 @@ struct SayInAirPodsField: View {
             // (2026-11-19): greyed out for want of credits it says so, so that the press does not end in a no.
             .accessibilityLabel(tooMany && model.quota?.isCredits == true ? String(localized: "\(title), krediterna räcker inte")
                                 : cost.map { "\(title). \(SayText.spokenCost($0))" } ?? title)
+            .accessibilityIdentifier(SayKeyboard.rowButtonID(leadsToCredits: false))
         }
     }
 
