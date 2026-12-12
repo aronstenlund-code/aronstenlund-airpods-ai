@@ -27,6 +27,11 @@ import Testing
         #expect(TestModeBuild.showsTesterRows(screenshot: false) == TestModeBuild.isAvailable)
     }
 
+    /// Oscar 2026-12-12: sharing is built, so the line for a share that cannot be made does not say it is coming.
+    @Test func noLineAboutSharingSaysItIsComing() {
+        #expect(DrillShareError.notAvailable.userMessage == "Delning går inte just nu.")
+    }
+
     // MARK: Info.plist
 
     @Test func infoPlistDeclaresNothingForSpotify() {
