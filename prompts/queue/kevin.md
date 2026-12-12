@@ -626,3 +626,4 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
   - **L2:** `tts`-reserven efter första-byte-tiden kan ge två ElevenLabs-anrop.
 
   → `reports/qa/2026-12-12-1635-oscar-d323-api-krediter.md`
+- **D326 (12 dec 17:45):** (1) stäng schemat i nightly-eval.yml (bara workflow_dispatch); (2) låtsasmodell för x-earmind-test + vakt, dina 3 kontrollanrop med egen tagg; (4) totala tak answer 1 000, exam 1 500, exam får gräns för nya konton som answer. (1)+(2) driftsätts före eller samma minut som nya nyckeln. Effort: medel.
