@@ -12,7 +12,8 @@ on:
         default: ""
 
 concurrency:
-  group: apptest-t77
+  # One group per app code: a control on an old commit must not cancel the run on the branch (run 49023656294).
+  group: apptest-t77-${{ inputs.app_ref || github.ref }}
   cancel-in-progress: true
 
 permissions:
