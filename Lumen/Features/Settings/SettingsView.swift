@@ -174,14 +174,20 @@ struct SettingsView: View {
                 if let speakers = model.speakers {
                     VoiceProfileSection(model: model, speakers: speakers)
                 }
-                Section("Diagnostik") {
-                    NavigationLink("Rå transkription och svar") { RawTranscriptView(model: model) }
-                        .accessibilityIdentifier("settings.rawTranscript") // T3 (Toby): a row is found by this, whatever the language
-                    if let diagnostics {
-                        NavigationLink("Diagnostik") { DiagnosticsView(model: diagnostics) }
-                            .accessibilityIdentifier("settings.diagnostics") // T3 (Toby): a row is found by this, whatever the language
+                // A188 (D319 point 1): the raw transcript and the raw errors are for us and our testers (Debug and
+                // Beta). The App Store build has only the lines a person can read; ios-build.yml checks its binary.
+                #if LUMEN_TESTMODE
+                if TestModeBuild.showsTesterRows {
+                    Section("Diagnostik") {
+                        NavigationLink("Rå transkription och svar") { RawTranscriptView(model: model) }
+                            .accessibilityIdentifier("settings.rawTranscript") // T3 (Toby): a row is found by this, whatever the language
+                        if let diagnostics {
+                            NavigationLink("Diagnostik") { DiagnosticsView(model: diagnostics) }
+                                .accessibilityIdentifier("settings.diagnostics") // T3 (Toby): a row is found by this, whatever the language
+                        }
                     }
                 }
+                #endif
             }
             #if DEBUG
             Section("Debug") {

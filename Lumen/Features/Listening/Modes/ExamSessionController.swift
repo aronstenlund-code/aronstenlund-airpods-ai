@@ -48,9 +48,15 @@ final class ExamSessionController: ListeningModeController {
         guard let host else { return }
         session = ExamSession(paper: paper)
         host.modeLog("Provsession started (\(paper.tasks.count) tasks)")
-        host.say(host.language == .swedish
-            ? "Provsession, \(paper.tasks.count) uppgifter. Säg Lumen, uppgift ett. Eller Lumen, starta provtid nittio minuter."
-            : "Exam session, \(paper.tasks.count) tasks. Say Lumen, task one.")
+        host.say(Self.startLine(tasks: paper.tasks.count, language: host.language))
+    }
+
+    /// What the voice says when a session begins. A188 (D319 point 5): it says EarMind, as the texts do.
+    static func startLine(tasks: Int, language: TranscriptionLanguage) -> String {
+        let name = WakeWord.shown
+        return language == .swedish
+            ? "Provsession, \(tasks) uppgifter. Säg \(name), uppgift ett. Eller \(name), starta provtid nittio minuter."
+            : "Exam session, \(tasks) tasks. Say \(name), task one."
     }
 
     /// A16: the practice exam by voice takes over. The session goes without a summary, as before.

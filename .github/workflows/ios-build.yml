@@ -256,6 +256,20 @@ jobs:
             exit 1
           fi
           echo "Release check: no test mode in the Release build"
+          # A188 (D319 point 1): Diagnostik under Avancerat (the raw transcript and the raw errors) is for us and our
+          # testers, in Debug and Beta only. Its two rows are found by their identifiers; Debug is the control again.
+          ROWS='settings\.rawTranscript|settings\.diagnostics'
+          if [ -z "$(LC_ALL=C grep -rlaE "$ROWS" "$DEBUG" || true)" ]; then
+            echo "::error::The control failed: the Diagnostik rows were not found in the Debug build, so the search proves nothing"
+            exit 1
+          fi
+          ROWS_IN_RELEASE="$(LC_ALL=C grep -rlaE "$ROWS" "$RELEASE" || true)"
+          if [ -n "$ROWS_IN_RELEASE" ]; then
+            echo "$ROWS_IN_RELEASE"
+            echo "::error::Diagnostik under Avancerat is in the Release build. It may only be in Debug and Beta (A188, D319)"
+            exit 1
+          fi
+          echo "Release check: no Diagnostik rows in the Release build"
 
       # A152 (D238): the manifests are in the app that would go to the App Store, unchanged, and the log says which
       # packages bring their own (information: a package without one is not our file to write).
@@ -338,6 +352,12 @@ jobs:
 
           echo "== Nothing that is only for Debug"
           [ -z "$(plist "$APP/Info.plist" UIFileSharingEnabled)" ] || fail "UIFileSharingEnabled is in the Release app (Debug only)"
+
+          echo "== Nothing declared for Spotify until the feature exists (A188, D319)"
+          SPOTIFY="$(plutil -p "$APP/Info.plist" | grep -iE '"(lumen-)?spotify"|\.spotify"' || true)"
+          [ -z "$SPOTIFY" ] || fail "The Release app's Info.plist declares something for Spotify: $SPOTIFY"
+          [ -z "$(plist "$APP/Info.plist" LSApplicationQueriesSchemes)" ] || fail "The Release app asks which other apps are installed (LSApplicationQueriesSchemes)"
+          echo "  no URL scheme and no query scheme for Spotify"
 
           echo "== Entitlements each configuration is signed with (nothing is signed here)"
           for CONFIG in Debug Beta Release; do

@@ -65,8 +65,11 @@ final class LivePhoneTools: PhoneToolRunning {
             return (.ok, .object(["ok": .bool(true)]))
         case .musicOpen:
             guard let query = input["query"]?.string, !query.isEmpty else { return (.error, nil) }
+            // A188 (D319 point 4): `spotify` is out of Info.plist's query schemes, so the app no longer asks whether
+            // Spotify is installed. It tries to open it: `open` answers false when no app takes the link, and the
+            // web link takes over.
             let app = MusicSearch.spotifyURL(query)
-            if let app, UIApplication.shared.canOpenURL(app), await UIApplication.shared.open(app) {
+            if let app, await UIApplication.shared.open(app) {
                 return (.ok, .object(["ok": .bool(true)]))
             }
             if let web = MusicSearch.webURL(query), await UIApplication.shared.open(web) {

@@ -26,20 +26,15 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>$(PRODUCT_BUNDLE_IDENTIFIER).spotify</string>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>lumen-spotify</string>
 				<string>earmind</string>
 			</array>
 		</dict>
 	</array>
 	<key>NSContactsUsageDescription</key>
 	<string>When you say "EarMind, call Mum", EarMind looks the name up in your contacts to find the number. The number stays on your phone. If several contacts match, their names are sent to EarMind's server so it can ask which one you mean.</string>
-	<key>LSApplicationQueriesSchemes</key>
-	<array>
-		<string>spotify</string>
-	</array>
 	<key>LumenSpotifyClientID</key>
 	<string>$(SPOTIFY_CLIENT_ID)</string>
 	<key>NSAppleMusicUsageDescription</key>
