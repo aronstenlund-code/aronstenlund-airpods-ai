@@ -30,4 +30,14 @@ import Testing
         #expect(HelpClient.refusal(status: 500, data: Data()) == .failed)
         #expect(HelpError.offline.userMessage == NetworkStatus.noNetworkLine)
     }
+
+    // Toby T77 (12 Dec): after five questions the keyboard was dragged down and the field tapped again; the keyboard
+    // came up over the last answer, and the chat stayed where it was.
+    @Test func theChatFollowsTheGroundUpAndIsLeftAloneWhenItSinks() {
+        #expect(HelpChatView.followsGroundUp(from: 84, to: 375), "the keyboard comes up: the last answer goes up with it")
+        #expect(HelpChatView.followsGroundUp(from: 84, to: 106), "the field grows a row")
+        #expect(!HelpChatView.followsGroundUp(from: 375, to: 84), "the keyboard goes down: the reader keeps the place")
+        #expect(!HelpChatView.followsGroundUp(from: 84, to: 84))
+        #expect(!HelpChatView.followsGroundUp(from: 84, to: 84.5), "a rounding is no rise")
+    }
 }

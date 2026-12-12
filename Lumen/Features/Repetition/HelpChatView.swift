@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// A92 (D166, Kelly Ke57 `docs/design/hjalp.md`): "Fråga om EarMind", a sheet with Klar. Empty: one line of what it
 /// is, three suggestions as rows (a tap sends the question) and "Prova på en kort text". After a question: bubbles as
@@ -33,6 +34,14 @@ struct HelpChatView: View {
         return old.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    /// Toby (T77, 2026-12-12): after the keyboard had been dragged down, a tap in the field brought it up over the
+    /// last answer, and the chat stayed where it was. When the ground under the chat rises (the keyboard comes up,
+    /// the field grows a row) the chat rolls so that the last answer stands above it. When the ground sinks the chat
+    /// is left where the reader has it.
+    nonisolated static func followsGroundUp(from old: CGFloat, to new: CGFloat) -> Bool {
+        new - old > 1
+    }
+
     private struct Message: Identifiable, Equatable {
         let id = UUID()
         var question: String
@@ -44,6 +53,8 @@ struct HelpChatView: View {
     @State private var draft = ""
     @State private var isAsking = false
     @State private var showsTry = false
+    /// How much of the chat's lower end the field and the keyboard cover (`followsGroundUp`).
+    @State private var ground: CGFloat = 0
 
     private nonisolated static var suggestions: [String] { [String(localized: "Hur fungerar trycken?"), String(localized: "Hur delar jag ett prov?"), String(localized: "Varför blev det färre frågor?")] }
 
@@ -127,6 +138,17 @@ struct HelpChatView: View {
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: messages) {
                 // D313: with Reduce Motion the newest row is simply there; the list does not roll to it.
+                withAnimation(SayMotion.scroll(SayMotion.reduces(systemReduceMotion))) { proxy.scrollTo("end", anchor: .bottom) }
+            }
+            // Toby T77: the keyboard and the field are the chat's lower safe area; when it grows the end follows up.
+            .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { new in
+                let old = ground
+                ground = new
+                guard Self.followsGroundUp(from: old, to: new) else { return }
+                withAnimation(SayMotion.scroll(SayMotion.reduces(systemReduceMotion))) { proxy.scrollTo("end", anchor: .bottom) }
+            }
+            // The same once the keyboard stands still, should the safe area have been told before the list could roll.
+            .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in
                 withAnimation(SayMotion.scroll(SayMotion.reduces(systemReduceMotion))) { proxy.scrollTo("end", anchor: .bottom) }
             }
         }
