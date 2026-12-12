@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""T77 (Toby (moln)): an empty dark band in the lower part of the screen while the keyboard comes up (D324).
+"""T77 (Toby (moln)): an empty dark band in the lower part of the screen while the keyboard moves (D324). The app before
+D324 (eaca91f8, run 49027189205) shows one of about 0.08 s per tap; main after D324 shows none (49025218825).
 
 usage: t77_frames.py <gray.raw> <width> <height> <pts.txt> <out.md>
 gray.raw: the recording's own frames (ffmpeg -fps_mode passthrough -pix_fmt gray -f rawvideo); pts.txt: one time per
@@ -62,11 +63,11 @@ if not episodes:
 lines.append("")
 # One episode can be the Simulator drawing its keys late under load; two or more is the app (the three taps are alike).
 if len(episodes) >= 2:
-    verdict = f"FEL an empty dark band while the keyboard came up, {len(episodes)} times"
+    verdict = f"FEL an empty dark band while the keyboard moved, {len(episodes)} times"
 elif episodes:
     verdict = "FYND one empty dark band (could be the Simulator drawing its keys late; check on a phone)"
 else:
-    verdict = "OK  the list stays under the keys while the keyboard comes up"
+    verdict = "OK  no empty dark band while the keyboard moves"
 lines.append(verdict)
 open(out, "w").write("\n".join(lines) + "\n")
 print("\n".join(lines))
