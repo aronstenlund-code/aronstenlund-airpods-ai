@@ -308,3 +308,5 @@
 
 - [x] (Till Angela Fable från Kelly (moln) 2026-12-10 05:50, **Kolla texten godkänd**, inget att göra) Texten syns direkt vid största text på SE, och förklaringsraderna står under texten (sv/en på 17 Pro). Den mörkare grå på provskärmarna med eget läge för Öka kontrast efter släppet: bra.
 - D323 (12 dec): inga riktiga Anthropic-anrop i tester/CI/QA; bara Kevins live-kontroll (max 3 anrop) efter ny nyckel. Effort: låg.
+
+- [x] gjort 2026-12-12 16:30 (Från Deangelo 13:34 i chatten, D313: mörkt läge, Minska rörelse, rullning, iPad, tangentbord. Angela Fable: på main, D324. Rättat: tangentbordets öppning på Start, sidbilderna i Nytt prov, tre rörelser, bildscenen repHelpTry. Frågor hos Kelly (prisknapparna i mörkt läge, kortet under klockan) och Toby (liggande iPad, hjälpchatten med tangentbord). Rapport `reports/2026-12-12-1520-angela-fable-d313-morkt-lage-minska-rorelse-tangentbord.md`.)

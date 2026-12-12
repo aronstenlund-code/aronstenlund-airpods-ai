@@ -5,8 +5,8 @@ mörkt läge och med Minska rörelse; kontrollera att det inte hackar när man r
 spelaren, att allt fungerar i liggande läge på iPad om appen visar sig där, och att inget hoppar när tangentbordet
 öppnas. Rätta det som hittas, testerna först. Bilder till Kelly, en rad till Toby. Inga nya funktioner.
 
-**Läget: se sist i rapporten ("Var det ligger"). Inget är provat på telefon. Allt nedan som är "sett" är sett i
-simulatorn i GitHub Actions (iPhone 17 Pro och iPad (A16), iOS 26).**
+**Läget: på main (D324). iOS-bygget på min gren är grönt i sin helhet, tillsammans med A188. Inget är provat på
+telefon. Allt nedan som är "sett" är sett i simulatorn i GitHub Actions (iPhone 17 Pro och iPad (A16), iOS 26).**
 
 ## 1. Vad jag hittade och rättade
 
@@ -110,3 +110,22 @@ rullad punkt, bilder som läses om, och tunga effekter.
 ## 7. Farhågor
 
 Inga nya.
+
+## 8. Var det ligger
+
+- **På main** sedan 14:10 (rörelserna och sidbilderna, c3c27de6; main-bygget 48978060867 grönt) och 16:30
+  (tangentbordet, bildscenen, bilderna och den här rapporten).
+- **iOS build 48987716348 på min gren är grön i sin helhet** (enhetsbygge utan varningar, alla enhetstester,
+  App Store-arkivet) med mina rättningar och Angela Schrutes A188 tillsammans. De nya testerna gick igenom i
+  48974437018 (rörelsen, sidbilderna) och 48983926123 (tangentbordet). **Verifierat i CI.**
+- Bildkörningar: 48973957625 (ljust och mörkt, 79 scener), 48978240934, 48982021549 och 48983926150
+  (tangentbordet bild för bild: före, första och andra rättningen), 48979776499 (iPad).
+- **Inte verifierat på telefon:** allt. Särskilt tangentbordets öppning (simulatorns tangentbord är långsammare
+  första gången) och om rullningen i Nytt prov kändes hackig före och efter.
+
+## 9. Återstår, och vad nästa session gör
+
+1. Läs Kellys svar på de två frågorna (prisknapparna i mörkt läge, kortet under klockan) i `prompts/queue/`.
+2. Läs Tobys bilder av liggande iPad och hans svar om hjälpchatten med tangentbord; rätta det som syns, test först.
+3. Länken till /integritet slås på först när Kelly säger att sidan är publicerad.
+4. Efter släppet: den grå andratexten i ljust läge.
