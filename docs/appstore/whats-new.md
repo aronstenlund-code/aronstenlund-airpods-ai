@@ -4,10 +4,50 @@
 Samma ord som appen, sajten och produktsidan (`ordlista-app.md`); inga priser eller datum, inget om låst skärm (D209).
 
 **Untested assumption:** App Store Connect visar inte fältet "What's New in This Version" för appens allra första
-version, bara för uppdateringar. Version 1.0:s text nedan används då i stället som TestFlight-text ("What to Test") och
-som reklamtext vid lanseringen. Kontrollera i App Store Connect när appen skapas.
+version, bara för uppdateringar. Version 1.0:s text nedan kan då användas som reklamtext vid lanseringen; TestFlight har egna texter nedan. Kontrollera i App Store Connect när appen skapas.
+
+## TestFlight (Kelly (moln), D313, 2026-12-12)
+Klistras in i App Store Connect › TestFlight av Aron, efter hans ja. Bara sådant som finns i App Store-bygget efter
+D319–D325 (ingen Diagnostik, ingen Spotify, inget "kommer snart"). Samma ord som appen (`tools/l10n/en.json`).
+Feedback-mejl till Apple fylls i av Aron i App Store Connect och skrivs aldrig här (D305).
+
+**Beta App Description, English**
+> EarMind reads your notes aloud in your AirPods. Type, paste or snap them, record your own voice or attach a video,
+> and listen once or again and again. Snap a textbook page to get quiz questions with answers.
+
+**Beta App Description, svenska**
+> EarMind läser upp dina anteckningar i dina AirPods. Skriv, klistra in eller fota dem, spela in din egen röst eller
+> bifoga en video, och lyssna en gång eller om och om igen. Fota en sida i boken och få provfrågor med svar.
+
+**What to Test, English**
+> Thanks for testing EarMind! Please try:
+> 1. Type or paste a text, tap Play now and listen in your AirPods. Try Once, For 15 minutes and Until I stop.
+> 2. Tap "or snap a page" and photograph your notes. Check the text before you play it.
+> 3. Record it yourself, and attach a short video. Both are free, and the sound stays on your phone.
+> 4. Add more and play your playlist in order.
+> 5. In an hour: start it, lock the screen and keep your AirPods in.
+> 6. New quiz: take photos of a textbook page, tap Create questions, then press your AirPods for the answer.
+> Purchases in TestFlight are test purchases and cost nothing. Tell us what was hard to understand in
+> Settings › Feedback and suggestions.
+
+**What to Test, svenska**
+> Tack för att du testar EarMind! Prova gärna:
+> 1. Skriv eller klistra in en text, tryck Spela nu och lyssna i dina AirPods. Prova En gång, I en kvart och Tills jag stoppar.
+> 2. Tryck "eller fota en sida" och fota dina anteckningar. Kolla texten innan du spelar den.
+> 3. Spela in själv, och bifoga en kort video. Båda är gratis, och ljudet stannar på din telefon.
+> 4. Lägg till fler och spela ditt band i ordning.
+> 5. Om en timme: starta, lås skärmen och ha dina AirPods i.
+> 6. Nytt prov: fota en sida i boken, tryck Skapa frågor och tryck sedan på dina AirPods för svaret.
+> Köp i TestFlight är testköp och kostar inget. Berätta vad som var svårt att förstå i
+> Inställningar › Feedback och förslag.
+
+Punkt 5 stryks om "Om en timme" tas bort ur bygget (D281). Krediterna nämns inte med siffror: välkomsten (D322)
+kräver Team ID och är inte sedd på en installation än.
 
 ## Version 1.0 (första)
+**Kontroll 2026-12-12 (D313):** raderna stämmer med App Store-bygget efter D319–D325 (inget om Spotify, Diagnostik
+eller "kommer snart"); lämnas som de är. Om App Store Connect visar fältet för första versionen används de där.
+
 **English**
 > Listen to your notes in your AirPods: type, paste or snap them.
 > Snap your textbook for quiz questions with answers. Press for the answer.
