@@ -119,3 +119,7 @@ Deangelo och Aron: frågan i §4. Kevin och Oscar: serverns del av §1 (hash och
 ## Concerns
 
 Inga.
+
+## Tillägg 2026-12-13 00:15: main-bygget
+
+iOS build 49035264626 på main (e8cb9827) är grönt på första försöket: **verifierat i CI**. Frågan i §4 är besvarad av Deangelo i D330 (gör alla tre); arbetet pågår på grenen `angela/d330`.
