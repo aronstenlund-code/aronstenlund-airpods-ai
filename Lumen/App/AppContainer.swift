@@ -102,7 +102,7 @@ final class AppContainer {
         let speaker = Speaker(settings: voiceSettings,
                               apple: AppleTTSProvider(playback: playback),
                               premium: ElevenLabsTTSProvider(config: .lumen, auth: auth, http: http, playback: playback),
-                              playback: playback)
+                              playback: playback, clips: .live())
         let voices = VoiceCatalog(config: .lumen, auth: auth, http: http)
         let share = ShareSettings()
         let notes = NotesStore()

@@ -8,6 +8,8 @@ protocol PracticeExamHost: ListeningModeHost {
     /// Kevin's `/exam` (grading). Nil: nothing is graded.
     var examClient: ExamClient? { get }
     func say(_ line: String)
+    /// D330: the model's own words (a hint, a grading), said once; their sound is never kept (D48).
+    func sayReply(_ line: String)
     /// A38 (K31): a quiz answer today, for the streak.
     func noteQuizAnswer(at date: Date)
     /// A16, A19: right or wrong for the concept, for `concept_stats` and the study plan's history.
@@ -133,10 +135,10 @@ final class PracticeExamController: ListeningModeController {
                 if let next = current.nextOpenIndex {
                     current.move(to: next)
                     self.run = current
-                    host.say(graded.feedback + " " + current.spokenQuestion)
+                    host.sayReply(graded.feedback + " " + current.spokenQuestion)
                 } else {
                     self.run = current
-                    host.say(graded.feedback)
+                    host.sayReply(graded.feedback)
                     self.finish(speak: true)
                 }
                 return
@@ -154,10 +156,10 @@ final class PracticeExamController: ListeningModeController {
             if let next = current.nextOpenIndex {
                 current.move(to: next)
                 self.run = current
-                host.say(spoken + " " + current.spokenQuestion)
+                host.sayReply(spoken + " " + current.spokenQuestion)
             } else {
                 self.run = current
-                host.say(spoken)
+                host.sayReply(spoken)
                 self.finish(speak: true)
             }
         }
