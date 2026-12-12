@@ -1,0 +1,6 @@
+launched -LumenScreenshot repHome
+round 1: tapped at 1797109625.567, keyboard true, say.keyboardPlay false -
+TEST TAP Klar (the keyboard down)
+round 2: tapped at 1797109643.393, keyboard true, say.keyboardPlay false -
+TEST TAP Klar (the keyboard down)
+round 3: tapped at 1797109654.515, keyboard true, say.keyboardPlay false -
