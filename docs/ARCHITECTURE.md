@@ -116,6 +116,8 @@ Always available manual paths: on-screen "answer last" button, text input (silen
 
 Stream answer → split at sentence boundaries → TTS per sentence → enqueue on player. Target: first audio while the LLM is still generating.
 
+D330 (2026-12-13): while a sentence plays, the voice is fetched for at most the next two. The app's own fixed lines and the voice sample in Inställningar are made once per text, voice and language and then played from `VoiceClipStore` (memory + Caches); answers and the model's own words are never kept (D48).
+
 ## 9. Latency budget (targets, to be measured)
 
 From end of the question being spoken to first answer audio in the ear:

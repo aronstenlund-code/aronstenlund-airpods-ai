@@ -47,6 +47,16 @@ Sätt i AirPods.
 | 3c2 | Säg högt: "EarMind, förhör mig på fotosyntes." Säg sedan samma sak med "Lumen" först. | Båda gångerna kommer en kontrollfråga om fotosyntes i AirPods. Appens texter säger EarMind (L1), men båda namnen väcker; "EarMind" är mindre prövat i tal. | J/N för EarMind och för Lumen |
 | 3d | Tryck **Avsluta**. | Lyssningen slutar. Mikrofonpricken försvinner. | J/N |
 
+**Rösten görs en gång (D330, tillagt 2026-12-13 av Angela Schrute).** Gäller när en ElevenLabs-röst är vald i
+**Inställningar › Röst**, inte iPhonens röst. Prövat i CI med låtsasröst, inte på telefon.
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 3m | Starta ett läge som lyssnar. Säg bara "EarMind" och vänta på svaret. Gör det tre gånger. | Du hör **"Ja?"** alla tre gångerna, med den röst du har valt och likadant varje gång. Andra och tredje gången kommer det minst lika fort som första. | J/N + om någon gång lät annorlunda |
+| 3n | Gå till **Inställningar › Röst**. Tryck på den lilla spela-knappen vid en röst och lyssna klart. Tryck tre gånger till på samma röst. | Provet låter likadant alla gånger. Från andra gången börjar det direkt. | J/N + om det lät annorlunda eller hackade |
+| 3o | Slå på **Flygplansläge**. Tryck på spela-knappen vid samma röst igen. Slå sedan av Flygplansläge. | Provet hörs ändå, med samma röst: ljudet finns på telefonen. (En röst du inte har lyssnat på förut läses med iPhonens röst utan nät.) | J/N |
+| 3p | I ett läge som lyssnar: fråga något med långt svar, till exempel "Förklara fotosyntesen i fem meningar." Lyssna till slut. Ställ frågan en gång till och avbryt mitt i med en ny fråga. | Meningarna följer på varandra utan längre pauser än förut. Den nya frågan avbryter och får sitt svar som vanligt. | J/N + ungefär hur lång den längsta pausen mellan två meningar var |
+
 ## 3b. Bladet före AI-tjänsterna (4 min, D299, A183/A184)
 
 Första gången appen ska skicka något till Anthropic eller ElevenLabs utanför lyssnarlägena kommer ett kort blad,
