@@ -75,6 +75,15 @@ if [ -s "$OUT/kb.mov" ] && [ -s "$OUT/kb-taps.txt" ] && command -v ffmpeg >/dev/
   python3 -I "$ROOT/scripts/apptest/t77_frames.py" "$OUT/logs/kb-gray.raw" $W $H $FPS "$VSTART" "$OUT/kb-taps.txt" "$OUT/t77-frames.txt"
   S1V=$?
   ffmpeg -loglevel error -y -i "$OUT/kb.mov" -vf "scale=392:-2" -c:v libx264 -crf 30 -pix_fmt yuv420p -an "$OUT/kb.mp4" || true
+  # One picture per tap: 12 frames from 0.3 s before the tap, every 0.1 s (to see what the dark share was).
+  mkdir -p "$OUT/shots"
+  N=0
+  while read -r T; do
+    [ -n "$T" ] || continue
+    N=$((N+1))
+    AT="$(python3 -c "print(max(0.0, $T - $VSTART - 0.3))")"
+    ffmpeg -loglevel error -y -ss "$AT" -t 1.3 -i "$OUT/kb.mov" -vf "fps=10,scale=180:-2,tile=6x2" -frames:v 1 "$OUT/shots/kb-tap$N.png" || true
+  done < <(grep -oE '[0-9]{9,}\.[0-9]+' "$OUT/kb-taps.txt")
   rm -f "$OUT/logs/kb-gray.raw" "$OUT/kb.mov"
 else
   echo "FEL no recording or no taps to measure" | tee "$OUT/t77-frames.txt"

@@ -49,6 +49,7 @@ final class D313KeyboardTests: XCTestCase {
         for round in 1...3 {
             if app.keyboards.firstMatch.exists { laydown() }
             pause(1.5)
+            shot("t77-start-fore-tryck-\(round)")
             let when = Date().timeIntervalSince1970
             field.tap()
             taps.append(String(format: "%.3f", when))
@@ -86,6 +87,9 @@ final class D313KeyboardTests: XCTestCase {
         let last = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '1. Tryck Nytt prov'")).firstMatch
         guard last.waitForExistence(timeout: 10) else {
             log.append("FEL the last answer ('1. Tryck Nytt prov …') did not come")
+            // Run 48996281127: what the chat shows instead (the texts, last 25).
+            let texts = app.staticTexts.allElementsBoundByIndex.prefix(80).filter { $0.exists }.map { "\($0.label.prefix(70)) \(describe($0.frame))" }
+            log.append("texts on the screen (\(texts.count)): " + texts.suffix(25).joined(separator: " | "))
             return XCTFail("T77: the last help answer did not come")
         }
         check(last, "after the fifth question")
