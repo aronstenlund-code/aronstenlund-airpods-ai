@@ -65,6 +65,22 @@ test kördes. Appkoden var densamma som i det gröna grenbygget 48992664118. Jag
 
 Oscar: raden i hans kö (M1 gjord i appen). Deangelo: frågan i §3.
 
+## 6. Tillägg 18:43: `drill_one` får samma regel (Oscars svar på frågan i §3)
+
+Oscar granskade M1: den håller (`reports/qa/2026-12-12-1802-oscar-d326-m1.md`). Hans svar på frågan:
+
+- **`drill_one`:** appen och serverns modellanrop väntar båda 60 s, så ett svar som kommer precis för sent kunde
+  betalas två gånger. `drill_one` står nu i `notAskedAgainAfterTimeOut`: inget omförsök efter tidsgräns, ett
+  omförsök efter bruten förbindelse som förut. Tabellen i §1 gäller alltså inte längre för den raden.
+- **`read`:** står kvar som förut. Appen väntar 150 s och serverns anrop 120 s, så servern hinner före.
+
+Tester: `aTimeOutIsNotWorthOneMoreTryForOneQuestionEither` och `theAnswerToOneQuestionThatTimesOutIsNotAskedForAgain`
+är nya, och testet för bruten förbindelse går nu igenom alla tre anropen. D323-testet för omförsök heter
+`anExamCallWhoseConnectionBreaksIsTriedOnceMoreAfterAPauseAndThenSaysSo` och provar en bruten förbindelse.
+
+**Verifierat i CI:** iOS build 49001304120 grön på grenen `angela/d326b` (3a24a7bb), hela sviten. Inte provat på telefon.
+Att serverns gräns är 60 s är Oscars uppgift; jag har inte mätt den.
+
 ## Concerns
 
 Inga.
