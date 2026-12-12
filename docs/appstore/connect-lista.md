@@ -34,11 +34,11 @@ Svaren att klicka in: `granskning.md` §2b (engelska som i formuläret). Trackin
 ## 4. App Review Information
 | Fält | Värde | Var | Väntar på |
 |---|---|---|---|
-| Sign-in required | No (anonymt konto skapas av appen) | granskning.md §3 punkt 5 | – |
+| Sign-in required | No (anonymt konto skapas av appen; inget demokonto, inget lösenord, D322) | granskning.md §3 punkt 4 och 5 | – |
 | Contact (namn, telefon, e-post) | kontoägarens uppgifter (bara för Apple, syns inte för användare) | – | **Aron**; skrivs bara i App Store Connect, aldrig i repot |
-| Notes | punkt 1–11 | granskning.md §3 | punkt 9 (telefonens modell) och 11 (Om en timme) bara om Arons prov på telefon har gått igenom |
+| Notes | punkt 1–13 | granskning.md §3 | punkt 9 (telefonens modell) och 11 (Om en timme) bara om Arons prov på telefon har gått igenom |
 | Attachment | skärminspelning av "Om en timme" med låst skärm | granskning.md, punkt 11 | Arons iPhone (D281) |
-| Krediter för granskaren | se "Före inskickning" i granskning.md | – | välkomstkrediterna kräver Team ID (TILL-ARON #31) |
+| Krediter för granskaren | D322: välkomstkrediterna, 6 500 vid ny installation (punkt 4); köp i sandlådan som reserv | granskning.md, punkt 4 och "Före inskickning" | kräver Team ID (TILL-ARON #31); kontrollera 6 500 på en ny installation före inskickning |
 
 ## 5. Köp (In-App Purchases)
 Produkterna och klicken: TILL-ARON #27 och #33 (paketen, veckokortet och lanseringsveckan). **Aron** lägger in dem och
