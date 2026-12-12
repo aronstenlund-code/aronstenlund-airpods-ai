@@ -3067,8 +3067,9 @@ final class ListeningModel: TranscriptSink, AnswerSink {
     /// D80: the first sentence's voice is fetched only when the answer text is stable: its first sentence is complete
     /// and the speaker has been quiet for half the pause. A thrown-away answer then rarely costs TTS.
     private func prefetchIfStable(now: Date = Date()) {
-        guard let current = ahead, !current.delivered, !current.prefetched, let first = current.firstSentence,
-              let heard = lastHeardAt, now.timeIntervalSince(heard) >= modeSettings.pause(for: mode) / 2 else { return }
+        // The interview preparation is shown, never spoken, so no voice is fetched for it either.
+        guard let current = ahead, !current.delivered, !current.prefetched, current.request.trigger != .interviewPrep,
+              let first = current.firstSpokenSentence, let heard = lastHeardAt, now.timeIntervalSince(heard) >= modeSettings.pause(for: mode) / 2 else { return }
         if speaker.prepare(first, language: current.request.language) {
             ahead?.prefetched = true
             aheadStats.prefetched += 1

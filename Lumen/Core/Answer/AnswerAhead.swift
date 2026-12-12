@@ -48,6 +48,14 @@ struct AheadAnswer {
         return nil
     }
 
+    /// The first sentence as the speaker will get it, or nil when it is never spoken as it stands: a poem's lines are
+    /// spoken one by one and a source line is only shown (`ListeningModel.answerSentence`). The voice fetched ahead
+    /// for such a sentence was paid for and never played, and its lines were then made once more.
+    var firstSpokenSentence: String? {
+        guard let first = firstSentence, !first.contains("\n"), !ReadAloud.isSourceLine(first) else { return nil }
+        return first
+    }
+
     var isFinished: Bool {
         events.contains { event in
             switch event {
