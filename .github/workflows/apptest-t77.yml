@@ -7,12 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       app_ref:
-        description: "Branch or commit whose app code to test (empty = this branch)."
+        description: "Branch or full commit id whose app code to test (empty = this branch)."
         required: false
         default: ""
 
 concurrency:
-  group: apptest-t77
+  # One group per app code: a control on an old commit must not cancel the run on the branch (run 49023656294).
+  group: apptest-t77-${{ inputs.app_ref || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -30,6 +31,7 @@ jobs:
         if: inputs.app_ref != ''
         run: |
           set -euo pipefail
+          # A full commit id or a branch (a short id cannot be fetched).
           git fetch -q origin "${{ inputs.app_ref }}" --depth 1
           git checkout FETCH_HEAD -- Lumen project.yml
           git log -1 --format='app from %h %s' FETCH_HEAD
@@ -54,7 +56,8 @@ jobs:
           exit $STATUS
 
       - name: Push the pictures to toby/t77-shots
-        if: always()
+        # Not when T77 did not run (run 49020828173 overwrote the pictures with an empty branch).
+        if: always() && steps.run.outcome != 'skipped'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -75,7 +78,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "T77 ${GITHUB_RUN_ID} (${GITHUB_SHA:0:7}) [skip ci]"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "pictures:refs/heads/toby/t77-shots"
+          # A run on other app code (a control) gets its own branch, so it never overwrites the branch run's pictures.
+          REF="${{ inputs.app_ref }}"; DEST="toby/t77-shots${REF:+-${REF:0:8}}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "pictures:refs/heads/$DEST"
 
       - name: Result
         if: steps.run.outcome == 'failure'

@@ -37,6 +37,12 @@ final class SayFlowTests: XCTestCase {
         guard env["LUMEN_T36_OUT"] != nil else { throw XCTSkip("T36 runs from scripts/apptest/t36.sh") }
         header = env["LUMEN_T36_HEADER"] ?? "1"
         out = URL(fileURLWithPath: env["LUMEN_T36_OUT"]!)
+        // T74 (D319, Angela Fable's D313 review): the same flow in dark mode with Reduce Motion on (t36.sh T36_VARIANT=t74).
+        if env["LUMEN_T36_REDUCE_MOTION"] == "1" {
+            let on = UIAccessibility.isReduceMotionEnabled
+            log.append("T74 Reduce Motion in the Simulator: \(on)")
+            XCTAssertTrue(on, "T74: Reduce Motion is not on in the Simulator (scripts/apptest/reduce_motion.sh)")
+        }
         try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
         springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         addTeardownBlock { @MainActor [weak self] in

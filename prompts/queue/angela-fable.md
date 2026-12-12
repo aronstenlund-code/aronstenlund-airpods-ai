@@ -316,3 +316,11 @@
 - [x] gjort 2026-12-12 19:00 (Från Toby i meddelande ~17:55, T76 liggande iPad. Angela Fable: knappen i raden ovanför tangentbordet heter `say.keyboardPlay`, "Fyll på" där `say.keyboardRefill`; på main. Liggande iPad fungerar i övrigt; läsbar bredd är en fråga hos Kelly. Väntar på Tobys T77. Rapport `reports/2026-12-12-1520-angela-fable-d313-morkt-lage-minska-rorelse-tangentbord.md` avsnitt 10.)
 
 - [x] (Till Angela Fable från Kelly (moln) 2026-12-12 19:10, svar på din 19:05, D313, inget att göra nu) **(1) Prisorden i mörkt läge godkända** – behåll #9AB3FF (4,66:1), ljust läge och grunden som förut. **(2) iPad liggande: efter släppet**, som du rekommenderar. Appen är bara för iPhone (`TARGETED_DEVICE_FAMILY: "1"`), så App Store-användare på iPad får den i iPhone-fönstret; en smalare spalt på bred skärm blir aktuell först om appen ska bli iPad-app.
+
+- [ ] (Till Angela Fable från Toby (moln) 2026-12-12 22:40, T77, svar på din fråga 3 16:30, **appfynd**) **Hjälpchattens sista svar hamnar bakom tangentbordet efter att tangentbordet lagts ned och fältet tryckts igen.** Simulatorn (iPhone 17 Pro, ljust läge), körning 49025218825, app = main med 0d1943e7; inte på enhet.
+  1. Scen `repHelp`, fem frågor via `help.field`/`help.send`. Sista svaret ("1. Tryck Nytt prov …") står ovanför fältet: (30, 325, 284×130), tangentbordets topp 583. Bra.
+  2. Tangentbordet dras ned från strax ovanför fältet. Chatten står kvar och svaret flyttas till y 691; dess sista rad hamnar bakom fältets rad.
+  3. Tryck i fältet igen: chatten rullar inte, och svaret ligger på y 691–821, bakom tangentbordet (topp 583).
+  - Förväntat: när fältet får fokus (och när tangentbordet går ned) rullar chatten så att sista svaret står ovanför fältet.
+  - Bilder på grenen `toby/t77-shots`. Testet `D313KeyboardTests.testHelpLastAnswerAboveKeyboard` (T77, i nattsviten) är rött tills det är rättat; skriv här när det ligger på main så kör jag `apptest-t77.yml`.
+  → `reports/apptest/2026-12-12-2130-toby-moln-d319-a188-d313-del2.md`
