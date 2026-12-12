@@ -12,7 +12,9 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
-OUT="$ROOT/apptest-out/t36"
+# T74 (D319, Angela Fable's D313 review): T36_VARIANT=t74 runs the same test in dark mode with Reduce Motion on.
+VARIANT="${T36_VARIANT:-t36}"
+OUT="$ROOT/apptest-out/$VARIANT"
 DD="$ROOT/DerivedData-e2e"
 mkdir -p "$OUT/logs"
 
@@ -68,7 +70,13 @@ xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true
 xcrun simctl erase "$UDID"
 xcrun simctl boot "$UDID"
 xcrun simctl bootstatus "$UDID" -b >/dev/null
-xcrun simctl ui "$UDID" appearance light
+if [ "$VARIANT" = "t74" ]; then
+  source "$ROOT/scripts/apptest/reduce_motion.sh"
+  reduce_motion_on "$UDID"
+  xcrun simctl ui "$UDID" appearance dark
+else
+  xcrun simctl ui "$UDID" appearance light
+fi
 xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 xcrun simctl addmedia "$UDID" "$OUT/material.png" || echo "::warning::addmedia failed"
 xcrun simctl spawn "$UDID" log config --mode "private_data:on" >/dev/null 2>&1 || echo "note: private_data not allowed"
@@ -106,6 +114,7 @@ RESULT="$OUT/logs/t36.xcresult"
 rm -rf "$RESULT"
 TEST_RUNNER_LUMEN_T36_HEADER="1" \
 TEST_RUNNER_LUMEN_T36_OUT="$OUT" \
+TEST_RUNNER_LUMEN_T36_REDUCE_MOTION="$([ "$VARIANT" = "t74" ] && echo 1 || echo 0)" \
 xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreenTour \
   -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$DD" -resultBundlePath "$RESULT" \
   -only-testing:"LumenScreenTour/SayFlowTests" CODE_SIGNING_ALLOWED=NO \
@@ -119,6 +128,7 @@ if [ $STATUS -ne 0 ] && grep -qE "Timed out while launching application|Timed ou
   rm -rf "$RESULT"
   TEST_RUNNER_LUMEN_T36_HEADER="1" \
   TEST_RUNNER_LUMEN_T36_OUT="$OUT" \
+  TEST_RUNNER_LUMEN_T36_REDUCE_MOTION="$([ "$VARIANT" = "t74" ] && echo 1 || echo 0)" \
   xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreenTour \
     -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$DD" -resultBundlePath "$RESULT" \
     -only-testing:"LumenScreenTour/SayFlowTests" CODE_SIGNING_ALLOWED=NO \
@@ -138,7 +148,7 @@ echo "::endgroup::"
 # The app's own lines while the network was off: what the player played and any request that was tried.
 grep -E "Reading:|offline|Offline|network|Network|drill_audio|download" "$OUT/logs/app.log" | cut -c1-300 > "$OUT/logs/app-repetition.log" || true
 {
-  echo "## T36 Säg i AirPods (simulator, inte enhet): $([ "$STATUS" = 0 ] && echo grön || echo röd)"
+  echo "## $([ "$VARIANT" = "t74" ] && echo "T74 Säg i AirPods, mörkt läge och Minska rörelse" || echo "T36 Säg i AirPods") (simulator, inte enhet): $([ "$STATUS" = 0 ] && echo grön || echo röd)"
   echo
   echo '```'
   sed -n '1,/^Log:/p' "$OUT/t36-log.txt" 2>/dev/null || echo "no log"

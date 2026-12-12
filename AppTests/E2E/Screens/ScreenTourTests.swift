@@ -30,6 +30,13 @@ final class ScreenTourTests: XCTestCase {
         let env = ProcessInfo.processInfo.environment
         prefix = env["LUMEN_SHOT_PREFIX"] ?? "shot"
         micDenied = env["LUMEN_TOUR_MIC"] == "denied"
+        // D319 (Angela Fable's D313 review): the config `pro-dark-minska-rorelse` turns Reduce Motion on in the Simulator.
+        // The runner shares the Simulator's accessibility settings, so it can tell whether the setting took.
+        if env["LUMEN_EXPECT_REDUCE_MOTION"] == "1" {
+            let on = UIAccessibility.isReduceMotionEnabled
+            log.append("note: Reduce Motion in the Simulator: \(on ? "on" : "OFF")")
+            XCTAssertTrue(on, "Reduce Motion is not on in the Simulator (scripts/apptest/reduce_motion.sh)")
+        }
 
         app = XCUIApplication()
         springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")

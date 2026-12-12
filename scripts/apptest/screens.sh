@@ -15,7 +15,7 @@ OUT="$ROOT/apptest-out/screens"
 DD="$ROOT/DerivedData-e2e"
 mkdir -p "$OUT/logs"
 
-# name:device:appearance:content_size:mic
+# name:device:appearance:content_size:mic[:motion]  (motion `reduce`: Minska rörelse on, Angela Fable D313)
 ALL_CONFIGS=(
   "pro-light:pro:light:large:allow"
   "pro-dark:pro:dark:large:allow"
@@ -24,6 +24,7 @@ ALL_CONFIGS=(
   "liten-light:small:light:large:allow"
   "liten-dark:small:dark:large:allow"
   "pro-light-mikrofon-nekad:pro:light:large:deny"
+  "pro-dark-minska-rorelse:pro:dark:large:allow:reduce"
 )
 if [ "$#" -gt 0 ]; then
   CONFIGS=()
@@ -33,6 +34,8 @@ if [ "$#" -gt 0 ]; then
 else
   CONFIGS=("${ALL_CONFIGS[@]}")
 fi
+
+source "$ROOT/scripts/apptest/reduce_motion.sh"
 
 echo "::group::Generate LumenE2E project"
 cp AppTests/E2E/project-e2e.yml ./project-e2e.yml
@@ -90,7 +93,7 @@ FAILED=0
 } >> "$OUT/summary.md"
 
 for config in "${CONFIGS[@]}"; do
-  IFS=: read -r NAME KIND APPEARANCE SIZE MIC <<< "$config"
+  IFS=: read -r NAME KIND APPEARANCE SIZE MIC MOTION <<< "$config"
   echo "::group::Config $NAME"
   PICK="$(device_for "$KIND")" || { echo "::error::no simulator for $KIND"; FAILED=1; echo "::endgroup::"; continue; }
   UDID="${PICK%%|*}"; DEVICE="${PICK#*|}"
@@ -99,6 +102,7 @@ for config in "${CONFIGS[@]}"; do
   xcrun simctl erase "$UDID"
   xcrun simctl boot "$UDID"
   xcrun simctl bootstatus "$UDID" -b >/dev/null
+  [ "${MOTION:-}" = "reduce" ] && reduce_motion_on "$UDID"
   xcrun simctl ui "$UDID" appearance "$APPEARANCE"
   xcrun simctl ui "$UDID" content_size "$SIZE" || echo "::warning::content_size $SIZE not set"
   if [ "$MIC" = "deny" ]; then
@@ -113,6 +117,7 @@ for config in "${CONFIGS[@]}"; do
   run_tour() {
     rm -rf "$RESULT"
     TEST_RUNNER_LUMEN_SHOT_PREFIX="$NAME" \
+    TEST_RUNNER_LUMEN_EXPECT_REDUCE_MOTION="$([ "${MOTION:-}" = "reduce" ] && echo 1 || echo 0)" \
     TEST_RUNNER_LUMEN_TOUR_MIC="$([ "$MIC" = "deny" ] && echo denied || echo granted)" \
     xcodebuild test-without-building \
       -project LumenE2E.xcodeproj \
