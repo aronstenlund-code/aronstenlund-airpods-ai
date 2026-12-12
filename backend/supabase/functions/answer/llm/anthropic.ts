@@ -190,6 +190,16 @@ export function withoutDomains(tools: unknown[], drop: Set<string>): unknown[] {
   });
 }
 
+/** D323 (Aron saves API credits): the most output any call may ask for (the largest caller uses 8 000), whatever a
+ *  caller's sum says; thinking gets its fixed room on top. A bug can never send a larger request. */
+export const MAX_OUTPUT_TOKENS = 8000;
+export const THINK_EXTRA_TOKENS = 6000;
+export function cappedMaxTokens(asked: number, think?: boolean): number {
+  const n = Number.isFinite(asked) ? Math.max(1, Math.min(MAX_OUTPUT_TOKENS, Math.floor(asked))) : MAX_OUTPUT_TOKENS;
+  if (Number.isFinite(asked) && asked > MAX_OUTPUT_TOKENS) console.warn("max_tokens_capped", JSON.stringify({ asked, sent: n }));
+  return think ? n + THINK_EXTRA_TOKENS : n;
+}
+
 export class AnthropicProvider implements LLMProvider {
   readonly name = "anthropic";
   readonly model: string;
@@ -228,7 +238,7 @@ export class AnthropicProvider implements LLMProvider {
             // Haiku 5.5: temperature/top_p/top_k must be omitted. Thinking off + low effort = lowest latency.
             body: JSON.stringify({
               model,
-              max_tokens: req.think ? req.maxTokens + 6000 : req.maxTokens,
+              max_tokens: cappedMaxTokens(req.maxTokens, req.think), // D323: never above the ceiling
               stream: true,
               system: req.cacheSystem
                 ? [

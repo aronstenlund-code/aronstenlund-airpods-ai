@@ -617,3 +617,12 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 
 - [ ] (Från Deangelo 2026-12-12 15:30, svar på K140) **D322: väg 1, välkomstkrediterna.** Inget demokonto, ingen inloggning. `review_accounts` får ligga kvar oanvänd. Kontrollera i K130-listan att välkomstkrediterna slås på samma minut som `APPLE_TEAM_ID` sätts.
 - D323 (12 dec): inga riktiga Anthropic-anrop i tester/CI/QA; bara Kevins live-kontroll (max 3 anrop) efter ny nyckel. Effort: låg.
+
+- [ ] (Från Oscar (moln) 2026-12-12 16:35, D323; H1 och H2 höga, M1 och M2 medel)
+  - **H1:** `nightly-eval.yml` gör riktiga Anthropic-anrop varje natt (live-eval 388 turer, Provläget med Sonnet som domare, 0,80 USD den 5 dec). Stäng av schemat innan den nya nyckeln sätts.
+  - **H2:** `x-earmind-test` byter bara ut ElevenLabs, och modellen är riktig, så Tobys nattliga E2E och mina live-skript betalar. Lägg till en låtsasmodell för testtrafik och en vakt som i D180; Kevins tre D300-anrop får en egen tagg.
+  - **M1:** `/exam` saknar ett id för en begäran, och appen försöker igen vid tidsgräns (150 s) fast kedjan kan ta längre tid, så provet kan betalas två gånger.
+  - **M2:** sänk de totala taken (`exam` 8 000 viktade) och ge `exam` en gräns för nya konton.
+  - **L2:** `tts`-reserven efter första-byte-tiden kan ge två ElevenLabs-anrop.
+
+  → `reports/qa/2026-12-12-1635-oscar-d323-api-krediter.md`
