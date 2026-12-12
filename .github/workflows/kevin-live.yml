@@ -56,6 +56,7 @@ on:
           - k124-live.py
           - k125-live.py
           - k130-live.py
+          - k136-k138-live.py
           - qa/o86_eval_reproduce.py
           - k93-live.py
           - k94-apple-root.py
@@ -89,8 +90,9 @@ jobs:
         env:
           SCRIPT: ${{ inputs.script }}
           ARGS: ${{ inputs.args }}
+          # K136: k136-k138-live.py reads feedback-admin and marks its own test row processed
           # K114: only k114-voices.py reads it (voice-lab's listing of the account's voices, no credits); K121: k121-usage.py (read-only sums of answer_usage)
-          SUPABASE_SERVICE_ROLE_KEY: ${{ (inputs.script == 'k114-voices.py' || inputs.script == 'k121-usage.py') && secrets.SUPABASE_SERVICE_ROLE_KEY || '' }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ (inputs.script == 'k114-voices.py' || inputs.script == 'k121-usage.py' || inputs.script == 'k136-k138-live.py') && secrets.SUPABASE_SERVICE_ROLE_KEY || '' }}
         run: |
           mkdir -p reports/qa/data
           before=$(ls reports/qa/data | sort)
