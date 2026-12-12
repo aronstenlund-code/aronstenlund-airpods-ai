@@ -59,8 +59,7 @@ Oscars andra förslag i M1 (ett id per begäran, så servern känner igen ett om
 ## 4. Main-bygget för D323
 
 Main-bygget 48996333078 (b96ec824) blev rött i första försöket: testvärden startade aldrig i simulatorn och inget
-test kördes. Appkoden var densamma som i det gröna grenbygget 48992664118. Jag körde om jobbet; resultatet står i
-`docs/STATUS.md`.
+test kördes. Appkoden var densamma som i det gröna grenbygget 48992664118. Jag körde om jobbet, och andra försöket är grönt (hela sviten).
 
 ## 5. Nästa steg
 
