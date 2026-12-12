@@ -17,21 +17,24 @@ final class A188Tests: XCTestCase {
     private var log: [String] = []
     private var folder: URL!
 
-    override func setUpWithError() throws {
+    // Swift 6: XCTest's setUp and tearDown are not on the main actor; each test starts and ends itself instead.
+    private func begin() throws {
         let env = ProcessInfo.processInfo.environment
         guard let out = env["LUMEN_T62_OUT"] else { throw XCTSkip("T75 runs from scripts/apptest/t75.sh") }
         folder = URL(fileURLWithPath: out)
         continueAfterFailure = true
     }
 
-    override func tearDown() {
+    private func writeLog() {
         let file = folder.appending(path: "t75-log.txt")
         let before = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
         try? (before + log.joined(separator: "\n") + "\n").write(to: file, atomically: true, encoding: .utf8)
-        super.tearDown()
+        log = []
     }
 
-    func testSettingsAdvancedHasNoDiagnostics() {
+    func testSettingsAdvancedHasNoDiagnostics() throws {
+        try begin()
+        defer { writeLog() }
         launch("settingsAdvanced")
         var sawControl = false
         var found: [String] = []
@@ -54,7 +57,9 @@ final class A188Tests: XCTestCase {
         XCTAssertTrue(found.isEmpty, "T75 (A188): the screenshot of Avancerat shows \(found.joined(separator: ", ")); the App Store build has no Diagnostik")
     }
 
-    func testCanDoHasNoComingSoon() {
+    func testCanDoHasNoComingSoon() throws {
+        try begin()
+        defer { writeLog() }
         launch("canDo")
         var texts = Set<String>()
         for page in 1...25 {

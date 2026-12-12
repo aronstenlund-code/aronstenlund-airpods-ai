@@ -27,20 +27,16 @@ final class IPadLandscapeTests: XCTestCase {
         ("repAIOverNew", "Bladet om tredjeparts-AI"),
     ]
 
-    override func setUpWithError() throws {
+    func testLandscape() throws {
+        // Swift 6: XCTest's setUp and tearDown are not on the main actor; the test starts and ends itself.
         let env = ProcessInfo.processInfo.environment
         guard let out = env["LUMEN_IPAD_OUT"] else { throw XCTSkip("T76 runs from scripts/apptest/ipad.sh") }
         folder = URL(fileURLWithPath: out)
         continueAfterFailure = true
-    }
-
-    override func tearDown() {
-        XCUIDevice.shared.orientation = .portrait
-        try? log.joined(separator: "\n").write(to: folder.appending(path: "t76-log.txt"), atomically: true, encoding: .utf8)
-        super.tearDown()
-    }
-
-    func testLandscape() {
+        defer {
+            XCUIDevice.shared.orientation = .portrait
+            try? log.joined(separator: "\n").write(to: folder.appending(path: "t76-log.txt"), atomically: true, encoding: .utf8)
+        }
         log.append("T76 iPad landscape (simulator, not a device), \(scenes.count) scenes")
         for (number, item) in scenes.enumerated() {
             let tag = String(format: "%02d-%@", number + 1, item.scene)
