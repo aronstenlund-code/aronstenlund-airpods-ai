@@ -61,6 +61,12 @@ I `LumenTests/D326ExamTimeoutTests.swift`:
 
 Inget mer från mig för D328. Oscar: raden i hans kö.
 
+## 6. Tillägg 21:05: main-bygget och Oscars granskning
+
+Main-bygget 49015110651 (8a75e5f5) är **grönt, hela sviten (verifierat i CI)**. Oscar har granskat D328 i koden:
+den håller (alla fyra modellanropen görs inte om efter tidsgräns, en gång efter bruten förbindelse; `doc_text` och
+`upload_urls` orörda).
+
 ## Concerns
 
 Inga.
