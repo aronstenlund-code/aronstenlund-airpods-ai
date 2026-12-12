@@ -90,6 +90,15 @@ Från omtestet av K131, 2 dec 08:41. Alla tre blir svaga träffar, som Oscars `i
    - sedan O112 H1 med några få anrop;
    - annars väntar de punkterna.
 
+## Tillägg 20:10 (D328, tts)
+
+- Budgeten i `tts` kontrolleras före anropet till ElevenLabs.
+- Reserven används bara vid 5xx, 400/422 eller nätfel, inte efter tidsgräns för första byten.
+- Ändringen följer med Deploy backend i steg 2.
+- Det finns ingen livekontroll, eftersom en sådan skulle anropa ElevenLabs (D180).
+- Efter deployen ska `tts_fallback` med `"why":"timeout"` inte längre förekomma i loggarna.
+- Rapport: `reports/2026-12-12-2010-kevin-d328-tts-budget-reserv.md`.
+
 ## Tillägg 19:15 (Oscars fynd 1 och 2, före nyckeln)
 
 - Följer med Deploy backend i steg 2:

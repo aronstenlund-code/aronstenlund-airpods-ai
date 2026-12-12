@@ -19,8 +19,6 @@ export const TTS_MODELS: Record<string, number> = {
   eleven_turbo_v2_5: 1,
   eleven_multilingual_v2: 2,
 };
-/** K14: no audio headers from the default model within this time = the fallback model is asked instead. */
-export const TTS_FIRST_BYTE_MS = 3500;
 /**
  * D48: ask ElevenLabs for zero retention (`enable_logging=false`). Verified live 2026-11-05: the parameter is
  * accepted (HTTP 200) on the current plan; the STT socket answers with a warning that zero retention is only
@@ -102,8 +100,6 @@ export interface TtsConfig {
   modelId: string; // K14: eleven_v4_turbo (~100 ms, Swedish) [docs]
   /** K14: used when the default model fails (5xx, rejected, unreachable or slow); never for quota/auth. */
   fallbackModelId?: string;
-  /** K14: override for TTS_FIRST_BYTE_MS (tests). */
-  firstByteMs?: number;
   /** Limits are in CHARACTERS (ElevenLabs bills credits per character). */
   limits: Limits;
   /** D79: characters per network (hashed IP) and UTC day for the app; 0 = off. */
@@ -390,8 +386,10 @@ export function createTtsHandler(deps: TtsDeps): (req: Request) => Promise<Respo
           },
         );
       const usedZr = zeroRetention;
-      // K14: the default model gets TTS_FIRST_BYTE_MS for its headers; then (or on a 5xx/400/422/network error)
-      // the same text goes once to the fallback model. Quota and key errors are passed on as they are.
+      // K14 + D328 (Oscar L2): the same text goes once to the fallback model only when the first call cannot have been
+      // billed: a 5xx, a 400/422 (ElevenLabs refused it) or a network error before the first byte. A slow start is
+      // NOT a reason any more (the first call may already be billed): it waits for the default model, at most 60 s.
+      // Quota and key errors are passed on as they are.
       const fallbackId = deps.config.fallbackModelId && deps.config.fallbackModelId !== modelId &&
           (demo || raw.model === undefined || raw.model === null)
         ? deps.config.fallbackModelId
@@ -402,7 +400,7 @@ export function createTtsHandler(deps: TtsDeps): (req: Request) => Promise<Respo
         const signal = AbortSignal.any([ac.signal, one.signal]);
         let timer: ReturnType<typeof setTimeout> | undefined;
         const timeout = new Promise<"timeout">((r) => {
-          timer = setTimeout(() => r("timeout"), fallbackId ? deps.config.firstByteMs ?? TTS_FIRST_BYTE_MS : 60_000);
+          timer = setTimeout(() => r("timeout"), 60_000);
         });
         let first: Response | "timeout" | Error;
         try {
@@ -412,33 +410,31 @@ export function createTtsHandler(deps: TtsDeps): (req: Request) => Promise<Respo
         } finally {
           clearTimeout(timer);
         }
+        if (first === "timeout") {
+          one.abort();
+          throw new Error("timeout");
+        }
         const retry = !!fallbackId && !ac.signal.aborted && (
-          first === "timeout" || first instanceof Error ||
-          first.status >= 500 || first.status === 400 || first.status === 422
+          first instanceof Error || first.status >= 500 || first.status === 400 || first.status === 422
         );
         if (!retry) {
           if (first instanceof Error) throw first;
-          if (first === "timeout") throw new Error("timeout");
           return first;
         }
-        if (first === "timeout") one.abort();
-        else if (first instanceof Response) {
+        if (first instanceof Response) {
           const peek = await first.clone().text().catch(() => "");
           if (first.status < 500 && /logging|retention/i.test(peek)) return first; // D48 path below
           first.body?.cancel().catch(() => {});
         }
-        const why = first === "timeout" ? "timeout" : first instanceof Error ? "network" : `http_${first.status}`;
+        const why = first instanceof Error ? "network" : `http_${first.status}`;
         console.warn("tts_fallback", JSON.stringify({ model: modelId, fallback: fallbackId, why }));
         usedModel = fallbackId!;
         return callUpstream(usedZr, fallbackId!, ac.signal);
       };
-      const upstreamP = attempt();
-      upstreamP.catch(() => {}); // handled below, or deliberately dropped when the budget denies
-
+      // D328 (Oscar L2): the budget is decided BEFORE ElevenLabs is asked, so a request over it never reaches (or is
+      // billed by) ElevenLabs. Costs the database round trip (tens of ms) before the first byte.
       const rl = await limitsP;
       if (!rl.allowed) {
-        ac.abort();
-        upstreamP.then((r) => r.body?.cancel()).catch(() => {});
         throw new HttpError(429, "rate_limited", "TTS budget reached", {
           fallback: true,
           retryAfterSec: rl.retryAfterSec,
@@ -447,7 +443,7 @@ export function createTtsHandler(deps: TtsDeps): (req: Request) => Promise<Respo
 
       let upstream: Response;
       try {
-        upstream = await upstreamP;
+        upstream = await attempt();
       } catch (e) {
         logProviderFailure("elevenlabs", null, e, deps.apiKey);
         throw new HttpError(502, "provider_unavailable", "TTS provider unreachable", {

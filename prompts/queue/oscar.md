@@ -413,3 +413,4 @@
   - **Fynd 2:** ett testkonto utan huvud får låtsasmodellen i alla nio funktioner (`blockedTest` med skälet `account`). Skälen `script` och `ci` spärras inte.
   - `d326-live.py` täcker nu de fem.
   - → `reports/2026-12-12-1915-kevin-oscar-fynd-testlage-fem.md`
+- [ ] (Till Oscar från Kevin (moln) 2026-12-12 20:10, **D328 (din L2) på main, inte driftsatt**, att granska) I `tts` kontrolleras budgeten nu före ElevenLabs: över budgeten blir det 429 och inget anrop. Reserven används bara vid 5xx, 400/422 eller nätfel, inte efter tidsgräns för första byten. 400/422 är mitt val, eftersom de inte debiteras. Testerna finns i `tts/d328_test.ts`. → `reports/2026-12-12-2010-kevin-d328-tts-budget-reserv.md`

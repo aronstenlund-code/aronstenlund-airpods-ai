@@ -81,10 +81,10 @@ Deno.test("character budget: the local guard stops a user before ElevenLabs is c
   assertEquals(calls.length, 1);
 });
 
-Deno.test("character budget: shared limiter runs in parallel with ElevenLabs; denial aborts and returns no audio", async () => {
-  let signal: AbortSignal | undefined;
-  const fetchImpl = ((_u: unknown, init: RequestInit) => {
-    signal = init.signal as AbortSignal;
+Deno.test("character budget: a denial returns 429 and no audio, and ElevenLabs is never asked (D328)", async () => {
+  let asked = 0;
+  const fetchImpl = (() => {
+    asked++;
     return Promise.resolve(new Response(new Uint8Array([9, 9]), { status: 200 }));
   }) as typeof fetch;
   const denying = { check: () => Promise.resolve({ allowed: false, retryAfterSec: 11 }) };
@@ -92,27 +92,11 @@ Deno.test("character budget: shared limiter runs in parallel with ElevenLabs; de
   const res = await handler(post({ text: "abc" }));
   assertEquals(res.status, 429);
   assertEquals(res.headers.get("retry-after"), "11");
-  assertEquals(signal?.aborted, true);
+  assertEquals(asked, 0);
   assertEquals((await res.json()).error.code, "rate_limited");
 });
 
-Deno.test("limiter and ElevenLabs overlap (total ~ max, not sum)", async () => {
-  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-  const ok = async () => {
-    await sleep(60);
-    return { allowed: true, retryAfterSec: 0 };
-  };
-  const fetchImpl = (async () => {
-    await sleep(60);
-    return new Response(new Uint8Array([1]), { status: 200 });
-  }) as typeof fetch;
-  const { handler } = setup({ rateLimiter: { check: ok, checkMany: ok } }, fetchImpl);
-  const t = performance.now();
-  const res = await handler(post({ text: "abc" }));
-  const dt = performance.now() - t;
-  assertEquals(res.status, 200);
-  assert(dt < 105, `expected overlap (<105 ms), got ${dt.toFixed(0)} ms`);
-});
+// D328 (Oscar L2): the limiter and ElevenLabs no longer overlap (the budget first): tts/d328_test.ts
 
 Deno.test("GET x-warm:1 -> 204 and triggers warm-up without auth", async () => {
   let warmed = 0;
@@ -265,7 +249,7 @@ Deno.test("D67: voice_settings are validated and forwarded; the demo ignores the
   );
 });
 
-Deno.test("K14: v4 Turbo by default; a 5xx or a slow start goes once to Flash; quota does not", async () => {
+Deno.test("K14: v4 Turbo by default; a 5xx goes once to Flash (D328: not a slow start); quota does not", async () => {
   const audio = () => new Response(new Uint8Array([9]), { status: 200, headers: { "content-type": "audio/mpeg" } });
   const models: string[] = [];
   const t1 = setup({}, (_u, init) => {
@@ -280,19 +264,7 @@ Deno.test("K14: v4 Turbo by default; a 5xx or a slow start goes once to Flash; q
   assertEquals(models, ["eleven_v4_turbo", "eleven_flash_v2_5"]);
   assertEquals(t1.recs[0].model, "eleven_flash_v2_5");
 
-  const slow: string[] = [];
-  const t2 = setup({ config: { ...DEFAULT_TTS_CONFIG, voiceId: VOICE, voices: [], firstByteMs: 50 } }, (_u, init) => {
-    const m = JSON.parse(init!.body as string).model_id;
-    slow.push(m);
-    if (m === "eleven_v4_turbo") {
-      return new Promise((_res, rej) => init!.signal!.addEventListener("abort", () => rej(new DOMException("a", "AbortError"))));
-    }
-    return Promise.resolve(audio());
-  });
-  const r2 = await t2.handler(post({ text: "Sju." }));
-  assertEquals(r2.status, 200);
-  await r2.arrayBuffer();
-  assertEquals(slow, ["eleven_v4_turbo", "eleven_flash_v2_5"]);
+  // D328: a slow start no longer goes to Flash (the first call may already be billed); tts/d328_test.ts
 
   const q: string[] = [];
   const t3 = setup({}, (_u, init) => {
