@@ -6,8 +6,8 @@ import XCTest
 /// scenes, which A188 makes pictures of that build (`-LumenScreenshot`, Debug only):
 /// (1) `settingsAdvanced`: Avancerat folded out, but no Diagnostik (`settings.rawTranscript`, `settings.diagnostics`);
 ///     the control is another Avancerat row (`settings.customCommands`), so the screen really is the folded-out one.
-/// (2) `canDo` ("Vad kan EarMind?"): no row says "Kommer snart" and nothing names Spotify; the control is that rows
-///     are there at all.
+/// (2) `canDo` ("Vad kan EarMind?"): no row says "Kommer snart" and the row "Spotify" (kör spellistan) is gone; the
+///     built row "Öppna musik" (it opens Spotify) stays. The control is that rows are there at all.
 /// The test build itself keeps Diagnostik (T3 and T63 open the rows every night). The voice saying EarMind is not
 /// heard here (no hook for what is spoken); Angela Schrute's unit tests cover the three lines. `scripts/apptest/t75.sh`
 /// (t62.sh with TEST=A188Tests) also checks the built app's Info.plist for Spotify. Simulator only.
@@ -72,11 +72,16 @@ final class A188Tests: XCTestCase {
         }
         shot("t75-vad-kan-earmind")
         let soon = texts.filter { $0.localizedCaseInsensitiveContains("kommer snart") || $0.localizedCaseInsensitiveContains("coming soon") }
-        let spotify = texts.filter { $0.localizedCaseInsensitiveContains("spotify") }
+        // Run 48991292330: "Öppna musik" ("Öppnar Spotify med sökningen") is a built row and stays (it opens Spotify, or
+        // the web). What A188 hides is the row "Spotify" that said Kommer snart ("EarMind, kör spellistan Plugg").
+        let spotify = texts.filter { label in
+            let head = label.split(separator: ",").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
+            return head.caseInsensitiveCompare("Spotify") == .orderedSame || label.localizedCaseInsensitiveContains("kör spellistan")
+        }
         log.append("canDo: \(texts.count) texts; 'Kommer snart': \(soon.isEmpty ? "none" : soon.joined(separator: " | ")); Spotify: \(spotify.isEmpty ? "none" : spotify.joined(separator: " | "))")
         XCTAssertGreaterThan(texts.count, 10, "T75: 'Vad kan EarMind?' has almost no rows, so the search proves nothing")
         XCTAssertTrue(soon.isEmpty, "T75 (A188): 'Vad kan EarMind?' in the screenshot says Kommer snart: \(soon.joined(separator: " | "))")
-        XCTAssertTrue(spotify.isEmpty, "T75 (A188): 'Vad kan EarMind?' in the screenshot names Spotify: \(spotify.joined(separator: " | "))")
+        XCTAssertTrue(spotify.isEmpty, "T75 (A188): 'Vad kan EarMind?' in the screenshot shows the Spotify row: \(spotify.joined(separator: " | "))")
     }
 
     // MARK: - Helpers
