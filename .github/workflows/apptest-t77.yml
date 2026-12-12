@@ -1,0 +1,82 @@
+name: Apptest T77 (tangentbordet, bilder)
+
+# Toby (moln) 2026-12-12: T77 (Angela Fable's D324, D319) with its pictures pushed to the branch toby/t77-shots (the
+# test's screenshots, one strip of frames per tap, the logs), because the artifact cannot be opened from the cloud
+# sessions. The same test runs every night in apptest-nightly.yml. Manual only. Simulator only, never a device.
+on:
+  workflow_dispatch:
+    inputs:
+      app_ref:
+        description: "Branch or commit whose app code to test (empty = this branch)."
+        required: false
+        default: ""
+
+concurrency:
+  group: apptest-t77
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  t77:
+    name: T77 keyboard pictures (Simulator)
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: App code from app_ref
+        if: inputs.app_ref != ''
+        run: |
+          set -euo pipefail
+          git fetch -q origin "${{ inputs.app_ref }}" --depth 1
+          git checkout FETCH_HEAD -- Lumen project.yml
+          git log -1 --format='app from %h %s' FETCH_HEAD
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE_APP"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: T77
+        id: run
+        continue-on-error: true
+        run: |
+          bash scripts/apptest/t77.sh
+          STATUS=$?
+          cat apptest-out/t77/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $STATUS
+
+      - name: Push the pictures to toby/t77-shots
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          brew install pngquant || true
+          mkdir -p pics
+          cp apptest-out/t77/shots/*.png pics/ 2>/dev/null || true
+          cp apptest-out/t77/*.txt apptest-out/t77/summary.md apptest-out/t77/kb.mp4 pics/ 2>/dev/null || true
+          cd pics
+          for f in *.png; do
+            [ -e "$f" ] || continue
+            sips -Z 1200 "$f" >/dev/null
+            pngquant --force --ext .png --quality 60-90 "$f" || true
+          done
+          printf 'run: %s\ncommit: %s\napp_ref: %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" "${{ inputs.app_ref }}" > RUN.txt
+          git init -q -b pictures
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "T77 ${GITHUB_RUN_ID} (${GITHUB_SHA:0:7}) [skip ci]"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "pictures:refs/heads/toby/t77-shots"
+
+      - name: Result
+        if: steps.run.outcome == 'failure'
+        run: exit 1
