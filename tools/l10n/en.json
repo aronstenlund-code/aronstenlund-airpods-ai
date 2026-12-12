@@ -1599,8 +1599,6 @@
  "Väntar på dina AirPods": "Waiting for your AirPods",
  "Väntar på ditt tryck": "Waiting for your press",
  "Vår server är upptagen.": "Our server is busy.",
- "\\\"Nästa låt\\\" och \\\"förra låten\\\" byter låt i Apple Music. Annars: tryck två gånger på AirPods.": "\\\"Nästa låt\\\" and \\\"förra låten\\\" change song in Apple Music. Otherwise: press twice on your AirPods.",
- "\\\"Nästa låt\\\" och \\\"förra låten\\\" byter låt i Spotify när den är kopplad, annars i Apple Music. Annars: tryck två gånger på AirPods.": "\\\"Nästa låt\\\" and \\\"förra låten\\\" change song in Spotify when it is connected, otherwise in Apple Music. Otherwise: press twice on your AirPods.",
  "\\\"Upprepa\\\", \\\"viska\\\", \\\"högre\\\", \\\"kortare\\\", \\\"snabbare\\\" och \\\"utveckla\\\" som hela meningen.": "\\\"Upprepa\\\", \\\"viska\\\", \\\"högre\\\", \\\"kortare\\\", \\\"snabbare\\\" and \\\"utveckla\\\" as the whole sentence.",
  "\\($0.title): \\($0.dots) tryck.": "\\($0.title), presses: \\($0.dots).",
  "\\(CreditText.credits(cost)) · du har \\(CreditText.short(left, .down))": "\\(CreditText.credits(cost)) · you have \\(CreditText.short(left, .down))",
@@ -1810,6 +1808,8 @@
  "åk 8": "Year 8",
  "åk 9": "Year 9",
  "”EarMind, jag har prov i engelska på onsdag”": "”EarMind, jag har prov i engelska på onsdag”",
+ "”Nästa låt” och ”förra låten” byter låt i Apple Music. Två tryck på AirPods ger också nästa låt.": "“Next song” and “previous song” change the song in Apple Music. Pressing your AirPods twice also skips to the next song.",
+ "”Nästa låt” och ”förra låten” byter låt i Spotify när den är kopplad, annars i Apple Music. Två tryck på AirPods ger också nästa låt.": "“Next song” and “previous song” change the song in Spotify when it is connected, otherwise in Apple Music. Pressing your AirPods twice also skips to the next song.",
  "”Säg mina svar” är av i Inställningar. EarMind svarar själv tills du sätter på det.": "“Say my answers” is off in Settings. EarMind answers by itself until you turn it on.",
  "−\\(percent) %": "−\\(percent)%",
  "✓ Tillåtet": "✓ Allowed"

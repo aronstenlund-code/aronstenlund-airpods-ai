@@ -32,6 +32,8 @@ Igenkänningen är orörd: både "Lumen" och "EarMind" väcker appen, som förut
    versionen (Client ID saknas)." Raden visas nu bara för testare. Fotnoten lovar inte längre en koppling som inte
    finns: *"Nästa låt" och "förra låten" byter låt i Apple Music. Annars: tryck två gånger på AirPods.* Orden är
    mina; Kelly får en rad.
+   **Tillägg 14:52:** Kelly har skrivit om fotnoten, och hennes ord ligger på main: *”Nästa låt” och ”förra låten”
+   byter låt i Apple Music. Två tryck på AirPods ger också nästa låt.* På engelska citeras de engelska kommandona.
 3. **"Spela lugn pluggmusik" fungerar som förut.** Appen frågade först om Spotify var installerat, och det kräver
    frågeschemat. Nu försöker den öppna Spotify direkt, och webblänken tar över om det inte går. Raden "Öppna musik
    – Öppnar Spotify med sökningen" står kvar, eftersom den funktionen finns.

@@ -180,9 +180,9 @@ private struct MusicPlayersSection: View {
             Text("Musik")
         } footer: {
             if music.spotify != nil {
-                Text("\"Nästa låt\" och \"förra låten\" byter låt i Spotify när den är kopplad, annars i Apple Music. Annars: tryck två gånger på AirPods.")
+                Text("”Nästa låt” och ”förra låten” byter låt i Spotify när den är kopplad, annars i Apple Music. Två tryck på AirPods ger också nästa låt.")
             } else { // A188 (D319): no Spotify link in this build, so the line does not promise one
-                Text("\"Nästa låt\" och \"förra låten\" byter låt i Apple Music. Annars: tryck två gånger på AirPods.")
+                Text("”Nästa låt” och ”förra låten” byter låt i Apple Music. Två tryck på AirPods ger också nästa låt.") // Kelly 2026-12-12
             }
         }
         .onAppear { spotifyStatus = music.spotify?.status ?? "" }
