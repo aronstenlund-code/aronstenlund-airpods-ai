@@ -59,6 +59,8 @@ struct RepetitionHomeSection: View {
     @State private var keyboardIsUp = false
     /// D313: the keys have slid all the way up (`SayKeyboard.Foot`).
     @State private var keyboardHasArrived = false
+    /// D313: how long the keys take to come up (`SayKeyboard.arrival`).
+    @State private var keyboardArrival = 0.25
     /// A153: where the keyboard with its row begins, and where the strip under that row ends (both on the screen).
     @State private var keyboardTop: CGFloat?
     @State private var keyboardStripBottom: CGFloat?
@@ -141,7 +143,17 @@ struct RepetitionHomeSection: View {
                 bottomRow
             }
         }
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardIsUp = true }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { note in
+            keyboardArrival = SayKeyboard.arrival(from: note)
+            keyboardIsUp = true
+        }
+        // D313: the ground under the row comes when the keys are there; the system's "did show" (below) came half
+        // a second later in the recording and is kept as the last word. Ended by itself when the keyboard goes.
+        .task(id: keyboardIsUp) {
+            guard keyboardIsUp, !keyboardHasArrived else { return }
+            try? await Task.sleep(for: .seconds(keyboardArrival))
+            if !Task.isCancelled { keyboardHasArrived = true }
+        }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in keyboardHasArrived = true }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
             keyboardIsUp = false

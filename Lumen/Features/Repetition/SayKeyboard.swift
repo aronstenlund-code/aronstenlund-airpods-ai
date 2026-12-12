@@ -64,6 +64,15 @@ enum SayKeyboard {
         return hasArrived ? .filled : .clear
     }
 
+    /// How long after the system's notice the keys are in their place, in seconds: the system's own time for the
+    /// keyboard's way up (a quarter of a second when it does not say), within 0.1 and 0.35. The system's "did show"
+    /// came about half a second after the keys stood still in the recording of 2026-12-12 (48982021549), and the
+    /// ground under the row is not kept waiting for that.
+    static func arrival(from note: Notification) -> Double {
+        let said = note.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double
+        return min(max(said ?? 0.25, 0.1), 0.35)
+    }
+
     /// The card's own Spela cannot be pressed while the keyboard is up: the keyboard (with its row) covers it, wholly
     /// or in part, or it has been scrolled away above the screen.
     /// - `button`: the button's top and bottom on the screen; nil = not measured, and then the answer is the safe

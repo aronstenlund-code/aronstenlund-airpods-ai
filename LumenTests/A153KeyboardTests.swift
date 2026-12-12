@@ -62,6 +62,19 @@ import UIKit
         #expect(SayKeyboard.foot(isUp: false, hasArrived: true) == .row, "on its way down: the row is back at once")
     }
 
+    /// D313 (the second recording, 48982021549): the system's "did show" came about half a second after the keys
+    /// stood still, and the ground came with it. Now it comes when the keys are there, by the system's own time.
+    @Test func theGroundComesWhenTheKeysAreThereByTheSystemsOwnTime() {
+        func willShow(_ seconds: Double?) -> Notification {
+            let info: [AnyHashable: Any]? = seconds.map { [UIResponder.keyboardAnimationDurationUserInfoKey: $0] }
+            return Notification(name: UIResponder.keyboardWillShowNotification, object: nil, userInfo: info)
+        }
+        #expect(SayKeyboard.arrival(from: willShow(0.25)) == 0.25)
+        #expect(SayKeyboard.arrival(from: willShow(nil)) == 0.25, "not said: the system's usual time")
+        #expect(SayKeyboard.arrival(from: willShow(0.9)) == 0.35, "a long settling is not waited for")
+        #expect(SayKeyboard.arrival(from: willShow(0)) == 0.1, "at once (Reduce Motion, a keyboard that changes): no flash before it")
+    }
+
     @Test func theRowSaysTheCostAndIsShorterOnANarrowScreen() {
         // Kelly (2026-11-19): the cost stands in the row above the keyboard.
         #expect(SayKeyboard.costWords("120 krediter", narrow: false) == "120 krediter")
