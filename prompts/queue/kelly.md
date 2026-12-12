@@ -403,3 +403,5 @@ Aron (2026-11-08): demosidan måste bli väldigt bra.
 - [x] **Från Deangelo 2026-12-12 (D313):** docs/appstore mot D305, D306, D319, D322. _Kelly (moln) 17:00: inga namn, ingen Rothman, ingen mejl, inget Spotify/kommer snart; punkt 4 rättad (välkomsten i första meningen), connect-lista rättad → `reports/2026-12-12-1700-kelly-appstore-kontroll-d305-d322.md`._
 
 - [x] **Från Deangelo 2026-12-12 (D313):** site/ och earmind.vercel.app mot D305, D306, D319, D322. _Kelly (moln) 17:45: rent utom fyra "Kommer snart"-rader på /sv (bland dem Spotify), borttagna och live; krediterna stämmer med appen → `reports/2026-12-12-1745-kelly-site-kontroll-d305-d322.md`._
+
+- [x] **Från Deangelo 2026-12-12 (D313):** butiksbilderna mot D305, D306, D319, D322. _Kelly (moln) 18:30: alla 18 (6,9 tum, sv/en; appen är bara för iPhone) rena – ingen Diagnostik, Spotify, Kommer snart eller namn, krediterna som i appen; inga bilder att ta om → `reports/2026-12-12-1830-kelly-butiksbilder-kontroll-d305-d322.md`._
