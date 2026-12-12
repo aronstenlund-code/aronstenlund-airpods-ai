@@ -1,0 +1,5 @@
+run: 48979776499
+commit: eaca91f86e88c8c467174aeb0b00dd45e2c9aeab
+device: iPad (A16)
+text_size: default
+languages: sv
