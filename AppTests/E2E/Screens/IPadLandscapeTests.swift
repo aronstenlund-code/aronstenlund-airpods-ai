@@ -71,10 +71,14 @@ final class IPadLandscapeTests: XCTestCase {
         if name.contains("repSayKeyboard") {
             if keyboard.exists {
                 // D324 (Fable): with the keyboard up Spela is in the row above the keys (`say.keyboardPlay`).
-                let inRow = app.descendants(matching: .any).matching(identifier: "say.keyboardPlay").firstMatch
+                // Run 48996277973: the app has no `say.keyboardPlay` yet (asked of Fable), so the row's Spela is also
+                // found by its words in the toolbar ("Spela nu …").
+                let byId = app.descendants(matching: .any).matching(identifier: "say.keyboardPlay").firstMatch
+                let byWords = app.toolbars.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Spela'")).firstMatch
+                let inRow = byId.exists ? byId : byWords
                 let play = inRow.exists ? inRow : app.descendants(matching: .any).matching(identifier: "say.play").firstMatch
                 let above = play.exists && play.frame.maxY <= keyboard.frame.minY + 1
-                log.append("  keyboard \(Self.describe(keyboard.frame)); Spela (\(play.identifier)) exists \(play.exists), hittable \(play.exists && play.isHittable), \(play.exists ? Self.describe(play.frame) : "-"), above the keyboard \(above)")
+                log.append("  keyboard \(Self.describe(keyboard.frame)); Spela (\(play.identifier.isEmpty ? play.label : play.identifier)) exists \(play.exists), hittable \(play.exists && play.isHittable), \(play.exists ? Self.describe(play.frame) : "-"), above the keyboard \(above)")
                 if !(play.exists && play.isHittable && above) { log.append("  FYND: Spela kan inte nås ovanför tangentbordet") }
                 let toolbar = app.toolbars.firstMatch
                 if toolbar.exists {
