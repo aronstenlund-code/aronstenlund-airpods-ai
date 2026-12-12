@@ -1,5 +1,5 @@
 // POST /functions/v1/study-cards - D81 study cards + five test questions from a Provläge summary (Haiku).
-import { extraOriginsFromEnv, withCors } from "../_shared/cors.ts";
+import { extraOriginsFromEnv, withModelTest } from "../_shared/cors.ts";
 import { createJwtAuthenticator } from "../_shared/auth.ts";
 import { SupabaseRateLimiter } from "../_shared/ratelimit.ts";
 import { restDbFromEnv } from "../_shared/restdb.ts";
@@ -21,4 +21,5 @@ const handler = createCardsHandler({
   config: { ...DEFAULT_CARDS_CONFIG, model: env.get("CARDS_MODEL") || undefined },
 });
 
-Deno.serve(withCors(handler, extraOriginsFromEnv()));
+// Oscar 18:38 fynd 1: withTestMode, so a test request gets the fake model (answer/llm/fake.ts)
+Deno.serve(withModelTest("study-cards", handler, extraOriginsFromEnv()));

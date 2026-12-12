@@ -503,7 +503,7 @@ final class DrillClient: DrillMaking {
     }
 
     /// A85: the real cause is logged (status or URLError code, bytes sent, time, network), a dropped connection is tried
-    /// once more (D326: never after a time-out for `drill` and `drill_answers`), and "offline" is said only when the
+    /// once more (D326: never after a time-out for `drill`, `drill_answers` and `drill_one`), and "offline" is said only when the
     /// phone has no network at all.
     private func call(_ body: [String: Any], timeout: TimeInterval) async throws(DrillMakingError) -> Reply {
         let action = body["action"] as? String ?? ""
@@ -564,10 +564,11 @@ final class DrillClient: DrillMaking {
 
     /// D326 (Oscar's M1): making an exam and writing its answers are chains of model calls that can take longer than
     /// the app waits, and the server does not know a second try from a new exam. After the app's own time limit the
-    /// whole chain would be paid for again, so these two say so at once.
-    static let notAskedAgainAfterTimeOut: Set<String> = ["drill", "drill_answers"]
+    /// whole chain would be paid for again, so these say so at once. `drill_one` too (Oscar, 2026-12-12): the app and
+    /// the server's model call both wait 60 s, so an answer that comes just too late would be paid for twice.
+    static let notAskedAgainAfterTimeOut: Set<String> = ["drill", "drill_answers", "drill_one"]
 
-    /// One more try for a connection that broke; for `drill` and `drill_answers` never after a time-out (D326).
+    /// One more try for a connection that broke; for the calls above never after a time-out (D326).
     static func isWorthOneMoreTry(_ code: URLError.Code, action: String) -> Bool {
         if code == .timedOut, notAskedAgainAfterTimeOut.contains(action) { return false }
         return isTransient(code)

@@ -1,5 +1,5 @@
 import { english, userLang } from "./i18n.ts";
-import { currentTest, runWithTest, testMode, testTag } from "./testmode.ts";
+import { currentTest, jwtClaims, runWithTest, testMode, testTag, withTestMode } from "./testmode.ts";
 
 /**
  * D62: browsers may call the functions from the GitHub Pages demo and from localhost (for development) only.
@@ -55,11 +55,13 @@ export function withCors(
     }
     // D326: every model function is wrapped here, so a test header reaches the model layer (answer/llm/fake.ts) even
     // where the function has no test mode of its own; a function's own (fuller) test context wins
+    // Oscar 18:38 fynd 2: a test account (D308, app_metadata/user_metadata.test, set by registerTest) without the
+    // header is test traffic too (unverified claims: being marked a test only takes the real model away)
     const t = req.headers.get("x-earmind-test");
     const run = () => handler(req);
-    const res = await toUserLanguage(req, await (t !== null && !currentTest()
+    const res = await toUserLanguage(req, await (currentTest() ? run() : t !== null
       ? runWithTest({ test: true, reason: "header", userId: null, mode: testMode(t), tag: testTag(t), header: t }, run)
-      : run()));
+      : testAccount(req) ? runWithTest({ test: true, reason: "account", userId: testAccount(req) }, run) : run()));
     if (!origin) return res;
     const h = new Headers(res.headers);
     if (originAllowed(origin, extra)) {
@@ -73,6 +75,21 @@ export function withCors(
     h.append("vary", "Origin");
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
   };
+}
+
+/** The account id when the (unverified) JWT says the account is a test account (D308), else null. */
+function testAccount(req: Request): string | null {
+  const c = jwtClaims(req);
+  const meta = (k: string) => (c?.[k] as Record<string, unknown> | undefined)?.test === true;
+  return meta("app_metadata") || meta("user_metadata") ? (typeof c?.sub === "string" ? c.sub : "") : null;
+}
+
+/**
+ * Oscar 18:38 fynd 1: a function that calls the model is served as withCors(withTestMode(fn, handler)): the test
+ * context (header, test account, script, CI) is set before the model is asked, so answer/llm/fake.ts answers a test.
+ */
+export function withModelTest(fn: string, handler: (req: Request) => Promise<Response>, extra: string[] = []): (req: Request) => Promise<Response> {
+  return withCors(withTestMode(fn, handler), extra);
 }
 
 /**

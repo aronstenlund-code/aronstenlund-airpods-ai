@@ -25,10 +25,11 @@ export function realModelAllowed(header: string | null | undefined): boolean {
   return words.includes(REAL_MODEL_TAG) || words.includes(REAL_EVAL_TAG);
 }
 
-/** A request whose x-earmind-test header the model must not see (header tests only; the D300 tag excepted). */
+/** A test request the real model must not see: the x-earmind-test header, or (Oscar 18:38 fynd 2) a test account
+ *  (D308) without it. Only the hand-run tags (D300, D327) get through. Script and CI requests are not blocked. */
 export function blockedTest(): boolean {
   const t = currentTest();
-  return t?.reason === "header" && !realModelAllowed(t.header);
+  return (t?.reason === "header" || t?.reason === "account") && !realModelAllowed(t.header);
 }
 
 export class TestModelError extends Error {
@@ -106,6 +107,17 @@ export class FakeTestModel implements LLMProvider {
     if (sys.startsWith("You write extra questions")) {
       const from = 100 + jsonIn(u, "kept").length;
       return JSON.stringify({ questions: Array.from({ length: count(u, 1) }, (_, k) => question(from + k)) });
+    }
+    // Oscar 18:38: Mina svar and the study cards in their own format, so d326-live.py sees 200 in all five functions
+    if (sys.startsWith("A Swedish student is writing their own answers") || sys.startsWith("A Swedish student recorded a perfect answer")) {
+      return JSON.stringify({ q: tag(u, "question") || "Testfråga?", answer: FIXED_TEST_ANSWER });
+    }
+    if (sys.startsWith("You correct spelling in a Swedish student's saved exam question")) {
+      return JSON.stringify({ q: tag(u, "q"), a: tag(u, "a") });
+    }
+    if (sys.startsWith("You make study material for a student in Sweden")) {
+      const card = (k: number) => ({ q: `Testkort ${k}?`, a: FIXED_TEST_ANSWER });
+      return JSON.stringify({ cards: Array.from({ length: count(u, 3) }, (_, k) => card(k + 1)), test: Array.from({ length: 5 }, (_, k) => card(k + 101)) });
     }
     return FIXED_TEST_ANSWER;
   }

@@ -90,6 +90,16 @@ Från omtestet av K131, 2 dec 08:41. Alla tre blir svaga träffar, som Oscars `i
    - sedan O112 H1 med några få anrop;
    - annars väntar de punkterna.
 
+## Tillägg 19:15 (Oscars fynd 1 och 2, före nyckeln)
+
+- Följer med Deploy backend i steg 2:
+  - `withModelTest` (`withTestMode`) i help, my-answers, study-cards, study-profile och memory;
+  - testkonton (D308) utan huvud får också låtsasmodellen, i alla nio funktioner.
+- **Steg 3b, `d326-live.py`,** kontrollerar nu alla fem och ska ge 5 av 5 PASS innan nyckeln sätts:
+  - help, my-answers och study-cards ska ge låtsastexten;
+  - study-profile och memory ska ge 200 med 0 input-tokens.
+- Rapport: `reports/2026-12-12-1915-kevin-oscar-fynd-testlage-fem.md`.
+
 ## Tillägg 17:50 (D326, före nyckeln)
 
 - **(1)** Nattschemat i `nightly-eval.yml` är borta. Det gäller från pushen till main och behöver ingen deploy.
