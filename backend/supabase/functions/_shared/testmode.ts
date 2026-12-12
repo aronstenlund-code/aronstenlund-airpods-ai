@@ -29,9 +29,15 @@ export interface TestInfo {
    * holds back only the same tester's audio for a while, never everyone's test audio.
    */
   tag?: string;
+  /**
+   * K138 (Toby 2 dec, D308): the word `credits` in x-earmind-test AND a GitHub Actions address (the platform's
+   * x-forwarded-for, O100 S1b) = the wallet shows TEST_CREDITS and charges nothing (_shared/wallet.ts withTestCredits).
+   * Anyone can send the header; nobody can fake the address. Without the word (T55's exact credits) nothing changes.
+   */
+  credits?: boolean;
 }
 export function testTag(v: string | null): string {
-  const w = (v ?? "").toLowerCase().split(/\s+/).filter((x) => x && x !== "unavailable" && x !== "slow" && x !== "question")[0] ?? "";
+  const w = (v ?? "").toLowerCase().split(/\s+/).filter((x) => x && x !== "unavailable" && x !== "slow" && x !== "question" && x !== "credits")[0] ?? "";
   return w.replace(/[^a-z0-9-]/g, "").slice(0, 30) || "x";
 }
 
@@ -209,7 +215,8 @@ export function detectTest(req: Request, ownerEmails: string[] = []): TestInfo {
   const userId = typeof c?.sub === "string" ? c.sub : null;
   if (req.headers.has("x-earmind-test")) {
     const h = req.headers.get("x-earmind-test");
-    return { test: true, reason: "header", userId, mode: testMode(h), tag: testTag(h) };
+    const credits = /\bcredits\b/i.test(h ?? "") && fromCi(req);
+    return { test: true, reason: "header", userId, mode: testMode(h), tag: testTag(h), credits };
   }
   if (isOwnerClaims(c, ownerEmails)) return { test: false, reason: null, userId };
   const meta = (k: string) => (c?.[k] as Record<string, unknown> | undefined)?.test === true;
@@ -321,7 +328,9 @@ export function withTestMode(
   return async (req) => {
     if (req.method === "OPTIONS") return handler(req);
     // a request with the test header is test traffic whatever the ranges say: it does not wait for them (K100)
-    if (req.headers.has("x-earmind-test")) void loadCiRanges().catch(() => {});
+    // K138: except when it asks for test credits: those need the address checked against the ranges
+    const h = req.headers.get("x-earmind-test");
+    if (h !== null && !/\bcredits\b/i.test(h)) void loadCiRanges().catch(() => {});
     else await loadCiRanges();
     const info = detectTest(req, opts.ownerEmails ?? (Deno.env.get("OWNER_EMAIL") ?? "").split(","));
     if (info.test) {

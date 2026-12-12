@@ -1056,7 +1056,8 @@ export function createDrillHandler(deps: DrillDeps) {
     const q = cost > 0 ? await deps.db.useQuota(user.id, cost) : null;
     if (q) {
       if (!q.ok) return json(creditsRefused(cost, q.used, q.lim, now()), 402);
-      if (!q.unlimited) drill.charged_chars = (existing?.charged_chars ?? 0) + cost; // K93: an admin is charged nothing
+      // K93: an admin is charged nothing; K138: neither is a CI test on test credits (so nothing can be refunded)
+      if (!q.unlimited && !q.testCredits) drill.charged_chars = (existing?.charged_chars ?? 0) + cost;
     }
     // K95 (D220): the files made new get their tags now (Haiku), only those; the words are checked in code (style.ts)
     if (style && deps.styler && fresh.length) {
