@@ -2774,6 +2774,14 @@ final class ListeningModel: TranscriptSink, AnswerSink {
             repeatGuard.record(request.query, at: Date())
         }
         if persona?.social == nil, deliverAhead(for: request) { return } // D80: ready the moment the pause is over
+        // D323: the same words while their answer is still on its way (a double press, the same final delivered once
+        // more after AirPods reconnected or the app came back) are not sent to the server a second time. The answer
+        // that is coming is the answer.
+        if answerIsOnItsWay(for: request) {
+            controller.log("The same question is already being answered: not sent again (D323)")
+            controller.turns.dropped(request.query, mode: mode.rawValue, trigger: request.trigger.rawValue, reason: "already being answered")
+            return
+        }
         discardAhead(reason: "a different turn")
         controller.turns.finish(currentTurnID, outcome: .interrupted, reason: "a newer turn: \(request.query)")
         currentPersona = persona?.persona
@@ -2809,6 +2817,19 @@ final class ListeningModel: TranscriptSink, AnswerSink {
             return
         }
         answers.answer(request, context: sent, persona: persona)
+    }
+
+    /// D323: how long a question in flight stands in the way of the same words (the request's own time limit). After
+    /// that the words are sent again, so a call that hangs never makes a question impossible to ask.
+    static let sameQuestionInFlight: TimeInterval = 30
+
+    /// D323: the answer engine is answering these very words now (case, punctuation and spacing do not matter).
+    private func answerIsOnItsWay(for request: ActivationRequest) -> Bool {
+        guard case .answering(let query) = answers.status else { return false }
+        let key = AheadAnswer.key(query)
+        guard !key.isEmpty, key == AheadAnswer.key(request.query) else { return false }
+        guard let asked = answerRequestedAt else { return false }
+        return Date().timeIntervalSince(asked) < Self.sameQuestionInFlight
     }
 
     private func context(for request: ActivationRequest) -> AnswerContext {
