@@ -90,6 +90,21 @@ Från omtestet av K131, 2 dec 08:41. Alla tre blir svaga träffar, som Oscars `i
    - sedan O112 H1 med några få anrop;
    - annars väntar de punkterna.
 
+## Tillägg 20:50: listan är körbar i en följd
+
+Actions → **Kevin release**. Kör först läget `dry-run`, sedan `release`. Steg 1–5 och 3b ovan ligger i den ordningen:
+1. token;
+2. tester;
+3. migrationer;
+4. Deploy backend och röktest;
+5. `d326-live.py`;
+6. `k136-k138-live.py`;
+7. `k130-live.py`.
+
+Körningen stannar vid första fel. Sammanfattningen säger när Aron får sätta Anthropic-nyckeln. Steg 6 (nyckeln, D300) och Team ID-stegen görs fortfarande för hand.
+
+Planen för att backa står i `reports/2026-12-12-2050-kevin-lugn-driftsattning.md`.
+
 ## Tillägg 20:10 (D328, tts)
 
 - Budgeten i `tts` kontrolleras före anropet till ElevenLabs.

@@ -1,0 +1,204 @@
+name: Kevin release
+
+# Kevin (moln, 2026-12-12, Deangelo): the deploy list (reports/2026-12-12-1420-kevin-k138-k139-testkrediter-falsklarm.md)
+# in one run that stops at the first error and writes what went well. Started by Kevin once Aron's new
+# SUPABASE_ACCESS_TOKEN is in place. Rollback plan: reports/2026-12-12-2050-kevin-lugn-driftsattning.md.
+#
+# Order (D327): token -> backend tests -> migrations -> Deploy backend (deploy-backend.yml's own deploy and smoke test,
+# word for word) -> d326-live.py (test traffic gets the fake model) -> the other live checks -> ONLY THEN may Aron set
+# the new ANTHROPIC_API_KEY. This workflow never touches the Anthropic key and makes no model or ElevenLabs call.
+#
+# mode:
+#   dry-run             token, snapshot and the migration plan only; changes nothing (run this first)
+#   release             everything above, in order
+#   rollback-functions  deploys the functions as they were at rollback_ref (default: the last good deploy, 2 Dec)
+#   rollback-migration  runs scripts/kevin-release/rollback/<rollback_version>.sql (refuses if data would be lost)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run, release, rollback-functions or rollback-migration"
+        required: true
+        type: choice
+        default: dry-run
+        options: [dry-run, release, rollback-functions, rollback-migration]
+      rollback_ref:
+        description: "rollback-functions: the commit to deploy (default: last good deploy 2026-12-02 07:40)"
+        required: false
+        type: string
+        default: 2e35c4b6e0b4689570e5823c516a1f8ac97f8713
+      rollback_version:
+        description: "rollback-migration: the version, e.g. 20261212150000"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# the same group as deploy-backend.yml: never two deploys at once
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false
+
+env:
+  PROJECT_REF: xjczbzfkmbjdebwlccki
+  MODE: ${{ inputs.mode }}
+  # in order (the deploy list, step 1)
+  RELEASE_MIGRATIONS: >-
+    20261205160000_k136_web_contact.sql
+    20261209190000_k137_earmind_products.sql
+    20261212150000_k140_review_accounts.sql
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.mode == 'rollback-functions' && inputs.rollback_ref || 'main' }}
+      # rollback-functions runs the deploy as it was at rollback_ref, with this run's own helper scripts from main
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-tools
+          sparse-checkout: scripts/kevin-release
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: PyYAML (scripts/kevin-release/step.py)
+        run: pip install --quiet pyyaml
+
+      - name: 1 Token (SUPABASE_ACCESS_TOKEN)
+        id: token
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          [ -n "$SUPABASE_ACCESS_TOKEN" ] || { echo "::error::SUPABASE_ACCESS_TOKEN is missing"; exit 1; }
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://api.supabase.com/v1/projects/$PROJECT_REF" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN")
+          echo "project -> HTTP $code (expected 200)"
+          [ "$code" = "200" ] || { echo "::error::The token does not work (HTTP $code). Aron: a new token, nothing else is run."; exit 1; }
+
+      - name: 2 Snapshot (for a rollback)
+        id: snapshot
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          set -eo pipefail
+          mkdir -p out
+          curl -sf "https://api.supabase.com/v1/projects/$PROJECT_REF/functions" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            | jq '[.[] | {slug, version, status, updated_at, verify_jwt}] | sort_by(.slug)' > out/functions-before.json
+          echo "functions before: $(jq length out/functions-before.json)"; jq -c '.[]' out/functions-before.json
+          # secret NAMES only (never values): shows whether ANTHROPIC_API_KEY exists, not what it is
+          # (not fatal: the token may lack the secrets scope)
+          curl -sf "https://api.supabase.com/v1/projects/$PROJECT_REF/secrets" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            | jq '[.[].name] | sort' > out/secret-names.json || echo '"not readable with this token"' > out/secret-names.json
+          echo "ANTHROPIC_API_KEY present: $(jq 'if type=="array" then index("ANTHROPIC_API_KEY") != null else "?" end' out/secret-names.json)"
+          echo "last good deploy (rollback default): ${{ inputs.rollback_ref }}"
+
+      - name: 3 Migration plan
+        id: plan
+        if: inputs.mode == 'dry-run' || inputs.mode == 'release'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          DRY: "1"
+        run: bash main-tools/scripts/kevin-release/migrate.sh
+
+      - uses: denoland/setup-deno@v2
+        if: inputs.mode == 'release' || inputs.mode == 'rollback-functions'
+        with:
+          deno-version: v2.x
+      - name: 4 Backend tests (nothing changes if one fails)
+        id: tests
+        if: inputs.mode == 'release'
+        working-directory: backend
+        run: deno task test
+
+      - name: 5 Migrations (in order, each with its check)
+        id: migrate
+        if: inputs.mode == 'release'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: bash main-tools/scripts/kevin-release/migrate.sh
+
+      - uses: supabase/setup-cli@v1
+        if: inputs.mode == 'release' || inputs.mode == 'rollback-functions'
+        with:
+          version: 3.0.0
+      - name: 6 Deploy backend (deploy-backend.yml's own deploy step)
+        id: deploy
+        if: inputs.mode == 'release' || inputs.mode == 'rollback-functions'
+        working-directory: backend
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          python3 ../main-tools/scripts/kevin-release/step.py ../.github/workflows/deploy-backend.yml "Deploy functions" > /tmp/deploy.sh
+          echo "deploying from $(git rev-parse --short HEAD)"
+          bash -e /tmp/deploy.sh
+      - name: 7 Smoke test (deploy-backend.yml's own)
+        id: smoke
+        if: inputs.mode == 'release' || inputs.mode == 'rollback-functions'
+        run: |
+          python3 main-tools/scripts/kevin-release/step.py .github/workflows/deploy-backend.yml "Smoke test" > /tmp/smoke.sh
+          bash -e /tmp/smoke.sh
+
+      - name: 8 d326-live.py (test traffic gets the fake model; BEFORE the Anthropic key)
+        id: d326
+        if: inputs.mode == 'release'
+        run: python -X utf8 scripts/d326-live.py
+      - name: 9 k136-k138-live.py (contact, ids, test credits)
+        id: k136
+        if: inputs.mode == 'release'
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python -X utf8 scripts/k136-k138-live.py
+      - name: 10 k130-live.py (purchase status, App Attest off)
+        id: k130
+        if: inputs.mode == 'release'
+        run: python -X utf8 scripts/k130-live.py
+
+      - name: Rollback of one migration
+        id: rollback
+        if: inputs.mode == 'rollback-migration'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          ROLLBACK: ${{ inputs.rollback_version }}
+        run: bash main-tools/scripts/kevin-release/migrate.sh
+
+      - name: Summary
+        if: always()
+        env:
+          S_TOKEN: ${{ steps.token.outcome }}
+          S_SNAPSHOT: ${{ steps.snapshot.outcome }}
+          S_PLAN: ${{ steps.plan.outcome }}
+          S_TESTS: ${{ steps.tests.outcome }}
+          S_MIGRATE: ${{ steps.migrate.outcome }}
+          S_DEPLOY: ${{ steps.deploy.outcome }}
+          S_SMOKE: ${{ steps.smoke.outcome }}
+          S_D326: ${{ steps.d326.outcome }}
+          S_K136: ${{ steps.k136.outcome }}
+          S_K130: ${{ steps.k130.outcome }}
+          S_ROLLBACK: ${{ steps.rollback.outcome }}
+        run: |
+          {
+            echo "## Kevin release: $MODE ($(date -u '+%Y-%m-%d %H:%M') UTC)"
+            echo "| steg | utfall |"; echo "|---|---|"
+            for p in "1 token:$S_TOKEN" "2 snapshot:$S_SNAPSHOT" "3 migrationsplan:$S_PLAN" "4 tester:$S_TESTS" "5 migrationer:$S_MIGRATE" \
+                     "6 deploy:$S_DEPLOY" "7 röktest:$S_SMOKE" "8 d326-live:$S_D326" "9 k136-k138-live:$S_K136" "10 k130-live:$S_K130" "rollback:$S_ROLLBACK"; do
+              v="${p#*:}"; [ -n "$v" ] && [ "$v" != "skipped" ] && echo "| ${p%%:*} | $v |"
+            done
+            if [ "$MODE" = "release" ] && [ "$S_D326" = "success" ] && [ "$S_K136" = "success" ] && [ "$S_K130" = "success" ]; then
+              echo; echo "**Klart. Nu (först nu, D327) får Aron sätta den nya ANTHROPIC_API_KEY.**"
+            elif [ "$MODE" = "release" ]; then
+              echo; echo "**Stoppade före slutet. Aron sätter INTE Anthropic-nyckeln.** Backa enligt planen om deploy eller migrationer är gjorda."
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kevin-release-${{ inputs.mode }}
+          path: |
+            out
+            reports/qa/data/*.json
+          retention-days: 30
+          if-no-files-found: ignore
