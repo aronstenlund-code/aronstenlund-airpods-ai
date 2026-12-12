@@ -72,7 +72,7 @@ S1V=0
 if [ -s "$OUT/kb.mov" ] && [ -s "$OUT/kb-taps.txt" ] && command -v ffmpeg >/dev/null; then
   # The recording's own frames and times (variable rate, about 2–6 per second in Actions; run 49019238822).
   W=270; H=585
-  ffmpeg -loglevel error -y -i "$OUT/kb.mov" -vf "scale=$W:$H" -vsync passthrough -pix_fmt gray -f rawvideo "$OUT/logs/kb-gray.raw"
+  ffmpeg -loglevel error -y -i "$OUT/kb.mov" -vf "scale=$W:$H" -fps_mode passthrough -pix_fmt gray -f rawvideo "$OUT/logs/kb-gray.raw"
   ffprobe -v error -select_streams v -show_entries frame=pts_time -of csv=p=0 "$OUT/kb.mov" > "$OUT/logs/kb-pts.txt"
   python3 -I "$ROOT/scripts/apptest/t77_frames.py" "$OUT/logs/kb-gray.raw" $W $H "$OUT/logs/kb-pts.txt" "$OUT/t77-frames.txt"
   S1V=$?

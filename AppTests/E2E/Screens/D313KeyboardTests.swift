@@ -94,9 +94,23 @@ final class D313KeyboardTests: XCTestCase {
             return XCTFail("T77: the last help answer did not come")
         }
         check(last, "after the fifth question")
-        laydown()
+        // Run 49021267958: a swipe on the chat scrolled it to the top and left the keyboard up. The help chat has no
+        // Klar above the keys (its Klar closes the sheet), so the keyboard is dragged down from just above the field,
+        // as a person does (scrollDismissesKeyboard), and the chat is not scrolled first.
+        let keyboard = app.keyboards.firstMatch
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        let x = field.frame.midX
+        let from = origin.withOffset(CGVector(dx: x, dy: field.frame.minY - 12))
+        let to = origin.withOffset(CGVector(dx: x, dy: app.windows.firstMatch.frame.maxY - 10))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldFor: 0.1)
         pause(1.5)
-        log.append("keyboard after laying it down: \(app.keyboards.firstMatch.exists)")
+        log.append("keyboard after dragging it down: \(keyboard.exists); the last answer \(describe(last.frame))")
+        guard !keyboard.exists else {
+            log.append("FYND the keyboard in the help chat could not be laid down (a drag from above the field; no Klar above the keys)")
+            shot("t77-hjalp-tangentbord-kvar")
+            return
+        }
+        shot("t77-hjalp-tangentbord-nere")
         field.tap()
         _ = app.keyboards.firstMatch.waitForExistence(timeout: 5)
         pause(1.5)

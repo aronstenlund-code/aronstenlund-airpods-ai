@@ -2,7 +2,7 @@
 """T77 (Toby (moln)): an empty dark band in the lower part of the screen while the keyboard comes up (D324).
 
 usage: t77_frames.py <gray.raw> <width> <height> <pts.txt> <out.md>
-gray.raw: the recording's own frames (ffmpeg -vsync passthrough -pix_fmt gray -f rawvideo); pts.txt: one time per
+gray.raw: the recording's own frames (ffmpeg -fps_mode passthrough -pix_fmt gray -f rawvideo); pts.txt: one time per
 frame (ffprobe pts_time). The recording has a variable frame rate (about 6 per second in Actions), so time is taken
 from the frames, not from a fixed rate.
 
