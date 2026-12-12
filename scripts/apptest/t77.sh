@@ -70,9 +70,11 @@ kill -INT "$REC" 2>/dev/null; wait "$REC" 2>/dev/null
 cat "$OUT/logs/record.log" | tail -n 3
 S1V=0
 if [ -s "$OUT/kb.mov" ] && [ -s "$OUT/kb-taps.txt" ] && command -v ffmpeg >/dev/null; then
-  W=270; H=585; FPS=30
-  ffmpeg -loglevel error -y -i "$OUT/kb.mov" -vf "fps=$FPS,scale=$W:$H" -pix_fmt gray -f rawvideo "$OUT/logs/kb-gray.raw"
-  python3 -I "$ROOT/scripts/apptest/t77_frames.py" "$OUT/logs/kb-gray.raw" $W $H $FPS "$VSTART" "$OUT/kb-taps.txt" "$OUT/t77-frames.txt"
+  # The recording's own frames and times (variable rate, about 2–6 per second in Actions; run 49019238822).
+  W=270; H=585
+  ffmpeg -loglevel error -y -i "$OUT/kb.mov" -vf "scale=$W:$H" -vsync passthrough -pix_fmt gray -f rawvideo "$OUT/logs/kb-gray.raw"
+  ffprobe -v error -select_streams v -show_entries frame=pts_time -of csv=p=0 "$OUT/kb.mov" > "$OUT/logs/kb-pts.txt"
+  python3 -I "$ROOT/scripts/apptest/t77_frames.py" "$OUT/logs/kb-gray.raw" $W $H "$OUT/logs/kb-pts.txt" "$OUT/t77-frames.txt"
   S1V=$?
   ffmpeg -loglevel error -y -i "$OUT/kb.mov" -vf "scale=392:-2" -c:v libx264 -crf 30 -pix_fmt yuv420p -an "$OUT/kb.mp4" || true
   # One picture per tap: 12 frames from 0.3 s before the tap, every 0.1 s (to see what the dark share was).

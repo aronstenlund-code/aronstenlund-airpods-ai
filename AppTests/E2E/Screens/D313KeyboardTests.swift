@@ -84,7 +84,8 @@ final class D313KeyboardTests: XCTestCase {
             log.append("question \(number + 1): \(question)")
         }
         shot("t77-hjalp-efter-fem")
-        let last = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '1. Tryck Nytt prov'")).firstMatch
+        // Run 49019238822: the chat's label is "EarMind: 1. Tryck Nytt prov.\n2. …" (the speaker first).
+        let last = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '1. Tryck Nytt prov'")).firstMatch
         guard last.waitForExistence(timeout: 10) else {
             log.append("FEL the last answer ('1. Tryck Nytt prov …') did not come")
             // Run 48996281127: what the chat shows instead (the texts, last 25).
