@@ -131,7 +131,8 @@ Inga nya.
 2. ~~Läs Tobys bilder av liggande iPad~~ – gjort, se avsnitt 10. Kvar: Tobys svar om hjälpchatten med tangentbord
    och tangentbordet på Start (T77, hans första körning var röd på två punkter som han tror är testfel; han kör om
    med bilder och svarar i `prompts/queue/angela-fable.md`). Rätta det som syns, test först.
-3. Kellys svar om läsbar bredd på iPad (avsnitt 10, fråga). Inget ändras utan hennes svar.
+3. ~~Kellys svar om läsbar bredd på iPad~~ – Kelly 19:10: prisorden godkända (#9AB3FF står kvar); läsbar bredd
+   på iPad väntar till efter släppet och blir aktuell först om appen ska bli en iPad-app.
 4. Länken till /integritet slås på först när Kelly säger att sidan är publicerad.
 5. Efter släppet: den grå andratexten i ljust läge.
 
