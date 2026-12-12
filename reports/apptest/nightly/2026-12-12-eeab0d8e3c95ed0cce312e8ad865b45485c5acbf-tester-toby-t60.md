@@ -1,4 +1,4 @@
-# Apptest på grenen eeab0d8e3c95ed0cce312e8ad865b45485c5acbf 2026-12-12 (tester från toby/t60) 21:48 (simulatorn, inte enhet, falskt ljud, 0 ElevenLabs)
+# Apptest på grenen eeab0d8e3c95ed0cce312e8ad865b45485c5acbf 2026-12-12 (tester från toby/t60) 22:21 (simulatorn, inte enhet, falskt ljud, 0 ElevenLabs)
 
 - **T24**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)
 - **T27**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)
@@ -7,5 +7,5 @@
 - **T30**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)
 - **T36**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)
 - **T74**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)
-- **T75** A188: App Store-bygget utan Diagnostik, Kommer snart och Spotify (D319): **röd** · [körning](https://github.com/aronstenlund-code/aronstenlund-airpods-ai/actions/runs/49023916023)
+- **T75** A188: App Store-bygget utan Diagnostik, Kommer snart och Spotify (D319): **röd** (FEL T75 (A188): 'Vad kan EarMind?' in the screenshot says Kommer snart: Kommer snart;FEL T75 (A188): 'Vad kan EarMind?' in the screenshot shows the Spotify row: ”EarMind, kör spellistan Plugg”;FEL T75 (A188): the screenshot of Avancerat shows settings.rawTranscript, settings.diagnostics, Diagnostik, Rå transkription och svar; the App Store build has no Diagnostik) · [körning](https://github.com/aronstenlund-code/aronstenlund-airpods-ai/actions/runs/49024905304)
 - **T77**: ingen status (jobbet startade inte)
