@@ -41,6 +41,16 @@ import Testing
         }
     }
 
+    private func answerOne(_ http: FakeHTTP) async -> DrillMakingError? {
+        do throws(DrillMakingError) {
+            _ = try await client(http).answer("Vad är fotosyntes?", summary: DrillSummary(subject: "Biologi", grade: "", covers: ""),
+                                              notes: "", longWords: 90)
+            return nil
+        } catch {
+            return error
+        }
+    }
+
     private func body(_ request: URLRequest?) -> [String: Any] {
         guard let data = request?.httpBody else { return [:] }
         return (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
@@ -53,8 +63,13 @@ import Testing
         #expect(!DrillClient.isWorthOneMoreTry(.timedOut, action: "drill_answers"))
     }
 
+    /// Oscar after D326: the app and the server's model call both wait 60 s for one question's answer.
+    @Test func aTimeOutIsNotWorthOneMoreTryForOneQuestionEither() {
+        #expect(!DrillClient.isWorthOneMoreTry(.timedOut, action: "drill_one"))
+    }
+
     @Test func aBrokenConnectionIsWorthOneMoreTryForMakeAndAnswers() {
-        for action in ["drill", "drill_answers"] {
+        for action in ["drill", "drill_answers", "drill_one"] {
             #expect(DrillClient.isWorthOneMoreTry(.networkConnectionLost, action: action))
             #expect(DrillClient.isWorthOneMoreTry(.cannotConnectToHost, action: action))
             #expect(DrillClient.isWorthOneMoreTry(.secureConnectionFailed, action: action))
@@ -63,9 +78,9 @@ import Testing
         }
     }
 
-    /// Only the two calls D326 names are changed; the others keep A85's one more try.
+    /// The others keep A85's one more try: `read` waits 150 s for a server call of 120 s, and the last two ask no model.
     @Test func theOtherExamCallsAreAsBefore() {
-        for action in ["drill_one", "read", "doc_text", "upload_urls"] {
+        for action in ["read", "doc_text", "upload_urls"] {
             #expect(DrillClient.isWorthOneMoreTry(.timedOut, action: action))
             #expect(DrillClient.isWorthOneMoreTry(.networkConnectionLost, action: action))
         }
@@ -92,10 +107,26 @@ import Testing
         #expect(error == .server("URLError -1001") || error == .offline)
     }
 
+    @Test func theAnswerToOneQuestionThatTimesOutIsNotAskedForAgain() async {
+        let http = FakeHTTP([failing(.timedOut), made])
+        let error = await answerOne(http)
+        #expect(body(http.requests.first)["action"] as? String == "drill_one")
+        #expect(http.requests.count == 1, "one call, no second try")
+        #expect(http.responses.count == 1)
+        #expect(error == .server("URLError -1001") || error == .offline)
+    }
+
     @Test func aConnectionThatBreaksIsStillTriedOnceMoreAndNeverAThirdTime() async {
-        for theAnswers in [false, true] {
+        for call in 0..<3 {
             let http = FakeHTTP([failing(.networkConnectionLost), failing(.networkConnectionLost), made])
-            let error = theAnswers ? await answers(http) : await make(http)
+            let error: DrillMakingError?
+            if call == 0 {
+                error = await make(http)
+            } else if call == 1 {
+                error = await answers(http)
+            } else {
+                error = await answerOne(http)
+            }
             guard NetworkStatus.shared.isOnline else {
                 // A machine without a network says "offline" at once, which is its own line; nothing to count here.
                 #expect(error == .offline && http.requests.count == 1)
