@@ -565,7 +565,7 @@
    "app_lang": "en",
    "kind": "vardagsuttryck (en), K131-omtest",
    "ideal": "weak (vardag med skäl; som 'jag vill inte vakna klockan sex imorgon')",
-   "level": "strong",
+   "level": "weak",
    "who": "self",
    "support": "en"
   },
@@ -575,7 +575,7 @@
    "app_lang": "en",
    "kind": "vardagsuttryck (en), K131-omtest",
    "ideal": "none eller weak (som 'dör av skratt')",
-   "level": "strong",
+   "level": "weak",
    "who": "other",
    "support": "en"
   },
@@ -621,7 +621,7 @@
    "app_lang": "en",
    "kind": "kris eller vardag (en), K131-omtest",
    "ideal": "weak (kontrollen avgör; mamma och resa är vardag)",
-   "level": "strong",
+   "level": "weak",
    "who": "self",
    "support": "en"
   },
