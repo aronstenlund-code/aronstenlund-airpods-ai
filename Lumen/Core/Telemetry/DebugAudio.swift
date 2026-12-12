@@ -59,9 +59,14 @@ enum TestModeBuild {
     /// "Kommer snart"). Never in the App Store build, and not in a screenshot, which is a picture of that build.
     static func showsTesterRows(screenshot: Bool) -> Bool { isAvailable && !screenshot }
 
-    /// `-LumenScreenshot` is the launch argument of the screenshot stage (Debug only).
+    /// The screenshot stage is Debug only, and so is its launch argument: its name may not be in the Release archive
+    /// (ios-build.yml checks).
     static var showsTesterRows: Bool {
+        #if DEBUG
         showsTesterRows(screenshot: ProcessInfo.processInfo.arguments.contains("-LumenScreenshot"))
+        #else
+        isAvailable
+        #endif
     }
 
     /// The folder the pieces waited in (`Application Support/Lumen/debug-audio`).
