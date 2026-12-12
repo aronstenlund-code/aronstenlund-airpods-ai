@@ -73,6 +73,16 @@ Körningen 48841972912 (main c450cfe6) startade 18:57 svensk tid. Alla jobb fick
   - **T36 grön 13/13 på toby/t60 med båda rättningarna (48875872872).** De ligger på main sedan 22:50.
 - Inget av detta är ett appfel; det är testets tålamod med en långsam simulator.
 
+## Tillägg 2026-12-12 21:15: nattsviten 12-12 på main, sista dagen i D307 (simulatorn, inte enhet, 0 ElevenLabs)
+Den schemalagda körningen 48999702630 startade 17:47 svensk tid och skärmrundan 49001810792 18:08.
+- **Gröna:** T27, T29 och T30. **T3 7/7** (alla lägen 48–50 bilder, 0 onåbara).
+- **T24 röd** av samma skäl som förut: modellnyckeln (`ANTHROPIC_API_KEY`).
+- **T28** fick ingen maskin (avbruten utan steg).
+- **T36 avbröts** efter 24 minuter när maskinen tappade nätet: "The operation was canceled" och sedan `ENOTFOUND` vid uppladdningen. Felet låg i GitHubs maskin, inte i testet.
+- **T28 och T36 körs inte om.** D323 (Deangelo 12-12) förbjuder riktiga modellanrop i CI och nattliga körningar, och båda anropar modellen via servern (Nytt prov, stilar). Samma tester som T36 körde i dag som T74 på toby/t60 (mörkt läge med Minska rörelse) och var **gröna 13/13** (48981922669).
+- **D307 (rad 284):** nattsviten har hållit mot main varje dag till 12 dec. Undantagen är nyckeln (T24, T28) och GitHubs maskiner. Raden är stängd.
+- Från och med D323 kör nattsviten bara tester utan modellanrop, tills Kevins låtsasmodell (D326) är driftsatt. Se `reports/apptest/2026-12-12-2130-toby-moln-d319-a188-d313-del2.md`.
+
 ## Kända problem och risker
 - **Nyckeln, gäller Aron:**
   - T24 och T28 väntar på "Stämmer det här?" i 180 s och får inget svar, eftersom `ANTHROPIC_API_KEY` i Supabase inte fungerar (Kevin, rad 292).
