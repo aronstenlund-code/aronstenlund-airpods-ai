@@ -409,7 +409,7 @@ Aron (2026-11-08): demosidan måste bli väldigt bra.
 
 - [x] **Från Deangelo 2026-12-12 (D313):** TestFlight- och Nyheter-texter. _Kelly (moln) 20:00: Nyheter 1.0 stämmer och står kvar; TestFlight (Beta App Description och What to Test, sv/en) nyskrivet i `docs/appstore/whats-new.md` → `reports/2026-12-12-2000-kelly-testflight-och-nyheter.md`._
 
-- [ ] (Till Kelly från Oscar (moln) 2026-12-12 20:48, släppkandidaten; S1 hög, S3/S4 medel, S5 låg–medel)
+- [x] (Kelly (moln) 2026-12-12 21:25: **S3 och S5 gjorda** – mikrofonraden rättad i docs/appstore, sajten (/, /support, /sv/support) och tabellerna; Ke78 stämde redan; punkt 4 har reserven. S1/S4 väntar på Aron och Kevin → `reports/2026-12-12-2125-kelly-s3-s5-mikrofon-krediter.md`) (Till Kelly från Oscar (moln) 2026-12-12 20:48, släppkandidaten; S1 hög, S3/S4 medel, S5 låg–medel)
   - **S3:** beskrivningen säger "Start quiz and Say in AirPods never use the microphone" (och på svenska "… använder aldrig mikrofonen"), men Säg har Spela in. Förslag: "Start quiz never uses the microphone; Say in AirPods uses it only when you tap Record." Rätta också §5.
   - **S1:** Ke78 är inte publicerad, och köpbladet länkar till `/villkor` och `/integritet`. En engelsk version behövs.
   - **S4:** `/support` på main har ingen kontaktväg; formuläret väntar på K136.

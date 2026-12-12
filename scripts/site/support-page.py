@@ -102,7 +102,7 @@ T = {
             ]),
             ("words", "Your activation words", [
                 ("What are activation words?", "In More modes (beta) the app says: <b>“Question you're not prepared for? Say [ … ] so our AI activates.”</b> Type one or more words of your own in the field, or under <b>Settings › Activation words</b>. When EarMind hears them while it listens, it answers the question that was just asked."),
-                ("When does it listen?", "Only in More modes, after you have said yes and started it. You always see “● Listening” at the top, and you stop it with one tap. Start quiz and Say in AirPods never use the microphone."),
+                ("When does it listen?", "In More modes, after you have said yes and started it. There you always see “● Listening” at the top, and you stop it with one tap. Start quiz never uses the microphone; Say in AirPods uses it only when you tap Record."),
             ]),
             ("record", "Record it yourself – completely free", [
                 ("What is it?", "Write your own questions and answers, record them in your own voice and practice them in your AirPods, just like a quiz."),
@@ -162,7 +162,7 @@ T = {
             ]),
             ("words", "Dina aktiveringsord", [
                 ("Vad är aktiveringsord?", "I Fler lägen (beta) står det: <b>”Fråga du inte är beredd på? Säg [ … ] så aktiveras vår AI.”</b> Skriv ett eller flera egna ord i fältet, eller under <b>Inställningar › Aktiveringsord</b>. När EarMind hör dem medan den lyssnar svarar den på frågan som just ställdes."),
-                ("När lyssnar den?", "Bara i Fler lägen, när du har sagt ja och startat. Du ser alltid ”● Lyssnar” överst och stoppar med ett tryck. Starta prov och Säg i AirPods använder aldrig mikrofonen."),
+                ("När lyssnar den?", "I Fler lägen, när du har sagt ja och startat. Där ser du alltid ”● Lyssnar” överst och stoppar med ett tryck. Starta prov använder aldrig mikrofonen; Säg i AirPods använder den bara när du trycker Spela in."),
             ]),
             ("record", "Spela in själv – helt gratis", [
                 ("Vad är det?", "Skriv dina egna frågor och svar, läs in dem med din röst och öva på dem i dina AirPods, precis som ett prov."),

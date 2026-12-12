@@ -48,7 +48,7 @@ Rådata: grenen `kelly/appstore-shots-ke105` (körning 46721086791).
 "AirPods" står inte i namnet, undertiteln eller nyckelorden (D122, Apples varumärkesregler), bara i beskrivningen.
 Ke78-sidorna är på svenska; en engelsk version behövs innan den engelska sidan skickas in (förslag, Arons ja först).
 
-**Description** (2 724 av 4 000 tecken):
+**Description** (2 755 av 4 000 tecken):
 
 > Listen to your notes in your AirPods. Type, paste or snap your notes, and EarMind reads them in your ear, again and again.
 >
@@ -67,7 +67,7 @@ Ke78-sidorna är på svenska; en engelsk version behövs innan den engelska sida
 >
 > START QUIZ
 > • The questions are read in your earbuds. Press once for the long answer, twice for the short one and three times to pause.
-> • Start quiz and Say in AirPods never use the microphone.
+> • Start quiz never uses the microphone; Say in AirPods uses it only when you tap Record.
 >
 > SHARE WITH YOUR CLASS
 > • Share a quiz with a link or publish it for your school. Photos and documents are never shared.
@@ -106,7 +106,7 @@ Ke78-sidorna är på svenska; en engelsk version behövs innan den engelska sida
 
 URL:er, kategori och åldersgräns som på engelska.
 
-**Beskrivning** (2 680 av 4 000 tecken):
+**Beskrivning** (2 719 av 4 000 tecken):
 
 > Lyssna på dina anteckningar i AirPods. Skriv, klistra in eller fota dina anteckningar, så läser EarMind upp dem i örat, om och om igen.
 >
@@ -125,7 +125,7 @@ URL:er, kategori och åldersgräns som på engelska.
 >
 > STARTA PROV
 > • Frågorna läses upp i dina hörlurar. Tryck 1 gång för det långa svaret, 2 gånger för det korta och 3 gånger för paus.
-> • Starta prov och Säg i AirPods använder aldrig mikrofonen.
+> • Starta prov använder aldrig mikrofonen; Säg i AirPods använder den bara när du trycker Spela in.
 >
 > DELA MED KLASSEN
 > • Dela ett prov med en länk eller publicera det för din skola. Foton och dokument delas aldrig.
@@ -183,7 +183,7 @@ Mot `granskning.md` §1 och dagens main. [V] i koden eller beslut, [S] sett i Si
 | "Du ser att det spelas och hur länge det är kvar" | [S] A132 |
 | Länk, PDF, Word som material | [S] A116; hämtningen K81 **[O]** live |
 | 1, 2, 3 tryck | [V]; **[O]** alla AirPods-modeller |
-| Starta prov och Säg använder aldrig mikrofonen | [V]; **[O]** orange prick på telefon (R9) |
+| Starta prov använder aldrig mikrofonen; Säg bara vid Spela in (S3) | [V]; **[O]** orange prick på telefon (R9) |
 | Dela med länk, publicera för skolan | [S] A81/A83; att länken öppnar appen **[O]** |
 | 1 500 i månaden, inbjudan 2 000 | [V] D213/D224, [L] O82. **Välkomsten (5 000) nämns inte** förrän den är på (Team ID, TILL-ARON #31, D239); läggs då till i beskrivningen och bild 8 |
 | Köp och veckokort | [S] A134 med låtsasbutik; **[O]** StoreKit-filen (T48) och produkterna i App Store Connect |

@@ -38,7 +38,7 @@ bekräftas före inskickning). Inget här är provat på telefon av mig.
 >
 > STARTA PROV
 > • Frågorna läses upp i dina hörlurar. Tryck 1 gång för det långa svaret, 2 gånger för det korta och 3 gånger för paus.
-> • Starta prov och Säg i AirPods använder aldrig mikrofonen.
+> • Starta prov använder aldrig mikrofonen; Säg i AirPods använder den bara när du trycker Spela in.
 >
 > DELA MED KLASSEN
 > • Dela ett prov med en länk eller publicera det för din skola. Foton och dokument delas aldrig.
@@ -75,7 +75,7 @@ bekräftas före inskickning). Inget här är provat på telefon av mig.
 >
 > START QUIZ
 > • Questions are read in your earbuds. Press once for the long answer, twice for the short one, three times to pause.
-> • Start quiz and Say in AirPods never use the microphone.
+> • Start quiz never uses the microphone; Say in AirPods uses it only when you tap Record.
 >
 > CREDITS
 > • 1,500 credits are included every month. 1 credit is 1 character of new audio. Existing audio and repeats are free.
@@ -97,7 +97,7 @@ bekräftas före inskickning). Inget här är provat på telefon av mig.
 | Röster, tempo, Skriv i takt (D220) | [S] A136/A140, live O81; pausernas längd **[O]** på telefon |
 | Länk som material (D204) | [S] A116; hämtningen på servern K81 **[O]** live |
 | 1, 2, 3 tryck | [V] koden; **[O]** alla AirPods-modeller på telefon |
-| Starta prov och Säg använder aldrig mikrofonen | [V] koden (repetitionsläget startar ingen mikrofon); **[O]** orange pricken på telefon (R9) |
+| Starta prov använder aldrig mikrofonen; Säg bara vid Spela in (S3) | [V] koden (repetitionsläget startar ingen mikrofon); **[O]** orange pricken på telefon (R9) |
 | 1 500 krediter i månaden, 1 kredit = 1 tecken (D213) | [V] D213/K90 |
 | Köp och veckokort | [S] A134 (låtsasbutik), [V] `/purchase`; produkterna finns inte i App Store Connect än (Aron) |
 | **Ke90:** Komprimera ger en kortare text med samma innehåll, som går att ändra före uppläsning (D262) | [V] `SayCompress`, K120 `POST /exam compress` live (O98); [S] A163 `repSayCompressed`. Knappen syns först vid 160 tecken, därför "Lång text?" |
@@ -226,6 +226,8 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 > links to Terms and Privacy. Purchases are verified on our server.
 > For this review: No sign-in is needed. A new installation gets 6,500 credits (5,000 welcome credits and 1,500 per
 > month), which is enough for a quiz. Credits can also be bought in the sandbox. Record and Attach a video cost nothing.
+> If the welcome credits don't appear, buy the 2,000-credit pack in the sandbox and choose the fewest questions under
+> Number of questions: with the 1,500 monthly credits that is enough for the smallest quiz (3 questions).
 >
 > 5. Account: an anonymous account is created on first launch. The account and everything on the server can be deleted
 > in the app: Settings › Account › Delete account. Feedback and reports are sent only when the user taps them.
@@ -306,7 +308,9 @@ samtidigt. Risken med 2.5.4 står kvar nedan.
   Sandlådeköpet är reserv. Punkterna nedan är historik.
   Punkt 4 på svenska (för Aron; anteckningen klistras in på engelska): "Ingen inloggning behövs. En ny installation får
   6 500 krediter (5 000 välkomstkrediter och 1 500 i månaden), vilket räcker till ett prov. Krediter kan också köpas i
-  sandlådan. Spela in och Bifoga video kostar inget."
+  sandlådan. Spela in och Bifoga video kostar inget. Om välkomstkrediterna inte kommer: köp 2 000-paketet i sandlådan
+  och välj färst frågor under Antal frågor. Med de 1 500 i månaden räcker det till det minsta provet (3 frågor)."
+  (S5, Oscar 2026-12-12: reserven är 1 500 + 2 000 = 3 500; minsta provet ≈ 1 926, helt prov ≈ 6 000. Taket är 2 000 per 30 dagar.)
 - ~~**Krediter för granskaren (O101 G1, hög):**~~ 1 500 räcker för Säg men inte för ett prov (3 frågor ≈ 1 926, servern
   säger "not enough for an exam"; ett prov ≈ 6 000). Punkt 4 är därför rättad (Ke90) och lovar inte längre att ett prov
   ryms. Granskaren köper med sandlådan (O100 S3: App Review köper fortfarande). Välkomsten (5 000)
