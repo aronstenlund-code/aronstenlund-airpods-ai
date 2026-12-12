@@ -55,6 +55,15 @@ enum TestModeBuild {
     static let isAvailable = false
     #endif
 
+    /// A188 (D319): the pages and rows only we and our testers see (Diagnostik under Avancerat, a row that says
+    /// "Kommer snart"). Never in the App Store build, and not in a screenshot, which is a picture of that build.
+    static func showsTesterRows(screenshot: Bool) -> Bool { isAvailable && !screenshot }
+
+    /// `-LumenScreenshot` is the launch argument of the screenshot stage (Debug only).
+    static var showsTesterRows: Bool {
+        showsTesterRows(screenshot: ProcessInfo.processInfo.arguments.contains("-LumenScreenshot"))
+    }
+
     /// The folder the pieces waited in (`Application Support/Lumen/debug-audio`).
     static func defaultFolder() -> URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first

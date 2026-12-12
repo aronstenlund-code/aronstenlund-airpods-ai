@@ -11265,6 +11265,11 @@
 },
 {
 "comment": "",
+"file": "VoiceCommandsView",
+"key": "\"Nästa låt\" och \"förra låten\" byter låt i Apple Music. Annars: tryck två gånger på AirPods."
+},
+{
+"comment": "",
 "file": "VoicePageView",
 "key": "Röst"
 },

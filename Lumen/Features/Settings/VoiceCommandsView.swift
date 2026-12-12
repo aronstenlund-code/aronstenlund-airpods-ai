@@ -165,7 +165,7 @@ private struct MusicPlayersSection: View {
                     spotify.link()
                     spotifyStatus = spotify.status
                 }
-            } else {
+            } else if TestModeBuild.showsTesterRows { // A188 (D319): nothing about Spotify in the App Store build
                 Text("Spotify: inte aktiverat i den här versionen (Client ID saknas).").foregroundStyle(.secondary)
             }
             if appleMusic == .authorized {
@@ -179,7 +179,11 @@ private struct MusicPlayersSection: View {
         } header: {
             Text("Musik")
         } footer: {
-            Text("\"Nästa låt\" och \"förra låten\" byter låt i Spotify när den är kopplad, annars i Apple Music. Annars: tryck två gånger på AirPods.")
+            if music.spotify != nil {
+                Text("\"Nästa låt\" och \"förra låten\" byter låt i Spotify när den är kopplad, annars i Apple Music. Annars: tryck två gånger på AirPods.")
+            } else { // A188 (D319): no Spotify link in this build, so the line does not promise one
+                Text("\"Nästa låt\" och \"förra låten\" byter låt i Apple Music. Annars: tryck två gånger på AirPods.")
+            }
         }
         .onAppear { spotifyStatus = music.spotify?.status ?? "" }
     }

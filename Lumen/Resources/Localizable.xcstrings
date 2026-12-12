@@ -289,6 +289,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "\"Nästa låt\" och \"förra låten\" byter låt i Apple Music. Annars: tryck två gånger på AirPods.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\"Nästa låt\" and \"förra låten\" change song in Apple Music. Otherwise: press twice on your AirPods."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Nästa låt\" och \"förra låten\" byter låt i Apple Music. Annars: tryck två gånger på AirPods."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "\"Nästa låt\" och \"förra låten\" byter låt i Spotify när den är kopplad, annars i Apple Music. Annars: tryck två gånger på AirPods.": {
       "extractionState": "manual",
       "localizations": {

@@ -1599,6 +1599,7 @@
  "Väntar på dina AirPods": "Waiting for your AirPods",
  "Väntar på ditt tryck": "Waiting for your press",
  "Vår server är upptagen.": "Our server is busy.",
+ "\\\"Nästa låt\\\" och \\\"förra låten\\\" byter låt i Apple Music. Annars: tryck två gånger på AirPods.": "\\\"Nästa låt\\\" and \\\"förra låten\\\" change song in Apple Music. Otherwise: press twice on your AirPods.",
  "\\\"Nästa låt\\\" och \\\"förra låten\\\" byter låt i Spotify när den är kopplad, annars i Apple Music. Annars: tryck två gånger på AirPods.": "\\\"Nästa låt\\\" and \\\"förra låten\\\" change song in Spotify when it is connected, otherwise in Apple Music. Otherwise: press twice on your AirPods.",
  "\\\"Upprepa\\\", \\\"viska\\\", \\\"högre\\\", \\\"kortare\\\", \\\"snabbare\\\" och \\\"utveckla\\\" som hela meningen.": "\\\"Upprepa\\\", \\\"viska\\\", \\\"högre\\\", \\\"kortare\\\", \\\"snabbare\\\" and \\\"utveckla\\\" as the whole sentence.",
  "\\($0.title): \\($0.dots) tryck.": "\\($0.title), presses: \\($0.dots).",

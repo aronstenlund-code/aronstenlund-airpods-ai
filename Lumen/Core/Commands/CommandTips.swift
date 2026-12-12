@@ -48,8 +48,7 @@ enum CommandTips {
 
     /// How the screen and the tip say a command: "EarMind, kortare", "EarMind, byt till provläge" (D308: the name
     /// that is shown, `WakeWord.shown`).
-    /// `name`: the name before the command. What is shown says EarMind; what the app's voice says keeps the name it
-    /// has always said (`WakeWord.name`), since the spoken wake word is not changed.
+    /// `name`: the name before the command. A188 (D319 point 5): the app's voice says EarMind too.
     static func spoken(_ action: CommandAction, table: CommandTable, name: String = WakeWord.shown) -> String {
         if action == .switchMode { return name + ", byt till provläge" }
         let phrase = table.phrases(for: action).first ?? action.defaultPhrases.first ?? action.rawValue

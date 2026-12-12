@@ -60,6 +60,15 @@ struct LumenCapability: Identifiable, Equatable, Sendable {
     /// "kan du …?" answer say the same thing. `fallback` only if the file is missing from the bundle.
     static let all: [LumenCapability] = CapabilityList.load().map(\.rows) ?? fallback
 
+    /// A188 (D319 point 4): the App Store build lists only what is built. A row that says "Kommer snart" (Spotify) is
+    /// for us and our testers (Debug and Beta), until the feature exists.
+    static func visible(_ rows: [LumenCapability], forTesters: Bool) -> [LumenCapability] {
+        forTesters ? rows : rows.filter { $0.setup != .soon }
+    }
+
+    /// The rows the screen "Vad kan EarMind?" shows in this build.
+    static let listed: [LumenCapability] = visible(all, forTesters: TestModeBuild.showsTesterRows)
+
     /// The app's own part of a row: the symbol, and the place for rows that are done in the app, not said.
     static let symbols: [String: String] = [
         "questions": "questionmark.bubble", "quiz": "graduationcap", "myAnswers": "text.badge.checkmark", "calendar": "calendar",
@@ -239,9 +248,12 @@ struct CapabilitiesView: View {
                 .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 4, trailing: 4))
             }
             ForEach(LumenCapability.Group.allCases, id: \.self) { group in
-                Section(group.rawValue) {
-                    ForEach(LumenCapability.all.filter { $0.group == group }) { item in
-                        row(item)
+                let rows = LumenCapability.listed.filter { $0.group == group }
+                if !rows.isEmpty { // A188: no heading over nothing
+                    Section(group.rawValue) {
+                        ForEach(rows) { item in
+                            row(item)
+                        }
                     }
                 }
             }
