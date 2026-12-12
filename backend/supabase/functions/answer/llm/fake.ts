@@ -12,13 +12,17 @@ import type { LLMChunk, LLMProvider, LLMRequest } from "./types.ts";
  * on their own wording (no imports: the functions' prompt files import this provider).
  *
  * Kevin's at most 3 control calls (D300) carry the word `kevin-d300-real` in x-earmind-test and are run by hand only:
- * no script, workflow or test sends that word.
+ * no script, workflow or test sends that word. D327: the live eval's `live-eval-real` likewise, sent only by
+ * nightly-eval.yml, which runs by hand with Aron's yes.
  */
 export const REAL_MODEL_TAG = "kevin-d300-real";
+/** D327 (2): the live eval against the real model, by hand with Aron's yes only (nightly-eval.yml sends it). */
+export const REAL_EVAL_TAG = "live-eval-real";
 export const FIXED_TEST_ANSWER = "Det här är ett testsvar.";
 
 export function realModelAllowed(header: string | null | undefined): boolean {
-  return (header ?? "").toLowerCase().split(/\s+/).includes(REAL_MODEL_TAG);
+  const words = (header ?? "").toLowerCase().split(/\s+/);
+  return words.includes(REAL_MODEL_TAG) || words.includes(REAL_EVAL_TAG);
 }
 
 /** A request whose x-earmind-test header the model must not see (header tests only; the D300 tag excepted). */

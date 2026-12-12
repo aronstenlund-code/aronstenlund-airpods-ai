@@ -5,8 +5,16 @@ name: Nightly live eval
 # to reports/eval/ (docs-only path: it does not trigger the iOS build).
 # D326 (1), Oscar's D323 granskning: no schedule until there is real traffic; run by hand only (every run calls the
 # real model and costs API credits).
+# D327 (2): every step here calls the real model; a run needs Aron's yes in chat first (e.g. before a model change),
+# given as the input below. live-eval sends `x-earmind-test: live-eval live-eval-real`: the tag that lets the eval
+# past the fake model (answer/llm/fake.ts), sent by this workflow only.
 on:
   workflow_dispatch:
+    inputs:
+      aron_ja:
+        description: "Arons ja i chatten (datum och tid). Krävs (D327): utan det körs inget."
+        required: true
+        type: string
 
 permissions:
   contents: write # push the report with the built-in GITHUB_TOKEN
@@ -20,6 +28,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
+      - name: Aron's yes (D327)
+        env:
+          ARON_JA: ${{ inputs.aron_ja }}
+        run: |
+          if [ -z "$(echo "$ARON_JA" | tr -d '[:space:]')" ]; then echo "::error::D327: needs Aron's yes in chat (input aron_ja)"; exit 1; fi
+          echo "Aron's yes: $ARON_JA"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -28,6 +42,8 @@ jobs:
         run: python3 -I scripts/test_live_eval.py
       - name: Run live eval
         run: python3 scripts/live-eval.py
+        env:
+          EVAL_TEST_HEADER: live-eval live-eval-real
       # D87: the Provläge test bank (179 spoken cases), graded by Claude Sonnet 5.5 against the rubric; the main
       # measure is the share where the first answer is enough (target >= 90 %). Model = what Provläge runs on.
       - name: Provläge test bank

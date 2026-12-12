@@ -48,6 +48,8 @@ Deno.test("D326: only Kevin's D300 tag reaches the real model from a test reques
   const p = new TestAwareProvider(new AnthropicProvider(cfg, f));
   assertEquals(realModelAllowed("kevin-d300-real"), true);
   assertEquals(realModelAllowed("toby-t24 real"), false);
+  assertEquals(realModelAllowed("live-eval live-eval-real"), true, "D327: the hand-run eval");
+  assertEquals(realModelAllowed("live-eval"), false);
   assertEquals(await runWithTest(header("kevin-d300-real"), () => text(p, { system: "S", user: "U", maxTokens: 5 })), "riktigt");
   assertEquals(seen.length, 1);
 });
