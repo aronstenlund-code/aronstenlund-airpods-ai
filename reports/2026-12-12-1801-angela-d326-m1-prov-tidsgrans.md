@@ -81,6 +81,11 @@ Tester: `aTimeOutIsNotWorthOneMoreTryForOneQuestionEither` och `theAnswerToOneQu
 **Verifierat i CI:** iOS build 49001304120 grön på grenen `angela/d326b` (3a24a7bb), hela sviten. Inte provat på telefon.
 Att serverns gräns är 60 s är Oscars uppgift; jag har inte mätt den.
 
+## 7. Main-byggena
+
+D326 punkt 3 (71012949): iOS build 49001138067 grön. Tillägget i §6 (08f23a29): mitt bygge 49005489247 ersattes av
+49006820094, som bygger det tillsammans med Angela Fables ändringar (0d1943e7): grön. Båda **verifierade i CI**.
+
 ## Concerns
 
 Inga.
