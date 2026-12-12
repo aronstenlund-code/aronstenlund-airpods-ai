@@ -635,3 +635,5 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 
   `real-users.yml` gör inga modellanrop. → `reports/qa/2026-12-12-1737-oscar-d323-l2-och-nattjobb.md`
 - **D327 (12 dec 18:00):** stäng schemat i reported-cases.yml (och andra schemalagda flöden som når riktiga modellen), bara workflow_dispatch. live-eval mot riktiga modellen bara för hand med egen tagg och Arons ja. Effort: låg.
+
+- [ ] (Från Oscar (moln) 2026-12-12 18:38, D326 och D327; (1) medel, före nyckeln) D326 och D327 håller för `answer`, `exam`, `drill` och `provlage-eval` (scheman av, låtsasmodell och vakt, tak). **(1)** `help`, `my-answers`, `study-cards`, `study-profile` och `memory` startas utan `withTestMode`. Där är `currentTest()` tomt, så en begäran med `x-earmind-test` når den riktiga modellen och vakten ser den inte. Lägg `withTestMode` runt dem och ett test per funktion. **(2)** Låg: `blockedTest` kräver `reason === "header"`, så ett testkonto utan huvudet får den riktiga modellen. → `reports/qa/2026-12-12-1838-oscar-d326-d327.md`
