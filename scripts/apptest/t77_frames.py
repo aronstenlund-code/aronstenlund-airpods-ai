@@ -50,7 +50,7 @@ while i < frames:
         # A band that lasts to the last frames is the test ending (the app goes away), not a tap: run 49025218825
         # had one at 239.6 s of 242.2 s while all three taps were smooth.
         # (Run 49029187555: a band 0.8 s before the last frame, at about 5 frames per second.)
-        if end < pts[frames - 1] - 1.5:
+        if j < frames - 3 and end < pts[frames - 1] - 1.5:
             episodes.append((pts[i], end - pts[i], max(bands[i:j + 1])))
         i = j + 1
     else:
