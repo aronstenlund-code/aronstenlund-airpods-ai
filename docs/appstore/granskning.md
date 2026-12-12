@@ -219,7 +219,7 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 > the user decides what to say. Our server instructions rule out pressure, manipulation and sexual content.
 >
 > 4. Credits: 1 credit is 1 character of new audio; repeats and existing audio are free. Every account gets 1,500 free
-> credits per month, enough to try Say in AirPods. A quiz with audio needs more (about 6,000 credits); the quiz screen
+> credits per month, and a new installation also gets 5,000 welcome credits once. A quiz with audio needs more (about 6,000 credits); the quiz screen
 > shows the cost before anything is made, and the credits sheet offers packs and the weekly pass (about 3 quizzes a week).
 > Inviting a friend gives 2,000 credits after the friend plays a first text. Credit packs are consumables. The weekly
 > pass is an auto-renewable subscription; price, renewal and how to cancel are shown next to the purchase button, with
