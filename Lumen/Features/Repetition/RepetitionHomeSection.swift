@@ -57,6 +57,8 @@ struct RepetitionHomeSection: View {
 
     /// A153: the keyboard is up (the bottom row then steps aside).
     @State private var keyboardIsUp = false
+    /// D313: the keys have slid all the way up (`SayKeyboard.Foot`).
+    @State private var keyboardHasArrived = false
     /// A153: where the keyboard with its row begins, and where the strip under that row ends (both on the screen).
     @State private var keyboardTop: CGFloat?
     @State private var keyboardStripBottom: CGFloat?
@@ -111,7 +113,8 @@ struct RepetitionHomeSection: View {
             // A100: without an exam the row only held Fler lägen, which a new user does not see yet.
             // A153 (D238): not while the keyboard is up. The row rode up on the keyboard and took the room the
             // field needs (on an iPhone SE it lay over the field's own Spela).
-            if keyboardIsUp {
+            let foot = SayKeyboard.foot(isUp: keyboardIsUp, hasArrived: keyboardHasArrived)
+            if foot != .row {
                 // Kelly (2026-11-19): what stands in the row above the keyboard (Spela, Klar, the style's
                 // suggestions) is read against a plain ground. The row is glass and floats over the list; this strip
                 // lies under it, from where the keyboard's row begins down to the keys. It also ends the list
@@ -124,7 +127,14 @@ struct RepetitionHomeSection: View {
                 Color.clear
                     .frame(height: max(keyboardStripHeight, 1))
                     .frame(maxWidth: .infinity)
-                    .background { (scheme == .dark ? SayText.fieldDark : SayText.field).ignoresSafeArea(.all, edges: .bottom) }
+                    // D313: the ground comes when the keys are there. Laid out at once it reached down to the
+                    // screen's edge and emptied the lower half of the screen before the keys had come up.
+                    .background {
+                        (scheme == .dark ? SayText.fieldDark : SayText.field)
+                            .opacity(foot == .filled ? 1 : 0)
+                            .ignoresSafeArea(.all, edges: .bottom)
+                    }
+                    .animation(.easeOut(duration: 0.15), value: keyboardHasArrived) // a fade, nothing moves
                     .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { keyboardStripBottom = $0 }
                     .accessibilityHidden(true)
             } else if hasList || showsMoreModes {
@@ -132,7 +142,11 @@ struct RepetitionHomeSection: View {
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardIsUp = true }
-        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardIsUp = false }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in keyboardHasArrived = true }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+            keyboardIsUp = false
+            keyboardHasArrived = false
+        }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
             keyboardTop = SayKeyboard.top(from: note)
         }

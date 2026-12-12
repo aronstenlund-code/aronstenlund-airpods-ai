@@ -50,6 +50,18 @@ import UIKit
         #expect(SayKeyboard.top(from: Notification(name: UIResponder.keyboardWillChangeFrameNotification)) == nil)
     }
 
+    /// D313 (the recordings of 2026-12-12, "inget hoppar när tangentbordet öppnas"): the strip's ground was laid out
+    /// at once when the keyboard began to come, so the lower half of the screen was empty and dark until the keys
+    /// had slid up over it. Now the list stays in sight under the keys on their way up.
+    @Test func theGroundUnderTheKeyboardsRowIsNotLaidOutBeforeTheKeysAreThere() {
+        #expect(SayKeyboard.foot(isUp: false, hasArrived: false) == .row, "no keyboard: the screen's own row")
+        #expect(SayKeyboard.foot(isUp: true, hasArrived: false) == .clear, "on its way up: nothing covers the list")
+        #expect(SayKeyboard.foot(isUp: true, hasArrived: true) == .filled, "up: the row's words on a plain ground")
+        // From one field to the other the keyboard stays (the system says "will show" again): the ground stays too.
+        #expect(SayKeyboard.foot(isUp: true, hasArrived: true) == .filled)
+        #expect(SayKeyboard.foot(isUp: false, hasArrived: true) == .row, "on its way down: the row is back at once")
+    }
+
     @Test func theRowSaysTheCostAndIsShorterOnANarrowScreen() {
         // Kelly (2026-11-19): the cost stands in the row above the keyboard.
         #expect(SayKeyboard.costWords("120 krediter", narrow: false) == "120 krediter")

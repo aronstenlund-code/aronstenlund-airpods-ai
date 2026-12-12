@@ -49,6 +49,21 @@ enum SayKeyboard {
         return min(max(bottom - keyboardTop, 0), 72)
     }
 
+    /// What stands at the foot of Start while the keyboard comes and goes.
+    /// - `row`: no keyboard, the screen's own row (Nytt prov, Öppna länk).
+    /// - `clear`: the keyboard is on its way up. The strip holds its room, but nothing is laid over the list: the
+    ///   keys slide up over what was there, as everywhere else in the system.
+    /// - `filled`: the keyboard is up, and the strip's plain ground lies under its row.
+    /// D313 (the recordings of 2026-12-12): the ground was laid out the moment the keyboard began to come, and it
+    /// reaches down to the screen's edge, so the lower half of the screen was empty and dark for the tenths of a
+    /// second it took the keys to arrive.
+    enum Foot: Equatable { case row, clear, filled }
+
+    static func foot(isUp: Bool, hasArrived: Bool) -> Foot {
+        guard isUp else { return .row }
+        return hasArrived ? .filled : .clear
+    }
+
     /// The card's own Spela cannot be pressed while the keyboard is up: the keyboard (with its row) covers it, wholly
     /// or in part, or it has been scrolled away above the screen.
     /// - `button`: the button's top and bottom on the screen; nil = not measured, and then the answer is the safe
