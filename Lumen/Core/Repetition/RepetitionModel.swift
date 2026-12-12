@@ -43,7 +43,7 @@ enum DrillShareError: Error, Equatable {
     var userMessage: String {
         switch self {
         case .audioNotReady(let ready, let total): String(localized: "Delas när ljudet är klart (\(ready) av \(total)).")
-        case .notAvailable: String(localized: "Delning kommer snart.")
+        case .notAvailable: String(localized: "Delning går inte just nu.") // Oscar 2026-12-12: sharing is built, nothing is "coming"
         case .server(let message): message
         }
     }
@@ -1584,7 +1584,7 @@ final class RepetitionModel {
             openDrill = drill.id
             importMessage = String(localized: "\(drill.title) är tillagt.")
         } catch {
-            importMessage = error == .notAvailable ? String(localized: "Delade prov går inte att öppna än.") : error.userMessage
+            importMessage = error == .notAvailable ? String(localized: "Delade prov går inte att öppna just nu.") : error.userMessage
         }
     }
 }

@@ -4757,19 +4757,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Delade prov går inte att öppna än.": {
+    "Delade prov går inte att öppna just nu.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Shared quizzes can't be opened yet."
+            "value": "Shared quizzes can't be opened right now."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delade prov går inte att öppna än."
+            "value": "Delade prov går inte att öppna just nu."
           }
         }
       },
@@ -4956,19 +4956,19 @@
         }
       }
     },
-    "Delning kommer snart.": {
+    "Delning går inte just nu.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sharing is coming soon."
+            "value": "Sharing isn't available right now."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delning kommer snart."
+            "value": "Delning går inte just nu."
           }
         }
       },

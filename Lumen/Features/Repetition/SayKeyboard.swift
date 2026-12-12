@@ -49,6 +49,30 @@ enum SayKeyboard {
         return min(max(bottom - keyboardTop, 0), 72)
     }
 
+    /// What stands at the foot of Start while the keyboard comes and goes.
+    /// - `row`: no keyboard, the screen's own row (Nytt prov, Öppna länk).
+    /// - `clear`: the keyboard is on its way up. The strip holds its room, but nothing is laid over the list: the
+    ///   keys slide up over what was there, as everywhere else in the system.
+    /// - `filled`: the keyboard is up, and the strip's plain ground lies under its row.
+    /// D313 (the recordings of 2026-12-12): the ground was laid out the moment the keyboard began to come, and it
+    /// reaches down to the screen's edge, so the lower half of the screen was empty and dark for the tenths of a
+    /// second it took the keys to arrive.
+    enum Foot: Equatable { case row, clear, filled }
+
+    static func foot(isUp: Bool, hasArrived: Bool) -> Foot {
+        guard isUp else { return .row }
+        return hasArrived ? .filled : .clear
+    }
+
+    /// How long after the system's notice the keys are in their place, in seconds: the system's own time for the
+    /// keyboard's way up (a quarter of a second when it does not say), within 0.1 and 0.35. The system's "did show"
+    /// came about half a second after the keys stood still in the recording of 2026-12-12 (48982021549), and the
+    /// ground under the row is not kept waiting for that.
+    static func arrival(from note: Notification) -> Double {
+        let said = note.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double
+        return min(max(said ?? 0.25, 0.1), 0.35)
+    }
+
     /// The card's own Spela cannot be pressed while the keyboard is up: the keyboard (with its row) covers it, wholly
     /// or in part, or it has been scrolled away above the screen.
     /// - `button`: the button's top and bottom on the screen; nil = not measured, and then the answer is the safe

@@ -61,6 +61,8 @@ Två nya kontroller i `ios-build.yml`, på det arkiv som skulle gå till App Sto
 | App Store-listan saknar "Kommer snart", Info.plist saknar Spotify, de tre raderna säger EarMind | **verifierat i CI**: iOS build 48978237042, hela sviten grön |
 | Diagnostik-raderna finns inte i App Store-bygget | **verifierat i CI**: steget "Release build has no test mode" i samma bygge |
 | Release-arkivets Info.plist | **verifierat i CI**: steget "Release archive is ready to submit" i samma bygge |
+| A188 på main | **verifierat i CI**: iOS build 48981959117 (196d2b16), hela sviten och båda kontrollerna gröna |
+| Kellys fotnot och Oscars två delningsrader på main | **verifierat i CI**: iOS build 48982453376 (b7ac2f47), hela sviten grön |
 | "Spela lugn pluggmusik" öppnar Spotify utan frågeschemat | **untested assumption**: Apples dokumentation säger att `open` svarar nej när ingen app tar länken; inte provat på telefon |
 | Hur rösten uttalar "EarMind" | **inte provat** |
 | På en telefon | **inte provat** |
@@ -71,6 +73,10 @@ i Debug), och kontrollen är grön i 48978237042.
 
 Texterna: `python3 tools/l10n/check.py` 0 fel. Tobys `l1_no_lumen.py`: 0 synliga "Lumen". 0 ElevenLabs, inga
 modellanrop.
+
+**Tillägg 15:12, Oscars fynd efter granskningen:** raden "Delning kommer snart." säger nu "Delning går inte just nu.",
+och "Delade prov går inte att öppna än." säger "… just nu." (ee1669b2, b7ac2f47; test `noLineAboutSharingSaysItIsComing`).
+Min första push hade två fel i textkontrollen, eftersom listan `compiler.json` inte var uppdaterad; rättat i nästa push.
 
 ## 4. Kända begränsningar
 
