@@ -1,4 +1,4 @@
-name: Apptest nightly (T24, T27, T28, T29, T30, T36, T74, T75)
+name: Apptest nightly (T24, T27, T28, T29, T30, T36, T74, T75, T77)
 
 # T31 (Toby (moln), Deangelo 2026-11-15 22:15): every night about 03:00 Swedish time, without any session awake, the
 # repetition flow's app tests run in the Simulator with fake audio only (D180: LUMEN_TEST_HEADER / x-earmind-test,
@@ -49,6 +49,7 @@ jobs:
               {"id": "T30", "title": "streak och påminnelse", "script": "t30.sh", "out": "t30"},
               {"id": "T36", "title": "Säg i AirPods", "script": "t36.sh", "out": "t36"},
               {"id": "T75", "title": "A188: App Store-bygget utan Diagnostik, Kommer snart och Spotify (D319)", "script": "t75.sh", "out": "t62"},
+              {"id": "T77", "title": "tangentbordet på Start och i hjälpchatten (D324)", "script": "t77.sh", "out": "t77"},
               {"id": "T74", "title": "Säg i AirPods i mörkt läge med Minska rörelse (D319)", "script": "t74.sh", "out": "t74"},
           ]
           only = os.environ.get("ONLY", "").split()
@@ -160,7 +161,7 @@ jobs:
           {
             echo "# $TITLE $(TZ=Europe/Stockholm date +%H:%M) (simulatorn, inte enhet, falskt ljud, 0 ElevenLabs)"
             echo
-            for id in T24 T27 T28 T29 T30 T36 T74 T75; do
+            for id in T24 T27 T28 T29 T30 T36 T74 T75 T77; do
               if [ -f "status/$id.md" ]; then cat "status/$id.md"
               elif [ -n "${{ inputs.only }}" ] && [ -f "$FILE" ] && grep -q "^- \*\*$id\*\*" "$FILE"; then grep "^- \*\*$id\*\*" "$FILE" | head -n 1
               else echo "- **$id**: ingen status (jobbet startade inte)"; fi

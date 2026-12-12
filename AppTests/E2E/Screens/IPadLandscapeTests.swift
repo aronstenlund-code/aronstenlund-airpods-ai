@@ -70,9 +70,11 @@ final class IPadLandscapeTests: XCTestCase {
         let keyboard = app.keyboards.firstMatch
         if name.contains("repSayKeyboard") {
             if keyboard.exists {
-                let play = app.descendants(matching: .any).matching(identifier: "say.play").firstMatch
+                // D324 (Fable): with the keyboard up Spela is in the row above the keys (`say.keyboardPlay`).
+                let inRow = app.descendants(matching: .any).matching(identifier: "say.keyboardPlay").firstMatch
+                let play = inRow.exists ? inRow : app.descendants(matching: .any).matching(identifier: "say.play").firstMatch
                 let above = play.exists && play.frame.maxY <= keyboard.frame.minY + 1
-                log.append("  keyboard \(Self.describe(keyboard.frame)); Spela (say.play) exists \(play.exists), hittable \(play.exists && play.isHittable), \(play.exists ? Self.describe(play.frame) : "-"), above the keyboard \(above)")
+                log.append("  keyboard \(Self.describe(keyboard.frame)); Spela (\(play.identifier)) exists \(play.exists), hittable \(play.exists && play.isHittable), \(play.exists ? Self.describe(play.frame) : "-"), above the keyboard \(above)")
                 if !(play.exists && play.isHittable && above) { log.append("  FYND: Spela kan inte nås ovanför tangentbordet") }
                 let toolbar = app.toolbars.firstMatch
                 if toolbar.exists {
