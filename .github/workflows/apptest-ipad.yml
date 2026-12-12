@@ -1,0 +1,80 @@
+name: Apptest T76 (iPad liggande)
+
+# Toby (moln) 2026-12-12: Angela Fable's question in her D313 review (D319). Her screens on an iPad (A16) Simulator,
+# standing and lying, light mode, from the app's screenshot scenes. The pictures go to the branch toby/ipad-shots
+# (small PNGs and the log), so Fable and Toby can open them without the artifact. Manual only. Simulator only.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: apptest-ipad
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  ipad:
+    name: T76 iPad landscape (Simulator)
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE_APP"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: T76
+        id: run
+        continue-on-error: true
+        run: |
+          bash scripts/apptest/ipad.sh
+          STATUS=$?
+          cat apptest-out/ipad/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $STATUS
+
+      - name: Push the pictures to toby/ipad-shots
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          brew install pngquant || true
+          mkdir -p pics
+          cp apptest-out/ipad/shots/*.png pics/ 2>/dev/null || true
+          cp apptest-out/ipad/t76-log.txt apptest-out/ipad/summary.md pics/ 2>/dev/null || true
+          cd pics
+          for f in *.png; do
+            [ -e "$f" ] || continue
+            sips -Z 1400 "$f" >/dev/null
+            pngquant --force --ext .png --quality 60-90 "$f" || true
+          done
+          printf 'run: %s\ncommit: %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > RUN.txt
+          git init -q -b pictures
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "T76 iPad ${GITHUB_RUN_ID} (${GITHUB_SHA:0:7}) [skip ci]"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "pictures:refs/heads/toby/ipad-shots"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: apptest-ipad
+          path: |
+            apptest-out/ipad
+            !apptest-out/ipad/logs/*.xcresult
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Result
+        if: steps.run.outcome == 'failure'
+        run: exit 1
