@@ -292,7 +292,8 @@ class Backend:
     def _post(self, path, body, tok):
         # O89 (D234): the eval is test traffic; with the header its web answers count against the test cap
         # (answer-web-test, 50 a day) and not against the users' 100
-        h = {"apikey": KEY, "content-type": "application/json", "x-earmind-test": "live-eval"}
+        # D327: the fake model answers "live-eval"; only nightly-eval.yml (Aron's yes) adds the tag live-eval-real
+        h = {"apikey": KEY, "content-type": "application/json", "x-earmind-test": os.environ.get("EVAL_TEST_HEADER", "live-eval")}
         if tok:
             h["Authorization"] = "Bearer " + tok
         req = urllib.request.Request(URL + path, data=json.dumps(body).encode(), headers=h)

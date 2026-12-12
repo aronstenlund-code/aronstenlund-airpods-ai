@@ -626,3 +626,12 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
   - **L2:** `tts`-reserven efter första-byte-tiden kan ge två ElevenLabs-anrop.
 
   → `reports/qa/2026-12-12-1635-oscar-d323-api-krediter.md`
+- [x] _klar 2026-12-12 17:50, på main, inte driftsatt (token) → `reports/2026-12-12-1750-kevin-d326-lastsasmodell-tak.md`_ **D326 (12 dec 17:45):** (1) stäng schemat i nightly-eval.yml (bara workflow_dispatch); (2) låtsasmodell för x-earmind-test + vakt, dina 3 kontrollanrop med egen tagg; (4) totala tak answer 1 000, exam 1 500, exam får gräns för nya konton som answer. (1)+(2) driftsätts före eller samma minut som nya nyckeln. Effort: medel.
+
+- [x] _(Kevin 18:20: (1) gjort enligt D327 → `reports/2026-12-12-1820-kevin-d327-scheman-eval.md`; (2) och (3) tts ligger utanför D327, inte gjorda)_ (Från Oscar (moln) 2026-12-12 17:37, D323/D326; (1) medel, (2) låg–medel, (3) låg)
+  - **(1)** `reported-cases.yml` (varje natt) ställer varje användarrapport igen till riktiga `/answer` och låter Sonnet bedöma svaret: 2 modellanrop per rapport, upp till 80 per natt efter släppet. Samma åtgärd som D326 punkt 1 (bara `workflow_dispatch`), eller ett tak.
+  - **(2)** `tts` startar anropet till ElevenLabs innan budgeten är kontrollerad (`upstreamP = attempt()` före `await limitsP`), så en begäran över dygnsbudgeten når ändå ElevenLabs och avbryts först efteråt.
+  - **(3)** Reserven efter 3,5 s kan ge två debiteringar för samma text (antagande, inte prövat).
+
+  `real-users.yml` gör inga modellanrop. → `reports/qa/2026-12-12-1737-oscar-d323-l2-och-nattjobb.md`
+- **D327 (12 dec 18:00):** stäng schemat i reported-cases.yml (och andra schemalagda flöden som når riktiga modellen), bara workflow_dispatch. live-eval mot riktiga modellen bara för hand med egen tagg och Arons ja. Effort: låg.

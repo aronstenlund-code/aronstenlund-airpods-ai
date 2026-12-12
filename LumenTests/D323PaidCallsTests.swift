@@ -76,7 +76,8 @@ import Testing
         #expect(down.requests.count == 1)
     }
 
-    /// A connection that is slow or breaks is tried once more, a second later, and never a third time.
+    /// One question (`drill_one`): a connection that is slow or breaks is tried once more, a second later, and never
+    /// a third time. Making an exam and its answers are not tried again after a time-out (D326, `D326ExamTimeoutTests`).
     @Test func anExamThatTimesOutIsTriedOnceMoreAfterAPauseAndThenSaysSo() async {
         let http = FakeHTTP([timedOut, timedOut, .init(status: 200, body: "{}")])
         let started = ContinuousClock.now

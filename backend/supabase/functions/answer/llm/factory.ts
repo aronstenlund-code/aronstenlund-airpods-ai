@@ -1,5 +1,6 @@
 import { secret } from "../../_shared/secrets.ts";
 import { AnthropicProvider } from "./anthropic.ts";
+import { TestAwareProvider } from "./fake.ts";
 import { MockProvider } from "./mock.ts";
 import { type LLMProvider } from "./types.ts";
 
@@ -15,13 +16,14 @@ export function providerFromEnv(env: { get(k: string): string | undefined }): LL
     const apiKey = secret(env, "ANTHROPIC_API_KEY");
     if (!apiKey) return null;
     const effort = (env.get("LLM_EFFORT") ?? "low") as "low" | "medium" | "high";
-    return new AnthropicProvider({
+    // D326: test requests (x-earmind-test) get the fake model, never Anthropic
+    return new TestAwareProvider(new AnthropicProvider({
       apiKey,
       model: env.get("LLM_MODEL") ?? DEFAULT_MODEL,
       baseUrl: env.get("ANTHROPIC_BASE_URL") || undefined,
       effort,
       disableThinking: (env.get("LLM_DISABLE_THINKING") ?? "1") !== "0",
-    });
+    }));
   }
   return null;
 }

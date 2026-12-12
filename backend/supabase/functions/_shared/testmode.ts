@@ -35,6 +35,8 @@ export interface TestInfo {
    * Anyone can send the header; nobody can fake the address. Without the word (T55's exact credits) nothing changes.
    */
   credits?: boolean;
+  /** D326: the raw x-earmind-test value (answer/llm/fake.ts: only the D300 control tag reaches the real model). */
+  header?: string | null;
 }
 export function testTag(v: string | null): string {
   const w = (v ?? "").toLowerCase().split(/\s+/).filter((x) => x && x !== "unavailable" && x !== "slow" && x !== "question" && x !== "credits")[0] ?? "";
@@ -216,7 +218,7 @@ export function detectTest(req: Request, ownerEmails: string[] = []): TestInfo {
   if (req.headers.has("x-earmind-test")) {
     const h = req.headers.get("x-earmind-test");
     const credits = /\bcredits\b/i.test(h ?? "") && fromCi(req);
-    return { test: true, reason: "header", userId, mode: testMode(h), tag: testTag(h), credits };
+    return { test: true, reason: "header", userId, mode: testMode(h), tag: testTag(h), credits, header: h };
   }
   if (isOwnerClaims(c, ownerEmails)) return { test: false, reason: null, userId };
   const meta = (k: string) => (c?.[k] as Record<string, unknown> | undefined)?.test === true;

@@ -2,9 +2,8 @@ name: Reported cases
 
 # K4.3: the newest "det där var fel" reports are asked again on the deployed backend every night and graded; only
 # numbers are committed (reports/eval/reported-<date>.json), never the users' words. ~0.2 USD a night (15 cases).
+# D327 (1): no schedule (it asks the real /answer and a Sonnet judge: D323, no nightly real calls); by hand only.
 on:
-  schedule:
-    - cron: "47 2 * * *" # every night 02:47 UTC, after the nightly eval
   workflow_dispatch:
 
 permissions:

@@ -95,6 +95,9 @@ export interface Boundary {
 export interface ExamConfig {
   limits: Limits;
   networkPerDay: number;
+  /** D326 (3): the same new-account limit as answer (appGuard): newUserPerHour during the first newUserAgeSec. */
+  newUserAgeSec?: number;
+  newUserPerHour?: number;
   /** Parse model (vision). Default: the provider's (Haiku 5.5). */
   model?: string;
   priceInPerMTok: number;
@@ -108,8 +111,11 @@ export interface ExamConfig {
 }
 
 export const DEFAULT_EXAM_CONFIG: ExamConfig = {
-  limits: { perMinute: 12, perDay: 300, globalPerDay: 8000 },
+  // D326 (3): 8 000 -> 1 500 (weighted) until there is real traffic
+  limits: { perMinute: 12, perDay: 300, globalPerDay: 1500 },
   networkPerDay: 3000,
+  newUserAgeSec: 600,
+  newUserPerHour: 40,
   priceInPerMTok: 0.10,
   priceOutPerMTok: 0.50,
   solveModel: "claude-sonnet-5-5",
@@ -391,7 +397,8 @@ export function createExamHandler(deps: ExamDeps) {
    *  limited and logged as the other model actions (no credits: those are audio, counted at save). */
   /** K126 (D280): compress, write ("Skriv åt mig") and summarize ("Sammanfatta") share the cost, limits, logging and
    *  provider_* answers; only the prompt and the input differ. */
-  async function compress(userId: string, req: Request, b: Record<string, unknown> | null, kind: "compress" | "write" | "summarize" = "compress"): Promise<Response> {
+  const guard = () => ({ networkPerDay: cfg.networkPerDay, newUserAgeSec: cfg.newUserAgeSec ?? 0, newUserPerHour: cfg.newUserPerHour ?? 0 });
+  async function compress(user: { id: string; sessionStartSec?: number }, req: Request, b: Record<string, unknown> | null, kind: "compress" | "write" | "summarize" = "compress"): Promise<Response> {
     const t0 = Date.now();
     const field = kind === "write" ? "topic" : "text";
     const max = kind === "write" ? WRITE_MAX_TOPIC : COMPRESS_MAX_CHARS;
@@ -401,7 +408,8 @@ export function createExamHandler(deps: ExamDeps) {
     // write: the user's language (the body's lang, else the app's language header); the others keep the text's own
     const asked = String(b?.lang ?? b?.language ?? req.headers.get("x-earmind-lang") ?? "").toLowerCase();
     const language = /^en/.test(asked) ? "English" : "Swedish";
-    const extra = appChecks("exam", await networkKey(req), { id: userId }, { networkPerDay: cfg.networkPerDay, newUserAgeSec: 0, newUserPerHour: 0 });
+    const userId = user.id;
+    const extra = appChecks("exam", await networkKey(req), user, guard());
     const rl = await enforceLimits(deps.rateLimiter, "exam", userId, cfg.limits, 2, extra);
     if (!rl.allowed) {
       throw new HttpError(429, "rate_limited", "För många försök just nu. Vänta en liten stund och försök igen.", { retryAfterSec: rl.retryAfterSec });
@@ -496,17 +504,13 @@ export function createExamHandler(deps: ExamDeps) {
         // K45: a Word file's text, read in code (iOS cannot read .docx); no model, no cost, nothing kept
         return json({ text: await docxText(String(b?.data ?? "")) });
       }
-      if (action === "compress") return await compress(user.id, req, b);
-      if (action === "write" || action === "summarize") return await compress(user.id, req, b, action); // K126 (D280)
+      if (action === "compress") return await compress(user, req, b);
+      if (action === "write" || action === "summarize") return await compress(user, req, b, action); // K126 (D280)
       const drill = action === "drill" || action === "drill_answers" || action === "drill_one" || action === "read";
       if (!drill && !["parse", "hint", "grade"].includes(action)) {
         throw new HttpError(400, "invalid_request", "action must be parse, hint, grade, summary, nav, drill, drill_answers, drill_one, read, compress, write, summarize or doc_text");
       }
-      const extra = appChecks("exam", await networkKey(req), user, {
-        networkPerDay: cfg.networkPerDay,
-        newUserAgeSec: 0,
-        newUserPerHour: 0,
-      });
+      const extra = appChecks("exam", await networkKey(req), user, guard());
       // K123: the credits are read while the limit is checked (both are database round trips before the model)
       const quotaP = (action === "drill" || action === "drill_answers" || action === "read") && deps.quota ? deps.quota(user.id) : null;
       quotaP?.catch(() => {}); // a refused limit never reads it; the error, if any, is thrown below where it is used

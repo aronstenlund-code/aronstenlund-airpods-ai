@@ -305,7 +305,7 @@ export const DEFAULT_CONFIG: HandlerConfig = {
   maxTokensStudy: 800,
   maxAnswerChars: 600,
   maxAnswerCharsStudy: 1800,
-  limits: { perMinute: 20, perDay: 400, globalPerDay: 5000 },
+  limits: { perMinute: 20, perDay: 400, globalPerDay: 1000 }, // D326 (3): 5 000 -> 1 000 until there is real traffic
   webLimits: { perMinute: 5, perDay: 20, globalPerDay: 150 }, // Oscar O20: a recipe and two follow-ups in a minute
   webTestGlobalPerDay: 50, // K105 (D234): tests filled the shared cap on 17 and 18 Nov; users keep 100, tests 50
   webSplitFromMs: Date.parse("2026-11-19T00:00:00Z"), // K105: from the next day's window on, never more than 150 a day
