@@ -1821,7 +1821,15 @@ final class ListeningModel: TranscriptSink, AnswerSink {
     }
 
     /// A short confirmation in the AirPods. Not while paused: the audio belongs to someone else then.
+    /// One of the app's own lines (a confirmation, a tip, a quiz's question). D330: its sound is kept per text and
+    /// voice, so the same line is made once.
     func say(_ line: String) {
+        if case .paused = state { return }
+        speaker.enqueue(line, language: language, kept: true)
+    }
+
+    /// The model's own words (a hint, a grading, a question before a phone tool): said once and never kept (D48).
+    func sayReply(_ line: String) {
         if case .paused = state { return }
         speaker.enqueue(line, language: language)
     }
@@ -3287,7 +3295,7 @@ final class ListeningModel: TranscriptSink, AnswerSink {
         }
         if await report(turn), let notice = reportNotice {
             if case .paused = state { return }
-            speaker.enqueue(notice, language: language)
+            speaker.enqueue(notice, language: language, kept: true) // D330: a fixed line
         }
     }
 
@@ -3566,7 +3574,7 @@ final class ListeningModel: TranscriptSink, AnswerSink {
         controller.log("Command saved by voice: \(command.keyword) → \(command.instruction)")
         let confirmation = language == .swedish ? "Sparade kommandot \(command.keyword)." : "Saved the command \(command.keyword)."
         if case .paused = state { return true }
-        speaker.enqueue(confirmation, language: language)
+        speaker.enqueue(confirmation, language: language, kept: true) // D330: a fixed line
         return true
     }
 
@@ -3619,7 +3627,7 @@ extension ListeningModel: StandardModeHost {
         lastAnswerAt = Date()
         history.record(HistoryEntry(createdAt: turn.createdAt, question: turn.isOwnQuestion ? turn.question : nil,
                                     answer: turn.answer, summary: nil, mode: mode.rawValue, persona: currentPersona))
-        say(text)
+        sayReply(text) // D330: an answer; its sound is never kept (D48)
     }
 
     func playMoreTone() {

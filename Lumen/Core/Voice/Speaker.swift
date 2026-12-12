@@ -15,6 +15,8 @@ final class Speaker {
         var text: String
         var language: TranscriptionLanguage
         var voice: VoiceChoice
+        /// D330: one of the app's own fixed lines, or the voice sample: its sound is kept and played again.
+        var kept = false
     }
 
     let settings: VoiceSettings
@@ -45,6 +47,12 @@ final class Speaker {
         return false
     }
     private let playback: any PlaybackServicing
+    /// D330: the sound of fixed lines and of the voice sample, per text and voice. Nil: nothing is kept.
+    let clips: VoiceClipStore?
+    /// D330: how many of the waiting sentences have their voice fetched while one is spoken.
+    static let fetchedAhead = 2
+    /// The drain has taken a sentence: the queue then holds only what waits behind it.
+    private var hasTakenASentence = false
     private var queue: [Request] = []
     private var drainTask: Task<Void, Never>?
     /// The provider whose first audio for the current sentence has not been scheduled yet.
@@ -65,11 +73,13 @@ final class Speaker {
         didSet { if paceFactor != oldValue { applyRate() } }
     }
 
-    init(settings: VoiceSettings, apple: any TTSProvider, premium: (any TTSProvider)?, playback: any PlaybackServicing) {
+    init(settings: VoiceSettings, apple: any TTSProvider, premium: (any TTSProvider)?, playback: any PlaybackServicing,
+         clips: VoiceClipStore? = nil) {
         self.settings = settings
         self.apple = apple
         self.premium = premium
         self.playback = playback
+        self.clips = clips
         playback.rate = settings.rate
         playback.onAudioScheduled = { [weak self] in
             guard let self, let provider = self.awaitingFirstAudio else { return }
@@ -80,15 +90,35 @@ final class Speaker {
 
     var isSpeaking: Bool { status != .idle || playback.isSpeaking }
 
-    /// Queues a sentence of an answer. Ignored in silent mode.
-    func enqueue(_ text: String, language: TranscriptionLanguage) {
+    /// Queues a sentence of an answer. Ignored in silent mode. `kept` (D330): one of the app's own fixed lines; its
+    /// sound is kept the first time and played again after that. An answer is never kept (D48).
+    func enqueue(_ text: String, language: TranscriptionLanguage, kept: Bool = false) {
         guard settings.speakAnswers else { return }
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        queue.append(Request(text: trimmed, language: language, voice: settings.voice))
-        // A4: something is already being spoken: fetch this sentence's voice now, so it follows without a pause.
-        if drainTask != nil { prepare(trimmed, language: language) }
+        queue.append(Request(text: trimmed, language: language, voice: settings.voice, kept: kept))
+        // A4: something is already being spoken: the voice of what comes next is fetched now, so it follows without
+        // a pause. D330: of the next two sentences only, not of everything that waits.
+        if drainTask != nil { fetchNext() }
         startDrainingIfNeeded()
+    }
+
+    /// D330: fetches the voice for at most the next two waiting sentences. One whose sound is kept needs none.
+    private func fetchNext() {
+        // Before the drain has taken its first sentence, the head of the queue is the one about to be spoken.
+        let waiting = hasTakenASentence ? queue[...] : queue.dropFirst()
+        for request in waiting.prefix(Self.fetchedAhead) where !hasKeptSound(request) {
+            prepare(request.text, language: request.language, voice: request.voice)
+        }
+    }
+
+    private func hasKeptSound(_ request: Request) -> Bool {
+        request.kept && clips?.has(text: request.text, voice: request.voice, language: request.language) == true
+    }
+
+    private func keep(_ audio: (samples: [Int16], sampleRate: Double), for request: Request) {
+        guard request.kept, !Task.isCancelled else { return }
+        clips?.keep(audio.samples, sampleRate: audio.sampleRate, text: request.text, voice: request.voice, language: request.language)
     }
 
     /// Historik: an answer read again on the user's own tap, with the chosen voice (the phone's own when that cannot:
@@ -120,8 +150,12 @@ final class Speaker {
     /// D80: fetches the voice for `text` now, to play it the moment it is queued. Premium voice only.
     @discardableResult
     func prepare(_ text: String, language: TranscriptionLanguage) -> Bool {
+        prepare(text, language: language, voice: settings.voice)
+    }
+
+    @discardableResult
+    private func prepare(_ text: String, language: TranscriptionLanguage, voice: VoiceChoice) -> Bool {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        let voice = settings.voice
         guard settings.speakAnswers, voice.kind == .elevenLabs, let premium, !isPremiumPaused, !trimmed.isEmpty, prepared[trimmed] == nil else {
             return false
         }
@@ -141,7 +175,8 @@ final class Speaker {
         let sample = language == .swedish
             ? "Hej! Så här låter jag. Roten ur hundra är tio."
             : "Hello! This is how I sound. The square root of a hundred is ten."
-        queue.append(Request(text: sample, language: language, voice: voice))
+        // D330: the sample is the same words every time, so its sound is kept per voice.
+        queue.append(Request(text: sample, language: language, voice: voice, kept: true))
         startDrainingIfNeeded()
     }
 
@@ -150,6 +185,7 @@ final class Speaker {
         drainGeneration += 1
         drainTask?.cancel()
         drainTask = nil
+        hasTakenASentence = false
         answerStats = VoiceStreamStats()
         queue.removeAll()
         awaitingFirstAudio = nil
@@ -180,6 +216,7 @@ final class Speaker {
         defer {
             if generation == drainGeneration {
                 drainTask = nil
+                hasTakenASentence = false
                 status = .idle
                 finishAnswerStats()
                 onFinished?()
@@ -188,6 +225,7 @@ final class Speaker {
         while !queue.isEmpty {
             if Task.isCancelled || generation != drainGeneration { return }
             let request = queue.removeFirst()
+            hasTakenASentence = true
             await speak(request)
         }
     }
@@ -202,6 +240,23 @@ final class Speaker {
 
     private func speak(_ request: Request) async {
         onSpeak?(request.text)
+        fetchNext() // A4, D330: the next two, while this one is spoken
+        if request.kept, let premium, let clip = clips?.clip(text: request.text, voice: request.voice, language: request.language) {
+            // D330: this line has been said before with this voice. The same samples again; nothing is asked for.
+            prepared.removeValue(forKey: request.text)?.cancel()
+            status = .speaking(provider: premium.name)
+            awaitingFirstAudio = premium.name
+            do {
+                try playback.play(samples: clip.samples, sampleRate: clip.sampleRate)
+                playback.endOfSpeech()
+                spokenCount += 1
+                answerStats.sentences += 1
+                notice = nil
+                return
+            } catch {
+                Log.playback.error("kept audio failed: \(error.localizedDescription, privacy: .public)")
+            }
+        }
         let provider: any TTSProvider = (request.voice.kind == .elevenLabs && !isPremiumPaused ? premium : nil) ?? apple
         if let task = prepared.removeValue(forKey: request.text), let audio = await task.value, !audio.samples.isEmpty {
             // Fetched while the user was still pausing (D80): it plays at once.
@@ -210,6 +265,7 @@ final class Speaker {
             do {
                 try playback.play(samples: audio.samples, sampleRate: audio.sampleRate)
                 playback.endOfSpeech()
+                keep(audio, for: request)
                 spokenCount += 1
                 answerStats.sentences += 1
                 answerStats.prefetched += 1
@@ -222,7 +278,14 @@ final class Speaker {
         status = .speaking(provider: provider.name)
         awaitingFirstAudio = provider.name
         do {
-            try await provider.speak(request.text, language: request.language, voice: request.voice)
+            if request.kept, provider.name != apple.name {
+                // D330: streamed and played as always; the samples that were played are kept for the next time.
+                if let audio = try await provider.speakKeeping(request.text, language: request.language, voice: request.voice) {
+                    keep(audio, for: request)
+                }
+            } else {
+                try await provider.speak(request.text, language: request.language, voice: request.voice)
+            }
             if provider.name != apple.name { onVoiceRecovered?() }
             spokenCount += 1
             if let stats = provider.lastStats { answerStats.add(stats) } else { answerStats.sentences += 1 }

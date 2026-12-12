@@ -33,6 +33,19 @@ final class ElevenLabsTTSProvider: TTSProvider {
         }
     }
 
+    /// D330: one piece is streamed and played exactly as in `speak`, and the samples that were played come back.
+    func speakKeeping(_ text: String, language: TranscriptionLanguage, voice: VoiceChoice) async throws(TTSError) -> (samples: [Int16], sampleRate: Double)? {
+        let pieces = Self.pieces(text)
+        guard pieces.count == 1, let piece = pieces.first else {
+            try await speak(text, language: language, voice: voice)
+            return nil
+        }
+        var stats = VoiceStreamStats(sentences: 1)
+        defer { lastStats = stats }
+        let played = try await speakPiece(piece, language: language, voice: voice, stats: &stats, keeping: true)
+        return (played, Self.sampleRate)
+    }
+
     /// D80: fetched ahead of the pause. One piece only (a first sentence is short); longer text is spoken normally.
     func synthesize(_ text: String, language: TranscriptionLanguage, voice: VoiceChoice) async throws(TTSError) -> (samples: [Int16], sampleRate: Double)? {
         let pieces = Self.pieces(text)
@@ -44,9 +57,11 @@ final class ElevenLabsTTSProvider: TTSProvider {
         return (samples, Self.sampleRate)
     }
 
+    @discardableResult
     private func speakPiece(_ text: String, language: TranscriptionLanguage, voice: VoiceChoice,
-                            stats: inout VoiceStreamStats) async throws(TTSError) {
+                            stats: inout VoiceStreamStats, keeping: Bool = false) async throws(TTSError) -> [Int16] {
         var scheduled = 0
+        var kept: [Int16] = []
         let playback = self.playback
         var jitter = JitterBuffer(startSamples: Int(Self.sampleRate * Self.startBufferSeconds))
         var firstArrival: Date?
@@ -69,6 +84,7 @@ final class ElevenLabsTTSProvider: TTSProvider {
         }
         try await stream(text, language: language, voice: voice) { (samples: [Int16]) throws(AudioError) -> Void in
             if firstArrival == nil { firstArrival = Date() }
+            if keeping { kept += samples }
             let before = jitter.underruns
             let queued = Int(playback.queuedSeconds * Self.sampleRate)
             let out = jitter.push(samples, queuedSamples: queued)
@@ -85,6 +101,7 @@ final class ElevenLabsTTSProvider: TTSProvider {
         stats.silenceMs += silence
         stats.startWaitMs += startWait
         Log.playback.info("ElevenLabs: \(text.count, privacy: .public) chars → \(scheduled, privacy: .public) samples, \(jitter.underruns, privacy: .public) underruns, \(Int(silence), privacy: .public) ms silence, start wait \(Int(startWait), privacy: .public) ms")
+        return kept
     }
 
     /// The `/tts` request; every 100 ms of PCM goes to `handle` as it arrives.

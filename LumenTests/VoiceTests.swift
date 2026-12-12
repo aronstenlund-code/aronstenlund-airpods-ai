@@ -28,12 +28,20 @@ final class FakeTTSProvider: TTSProvider {
         if let error { throw error }
     }
 
-    /// A4: which sentences were fetched ahead. Returns nil, so they are then spoken the normal way.
+    /// A4: which sentences were fetched ahead. Returns nil (no `samples`), so they are then spoken the normal way.
     private(set) var synthesizeCalls: [String] = []
+    /// D330: the sound this pretend voice gives back, at the voice service's 24 kHz. Nil: none, as before.
+    var samples: [Int16]?
 
     func synthesize(_ text: String, language: TranscriptionLanguage, voice: VoiceChoice) async throws(TTSError) -> (samples: [Int16], sampleRate: Double)? {
         synthesizeCalls.append(text)
-        return nil
+        return samples.map { (samples: $0, sampleRate: 24_000) }
+    }
+
+    /// D330: spoken as always (one more of `calls`), and the sound that was played comes back.
+    func speakKeeping(_ text: String, language: TranscriptionLanguage, voice: VoiceChoice) async throws(TTSError) -> (samples: [Int16], sampleRate: Double)? {
+        try await speak(text, language: language, voice: voice)
+        return samples.map { (samples: $0, sampleRate: 24_000) }
     }
 }
 

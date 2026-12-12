@@ -9,6 +9,8 @@ protocol PhoneToolsHost: ListeningModeHost {
     /// The request last sent to the answer engine: a tool call belongs to it.
     var lastSentRequest: (request: ActivationRequest, persona: PersonaRequest?)? { get }
     func say(_ line: String)
+    /// D330: the model's own words (a hint, a grading), said once; their sound is never kept (D48).
+    func sayReply(_ line: String)
 }
 
 /// A48 (D122, K35; A138, G7 step 7d): the phone tools. The model in the backend may ask for a tool on the phone (a
@@ -37,7 +39,7 @@ final class PhoneToolsController {
         pending = (call, lastSent.request, lastSent.persona)
         if let confirm = call.confirm, !confirm.isEmpty {
             pendingConfirm = confirm
-            host.say(confirm)
+            host.sayReply(confirm)
         } else {
             runPending()
         }

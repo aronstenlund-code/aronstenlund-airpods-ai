@@ -219,6 +219,8 @@ protocol StudyPlanHost: ListeningModeHost {
     func planHistory(for examID: UUID) -> [String: [StudyHistory.Entry]]
     func updateWidget(now: Date)
     func say(_ line: String)
+    /// D330: the model's own words (the study plan's question), said once; their sound is never kept (D48).
+    func sayReply(_ line: String)
     func tutorPersona() -> PersonaRequest?
     /// A19.2: the summary is kept as a study card and, with the session, as a note.
     func saveSummary(_ answer: String)
@@ -310,7 +312,7 @@ final class StudyPlanController {
         guard !promptSaid.contains(key) else { return }
         promptSaid.insert(key)
         host.modeLog("Provläge: the study plan's question (A19)")
-        host.say(prompt)
+        host.sayReply(prompt)
     }
 
     #if DEBUG

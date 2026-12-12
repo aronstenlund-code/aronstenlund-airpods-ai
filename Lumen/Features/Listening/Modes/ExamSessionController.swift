@@ -8,6 +8,8 @@ protocol ExamSessionHost: ListeningModeHost {
     /// Kevin's `/exam` (hints, grading, the summary). Nil: no hints or grading.
     var examClient: ExamClient? { get }
     func say(_ line: String)
+    /// D330: the model's own words (a hint, a grading), said once; their sound is never kept (D48).
+    func sayReply(_ line: String)
     /// With a voice profile: the words just said were someone else's, not the wearer's.
     func isSomeoneElseSpeakingNow() -> Bool
     /// A38 (K31): a quiz answer today, for the streak.
@@ -97,7 +99,7 @@ final class ExamSessionController: ListeningModeController {
             }
             Task { [weak self] in
                 let hint = await examClient.hint(task: task, level: level)
-                self?.host?.say(hint ?? "Jag fick ingen ledtråd just nu.")
+                if let hint { self?.host?.sayReply(hint) } else { self?.host?.say("Jag fick ingen ledtråd just nu.") }
             }
         case .grade(let answer):
             guard let task = run.currentTask, let examClient = host.examClient else {
@@ -112,7 +114,7 @@ final class ExamSessionController: ListeningModeController {
                 }
                 guard let self, let host = self.host, var current = self.session else { return }
                 if graded.isKeyOnly { // A160 (D258): the model is down and the phone cannot grade: the key, no points
-                    host.say(graded.feedback)
+                    host.sayReply(graded.feedback)
                     host.modeLog("Provsession: task \(task.no): the answer key without a grade (the model is down)")
                     return
                 }
@@ -121,7 +123,7 @@ final class ExamSessionController: ListeningModeController {
                 host.noteQuizAnswer(at: Date()) // A38
                 let got = ExamSession.number(graded.points.total)
                 let of = ExamSession.number((graded.max ?? task.points).total)
-                host.say("\(got) av \(of) poäng. \(graded.feedback)")
+                host.sayReply("\(got) av \(of) poäng. \(graded.feedback)")
                 host.modeLog("Provsession: task \(task.no) graded \(got)/\(of)")
             }
         case .startTimer(let minutes):
@@ -162,7 +164,7 @@ final class ExamSessionController: ListeningModeController {
         let boundaries = run.paper.boundaries
         Task { [weak self] in
             let summary = await examClient.summary(results: results, boundaries: boundaries)
-            self?.host?.say(summary?.spoken ?? "Jag kunde inte räkna ihop just nu.")
+            if let spoken = summary?.spoken { self?.host?.sayReply(spoken) } else { self?.host?.say("Jag kunde inte räkna ihop just nu.") }
         }
     }
 
