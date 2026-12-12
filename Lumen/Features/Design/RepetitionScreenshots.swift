@@ -1016,11 +1016,10 @@ enum RepetitionDemo {
             case "repHelp": HelpChatView(model: model)
             case "repHelpAnswer": HelpChatView(model: model, suggestion: "Hur fungerar trycken?", askNow: true, onOpen: { _ in })
             case "repHelpTry":
-                // Kelly H1: as in the app, pushed in the help sheet's stack (title and back button).
-                NavigationStack(path: .constant(["try"])) {
-                    HelpChatView(model: model)
-                        .navigationDestination(for: String.self) { _ in HelpTryView(model: model) {} }
-                }
+                // D313 (2026-12-12): the stack pushed around the help sheet's own stack showed only the system's
+                // yellow triangle in the pictures (48973957625), in light and dark. The view in a stack of its own,
+                // as `repHelpTryUsedUp`; in the app it is pushed inside the help sheet (title and back button).
+                NavigationStack { HelpTryView(model: model) {} }
             case "repPublish": PublishSheet(model: model, drill: drill)
             case "repSchools", "repSchoolsEmpty": NavigationStack { SchoolExamsView(model: model) }
             case "repPublication": PublicationView(model: model, publication: DemoPublishing.results[0])
