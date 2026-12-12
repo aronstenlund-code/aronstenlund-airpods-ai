@@ -28,7 +28,12 @@ simulatorn i GitHub Actions (iPhone 17 Pro och iPad (A16), iOS 26).**
   tonades in först då.
 - **Andra rättningen:** marken kommer efter tangentbordets egen tid ur systemets besked (`SayKeyboard.arrival`,
   mellan 0,1 och 0,35 s; "did show" är kvar som sista ord), och tonas in på 0,15 s. Ingenting flyttar sig.
-- Resultatet av andra rättningen: se "Var det ligger".
+- **Efter (48983926150, bild för bild, 10 bilder i sekunden):** tangenterna glider upp över listan och är framme
+  efter ungefär 0,3 s; marken tonas in under de följande 0,2 s. Ingen tom halva. Bild:
+  `reports/2026-12-12-d313-bilder/d313-tangentbordet-oppnas-efter.jpg`. Samma i scenerna med stilfältet och med
+  för få krediter ("Fyll på" i raden). **Sett i simulatorn; inte provat på telefon**, där tangentbordets första
+  öppning brukar gå fortare än i simulatorn.
+- Slutläget (tangentbordet uppe) är som förut, i ljust och mörkt och på iPad.
 
 ### Sidbilderna i Nytt prov
 
