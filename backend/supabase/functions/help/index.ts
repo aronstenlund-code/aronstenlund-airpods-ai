@@ -1,5 +1,5 @@
 // POST /functions/v1/help - K57 (D166): the help AI ("Fråga om EarMind"). See handler.ts.
-import { extraOriginsFromEnv, withCors } from "../_shared/cors.ts";
+import { extraOriginsFromEnv, withModelTest } from "../_shared/cors.ts";
 import { createJwtAuthenticator } from "../_shared/auth.ts";
 import { SupabaseRateLimiter } from "../_shared/ratelimit.ts";
 import { useQuotaFromDb } from "../_shared/wallet_db.ts";
@@ -11,7 +11,9 @@ import { createHelpHandler } from "./handler.ts";
 const env = Deno.env;
 const db = restDbFromEnv();
 
-Deno.serve(withCors(
+// Oscar 18:38 fynd 1: withTestMode, so a test request gets the fake model (answer/llm/fake.ts)
+Deno.serve(withModelTest(
+  "help",
   createHelpHandler({
     authenticate: createJwtAuthenticator({ supabaseUrl: env.get("SUPABASE_URL")!, hs256Secret: env.get("SUPABASE_JWT_SECRET") }),
     rateLimiter: new SupabaseRateLimiter(db),

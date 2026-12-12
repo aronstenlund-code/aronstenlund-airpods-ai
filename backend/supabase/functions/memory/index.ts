@@ -1,5 +1,5 @@
 // POST /functions/v1/memory - D80 memory extraction (Haiku, outside the answer path). See backend/README.md.
-import { extraOriginsFromEnv, withCors } from "../_shared/cors.ts";
+import { extraOriginsFromEnv, withModelTest } from "../_shared/cors.ts";
 import { createJwtAuthenticator } from "../_shared/auth.ts";
 import { SupabaseRateLimiter } from "../_shared/ratelimit.ts";
 import { restDbFromEnv } from "../_shared/restdb.ts";
@@ -31,4 +31,5 @@ const handler = createMemoryHandler({
   },
 });
 
-Deno.serve(withCors(handler, extraOriginsFromEnv()));
+// Oscar 18:38 fynd 1: withTestMode, so a test request gets the fake model (answer/llm/fake.ts)
+Deno.serve(withModelTest("memory", handler, extraOriginsFromEnv()));
