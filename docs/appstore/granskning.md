@@ -224,9 +224,8 @@ partnern kan behålla dem enligt sina villkor, därför "Collected: Yes".
 > Inviting a friend gives 2,000 credits after the friend plays a first text. Credit packs are consumables. The weekly
 > pass is an auto-renewable subscription; price, renewal and how to cancel are shown next to the purchase button, with
 > links to Terms and Privacy. Purchases are verified on our server.
-> For this review: Record and Attach a video cost nothing, and the 1,500 free monthly credits are enough to try Say in
-> AirPods with a short text. The smallest quiz (3 questions) needs about 2,000 credits: buying the 2,000-credit pack in
-> the sandbox gives plenty (no charge in review). No sign-in or password is needed.
+> For this review: No sign-in is needed. A new installation gets 6,500 credits (5,000 welcome credits and 1,500 per
+> month), which is enough for a quiz. Credits can also be bought in the sandbox. Record and Attach a video cost nothing.
 >
 > 5. Account: an anonymous account is created on first launch. The account and everything on the server can be deleted
 > in the app: Settings › Account › Delete account. Feedback and reports are sent only when the user taps them.
@@ -301,12 +300,19 @@ samtidigt. Risken med 2.5.4 står kvar nedan.
 - ~~Mikrofonen i punkt 1~~ **Rättat (Kelly, 2026-11-30):** punkt 1 säger nu att mikrofonen bara används när användaren trycker Spela in, och att uppspelningen alltid startas av användaren och syns.
 
 **Före inskickning (Aron/Deangelo), inte i texten ovan:**
-- **Krediter för granskaren (O101 G1, hög):** 1 500 räcker för Säg men inte för ett prov (3 frågor ≈ 1 926, servern
+- **D322 (Deangelo 2026-12-12): granskaren får välkomstkrediterna, inget demokonto, ingen inloggning, inget lösenord.**
+  Punkt 4 säger 6 500 krediter vid ny installation. **Förutsätter att `APPLE_TEAM_ID` är satt** så att App Attest ger
+  välkomsten (TILL-ARON #31, K98/K130); kontrollera före inskickning att en ny installation verkligen visar 6 500.
+  Sandlådeköpet är reserv. Punkterna nedan är historik.
+  Punkt 4 på svenska (för Aron; anteckningen klistras in på engelska): "Ingen inloggning behövs. En ny installation får
+  6 500 krediter (5 000 välkomstkrediter och 1 500 i månaden), vilket räcker till ett prov. Krediter kan också köpas i
+  sandlådan. Spela in och Bifoga video kostar inget."
+- ~~**Krediter för granskaren (O101 G1, hög):**~~ 1 500 räcker för Säg men inte för ett prov (3 frågor ≈ 1 926, servern
   säger "not enough for an exam"; ett prov ≈ 6 000). Punkt 4 är därför rättad (Ke90) och lovar inte längre att ett prov
   ryms. Granskaren köper med sandlådan (O100 S3: App Review köper fortfarande). Välkomsten (5 000)
   kräver Team ID och App Attest (TILL-ARON #31, D239); är den på, lägg till i punkt 4: "New accounts also get 5,000
   welcome credits." Annars: ge granskaren krediter på serversidan och skriv det här. **Inget lösenord i repot.**
-- **O112 (Oscar 5 dec):** 500-paketet gav bara 74 krediters marginal mot det minsta provet, så punkt 4 föreslår nu
+- ~~**O112 (Oscar 5 dec):**~~ 500-paketet gav bara 74 krediters marginal mot det minsta provet, så punkt 4 föreslår nu
   2 000-paketet (gratis i granskningen). Ger Kevin granskarens konto krediter på serversidan (D308 punkt 3), byt
   meningen mot: "The review account already has enough credits for a quiz; no purchase is needed." Säg till Kelly.
 - Låst skärm (D209) står inte i texten (inte provad på telefon).

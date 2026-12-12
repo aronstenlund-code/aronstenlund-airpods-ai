@@ -13,6 +13,11 @@ export function walletStore(db: RestDb): WalletStore {
   const one = <T>(r: unknown) => (Array.isArray(r) ? r[0] : r) as T;
   return {
     isAdmin: async (u) => (await db.rpcRead("is_credit_admin", { p_user: u }).catch(() => false)) === true,
+    // K140 (D320): Apple's reviewer (public.review_accounts); a missing RPC reads as "not a reviewer"
+    reviewCredits: async (u) => {
+      const v = await db.rpcRead("review_credits", { p_user: u }).catch(() => null);
+      return typeof v === "number" && v > 0 ? v : null;
+    },
     monthly: async (u, n) => {
       try {
         // n = 0 only reads the month's count: safe to send again after a dropped connection (n > 0 never is)

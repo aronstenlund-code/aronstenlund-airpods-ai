@@ -8391,7 +8391,7 @@
 {
 "comment": "",
 "file": "RepetitionModel",
-"key": "Delning kommer snart."
+"key": "Delning går inte just nu."
 },
 {
 "comment": "",
@@ -8426,7 +8426,7 @@
 {
 "comment": "",
 "file": "RepetitionModel",
-"key": "Delade prov går inte att öppna än."
+"key": "Delade prov går inte att öppna just nu."
 },
 {
 "comment": "",
@@ -11261,7 +11261,12 @@
 {
 "comment": "",
 "file": "VoiceCommandsView",
-"key": "\"Nästa låt\" och \"förra låten\" byter låt i Spotify när den är kopplad, annars i Apple Music. Annars: tryck två gånger på AirPods."
+"key": "”Nästa låt” och ”förra låten” byter låt i Spotify när den är kopplad, annars i Apple Music. Två tryck på AirPods ger också nästa låt."
+},
+{
+"comment": "",
+"file": "VoiceCommandsView",
+"key": "”Nästa låt” och ”förra låten” byter låt i Apple Music. Två tryck på AirPods ger också nästa låt."
 },
 {
 "comment": "",

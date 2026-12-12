@@ -23,7 +23,8 @@ struct SilentQuiz: Equatable, Sendable {
     static let questionRequest = "Tyst förhör: ställ en ja-eller-nej-fråga om det jag pluggar. Bara frågan. "
         + "När jag har svarat: säg först Rätt eller Fel och en kort mening om varför, sedan nästa ja-eller-nej-fråga."
 
-    static let startLine = "Tyst förhör. Nicka för ja, skaka på huvudet för nej. Säg Lumen, sluta när du vill sluta."
+    /// A188 (D319 point 5): the voice says EarMind, as the texts do.
+    static let startLine = "Tyst förhör. Nicka för ja, skaka på huvudet för nej. Säg \(WakeWord.shown), sluta när du vill sluta."
     static let noHeadTrackingLine = "Dina AirPods känner inte av huvudrörelser. Svara ja eller nej med rösten."
     static let nudgeLine = "Nicka för ja eller skaka för nej."
 

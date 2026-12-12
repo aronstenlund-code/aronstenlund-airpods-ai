@@ -90,6 +90,27 @@ Från omtestet av K131, 2 dec 08:41. Alla tre blir svaga träffar, som Oscars `i
    - sedan O112 H1 med några få anrop;
    - annars väntar de punkterna.
 
+## Tillägg 15:40 (D322: granskaren får välkomstkrediterna)
+
+Samma minut som Aron säger att Team ID är satt (K130-listan, `reports/2026-12-01-2240-kevin-k130-team-id-redo.md`):
+
+1. **`APPLE_TEAM_ID`** sätts med CLI (kräver token) eller av Aron i Dashboard: Edge Functions → Secrets.
+2. **Deploy backend** körs igen, eller `purchase` driftsätts.
+   - `purchase/index.ts` läser inställningen när funktionen startar (`cfg`), så en isolat som redan är varm har fortfarande det gamla värdet tills omdeployen.
+   - **Untested assumption:** att Supabase startar om isolaten av sig själv när en secret ändras.
+3. **kevin-live** → `k130-live.py --expect-configured`. Det ska ge:
+   - `configured: true`;
+   - `app_id` lika med `<TEAMID>.se.earmind.app`;
+   - `app_ids` som också innehåller `<TEAMID>.com.rsolutions.lumen` fram till TestFlight.
+4. **Välkomstkrediterna:**
+   - de är 5 000 (`drill_settings.welcome_credits`, K98);
+   - appen hämtar dem via `attest_challenge` och `welcome` (`Purchases.swift`);
+   - kedjan är verifierad i test med låtsas-Apple (K130, K137).
+
+   Mot riktiga Apple-certifikat är den oprövad, och den kräver att Aron slår på App Attest på `se.earmind.app` (K130-listan, steg 4).
+
+`review_accounts` (K140) ligger kvar oanvänd enligt D322.
+
 ## Begränsningar
 
 - **Untested assumption:** att Tobys simulator i Actions (macOS-runner) har en adress i GitHubs `actions_macos`-intervall. Koden läser alla `actions*`-nycklar, och `ci` har tidigare känt igen hans körningar (K109). Live-skriptet kör på ubuntu, så T24 själv är beviset.
