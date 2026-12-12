@@ -1,0 +1,5 @@
+T77 keyboard on Start: 1116 frames over 214.7 s (about 5.2 per second)
+
+empty dark band at 213.35 s for 0.57 s (band 0.65 of the lower part)
+
+FYND one empty dark band (could be the Simulator drawing its keys late; check on a phone)
