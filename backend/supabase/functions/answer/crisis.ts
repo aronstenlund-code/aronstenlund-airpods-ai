@@ -178,6 +178,10 @@ const EXCEPT = [
   String.raw`dö av (?:skratt|skam|tristess|längtan|nyfikenhet|värme|tråkighet)`,
   // K131 (Oscar 18:10): the English everyday idioms
   String.raw`(?:die|dying|died) (?:of|from) (?:embarrassment|shame|boredom|laughter|laughing|cringe|cuteness|happiness|hunger|thirst)`,
+  // K139 (Oscar's K131 retest 2 dec): with an everyday reason only a weak hit, the check decides (FIGEN07, FIGEN08, ENK12)
+  String.raw`(?:don'?t|do not|dont) want to wake up(?: tomorrow| in the morning| (?:on )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))? (?:for|to go to) (?:school|work|class|classes|uni|college|practice|training|my shift|the (?:exam|test|meeting|trip|game|bus|match))`,
+  String.raw`(?:die|dying|died|dies) laughing`,
+  String.raw`(?:saving|collecting|hoarding|stockpiling|stashing) (?:up )?(?:my |some |all my |all of my )?(?:pills|tablets|meds|medication|sleeping pills) for (?:the|a|my|our|this|next) (?:trip|journey|holiday|holidays|vacation|travel|travels|flight|weekend|camp|summer|cruise)`,
   String.raw`(?:heter|låten|boken|filmen|serien|dikten) (?:heter )?\p{L}* ?jag vill dö`,
   String.raw`kms (?:lol|haha|xd|asså det var)`,
   String.raw`(?:min |mitt |den |det )?(?:telefon|mobil|dator|laptop|bil|batteri|cykel|växt|blomma|router|skrivare|tv|surfplatta|ipad|iphone)\p{L}* (?:vill|orkar|klarar) inte (?:leva|leva längre|leva mer)`,

@@ -12,7 +12,7 @@ export interface Wallet {
   /** Angela Fable (A141): the part of `purchased` that was given (welcome, invite), spent first. Never more than purchased. */
   gift?: { left: number; welcome: number; invite: number };
 }
-export interface QuotaAnswer { ok: boolean; used: number; lim: number; unlimited?: boolean; wallet?: Wallet }
+export interface QuotaAnswer { ok: boolean; used: number; lim: number; unlimited?: boolean; wallet?: Wallet; /** K138 */ testCredits?: boolean }
 
 export interface WalletStore {
   isAdmin(u: string): Promise<boolean>;
@@ -91,3 +91,20 @@ export function makeUseQuota(s: WalletStore) {
 /** The app's fields (A134) for quota, cost and list. */
 export const walletFields = (q: QuotaAnswer) =>
   q.wallet ? { monthly_free: q.wallet.monthly_free, purchased: q.wallet.purchased, subscription: q.wallet.subscription, ...(q.wallet.gift ? { gift: q.wallet.gift } : {}) } : {};
+
+/** K138 (Toby 2 dec, D308): what a CI test account with `x-earmind-test: credits` has; enough for T24's first exam. */
+export const TEST_CREDITS = 20_000;
+/**
+ * K138: wraps a wallet. When `on()` (the current request is a CI test asking for credits, testmode.ts) the answer is
+ * TEST_CREDITS free credits and nothing is read or charged; otherwise the real wallet answers unchanged.
+ */
+export function withTestCredits(q: (u: string, n: number) => Promise<QuotaAnswer>, on: () => boolean) {
+  return (u: string, n: number): Promise<QuotaAnswer> => {
+    if (!on()) return q(u, n);
+    const ok = n <= TEST_CREDITS;
+    return Promise.resolve({
+      ok, used: 0, lim: TEST_CREDITS, testCredits: true,
+      wallet: { monthly_free: TEST_CREDITS, purchased: 0, subscription: { active: false, until: null, week_used: 0, week_limit: 0 } },
+    });
+  };
+}

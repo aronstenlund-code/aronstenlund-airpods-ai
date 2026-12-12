@@ -4,6 +4,7 @@ import { withWebGuard } from "../_shared/webguard.ts";
 import { createJwtAuthenticator } from "../_shared/auth.ts";
 import { SupabaseRateLimiter } from "../_shared/ratelimit.ts";
 import { useQuotaFromDb } from "../_shared/wallet_db.ts";
+import { withTestCredits } from "../_shared/wallet.ts";
 import { providerFromEnv } from "../answer/llm/factory.ts";
 import { haikuStyler, haikuVoicePicker } from "./style.ts";
 import { onFirstPlay } from "../_shared/rewards.ts";
@@ -293,7 +294,8 @@ Deno.serve(warmable(withCors(withWebGuard(withTestMode("drill", timed(
         await db.updateWhere("drill_audio_files", `status=eq.failed&hash=in.(${list(hashes)})`, { status: "pending", attempts: 0, error: null });
       },
       // K94 (D218): admin, subscription week, the month's free credits, bought credits (_shared/wallet.ts)
-      useQuota: useQuotaFromDb(db),
+      // K138: a CI test with `x-earmind-test: credits` gets TEST_CREDITS and is charged nothing (T24)
+      useQuota: withTestCredits(useQuotaFromDb(db), () => currentTest()?.credits === true),
       // ---------- K64 ----------
       referenced: async (hashes) => {
         if (!hashes.length) return [];
