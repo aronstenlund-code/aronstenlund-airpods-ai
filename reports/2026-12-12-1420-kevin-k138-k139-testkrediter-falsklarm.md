@@ -90,6 +90,20 @@ Från omtestet av K131, 2 dec 08:41. Alla tre blir svaga träffar, som Oscars `i
    - sedan O112 H1 med några få anrop;
    - annars väntar de punkterna.
 
+## Tillägg 17:50 (D326, före nyckeln)
+
+- **(1)** Nattschemat i `nightly-eval.yml` är borta. Det gäller från pushen till main och behöver ingen deploy.
+- **(2) och (4)** följer med Deploy backend i steg 2:
+  - låtsasmodellen och vakten;
+  - taken answer 1 000 och exam 1 500;
+  - exams gräns för nya konton.
+- **Nytt steg 3b, före steg 6:** kevin-live → `d326-live.py`. `/help` med `x-earmind-test` ska ge låtsassvaret. Kontrollen fungerar med den gamla nyckeln.
+- **Steg 6 (ny `ANTHROPIC_API_KEY`) får inte göras förrän steg 2 och 3b är gröna.** Annars når testtrafiken den riktiga modellen.
+- Efter nyckeln:
+  - högst 3 kontrollanrop för hand med `x-earmind-test: kevin-d300-real` (D300);
+  - `ALARM anthropic_blocked_test` ska inte förekomma i loggarna.
+- Rapport: `reports/2026-12-12-1750-kevin-d326-lastsasmodell-tak.md`.
+
 ## Tillägg 16:40 (D323)
 
 - Taket i providern följer med Deploy backend i steg 2. Det behövs ingen migration och ingen egen kontroll.

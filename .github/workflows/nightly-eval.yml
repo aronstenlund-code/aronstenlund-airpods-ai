@@ -3,9 +3,9 @@ name: Nightly live eval
 # Runs scripts/live-eval.py against the DEPLOYED backend with an anonymous Supabase session and the PUBLIC
 # publishable key (both public by design: no secrets in this repo or in this workflow). The report is committed
 # to reports/eval/ (docs-only path: it does not trigger the iOS build).
+# D326 (1), Oscar's D323 granskning: no schedule until there is real traffic; run by hand only (every run calls the
+# real model and costs API credits).
 on:
-  schedule:
-    - cron: "17 2 * * *" # every night 02:17 UTC
   workflow_dispatch:
 
 permissions:

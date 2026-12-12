@@ -26,7 +26,7 @@ Deno.test("K0: the provider gets the cleaned key in its header", async () => {
   });
   assert(p);
   // deno-lint-ignore no-explicit-any
-  const cfg = (p as any).cfg as { apiKey: string };
+  const cfg = (p as any).real.cfg as { apiKey: string }; // D326: wrapped in TestAwareProvider
   sent = cfg.apiKey;
   assertEquals(sent, KEY);
   assertEquals(providerFromEnv({ get: (k) => (k === "ANTHROPIC_API_KEY" ? " \n" : undefined) }), null);

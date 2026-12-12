@@ -1,4 +1,5 @@
 import { english, userLang } from "./i18n.ts";
+import { currentTest, runWithTest, testMode, testTag } from "./testmode.ts";
 
 /**
  * D62: browsers may call the functions from the GitHub Pages demo and from localhost (for development) only.
@@ -52,7 +53,13 @@ export function withCors(
         },
       });
     }
-    const res = await toUserLanguage(req, await handler(req));
+    // D326: every model function is wrapped here, so a test header reaches the model layer (answer/llm/fake.ts) even
+    // where the function has no test mode of its own; a function's own (fuller) test context wins
+    const t = req.headers.get("x-earmind-test");
+    const run = () => handler(req);
+    const res = await toUserLanguage(req, await (t !== null && !currentTest()
+      ? runWithTest({ test: true, reason: "header", userId: null, mode: testMode(t), tag: testTag(t), header: t }, run)
+      : run()));
     if (!origin) return res;
     const h = new Headers(res.headers);
     if (originAllowed(origin, extra)) {
