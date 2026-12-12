@@ -1,0 +1,11 @@
+# Apptest på grenen eeab0d8e 2026-12-12 (tester från toby/t60) 21:39 (simulatorn, inte enhet, falskt ljud, 0 ElevenLabs)
+
+- **T24**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)
+- **T27**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)
+- **T28**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)
+- **T29**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)
+- **T30**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)
+- **T36**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)
+- **T74**: hoppad (D323: testet når den riktiga modellen via servern; körs när Kevins låtsasmodell för testtrafik finns)
+- **T75** A188: App Store-bygget utan Diagnostik, Kommer snart och Spotify (D319): **röd** · [körning](https://github.com/aronstenlund-code/aronstenlund-airpods-ai/actions/runs/49023452772)
+- **T77**: ingen status (jobbet startade inte)
