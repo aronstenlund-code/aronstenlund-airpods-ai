@@ -436,6 +436,16 @@ import Testing
         #expect(SayMotion.settle(false) == .spring(response: 0.3, dampingFraction: 0.8) && SayMotion.settle(true) == .easeOut(duration: 0.15))
     }
 
+    /// D313 (Deangelo 12 Dec, the pass with Reduce Motion): a list that is moved to a row for the reader jumps there
+    /// with Reduce Motion instead of rolling, and a pressed capsule only dims, as the other buttons of the flow.
+    @Test func withReduceMotionAListJumpsAndAPressedCapsuleKeepsItsSize() {
+        #expect(SayMotion.scroll(false) == .smooth(duration: 0.3))
+        #expect(SayMotion.scroll(true) == nil, "no animation: the row is simply there")
+        #expect(SayMotion.pressed(0.97, isPressed: true, reduceMotion: false) == 0.97)
+        #expect(SayMotion.pressed(0.97, isPressed: true, reduceMotion: true) == 1)
+        #expect(SayMotion.pressed(0.97, isPressed: false, reduceMotion: false) == 1)
+    }
+
     @Test func theCatalogIsReadOnceAndAnEmptyOneShowsNoVoices() async throws {
         let (model, _, _, _) = try model("a136-voices")
         await model.loadSayVoices()

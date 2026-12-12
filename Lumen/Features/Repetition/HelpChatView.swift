@@ -14,6 +14,7 @@ struct HelpChatView: View {
     /// Opens the place an answer points at ("Öppna Styr med dina AirPods"). Without it the link is not shown.
     var onOpen: ((HelpPlace) -> Void)?
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     /// D308: the sheet about third-party AI comes before a question is sent; while it is up nothing is being written.
     @Environment(AIDisclosureDesk.self) private var aiDesk: AIDisclosureDesk?
 
@@ -125,7 +126,8 @@ struct HelpChatView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: messages) {
-                withAnimation { proxy.scrollTo("end", anchor: .bottom) }
+                // D313: with Reduce Motion the newest row is simply there; the list does not roll to it.
+                withAnimation(SayMotion.scroll(SayMotion.reduces(systemReduceMotion))) { proxy.scrollTo("end", anchor: .bottom) }
             }
         }
     }

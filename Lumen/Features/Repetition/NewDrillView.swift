@@ -27,6 +27,7 @@ struct NewDrillView: View {
     enum StagedReading { case choice, confirm(DrillTextDraft) }
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
 
     init(model: RepetitionModel, onSaved: @escaping (Drill) -> Void, stagedProblem: String? = nil, stagedFits: Int? = nil) {
         self.model = model
@@ -49,6 +50,7 @@ struct NewDrillView: View {
     @State private var stage: Stage = .material
     @State private var title = ""
     @State private var pages: [Data] = []
+    @State private var thumbnailImages = PageThumbnails()
     @State private var pasted = ""
     @State private var documents: [(name: String, text: String)] = []
     @State private var scannedPDFPages: [Data] = []
@@ -547,12 +549,17 @@ struct NewDrillView: View {
             HStack(spacing: 8) {
                 ForEach(pages.indices, id: \.self) { i in
                     ZStack(alignment: .topTrailing) {
-                        if let image = UIImage(data: pages[i]) {
+                        // D313: made small once and kept (`PageThumbnails`), not read from the whole page at
+                        // every letter written in the form.
+                        if let image = thumbnailImages.image(for: pages[i]) {
                             Image(uiImage: image).resizable().scaledToFill()
                                 .frame(width: 64, height: 84).clipShape(RoundedRectangle(cornerRadius: 8))
                                 .accessibilityLabel("Sida \(i + 1)") // A95
                         }
-                        Button { pages.remove(at: i) } label: {
+                        Button {
+                            thumbnailImages.forget(pages[i])
+                            pages.remove(at: i)
+                        } label: {
                             Image(systemName: "xmark.circle.fill").font(.title3)
                                 .foregroundStyle(Color.white, Color.black.opacity(0.6))
                                 // D313: a finger's size to hit (it was the symbol's own 22 points); the symbol
@@ -1012,7 +1019,8 @@ struct NewDrillView: View {
             }
         }
         .onChange(of: costStopsSave) { _, stopped in
-            if stopped { withAnimation { scroll.scrollTo(Self.costStopID, anchor: .top) } }
+            // D313: with Reduce Motion the form is simply at the line; it does not roll there.
+            if stopped { withAnimation(SayMotion.scroll(SayMotion.reduces(systemReduceMotion))) { scroll.scrollTo(Self.costStopID, anchor: .top) } }
         }
         }
     }

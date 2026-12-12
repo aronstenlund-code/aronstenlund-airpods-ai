@@ -61,6 +61,17 @@ enum SayMotion {
         reduceMotion ? .easeOut(duration: 0.15) : .spring(response: 0.3, dampingFraction: 0.8)
     }
 
+    /// A list that is moved to a row for the reader (the newest answer in the help chat, the line that stops Skapa
+    /// frågor). With Reduce Motion it does not roll there: nil is no animation, and the row is simply there.
+    static func scroll(_ reduceMotion: Bool) -> Animation? {
+        reduceMotion ? nil : .smooth(duration: 0.3)
+    }
+
+    /// How much a pressed button shrinks: not at all with Reduce Motion (it still dims).
+    static func pressed(_ scale: CGFloat, isPressed: Bool, reduceMotion: Bool) -> CGFloat {
+        isPressed && !reduceMotion ? scale : 1
+    }
+
     /// The check mark of the chosen row: it grows a little as it appears, and only fades with Reduce Motion.
     static func mark(_ reduceMotion: Bool) -> AnyTransition {
         reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.6))
@@ -87,7 +98,7 @@ struct PressFeedbackStyle: ButtonStyle {
         var body: some View {
             configuration.label
                 .opacity(configuration.isPressed ? 0.55 : isEnabled ? 1 : 0.4)
-                .scaleEffect(configuration.isPressed && !reduceMotion ? scale : 1)
+                .scaleEffect(SayMotion.pressed(scale, isPressed: configuration.isPressed, reduceMotion: reduceMotion))
                 // Down at once; back with a short ease.
                 .animation(configuration.isPressed ? nil : .easeOut(duration: 0.18), value: configuration.isPressed)
         }

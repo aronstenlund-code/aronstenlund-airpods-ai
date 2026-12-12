@@ -56,6 +56,7 @@ struct SayChoiceCard: View {
 /// raised capsule with an edge and full-strength text, a finger high. No see-through tint on the card.
 struct SayCapsuleStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -67,7 +68,8 @@ struct SayCapsuleStyle: ButtonStyle {
             .overlay { Capsule().strokeBorder(SayText.edge, lineWidth: 1) }
             .contentShape(Capsule())
             .opacity(configuration.isPressed ? 0.7 : 1)
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            // D313: with Reduce Motion the capsule only dims (it shrank a little whatever the setting was).
+            .scaleEffect(SayMotion.pressed(0.97, isPressed: configuration.isPressed, reduceMotion: SayMotion.reduces(systemReduceMotion)))
             .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
     }
 }
