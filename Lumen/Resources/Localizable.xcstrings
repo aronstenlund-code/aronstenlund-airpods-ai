@@ -289,24 +289,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "\"Nästa låt\" och \"förra låten\" byter låt i Spotify när den är kopplad, annars i Apple Music. Annars: tryck två gånger på AirPods.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "\"Nästa låt\" and \"förra låten\" change song in Spotify when it is connected, otherwise in Apple Music. Otherwise: press twice on your AirPods."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "\"Nästa låt\" och \"förra låten\" byter låt i Spotify när den är kopplad, annars i Apple Music. Annars: tryck två gånger på AirPods."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "\"Upprepa\", \"viska\", \"högre\", \"kortare\", \"snabbare\" och \"utveckla\" som hela meningen.": {
       "extractionState": "manual",
       "localizations": {
@@ -33378,6 +33360,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "”EarMind, jag har prov i engelska på onsdag”"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "”Nästa låt” och ”förra låten” byter låt i Apple Music. Två tryck på AirPods ger också nästa låt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "“Next song” and “previous song” change the song in Apple Music. Pressing your AirPods twice also skips to the next song."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "”Nästa låt” och ”förra låten” byter låt i Apple Music. Två tryck på AirPods ger också nästa låt."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "”Nästa låt” och ”förra låten” byter låt i Spotify när den är kopplad, annars i Apple Music. Två tryck på AirPods ger också nästa låt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "“Next song” and “previous song” change the song in Spotify when it is connected, otherwise in Apple Music. Pressing your AirPods twice also skips to the next song."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "”Nästa låt” och ”förra låten” byter låt i Spotify när den är kopplad, annars i Apple Music. Två tryck på AirPods ger också nästa låt."
           }
         }
       },

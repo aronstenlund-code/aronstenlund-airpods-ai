@@ -52,7 +52,7 @@ final class MusicRemote {
         self.players = players
     }
 
-    /// The Spotify link, if this build has a Client ID.
+    /// The Spotify link, if this build has a Client ID and Info.plist takes Spotify's redirect.
     var spotify: (any SpotifyLink)? { players.compactMap { $0 as? any SpotifyLink }.first }
 
     @discardableResult
@@ -71,9 +71,19 @@ final class MusicRemote {
         var players: [any MusicControlling] = []
         let clientID = (bundle.object(forInfoDictionaryKey: "LumenSpotifyClientID") as? String ?? "")
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        if let spotify = makeSpotifyLink(clientID: clientID) { players.append(spotify) }
+        if takesSpotifyRedirect(bundle.infoDictionary), let spotify = makeSpotifyLink(clientID: clientID) {
+            players.append(spotify)
+        }
         players.append(SystemMusicRemote())
         return MusicRemote(players: players)
+    }
+
+    /// A188 (D319 point 4): the scheme `lumen-spotify` is out of Info.plist until the feature exists. Without it
+    /// Spotify cannot hand its token back to the app, so the link is not made and "Koppla Spotify" is not shown.
+    /// Putting the scheme back brings the link back.
+    static func takesSpotifyRedirect(_ info: [String: Any]?) -> Bool {
+        let types = info?["CFBundleURLTypes"] as? [[String: Any]] ?? []
+        return types.contains { ($0["CFBundleURLSchemes"] as? [String] ?? []).contains("lumen-spotify") }
     }
 }
 

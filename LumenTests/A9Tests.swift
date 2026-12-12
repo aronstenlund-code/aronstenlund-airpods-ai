@@ -48,9 +48,8 @@ import Testing
         var added: [CommandAction: [String]] = [:]
         let standard = CommandTable(added: added, removed: [:])
         #expect(CommandTips.line(for: .prov, table: standard) == "Säg ”EarMind, förhör mig”, ”EarMind, svara kortare” eller ”EarMind, pausa”.")
-        // D308 point 2: what is shown says EarMind; what the voice says keeps the spoken name.
+        // D308 point 2, D319 point 5: what is shown and what the voice says is EarMind.
         #expect(CommandTips.tip(.shorter, table: standard) == "Tips: säg ”EarMind, svara kortare” om svaren är för långa.")
-        #expect(CommandTips.tip(.shorter, table: standard, name: WakeWord.name) == "Tips: säg ”Lumen, svara kortare” om svaren är för långa.")
         added[.shorter] = ["korta ner"]
         let removed: [CommandAction: Set<String>] = [.shorter: Set(CommandAction.shorter.defaultPhrases)]
         let own = CommandTable(added: added, removed: removed)

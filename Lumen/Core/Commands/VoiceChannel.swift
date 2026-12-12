@@ -3,7 +3,8 @@ import Foundation
 /// The name the wearer says to talk to the app (D74). One constant, so a new app name changes one line.
 enum WakeWord {
     static let name = "Lumen"
-    /// A97 (D172): "Earmind" wakes too, next to "Lumen". `name` is the one the app says aloud and listens for first.
+    /// A97 (D172): "Earmind" wakes too, next to "Lumen". `name` is the one the app listens for first. A188 (D319):
+    /// the app's voice says `shown`, EarMind.
     static let names = ["Lumen", "Earmind"]
     /// D308 point 2 (Oscar's L1): the name the app shows in its texts ("EarMind, förhör mig"). The app is called
     /// EarMind and no text says "Lumen". What is heard is not changed by this: both names wake, as before.

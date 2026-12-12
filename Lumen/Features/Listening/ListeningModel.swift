@@ -1526,8 +1526,7 @@ final class ListeningModel: TranscriptSink, AnswerSink {
             self.tips.tipped(action)
             self.tipNotice = text
             self.controller.log("Tip: \(action.rawValue)")
-            // D308 point 2: the screen says EarMind; the voice says the name it has always said (not changed).
-            self.say(CommandTips.tip(action, table: CommandBook.shared.table, name: WakeWord.name))
+            self.say(text) // A188 (D319 point 5): the voice says what the screen says, EarMind
         }
     }
 
