@@ -48,7 +48,7 @@ final class VoiceClipStore {
 
     /// The same words with the same voice in the same language have the same name; nothing of the text is in it.
     static func name(text: String, voice: VoiceChoice, language: TranscriptionLanguage) -> String {
-        let key = "\(version)|\(voice.voiceID)|\(String(describing: language))|\(text.trimmingCharacters(in: .whitespacesAndNewlines))"
+        let key = "\(version)|\(voice.voiceID)|\(language.rawValue)|\(text.trimmingCharacters(in: .whitespacesAndNewlines))"
         return SHA256.hash(data: Data(key.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 
