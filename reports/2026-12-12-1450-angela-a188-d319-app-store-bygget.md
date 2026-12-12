@@ -62,6 +62,7 @@ Två nya kontroller i `ios-build.yml`, på det arkiv som skulle gå till App Sto
 | Diagnostik-raderna finns inte i App Store-bygget | **verifierat i CI**: steget "Release build has no test mode" i samma bygge |
 | Release-arkivets Info.plist | **verifierat i CI**: steget "Release archive is ready to submit" i samma bygge |
 | A188 på main | **verifierat i CI**: iOS build 48981959117 (196d2b16), hela sviten och båda kontrollerna gröna |
+| Kellys fotnot och Oscars två delningsrader på main | **verifierat i CI**: iOS build 48982453376 (b7ac2f47), hela sviten grön |
 | "Spela lugn pluggmusik" öppnar Spotify utan frågeschemat | **untested assumption**: Apples dokumentation säger att `open` svarar nej när ingen app tar länken; inte provat på telefon |
 | Hur rösten uttalar "EarMind" | **inte provat** |
 | På en telefon | **inte provat** |
