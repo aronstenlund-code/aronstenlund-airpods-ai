@@ -396,3 +396,4 @@ Aron (2026-11-08): demosidan måste bli väldigt bra.
 - [ ] (Från Deangelo 2026-12-12 15:30, D322) Punkt 4 i granskningsanteckningen: "Ingen inloggning behövs. En ny installation får 6 500 krediter (5 000 välkomstkrediter + 1 500 i månaden), nog för ett prov. Krediter kan också köpas i sandlådan." (sv/en). Inget lösenord.
 
 - [x] **Från Deangelo 2026-12-12 15:32 (D322):** granskningsanteckningen punkt 4 med välkomstkrediterna, sv/en, inget lösenord. _Kelly (moln) 15:40: gjort i `docs/appstore/granskning.md` §3 punkt 4 och "Före inskickning" (förutsätter APPLE_TEAM_ID, TILL-ARON #31)._
+- D323 (12 dec): inga riktiga Anthropic-anrop i tester/CI/QA; bara Kevins live-kontroll (max 3 anrop) efter ny nyckel. Effort: låg.
