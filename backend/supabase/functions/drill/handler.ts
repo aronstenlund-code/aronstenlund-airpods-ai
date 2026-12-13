@@ -5,7 +5,7 @@ import { readLimitedJson } from "../answer/validate.ts";
 import { toSpeech } from "../answer/speech.ts";
 import { wordsToNumber } from "../answer/svnum.ts";
 import { pronounce } from "../tts/handler.ts";
-import { sentenceTimes, TEXT_LIMITS, voicedPart } from "./text.ts";
+import { sentenceTimes, SPLIT_FIRST, splitFirst, TEXT_LIMITS, voicedPart } from "./text.ts";
 import { NOTES_SPLIT_RULES, notesParts } from "./notes.ts";
 import { notesVoice, polishVoice, preVoice, V4_MODEL, VOICE_RULES_VERSION, withPauseTag } from "./voicerules.ts";
 import { type QuotaAnswer, walletFields } from "../_shared/wallet.ts";
@@ -131,6 +131,8 @@ export interface ItemRow {
   part?: "heading" | "para" | null;
   /** K99 (D223): this item's own voice when the drill mixes voices (null = the drill's voice). */
   voice_id?: string | null;
+  /** D341: a text part that continues the paragraph of the part before (a split first paragraph): shown as one. */
+  continues?: boolean | null;
 }
 export interface AudioRow {
   hash: string;
@@ -155,6 +157,9 @@ export interface AudioRow {
   queued_at?: string;
   error?: string | null;
   done_at?: string | null;
+  /** D341: the text before and after this file in the same paragraph (ElevenLabs previous_text/next_text). */
+  context_prev?: string | null;
+  context_next?: string | null;
 }
 
 /** K62 (Angela b58678d): the app shows "Ljudet kan inte göras just nu" for this code on a failed file. */
@@ -265,9 +270,28 @@ export interface AudioStorage {
   upload(path: string, bytes: Uint8Array): Promise<void>;
   sign(paths: string[]): Promise<Record<string, string>>;
 }
+/** D341: the text around a file in the same paragraph, so the voice's tone continues over the seam. */
+export interface SpeakContext {
+  previous?: string | null;
+  next?: string | null;
+}
+/**
+ * D341: the ElevenLabs body fields for the text around a file. `previous_text` and `next_text` are body fields of
+ * /v1/text-to-speech/{voice}/with-timestamps ("The text that came before the text of the current request. Can be used
+ * to improve the speech's continuity when concatenating together multiple generations"; ElevenLabs' API reference as
+ * generated into their official Python SDK, read 2026-12-13). Not sent for v3/v4: the reference does not say they work
+ * there, and v3 already differs (no language_code); the file is then made without them, as before.
+ */
+export function stitchFields(model: string, context?: SpeakContext): { previous_text?: string; next_text?: string } {
+  if (!context || model === "eleven_v3" || model === V4_MODEL || model === "eleven_v4") return {};
+  return {
+    ...(context.previous ? { previous_text: context.previous.slice(-SPLIT_FIRST.contextMax) } : {}),
+    ...(context.next ? { next_text: context.next.slice(0, SPLIT_FIRST.contextMax) } : {}),
+  };
+}
 export interface Synth {
   /** One file: mp3 bytes and the start/end time of every character of `text` (ElevenLabs "with-timestamps"). */
-  speak(text: string, model: string, voiceId: string): Promise<{ audio: Uint8Array; starts: number[]; ends: number[]; credits?: number | null }>;
+  speak(text: string, model: string, voiceId: string, context?: SpeakContext): Promise<{ audio: Uint8Array; starts: number[]; ends: number[]; credits?: number | null }>;
 }
 
 export interface DrillDeps {
@@ -296,6 +320,11 @@ export interface DrillDeps {
   voicePicker?: (style: string, voices: { voice_id: string; name: string; description?: string | null; accent?: string | null; gender?: string | null; age?: string | null }[], lang?: string) => Promise<{ voice_id: string; reason: string } | null>;
   /** K95 (D220): adds v3 tags for a style (Haiku); without it a styled file is made from the untagged text. */
   styler?: Styler;
+  /**
+   * D341: `split_first` is honoured: true for everyone (DRILL_SPLIT_FIRST=on), "admins" only for credit_admins (Aron,
+   * K93) so he can listen to the seam first (DRILL_SPLIT_FIRST=admins); off by default.
+   */
+  splitFirst?: boolean | "admins";
   /** K49: Aron (OWNER_EMAIL, signed in by e-mail) shows a hidden publication again. */
   ownerEmails?: string[];
 }
@@ -594,7 +623,7 @@ export function createDrillHandler(deps: DrillDeps) {
   async function make(j: AudioRow, credits: (r: { credits?: number | null }) => number | null): Promise<void> {
     const claimed = now();
     const s0 = performance.now();
-    const r = await deps.synth!.speak(j.text, j.model, j.voice_id);
+    const r = await deps.synth!.speak(j.text, j.model, j.voice_id, j.context_prev || j.context_next ? { previous: j.context_prev ?? null, next: j.context_next ?? null } : undefined);
     await keep(j, r, credits(r), { claimed, speakMs: performance.now() - s0 });
   }
 
@@ -771,6 +800,7 @@ export function createDrillHandler(deps: DrillDeps) {
           id: i.id, position: i.position, part: i.part, text: i.long,
           sentences: voicedPart(i.long, i.part, (x) => voiceText(x, drill.language ? (drill.language === "sv" ? "" : drill.language) : examLanguage(drill.subject))).display,
           voice_chars: i.voice_chars ?? null, audio: { text: file(i.long_hash) }, ...(i.voice_id ? { voice_id: i.voice_id } : {}),
+          ...(i.continues ? { continues: true } : {}), // D341: the same paragraph as the part before
         }
         : {
           id: i.id, position: i.position, question: i.question, short: i.short, long: i.long, ...(i.screen ? { screen: i.screen } : {}),
@@ -858,6 +888,7 @@ export function createDrillHandler(deps: DrillDeps) {
       question_hash: i.question_hash, long_hash: i.long_hash, voice_chars: i.voice_chars ?? null, length_class: i.length_class ?? null,
       ...(i.voice_id ? { voice_id: i.voice_id } : {}),
       part: i.part ?? null,
+      ...(i.continues ? { continues: true } : {}), // D341
     })));
     return { ...(await view((await deps.db.drill(copy.id)) ?? copy)), new_chars: 0 };
   }
@@ -1020,6 +1051,14 @@ export function createDrillHandler(deps: DrillDeps) {
     }
     const lang = isText && drill.language ? (drill.language === "sv" ? "" : drill.language) : examLanguage(drill.subject);
     let textChars = 0;
+    // D341: the first long paragraph as two parts (its first sentences, then the rest) so the first sound comes sooner;
+    // only when asked (`split_first`), when DRILL_SPLIT_FIRST is on, and never when the whole paragraph has audio
+    const splitOn = isText && b?.split_first === true && !!deps.splitFirst &&
+      (deps.splitFirst === true || (await deps.db.useQuota(user.id, 0).catch(() => null))?.unlimited === true);
+    const splitAt = splitOn
+      ? rawItems.findIndex((it, i) => i <= 1 && it?.kind !== "heading" && it?.continues !== true && rawItems[i + 1]?.continues !== true && (i === 0 || rawItems[0]?.kind === "heading"))
+      : -1;
+    let outPos = 0;
     for (const [pos, it] of isText ? rawItems.entries() : []) {
       // K70 (D185): one file per part; question_hash = long_hash; the sentence ends are kept for the times
       const part = it?.kind === "heading" ? "heading" as const : "para" as const;
@@ -1027,17 +1066,45 @@ export function createDrillHandler(deps: DrillDeps) {
       if (!text) throw new HttpError(400, "invalid_request", `items[${pos}].text is required`);
       textChars += text.length;
       if (textChars > TEXT_LIMITS.chars) throw new HttpError(400, "invalid_request", `the text is at most ${TEXT_LIMITS.chars} characters`);
-      const v = voicedPart(text, part, (x) => voiceText(x, lang, drill.voice_rules));
+      const voiced = (x: string) => voicedPart(x, part, (y) => voiceText(y, lang, drill.voice_rules));
+      const v = voiced(text);
       if (!v.spoken) throw new HttpError(400, "invalid_request", `items[${pos}].text has nothing to read`);
       const id = typeof it?.id === "string" && oldIds.has(it.id) ? it.id : undefined;
       const own = mix ? (id && oldVoices.get(id)) || await lot(v.spoken) : null;
       const pv = own ? voiceFor(own)! : vid;
-      const h = await audioHash(style ? styledKey(v.spoken, style) : v.spoken, voice, pv);
-      files.set(h, files.get(h) ?? { hash: h, kind: "text", text: v.spoken, model: voice, voice_id: pv, seq: pos * 2, sentence_ends: v.ends });
-      rows.push({
-        ...(id ? { id } : {}), drill_id: drill.id, user_id: user.id, position: pos, question: "", short: "", long: text, screen: null,
-        question_hash: h, long_hash: h, voice_chars: v.spoken.length, length_class: null, part, ...(own ? { voice_id: own } : {}),
-      });
+      const hashOf = (spoken: string) => audioHash(style ? styledKey(spoken, style) : spoken, voice, pv);
+      const h = await hashOf(v.spoken);
+      let pieces: { text: string; v: typeof v; h: string; id?: string }[] = [{ text, v, h, id }];
+      const sp = pos === splitAt ? splitFirst(text, part) : null;
+      if (sp && !(await deps.db.audio([h])).some((a) => a.status !== "failed")) {
+        const hv = voiced(sp.head), rv = voiced(sp.rest);
+        if (hv.spoken && rv.spoken) {
+          // the rest keeps its id when the drill was split before (a resave of the joined paragraph)
+          const restId = oldItems.find((o) => o.continues && o.long === sp.rest)?.id;
+          pieces = [{ text: sp.head, v: hv, h: await hashOf(hv.spoken), id }, { text: sp.rest, v: rv, h: await hashOf(rv.spoken), id: restId }];
+        }
+      }
+      // D341: a part the app sent as the rest of the paragraph before stays so (only after a paragraph)
+      const continues = it?.continues === true && part === "para" && rows.at(-1)?.part === "para";
+      for (const [k, p] of pieces.entries()) {
+        files.set(p.h, files.get(p.h) ?? { hash: p.h, kind: "text", text: p.v.spoken, model: voice, voice_id: pv, seq: outPos * 2, sentence_ends: p.v.ends });
+        rows.push({
+          ...(p.id ? { id: p.id } : {}), drill_id: drill.id, user_id: user.id, position: outPos, question: "", short: "", long: p.text, screen: null,
+          question_hash: p.h, long_hash: p.h, voice_chars: p.v.spoken.length, length_class: null, part, ...(own ? { voice_id: own } : {}),
+          ...(k > 0 || continues ? { continues: true } : {}),
+        });
+        outPos++;
+      }
+    }
+    // D341: ElevenLabs gets the text before and after the seam (previous_text/next_text), so the tone continues
+    for (const [i, r] of rows.entries()) {
+      const prev = i > 0 && r.continues ? files.get(rows[i - 1].long_hash) : undefined;
+      const cur = files.get(r.long_hash);
+      if (!prev || !cur || prev === cur) continue;
+      const firstEnd = cur.sentence_ends?.[0] ?? cur.text.length;
+      prev.context_next ??= cur.text.slice(0, firstEnd).slice(0, SPLIT_FIRST.contextMax);
+      const lastStart = prev.sentence_ends && prev.sentence_ends.length > 1 ? prev.sentence_ends[prev.sentence_ends.length - 2] + 1 : 0;
+      cur.context_prev ??= (prev.text.length <= SPLIT_FIRST.contextMax ? prev.text : prev.text.slice(lastStart)).slice(-SPLIT_FIRST.contextMax);
     }
     for (const [pos, it] of isText ? [] : rawItems.entries()) {
       const question = clean(it?.question, DRILL_STORE_LIMITS.question);
@@ -1102,7 +1169,7 @@ export function createDrillHandler(deps: DrillDeps) {
       // K71 (D190): saved as text only; the audio (and the count) waits for Starta prov
       const lost = await saveOrSame(drill, !existing, 0);
       if (lost) return lost;
-      withIds(rows);
+      withIds(rows, oldItems);
       await deps.db.replaceItems(drill.id, rows.map((r) => r.id).filter((x): x is string => !!x), rows);
       later(analyse(saveRows(kind, oldItems, rows), b));
       const at = new Date(now()).toISOString();
@@ -1154,18 +1221,21 @@ export function createDrillHandler(deps: DrillDeps) {
     }
     // the audio is queued with the drill row (K100: at the same time; a queued file nobody uses costs nothing)
     const at = new Date(now()).toISOString();
+    const withContext = fresh.some((f) => f.context_prev || f.context_next);
     const [, lost] = await Promise.all([
       fresh.length
         ? deps.db.enqueue(fresh.map((f) => ({
           // every row with the same keys (PostgREST bulk insert, live 2026-11-13: HTTP 400 otherwise)
           hash: f.hash, kind: f.kind, text: f.text, short_chars: f.short_chars ?? null, model: f.model,
           voice_id: f.voice_id, status: "pending", seq: f.seq ?? 0, queued_at: at, sentence_ends: f.sentence_ends ?? null,
+          // D341: only when some file has a context (all rows then carry both keys; none before the migration is needed)
+          ...(withContext ? { context_prev: f.context_prev ?? null, context_next: f.context_next ?? null } : {}),
         })))
         : Promise.resolve(),
       saveOrSame(drill, !existing, cost),
     ]);
     if (lost) return lost;
-    withIds(rows);
+    withIds(rows, oldItems);
     await deps.db.replaceItems(drill.id, rows.map((r) => r.id).filter((x): x is string => !!x), rows);
     later(analyse(saveRows(kind, oldItems, rows), b));
     if (fresh.length || failed.length) await kick([...files.keys()]);
@@ -1183,8 +1253,11 @@ export function createDrillHandler(deps: DrillDeps) {
   }
 
   /** K100: new rows get their id here, so the answer can be built without reading them back */
-  function withIds(rows: ItemRow[]) {
+  function withIds(rows: ItemRow[], old: ItemRow[] = []) {
     for (const r of rows) if (!r.id) r.id = crypto.randomUUID();
+    // D341: when the drill has or had a split paragraph every row says `continues` (an upsert without the key would
+    // keep an old true; the same keys in every row for PostgREST); otherwise no row has the key (as before D341)
+    if (rows.some((r) => r.continues) || old.some((o) => o.continues)) for (const r of rows) r.continues = !!r.continues;
   }
   /** K100: work the answer does not need runs after it (EdgeRuntime.waitUntil); it never fails the request */
   function later(p: Promise<unknown>) {
@@ -1270,7 +1343,7 @@ export function createDrillHandler(deps: DrillDeps) {
   async function startAudio(user: { id: string }, d: DrillRow): Promise<Response> {
     const its = (await deps.db.items([d.id])).sort((x, y) => x.position - y.position);
     const items = its.map((i) => i.part
-      ? { id: i.id, kind: i.part, text: i.long }
+      ? { id: i.id, kind: i.part, text: i.long, ...(i.continues ? { continues: true } : {}) }
       : { id: i.id, question: i.question, short: i.short, long: i.long, ...(i.screen ? { screen: i.screen } : {}) });
     return await saveDrill(user, { drill: { id: d.id }, items }, true, false, { drill: d, items: its as (ItemRow & { id: string })[] });
   }

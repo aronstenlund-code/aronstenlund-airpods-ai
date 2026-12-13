@@ -15,7 +15,7 @@ import { activeVoiceId, isRetired, parseVoices } from "../tts/voices.ts";
 import { currentTest, loadCiRanges, silentMp3, TEST_VOICE_ID, withTestMode } from "../_shared/testmode.ts";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { memo } from "../_shared/memo.ts";
-import { type AudioRow, createDrillHandler, type DrillRow, type ItemRow, type PublicationRow, type SchoolRow, type ShareRow } from "./handler.ts";
+import { type AudioRow, createDrillHandler, stitchFields, type DrillRow, type ItemRow, type PublicationRow, type SchoolRow, type ShareRow } from "./handler.ts";
 
 const env = Deno.env;
 
@@ -195,6 +195,8 @@ Deno.serve(warmable(withCors(withWebGuard(withTestMode("drill", timed(
     },
     background: rt?.waitUntil ? (p) => rt.waitUntil!(p) : undefined,
     ownerEmails: (env.get("OWNER_EMAIL") ?? "").split(","),
+    // D341: off until Aron has listened to the seam ("admins": only his account, "on": everyone)
+    splitFirst: env.get("DRILL_SPLIT_FIRST") === "on" ? true : env.get("DRILL_SPLIT_FIRST") === "admins" ? "admins" : false,
     // K77 (D197): Repetitionsläget in Aron's analysis, the same table as qa-log (deleted after delivery, 14 days at most)
     analysis: (rows) => db.insertMany("qa_log", rows.map((r) => ({ mode: r.mode, persona: r.persona, question: r.question, answer: r.answer }))),
     db: {
@@ -217,7 +219,9 @@ Deno.serve(warmable(withCors(withWebGuard(withTestMode("drill", timed(
         }
       },
       items: (ids) => chunked(ids, 50, async (p) => (await db.select("drill_items", `select=*&drill_id=in.(${list(p)})&order=position.asc`)) as (ItemRow & { id: string })[]),
-      replaceItems: async (drillId, keepIds, rows) => {
+      replaceItems: async (drillId, keepIds, rows0) => {
+        // D341: PostgREST wants the same keys in every row: `continues` in all of them or in none
+        const rows = rows0.some((r) => "continues" in r) ? rows0.map((r) => ({ ...r, continues: !!r.continues })) : rows0;
         const d = `drill_id=eq.${encodeURIComponent(drillId)}`;
         const now = new Date().toISOString();
         const kept = rows.filter((r) => r.id).map((r) => ({ ...r, updated_at: now }));
@@ -358,7 +362,7 @@ Deno.serve(warmable(withCors(withWebGuard(withTestMode("drill", timed(
     },
     synth: xi
       ? {
-        speak: async (text, m, voice) => {
+        speak: async (text, m, voice, context) => {
           if (voice === TEST_VOICE_ID) {
             // K62b (D180): a test account's file: silent audio with even timings, no ElevenLabs, no credits
             const secs = Math.min(10, Math.max(1, text.length * 0.02));
@@ -371,7 +375,7 @@ Deno.serve(warmable(withCors(withWebGuard(withTestMode("drill", timed(
             method: "POST",
             headers: { "xi-api-key": xi, "content-type": "application/json" },
             // v3 takes no language_code (the blind test's voice-lab call sent none for it)
-            body: JSON.stringify({ text, model_id: m, ...(m === "eleven_v3" || m === "eleven_v4" ? {} : { language_code: "sv" }) }),
+            body: JSON.stringify({ text, model_id: m, ...(m === "eleven_v3" || m === "eleven_v4" ? {} : { language_code: "sv" }), ...stitchFields(m, context) }),
             signal: AbortSignal.timeout(60_000),
           });
           if (!r.ok) {

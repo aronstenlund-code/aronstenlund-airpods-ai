@@ -202,6 +202,7 @@ med sekunder. Skriv antalet sekunder där det står.
 | 9y | Med ett band av textklipp, låst skärm: säg "Hej Siri, nästa klipp i EarMind" och sedan "Hej Siri, spela klippet igen i EarMind". | Siri går till nästa **klipp** (inte nästa mening) och börjar sedan om det klippet. | J/N |
 | 9z | Bara om du redan använder ett eget röstkommando för "igen": säg det mitt i en mening i en text. | Meningen läses om från början. Säger du det precis när en mening har börjat läses meningen före. | J/N |
 | 9å | Spela en text med sex meningar och tryck **Stoppa** i den fjärde. Ändra texten: skriv en ny mening allra först och spara. Tryck **Fortsätt där du slutade**. | Den börjar vid samma mening som du stoppade i, inte en mening för tidigt. | J/N |
+| 9ä | Fota en tät sida, tryck Spela: hörs en skarv efter första meningen? (D341. Bara när Kevin har sagt att delningen är på för ditt konto; före det delas inget.) | Nej. Första meningen och resten låter som en uppläsning: ingen extra paus och inget nytt tonfall vid andra meningen. Skicka även sekunderna till första ljudet. | J/N + s |
 
 ---
 
