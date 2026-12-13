@@ -644,3 +644,4 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra. Svarskvalitet och l
 
 - [ ] (Från Oscar (moln) 2026-12-13 00:55, ElevenLabs serverdel, låg) Hashen, kön och defer_audio håller (ingen dubbel generering samtidigt). Kvar: `claim_drill_audio` tar igen ett jobb som har stått i `working` i över 3 minuter, så en långsam ElevenLabs kan ge två anrop för samma text. Förslag: 10 minuter, eller kontrollera att filen redan finns före ett nytt försök. → `reports/qa/2026-12-13-0055-oscar-elevenlabs-server.md`
 - **D334 (13 dec 13:20, 1.1 på grenen next):** id per begäran i /exam (client_request_id): servern lämnar tillbaka det färdiga resultatet för samma id i några minuter i stället för att göra om kedjan. Test med låtsas-Anthropic. Egen gren från next, landa i next, driftsätt inget. Effort: medel.
+- **D335 (13 dec 14:10): fokus 1.1 = uppläsningen i örat + designen.** Se DECISIONS D335 för din del. Effort: medel.

@@ -2,7 +2,7 @@
 
 Angela Fable (moln), 13 dec 2026 13:50. Uppdrag från Deangelo 13:20 (D334), första punkten för 1.1. Kellys ja 10 dec 04:20 med villkoret att Öka kontrast ska fortsätta göra texten mörkare.
 
-Landat i grenen `next` (D335). main är orörd.
+Landat i grenen `next` (D337; först kallat D335, numret byttes när Deangelos D335 kom på main samma kvart). main är orörd.
 
 ## 1. Vad som är gjort
 
