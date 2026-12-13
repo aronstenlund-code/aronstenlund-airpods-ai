@@ -22,7 +22,7 @@ EarMind spelar det du vill höra i dina hörlurar: text du skriver eller som AI 
 Du ansvarar för det du skriver, fotar, spelar in, lägger till och publicerar, och för att du får använda det, till exempel videor. Publicera inte andras texter som du inte har rätt till, personuppgifter om andra eller sådant som är kränkande. Publicerade prov som rapporteras av flera döljs tills de har granskats, och vi kan ta bort det som bryter mot villkoren.
 
 ## Hur appen får användas
-Använd EarMind för att plugga och lyssna. Använd den inte för att fuska på prov, för att spela in andra utan att de vet om det, eller på något sätt som bryter mot lag eller skolans regler. Är du under 18 år ska din vårdnadshavare godkänna att du använder appen och gör köp.
+Använd EarMind för att plugga och lyssna. Använd den inte för att fuska på prov, för att spela in andra utan att de vet om det, eller på något sätt som bryter mot lag eller skolans regler. EarMind är för alla från 13 år. Är du under 18 år ska din vårdnadshavare ha godkänt köp i appen.
 
 ## Ansvar
 - EarMind tillhandahålls i befintligt skick och i mån av tillgång. Vi lovar inte att tjänsten fungerar utan avbrott eller fel, eller att svar, frågor, sammanfattningar, uppläsningar, påminnelser eller annat som appen eller AI tar fram är rätt, fullständigt eller passar ditt syfte.
@@ -57,6 +57,6 @@ Last updated 13 December 2026. Apple's standard licence agreement (EULA) also ap
 - If we are still found liable to compensate you, compensation is limited to what you have paid for EarMind in the last 12 months.
 - You compensate us if someone else makes a claim against us because of something you added, published or did with the app in breach of these terms or the law.
 - These limits apply as far as Swedish law allows. They do not apply to damage caused intentionally or by gross negligence, and they do not limit your rights under mandatory consumer law.
-- If you are under 18, your guardian must approve your use of the app and any purchases.
+- EarMind is for everyone aged 13 and up. If you are under 18, your guardian must have approved any purchases in the app.
 
 - Swedish law applies. Contact: the contact form at [earmind.vercel.app/support](https://earmind.vercel.app/support), or in the app under **Settings › Feedback and suggestions**. The service is provided by [[ANSVARIG]].
