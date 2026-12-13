@@ -106,8 +106,9 @@ struct LocalWipe {
 
     static func live() -> LocalWipe {
         let files = FileManager.default
-        let folders = [FileManager.SearchPathDirectory.applicationSupportDirectory, .documentDirectory, .cachesDirectory]
+        var folders = [FileManager.SearchPathDirectory.applicationSupportDirectory, .documentDirectory, .cachesDirectory]
             .compactMap { files.urls(for: $0, in: .userDomainMask).first } + [files.temporaryDirectory]
+        if let inbox = ShareInbox.shared()?.root { folders.append(inbox) } // D340 (2): a share that waits for the Säg field
         var defaults: [(UserDefaults, String)] = [(.standard, Bundle.main.bundleIdentifier ?? "se.earmind.app")]
         if let group = UserDefaults(suiteName: ExamWidgetSnapshot.appGroup) { defaults.append((group, ExamWidgetSnapshot.appGroup)) }
         return LocalWipe(folders: folders, defaults: defaults, session: KeychainSessionStore()) {
