@@ -1,0 +1,838 @@
+// Only in the LumenScreenTour UI-test target (AppTests/E2E/project-e2e.yml sets the flag), like SayFlowTests.
+#if LUMEN_SCREEN_TOUR
+import UIKit
+import XCTest
+
+/// T78 (Toby (moln), Deangelo 2026-12-13, D334/D335/D338): Angela Schrute's reading in the ear on the branch `next`.
+/// Text in every way (write, paste, photo, file, link), Spela, pause, go on later from the right sentence ("Fortsätt
+/// där du slutade" / "Fortsätt vid stycke N"), presses per sentence in a text of one stycke, a long text, and
+/// without network. The time from the tap on Spela to the first sound is measured on the card: "Gör ljudet …" stands
+/// while the reader waits for audio (`ReadingPlayer.phase == .waitingForAudio`), "Spelar i AirPods" once a file is
+/// opened and played. Fake audio only (LUMEN_TEST_HEADER: x-earmind-test, silent mp3 of min(10, max(1, 0,02 s per
+/// character)), D180: 0 ElevenLabs). No style, no "Skriv åt mig", no Sammanfatta: no model call (D323). Simulator
+/// only (`scripts/apptest/t78.sh`), never a device test; the sound itself is the phone list's section 9.
+@MainActor
+final class D338ReadAloudTests: XCTestCase {
+    private var app: XCUIApplication!
+    private var springboard: XCUIApplication!
+    private var started = Date()
+    private var shots = 0
+    private var log: [String] = []
+    private var sections: [String] = []
+    private var findings: [String] = []
+    private var timings: [String] = []
+    private var out: URL!
+
+    /// Every run its own texts: sound that exists already is reused (D213), and the first sound must be made fresh.
+    static let run = Int(Date().timeIntervalSince1970) % 1_000_000
+
+    /// One stycke (no blank line), ten sentences of about 50 characters: the presses go per sentence (D338).
+    static let oneParagraph = (1...10).map { n in
+        "Punkt \(n) i körning \(run) handlar om hur bladen fångar ljuset."
+    }.joined(separator: " ")
+
+    /// Six stycken of three sentences (blank lines between): sentences 1–3 are stycke 1, 7–9 stycke 3, 16–18 stycke 6.
+    static let sixParts = (1...6).map { part in
+        (1...3).map { n in "Stycke \(part) mening \(n) i körning \(run) om växternas socker." }.joined(separator: " ")
+    }.joined(separator: "\n\n")
+
+    /// A long text: 30 stycken of three sentences, about 5 000 characters.
+    static let longText = (1...30).map { part in
+        (1...3).map { n in "Långt stycke \(part) mening \(n) i körning \(run) om cellandningen och mitokondrierna i cellen." }.joined(separator: " ")
+    }.joined(separator: "\n\n")
+
+    func testReadAloud() throws {
+        continueAfterFailure = true
+        let env = ProcessInfo.processInfo.environment
+        guard let outPath = env["LUMEN_T78_OUT"] else { throw XCTSkip("T78 runs from scripts/apptest/t78.sh") }
+        out = URL(fileURLWithPath: outPath)
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        addTeardownBlock { @MainActor [weak self] in self?.finish() }
+
+        UIPasteboard.general.string = Self.sixParts
+        launch()
+        guard section("Första starten till Start", { firstStart() }) else { return }
+        section("Skriva: en text i ett stycke, Spela, tryck per mening, Avsluta mitt i", { writeOneParagraph() })
+        section("Omstart: Fortsätt där du slutade från rätt mening", { continueAfterRelaunch(expectFirstPart: true) })
+        section("Klistra in: sex stycken, Spela, paus i stycke 3, tryck per stycke, Avsluta", { pasteSixParts() })
+        section("Fortsätt vid stycke N från rätt mening (utan omstart)", { continueSixParts() })
+        section("Utan nät: Fortsätt och Senaste spelar sparat ljud", { offline() })
+        UIPasteboard.general.string = Self.longText
+        relaunch()
+        section("Lång text: 30 stycken, tid till första ljudet, hopp framåt", { longPaste() })
+        section("Foto: Fota anteckningar (låtsassida) till Spela", { photo() })
+        section("Länk: Klistra in länk (example.com) till Spela", { link() })
+        section("Fil: Lägg till fil (T78-fil.txt) till Spela", { file() })
+    }
+
+    // MARK: Sections
+
+    private func firstStart() -> Bool {
+        guard wait(["Välkommen till EarMind"], 30) != nil else { return miss("Välkommen not shown") }
+        tap(["Fortsätt"], "Fortsätt")
+        if wait(["Senare"], 8) != nil { tap(["Senare"], "Senare") }
+        pause(2)
+        systemAlerts()
+        goToStart()
+        screen("start", "Start")
+        return element("say.question").waitForExistence(timeout: 15) || miss("Start (say.question) not shown")
+    }
+
+    private var place: (sentence: Int, of: Int)? {
+        // "Mening 5 av 9" (the player's place line; the sentences themselves never start with "Mening").
+        for line in Self.labels(in: app.debugDescription, kind: "StaticText") where line.hasPrefix("Mening ") && line.contains(" av ") {
+            let numbers = line.split { !$0.isNumber }.compactMap { Int($0) }
+            if numbers.count >= 2 { return (numbers[0], numbers[1]) }
+        }
+        return nil
+    }
+
+    private var placeLine: String { place.map { "Mening \($0.sentence) av \($0.of)" } ?? "(no place)" }
+
+    private func writeOneParagraph() -> Bool {
+        openWrite()
+        guard field.waitForExistence(timeout: 10) else { return miss("no field 'Säg i AirPods'") }
+        guard focusField() else { return miss("the field got no keyboard") }
+        field.typeText(Self.oneParagraph)
+        pause(1)
+        guard (fieldText ?? "").contains("Punkt 10 i körning") else { return miss("the written text is not in the field: \((fieldText ?? "").prefix(60))") }
+        screen("skriven", "A written text of one stycke")
+        guard let seconds = playAndTime("skriva (10 meningar, 1 stycke)") else { return false }
+        _ = seconds
+        var ok = true
+        // Pause at once, open the player, then 2 and 3 presses: per sentence in a text of one stycke (D338).
+        Self.press(1); pause(1.5)
+        guard openPlayer() else { return miss("the player did not open from the card's text") }
+        let paused = place
+        log.append("T78 one stycke, paused: \(placeLine)")
+        let afterTwo = pressAndRead(2)
+        log.append("T78 one stycke, after 2 presses: \(placeLine)")
+        let afterTwoMore = pressAndRead(2)
+        log.append("T78 one stycke, after 2 presses again: \(placeLine)")
+        let afterThree = pressAndRead(3)
+        log.append("T78 one stycke, after 3 presses: \(placeLine)")
+        screen("ett-stycke-tryck", "The player after 1, 2, 2 and 3 presses")
+        if let a = paused, let b = afterTwo, let c = afterTwoMore, let d = afterThree {
+            if b.sentence != a.sentence + 1 || c.sentence != b.sentence + 1 {
+                ok = miss("2 presses in a text of one stycke did not go one sentence on (\(a.sentence) → \(b.sentence) → \(c.sentence))")
+            }
+            if d.sentence >= c.sentence { ok = miss("3 presses did not go back (\(c.sentence) → \(d.sentence))") }
+            if b.of != 10 { note("the player counts \(b.of) sentences in a text of 10") }
+        } else {
+            ok = miss("no 'Mening N av M' in the player")
+        }
+        // Leave it in the middle, paused: Avsluta keeps the place ("Du fortsätter från samma mening nästa gång").
+        if paused != nil, (place?.sentence ?? 0) < 3 { _ = pressAndRead(2); _ = pressAndRead(2) }
+        if isPlaying { Self.press(1); pause(1) }
+        leftAt = place?.sentence
+        log.append("T78 one stycke, left at: \(placeLine) (playing: \(isPlaying))")
+        guard tap(["Avsluta"], "Avsluta in the player") else { return miss("no Avsluta in the player") }
+        pause(2)
+        answerReminder()
+        goToStart()
+        closeWrite()
+        let resume = element("say.continue")
+        if resume.waitForExistence(timeout: 6) {
+            log.append("T78 say.continue after Avsluta: \(resume.label)")
+            if !resume.label.hasPrefix("Fortsätt där du slutade") { ok = miss("say.continue says '\(resume.label)', expected 'Fortsätt där du slutade' (one stycke)") }
+        } else {
+            ok = miss("no 'Fortsätt där du slutade' (say.continue) after Avsluta in sentence \(leftAt ?? 0) of a text of one stycke (D338)")
+        }
+        screen("fortsatt-rad", "Start after Avsluta")
+        return ok
+    }
+
+    private var leftAt: Int?
+
+    private func continueAfterRelaunch(expectFirstPart: Bool) -> Bool {
+        relaunch()
+        closeWrite()
+        let resume = element("say.continue")
+        guard resume.waitForExistence(timeout: 10) else { return miss("no say.continue after the app was closed and opened") }
+        log.append("T78 say.continue after relaunch: \(resume.label)")
+        var ok = true
+        if expectFirstPart, !resume.label.hasPrefix("Fortsätt där du slutade") { ok = miss("say.continue says '\(resume.label)'") }
+        screen("fortsatt-efter-omstart", "Start after a relaunch")
+        guard timed("Fortsätt efter omstart (sparat ljud)", tapping: resume) != nil else { return false }
+        Self.press(1); pause(1.5)
+        guard openPlayer() else { return miss("the player did not open") }
+        log.append("T78 after Fortsätt: \(placeLine), left at \(leftAt.map(String.init) ?? "-")")
+        if let left = leftAt, let now = place?.sentence {
+            // From the sentence that was being read, from its beginning (D335). One sentence on is the time it took
+            // to press pause (fake sentences are about one second).
+            if now < left || now > left + 1 { ok = miss("Fortsätt started at sentence \(now), it was left at \(left)") }
+            if now == left + 1 { note("Fortsätt: one sentence after the place (\(left) → \(now)); likely the pause came late") }
+        } else {
+            ok = miss("no place to compare (left at \(leftAt.map(String.init) ?? "-"), now \(placeLine))")
+        }
+        screen("fortsatt-spelare", "The player after Fortsätt")
+        tap(["Avsluta"], "Avsluta")
+        pause(2)
+        answerReminder()
+        return ok
+    }
+
+    private var sixLeftAt: Int?
+
+    private func pasteSixParts() -> Bool {
+        goToStart()
+        openWrite()
+        clearField()
+        let paste = element("say.paste")
+        guard paste.waitForExistence(timeout: 8) else {
+            log.append("buttons: \(Self.labels(in: app.debugDescription, kind: "Button").joined(separator: " | "))")
+            return miss("no 'Klistra in' (say.paste) with an empty field and text on the clipboard")
+        }
+        keysDown()
+        paste.tap()
+        log.append("TAP Klistra in (say.paste)")
+        allowPaste()
+        pause(1.5)
+        let pasted = fieldText ?? ""
+        guard pasted.contains("Stycke 6 mening 3") else { return miss("the pasted text is not in the field: \(pasted.prefix(60))") }
+        screen("klistrad", "Six stycken pasted")
+        guard playAndTime("klistra in (6 stycken, 18 meningar)") != nil else { return false }
+        var ok = true
+        guard openPlayer() else { return miss("the player did not open") }
+        // Stycke 3 is sentences 7–9: wait for sentence 8, then pause.
+        let end = Date().addingTimeInterval(40)
+        while (place?.sentence ?? 0) < 8, Date() < end { pause(0.3) }
+        Self.press(1); pause(1.5)
+        let paused = place
+        log.append("T78 six stycken, paused: \(placeLine)")
+        screen("sex-pausad", "Paused in stycke 3")
+        if paused == nil || paused!.of != 18 { note("the player shows \(placeLine), expected 'Mening 8 av 18' or so") }
+        // Two presses: the next stycke (stycke 4 starts at sentence 10).
+        let next = pressAndRead(2)
+        log.append("T78 six stycken, after 2 presses: \(placeLine)")
+        if let next, next.sentence != 10 { ok = miss("2 presses in a text of six stycken went to sentence \(next.sentence), expected 10 (stycke 4)") }
+        _ = pressAndRead(3)
+        log.append("T78 six stycken, after 3 presses: \(placeLine)")
+        // Back into stycke 3 for the place to leave (sentence 8), whatever 3 presses did.
+        tapSentence(8)
+        pause(1.5)
+        if isPlaying { Self.press(1); pause(1.5) }
+        sixLeftAt = place?.sentence
+        log.append("T78 six stycken, left at: \(placeLine)")
+        screen("sex-lamnad", "Where the text is left")
+        guard tap(["Avsluta"], "Avsluta in the player") else { return miss("no Avsluta") }
+        pause(2)
+        answerReminder()
+        return ok
+    }
+
+    private func continueSixParts() -> Bool {
+        goToStart()
+        closeWrite()
+        let resume = element("say.continue")
+        guard resume.waitForExistence(timeout: 8) else { return miss("no say.continue after Avsluta in stycke 3") }
+        log.append("T78 say.continue: \(resume.label)")
+        var ok = true
+        let part = sixLeftAt.map { ($0 - 1) / 3 + 1 }
+        if let part, part > 1, !resume.label.hasPrefix("Fortsätt vid stycke \(part)") { ok = miss("say.continue says '\(resume.label)', expected 'Fortsätt vid stycke \(part)'") }
+        screen("fortsatt-stycke", "Fortsätt vid stycke N")
+        guard timed("Fortsätt vid stycke (sparat ljud)", tapping: resume) != nil else { return false }
+        Self.press(1); pause(1.5)
+        guard openPlayer() else { return miss("the player did not open") }
+        log.append("T78 after Fortsätt vid stycke: \(placeLine), left at \(sixLeftAt.map(String.init) ?? "-")")
+        if let left = sixLeftAt, let now = place?.sentence {
+            if now < left || now > left + 1 { ok = miss("Fortsätt vid stycke started at sentence \(now), it was left at \(left)") }
+        } else {
+            ok = miss("no place to compare")
+        }
+        screen("fortsatt-stycke-spelare", "The player after Fortsätt vid stycke")
+        // Leave it in stycke 5 for the offline part.
+        tapSentence(13)
+        pause(1)
+        if isPlaying { Self.press(1); pause(1.5) }
+        sixLeftAt = place?.sentence
+        log.append("T78 six stycken, left at (for the offline part): \(placeLine)")
+        tap(["Avsluta"], "Avsluta")
+        pause(2)
+        answerReminder()
+        return ok
+    }
+
+    private func offline() -> Bool {
+        goToStart()
+        closeWrite()
+        guard network(on: false) else { return false }
+        var ok = true
+        let resume = element("say.continue")
+        if resume.waitForExistence(timeout: 8) {
+            log.append("T78 offline say.continue: \(resume.label)")
+            if let seconds = timed("utan nät: Fortsätt (sparat ljud)", tapping: resume) {
+                if seconds > 3 { note("offline Fortsätt took \(String(format: "%.1f", seconds)) s to the first sound") }
+                // Let it play on to the end of the text (stycke 5 and 6, about 12 s) and look at the card every 2 s.
+                var lines: [String] = []
+                let end = Date().addingTimeInterval(30)
+                while Date() < end {
+                    let card = Self.labels(in: app.debugDescription, kind: "StaticText").filter { $0.hasPrefix("Spelar") || $0.hasPrefix("Gör ljudet") || $0.hasPrefix("Ljudet") || $0.contains("nät") }
+                    lines.append(String(format: "%4.0f s: %@", 30 - end.timeIntervalSinceNow, card.joined(separator: " | ")))
+                    if card.isEmpty, !isPlaying { break }
+                    pause(2)
+                }
+                log.append("T78 offline playing on:\n  " + lines.joined(separator: "\n  "))
+                if lines.contains(where: { $0.contains("Gör ljudet") || $0.contains("Ljudet dröjer") }) { ok = miss("offline the card waited for sound of a text whose sound was fetched (K8?)") }
+                screen("utan-nat-fortsatt", "Offline: Fortsätt played on")
+                stopOnCard()
+            } else {
+                ok = false
+            }
+        } else {
+            note("no say.continue offline (the six stycken may have been played to the end)")
+        }
+        // Senaste: the text of one stycke again, whole, from its saved sound.
+        goToStart()
+        closeWrite()
+        let recent = app.descendants(matching: .any).matching(identifier: "say.recent")
+            .matching(NSPredicate(format: "label CONTAINS[c] 'Punkt 1 i körning'")).firstMatch
+        if recent.waitForExistence(timeout: 6) {
+            if timed("utan nät: Senaste (sparat ljud)", tapping: recent) == nil { ok = false }
+            pause(3)
+            screen("utan-nat-senaste", "Offline: a recent text")
+            stopOnCard()
+        } else {
+            let all = app.descendants(matching: .any).matching(identifier: "say.recent").allElementsBoundByIndex.map(\.label)
+            ok = miss("no capsule in Senaste for the text of one stycke (capsules: \(all.joined(separator: " | ")))")
+        }
+        guard network(on: true) else { return false }
+        return ok
+    }
+
+    private func longPaste() -> Bool {
+        goToStart()
+        openWrite()
+        clearField()
+        let paste = element("say.paste")
+        guard paste.waitForExistence(timeout: 8) else { return miss("no 'Klistra in' (say.paste) for the long text") }
+        keysDown()
+        paste.tap()
+        log.append("TAP Klistra in (say.paste), the long text")
+        allowPaste()
+        pause(2)
+        let pasted = fieldText ?? ""
+        log.append("T78 long text in the field: \(pasted.count) characters (pasted \(Self.longText.count))")
+        guard pasted.contains("Långt stycke 30 mening 3") else { return miss("the long text is not whole in the field (\(pasted.count) characters)") }
+        screen("lang-text", "A long text pasted")
+        guard playAndTime("lång text (30 stycken, 90 meningar, \(Self.longText.count) tecken)") != nil else { return false }
+        var ok = true
+        guard openPlayer() else { return miss("the player did not open") }
+        log.append("T78 long text: \(placeLine)")
+        if let p = place, p.of != 90 { note("the player counts \(p.of) sentences in a text of 90") }
+        // Five stycken on with 2 presses each: the sound of stycke 6 must come (it is made while stycke 1 plays).
+        for _ in 1...5 { Self.press(2); pause(0.8) }
+        let jumped = Date()
+        log.append("T78 long text after 5 × 2 presses: \(placeLine)")
+        var waited = 0.0
+        while !isPlaying, Date().timeIntervalSince(jumped) < 30 { pause(0.3) }
+        waited = Date().timeIntervalSince(jumped)
+        timings.append(String(format: "lång text: 5 stycken fram, till ljud: %.1f s (%@)", waited, isPlaying ? "spelar" : "inget ljud på 30 s"))
+        if !isPlaying { ok = miss("no sound 30 s after jumping to stycke 6 of the long text") }
+        screen("lang-hopp", "The long text after five jumps")
+        tap(["Avsluta"], "Avsluta")
+        pause(2)
+        answerReminder()
+        return ok
+    }
+
+    private func photo() -> Bool {
+        goToStart()
+        openWrite()
+        clearField()
+        let snap = element("say.snap")
+        guard snap.waitForExistence(timeout: 8) else { return miss("no say.snap under Skriv") }
+        keysDown()
+        snap.tap()
+        log.append("TAP say.snap (\(snap.label))")
+        pause(2)
+        systemAlerts()
+        guard pickPhoto() else { return false }
+        guard element("noteCheck.sheet").waitForExistence(timeout: 30) else { return miss("no 'Kolla texten' (noteCheck.sheet) after the photo") }
+        pause(2)
+        screen("foto-kolla", "Kolla texten")
+        guard let done = button("noteCheck.done"), done.isEnabled else { return miss("Klar (noteCheck.done) not tappable") }
+        done.tap()
+        log.append("TAP Klar (noteCheck.done)")
+        _ = element("noteCheck.sheet").waitForNonExistence(timeout: 8)
+        pause(1.5)
+        let read = fieldText ?? ""
+        log.append("T78 photo text in the field: \(read.prefix(120))")
+        guard read.contains("Fotosyntesen") else { return miss("the photo's text is not in the field") }
+        return playAndTime("foto (låtsassidan, 3 stycken)").map { _ in stopAfterLook("foto") } ?? false
+    }
+
+    private func link() -> Bool {
+        goToStart()
+        openWrite()
+        clearField()
+        guard openAddMenu() else { return false }
+        guard tap(["Klistra in länk"], "Klistra in länk") else { return miss("no 'Klistra in länk' in the + menu") }
+        let alertField = app.alerts.firstMatch.textFields.firstMatch
+        guard alertField.waitForExistence(timeout: 5) else { return miss("no field in 'Klistra in länk'") }
+        alertField.tap()
+        alertField.typeText("https://example.com")
+        tap(["Lägg till"], "Lägg till")
+        let end = Date().addingTimeInterval(30)
+        while !(fieldText ?? "").localizedCaseInsensitiveContains("example"), Date() < end { pause(0.5) }
+        let read = fieldText ?? ""
+        log.append("T78 link text in the field: \(read.prefix(160))")
+        screen("lank", "The page's text in the field")
+        guard read.localizedCaseInsensitiveContains("example") else {
+            let lines = Self.labels(in: app.debugDescription, kind: "StaticText").suffix(12)
+            return miss("the page's text did not come in 30 s (\(lines.joined(separator: " | ")))")
+        }
+        return playAndTime("länk (example.com)").map { _ in stopAfterLook("lank") } ?? false
+    }
+
+    private func file() -> Bool {
+        goToStart()
+        openWrite()
+        clearField()
+        guard openAddMenu() else { return false }
+        guard tap(["Lägg till fil"], "Lägg till fil") else { return miss("no 'Lägg till fil' in the + menu") }
+        pause(3)
+        screen("filval", "The file picker", counts: false)
+        // The script put T78-fil.txt in "På min iPhone". The picker opens on Senaste or Bläddra.
+        var item = wait(["T78-fil*"], 5)
+        if item == nil {
+            for place in ["Bläddra", "Browse"] { if let tab = find([place]), tab.isHittable { tab.tap(); pause(2); break } }
+            for place in ["På min iPhone", "On My iPhone"] { if let row = find([place]), row.isHittable { row.tap(); pause(2); break } }
+            item = wait(["T78-fil*"], 8)
+        }
+        guard let item else {
+            log.append("picker texts: \(Self.labels(in: app.debugDescription, kind: "StaticText").prefix(30).joined(separator: " | "))")
+            log.append("picker cells: \(app.cells.allElementsBoundByIndex.map(\.label).prefix(20).joined(separator: " | "))")
+            screen("filval-utan-fil", "The file picker without T78-fil", counts: false)
+            closeSheet()
+            note("the file picker did not show T78-fil.txt in the Simulator; the file path is a phone row (9q)")
+            return true
+        }
+        item.tap()
+        log.append("TAP \(item.label)")
+        if let open = wait(["Öppna", "Open"], 2), open.isHittable { open.tap() }
+        let end = Date().addingTimeInterval(15)
+        while !(fieldText ?? "").contains("Filtext"), Date() < end { pause(0.5) }
+        let read = fieldText ?? ""
+        log.append("T78 file text in the field: \(read.prefix(120))")
+        guard read.contains("Filtext") else { return miss("the file's text did not come into the field") }
+        return playAndTime("fil (T78-fil.txt)").map { _ in stopAfterLook("fil") } ?? false
+    }
+
+    // MARK: Spela and the time to the first sound
+
+    /// Spela (`say.play`) and the time to the first sound.
+    private func playAndTime(_ what: String) -> Double? {
+        keysDown()
+        let play = element("say.play")
+        guard play.waitForExistence(timeout: 8) else { _ = miss("no Spela (say.play)"); return nil }
+        let end = Date().addingTimeInterval(5)
+        while !play.isEnabled, Date() < end { pause(0.3) }
+        log.append("T78 Spela: \(play.label)")
+        return timed(what, tapping: play)
+    }
+
+    /// Taps `element` and waits for "Spelar i AirPods" on the card; the seconds, also in `timings`.
+    private func timed(_ what: String, tapping element: XCUIElement) -> Double? {
+        if !element.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+        let t0 = Date()
+        element.tap()
+        mark("SPELA \(what)")
+        var sawMaking = false
+        var controlCheck = false
+        var tStart = t0
+        let playing = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Spelar i AirPods'")).firstMatch
+        let making = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Gör ljudet'")).firstMatch
+        let end = Date().addingTimeInterval(60)
+        while Date() < end {
+            if playing.exists { break }
+            if making.exists { sawMaking = true }
+            if !controlCheck, find(["Styr med dina AirPods"]) != nil {
+                controlCheck = true
+                for _ in 1...3 { if let skip = wait(["Hoppa över"], 5) { skip.tap() } }
+                tap(["Starta ändå", "Spela"], "Start on the control check", quiet: true)
+                tStart = Date()
+                log.append("T78 the control check came first; the clock starts again after it")
+            }
+            pause(0.1)
+        }
+        let seconds = Date().timeIntervalSince(tStart)
+        mark("SOUND \(what)")
+        guard playing.exists else {
+            let lines = Self.labels(in: app.debugDescription, kind: "StaticText").prefix(20)
+            timings.append(String(format: "%@: inget ljud på 60 s", what))
+            screen("inget-ljud", "No sound 60 s after Spela", counts: false)
+            _ = miss("no 'Spelar i AirPods' 60 s after Spela (\(what)): \(lines.joined(separator: " | "))")
+            return nil
+        }
+        let line = String(format: "%@: %.1f s från tryck till Spelar i AirPods%@", what, seconds, sawMaking ? " (Gör ljudet syntes först)" : "")
+        timings.append(line)
+        log.append("T78 TIME " + line)
+        return seconds
+    }
+
+    private func stopAfterLook(_ name: String) -> Bool {
+        pause(1.5)
+        screen("spelar-\(name)", "Playing")
+        stopOnCard()
+        return true
+    }
+
+    // MARK: The player
+
+    /// The card's text is a button that opens the player ("Öppnar spelaren med meningarna").
+    private func openPlayer() -> Bool {
+        if place != nil { return true }
+        let candidates = app.buttons.allElementsBoundByIndex.filter { button in
+            let label = button.label
+            guard !button.identifier.hasPrefix("say.") else { return false } // Senaste and Fortsätt have the same words
+            return label.hasPrefix("Punkt 1 i körning") || label.hasPrefix("Stycke 1 mening") || label.hasPrefix("Långt stycke")
+                || label.hasPrefix("Fotosyntesen") || label.localizedCaseInsensitiveContains("example")
+        }
+        for candidate in candidates where candidate.exists && candidate.isHittable {
+            candidate.tap()
+            log.append("TAP the card's text (\(candidate.label.prefix(30)))")
+            let end = Date().addingTimeInterval(5)
+            while place == nil, Date() < end { pause(0.3) }
+            if place != nil { return true }
+        }
+        log.append("openPlayer: buttons \(Self.labels(in: app.debugDescription, kind: "Button").prefix(30).joined(separator: " | "))")
+        return false
+    }
+
+    /// A tap on a sentence in the player plays from it.
+    private func tapSentence(_ n: Int) {
+        let sentence = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Stycke \((n - 1) / 3 + 1) mening \((n - 1) % 3 + 1) i körning")).firstMatch
+        if sentence.exists, sentence.isHittable { sentence.tap(); log.append("TAP sentence \(n) in the player") } else {
+            log.append("sentence \(n) not tappable in the player; pressing on instead")
+        }
+    }
+
+    /// On the card "Spelar i AirPods, en gång" (", pausad" when paused); in the player "Spelar i AirPods" or "Pausad".
+    private var isPlaying: Bool {
+        let tree = app.debugDescription
+        return tree.contains("label: 'Spelar i AirPods") && !tree.contains(", pausad") && !tree.contains("label: 'Pausad'")
+    }
+
+    /// A press and the place right after it (fake sentences are about a second long, so it is read at once).
+    private func pressAndRead(_ n: Int) -> (sentence: Int, of: Int)? {
+        Self.press(n)
+        pause(0.6)
+        let now = place
+        log.append("T78 press \(n): \(now.map { "Mening \($0.sentence) av \($0.of)" } ?? "-"), playing \(isPlaying)")
+        return now
+    }
+
+    // MARK: Network (the runner switches it, as in T36)
+
+    private func network(on: Bool) -> Bool {
+        let name = on ? "t78-net-on" : "t78-net-off"
+        let done = out.appendingPathComponent(name + ".done")
+        try? FileManager.default.removeItem(at: done)
+        try? "\(Date())\n".write(to: out.appendingPathComponent(name + ".request"), atomically: true, encoding: .utf8)
+        mark(on ? "NET-ON request" : "NET-OFF request")
+        let end = Date().addingTimeInterval(90)
+        while Date() < end {
+            if FileManager.default.fileExists(atPath: done.path) {
+                mark(on ? "NET-ON done" : "NET-OFF done")
+                pause(on ? 20 : 6)
+                return true
+            }
+            pause(2)
+        }
+        return miss("\(name): the runner did not answer in 90 s")
+    }
+
+    // MARK: Start, the field and the menus
+
+    private var field: XCUIElement {
+        let byLabel = app.textFields.matching(NSPredicate(format: "label BEGINSWITH[c] 'Säg i AirPods'")).firstMatch
+        if byLabel.exists { return byLabel }
+        return app.textViews.matching(NSPredicate(format: "label BEGINSWITH[c] 'Säg i AirPods'")).firstMatch
+    }
+
+    private var fieldText: String? { field.exists ? field.value as? String : nil }
+
+    private func openWrite() {
+        guard !field.exists else { return }
+        let write = element("say.choice.write")
+        _ = element("say.question").waitForExistence(timeout: 15)
+        for attempt in 1...3 {
+            guard write.waitForExistence(timeout: 10), write.isHittable else { pause(2); continue }
+            write.tap()
+            log.append("TAP Skriv (say.choice.write), try \(attempt)")
+            if field.waitForExistence(timeout: 10) { return }
+        }
+    }
+
+    private func closeWrite() {
+        keysDown()
+        let close = element("say.choice.close")
+        if close.exists, close.isHittable { close.tap(); log.append("TAP the write card's ×"); pause(1) }
+    }
+
+    private func focusField() -> Bool {
+        for _ in 0..<3 {
+            field.tap()
+            let end = Date().addingTimeInterval(4)
+            repeat { if app.keyboards.count > 0 { pause(0.5); return true }; pause(0.5) } while Date() < end
+        }
+        return false
+    }
+
+    /// Empty field: Markera alla and delete; else deletes.
+    private func clearField() {
+        guard field.exists, !(fieldText ?? "").isEmpty, (fieldText ?? "") != "Säg i AirPods" else { return }
+        guard focusField() else { log.append("clearField: no keyboard"); return }
+        field.press(forDuration: 1.0)
+        if let all = wait(["Markera alla", "Select All"], 2) {
+            all.tap(); pause(0.5)
+            field.typeText(XCUIKeyboardKey.delete.rawValue)
+        } else {
+            field.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.95)).tap()
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: (fieldText ?? "").count + 5))
+        }
+        pause(1)
+        log.append("clearField: \((fieldText ?? "").count) characters left")
+    }
+
+    private func keysDown() {
+        let done = app.buttons.matching(NSPredicate(format: "label ==[c] 'Klar'")).firstMatch
+        if done.exists, done.isHittable { done.tap(); pause(1) }
+        if app.keyboards.count > 0 { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.07)).tap(); pause(1) }
+    }
+
+    private func openAddMenu() -> Bool {
+        keysDown()
+        let more = element("say.more")
+        if find(["Lägg till material"]) == nil, more.waitForExistence(timeout: 5) {
+            if !more.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+            more.tap(); log.append("TAP Mer (say.more)"); pause(1)
+        }
+        guard let plus = wait(["Lägg till material"], 5) else { return miss("no 'Lägg till material' under Mer") }
+        if !plus.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+        plus.tap()
+        log.append("TAP Lägg till material (+)")
+        pause(1)
+        return true
+    }
+
+    /// iOS asks before the app reads the clipboard ("Tillåt klistra in").
+    private func allowPaste() {
+        let words = ["Tillåt klistra in", "Allow Paste", "Tillåt"]
+        for container in [springboard!, app!] {
+            for word in words {
+                let button = container.buttons[word]
+                if button.waitForExistence(timeout: 2) { button.tap(); log.append("TAP \(word) (paste permission)"); return }
+            }
+        }
+        log.append("no paste permission question")
+    }
+
+    private func pickPhoto() -> Bool {
+        let deadline = Date().addingTimeInterval(60)
+        var photos: [XCUIElement] = []
+        repeat {
+            photos = app.images.allElementsBoundByIndex.filter { $0.exists && $0.frame.width > 40 && $0.frame.height > 40 && $0.frame.width < 250 }
+            if photos.isEmpty { pause(0.5) }
+        } while photos.isEmpty && Date() < deadline
+        screen("bildval", "The photo library", counts: false)
+        guard let first = photos.first else { return miss("no photo in the picker") }
+        first.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        log.append("picked: \(first.label)")
+        pause(1)
+        if let choose = find(["Välj", "Choose", "Använd foto", "Use Photo", "Lägg till", "Add"]), choose.isHittable { choose.tap() }
+        return true
+    }
+
+    private func stopOnCard() {
+        for _ in 1...3 {
+            if let stop = find(["Stoppa"]), stop.isHittable { stop.tap(); log.append("TAP Stoppa") }
+            pause(2)
+            if text(starting: "Spelar i AirPods") == nil { break }
+        }
+        answerReminder()
+    }
+
+    private func answerReminder() {
+        guard wait(["Vill du ha en påminnelse?"], 3) != nil else { return }
+        if let notNow = find(["Inte nu"]) { notNow.tap() }
+        pause(1)
+    }
+
+    private func goToStart() {
+        for _ in 0..<5 {
+            answerReminder()
+            if element("say.question").exists, find(["Avsluta"])?.isHittable != true { return }
+            if let back = find(["Tillbaka till Start"]), back.isHittable { back.tap(); pause(1); continue }
+            if app.alerts.firstMatch.exists { app.alerts.firstMatch.buttons.element(boundBy: 0).tap(); pause(1); continue }
+            if !tap(["Avbryt", "Stäng", "Klar"], "back to Start", quiet: true) { app.swipeDown(velocity: .fast) }
+            pause(1)
+        }
+    }
+
+    private func closeSheet() {
+        if !tap(["Avbryt", "Cancel", "Stäng", "Close"], "close the sheet", quiet: true) { app.swipeDown(velocity: .fast) }
+        pause(1)
+    }
+
+    // MARK: Helpers
+
+    private static func press(_ n: Int) {
+        let center = CFNotificationCenterGetDarwinNotifyCenter()
+        CFNotificationCenterPostNotification(center, CFNotificationName("earmind.test.press.\(n)" as CFString), nil, nil, true)
+    }
+
+    private func launch() {
+        app?.terminate()
+        app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-NoteScanMock", "1", "-consent.ai.answer", "yes"]
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        app.launchEnvironment["LUMEN_TEST_PRESSES"] = "1"
+        app.launch()
+        log.append("launched (LUMEN_TEST_HEADER=1, -NoteScanMock 1)")
+    }
+
+    private func relaunch() {
+        launch()
+        _ = element("say.question").waitForExistence(timeout: 20)
+        pause(1)
+    }
+
+    private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+
+    private func button(_ id: String) -> XCUIElement? {
+        let found = app.buttons[id]
+        return found.waitForExistence(timeout: 5) ? found : nil
+    }
+
+    @discardableResult
+    private func section(_ name: String, _ body: () -> Bool) -> Bool {
+        let t0 = Date()
+        log.append("=== \(name)")
+        let ok = body()
+        let line = String(format: "%@ %@: %.0f s", ok ? "OK " : "FEL", name, Date().timeIntervalSince(t0))
+        sections.append(line)
+        log.append(line)
+        writeLog()
+        if !ok {
+            screen("fel-\(sections.count)", "Section failed: \(name)", counts: false)
+            XCTFail("[t78] \(name)")
+        }
+        return ok
+    }
+
+    @discardableResult
+    private func miss(_ what: String) -> Bool {
+        log.append("MISS: \(what)")
+        findings.append("FEL: " + what)
+        return false
+    }
+
+    private func note(_ what: String) {
+        findings.append("Oklart: " + what)
+        log.append("UNCLEAR: \(what)")
+    }
+
+    private func mark(_ what: String) {
+        log.append(String(format: "MARK %@ at %@ (%.1f s)", what, ISO8601DateFormatter().string(from: Date()), Date().timeIntervalSince(started)))
+    }
+
+    private func text(starting prefix: String) -> String? {
+        Self.labels(in: app.debugDescription, kind: "StaticText").first { $0.hasPrefix(prefix) }
+    }
+
+    private func find(_ labels: [String]) -> XCUIElement? {
+        for label in labels {
+            let predicate = label.hasSuffix("*")
+                ? NSPredicate(format: "label BEGINSWITH[c] %@", String(label.dropLast()))
+                : NSPredicate(format: "label ==[c] %@", label)
+            let button = app.buttons.matching(predicate).firstMatch
+            if button.exists { return button }
+            let any = app.descendants(matching: .any).matching(predicate).firstMatch
+            if any.exists { return any }
+        }
+        return nil
+    }
+
+    private func wait(_ labels: [String], _ timeout: TimeInterval) -> XCUIElement? {
+        let end = Date().addingTimeInterval(timeout)
+        repeat {
+            if let element = find(labels) { return element }
+            pause(0.25)
+        } while Date() < end
+        return nil
+    }
+
+    @discardableResult
+    private func tap(_ labels: [String], _ step: String, quiet: Bool = false) -> Bool {
+        guard let element = wait(labels, quiet ? 1.5 : 6), element.exists else {
+            if !quiet { log.append("MISS: \(step): '\(labels[0])' not found") }
+            return false
+        }
+        if element.isHittable { element.tap() } else { element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+        log.append(String(format: "TAP at %6.1f s: %@", Date().timeIntervalSince(started), step))
+        return true
+    }
+
+    private func systemAlerts() {
+        for _ in 0..<2 {
+            let alert = springboard.alerts.firstMatch
+            guard alert.waitForExistence(timeout: 2) else { return }
+            log.append("SYSTEM ALERT: \(alert.label)")
+            let allow = ["Tillåt", "Allow", "OK", "Tillåt full åtkomst", "Allow Full Access", "Tillåt när appen används"]
+            if let button = allow.lazy.map({ alert.buttons[$0] }).first(where: { $0.exists }) { button.tap() } else {
+                alert.buttons.element(boundBy: alert.buttons.count - 1).tap()
+            }
+        }
+    }
+
+    private func screen(_ name: String, _ note: String, counts: Bool = true) {
+        if counts { shots += 1 }
+        pause(0.5)
+        let fileName = String(format: "t78-%02d-%@", shots, name)
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = fileName
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        let tree = app.debugDescription
+        log.append(String(format: "SCREEN %@ at %6.1f s — %@", fileName, Date().timeIntervalSince(started), note))
+        log.append("  texts: " + Self.labels(in: tree, kind: "StaticText").prefix(40).joined(separator: " | "))
+        log.append("  buttons: " + Self.labels(in: tree, kind: "Button").prefix(30).joined(separator: " | "))
+    }
+
+    nonisolated static func labels(in tree: String, kind: String) -> [String] {
+        tree.split(separator: "\n").compactMap { line -> String? in
+            let trimmed = line.trimmingCharacters(in: .whitespaces)
+            guard trimmed.hasPrefix(kind + ","), let start = trimmed.range(of: "label: '") else { return nil }
+            let rest = trimmed[start.upperBound...]
+            guard let end = rest.range(of: "'", options: .backwards), end.lowerBound > rest.startIndex else { return nil }
+            let label = String(rest[..<end.lowerBound])
+            return label.isEmpty ? nil : label
+        }
+    }
+
+    private func pause(_ seconds: TimeInterval) {
+        RunLoop.current.run(until: Date().addingTimeInterval(seconds))
+    }
+
+    @discardableResult
+    private func writeLog() -> String {
+        var lines = ["T78 (simulator, inte enhet), x-earmind-test=1, låtsasljud", "", "Avsnitt:"] + sections
+        lines += ["", "Tid från tryck till Spelar i AirPods (UI-avläsning, ca 0,1–0,4 s upplösning):"] + (timings.isEmpty ? ["(ingen)"] : timings.map { "- " + $0 })
+        lines += ["", "Fynd:"] + (findings.isEmpty ? ["(inga)"] : findings.map { "- " + $0 }) + ["", "Log:"] + log + [""]
+        let text = lines.joined(separator: "\n")
+        try? text.write(to: out.appendingPathComponent("t78-log.txt"), atomically: true, encoding: .utf8)
+        return text
+    }
+
+    private func finish() {
+        let text = writeLog()
+        let summary = XCTAttachment(string: text)
+        summary.name = "t78-log"
+        summary.lifetime = .keepAlways
+        add(summary)
+    }
+}
+#endif
