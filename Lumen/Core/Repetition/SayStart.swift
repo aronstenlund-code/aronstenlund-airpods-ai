@@ -266,6 +266,11 @@ enum SayStart {
     /// while the field has a text or the keyboard is up.
     static func hidesBottomRow(fieldHasText: Bool, keyboardIsUp: Bool) -> Bool { fieldHasText || keyboardIsUp }
 
+    /// Ke111 §3: the text in the field has a place it was left in, and it is to play now: the button goes on from
+    /// that place ("Fortsätt"). Spela never writes over the place unless "Börja om" was chosen. What is to start at
+    /// a later time starts from its beginning.
+    static func continues(hasPlace: Bool, when: SayWhen) -> Bool { hasPlace && when == .now }
+
     /// Ke111 §4: "När?" as the system's segments: Nu · Om en timme · a time of one's own.
     static func whenSegment(_ when: SayWhen) -> Int {
         switch when {
@@ -331,11 +336,18 @@ enum SayStartText {
     }
 
     /// What the button says while Spela waits (as `playTitle`, without the length).
-    static func mainTitle(starting: Bool, sheetIsUp: Bool, canRetry: Bool, when: SayWhen) -> String {
+    static func mainTitle(starting: Bool, sheetIsUp: Bool, canRetry: Bool, when: SayWhen, continues: Bool = false) -> String {
         if canRetry { return String(localized: "Försök igen") }
         if starting, !sheetIsUp { return String(localized: "Gör ljudet …") }
-        return playNow(when)
+        return continues ? goOn : playNow(when)
     }
+
+    /// Ke111 §3: a text that was left in the middle: the button goes on from there, and the line under it says
+    /// where ("Mening 7 av 12") with "Börja om" beside it.
+    static var goOn: String { String(localized: "Fortsätt") }
+    static var startOver: String { String(localized: "Börja om") }
+    /// `sentence` is the saved one, counted from 0.
+    static func leftAt(sentence: Int, of count: Int) -> String { self.sentence(min(sentence + 1, count), of: count) }
 
     /// How long, as it stands after the time in the line: "en gång", "i en kvart", "i 1 tim 30 min".
     static func lengthWords(_ howLong: SayHowLong) -> String {

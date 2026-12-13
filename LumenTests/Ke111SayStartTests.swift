@@ -214,4 +214,24 @@ import UIKit
         #expect(en("Rensa texten") == "Clear the text")
         #expect(en("en gång") == "once" && en("i en kvart") == "for 15 minutes")
     }
+
+    // MARK: A text with a saved place (Ke111 §3, Schrute's resume point D338)
+
+    @Test func aTextWithASavedPlaceGoesOnFromIt() {
+        #expect(SayStart.continues(hasPlace: true, when: .now))
+        #expect(!SayStart.continues(hasPlace: false, when: .now))
+        #expect(!SayStart.continues(hasPlace: true, when: .inAnHour), "what is to start later starts from its beginning")
+        // The button goes on; Spela never writes over the place unless Börja om was chosen.
+        #expect(SayStartText.mainTitle(starting: false, sheetIsUp: false, canRetry: false, when: .now, continues: true) == "Fortsätt")
+        #expect(SayStartText.mainTitle(starting: true, sheetIsUp: false, canRetry: false, when: .now, continues: true) == "Gör ljudet …")
+        #expect(SayStartText.mainTitle(starting: false, sheetIsUp: false, canRetry: true, when: .now, continues: true) == "Försök igen")
+        #expect(SayStartText.mainTitle(starting: false, sheetIsUp: false, canRetry: false, when: .now, continues: false) == "Spela i AirPods")
+        // The line under it says where: the saved sentence is counted from 0, the line from 1.
+        #expect(SayStartText.leftAt(sentence: 6, of: 12) == "Mening 7 av 12")
+        #expect(SayStartText.leftAt(sentence: 40, of: 12) == "Mening 12 av 12", "never past the end")
+        #expect(SayStartText.startOver == "Börja om" && SayStartText.goOn == "Fortsätt")
+        func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
+        #expect(en("Fortsätt") == "Continue" && en("Börja om") == "Start over")
+    }
+
 }

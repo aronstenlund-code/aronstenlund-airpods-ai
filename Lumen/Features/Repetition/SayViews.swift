@@ -827,7 +827,7 @@ struct SayInAirPodsField: View {
                 Group {
                     mainButton
                     statusRows
-                    playLine
+                    if let left = leftAt { leftLine(sentence: left.sentence, of: left.of) } else { playLine }
                     if !hasPlayed, SayText.saysLockLine { // D215.2: said until Spela has been pressed once, then never
                         Text(verbatim: SayText.lockLine)
                             .font(.footnote)
@@ -916,7 +916,7 @@ struct SayInAirPodsField: View {
     private func keyboardPlay(compact: Bool) -> some View {
         // The row above the keyboard keeps the button's own words (on a narrow screen it shows the first word only,
         // and "Gör" would say nothing); the keyboard goes down when Spela is pressed.
-        let title = SayStartText.mainTitle(starting: false, sheetIsUp: false, canRetry: canRetry, when: when)
+        let title = SayStartText.mainTitle(starting: false, sheetIsUp: false, canRetry: canRetry, when: when, continues: leftAt != nil)
         let narrow = SayKeyboard.isNarrow(cardWidth: cardWidth, largeText: typeSize.isAccessibilitySize)
         let cost = compact ? nil : keyboardCost
         if creditsShort, !compact {
@@ -940,7 +940,7 @@ struct SayInAirPodsField: View {
             .accessibilityIdentifier(SayKeyboard.rowButtonID(leadsToCredits: true))
         } else {
             Button {
-                play()
+                playOrGoOn()
             } label: {
                 // The words on the accent as on the card's own Spela (white on the blue, dark on dark mode's light blue).
                 HStack(spacing: 8) {
@@ -1054,7 +1054,8 @@ struct SayInAirPodsField: View {
                 HStack(spacing: 8) {
                     Text("Senaste").font(.footnote).foregroundStyle(LumenColor.secondaryText)
                     // A172 (Ke98 §7): the text listened to last goes on from the part it was left in.
-                    if let resumable = model.lastResumable {
+                    // (Not for the text that is in the field: its own button goes on, Ke111 §3.)
+                    if let resumable = model.lastResumable, resumable.drill.id != leftAt?.drill.id {
                         Button {
                             putBack(resumable.drill)
                             hasPlayed = true
@@ -1625,6 +1626,24 @@ struct SayInAirPodsField: View {
         }
     }
 
+    /// Ke111 §3 (the core's resume point, D338): the text in the field was left in the middle, and it is to play
+    /// now. The button then goes on from that sentence, and the line under it says where, with "Börja om".
+    private var leftAt: (drill: Drill, sentence: Int, of: Int)? {
+        guard let same = sameAsMade, let point = model.resumePoint(same),
+              SayStart.continues(hasPlace: true, when: when) else { return nil }
+        return (same, point.sentence, same.sentenceCount)
+    }
+
+    /// The button's press: on from the saved place when there is one, else Spela from the beginning.
+    private func playOrGoOn() {
+        guard let left = leftAt, !canRetry else { return play() }
+        focused = false
+        hasPlayed = true
+        refused = nil
+        Log.repetition.info("Say: Fortsätt pressed (sentence \(left.sentence + 1, privacy: .public) of \(left.of, privacy: .public))")
+        Task { await model.sayOn(left.drill, repeatMinutes: howLong.repeatMinutes, inPace: inPace, untilStopped: howLong.isUntilStopped) }
+    }
+
     /// Ke111 §3: the one line under the button: when and how long, who reads, what it costs, and last "Ändra",
     /// which opens the rest (the sheet Uppspelning). On one row when it fits, else on two. A press on the voice's
     /// name opens the voices at once.
@@ -1640,12 +1659,85 @@ struct SayInAirPodsField: View {
                 lineEnd
             }
         }
-        .font(.subheadline)
-        .foregroundStyle(SayText.dim)
-        .frame(maxWidth: .infinity)
-        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("say.line")
+        .modifier(SayPlayLineLook())
+    }
+
+    /// Ke111 §3: the line of a text that was left in the middle: "Mening 7 av 12 · Börja om", and "Ändra" last as
+    /// in the usual line (how long and the speed are reached from there).
+    private func leftLine(sentence: Int, of count: Int) -> some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 0) {
+                leftPlace(sentence: sentence, of: count)
+                lineDot
+                startOverButton
+                lineDot
+                changeButton
+            }
+            VStack(spacing: 0) {
+                leftPlace(sentence: sentence, of: count)
+                HStack(spacing: 0) {
+                    startOverButton
+                    lineDot
+                    changeButton
+                }
+            }
+        }
+        .modifier(SayPlayLineLook())
+    }
+
+    private func leftPlace(sentence: Int, of count: Int) -> some View {
+        Text(verbatim: SayStartText.leftAt(sentence: sentence, of: count))
+            .monospacedDigit()
+            .lineLimit(1)
+            .accessibilityIdentifier("say.line.place")
+    }
+
+    /// "Börja om": the text from its first sentence (the saved place is then the new one).
+    private var startOverButton: some View {
+        Button {
+            play()
+        } label: {
+            Text(verbatim: SayStartText.startOver)
+                .fontWeight(.semibold)
+                .lineLimit(1)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressFeedback)
+        .foregroundStyle(SayText.accent)
+        .disabled(isStarting)
+        .accessibilityIdentifier("say.startOver")
+    }
+
+    /// "Ändra" opens the sheet Uppspelning.
+    private var changeButton: some View {
+        Button {
+            focused = false
+            showsPlayback = true
+        } label: {
+            Text(verbatim: SayStartText.change)
+                .fontWeight(.semibold)
+                .lineLimit(1)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressFeedback)
+        .foregroundStyle(SayText.accent)
+        .accessibilityHint(SayStartText.changeHint)
+        .accessibilityIdentifier("say.change")
+    }
+
+    /// The look both lines share.
+    private struct SayPlayLineLook: ViewModifier {
+        func body(content: Content) -> some View {
+            content
+                .font(.subheadline)
+                .foregroundStyle(SayText.dim)
+                .frame(maxWidth: .infinity)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("say.line")
+        }
     }
 
     private var lineDot: some View { Text(verbatim: " · ").accessibilityHidden(true) }
@@ -1689,33 +1781,21 @@ struct SayInAirPodsField: View {
                     .accessibilityIdentifier("say.cost")
                 lineDot
             }
-            Button {
-                focused = false
-                showsPlayback = true
-            } label: {
-                Text(verbatim: SayStartText.change)
-                    .fontWeight(.semibold)
-                    .lineLimit(1)
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.pressFeedback)
-            .foregroundStyle(SayText.accent)
-            .accessibilityHint(SayStartText.changeHint)
-            .accessibilityIdentifier("say.change")
+            changeButton
         }
     }
 
     /// What the button says: exactly what happens ("Spela nu", "Spela i en kvart"); after a Spela that gave up,
     /// "Försök igen".
     private var playTitle: String {
-        SayStartText.mainTitle(starting: isStarting, sheetIsUp: aiDesk?.flow.isAsking == true, canRetry: canRetry, when: when)
+        SayStartText.mainTitle(starting: isStarting, sheetIsUp: aiDesk?.flow.isAsking == true, canRetry: canRetry, when: when,
+                               continues: leftAt != nil)
     }
 
     /// A173 (Ke99 §5; D215.1): the one big filled button, the whole width, there when there is a text to play.
     private var mainButton: some View {
         Button {
-            play()
+            playOrGoOn() // Ke111 §3: on from the saved place when the text has one
         } label: {
             HStack(spacing: 8) {
                 // Kelly: Försök igen must not look as if it plays at once.
