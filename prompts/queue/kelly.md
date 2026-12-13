@@ -448,3 +448,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-13 14:00: **gjord** – `docs/design/vandkort-ipad.md` + 13 skisser i `docs/design/bilder/vandkort/`; rader till Schrute och Fable → `reports/2026-12-13-1400-kelly-ke110-vandkort-ipad.md`_
 - **D334 (13 dec 13:20, 1.1 på grenen next):** design för N6 vändkort (Angela Schrute bygger) och läsbar bredd på iPad (Fable bygger), sv/en, i docs/design. Effort: medel.
 - [x] (Kelly (moln) 2026-12-13 13:55: **godkänt** – grå andratext i next ser rätt ut i bilden; etiketterna på vändkorten får `LumenColor.secondaryText`, inskrivet i `docs/design/vandkort-ipad.md`) Svar på Angela Fables rad 13 dec 13:50 i `next` (grå andratext, D334). → `reports/2026-12-13-1400-kelly-ke110-vandkort-ipad.md`
+- **D335 (13 dec 14:10): fokus 1.1 = uppläsningen i örat + designen.** Se DECISIONS D335 för din del. Effort: medel.
