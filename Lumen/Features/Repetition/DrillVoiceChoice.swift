@@ -35,9 +35,9 @@ struct DrillVoiceChoice: View {
                 }
             }
         } header: {
-            Text("Röst")
+            Text("Röst").foregroundStyle(LumenColor.secondaryText)
         } footer: {
-            Text("Rösten går inte att byta efteråt, eftersom ljudet görs med den.")
+            Text("Rösten går inte att byta efteråt, eftersom ljudet görs med den.").foregroundStyle(LumenColor.secondaryText)
         }
         .onDisappear { player?.stop() }
     }

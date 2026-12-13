@@ -31,7 +31,7 @@ struct PublishSheet: View {
             Form {
                 Section {
                     Button { choosingSchool = true } label: {
-                        LabeledContent("Skola", value: school?.name ?? String(localized: "Välj skola"))
+                        LabeledContent("Skola") { Text(verbatim: school?.name ?? String(localized: "Välj skola")).foregroundStyle(LumenColor.secondaryText) }
                     }
                     .foregroundStyle(.primary)
                     Picker("Ämne", selection: $subject) {
@@ -53,7 +53,7 @@ struct PublishSheet: View {
                         }
                     }
                 } footer: {
-                    Text("Alla som söker på skolan kan lägga till provet och plugga på det. **Frågor, svar och ljud** publiceras. Aldrig foton, dokument eller ditt namn.")
+                    Text("Alla som söker på skolan kan lägga till provet och plugga på det. **Frågor, svar och ljud** publiceras. Aldrig foton, dokument eller ditt namn.").foregroundStyle(LumenColor.secondaryText)
                 }
                 Section {
                     Toggle("Visa ett användarnamn", isOn: $showsName)
@@ -63,7 +63,7 @@ struct PublishSheet: View {
                             .autocorrectionDisabled()
                     }
                 } footer: {
-                    Text(showsName ? String(localized: "Syns för alla som hittar provet. Skriv inte ditt riktiga namn.") : String(localized: "Av: provet visas utan namn."))
+                    Text(showsName ? String(localized: "Syns för alla som hittar provet. Skriv inte ditt riktiga namn.") : String(localized: "Av: provet visas utan namn.")).foregroundStyle(LumenColor.secondaryText)
                 }
             }
             .safeAreaInset(edge: .bottom) {
@@ -162,25 +162,25 @@ struct SchoolPicker: View {
             List {
                 if onSkip != nil {
                     Section {
-                        Text("Då visas prov från din skola först. Det sparas bara på telefonen.").foregroundStyle(.secondary)
+                        Text("Då visas prov från din skola först. Det sparas bara på telefonen.").foregroundStyle(LumenColor.secondaryText)
                     }
                 }
                 Section {
                     if query.trimmingCharacters(in: .whitespaces).count < 2 {
-                        Text("Skriv minst två bokstäver.").foregroundStyle(.secondary)
+                        Text("Skriv minst två bokstäver.").foregroundStyle(LumenColor.secondaryText)
                     } else if let problem {
                         // A104: what went wrong and the way on, in the system's own empty state.
                         ContentUnavailableView {
                             Label(isOffline ? String(localized: "Ingen internetanslutning") : String(localized: "Skolorna går inte att hämta"),
                                   systemImage: isOffline ? "wifi.slash" : "icloud.slash")
                         } description: {
-                            Text(verbatim: problem)
+                            Text(verbatim: problem).foregroundStyle(LumenColor.secondaryText)
                         } actions: {
                             Button("Försök igen") { search(query) }
                         }
                     } else if results.isEmpty, searching == nil {
                         ContentUnavailableView("Ingen skola heter så", systemImage: "magnifyingglass",
-                                               description: Text("Sök på orten i stället."))
+                                               description: Text("Sök på orten i stället.").foregroundStyle(LumenColor.secondaryText))
                     }
                     ForEach(results) { school in
                         Button { onPick(school) } label: {
@@ -188,7 +188,7 @@ struct SchoolPicker: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(school.name).bold().foregroundStyle(Color.primary)
                                     if let locality = school.locality, !locality.isEmpty {
-                                        Text(locality).font(.subheadline).foregroundStyle(Color.secondary)
+                                        Text(locality).font(.subheadline).foregroundStyle(LumenColor.secondaryText)
                                     }
                                 }
                                 Spacer()
@@ -199,7 +199,7 @@ struct SchoolPicker: View {
                         .accessibilityAddTraits(school == selected ? .isSelected : []) // A95
                     }
                 } footer: {
-                    Text("Hittar du inte skolan? Sök på orten.")
+                    Text("Hittar du inte skolan? Sök på orten.").foregroundStyle(LumenColor.secondaryText)
                 }
             }
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: String(localized: "Sök skola eller ort"))
@@ -283,7 +283,7 @@ struct SchoolExamsView: View {
                         Label(isOffline ? String(localized: "Ingen internetanslutning") : String(localized: "Proven går inte att hämta"),
                               systemImage: isOffline ? "wifi.slash" : "icloud.slash")
                     } description: {
-                        Text(verbatim: problem)
+                        Text(verbatim: problem).foregroundStyle(LumenColor.secondaryText)
                     } actions: {
                         Button("Försök igen") { Task { await load() } }
                     }
@@ -302,7 +302,7 @@ struct SchoolExamsView: View {
                         ContentUnavailableView {
                             Label("Inga prov här än", systemImage: "books.vertical")
                         } description: {
-                            Text("Publicera ditt nästa prov, så kan klasskompisarna plugga på samma frågor.")
+                            Text("Publicera ditt nästa prov, så kan klasskompisarna plugga på samma frågor.").foregroundStyle(LumenColor.secondaryText)
                         } actions: {
                             Button(String(localized: "Hämta igen")) { Task { await load() } }
                         }
@@ -316,8 +316,8 @@ struct SchoolExamsView: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(String(localized: "Hämtar proven"))
             }
-            if !upcoming.isEmpty { Section("Kommande prov") { ForEach(upcoming) { row($0) } } }
-            if !earlier.isEmpty { Section("Tidigare") { ForEach(earlier) { row($0) } } }
+            if !upcoming.isEmpty { Section { ForEach(upcoming) { row($0) } } header: { Text("Kommande prov").foregroundStyle(LumenColor.secondaryText) } }
+            if !earlier.isEmpty { Section { ForEach(earlier) { row($0) } } header: { Text("Tidigare").foregroundStyle(LumenColor.secondaryText) } }
         }
         // Kelly (A169): the big heading is short enough not to be cut ("School quizzes"); the row on Start keeps
         // "Prov från din skola".
@@ -374,16 +374,16 @@ struct SchoolExamsView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(p.title).fontWeight(.semibold).foregroundStyle(.primary)
                     Text("\(p.subject) · \(p.examDate.map { DrillPublishing.shortDate($0) } ?? p.exam_date)")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(LumenColor.secondaryText)
                     Text(([DrillText.questions(p.items)] + [p.display_name].compactMap { $0 }).joined(separator: " · "))
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(LumenColor.secondaryText)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             if added {
-                Label("Tillagt", systemImage: "checkmark").font(.subheadline).foregroundStyle(.secondary)
+                Label("Tillagt", systemImage: "checkmark").font(.subheadline).foregroundStyle(LumenColor.secondaryText)
                     .accessibilityElement(children: .ignore) // A95: the word, not the symbol's name
                     .accessibilityLabel("Tillagt")
             } else {
@@ -434,19 +434,19 @@ struct PublicationView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(publication.title).font(.title2.bold()).accessibilityAddTraits(.isHeader) // A95
                         Text("\(publication.subject) · \(publication.examDate.map { DrillPublishing.shortDate($0) } ?? publication.exam_date) · \(publication.school.name)")
-                            .foregroundStyle(.secondary)
+                                .foregroundStyle(LumenColor.secondaryText)
                         Text(([DrillText.questions(publication.items)] + [publication.display_name].compactMap { $0 }).joined(separator: " · "))
-                            .foregroundStyle(.secondary)
+                                .foregroundStyle(LumenColor.secondaryText)
                     }
                     .padding(.vertical, 4)
                 }
                 preview
                 Section {
                     if reported {
-                        Text("Tack. Vi tittar på det.").foregroundStyle(.secondary)
+                        Text("Tack. Vi tittar på det.").foregroundStyle(LumenColor.secondaryText)
                     } else {
                         Button { reporting = true } label: { Label("Rapportera", systemImage: "flag") }
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(LumenColor.secondaryText)
                             .accessibilityLabel("Rapportera provet")
                     }
                 }
@@ -467,17 +467,17 @@ struct PublicationView: View {
     @ViewBuilder
     private var preview: some View {
         if let questions = publication.preview, !questions.isEmpty {
-            Section("Frågor") {
+            Section {
                 ForEach(Array(questions.enumerated()), id: \.offset) { index, item in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: item.shownQuestion).fontWeight(.semibold) // A102: numbers as written
-                        Text(verbatim: item.shownShort).font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
+                        Text(verbatim: item.shownShort).font(.subheadline).foregroundStyle(LumenColor.secondaryText).lineLimit(2)
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel("Fråga \(index + 1). \(item.question) \(item.short)")
                 }
                 if publication.moreQuestions > 0 {
-                    Text("och \(DrillText.questions(publication.moreQuestions)) till").foregroundStyle(.secondary)
+                    Text("och \(DrillText.questions(publication.moreQuestions)) till").foregroundStyle(LumenColor.secondaryText)
                 }
                 if let url = publication.firstAudioURL {
                     Button {
@@ -487,7 +487,7 @@ struct PublicationView: View {
                               systemImage: isPlayingSample ? "stop.circle" : "play.circle")
                     }
                 }
-            }
+            } header: { Text("Frågor").foregroundStyle(LumenColor.secondaryText) }
         }
     }
 
@@ -566,7 +566,7 @@ struct ReportSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Vad är fel?") {
+                Section {
                     ForEach(DrillReportReason.allCases, id: \.self) { r in
                         Button { reason = r } label: {
                             HStack {
@@ -579,8 +579,8 @@ struct ReportSheet: View {
                         }
                         .accessibilityAddTraits(reason == r ? .isSelected : []) // A95: "vald", not "bock"
                     }
-                }
-                if let problem { Section { Text(problem).foregroundStyle(.secondary) } }
+                } header: { Text("Vad är fel?").foregroundStyle(LumenColor.secondaryText) }
+                if let problem { Section { Text(problem).foregroundStyle(LumenColor.secondaryText) } }
             }
             .navigationTitle("Rapportera provet")
             .navigationBarTitleDisplayMode(.inline)
@@ -630,13 +630,13 @@ struct PublishedRow: View {
             } icon: {
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(.green).accessibilityHidden(true)
             }
-            Text(DrillPublishing.line(publication)).font(.subheadline).foregroundStyle(.secondary)
+            Text(DrillPublishing.line(publication)).font(.subheadline).foregroundStyle(LumenColor.secondaryText)
             HStack(spacing: 20) {
                 Button("Ändra") { editing = true }
                 Button("Ta bort publiceringen", role: .destructive) { confirming = true }
             }
             .buttonStyle(.borderless)
-            if let problem { Text(problem).font(.subheadline).foregroundStyle(.secondary) }
+            if let problem { Text(problem).font(.subheadline).foregroundStyle(LumenColor.secondaryText) }
         }
         .confirmationDialog("Ta bort publiceringen?", isPresented: $confirming, titleVisibility: .visible) {
             Button("Ta bort publiceringen", role: .destructive) {

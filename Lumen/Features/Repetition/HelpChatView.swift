@@ -89,11 +89,11 @@ struct HelpChatView: View {
         List {
             Section {
                 Text("Fråga hur något i EarMind fungerar. Svaren handlar bara om appen.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(LumenColor.secondaryText)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
             }
-            Section("Förslag") {
+            Section {
                 ForEach(offered, id: \.self) { question in
                     Button {
                         ask(question)
@@ -101,8 +101,8 @@ struct HelpChatView: View {
                         Text(verbatim: question)
                     }
                 }
-            }
-            Section("Prova") {
+            } header: { Text("Förslag").foregroundStyle(LumenColor.secondaryText) }
+            Section {
                 Button {
                     showsTry = true
                 } label: {
@@ -112,11 +112,11 @@ struct HelpChatView: View {
                             Text("Prova på en kort text").foregroundStyle(Color.primary)
                             Text("EarMind gör 3 frågor med svar. Räknas mot dina frågor.")
                                 .font(.subheadline)
-                                .foregroundStyle(Color.secondary)
+                                .foregroundStyle(LumenColor.secondaryText)
                         }
                     }
                 }
-            }
+            } header: { Text("Prova").foregroundStyle(LumenColor.secondaryText) }
         }
         .listStyle(.insetGrouped)
     }
@@ -299,19 +299,20 @@ struct HelpTryView: View {
                     Text("Klistra in eller skriv några meningar. Räknas som 3 av dina frågor.")
                     if let line = model.quota?.line { Text(verbatim: line + ".") }
                 }
+                .foregroundStyle(LumenColor.secondaryText)
             }
 
             if let problem { Section { Text(verbatim: problem) } }
 
             if let draft {
-                Section("Frågor") {
+                Section {
                     ForEach(draft.items) { item in
                         VStack(alignment: .leading, spacing: 2) {
                             Text(verbatim: item.shownQuestion).fontWeight(.semibold)
-                            Text(verbatim: item.shownShort).font(.subheadline).foregroundStyle(.secondary)
+                            Text(verbatim: item.shownShort).font(.subheadline).foregroundStyle(LumenColor.secondaryText)
                         }
                     }
-                }
+                } header: { Text("Frågor").foregroundStyle(LumenColor.secondaryText) }
                 Section {
                     Button("Gör om") { make() }.disabled(isMaking || isEmpty)
                 }

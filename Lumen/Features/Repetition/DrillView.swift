@@ -167,7 +167,7 @@ struct DrillView: View {
                     Label("Ingen internetanslutning. Dela och Publicera fungerar när du är uppkopplad.",
                           systemImage: "wifi.slash")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(LumenColor.secondaryText)
                 }
             }
 
@@ -188,7 +188,7 @@ struct DrillView: View {
                     } label: {
                         HStack(alignment: .firstTextBaseline, spacing: 12) {
                             // In a button's label `.primary` is the tint: the rows are the label colour.
-                            Text(verbatim: "\(number + 1)").monospacedDigit().foregroundStyle(Color.secondary)
+                            Text(verbatim: "\(number + 1)").monospacedDigit().foregroundStyle(LumenColor.secondaryText)
                                 .accessibilityLabel("Fråga \(number + 1)") // A95: not a bare number
                             VStack(alignment: .leading, spacing: 2) {
                                 // A102 (K66): the screen shows numbers and formulas as written; the voice reads the
@@ -199,11 +199,11 @@ struct DrillView: View {
                                     Text(verbatim: item.shownLong).font(.subheadline).foregroundStyle(Color.primary)
                                         .fixedSize(horizontal: false, vertical: true)
                                 } else {
-                                    Text(verbatim: item.shownShort).font(.subheadline).foregroundStyle(Color.secondary).lineLimit(1)
+                                    Text(verbatim: item.shownShort).font(.subheadline).foregroundStyle(LumenColor.secondaryText).lineLimit(1)
                                 }
                                 // A99 (D176, Kelly): quiet, and nothing on a question of normal length.
                                 if let length = item.lengthClass?.label {
-                                    Text(verbatim: length).font(.footnote).foregroundStyle(Color.secondary)
+                                    Text(verbatim: length).font(.footnote).foregroundStyle(LumenColor.secondaryText)
                                 }
                             }
                             Spacer(minLength: 0)
@@ -232,18 +232,19 @@ struct DrillView: View {
                     Label("Lägg till fråga", systemImage: "plus.circle.fill")
                 }
             } header: {
-                Text("Frågor")
+                Text("Frågor").foregroundStyle(LumenColor.secondaryText)
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: footnote(drill))
                     if !DrillShareGate.isOffered(drill) { Text(verbatim: DrillShareGate.startFirstLine) } // A110 (D198)
                 }
+                .foregroundStyle(LumenColor.secondaryText)
             }
 
             if !drill.summary.covers.isEmpty {
-                Section("Sammanfattning") {
+                Section {
                     Text(verbatim: drill.summary.covers)
-                }
+                } header: { Text("Sammanfattning").foregroundStyle(LumenColor.secondaryText) }
             }
 
             if model.canPublish, let publication = drill.publication { // A83 (Ke52 "Publicerat")
@@ -296,7 +297,7 @@ struct DrillView: View {
                     Label("Ingen internetanslutning. Dela och Publicera fungerar när du är uppkopplad.",
                           systemImage: "wifi.slash")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(LumenColor.secondaryText)
                 }
             }
 
@@ -320,6 +321,7 @@ struct DrillView: View {
                     Text("Tryck på en mening för att börja där.")
                     if !DrillShareGate.isOffered(drill) { Text(verbatim: DrillShareGate.startFirstLine) } // A110 (D198)
                 }
+                .foregroundStyle(LumenColor.secondaryText)
             }
 
             if model.canPublish, let publication = drill.publication {
@@ -434,11 +436,11 @@ struct DrillView: View {
             }
             // A112 (D200): the calm line stands once, under the button (not here too); another problem is said here.
             if let problem = model.audio.problem(for: drill), !model.isReadingAloudOff(drill) {
-                Text(verbatim: problem).foregroundStyle(.primary)
+                Text(verbatim: problem).foregroundStyle(Color.primary) // the label colour itself: `.primary` would be the grey around it
             }
         }
         .font(.footnote)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(LumenColor.secondaryText)
         .fixedSize(horizontal: false, vertical: true)
         .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
@@ -645,22 +647,25 @@ struct DrillItemEditor: View {
                 Section {
                     TextField("Fråga", text: $question, axis: .vertical)
                 } header: {
-                    Text("Fråga · \(Self.words(question)) ord")
+                    Text("Fråga · \(Self.words(question)) ord").foregroundStyle(LumenColor.secondaryText)
                 } // A99 (D176): no five-word rule any more
                 Section {
                     TextField("Svar", text: $answer, axis: .vertical).lineLimit(4...16)
                 } header: {
-                    Text("Svar · \(Self.words(answer)) ord")
+                    Text("Svar · \(Self.words(answer)) ord").foregroundStyle(LumenColor.secondaryText)
                 } footer: {
-                    if short.isEmpty {
-                        Text("Första meningen blir det korta svaret (2 tryck). Hela svaret är det långa (1 tryck).")
-                    } else {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(verbatim: String(localized: "Kort svar (2 tryck): \(DrillItem.shownShort(short))")) // Kelly Ke61 F1: no full stop after a formula
-                            // A99 (D176, Kelly): the server's length class for this question, as it was saved.
-                            if let note = lengthNote { Text(verbatim: note) }
+                    Group {
+                        if short.isEmpty {
+                            Text("Första meningen blir det korta svaret (2 tryck). Hela svaret är det långa (1 tryck).")
+                        } else {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(verbatim: String(localized: "Kort svar (2 tryck): \(DrillItem.shownShort(short))")) // Kelly Ke61 F1: no full stop after a formula
+                                // A99 (D176, Kelly): the server's length class for this question, as it was saved.
+                                if let note = lengthNote { Text(verbatim: note) }
+                            }
                         }
                     }
+                    .foregroundStyle(LumenColor.secondaryText)
                 }
                 Section {
                     Button(isWriting ? String(localized: "Skriver svaret …") : (answer.isEmpty ? String(localized: "Låt EarMind skriva svaret") : String(localized: "Nytt förslag"))) {
@@ -671,6 +676,7 @@ struct DrillItemEditor: View {
                     // A107 (D190): before Starta prov there is no sound yet, so a change costs nothing.
                     Text(model.awaitsAudioStart(drill) ? String(localized: "Ljudet görs när du startar provet. Ändra så mycket du vill först.")
                                                        : String(localized: "Sparar du en ändring görs nytt ljud bara för den här frågan."))
+                        .foregroundStyle(LumenColor.secondaryText)
                 }
                 if let problem { Section { Text(verbatim: problem) } }
             }

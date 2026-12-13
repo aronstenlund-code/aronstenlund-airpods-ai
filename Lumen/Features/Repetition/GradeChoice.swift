@@ -29,7 +29,7 @@ struct GradeChoice: View {
                 ForEach(Self.choices, id: \.self) { Text(Self.label($0)).tag(StudyProfile.Grade?.some($0)) }
             }
         } footer: {
-            Text(grade == nil ? String(localized: "EarMind läser nivån ur materialet.") : String(localized: "Frågorna och svaren passar årskursen."))
+            Text(grade == nil ? String(localized: "EarMind läser nivån ur materialet.") : String(localized: "Frågorna och svaren passar årskursen.")).foregroundStyle(LumenColor.secondaryText)
         }
     }
 }

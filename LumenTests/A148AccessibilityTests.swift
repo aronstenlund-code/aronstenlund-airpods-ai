@@ -65,6 +65,25 @@ import UIKit
         }
     }
 
+    // 1.1 (D334; Kelly 10 Dec): the grey text may replace the system's grey on the older exam screens only if
+    // Increase Contrast in iOS still makes it darker, as it does the system's own grey.
+    @Test func withIncreaseContrastTheGreyTextIsDarkerStill() {
+        for dark in [false, true] {
+            let plain = UITraitCollection(userInterfaceStyle: dark ? .dark : .light)
+            let high = plain.modifyingTraits { $0.accessibilityContrast = .high }
+            let text = UIColor(LumenColor.secondaryText)
+            for background in [UIColor.systemBackground, .secondarySystemBackground, .secondarySystemGroupedBackground,
+                               .systemGroupedBackground] {
+                func ratio(_ traits: UITraitCollection) -> Double {
+                    let a = luminance(text.resolvedColor(with: traits)), b = luminance(background.resolvedColor(with: traits))
+                    return (max(a, b) + 0.05) / (min(a, b) + 0.05)
+                }
+                #expect(ratio(high) >= 7, "AAA for small text when the reader has asked for more contrast")
+                #expect(ratio(high) > ratio(plain) + 1, "clearly more than without it")
+            }
+        }
+    }
+
     @Test func theRedTextPassesAAWhereRaderaKontoStands() {
         for dark in [false, true] {
             #expect(contrast(LumenColor.redText, on: .secondarySystemGroupedBackground, dark: dark) >= 4.5)

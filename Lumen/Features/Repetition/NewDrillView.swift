@@ -275,16 +275,19 @@ struct NewDrillView: View {
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
                 } header: {
-                    Text("Gör")
+                    Text("Gör").foregroundStyle(LumenColor.secondaryText)
                 } footer: {
-                    if make == .text {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("EarMind läser upp materialet som en löpande text, utan frågor. Du pausar och hoppar mellan meningar med AirPods.")
-                            if model.quota?.isCredits != true { // Ke91: an account with credits sees only credits
-                                Text("Texten räknas som en fråga per påbörjade 800 tecken, ungefär en tredjedel av en boksida.")
+                    Group {
+                        if make == .text {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("EarMind läser upp materialet som en löpande text, utan frågor. Du pausar och hoppar mellan meningar med AirPods.")
+                                if model.quota?.isCredits != true { // Ke91: an account with credits sees only credits
+                                    Text("Texten räknas som en fråga per påbörjade 800 tecken, ungefär en tredjedel av en boksida.")
+                                }
                             }
                         }
                     }
+                    .foregroundStyle(LumenColor.secondaryText)
                 }
             }
 
@@ -327,7 +330,7 @@ struct NewDrillView: View {
                                 Text("Gör med ChatGPT")
                                 Text("Låt ChatGPT göra frågorna av dina filer")
                                     .font(.subheadline)
-                                    .foregroundStyle(Color.secondary)
+                                        .foregroundStyle(LumenColor.secondaryText)
                             }
                             Spacer(minLength: 8)
                             Image(systemName: "chevron.right")
@@ -350,26 +353,30 @@ struct NewDrillView: View {
                 if readingDocument {
                     HStack(spacing: 8) {
                         ProgressView()
-                        Text("Läser dokumentet …").foregroundStyle(.secondary)
+                        Text("Läser dokumentet …").foregroundStyle(LumenColor.secondaryText)
                     }
                 }
             } header: {
-                if isFirstStart {
-                    // A94: one line of what to do, in the first section's header so it sits right under the
-                    // navigation bar (Kelly 10:51: a row of its own left a gap above it).
-                    VStack(alignment: .leading, spacing: 14) {
-                        Text("Börja med materialet till ditt nästa prov.")
-                            .font(.body)
-                            .fontWeight(.regular)
-                            .textCase(nil)
+                Group {
+                    if isFirstStart {
+                        // A94: one line of what to do, in the first section's header so it sits right under the
+                        // navigation bar (Kelly 10:51: a row of its own left a gap above it).
+                        VStack(alignment: .leading, spacing: 14) {
+                            Text("Börja med materialet till ditt nästa prov.")
+                                .font(.body)
+                                .fontWeight(.regular)
+                                .textCase(nil)
+                            Text("Material")
+                        }
+                    } else {
                         Text("Material")
                     }
-                } else {
-                    Text("Material")
                 }
+                .foregroundStyle(LumenColor.secondaryText)
             } footer: {
                 Text(isFirstStart ? String(localized: "iOS frågar om kameran första gången. Fotona sparas inte.")
                                   : String(localized: "Foton, dokument och text skickas en gång för att göra frågorna och sparas inte."))
+                    .foregroundStyle(LumenColor.secondaryText)
             }
 
             if isFirstStart {
@@ -386,7 +393,7 @@ struct NewDrillView: View {
                     }
                     questionStepper
                 } header: {
-                    Text("Prov")
+                    Text("Prov").foregroundStyle(LumenColor.secondaryText)
                 } footer: {
                     questionsFooter
                 }
@@ -465,6 +472,7 @@ struct NewDrillView: View {
             if !model.newDrillHasNoRoom, fitsAfterNo == nil, let line = model.newDrillRoomLine { Text(verbatim: line) }
             Text("Varje fråga får ett kort och ett långt svar.")
         }
+        .foregroundStyle(LumenColor.secondaryText) // 1.1 (D334): a footnote in the grey that passes AA
     }
 
     /// A154: after "Fyll på" the credits are read again, and the number of questions is what they cover now (never
@@ -489,7 +497,7 @@ struct NewDrillView: View {
         // A99 (D175): never more questions than are left of the month's.
         Stepper(value: $settings.questions, in: model.newDrillQuestionRange) {
             // T24 L4: no number until the month's quota has come, so 20 is not shown and then lowered.
-            LabeledContent("Antal frågor", value: model.quotaIsKnown ? "\(settings.questions)" : "").monospacedDigit()
+            LabeledContent("Antal frågor") { Text(verbatim: model.quotaIsKnown ? "\(settings.questions)" : "").foregroundStyle(LumenColor.secondaryText) }.monospacedDigit()
         }
     }
 
@@ -579,7 +587,7 @@ struct NewDrillView: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: title).lineLimit(1)
-                Text(verbatim: detail).font(.subheadline).foregroundStyle(.secondary)
+                Text(verbatim: detail).font(.subheadline).foregroundStyle(LumenColor.secondaryText)
             }
             Spacer()
             Button(action: remove) { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
@@ -700,7 +708,7 @@ struct NewDrillView: View {
             Spacer()
             VStack(alignment: .leading, spacing: 4) {
                 Text("Läser ditt material").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                if !materialLine.isEmpty { Text(verbatim: materialLine).foregroundStyle(.secondary) }
+                if !materialLine.isEmpty { Text(verbatim: materialLine).foregroundStyle(LumenColor.secondaryText) }
             }
             VStack(alignment: .leading, spacing: 14) {
                 ForEach(steps.indices, id: \.self) { i in
@@ -718,13 +726,13 @@ struct NewDrillView: View {
                         .frame(width: 28)
                         .accessibilityHidden(true) // A95: "klart" and "pågår" are the row's value
                         Text(verbatim: steps[i])
-                            .foregroundStyle(i <= stepsDone ? Color.primary : Color.secondary)
+                            .foregroundStyle(i <= stepsDone ? Color.primary : LumenColor.secondaryText)
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityValue(i < stepsDone ? String(localized: "klart") : i == stepsDone ? String(localized: "pågår") : "")
                 }
             }
-            Text("Det tar ungefär en minut. Du kan lämna appen.").font(.subheadline).foregroundStyle(.secondary)
+            Text("Det tar ungefär en minut. Du kan lämna appen.").font(.subheadline).foregroundStyle(LumenColor.secondaryText)
             Spacer()
         }
         .padding(24)
@@ -831,20 +839,20 @@ struct NewDrillView: View {
         Form {
             if let draft = textDraft {
                 Section {
-                    if !draft.summary.subject.isEmpty { LabeledContent("Ämne", value: draft.summary.subject) }
-                    if !draft.summary.grade.isEmpty { LabeledContent("Årskurs", value: draft.summary.grade) }
+                    if !draft.summary.subject.isEmpty { LabeledContent("Ämne") { Text(verbatim: draft.summary.subject).foregroundStyle(LumenColor.secondaryText) } }
+                    if !draft.summary.grade.isEmpty { LabeledContent("Årskurs") { Text(verbatim: draft.summary.grade).foregroundStyle(LumenColor.secondaryText) } }
                 }
 
                 let headings = Self.headings(draft.parts)
                 Section {
                     ForEach(Array(headings.enumerated()), id: \.offset) { _, heading in
-                        LabeledContent(heading.title, value: heading.paragraphs == 1 ? String(localized: "1 stycke") : String(localized: "\(heading.paragraphs) stycken"))
+                        LabeledContent(heading.title) { Text(verbatim: heading.paragraphs == 1 ? String(localized: "1 stycke") : String(localized: "\(heading.paragraphs) stycken")).foregroundStyle(LumenColor.secondaryText) }
                     }
                     if headings.isEmpty, let first = draft.parts.first {
                         Text(verbatim: first.long).lineLimit(3)
                     }
                 } header: {
-                    Text(headings.isEmpty ? String(localized: "Texten börjar") : String(localized: "Rubriker"))
+                    Text(headings.isEmpty ? String(localized: "Texten börjar") : String(localized: "Rubriker")).foregroundStyle(LumenColor.secondaryText)
                 } footer: {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Cirka \(ReadingText.minutes(draft.drill)) min. Sidnummer och sidhuvuden är borttagna.")
@@ -854,6 +862,7 @@ struct NewDrillView: View {
                         }
                         if let warning = draft.warning { Text(verbatim: warning) }
                     }
+                    .foregroundStyle(LumenColor.secondaryText)
                 }
 
                 DrillVoiceChoice(voice: $voice) // A84 (D151): before the sound is made
@@ -960,13 +969,13 @@ struct NewDrillView: View {
                 }
 
                 Section {
-                    LabeledContent("Ämne", value: draft.summary.subject)
-                    if !draft.summary.grade.isEmpty { LabeledContent("Årskurs", value: draft.summary.grade) }
+                    LabeledContent("Ämne") { Text(verbatim: draft.summary.subject).foregroundStyle(LumenColor.secondaryText) }
+                    if !draft.summary.grade.isEmpty { LabeledContent("Årskurs") { Text(verbatim: draft.summary.grade).foregroundStyle(LumenColor.secondaryText) } }
                 }
 
-                Section("Provet handlar om") {
+                Section {
                     Text(verbatim: draft.summary.covers)
-                }
+                } header: { Text("Provet handlar om").foregroundStyle(LumenColor.secondaryText) }
 
                 Section {
                     TextField("Till exempel ”Det är åk 8” eller ”Ta inte med cellandning”", text: $correction, axis: .vertical)
@@ -974,21 +983,22 @@ struct NewDrillView: View {
                     Button("Gör om med rättelsen") { create(correction: correction) }
                         .disabled(correction.trimmingCharacters(in: .whitespaces).isEmpty)
                 } header: {
-                    Text("Något fel? Skriv det")
+                    Text("Något fel? Skriv det").foregroundStyle(LumenColor.secondaryText)
                 }
 
                 Section {
                     ForEach(draft.items.prefix(5)) { item in
                         Text(verbatim: item.shownQuestion) // A102
                     }
-                    if draft.items.count > 5 { Text("och \(draft.items.count - 5) till").foregroundStyle(.secondary) }
+                    if draft.items.count > 5 { Text("och \(draft.items.count - 5) till").foregroundStyle(LumenColor.secondaryText) }
                 } header: {
-                    Text("Frågor")
+                    Text("Frågor").foregroundStyle(LumenColor.secondaryText)
                 } footer: {
                     VStack(alignment: .leading, spacing: 4) {
                         if let note = draft.note { Text(verbatim: note) } // K51 (D159)
                         Text("\(DrillText.questions(draft.items.count)). Du kan ändra, ta bort och lägga till efteråt.")
                     }
+                    .foregroundStyle(LumenColor.secondaryText)
                 }
 
                 // K51: a question whose answer could not be written ("Gör om"); the others can be saved.

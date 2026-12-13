@@ -36,7 +36,7 @@ struct PracticeReminderQuestion: View {
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                 Text(String(localized: "EarMind kan påminna dig klockan \(ReminderText.clock(LumenNotifications.practiceMinutes)) de dagar du inte har övat. Högst en gång om dagen."))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(LumenColor.secondaryText)
                     .multilineTextAlignment(.center)
             }
             .padding(.horizontal, 24)
@@ -69,7 +69,7 @@ struct PracticeReminderQuestion: View {
                 }
                 Text("Du kan ändra tiden eller stänga av det i Inställningar.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                        .foregroundStyle(LumenColor.secondaryText)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -133,7 +133,7 @@ struct PracticeReminderSection<Other: View>: View {
             }
             other()
         } header: {
-            Text("Påminnelser")
+            Text("Påminnelser").foregroundStyle(LumenColor.secondaryText)
         } footer: {
             VStack(alignment: .leading, spacing: 4) {
                 if isOn && isDenied { Text("Notiser är avstängda för EarMind.") }
@@ -143,6 +143,7 @@ struct PracticeReminderSection<Other: View>: View {
                     Text(String(localized: "Högst en gång om dagen, och bara de dagar du inte har övat."))
                 }
             }
+            .foregroundStyle(LumenColor.secondaryText)
         }
         .task { await readStatus() }
     }

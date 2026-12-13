@@ -57,7 +57,7 @@ struct ControlCheckView: View {
                             .multilineTextAlignment(.center)
                             .accessibilityAddTraits(.isHeader)
                         Text(verbatim: detail)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(LumenColor.secondaryText)
                             .multilineTextAlignment(.center)
                     }
                     if check.isDone, !check.allWork, check.needsEarbudSettings {
@@ -152,7 +152,7 @@ struct ControlCheckView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(forText ? String(localized: "Medan texten läses:") : String(localized: "Medan frågan spelas:"))
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(LumenColor.secondaryText)
                 .padding(.leading, 12)
             VStack(spacing: 0) {
                 // Kelly K1: lower case after the colon, as Aron wrote it
@@ -187,7 +187,7 @@ struct ControlCheckView: View {
                 if let result = outcome(step) {
                     Text(verbatim: result)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                            .foregroundStyle(LumenColor.secondaryText)
                 }
             }
             Spacer(minLength: 0)
@@ -233,7 +233,7 @@ struct ControlCheckView: View {
             } else if check.allWork {
                 Text(forText ? String(localized: "Avsluta på telefonen.") : String(localized: "Avsluta på telefonen. Annars börjar listan om."))
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                        .foregroundStyle(LumenColor.secondaryText)
                     .multilineTextAlignment(.center)
                     .padding(.top, 4)
             } else {

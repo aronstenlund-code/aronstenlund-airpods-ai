@@ -9,6 +9,14 @@ enum LumenColor {
         Color(UIColor { traits in UIColor(hex: traits.userInterfaceStyle == .dark ? dark : light) })
     }
 
+    /// 1.1 (D334; Kelly 10 Dec): a colour that also follows Increase Contrast in iOS, as the system's own greys do.
+    private static func dynamic(_ light: UInt32, _ dark: UInt32, high: (light: UInt32, dark: UInt32)) -> Color {
+        Color(UIColor { traits in
+            let pair: (light: UInt32, dark: UInt32) = traits.accessibilityContrast == .high ? high : (light: light, dark: dark)
+            return UIColor(hex: traits.userInterfaceStyle == .dark ? pair.dark : pair.light)
+        })
+    }
+
     // A18: the tokens of `docs/design/SYSTEM.md` (Ke12). `paper` and `grid` remain as names for the grouped
     // background and the hairlines; there is no squared paper any more.
     // Ke53 point 5: `background`, `surface`, `raised` → the system's backgrounds; `ink`, `muted` → label colours;
@@ -23,7 +31,8 @@ enum LumenColor {
     /// A148 (D218 point 4): secondary text that passes WCAG AA (4.5:1) in small sizes. The system's own secondary
     /// label is 3.4:1 on white ("nearly passed" in the accessibility audit). #5C5C63 is 6.6:1 on white and 5.9:1 on
     /// the grouped background; #ABABB3 is 7.5:1 on the dark cards.
-    static let secondaryText = dynamic(0x5C5C63, 0xABABB3)
+    /// 1.1: with Increase Contrast #45454B (9.5:1 on white) and #C7C7CE (10.1:1 on the dark cards).
+    static let secondaryText = dynamic(0x5C5C63, 0xABABB3, high: (light: 0x45454B, dark: 0xC7C7CE))
     /// A148: red text that passes AA. The system's red is 3.6:1 on white ("nearly passed"); #C0271F is 5.9:1 on white
     /// and #FF8A80 is 7.5:1 on the dark cards.
     static let redText = dynamic(0xC0271F, 0xFF8A80)

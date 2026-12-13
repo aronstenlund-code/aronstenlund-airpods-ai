@@ -76,7 +76,7 @@ struct ChatGPTImportView: View {
         List {
             Section {
                 Text("ChatGPT gör frågor och svar av dina filer. Sedan läser EarMind upp dem.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(LumenColor.secondaryText)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
             }
@@ -100,6 +100,7 @@ struct ChatGPTImportView: View {
                     if let note { Text(verbatim: note).foregroundStyle(Color.primary) }
                     Text("Det du bifogar i ChatGPT hanteras av ChatGPT, inte av EarMind. ChatGPT är en tjänst från OpenAI.")
                 }
+                .foregroundStyle(LumenColor.secondaryText)
             }
         }
         .listStyle(.insetGrouped)
@@ -119,7 +120,7 @@ struct ChatGPTImportView: View {
                     .font(.headline)
                 Text(verbatim: detail)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                        .foregroundStyle(LumenColor.secondaryText)
                 button().padding(.top, 6)
             }
             .fixedSize(horizontal: false, vertical: true)
@@ -200,7 +201,7 @@ struct ChatGPTImportView: View {
                         Text("Hittade \(DrillText.questions(found.items.count)) med svar").font(.headline)
                         Text("Det korta svaret är första meningen i varje svar.")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(LumenColor.secondaryText)
                     }
                     .fixedSize(horizontal: false, vertical: true)
                 }
@@ -211,19 +212,22 @@ struct ChatGPTImportView: View {
                 ForEach(Array(found.items.prefix(4).enumerated()), id: \.element.id) { index, item in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: item.shownQuestion).fontWeight(.semibold)
-                        Text(verbatim: item.shownShort).font(.subheadline).foregroundStyle(.secondary).lineLimit(2)
+                        Text(verbatim: item.shownShort).font(.subheadline).foregroundStyle(LumenColor.secondaryText).lineLimit(2)
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel("Fråga \(index + 1). \(item.question) \(item.short)")
                 }
                 if found.items.count > 4 {
-                    Text("och \(DrillText.questions(found.items.count - 4)) till").foregroundStyle(.secondary)
+                    Text("och \(DrillText.questions(found.items.count - 4)) till").foregroundStyle(LumenColor.secondaryText)
                 }
             } header: {
-                Text("Frågor")
+                Text("Frågor").foregroundStyle(LumenColor.secondaryText)
             } footer: {
-                // Kelly: the counter only while there are questions left (D155).
-                if let quota = model.quota, quota.left > 0 { Text(verbatim: quota.line + ".") }
+                Group {
+                    // Kelly: the counter only while there are questions left (D155).
+                    if let quota = model.quota, quota.left > 0 { Text(verbatim: quota.line + ".") }
+                }
+                .foregroundStyle(LumenColor.secondaryText)
             }
 
             if !found.unreadable.isEmpty { // A93: the lines that could not be read, closed until asked for
@@ -233,7 +237,7 @@ struct ChatGPTImportView: View {
                                         : String(localized: "\(found.unreadable.count) rader kunde inte läsas och togs inte med."),
                                     isExpanded: $showsUnreadable) {
                         ForEach(Array(found.unreadable.prefix(20).enumerated()), id: \.offset) { _, line in
-                            Text(verbatim: line).font(.subheadline).foregroundStyle(.secondary)
+                            Text(verbatim: line).font(.subheadline).foregroundStyle(LumenColor.secondaryText)
                         }
                     }
                 }
@@ -244,7 +248,7 @@ struct ChatGPTImportView: View {
                     DisclosureGroup(found.warnings.count == 1 ? String(localized: "1 anmärkning") : String(localized: "\(found.warnings.count) anmärkningar"),
                                     isExpanded: $showsWarnings) {
                         ForEach(Array(found.warnings.prefix(20).enumerated()), id: \.offset) { _, line in
-                            Text(verbatim: line).font(.subheadline).foregroundStyle(.secondary)
+                            Text(verbatim: line).font(.subheadline).foregroundStyle(LumenColor.secondaryText)
                         }
                     }
                 }
@@ -289,7 +293,7 @@ struct ChatGPTImportView: View {
                     Text("Svaret har inte rätt form").font(.headline)
                     Text("Kopiera hela svaret från ChatGPT, från första ”Fråga:” till sista svaret, och försök igen.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                            .foregroundStyle(LumenColor.secondaryText)
                     PasteButton(payloadType: String.self) { strings in
                         let text = strings.first ?? ""
                         Task { @MainActor in pasted(text) }
@@ -305,6 +309,7 @@ struct ChatGPTImportView: View {
                     if let note { Text(verbatim: note).foregroundStyle(Color.primary) }
                     Text("Du kan också klistra in texten under Skriv text i Nytt prov.")
                 }
+                .foregroundStyle(LumenColor.secondaryText)
             }
         }
         .listStyle(.insetGrouped)
