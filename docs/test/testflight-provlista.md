@@ -186,17 +186,22 @@ med sekunder. Skriv antalet sekunder där det står.
 | 9c | Tryck **Stoppa** och spela samma text igen. | Den börjar direkt. | J/N |
 | 9d | Skriv en ny text, tryck **Spela nu** och lås telefonen direkt, innan ljudet har börjat. | Ljudet börjar ändå, med låst skärm. | J/N |
 | 9e | Spela en text på minst tio minuter (**I en kvart** går bra) med låst skärm och telefonen i fickan. | Den läser hela tiden, genom alla stycken. | J/N, och när den tystnade om den gjorde det |
-| 9f | Titta på låsskärmen medan den läser. | Styckets namn, **Stycke 2 av 6** och knapparna paus, nästa och förra. Knapparna gör det de visar. | J/N |
-| 9g | Med flera stycken: tryck **en** gång på AirPods, en gång till, sedan **två** gånger, sedan **tre** gånger. | Paus, fortsätter, nästa stycke, förra stycket (eller början av samma stycke). | J/N |
+| 9f | Titta på låsskärmen medan den läser. Tryck på nästa och förra där. | Textens namn och **Mening 3 av 12**. Ordet stycke står inte där. Nästa går till nästa mening, förra till förra. Tidslinjen gäller hela texten. | J/N |
+| 9g | Spela en text med flera stycken. Tryck **en** gång på AirPods, en gång till, sedan **två** gånger, sedan **tre** gånger. | Paus, fortsätter, nästa mening, förra meningen. Den byter inte stycke av två tryck. | J/N |
 | 9h | Spela anteckningar som är **en enda paragraf utan radbrytning** (minst fem meningar; en fotad sida med tät text duger). Tryck **två** gånger, sedan **tre**. | Två tryck går till nästa mening, tre till förra. Texten tar inte slut av trycken. | J/N |
 | 9i | Tryck **Stoppa** mitt i de anteckningarna. Titta under **Senaste**. Tryck på raden. | Raden **Fortsätt där du slutade** finns. Den börjar vid meningen där du stoppade, inte från början. | J/N |
-| 9j | Spela texten med sex stycken, vänta till mitten av stycke 3 och tryck **Stoppa**. Tryck **Fortsätt vid stycke 3**. | Den börjar vid meningen där du stoppade, inte från styckets början. | J/N |
+| 9j | Spela texten med sex stycken, vänta till mitten av stycke 3 och tryck **Stoppa**. Tryck **Fortsätt där du slutade** under Senaste. | Den börjar vid meningen där du stoppade, inte från styckets början. | J/N |
 | 9k | Spela en text, stäng appen helt (svep bort den) mitt i och öppna den igen. | Raden **Fortsätt …** finns under Senaste och börjar där du var. | J/N |
 | 9l | Pausa med ett tryck på AirPods, lås telefonen och vänta fem minuter. Tryck en gång på AirPods. | Den fortsätter från början av meningen. | J/N |
 | 9m | Ring telefonen från en annan telefon medan den läser. Lägg på. | Den pausar under samtalet. Efteråt fortsätter den av sig själv, eller efter ett tryck. | J/N, och vilket |
 | 9n | Ta ut en AirPod medan den läser. Sätt in den igen. | Den pausar och fortsätter. | J/N |
 | 9o | Ta tid från Start: **Skriv**, **eller fota en sida**, fota en sida anteckningar, **Klar**, **Spela nu**, till första ljudet. | Målet är under 30 sekunder. | Sekunder, och var det tog tid |
 | 9p | Slå på flygplansläge och spela en text som du har spelat förut. | Den börjar direkt, utan nät. | J/N |
+| 9w | Gör ett band med två textklipp som har två meningar var. Spela det och tryck **två** gånger tre gånger i rad. | Nästa mening varje gång. Efter det första klippets sista mening kommer det andra klippets första. Kortet säger **Klipp 2 av 2** då. | J/N |
+| 9x | Gör ett band med en inspelning och en text. Tryck **två** gånger under inspelningen. Spela igen och tryck **tre** gånger en bit in i inspelningen. | Två tryck går till nästa klipp. Tre tryck börjar om inspelningen. | J/N |
+| 9y | Med ett band av textklipp, låst skärm: säg "Hej Siri, nästa klipp i EarMind" och sedan "Hej Siri, spela klippet igen i EarMind". | Siri går till nästa **klipp** (inte nästa mening) och börjar sedan om det klippet. | J/N |
+| 9z | Bara om du redan använder ett eget röstkommando för "igen": säg det mitt i en mening i en text. | Meningen läses om från början. Säger du det precis när en mening har börjat läses meningen före. | J/N |
+| 9å | Spela en text med sex meningar och tryck **Stoppa** i den fjärde. Ändra texten: skriv en ny mening allra först och spara. Tryck **Fortsätt där du slutade**. | Den börjar vid samma mening som du stoppade i, inte en mening för tidigt. | J/N |
 
 ---
 
