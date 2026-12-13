@@ -460,9 +460,10 @@ import Testing
         #expect(session.reader?.isAtEnd == true && session.resumePoint(for: drill) == nil)
     }
 
-    @Test func theFirstStyckeIsNotCalledStyckeOne() {
+    /// Kelly Ke111 §11: the same line wherever the place is; the word stycke is not said.
+    @Test func theLineToGoOnIsTheSameWhereverThePlaceIs() {
         #expect(NoteText.continueAt(1) == String(localized: "Fortsätt där du slutade"))
-        #expect(NoteText.continueAt(1) != NoteText.continueAt(2) && NoteText.continueAt(2) != NoteText.continueAt(3))
+        #expect(NoteText.continueAt(3) == NoteText.continueAt(1))
     }
 
     // MARK: 3. The presses in notes of one stycke
@@ -474,7 +475,7 @@ import Testing
         let session = A172Notes.session(source)
         session.startReading(oneStycke, saying: .init(repeatMinutes: nil)) { oneAudio($0) }
         let reader = try #require(session.reader)
-        #expect(reader.stepsBySection && !reader.stepsByStycke)
+        #expect(!reader.stepsByStycke)
         session.press(.short) // 2 presses
         #expect(!reader.isAtEnd && reader.sentenceIndex == 1 && source.last.currentTime == 1, "the next sentence, in the same file")
         session.press(.short)
@@ -506,13 +507,16 @@ import Testing
         #expect(session.reader?.isAtEnd == true)
     }
 
-    @Test func notesOfSeveralStyckenStillStepByStycke() throws {
+    /// Kelly Ke111 §11 (replaces Ke98 §5): by sentence also in notes of several stycken.
+    @Test func notesOfSeveralStyckenStepBySentenceToo() throws {
         let source = MockSource()
         let session = A172Notes.session(source)
         session.startReading(A172Notes.drill, saying: .init(repeatMinutes: nil)) { A172Notes.audio($0) }
         let reader = try #require(session.reader)
-        #expect(reader.stepsByStycke)
+        #expect(!reader.stepsByStycke)
         session.press(.short)
-        #expect(reader.sectionIndex == 1 && reader.sentenceIndex == 3, "Kelly's Ke98 §5 as before")
+        #expect(reader.sectionIndex == 0 && reader.sentenceIndex == 1, "the next sentence, in the same stycke")
+        session.press(.pauseToggle)
+        #expect(reader.sentenceIndex == 0, "three presses: the sentence before")
     }
 }

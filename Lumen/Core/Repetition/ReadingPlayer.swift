@@ -281,9 +281,11 @@ final class ReadingPlayer {
     let positions: [Position]
     /// A172: the text's stycken (`ReadingSections`).
     let sections: [ReadingSection]
-    /// A172 (Kelly Ke98 §5): "Säg i AirPods" steps by stycke, as a music player by track: 2 presses = the next
-    /// stycke, 3 = the previous one (within the stycke's first seconds; later, its own beginning). False: by sentence
-    /// (the reading mode, Ke63). D335: a text of one stycke is always stepped by sentence (`stepsByStycke`).
+    /// A172 (Kelly Ke98 §5): steps by stycke, as a music player by track: 2 presses = the next stycke, 3 = the
+    /// previous one (within the stycke's first seconds; later, its own beginning). False: by sentence (Ke63).
+    /// D335 (Kelly Ke111 §11): only a band is stepped like this now, by its clips. Every text, from "Säg i AirPods"
+    /// too, is stepped by sentence whatever its stycken (the session sets it). One stycke is always stepped by
+    /// sentence (`stepsByStycke`).
     var stepsBySection = false
     /// What 2 and 3 presses step by in this text.
     var stepsByStycke: Bool { stepsBySection && sections.count > 1 }
@@ -402,10 +404,7 @@ final class ReadingPlayer {
     var secondsLeft: TimeInterval? {
         guard !inPace, let position else { return nil }
         if phase == .atEnd { return 0 }
-        let known = partDurations.filter { parts.indices.contains($0.key) && $0.value > 0 }
-        let knownChars = known.keys.reduce(0) { $0 + chars(ofPart: $1, from: 0) }
-        let knownSeconds = known.values.reduce(0, +)
-        let pace = knownChars > 0 && knownSeconds > 0 ? Double(knownChars) / knownSeconds : NoteParts.charsPerSecond
+        let pace = knownPace
         var left: TimeInterval
         if let current, let currentAudio, currentPart == position.part {
             // Paused, it goes on from the sentence's beginning (D164).
@@ -414,10 +413,31 @@ final class ReadingPlayer {
         } else {
             left = Double(chars(ofPart: position.part, from: position.sentence)) / pace
         }
-        for part in parts.indices where part > position.part {
-            left += partDurations[part] ?? Double(chars(ofPart: part, from: 0)) / pace
-        }
+        for part in parts.indices where part > position.part { left += length(ofPart: part, pace: pace) }
         return left / Double(voiceRate)
+    }
+
+    /// Seconds into the whole text and its whole length, by the files' own time (at the normal speed): the Lock
+    /// Screen's time for a text (Ke111 §5.8). Files that have not been opened are counted by their letters, as in
+    /// `secondsLeft`. Nil when no file is open, and in pace.
+    var wholeTime: (elapsed: TimeInterval, duration: TimeInterval)? {
+        guard !inPace, let current, let part = currentPart, parts.indices.contains(part) else { return nil }
+        let pace = knownPace
+        let before = (0..<part).reduce(0.0) { $0 + length(ofPart: $1, pace: pace) }
+        let after = parts.indices.reduce(0.0) { $1 > part ? $0 + length(ofPart: $1, pace: pace) : $0 }
+        return (before + current.currentTime, before + current.duration + after)
+    }
+
+    /// Letters a second in the files that have been opened (the voice's own pace), else the usual.
+    private var knownPace: Double {
+        let known = partDurations.filter { parts.indices.contains($0.key) && $0.value > 0 }
+        let knownChars = known.keys.reduce(0) { $0 + chars(ofPart: $1, from: 0) }
+        let knownSeconds = known.values.reduce(0, +)
+        return knownChars > 0 && knownSeconds > 0 ? Double(knownChars) / knownSeconds : NoteParts.charsPerSecond
+    }
+
+    private func length(ofPart part: Int, pace: Double) -> TimeInterval {
+        partDurations[part] ?? Double(chars(ofPart: part, from: 0)) / pace
     }
 
     private func chars(ofPart part: Int, from sentence: Int) -> Int {

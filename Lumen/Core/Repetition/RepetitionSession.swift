@@ -82,8 +82,9 @@ final class RepetitionSession {
                                   sections: sections)
         reader.tempo = tempo
         reader.inPace = saying?.inPace ?? false
-        // A172 (D276, Kelly Ke98 §5): one's notes in "Säg i AirPods" are stepped by stycke, as music by track.
-        reader.stepsBySection = saying != nil
+        // D335 (Kelly Ke111 §11, replaces A172's step by stycke): 2 presses = the next sentence and 3 = the one
+        // before in every text that is read aloud, whatever its stycken. Only a band is stepped by its clips.
+        reader.stepsBySection = saying?.band != nil
         let defaults = self.defaults
         let id = drill.id
         reader.onProgress = { [weak self] index in
@@ -466,6 +467,8 @@ final class RepetitionSession {
         var sectionCount: Int
         /// The sentence to start from: the one that was being read (from its beginning, as after a pause, D164).
         var sentence: Int
+        /// The text's sentences, for "Mening 7 av 12" (Kelly Ke111 §3: `sentence + 1` of this).
+        var sentenceCount: Int
         var savedAt: Date
     }
 
@@ -473,7 +476,8 @@ final class RepetitionSession {
         guard let saved = ReadingProgress.load(drill.id, defaults), saved.sentence > 0, saved.sentence < drill.sentenceCount else { return nil }
         let sections = ReadingSections.of(drill)
         guard let index = sections.lastIndex(where: { $0.firstSentence <= saved.sentence }) else { return nil }
-        return ResumePoint(section: index, sectionCount: sections.count, sentence: saved.sentence, savedAt: saved.savedAt)
+        return ResumePoint(section: index, sectionCount: sections.count, sentence: saved.sentence,
+                           sentenceCount: drill.sentenceCount, savedAt: saved.savedAt)
     }
 
     /// The text that was listened to last among `drills` and has a place to go on from ("Fortsätt där du slutade").
@@ -665,15 +669,21 @@ final class RepetitionSession {
         }
     }
 
-    /// A105, Kelly Ke63 §4.3: title = the heading the reader is under (the exam's name without one), artist =
-    /// "EarMind · <exam> · mening 5 av 9". The title changes only with the heading, so the Lock Screen does not blink.
-    static func readingNowPlaying(_ reader: ReadingPlayer, title: String) -> (title: String, artist: String) {
-        let n = min(reader.sentenceIndex + 1, reader.sentenceCount)
-        return (reader.currentHeading ?? title, String(localized: "EarMind · \(title) · mening \(n) av \(reader.sentenceCount)"))
+    /// D335 (Kelly Ke111 §5.8 and §11; replaces Ke63 §4.3 and Ke98 §6): what the Lock Screen says while a text is
+    /// read aloud, whatever its kind (Säg i AirPods, Läs upp texten, a photo's notes). Title = the text's name, which
+    /// never changes, so the Lock Screen does not blink; artist = "EarMind · Mening 3 av 4" (never "Stycke"); album =
+    /// the name; the time is the whole text's (`ReadingPlayer.wholeTime`, an estimate until every file has been opened).
+    static func readingNowPlaying(_ reader: ReadingPlayer, title: String) -> NowPlaying {
+        let count = max(reader.sentenceCount, 1)
+        let n = min(reader.sentenceIndex + 1, count)
+        let time = reader.wholeTime
+        let playing = reader.phase == .reading && !reader.isPaused
+        let speed = reader.inPace ? WritingPace.rate : max(RepetitionPlayer.lowestVoiceRate, reader.tempo)
+        return NowPlaying(title: title, artist: String(localized: "EarMind · Mening \(n) av \(count)"),
+                          album: title, elapsed: time?.elapsed, duration: time?.duration, rate: playing ? speed : 0)
     }
 
-    /// A172 (Kelly Ke98 §6): what the Lock Screen says while one's notes are read. Title = the stycke's heading or
-    /// first words; artist = "EarMind · Stycke 2 av 6"; album = the notes' name; the time is the stycke's own.
+    /// What the Lock Screen says while a text or a band is read (A172, A174, D335).
     struct NowPlaying: Equatable, Sendable {
         var title: String
         var artist: String
@@ -684,8 +694,10 @@ final class RepetitionSession {
         var rate: Double
     }
 
-    /// A174: `clips`: a band plays, and the line under the title is "EarMind · Klipp 2 av 3".
+    /// A174: `clips`: a band plays. Title = the clip's name, the line under it "EarMind · Klipp 2 av 3", and the time
+    /// is the clip's own. D335: a text (no clips) is said as every text is (`readingNowPlaying`).
     static func sayingNowPlaying(_ reader: ReadingPlayer, notes: String, clips: Bool = false) -> NowPlaying {
+        guard clips else { return readingNowPlaying(reader, title: notes) }
         let section = reader.currentSection
         let time = reader.sectionTime
         let playing = reader.phase == .reading && !reader.isPaused
@@ -693,7 +705,7 @@ final class RepetitionSession {
         let number = reader.sectionIndex + 1
         let count = max(reader.sections.count, 1)
         return NowPlaying(title: section?.title ?? notes,
-                          artist: "EarMind · " + (clips ? SayBandText.place(number, of: count) : NoteText.place(number, of: count)),
+                          artist: "EarMind · " + SayBandText.place(number, of: count),
                           album: notes, elapsed: time?.elapsed, duration: time?.duration, rate: playing ? speed : 0)
     }
 
@@ -724,7 +736,8 @@ final class RepetitionSession {
             MPNowPlayingInfoCenter.default().nowPlayingInfo = info
             return
         }
-        if activatesAudioSession, let reader, let drill, saying != nil {
+        if activatesAudioSession, let reader, let drill {
+            // D335: one Lock Screen for every text that is read aloud; a band says its clip.
             let shown = Self.sayingNowPlaying(reader, notes: drill.title, clips: saying?.band != nil)
             var info: [String: Any] = [
                 MPMediaItemPropertyTitle: shown.title,
@@ -738,16 +751,6 @@ final class RepetitionSession {
             }
             if let artwork = Self.artwork { info[MPMediaItemPropertyArtwork] = artwork }
             MPNowPlayingInfoCenter.default().nowPlayingInfo = info
-            return
-        }
-        if activatesAudioSession, let reader, let drill {
-            let shown = Self.readingNowPlaying(reader, title: drill.title)
-            MPNowPlayingInfoCenter.default().nowPlayingInfo = [
-                MPMediaItemPropertyTitle: shown.title,
-                MPMediaItemPropertyArtist: shown.artist,
-                MPMediaItemPropertyAlbumTitle: drill.title,
-                MPNowPlayingInfoPropertyPlaybackRate: reader.isPaused || reader.phase != .reading ? 0.0 : 1.0,
-            ]
             return
         }
         guard activatesAudioSession, let player, let drill else { return }

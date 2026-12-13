@@ -231,7 +231,7 @@ enum A176 {
         #expect(source.last.url.lastPathComponent == "n0.mp3" && source.last.isPlaying, "round four, from the beginning")
         // The same presses as ever while it goes round.
         session.press(.short)
-        #expect(session.reader?.sectionIndex == 1)
+        #expect(session.reader?.sentenceIndex == 1) // D335: by sentence
         session.press(.long)
         #expect(session.reader?.isPaused == true)
         session.press(.long)

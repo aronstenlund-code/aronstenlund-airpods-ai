@@ -16,7 +16,11 @@ import Testing
                        defaults: UserDefaults? = nil) throws -> (RepetitionSession, ReadingPlayer) {
         let session = A172Notes.session(source, defaults: defaults)
         session.startReading(A172Notes.drill, at: sentence, saying: .init(repeatMinutes: minutes)) { A172Notes.audio($0) }
-        return (session, try #require(session.reader))
+        let reader = try #require(session.reader)
+        // D335 (Kelly Ke111 §11): a text is stepped by sentence now. The step by stycke is still what a band's clips
+        // use, and the tests below keep it covered: they turn it on by hand.
+        reader.stepsBySection = true
+        return (session, reader)
     }
 
     // MARK: Stycken
@@ -122,6 +126,7 @@ import Testing
                                         defaults: UserDefaults(suiteName: "a172-\(UUID().uuidString)")!, activatesAudioSession: false)
         session.startReading(A172Notes.drill, saying: .init(repeatMinutes: nil)) { sounds.here.contains($0) ? A172Notes.audio($0) : nil }
         let reader = try #require(session.reader)
+        reader.stepsBySection = true // by stycke, as a band's clips (D335)
         session.press(.short)
         #expect(reader.phase == .waitingForAudio && timer.pending != nil, "the timer (which plays silence on the phone) keeps it alive")
         sounds.here.insert(2)
@@ -178,24 +183,27 @@ import Testing
 
     // MARK: Now Playing (Ke98 §6)
 
-    @Test func theLockScreenSaysTheStyckeAndItsOwnTime() throws {
+    /// D335 (Kelly Ke111 §5.8 and §11): the text's name, the sentence and the whole text's time. Never "Stycke".
+    @Test func theLockScreenSaysTheSentenceAndTheWholeTextsTime() throws {
         let source = MockSource()
         let (session, reader) = try start(source)
         var shown = RepetitionSession.sayingNowPlaying(reader, notes: "Biologi kap. 3")
-        #expect(shown.title == "Fotosyntes")
-        #expect(shown.artist == "EarMind · Stycke 1 av 3")
+        #expect(shown.title == "Biologi kap. 3")
+        #expect(shown.artist == "EarMind · Mening 1 av 6")
         #expect(shown.album == "Biologi kap. 3")
         #expect(shown.rate == 1 && shown.elapsed == 0)
 
         source.last.finish() // the heading (4 s); the paragraph plays
         source.last.advance(1.5)
         shown = RepetitionSession.sayingNowPlaying(reader, notes: "Biologi kap. 3")
-        #expect(shown.elapsed == 5.5 && shown.duration == 8, "the stycke's time, heading and paragraph together")
+        #expect(shown.title == "Biologi kap. 3" && shown.artist == "EarMind · Mening 2 av 6")
+        #expect(shown.elapsed == 5.5, "the time into the whole text: the heading and 1.5 s of the paragraph")
+        #expect((shown.duration ?? 0) > 8, "the two files that are known, and the rest counted by its letters")
 
-        session.press(.short)
+        reader.jump(to: 3) // a tap on the fourth sentence: the third file
         shown = RepetitionSession.sayingNowPlaying(reader, notes: "Biologi kap. 3")
-        #expect(shown.title == "Cellandningen bryter ner sockret och…" && shown.artist == "EarMind · Stycke 2 av 3")
-        #expect(shown.elapsed == 0 && shown.duration == 4)
+        #expect(shown.title == "Biologi kap. 3" && shown.artist == "EarMind · Mening 4 av 6")
+        #expect(shown.elapsed == 8 && (shown.duration ?? 0) > 12)
 
         session.setTempo(1.25)
         #expect(RepetitionSession.sayingNowPlaying(reader, notes: "x").rate == 1.25, "the clock runs as the sound does")
@@ -211,6 +219,7 @@ import Testing
         let session = A172Notes.session(source, inputs: [AirPodsRepetitionInput(hub: hub)])
         session.startReading(A172Notes.drill, saying: .init(repeatMinutes: nil)) { A172Notes.audio($0) }
         let reader = try #require(session.reader)
+        reader.stepsBySection = true // by stycke, as a band's clips (D335)
         await hub.route(.next)
         #expect(reader.sectionIndex == 1)
         await hub.route(.previous)
@@ -297,13 +306,13 @@ import Testing
             let source = MockSource()
             let session = A172Notes.session(source, defaults: defaults)
             session.startReading(drill, saying: .init(repeatMinutes: 10)) { A172Notes.audio($0) }
-            session.press(.short)
-            session.press(.short) // in stycke 3; the app is killed here: no stop(), nothing more is saved
+            for _ in 0..<4 { session.press(.short) } // four sentences on (D335: the presses step by sentence)
+            // In stycke 3; the app is killed here: no stop(), nothing more is saved
         }
         // The app starts again: a new session, the same UserDefaults.
         let again = A172Notes.session(MockSource(), defaults: UserDefaults(suiteName: suite))
         let point = try #require(again.resumePoint(for: drill))
-        #expect(point.section == 2 && point.sectionCount == 3 && point.sentence == 4, "Fortsätt vid stycke 3")
+        #expect(point.section == 2 && point.sectionCount == 3 && point.sentence == 4 && point.sentenceCount == 6, "Mening 5 av 6")
         #expect(again.lastResumable(among: [drill])?.drill.id == drill.id)
 
         again.startReading(drill, at: point.sentence, saying: .init(repeatMinutes: 10)) { A172Notes.audio($0) }
@@ -387,6 +396,7 @@ import Testing
         let session = A172Notes.session(source)
         session.startReading(A172Notes.drill, saying: .init(repeatMinutes: nil)) { A172Notes.audio($0) }
         let reader = try #require(session.reader)
+        reader.stepsBySection = true // by stycke, as a band's clips (D335)
         session.press(.short) // stycke 2
         let made = source.made.count
         session.mediaServicesReset()
@@ -417,15 +427,15 @@ import Testing
         #expect(model.resumePoint(notes) == nil && model.lastResumable == nil)
 
         await model.sayAgain(notes, repeatMinutes: 10)
-        session.press(.short)
-        session.press(.short)
+        #expect(session.reader?.stepsBySection == false, "D335: a said text is stepped by sentence")
+        for _ in 0..<4 { session.press(.short) } // four sentences on: the first of stycke 3
         model.end()
         let point = try #require(model.resumePoint(notes))
-        #expect(point.section == 2 && point.sectionCount == 3)
+        #expect(point.section == 2 && point.sectionCount == 3 && point.sentence == 4)
         #expect(model.lastResumable?.drill.id == notes.id)
 
         await model.sayOn(notes, repeatMinutes: 10)
-        #expect(session.reader?.sectionIndex == 2, "Fortsätt vid stycke 3")
+        #expect(session.reader?.sectionIndex == 2 && session.reader?.sentenceIndex == 4, "Fortsätt där du slutade")
         #expect(session.saying?.repeatMinutes == 10)
 
         model.setTempo(1.5)
@@ -508,7 +518,8 @@ import Testing
                 == ["Fotosyntes", "Cellandningen bryter ner sockret och…", "Kolets kretslopp"])
     }
 
-    @Test func twoPressesGoToTheNextNotesPartAndTheLockScreenSaysIt() throws {
+    /// D335 (Kelly Ke111 §11): a said text is stepped by sentence, and the Lock Screen says the sentence.
+    @Test func twoPressesGoToTheNextSentenceAndTheLockScreenSaysIt() throws {
         let source = A78RepetitionTests.MockSource()
         let session = A172Notes.session(source)
         let drill = said
@@ -516,11 +527,11 @@ import Testing
             ReadingAudio(url: URL(fileURLWithPath: "/tmp/s\($0).mp3"), times: [0...4])
         }
         let reader = try #require(session.reader)
-        #expect(reader.sections.count == 2 && reader.stepsBySection)
+        #expect(reader.sections.count == 2 && !reader.stepsBySection)
         reader.handle(.short)
-        #expect(reader.sectionIndex == 1 && source.last.url.lastPathComponent == "s3.mp3")
+        #expect(reader.sentenceIndex == 1 && reader.sectionIndex == 0 && source.last.url.lastPathComponent == "s1.mp3")
         let shown = RepetitionSession.sayingNowPlaying(reader, notes: drill.title)
-        #expect(shown.title == "Cellandning" && shown.artist == "EarMind · Stycke 2 av 2" && shown.album == "Biologi")
+        #expect(shown.title == "Biologi" && shown.artist == "EarMind · Mening 2 av 5" && shown.album == "Biologi")
         session.stop()
     }
 }
