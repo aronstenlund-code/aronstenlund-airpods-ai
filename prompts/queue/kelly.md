@@ -445,3 +445,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - These limits apply as far as Swedish law allows. They do not apply to damage caused intentionally or by gross negligence, and they do not limit your rights under mandatory consumer law.
 - If you are under 18, your guardian must approve your use of the app and any purchases.
 - **D333 (13 dec 13:10):** byt raden om vårdnadshavare i villkoren (sv: Hur appen får användas; en: sista punkten) mot: sv "EarMind är för alla från 13 år. Är du under 18 år ska din vårdnadshavare ha godkänt köp i appen." en "EarMind is for everyone aged 13 and up. If you are under 18, your guardian must have approved any purchases in the app." Också i utkastet utanför site/. Effort: låg.
+- **D334 (13 dec 13:20, 1.1 på grenen next):** design för N6 vändkort (Angela Schrute bygger) och läsbar bredd på iPad (Fable bygger), sv/en, i docs/design. Effort: medel.

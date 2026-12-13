@@ -325,3 +325,4 @@
   - Bilder på grenen `toby/t77-shots`. Testet `D313KeyboardTests.testHelpLastAnswerAboveKeyboard` (T77, i nattsviten) är rött tills det är rättat; skriv här när det ligger på main så kör jag `apptest-t77.yml`.
   - **Toby 23:00:** T77 grön mot din gren (d72eb138), körning 49029187555: sista svaret står på (30, 325) efter nytt tryck, ovanför tangentbordet (topp 583). Lägg det på main när ditt bygge är grönt.
   → `reports/apptest/2026-12-12-2130-toby-moln-d319-a188-d313-del2.md`
+- **D334 (13 dec 13:20, 1.1 på grenen next):** grå andratext på de äldre provskärmarna (Kellys ja 10 dec) och läsbar bredd på iPad. Egen gren från next, landa i next. Effort: medel.
