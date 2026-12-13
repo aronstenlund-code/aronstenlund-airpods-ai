@@ -46,7 +46,23 @@ private struct ReadableColumnWidth: ViewModifier {
     }
 }
 
+/// Says whether the view is wide enough to have the column, for a screen that moves something of its own into it
+/// (the big title, which the navigation bar would keep at the edge of the window).
+private struct ReadableColumnReader: ViewModifier {
+    @ScaledMetric(relativeTo: .body) private var column = ReadableColumn.width
+    @Binding var hasColumn: Bool
+
+    func body(content: Content) -> some View {
+        content.onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width in
+            hasColumn = ReadableColumn.margin(in: width, column: column) != nil
+        }
+    }
+}
+
 extension View {
+    /// True in `hasColumn` while the view is wide enough for the readable column.
+    func readsReadableColumn(_ hasColumn: Binding<Bool>) -> some View { modifier(ReadableColumnReader(hasColumn: hasColumn)) }
+
     /// A list, a form or a scroll view whose content lies in the readable column on a wide screen.
     func readableColumn() -> some View { modifier(ReadableColumnMargins()) }
 

@@ -99,6 +99,16 @@ import UIKit
         #expect(hex(dark: true, high: true) == "C7C7CE")
     }
 
+    // D335: the player's quiet text (the sentences that are not being read, the headings) is there to be read along
+    // with. The system's grey gave 4.4:1 for the text and 3.6:1 for the headings on white.
+    @Test func theQuietTextInThePlayerPassesAA() {
+        for dark in [false, true] {
+            #expect(contrast(Color(SentenceText.Coordinator.quiet), on: .systemBackground, dark: dark) >= 4.5)
+            #expect(contrast(Color(SentenceText.Coordinator.quiet), on: .secondarySystemGroupedBackground, dark: dark) >= 4.5,
+                    "the text's own screen, on its card")
+        }
+    }
+
     @Test func theRedTextPassesAAWhereRaderaKontoStands() {
         for dark in [false, true] {
             #expect(contrast(LumenColor.redText, on: .secondarySystemGroupedBackground, dark: dark) >= 4.5)

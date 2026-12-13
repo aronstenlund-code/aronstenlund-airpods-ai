@@ -419,7 +419,7 @@ struct PressesRow: View {
             Text(verbatim: String(repeating: "●", count: dots)).font(.caption2)
             Text(verbatim: title).font(.footnote.weight(lit == event ? .semibold : .regular))
         }
-        .foregroundStyle(lit == event ? Color.primary : Color.secondary)
+        .foregroundStyle(lit == event ? Color.primary : LumenColor.secondaryText) // D335: 3.6:1 with the system's grey
         .accessibilityLabel("\(title), \(dots) tryck på AirPods")
     }
 }

@@ -28,4 +28,11 @@ import Testing
         #expect(ReadableColumn.mainButton == 440)
         #expect(ReadableColumn.mainButton < ReadableColumn.width)
     }
+
+    // D335: on a wide screen the big title is the list's first row, in the column, and the bar does not say it twice.
+    @Test func theBarIsEmptyWhenTheTitleStandsInTheColumn() {
+        #expect(DrillText.barTitle("Biologiprovet", inList: false, largeText: false) == "Biologiprovet", "an iPhone: the bar's big title")
+        #expect(DrillText.barTitle("Biologiprovet", inList: true, largeText: false) == "", "a wide screen: the row has it")
+        #expect(DrillText.barTitle("Biologiprovet", inList: true, largeText: true) == "Biologiprovet", "the largest text keeps the bar's small title")
+    }
 }

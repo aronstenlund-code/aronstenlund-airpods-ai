@@ -257,11 +257,12 @@ struct SchoolExamsView: View {
     @State private var askingMySchool = false
     @State private var opened: DrillPublicationView?
     @State private var loaded = false
+    @State private var hasColumn = false
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         List {
-            if typeSize.isAccessibilitySize {
+            if typeSize.isAccessibilitySize || hasColumn { // Ke110 §2 (D335): in the column on a wide screen
                 Section { WrappingTitleRow(title: String(localized: "Skolans prov")) }
             }
             Section {
@@ -324,8 +325,9 @@ struct SchoolExamsView: View {
         .readableColumn() // Ke110 §2: in the column on a wide screen
         // Kelly (A169): the big heading is short enough not to be cut ("School quizzes"); the row on Start keeps
         // "Prov från din skola".
-        .navigationTitle(String(localized: "Skolans prov"))
-        .navigationBarTitleDisplayMode(typeSize.isAccessibilitySize ? .inline : .automatic)
+        .readsReadableColumn($hasColumn)
+        .navigationTitle(DrillText.barTitle(String(localized: "Skolans prov"), inList: typeSize.isAccessibilitySize || hasColumn, largeText: typeSize.isAccessibilitySize))
+        .navigationBarTitleDisplayMode(typeSize.isAccessibilitySize || hasColumn ? .inline : .automatic)
         .refreshable { await load() }
         .task {
             guard !loaded else { return }
