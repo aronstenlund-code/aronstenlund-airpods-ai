@@ -55,9 +55,9 @@ final class RepetitionSession {
 
     /// A105 (D185, Ke63 §5): the sentence a text was left at, if any ("Fortsätt"); nil after the end.
     func savedSentence(for drill: Drill) -> Int? {
-        guard let saved = ReadingProgress.load(drill.id, defaults), saved.sentence > 0,
-              saved.sentence < drill.sentenceCount else { return nil }
-        return saved.sentence
+        guard let saved = ReadingProgress.load(drill.id, defaults), let place = saved.place(in: drill.readingTexts),
+              place > 0 else { return nil }
+        return place
     }
 
     /// A105 (D185): reads `drill` (a text) from `sentence`. `audio` is asked at every part, so sound that arrives while
@@ -87,8 +87,10 @@ final class RepetitionSession {
         reader.wholeParts = saying?.band?.files ?? []
         let defaults = self.defaults
         let id = drill.id
+        // D335 (Oscar): the place is kept with the sentence's words, so it is found again in a text that was changed.
+        let texts = parts.flatMap(\.sentences)
         reader.onProgress = { [weak self] index in
-            ReadingProgress.save(id, sentence: index, defaults)
+            ReadingProgress.save(id, sentence: index, text: texts.indices.contains(index) ? texts[index] : nil, defaults)
             self?.updateNowPlaying()
         }
         reader.onStep = { [weak self] line in self?.record(line) }
@@ -119,7 +121,7 @@ final class RepetitionSession {
         if activatesAudioSession { installObservers() }
         reader.start()
         releaseHold() // A172: it keeps itself alive from here
-        ReadingProgress.save(id, sentence: reader.sentenceIndex, defaults)
+        ReadingProgress.save(id, sentence: reader.sentenceIndex, text: reader.currentSentence, defaults)
         startFollowing()
         updateNowPlaying()
     }
@@ -479,10 +481,13 @@ final class RepetitionSession {
     }
 
     func resumePoint(for drill: Drill) -> ResumePoint? {
-        guard let saved = ReadingProgress.load(drill.id, defaults), saved.sentence > 0, saved.sentence < drill.sentenceCount else { return nil }
+        // D335 (Oscar): the sentence is found by its words, so a text that was changed above the place goes on at
+        // the same sentence, and one whose sentence is gone begins from the beginning.
+        guard let saved = ReadingProgress.load(drill.id, defaults), let place = saved.place(in: drill.readingTexts),
+              place > 0 else { return nil }
         let sections = ReadingSections.of(drill)
-        guard let index = sections.lastIndex(where: { $0.firstSentence <= saved.sentence }) else { return nil }
-        return ResumePoint(section: index, sectionCount: sections.count, sentence: saved.sentence,
+        guard let index = sections.lastIndex(where: { $0.firstSentence <= place }) else { return nil }
+        return ResumePoint(section: index, sectionCount: sections.count, sentence: place,
                            sentenceCount: drill.sentenceCount, savedAt: saved.savedAt)
     }
 

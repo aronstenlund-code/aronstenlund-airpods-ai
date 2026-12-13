@@ -390,6 +390,39 @@ import Testing
 
     // MARK: Notes that are one stycke
 
+    /// Oscar (13 dec): every arrived file saved all exams. Now the first file is saved at once and the next ones at
+    /// most twice a second.
+    @Test func arrivedFilesAreNotSavedOneByOne() async throws {
+        let (audio, store, cloud, drill) = try rig()
+        audio.keepEvery = .seconds(60)
+        cloud.done = 3
+        cloud.held = "p2.mp3" // the third file is slow
+        let follow = Task { await audio.prepare(drill) }
+        await wait { cloud.downloads.count == 3 }
+        let now = try #require(store.drill(drill.id))
+        #expect(audio.reading(for: now, part: 0) != nil, "the first file is kept at once: the fast start")
+        #expect(audio.reading(for: now, part: 1) == nil, "the second came within the wait and is not saved by itself")
+        cloud.held = nil
+        await follow.value
+        let all = try #require(store.drill(drill.id))
+        #expect((0..<3).allSatisfy { audio.reading(for: all, part: $0) != nil }, "all of it is saved when the files are here")
+    }
+
+    /// What came within the half second is saved when it is over, also while the next file is still on its way.
+    @Test func aFileThatCameWithinTheWaitIsSavedWhenTheWaitIsOver() async throws {
+        let (audio, store, cloud, drill) = try rig()
+        audio.keepEvery = .milliseconds(20)
+        cloud.done = 3
+        cloud.held = "p2.mp3"
+        let follow = Task { await audio.prepare(drill) }
+        await wait { cloud.downloads.count == 3 }
+        await wait { audio.reading(for: store.drill(drill.id) ?? drill, part: 1) != nil }
+        #expect(audio.reading(for: store.drill(drill.id) ?? drill, part: 1) != nil, "the second part can be read while the third is fetched")
+        #expect(cloud.held == "p2.mp3")
+        cloud.held = nil
+        await follow.value
+    }
+
     private var oneStycke: Drill {
         var only = DrillItem.textPart("Ett. Två. Tre. Fyra.", part: .para)
         only.sentences = ["Ett.", "Två.", "Tre.", "Fyra."]
@@ -458,6 +491,68 @@ import Testing
         session.reader?.followSound()
         source.last.finish()
         #expect(session.reader?.isAtEnd == true && session.resumePoint(for: drill) == nil)
+    }
+
+    /// The notes of `oneStycke` (the same text, so the same id) with other sentences: what a change in the text gives.
+    private func changed(_ drill: Drill, to sentences: [String]) -> Drill {
+        var drill = drill
+        drill.items[0].long = sentences.joined(separator: " ")
+        drill.items[0].sentences = sentences
+        return drill
+    }
+
+    /// The place left in the third sentence ("Tre.") of `drill`, as the player saves it.
+    private func leftInTheThirdSentence(_ drill: Drill, _ defaults: UserDefaults) {
+        let source = MockSource()
+        let session = A172Notes.session(source, defaults: defaults)
+        session.startReading(drill, saying: .init(repeatMinutes: nil)) { oneAudio($0) }
+        source.last.advance(2.5)
+        session.reader?.followSound()
+        session.stop()
+    }
+
+    /// Oscar (13 dec): the place was a number only, so after a sentence was added above it the text went on at the
+    /// sentence before the one that was being read.
+    @Test func aSentenceAddedAboveThePlaceDoesNotMoveIt() throws {
+        let defaults = try #require(UserDefaults(suiteName: "d335-\(UUID().uuidString)"))
+        let drill = oneStycke
+        leftInTheThirdSentence(drill, defaults)
+        #expect(ReadingProgress.load(drill.id, defaults)?.text == "Tre.", "the sentence's words are kept with its number")
+        let longer = changed(drill, to: ["Noll.", "Ett.", "Två.", "Tre.", "Fyra."])
+        let again = A172Notes.session(MockSource(), defaults: defaults)
+        #expect(again.resumePoint(for: longer)?.sentence == 3, "the same sentence, one further down now")
+        #expect(again.savedSentence(for: longer) == 3)
+        #expect(again.resumePoint(for: longer)?.sentenceCount == 5)
+    }
+
+    @Test func aSentenceRemovedAboveThePlaceDoesNotMoveIt() throws {
+        let defaults = try #require(UserDefaults(suiteName: "d335-\(UUID().uuidString)"))
+        let drill = oneStycke
+        leftInTheThirdSentence(drill, defaults)
+        let shorter = changed(drill, to: ["Två.", "Tre.", "Fyra."])
+        #expect(A172Notes.session(MockSource(), defaults: defaults).resumePoint(for: shorter)?.sentence == 1)
+    }
+
+    /// The sentence itself was rewritten or taken away: there is no place to go on from, and the text begins from
+    /// its beginning instead of in the middle of something else.
+    @Test func aPlaceWhoseSentenceIsGoneIsNotOffered() throws {
+        let defaults = try #require(UserDefaults(suiteName: "d335-\(UUID().uuidString)"))
+        let drill = oneStycke
+        leftInTheThirdSentence(drill, defaults)
+        let other = changed(drill, to: ["Ett.", "Två.", "Något helt annat.", "Fyra."])
+        let again = A172Notes.session(MockSource(), defaults: defaults)
+        #expect(again.resumePoint(for: other) == nil && again.savedSentence(for: other) == nil)
+        #expect(again.lastResumable(among: [other]) == nil)
+    }
+
+    @Test func aSentenceThatIsSaidTwiceIsFoundNearestItsPlace() {
+        let place = ReadingProgress(sentence: 3, savedAt: Date(), text: "Ja.")
+        #expect(place.place(in: ["Ja.", "Nej.", "Kanske.", "Ja.", "Slut."]) == 3, "its own number when the words are there")
+        #expect(place.place(in: ["Ja.", "Nej.", "Kanske.", "Vet inte.", "Ja.", "Slut."]) == 4, "the nearest one")
+        #expect(place.place(in: ["Nej."]) == nil)
+        // A place saved before the words were kept is its number, as before.
+        let old = ReadingProgress(sentence: 2, savedAt: Date())
+        #expect(old.place(in: ["Ett.", "Två.", "Tre."]) == 2 && old.place(in: ["Ett.", "Två."]) == nil)
     }
 
     /// Kelly Ke111 §11: the same line wherever the place is; the word stycke is not said.

@@ -206,6 +206,18 @@ enum WritingPace {
 struct ReadingProgress: Codable, Equatable, Sendable {
     var sentence: Int
     var savedAt: Date
+    /// D335 (Oscar 13 dec): the sentence's own words. A number alone pointed at another sentence after the text was
+    /// changed above it. Nil in a place saved before this, and after the end.
+    var text: String?
+
+    /// Where to go on in the text as it is now (`sentences`, all of them in order). The saved sentence is looked
+    /// for by its words: at its number, else the nearest one that says the same. Nil when it is not there any more
+    /// (it was changed or removed), so the text begins from the beginning and never in the middle of something else.
+    func place(in sentences: [String]) -> Int? {
+        guard let text else { return sentences.indices.contains(sentence) ? sentence : nil }
+        if sentences.indices.contains(sentence), sentences[sentence] == text { return sentence }
+        return sentences.indices.filter { sentences[$0] == text }.min { abs($0 - sentence) < abs($1 - sentence) }
+    }
 
     static let key = "earmind.reading.progress"
 
@@ -213,9 +225,9 @@ struct ReadingProgress: Codable, Equatable, Sendable {
         all(defaults)[drillID.uuidString]
     }
 
-    static func save(_ drillID: UUID, sentence: Int, _ defaults: UserDefaults, now: Date = Date()) {
+    static func save(_ drillID: UUID, sentence: Int, text: String? = nil, _ defaults: UserDefaults, now: Date = Date()) {
         var all = all(defaults)
-        all[drillID.uuidString] = ReadingProgress(sentence: sentence, savedAt: now)
+        all[drillID.uuidString] = ReadingProgress(sentence: sentence, savedAt: now, text: text)
         if all.count > 50 {
             // Only the 50 latest texts are remembered.
             for key in all.sorted(by: { $0.value.savedAt > $1.value.savedAt }).dropFirst(50).map(\.key) {

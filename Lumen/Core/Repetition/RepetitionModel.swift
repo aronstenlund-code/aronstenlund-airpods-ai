@@ -1812,7 +1812,8 @@ extension RepetitionModel {
         }
         for drill in exams where drill.isText {
             guard let read = reading(drill.id), drill.sentenceCount > 0 else { continue }
-            let place = min(max(read.sentence, 0), drill.sentenceCount - 1) + 1
+            // D335: the sentence is found by its words, as in the app (a text that was changed above the place).
+            let place = (read.place(in: drill.readingTexts) ?? min(max(read.sentence, 0), drill.sentenceCount - 1)) + 1
             consider(read.savedAt, PracticeWidgetSnapshot(what: .text, title: drill.title, place: place, total: drill.sentenceCount,
                                                           drillID: drill.id, updatedAt: now))
         }
