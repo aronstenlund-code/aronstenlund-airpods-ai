@@ -1033,6 +1033,14 @@ final class RepetitionModel {
         return !reader.isAtEnd
     }
 
+    /// D335 (Kelly Ke111 §5): a text of any kind is read aloud (Säg i AirPods, Läs upp texten, a photo's notes) or
+    /// waits for its sound, and has not reached its end. The one player may be hidden while this is true only when
+    /// Start then shows what plays (the play card), so it is always seen that something plays and it can be stopped.
+    var isReadingAloud: Bool {
+        guard let reader = session.reader else { return false }
+        return reader.isRunning && !reader.isAtEnd
+    }
+
     /// A132 (D215.1, Ke72): the field on Start has a text that can be played, or plays one. Then Spela is the one
     /// filled button and Starta prov is toned down. Set by the field.
     var sayHoldsTheStage = false
@@ -1236,7 +1244,8 @@ final class RepetitionModel {
         let store = self.store
         let pieces = plan.pieces
         let saying = RepetitionSession.SayOptions(repeatMinutes: repeatMinutes,
-                                                  band: .init(starts: plan.starts, titles: plan.titles),
+                                                  band: .init(starts: plan.starts, titles: plan.titles,
+                                                              files: Set(pieces.indices.filter { pieces[$0].file != nil })),
                                                   untilStopped: untilStopped)
         session.startReading(plan.drill, tempo: tempo, saying: saying) { part in
             guard pieces.indices.contains(part) else { return nil }
@@ -1257,13 +1266,18 @@ final class RepetitionModel {
 
     /// Does what an own command asks of what plays in "Säg i AirPods". False when nothing of it plays.
     @discardableResult
-    func steer(_ action: BandAction) -> Bool {
+    func steer(_ action: BandAction, byClip: Bool = false) -> Bool {
         guard steersByCommand, let reader = session.reader else { return false }
         switch action {
+        case .next where byClip:
+            session.readNextSection()
         case .next:
             session.remote(.next)
-        case .again:
+        case .again where byClip:
             session.read(fromSection: reader.sectionIndex)
+        case .again:
+            // D335 (Kelly Ke111 §11): the sentence that was just read; a recording or a video from its beginning.
+            session.readAgain()
         case .stop:
             end()
         }
@@ -1802,7 +1816,8 @@ extension RepetitionModel {
         }
         for drill in exams where drill.isText {
             guard let read = reading(drill.id), drill.sentenceCount > 0 else { continue }
-            let place = min(max(read.sentence, 0), drill.sentenceCount - 1) + 1
+            // D335: the sentence is found by its words, as in the app (a text that was changed above the place).
+            let place = (read.place(in: drill.readingTexts) ?? min(max(read.sentence, 0), drill.sentenceCount - 1)) + 1
             consider(read.savedAt, PracticeWidgetSnapshot(what: .text, title: drill.title, place: place, total: drill.sentenceCount,
                                                           drillID: drill.id, updatedAt: now))
         }

@@ -21,7 +21,9 @@ struct BandRemote {
 
     /// As the app wires it.
     static func make(model: RepetitionModel, band: SayBandModel) -> BandRemote {
-        BandRemote(steer: { [weak model] in model?.steer($0) ?? false },
+        // D335: Siri's shortcuts are named after the clip ("Nästa klipp", "Spela klippet igen"), so they step by clip
+        // also in a text clip, where the presses and the own commands step by sentence.
+        BandRemote(steer: { [weak model] in model?.steer($0, byClip: true) ?? false },
                    cost: { [weak band] in await band?.cost() },
                    play: { [weak band] in await band?.play(.once) ?? .empty })
     }

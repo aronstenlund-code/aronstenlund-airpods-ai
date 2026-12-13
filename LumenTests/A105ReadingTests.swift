@@ -368,7 +368,7 @@ import Testing
         #expect(reader.sentenceIndex == 1)
         #expect(model.savedSentence(saved) == 1, "the place is saved as it moves")
         let shown = RepetitionSession.readingNowPlaying(reader, title: saved.title)
-        #expect(shown.title == "Fotosyntes" && shown.artist == "EarMind · Fotosyntes · mening 2 av 3", "Ke63 §4.3")
+        #expect(shown.title == "Fotosyntes" && shown.artist == "EarMind · Mening 2 av 3", "D335 (Ke111 §5.8): the text's name and the sentence")
         model.end()
         #expect(session.reader == nil && !session.isActive)
         #expect(model.savedSentence(saved) == 1, "Avsluta keeps the place (Ke63 §5)")

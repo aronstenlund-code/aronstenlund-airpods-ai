@@ -218,10 +218,11 @@ import Testing
         #expect(NoteText.uncertainHint == "Prickade rader var svåra att läsa.") // Kelly: the dots mark lines
         // A172 (Ke98 §8): the words of what the player does with the parts
         #expect(NoteText.repeatPart == "Upprepa stycket" && en("Upprepa stycket") == "Repeat this part")
-        #expect(NoteText.taps == "Tryck 2 gånger för nästa stycke, 3 för förra.")
-        #expect(en("Tryck 2 gånger för nästa stycke, 3 för förra.") == "Press twice for the next part, three times for the previous one.")
-        #expect(NoteText.continueAt(3) == "Fortsätt vid stycke 3")
-        #expect(String(format: en("Fortsätt vid stycke %lld"), 3) == "Continue at part 3")
+        // D335 (Kelly Ke111 §11): the presses step by sentence, and the place is not said by its stycke
+        #expect(NoteText.taps == "Tryck 2 gånger för nästa mening, 3 för förra.")
+        #expect(en("Tryck 2 gånger för nästa mening, 3 för förra.") == "Press twice for the next sentence, three times for the previous one.")
+        #expect(NoteText.continueAt(3) == "Fortsätt där du slutade")
+        #expect(en("Fortsätt där du slutade") == "Pick up where you left off")
         #expect(en("Prickade rader var svåra att läsa.") == "Dotted lines were hard to read.")
     }
 

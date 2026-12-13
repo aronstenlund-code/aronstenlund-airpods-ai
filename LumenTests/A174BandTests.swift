@@ -781,7 +781,7 @@ enum A174 {
 
         #expect(await stage.band.play(repeatMinutes: nil) == .playing)
         let reader = try #require(stage.session.reader)
-        #expect(reader.sections.count == 3 && reader.stepsBySection)
+        #expect(reader.sections.count == 3 && reader.wholeParts == [0, 3], "the recording and the video are whole clips")
         #expect(stage.source.last.url.lastPathComponent == recording.file, "the recording first")
         #expect(stage.band.playing?.clip == 1 && stage.band.playing?.of == 3)
         #expect(!stage.model.showsPlayer && stage.model.isSayingOnCard, "it plays on the card, as a said text")
@@ -804,7 +804,8 @@ enum A174 {
         #expect(stage.drills.drill(stage.store.bandID) == nil, "the band itself is never saved as a text")
     }
 
-    @Test func twoAndThreePressesStepByClipAndTheLockScreenSaysTheClip() async throws {
+    /// D335 (Kelly Ke111 §11): a recording has no sentences: 2 presses = the next clip, 3 = its own beginning.
+    @Test func twoPressesGoToTheNextClipThreeToARecordingsBeginningAndTheLockScreenSaysTheClip() async throws {
         let stage = try A174.Stage()
         try stage.voiced(["Ett."])
         await stage.band.startRecording()
@@ -823,9 +824,29 @@ enum A174 {
         #expect(shown.title == "Ett." && shown.artist == "EarMind · Klipp 2 av 3")
         stage.session.press(.short)
         #expect(stage.band.playing?.clip == 3)
-        stage.session.press(.pauseToggle) // 3 presses, early in the clip: the one before
-        #expect(stage.band.playing?.clip == 2)
-        #expect(stage.session.saying?.band?.starts == [0, 1, 2])
+        let third = stage.source.last
+        third.currentTime = 5
+        stage.session.press(.pauseToggle) // 3 presses in a recording: its own beginning
+        #expect(stage.band.playing?.clip == 3 && stage.source.last === third && third.currentTime == 0 && third.isPlaying)
+        #expect(stage.session.saying?.band?.starts == [0, 1, 2] && stage.session.saying?.band?.files == [0, 2])
+    }
+
+    /// D335 (Kelly Ke111 §11): in a text clip the presses step by sentence, and go on over the clips' borders.
+    @Test func inTextClipsThePressesStepBySentenceOverTheClipsBorders() async throws {
+        let stage = try A174.Stage()
+        try stage.voiced(["Ett.", "Två.", "Tre."])
+        stage.band.addText("Ett.\nTvå.")
+        stage.band.addText("Tre.")
+        #expect(await stage.band.play(repeatMinutes: nil) == .playing)
+        let reader = try #require(stage.session.reader)
+        #expect(reader.wholeParts.isEmpty && stage.band.playing?.clip == 1)
+        stage.session.press(.short) // 2 presses: the next sentence, in the same clip
+        #expect(stage.band.playing?.clip == 1 && stage.source.last.url.lastPathComponent == stage.voice.url(text: "Två.").lastPathComponent)
+        stage.session.press(.short) // over the border: the next clip's first sentence
+        #expect(stage.band.playing?.clip == 2 && stage.source.last.url.lastPathComponent == stage.voice.url(text: "Tre.").lastPathComponent)
+        stage.session.press(.pauseToggle) // 3 presses: the clip before's last sentence
+        #expect(stage.band.playing?.clip == 1 && stage.source.last.url.lastPathComponent == stage.voice.url(text: "Två.").lastPathComponent)
+        stage.model.end()
     }
 
     @Test func iEnKvartPlaysTheWholeBandAgainUntilTheTimeIsOut() async throws {
