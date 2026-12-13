@@ -283,8 +283,10 @@ final class ReadingPlayer {
     let sections: [ReadingSection]
     /// A172 (Kelly Ke98 §5): "Säg i AirPods" steps by stycke, as a music player by track: 2 presses = the next
     /// stycke, 3 = the previous one (within the stycke's first seconds; later, its own beginning). False: by sentence
-    /// (the reading mode, Ke63).
+    /// (the reading mode, Ke63). D335: a text of one stycke is always stepped by sentence (`stepsByStycke`).
     var stepsBySection = false
+    /// What 2 and 3 presses step by in this text.
+    var stepsByStycke: Bool { stepsBySection && sections.count > 1 }
     /// A172: 3 presses within this many seconds of a stycke's start go to the stycke before it.
     static let previousWindow: TimeInterval = 3
     /// A172 ("Upprepa stycket"): this stycke is read again when it ends, until it is turned off or another is chosen.
@@ -469,7 +471,9 @@ final class ReadingPlayer {
     }
 
     private func move(by delta: Int) {
-        if stepsBySection { moveSection(by: delta); return }
+        // D335: notes that are one single stycke are stepped by sentence. By stycke, 2 presses ended the whole text
+        // (and its place was forgotten) and 3 presses read it all again from the top.
+        if stepsByStycke { moveSection(by: delta); return }
         let target = sentenceIndex + delta
         if phase == .atEnd {
             // 2 presses at the end do nothing; 3 presses read the last sentence again.
@@ -529,6 +533,13 @@ final class ReadingPlayer {
         guard known > 0, let inPart = (0..<known).last(where: { audio.start(of: $0) <= time + 0.01 }) else { return }
         let found = firstSentence(of: part) + inPart
         if found != sentenceIndex { setSentence(found) }
+    }
+
+    /// D335 (a fast start): the sound the reader stands and waits for may have come. The session asks a few times a
+    /// second, so the text begins within a quarter of a second of its file instead of at the next whole second.
+    func lookForSound() {
+        guard phase == .waitingForAudio, !isPaused, let position, audioAt(position.part) != nil else { return }
+        read(from: sentenceIndex)
     }
 
     // MARK: Steps

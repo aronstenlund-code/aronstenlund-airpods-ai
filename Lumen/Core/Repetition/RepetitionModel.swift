@@ -819,7 +819,10 @@ final class RepetitionModel {
                       onePressPausesAnswer: ControlCheck.usesEarbudLayout(defaults),
                       firstLap: firstLap, cue: audio.cue(for: drill), tempo: tempo,
                       pauseMusic: pauseMusicEnabled ? pauseMusic : nil) { i in
-            audio.track(for: store.drill(id) ?? drill, at: i)
+            let latest = store.drill(id) ?? drill
+            if let track = audio.track(for: latest, at: i) { return track }
+            audio.listenerWaits(for: latest) // D335
+            return nil
         }
         showsPlayer = true
     }
@@ -877,7 +880,10 @@ final class RepetitionModel {
         let saying = sayOptions
         sayOptions = nil
         session.startReading(drill, at: sentence, tempo: tempo, saying: saying) { part in
-            audio.reading(for: store.drill(id) ?? drill, part: part)
+            let latest = store.drill(id) ?? drill
+            if let sound = audio.reading(for: latest, part: part) { return sound }
+            audio.listenerWaits(for: latest) // D335: the server is asked again soon while the player stands still
+            return nil
         }
         // A132 (D215.6, Kelly Ke72): a text from "Säg i AirPods" plays on its card on Start ("Spelar i AirPods", the
         // time left, pause and Stoppa); a tap on the text opens the player with the sentences. Without sound (D200)
