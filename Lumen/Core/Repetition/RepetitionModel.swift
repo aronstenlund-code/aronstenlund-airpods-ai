@@ -1033,6 +1033,14 @@ final class RepetitionModel {
         return !reader.isAtEnd
     }
 
+    /// D335 (Kelly Ke111 §5): a text of any kind is read aloud (Säg i AirPods, Läs upp texten, a photo's notes) or
+    /// waits for its sound, and has not reached its end. The one player may be hidden while this is true only when
+    /// Start then shows what plays (the play card), so it is always seen that something plays and it can be stopped.
+    var isReadingAloud: Bool {
+        guard let reader = session.reader else { return false }
+        return reader.isRunning && !reader.isAtEnd
+    }
+
     /// A132 (D215.1, Ke72): the field on Start has a text that can be played, or plays one. Then Spela is the one
     /// filled button and Starta prov is toned down. Set by the field.
     var sayHoldsTheStage = false

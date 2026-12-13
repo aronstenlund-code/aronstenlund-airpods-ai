@@ -507,6 +507,10 @@ final class RepetitionSession {
     /// The clock (tests set it).
     @ObservationIgnored var now: @MainActor () -> Date = { Date() }
 
+    /// D335 (Kelly Ke111 §5): about how many seconds are left of the text that is read, this time through
+    /// (`ReadingPlayer.secondsLeft`). Nil when no text is read or nothing can be said.
+    var readingSecondsLeft: TimeInterval? { reader?.secondsLeft }
+
     /// A115: seconds left of the repetition; 0 when it reads once or the time is out.
     var repeatSecondsLeft: TimeInterval {
         guard let minutes = saying?.repeatMinutes else { return 0 }

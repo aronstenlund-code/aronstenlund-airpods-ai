@@ -393,6 +393,37 @@ final class ReadingPlayer {
         return (before + current.currentTime, max(known, before + current.duration))
     }
 
+    // MARK: Time left (D335, Kelly Ke111 §5)
+
+    /// About how many seconds are left of the text, read once at the chosen tempo ("0:21 kvar"). The file that plays
+    /// and the files that have been opened count with their own length. The rest is counted by its letters, at the
+    /// pace of the files known so far (the voice's own), else `NoteParts.charsPerSecond`. An estimate: it is put
+    /// right each time a new file is opened. Nil in pace (its pauses are not counted) and for an empty text.
+    var secondsLeft: TimeInterval? {
+        guard !inPace, let position else { return nil }
+        if phase == .atEnd { return 0 }
+        let known = partDurations.filter { parts.indices.contains($0.key) && $0.value > 0 }
+        let knownChars = known.keys.reduce(0) { $0 + chars(ofPart: $1, from: 0) }
+        let knownSeconds = known.values.reduce(0, +)
+        let pace = knownChars > 0 && knownSeconds > 0 ? Double(knownChars) / knownSeconds : NoteParts.charsPerSecond
+        var left: TimeInterval
+        if let current, let currentAudio, currentPart == position.part {
+            // Paused, it goes on from the sentence's beginning (D164).
+            let at = isPaused ? currentAudio.start(of: position.sentence) : current.currentTime
+            left = max(0, current.duration - at)
+        } else {
+            left = Double(chars(ofPart: position.part, from: position.sentence)) / pace
+        }
+        for part in parts.indices where part > position.part {
+            left += partDurations[part] ?? Double(chars(ofPart: part, from: 0)) / pace
+        }
+        return left / Double(voiceRate)
+    }
+
+    private func chars(ofPart part: Int, from sentence: Int) -> Int {
+        parts[part].sentences.dropFirst(sentence).reduce(0) { $0 + $1.count }
+    }
+
     private func moveSection(by delta: Int) {
         guard !sections.isEmpty else { return }
         if phase == .atEnd {
