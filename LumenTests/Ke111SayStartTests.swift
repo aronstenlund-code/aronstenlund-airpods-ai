@@ -154,7 +154,8 @@ import UIKit
         // "När?" as the system's segments: Nu · Om en timme · Välj tid… (or the chosen time).
         #expect(SayStart.whenSegment(.now) == 0 && SayStart.whenSegment(.inAnHour) == 1)
         #expect(SayStart.whenSegment(.at(Date(timeIntervalSince1970: 1_800_000_000))) == 2)
-        #expect(NoteText.partsTitle == "Stycken")
+        #expect(NoteText.partsTitle == "Delar")
+        #expect(NoteText.pickUp == "Fortsätt där du slutade")
     }
 
     /// §6: the card of what plays says where the reading is, without the word "Stycke".

@@ -1287,6 +1287,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "%lld delar · ett varv ca %lld min": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld parts · one round about %lld min"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld delar · ett varv ca %lld min"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "%lld dokument": {
       "extractionState": "manual",
       "localizations": {
@@ -1611,24 +1629,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "%lld stycken · ett varv ca %lld min": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "%lld parts · one round about %lld min"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld stycken · ett varv ca %lld min"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "%lld tecken inlästa.": {
       "extractionState": "manual",
       "localizations": {
@@ -1946,6 +1946,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "1 del · ett varv ca %lld min": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 part · one round about %lld min"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 del · ett varv ca %lld min"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "1 dokument": {
       "extractionState": "manual",
       "localizations": {
@@ -2193,24 +2211,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 stycke"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "1 stycke · ett varv ca %lld min": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "1 part · one round about %lld min"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1 stycke · ett varv ca %lld min"
           }
         }
       },
@@ -4775,6 +4775,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Delar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Parts"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delar"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Delar du provet får kompisarna samma frågor, svar och ljud. De behöver ett gratis EarMind-konto.": {
       "extractionState": "manual",
       "localizations": {
@@ -4860,6 +4878,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delar upp tal per talare för röstprofilen."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Delar · %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Parts · %lld"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delar · %lld"
           }
         }
       },
@@ -14618,7 +14654,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Komprimera stycket": {
+    "Komprimera delen": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -14630,7 +14666,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Komprimera stycket"
+            "value": "Komprimera delen"
           }
         }
       },
@@ -25019,7 +25055,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Spelar från det här stycket": {
+    "Spelar från den här delen": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -25031,7 +25067,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spelar från det här stycket"
+            "value": "Spelar från den här delen"
           }
         }
       },
@@ -26011,42 +26047,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stycke %lld av %lld"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Stycken": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Parts"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stycken"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Stycken · %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Parts · %lld"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stycken · %lld"
           }
         }
       },
@@ -27424,6 +27424,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Ta bort delen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Delete this part"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta bort delen"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Ta bort frågor eller vänta": {
       "extractionState": "manual",
       "localizations": {
@@ -27527,24 +27545,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ta bort sida %lld"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Ta bort stycket": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Delete this part"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ta bort stycket"
           }
         }
       },
@@ -29629,19 +29629,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Upprepa stycket": {
+    "Upprepa varje del": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Repeat this part"
+            "value": "Repeat each part"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upprepa stycket"
+            "value": "Upprepa varje del"
           }
         }
       },

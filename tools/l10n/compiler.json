@@ -6276,7 +6276,7 @@
 {
 "comment": "",
 "file": "NoteParts",
-"key": "Stycken · %lld"
+"key": "Delar · %lld"
 },
 {
 "comment": "",
@@ -6291,12 +6291,12 @@
 {
 "comment": "",
 "file": "NoteParts",
-"key": "1 stycke · ett varv ca %lld min"
+"key": "1 del · ett varv ca %lld min"
 },
 {
 "comment": "",
 "file": "NoteParts",
-"key": "%lld stycken · ett varv ca %lld min"
+"key": "%lld delar · ett varv ca %lld min"
 },
 {
 "comment": "",
@@ -6306,17 +6306,17 @@
 {
 "comment": "",
 "file": "NoteParts",
-"key": "Komprimera stycket"
+"key": "Komprimera delen"
 },
 {
 "comment": "",
 "file": "NoteParts",
-"key": "Ta bort stycket"
+"key": "Ta bort delen"
 },
 {
 "comment": "",
 "file": "NoteParts",
-"key": "Upprepa stycket"
+"key": "Upprepa varje del"
 },
 {
 "comment": "",
@@ -6341,7 +6341,7 @@
 {
 "comment": "",
 "file": "NoteParts",
-"key": "Spelar från det här stycket"
+"key": "Spelar från den här delen"
 },
 {
 "comment": "",
@@ -11621,7 +11621,7 @@
 {
 "comment": "",
 "file": "NoteParts",
-"key": "Stycken"
+"key": "Delar"
 },
 {
 "comment": "",

@@ -1060,12 +1060,12 @@ struct SayInAirPodsField: View {
                             hasPlayed = true
                             Task { await model.sayOn(resumable.drill, repeatMinutes: howLong.repeatMinutes, inPace: inPace) }
                         } label: {
-                            Label(NoteText.continueAt(resumable.point.section + 1), systemImage: "play.fill")
+                            Label(NoteText.pickUp, systemImage: "play.fill")
                                 .font(.footnote.weight(.semibold))
                                 .lineLimit(1)
                         }
                         .buttonStyle(SayRecentCapsuleStyle(accent: true)) // D215.1: toned, the one filled button on Start is Spela
-                        .accessibilityLabel(Text(verbatim: "\(NoteText.continueAt(resumable.point.section + 1)). \(SayText.name(resumable.drill.saidText))"))
+                        .accessibilityLabel(Text(verbatim: "\(NoteText.pickUp). \(SayText.name(resumable.drill.saidText))"))
                         .accessibilityIdentifier("say.continue")
                         .disabled(isStarting)
                     }

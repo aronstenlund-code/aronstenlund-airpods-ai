@@ -237,9 +237,10 @@ enum NoteParts {
     }
 }
 
-/// The words around the parts (Kelly Ke98 §8). "Stycke" is "part" in English.
+/// The words around the parts (Kelly Ke98 §8). Ke111 §11: the word "stycke" does not stand in the views; a part
+/// of the text is "del" ("part" in English). (The lock screen and the presses are the core's, and follow.)
 enum NoteText {
-    static func heading(_ count: Int) -> String { String(localized: "Stycken · \(count)") }
+    static func heading(_ count: Int) -> String { String(localized: "Delar · \(count)") }
     /// "ca 40 s", "ca 2 min".
     static func about(_ seconds: Double) -> String {
         if seconds < 90 {
@@ -249,19 +250,19 @@ enum NoteText {
         let minutes = max(2, Int((seconds / 60).rounded()))
         return String(localized: "ca \(minutes) min")
     }
-    /// The line before Spela: "6 stycken · ett varv ca 4 min".
+    /// The line with the parts: "6 delar · ett varv ca 4 min".
     static func round(parts: Int, seconds: Double) -> String {
         let minutes = max(1, Int((seconds / 60).rounded()))
-        return parts == 1 ? String(localized: "1 stycke · ett varv ca \(minutes) min")
-            : String(localized: "\(parts) stycken · ett varv ca \(minutes) min")
+        return parts == 1 ? String(localized: "1 del · ett varv ca \(minutes) min")
+            : String(localized: "\(parts) delar · ett varv ca \(minutes) min")
     }
     static func place(_ part: Int, of count: Int) -> String { String(localized: "Stycke \(part) av \(count)") }
     /// Ke111 §4: the row under "Mer" in the sheet Uppspelning that opens the parts of the text.
-    static var partsTitle: String { String(localized: "Stycken") }
-    static var compressPart: String { String(localized: "Komprimera stycket") }
-    static var deletePart: String { String(localized: "Ta bort stycket") }
+    static var partsTitle: String { String(localized: "Delar") }
+    static var compressPart: String { String(localized: "Komprimera delen") }
+    static var deletePart: String { String(localized: "Ta bort delen") }
     // A172 (Ke98 §3, §5, §7): what the player can do with the parts
-    static var repeatPart: String { String(localized: "Upprepa stycket") }
+    static var repeatPart: String { String(localized: "Upprepa varje del") }
     static var stopRepeat: String { String(localized: "Sluta upprepa") }
     static var repeats: String { String(localized: "Upprepas") }
     /// Said under the card the first time a text of several parts plays.
@@ -271,7 +272,9 @@ enum NoteText {
     static func continueAt(_ part: Int) -> String {
         part <= 1 ? String(localized: "Fortsätt där du slutade") : String(localized: "Fortsätt vid stycke \(part)")
     }
-    static var playFromHere: String { String(localized: "Spelar från det här stycket") }
+    /// Ke111 §11: the row under Senaste, always in these words (no "stycke").
+    static var pickUp: String { String(localized: "Fortsätt där du slutade") }
+    static var playFromHere: String { String(localized: "Spelar från den här delen") }
     /// Where the cost stands, while the voice service is out and the phone's own voice reads (D270; Ke98 §4).
     static var phoneVoice: String { String(localized: "Läses med telefonens röst – gratis") }
 

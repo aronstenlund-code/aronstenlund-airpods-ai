@@ -469,6 +469,7 @@ struct ReadingPlayerView: View {
             Label("Slut på texten", systemImage: "text.alignleft")
         } description: {
             Text("Du har lyssnat igenom hela \(drill.title).")
+                .foregroundStyle(LumenColor.secondaryText) // D337: the system's grey here was 3.3:1 on white
         } actions: {
             Button {
                 follows = true
