@@ -66,6 +66,7 @@ struct PublishSheet: View {
                     Text(showsName ? String(localized: "Syns för alla som hittar provet. Skriv inte ditt riktiga namn.") : String(localized: "Av: provet visas utan namn.")).foregroundStyle(LumenColor.secondaryText)
                 }
             }
+            .readableColumn() // Ke110 §2: in the column on a wide screen
             .safeAreaInset(edge: .bottom) {
                 // Ke52: what is missing, under the button while it is grey. A104: what went wrong stands there too,
                 // next to the button that tries again, not in a row further up the form.
@@ -202,6 +203,7 @@ struct SchoolPicker: View {
                     Text("Hittar du inte skolan? Sök på orten.").foregroundStyle(LumenColor.secondaryText)
                 }
             }
+            .readableColumn() // Ke110 §2: in the column on a wide screen
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: String(localized: "Sök skola eller ort"))
             .onChange(of: query) { _, q in search(q) }
             .onAppear {
@@ -319,6 +321,7 @@ struct SchoolExamsView: View {
             if !upcoming.isEmpty { Section { ForEach(upcoming) { row($0) } } header: { Text("Kommande prov").foregroundStyle(LumenColor.secondaryText) } }
             if !earlier.isEmpty { Section { ForEach(earlier) { row($0) } } header: { Text("Tidigare").foregroundStyle(LumenColor.secondaryText) } }
         }
+        .readableColumn() // Ke110 §2: in the column on a wide screen
         // Kelly (A169): the big heading is short enough not to be cut ("School quizzes"); the row on Start keeps
         // "Prov från din skola".
         .navigationTitle(String(localized: "Skolans prov"))
@@ -451,6 +454,7 @@ struct PublicationView: View {
                     }
                 }
             }
+            .readableColumn() // Ke110 §2: in the column on a wide screen
             .safeAreaInset(edge: .bottom) { actionBar }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Stäng") { dismiss() } } }
@@ -582,6 +586,7 @@ struct ReportSheet: View {
                 } header: { Text("Vad är fel?").foregroundStyle(LumenColor.secondaryText) }
                 if let problem { Section { Text(problem).foregroundStyle(LumenColor.secondaryText) } }
             }
+            .readableColumn() // Ke110 §2: in the column on a wide screen
             .navigationTitle("Rapportera provet")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -254,7 +254,7 @@ struct ReadingPlayerView: View {
             if reader.isAtEnd {
                 ended
             } else {
-                text
+                text.readableWidth() // Ke110 §2.3: rows of about 60–70 characters on a wide screen
             }
         }
         .safeAreaInset(edge: .bottom) { bottom }

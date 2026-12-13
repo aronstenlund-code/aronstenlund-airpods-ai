@@ -465,6 +465,7 @@ struct RepetitionHomeSection: View {
         .contentMargins(.bottom, 24, for: .scrollContent)
         // A132 (D215.7, Ke72): without the large heading the card stands right under the capsule.
         .contentMargins(.top, 4, for: .scrollContent)
+        .readableColumn() // Ke110 §2: in the column on a wide screen
     }
 
     /// "Andra prov": the quizzes after the next one, and (A165, Ke89 §1) the own decks, "Egen inspelning · 5 frågor".

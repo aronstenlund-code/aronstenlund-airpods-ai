@@ -253,6 +253,7 @@ struct DrillView: View {
                 }
             }
         }
+        .readableColumn() // Ke110 §2: in the column on a wide screen
         .listStyle(.insetGrouped)
         .environment(\.editMode, $editMode)
         .safeAreaInset(edge: .bottom) {
@@ -330,6 +331,7 @@ struct DrillView: View {
                 }
             }
         }
+        .readableColumn() // Ke110 §2: in the column on a wide screen
         .listStyle(.insetGrouped)
         .safeAreaInset(edge: .bottom) {
             // A112 (D200): while reading aloud is off the calm line stands under the button, also for an exam that is not
@@ -578,6 +580,7 @@ struct MainActionBar: View {
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .disabled(isDisabled)
+            .mainButtonWidth() // Ke110 §2: at most 440 points wide on a wide screen
             // A95: the bar stops growing at the first accessibility size, so a long press shows the title large
             // (the system's large content viewer, as for tab bars).
             .accessibilityShowsLargeContentViewer()
@@ -680,6 +683,7 @@ struct DrillItemEditor: View {
                 }
                 if let problem { Section { Text(verbatim: problem) } }
             }
+            .readableColumn() // Ke110 §2: in the column on a wide screen
             .navigationTitle(itemID.flatMap { id in drill.items.firstIndex { $0.id == id } }.map { String(localized: "Fråga \($0 + 1)") } ?? String(localized: "Ny fråga"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
