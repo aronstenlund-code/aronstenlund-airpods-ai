@@ -31,7 +31,7 @@ struct PublishSheet: View {
             Form {
                 Section {
                     Button { choosingSchool = true } label: {
-                        LabeledContent("Skola") { Text(verbatim: school?.name ?? String(localized: "Välj skola")).foregroundStyle(LumenColor.secondaryText) }
+                        LabeledContent("Skola", value: school?.name ?? String(localized: "Välj skola"))
                     }
                     .foregroundStyle(.primary)
                     Picker("Ämne", selection: $subject) {
