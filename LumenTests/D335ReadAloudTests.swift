@@ -29,6 +29,10 @@ import Testing
         var downloads: [String] = []
         /// A file whose download waits until this is cleared.
         var held: String?
+        /// The `wait_ms` of every status call that asked the server to hold its answer (Kevin, D335).
+        var waits: [Int] = []
+        /// Run when the server is asked to hold its answer (a test lets time pass here).
+        var whileHolding: (@MainActor () -> Void)?
 
         func view() -> DrillCloudView {
             var info = DrillCloudView.Info(id: "srv-1", title: "Anteckningar", subject: "", grade: "", covers: "",
@@ -71,6 +75,12 @@ import Testing
             statusCalls += 1
             if statusCalls == makesOneAtStatus { done += 1 }
             return view()
+        }
+
+        func status(id: String, waitMs: Int) async throws(DrillCloudError) -> DrillCloudView {
+            waits.append(waitMs)
+            whileHolding?()
+            return try await status(id: id)
         }
 
         func download(_ url: URL) async throws(DrillCloudError) -> Data {
@@ -171,6 +181,7 @@ import Testing
         await wait { cloud.statusCalls == 1 }
         try await Task.sleep(for: .milliseconds(150))
         #expect(cloud.statusCalls == 1, "sound that is followed in the background is not hurried")
+        #expect(cloud.waits.isEmpty, "and the server is not asked to hold its answer")
         follow.cancel()
         await follow.value
     }
@@ -200,6 +211,80 @@ import Testing
         #expect(cloud.statusCalls == 3, "two quick questions, then the usual pace")
         follow.cancel()
         await follow.value
+    }
+
+    // MARK: The server holds its answer until the next file is done (Kevin's `wait_ms`)
+
+    @Test func whileSomeoneWaitsTheServerIsAskedToHoldItsAnswer() async throws {
+        let (audio, _, cloud, drill) = try rig()
+        let at = Date()
+        audio.now = { at }
+        audio.listenerWaits(for: drill)
+        let follow = Task { await audio.prepare(drill) }
+        await wait { cloud.statusCalls >= 1 }
+        #expect(cloud.waits.first == CloudDrillAudio.serverHoldsMs)
+        follow.cancel()
+        await follow.value
+    }
+
+    /// The answer to Spela had no sound yet: the server is asked at once (it holds the answer until the first file
+    /// is done), not after the pause between two questions.
+    @Test func afterSpelaTheServerIsAskedAtOnceForTheFirstFile() async throws {
+        let (audio, store, cloud, drill) = try rig(started: false, eager: .seconds(20))
+        cloud.makesOneAtStatus = 1
+        #expect(await audio.startAudio(drill))
+        await wait { audio.reading(for: store.drill(drill.id) ?? drill, part: 0) != nil }
+        #expect(audio.reading(for: store.drill(drill.id) ?? drill, part: 0) != nil, "the first part is here long before the pause is over")
+        #expect(cloud.saveStartingCalls == 1 && cloud.waits.first == CloudDrillAudio.serverHoldsMs)
+        store.delete(drill.id) // the follow ends at its next look
+    }
+
+    /// An answer the server held was the wait: the next question is asked at once.
+    @Test func anAnswerTheServerHeldIsNotWaitedForAgain() async throws {
+        let (audio, store, cloud, drill) = try rig(eager: .seconds(20))
+        let clock = Clock()
+        audio.now = { clock.at }
+        audio.listenerWaits(for: drill)
+        cloud.whileHolding = {
+            clock.at += 2 // the server held the answer for two seconds
+            audio.listenerWaits(for: drill) // and the reader still stands and waits
+        }
+        cloud.makesOneAtStatus = 3
+        let follow = Task { await audio.prepare(drill) }
+        await wait { audio.reading(for: store.drill(drill.id) ?? drill, part: 0) != nil }
+        #expect(audio.reading(for: store.drill(drill.id) ?? drill, part: 0) != nil, "three held answers in a row, no pause between them")
+        #expect(cloud.waits.count >= 3)
+        follow.cancel()
+        await follow.value
+    }
+
+    /// "Ljudet dröjer" counts the time the server held its answers too.
+    @Test func theSlowLineCountsTheTimeTheServerHeldItsAnswer() async throws {
+        let (audio, _, cloud, drill) = try rig(eager: .seconds(20), eagerPolls: 6)
+        audio.slowAfter = .seconds(5)
+        let clock = Clock()
+        audio.now = { clock.at }
+        audio.listenerWaits(for: drill)
+        cloud.whileHolding = {
+            clock.at += 2
+            audio.listenerWaits(for: drill)
+        }
+        let follow = Task { await audio.prepare(drill) }
+        await wait { audio.problem(for: drill) == CloudDrillAudio.slowLine }
+        #expect(audio.problem(for: drill) == CloudDrillAudio.slowLine, "within seconds, though the pause between two questions is 20 s here")
+        follow.cancel()
+        await follow.value
+    }
+
+    @Test func theHeldQuestionAsksForAtMostEightSeconds() {
+        let body = DrillCloudClient.statusBody(id: "srv-1", waitMs: 60_000)
+        #expect(body["action"] as? String == "status" && body["id"] as? String == "srv-1")
+        #expect(body["wait_ms"] as? Int == 8000)
+        #expect(DrillCloudClient.statusBody(id: "srv-1", waitMs: -5)["wait_ms"] as? Int == 0)
+    }
+
+    @MainActor final class Clock {
+        var at = Date()
     }
 
     /// T24 L6 said "Ljudet dröjer" after a number of polls; asked more often, that would have come too early.

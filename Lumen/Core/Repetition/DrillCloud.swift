@@ -346,6 +346,9 @@ enum DrillCloudError: Error, Equatable {
 protocol DrillCloudSyncing: AnyObject, Sendable {
     func save(_ drill: Drill) async throws(DrillCloudError) -> DrillCloudView
     func status(id: String) async throws(DrillCloudError) -> DrillCloudView
+    /// D335 (Kevin, `wait_ms`): `status` that the server holds until one more file is done or failed, at most this
+    /// long. A server (or a mock) without it answers at once, as `status(id:)`.
+    func status(id: String, waitMs: Int) async throws(DrillCloudError) -> DrillCloudView
     func list() async throws(DrillCloudError) -> [DrillCloudListEntry]
     func delete(id: String) async throws(DrillCloudError)
     func share(id: String) async throws(DrillCloudError) -> DrillShareLink
@@ -433,6 +436,7 @@ extension DrillCloudSyncing {
     func saveStarting(_ drill: Drill) async throws(DrillCloudError) -> DrillCloudView? { nil }
     func warm() async {}
     func accountID() async -> String? { nil }
+    func status(id: String, waitMs: Int) async throws(DrillCloudError) -> DrillCloudView { try await status(id: id) }
     /// Mocks written before K71: a started exam is what `status` says.
     func start(id: String) async throws(DrillCloudError) -> DrillCloudView { try await status(id: id) }
 }
@@ -516,6 +520,16 @@ final class DrillCloudClient: DrillCloudSyncing {
 
     func status(id: String) async throws(DrillCloudError) -> DrillCloudView {
         try await call(["action": "status", "id": id], timeout: 20)
+    }
+
+    /// D335: `wait_ms` (0–8000 on the server): the answer comes when one more file is done. An older server does
+    /// not know the field and answers at once.
+    func status(id: String, waitMs: Int) async throws(DrillCloudError) -> DrillCloudView {
+        try await call(Self.statusBody(id: id, waitMs: waitMs), timeout: 20)
+    }
+
+    static func statusBody(id: String, waitMs: Int) -> [String: Any] {
+        ["action": "status", "id": id, "wait_ms": max(0, min(waitMs, 8000))]
     }
 
     /// K71: `{"action":"start","id"}` → the drill as `get` gives it (402 `quota_exceeded` as for save).
@@ -789,6 +803,12 @@ final class CloudDrillAudio: DrillAudioProviding {
     @ObservationIgnored var now: @MainActor () -> Date = { Date() }
     /// A wait counts for this long after it was last said.
     static let waitCounts: TimeInterval = 3
+    /// D335 (Kevin, `wait_ms`): while someone waits, the server is asked to hold its answer this long, until one more
+    /// file is done. The sound is then known within a moment of being made, with fewer questions.
+    static let serverHoldsMs = 8000
+    /// An answer that took at least this long was held by the server: that was the wait, so the next question is
+    /// asked at once. (An older server answers at once, and the next question waits `eagerPollInterval`.)
+    static let heldAnswer: TimeInterval = 1
 
     /// D335: the player waits for this exam's sound right now (said at every look for a part that is not here).
     func listenerWaits(for drill: Drill) { waitedFor[drill.id] = now() }
@@ -1050,6 +1070,8 @@ final class CloudDrillAudio: DrillAudioProviding {
         while polls < maxPolls, !Task.isCancelled {
             guard let current = store.drill(drill.id) else { return } // deleted meanwhile
             let view: DrillCloudView
+            // How long the server held its answer (`wait_ms`), by the clock.
+            var held: TimeInterval = 0
             do throws(DrillCloudError) {
                 if current.serverID == nil || current.needsUpload == true {
                     // A183 (D299): what is new is only sent with the user's yes. Sound that is already with the
@@ -1060,7 +1082,15 @@ final class CloudDrillAudio: DrillAudioProviding {
                 } else if let given = first {
                     view = given
                 } else if let id = current.serverID {
-                    view = try await cloud.status(id: id)
+                    if eagerLeft > 0, isWaitedFor(drill.id) {
+                        // D335: someone waits for a sound right now: the server holds its answer until one more
+                        // file is done (`wait_ms`).
+                        let asked = now()
+                        view = try await cloud.status(id: id, waitMs: Self.serverHoldsMs)
+                        held = max(0, now().timeIntervalSince(asked))
+                    } else {
+                        view = try await cloud.status(id: id)
+                    }
                 } else {
                     return
                 }
@@ -1150,7 +1180,7 @@ final class CloudDrillAudio: DrillAudioProviding {
                 problems[drill.id] = Self.unavailableLine
                 return
             }
-            if p.ready == lastReady { still += lastWait } else { still = .zero; lastReady = p.ready }
+            if p.ready == lastReady { still += lastWait + .milliseconds(Int(held * 1000)) } else { still = .zero; lastReady = p.ready }
             let firstMissing = latest.isText ? reading(for: latest, part: 0) == nil : track(for: latest, at: 0) == nil
             // T24 L6: "Ljud: 0 av 6 klara" that never moves says why.
             problems[drill.id] = still >= slowAfter && firstMissing ? Self.slowLine : nil
@@ -1167,6 +1197,12 @@ final class CloudDrillAudio: DrillAudioProviding {
             // D335: someone is waiting for a sound right now, so the server is asked again soon.
             let eager = eagerLeft > 0 && isWaitedFor(drill.id)
             if eager { eagerLeft -= 1 }
+            // The answer to Spela had not all the sound: the server is asked at once, and holds its answer until the
+            // first file is done. The same after an answer it has held: that was the wait.
+            if eager, wasGiven || held >= Self.heldAnswer {
+                lastWait = .zero
+                continue
+            }
             lastWait = eager ? eagerPollInterval : pollInterval
             try? await Task.sleep(for: lastWait)
         }
