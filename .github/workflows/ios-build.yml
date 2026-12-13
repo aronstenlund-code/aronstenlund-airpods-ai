@@ -454,7 +454,7 @@ jobs:
       # D70: an unsigned .ipa the owner installs with Sideloadly (Windows, free Apple ID). Only after every step above
       # is green, and only for main or a manual run. Debug configuration: Diagnostics and the WAV export stay in.
       - name: Archive unsigned app and pack Lumen-unsigned.ipa (D70)
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/next'))
         env:
           # A6.3: Spotify's Client ID (a public identifier). Empty until Aron adds the repository secret.
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
@@ -497,7 +497,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload Lumen-unsigned.ipa (D70, for Sideloadly)
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/next'))
         uses: actions/upload-artifact@v5
         with:
           name: Lumen-unsigned
