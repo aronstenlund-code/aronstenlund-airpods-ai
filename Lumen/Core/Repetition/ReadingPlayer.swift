@@ -206,6 +206,18 @@ enum WritingPace {
 struct ReadingProgress: Codable, Equatable, Sendable {
     var sentence: Int
     var savedAt: Date
+    /// D335 (Oscar 13 dec): the sentence's own words. A number alone pointed at another sentence after the text was
+    /// changed above it. Nil in a place saved before this, and after the end.
+    var text: String?
+
+    /// Where to go on in the text as it is now (`sentences`, all of them in order). The saved sentence is looked
+    /// for by its words: at its number, else the nearest one that says the same. Nil when it is not there any more
+    /// (it was changed or removed), so the text begins from the beginning and never in the middle of something else.
+    func place(in sentences: [String]) -> Int? {
+        guard let text else { return sentences.indices.contains(sentence) ? sentence : nil }
+        if sentences.indices.contains(sentence), sentences[sentence] == text { return sentence }
+        return sentences.indices.filter { sentences[$0] == text }.min { abs($0 - sentence) < abs($1 - sentence) }
+    }
 
     static let key = "earmind.reading.progress"
 
@@ -213,9 +225,9 @@ struct ReadingProgress: Codable, Equatable, Sendable {
         all(defaults)[drillID.uuidString]
     }
 
-    static func save(_ drillID: UUID, sentence: Int, _ defaults: UserDefaults, now: Date = Date()) {
+    static func save(_ drillID: UUID, sentence: Int, text: String? = nil, _ defaults: UserDefaults, now: Date = Date()) {
         var all = all(defaults)
-        all[drillID.uuidString] = ReadingProgress(sentence: sentence, savedAt: now)
+        all[drillID.uuidString] = ReadingProgress(sentence: sentence, savedAt: now, text: text)
         if all.count > 50 {
             // Only the 50 latest texts are remembered.
             for key in all.sorted(by: { $0.value.savedAt > $1.value.savedAt }).dropFirst(50).map(\.key) {
@@ -281,13 +293,16 @@ final class ReadingPlayer {
     let positions: [Position]
     /// A172: the text's stycken (`ReadingSections`).
     let sections: [ReadingSection]
-    /// A172 (Kelly Ke98 §5): "Säg i AirPods" steps by stycke, as a music player by track: 2 presses = the next
-    /// stycke, 3 = the previous one (within the stycke's first seconds; later, its own beginning). False: by sentence
-    /// (the reading mode, Ke63). D335: a text of one stycke is always stepped by sentence (`stepsByStycke`).
-    var stepsBySection = false
-    /// What 2 and 3 presses step by in this text.
-    var stepsByStycke: Bool { stepsBySection && sections.count > 1 }
-    /// A172: 3 presses within this many seconds of a stycke's start go to the stycke before it.
+    /// D335 (Kelly Ke111 §11; replaces A172's step by stycke, Ke98 §5): 2 presses = the next sentence and 3 = the
+    /// one before, in every text and in a band's text clips (the step goes on over the clips' borders). A recording
+    /// and a video's sound have no sentences. They are these parts: 2 presses go to the next clip, 3 to the clip's
+    /// own beginning, and "igen" plays it again from the top.
+    var wholeParts: Set<Int> = []
+    /// Always false since D335. Still here only because Toby's E2E test for notes reads it; it goes when his test
+    /// has been changed.
+    var stepsBySection: Bool { false }
+    /// "Igen" within this many seconds of a sentence's start means the sentence before it: the word is heard a
+    /// moment after the sentence it is about has ended.
     static let previousWindow: TimeInterval = 3
     /// A172 ("Upprepa stycket"): this stycke is read again when it ends, until it is turned off or another is chosen.
     private(set) var repeatingSection: Int?
@@ -377,6 +392,22 @@ final class ReadingPlayer {
         jump(to: sections[index].firstSentence)
     }
 
+    /// A181: Siri's "Nästa klipp" is named after the clip, so it goes to the next clip (stycke) also where two presses
+    /// go to the next sentence (D335). After the last clip the band ends or goes round, as after its last sentence.
+    func nextSection() {
+        guard isRunning, phase != .atEnd, !sections.isEmpty else { return }
+        let target = sectionIndex + 1
+        guard target < sections.count else {
+            step("next clip after the last")
+            reachEnd()
+            return
+        }
+        repeatingSection = nil
+        step("next clip → \(target + 1)")
+        let sentence = sections[target].firstSentence
+        if isPaused { place(at: sentence) } else { read(from: sentence) }
+    }
+
     /// "Upprepa stycket": the stycke is read again each time it ends. Nil turns it off.
     func setRepeat(section index: Int?) {
         guard index.map({ sections.indices.contains($0) }) ?? true else { return }
@@ -384,8 +415,8 @@ final class ReadingPlayer {
         step(index.map { "repeat part \($0 + 1)" } ?? "repeat off")
     }
 
-    /// Seconds into the stycke, by its files' own time (at the normal speed): the Lock Screen's elapsed time, and
-    /// what decides where 3 presses go. Nil when no file of it is open.
+    /// Seconds into the stycke (a band's clip), by its files' own time (at the normal speed): the Lock Screen's time
+    /// for a clip. Nil when no file of it is open.
     var sectionTime: (elapsed: TimeInterval, duration: TimeInterval)? {
         guard let current, let part = currentPart, let section = currentSection, section.parts.contains(part) else { return nil }
         let before = (section.parts.lowerBound..<part).reduce(0) { $0 + (partDurations[$1] ?? 0) }
@@ -393,31 +424,53 @@ final class ReadingPlayer {
         return (before + current.currentTime, max(known, before + current.duration))
     }
 
-    private func moveSection(by delta: Int) {
-        guard !sections.isEmpty else { return }
-        if phase == .atEnd {
-            guard delta < 0, let last = sections.last else { return }
-            step("previous from the end")
-            read(from: last.firstSentence)
-            return
+    // MARK: Time left (D335, Kelly Ke111 §5)
+
+    /// About how many seconds are left of the text, read once at the chosen tempo ("0:21 kvar"). The file that plays
+    /// and the files that have been opened count with their own length. The rest is counted by its letters, at the
+    /// pace of the files known so far (the voice's own), else `NoteParts.charsPerSecond`. An estimate: it is put
+    /// right each time a new file is opened. Nil in pace (its pauses are not counted) and for an empty text.
+    var secondsLeft: TimeInterval? {
+        guard !inPace, let position else { return nil }
+        if phase == .atEnd { return 0 }
+        let pace = knownPace
+        var left: TimeInterval
+        if let current, let currentAudio, currentPart == position.part {
+            // Paused, it goes on from the sentence's beginning (D164).
+            let at = isPaused ? currentAudio.start(of: position.sentence) : current.currentTime
+            left = max(0, current.duration - at)
+        } else {
+            left = Double(chars(ofPart: position.part, from: position.sentence)) / pace
         }
-        let here = sectionIndex
-        var target = here + 1
-        if delta < 0 {
-            // As a music player: early in the stycke goes to the one before, later to its own beginning.
-            let into = sectionTime?.elapsed ?? (sentenceIndex > sections[here].firstSentence ? .infinity : 0)
-            target = into < Self.previousWindow ? here - 1 : here
-        }
-        if target >= sections.count {
-            step("next after the last part")
-            reachEnd()
-            return
-        }
-        target = max(target, 0)
-        if target != here { repeatingSection = nil }
-        step("\(delta > 0 ? "next" : "previous") → part \(target + 1)")
-        let sentence = sections[target].firstSentence
-        if isPaused { place(at: sentence) } else { read(from: sentence) }
+        for part in parts.indices where part > position.part { left += length(ofPart: part, pace: pace) }
+        return left / Double(voiceRate)
+    }
+
+    /// Seconds into the whole text and its whole length, by the files' own time (at the normal speed): the Lock
+    /// Screen's time for a text (Ke111 §5.8). Files that have not been opened are counted by their letters, as in
+    /// `secondsLeft`. Nil when no file is open, and in pace.
+    var wholeTime: (elapsed: TimeInterval, duration: TimeInterval)? {
+        guard !inPace, let current, let part = currentPart, parts.indices.contains(part) else { return nil }
+        let pace = knownPace
+        let before = (0..<part).reduce(0.0) { $0 + length(ofPart: $1, pace: pace) }
+        let after = parts.indices.reduce(0.0) { $1 > part ? $0 + length(ofPart: $1, pace: pace) : $0 }
+        return (before + current.currentTime, before + current.duration + after)
+    }
+
+    /// Letters a second in the files that have been opened (the voice's own pace), else the usual.
+    private var knownPace: Double {
+        let known = partDurations.filter { parts.indices.contains($0.key) && $0.value > 0 }
+        let knownChars = known.keys.reduce(0) { $0 + chars(ofPart: $1, from: 0) }
+        let knownSeconds = known.values.reduce(0, +)
+        return knownChars > 0 && knownSeconds > 0 ? Double(knownChars) / knownSeconds : NoteParts.charsPerSecond
+    }
+
+    private func length(ofPart part: Int, pace: Double) -> TimeInterval {
+        partDurations[part] ?? Double(chars(ofPart: part, from: 0)) / pace
+    }
+
+    private func chars(ofPart part: Int, from sentence: Int) -> Int {
+        parts[part].sentences.dropFirst(sentence).reduce(0) { $0 + $1.count }
     }
 
     func start() {
@@ -471,9 +524,12 @@ final class ReadingPlayer {
     }
 
     private func move(by delta: Int) {
-        // D335: notes that are one single stycke are stepped by sentence. By stycke, 2 presses ended the whole text
-        // (and its place was forgotten) and 3 presses read it all again from the top.
-        if stepsByStycke { moveSection(by: delta); return }
+        // A recording or a video's sound: 3 presses go to its own beginning (Kelly Ke111 §11).
+        if delta < 0, phase != .atEnd, let position, wholeParts.contains(position.part) {
+            step("previous → the beginning of the clip")
+            if isPaused { place(at: sentenceIndex) } else { read(from: sentenceIndex) }
+            return
+        }
         let target = sentenceIndex + delta
         if phase == .atEnd {
             // 2 presses at the end do nothing; 3 presses read the last sentence again.
@@ -488,6 +544,7 @@ final class ReadingPlayer {
             return
         }
         let clamped = max(target, 0)
+        endRepeat(unlessIn: clamped)
         step("\(delta > 0 ? "next" : "previous") → sentence \(clamped + 1)")
         if isPaused {
             // Stays paused: the next 1 press reads from here.
@@ -495,6 +552,32 @@ final class ReadingPlayer {
         } else {
             read(from: clamped)
         }
+    }
+
+    /// "Upprepa stycket" ends when a press leaves the stycke (as when another stycke is chosen in the list).
+    private func endRepeat(unlessIn sentence: Int) {
+        guard let repeating = repeatingSection, sections.indices.contains(repeating) else { return }
+        let section = sections[repeating]
+        if sentence < section.firstSentence || sentence >= section.firstSentence + section.sentenceCount { repeatingSection = nil }
+    }
+
+    /// The own command "igen" (A179; Kelly Ke111 §11): the sentence that was just read is read again. Within the
+    /// first seconds of a sentence that is the one before it, later the sentence itself. A recording or a video's
+    /// sound is played again from its beginning. At the end: the last sentence.
+    func readAgain() {
+        guard isRunning, !positions.isEmpty else { return }
+        var target = min(max(sentenceIndex, 0), positions.count - 1)
+        if phase == .atEnd {
+            target = positions.count - 1
+        } else if let position, !wholeParts.contains(position.part), target > 0,
+                  let current, let audio = currentAudio, currentPart == position.part,
+                  current.currentTime - audio.start(of: position.sentence) < Self.previousWindow {
+            target -= 1
+        }
+        isPaused = false
+        pausedBySystem = false
+        step("again → sentence \(target + 1)")
+        read(from: target)
     }
 
     // MARK: iOS

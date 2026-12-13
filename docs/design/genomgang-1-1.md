@@ -261,6 +261,18 @@ I dag kan man läsa upp en text på två sätt:
   texten har (Schrutes f och g). Det gäller AirPods, låsskärmen och spelarens ◀◀ ▶▶. "Säg det där igen" blir då billigt,
   och spelarens rad "Paus · Nästa · Förra" stämmer alltid. Ersätter Ke98 §5 (3 tryck = styckets början).
   Låsskärmen säger "EarMind · Mening 3 av 4" (med band "Klipp 2 av 3"), aldrig "Stycke". Ersätter A172:s steg per stycke.
+  - **Band (Schrute 15:10):**
+    - I ett textklipp stegar trycken per mening och går över klippgränsen (nästa mening efter klippets sista är nästa
+      klipps första).
+    - Inspelning och video saknar meningar. Där är 2 = nästa klipp och 3 = klippets början.
+    - Låsskärmen säger "EarMind · Klipp 2 av 3" och har klippets namn som titel.
+  - **Kommandot "igen"** läser om meningen som just lästes, och i inspelning och video klippet från början.
+  - **Siris genvägar** "Nästa klipp" och "Spela klippet igen" (A181) stegar per klipp också i textklipp, eftersom de
+    heter så (Schrute 15:27, godkänt).
+  - **Orden i vyerna (Fable):** "Stycke 2 av 3" byts mot "Mening 2 av 12" och "Stycken · 6" i Mer mot "Delar · 6"
+    (en: "Parts · 6"). "Upprepa stycket" blir "Upprepa varje del" / "Repeat each part".
+  - **Hjälpraden:** "Tryck 2 gånger för nästa mening, 3 för förra." / "Press twice for the next sentence, three times for
+    the previous one."
 - **Fortsätt vid meningen** (Schrutes 1 och 2) är godkänt. Raden heter "Fortsätt där du slutade" / "Pick up where you
   left off". "Fortsätt vid stycke 3" byts mot samma rad, eftersom ordet stycke inte ska stå i gränssnittet.
 - **Hastighet** finns i bladet Uppspelning (punkt 4) och gäller också den stora läsaren (Schrutes g).
