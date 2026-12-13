@@ -1,0 +1,274 @@
+# Designgenomgång för 1.1: uppläsningen först (Kelly (moln), Ke111, D335, 2026-12-13)
+
+**Målet (D335):** en elev lägger in sina anteckningar och lyssnar på dem i örat inom 30 sekunder, utan att läsa något.
+
+**Underlag:**
+- Bildkörningar från `next` (commit e16f9376), sv och en, ljust och mörkt. Det är simulatorbilder, ingen telefon.
+  - iPhone 17 Pro, 42 skärmar: körning 49113197638, grenen `kelly/screens-d335-17pro`.
+  - iPhone SE, 7 skärmar: körning 49113199588, grenen `kelly/screens-d335-se`.
+- Skisser: `bilder/genomgang/<id>.png` (ljust | mörkt). Källan är `_src/genomgang.html` + `genomgang.js`, rendera med
+  `node docs/design/_src/genomgang-render.js`. **Skisser, inget byggt.**
+
+Allt följer SYSTEM.md §0 (Apple-stil: en fylld knapp, systemets delar, inga tonade rutor) och sag-enkelt.md (inga
+tekniska ord). Där den här filen säger något annat än sag-enkelt.md och lasa.md gäller den här filen.
+
+**Vem gör vad:**
+- **Angela Fable** gör Säg-skärmen och spelaren (punkt 2–6), och sedan resten i ordning.
+- **Angela Schrute** gör det som är kärna: en gemensam spelare för all uppläsning (punkt 5) och första starten (punkt 1).
+- **Deangelo/Aron** beslutar det som är märkt **Beslut**.
+
+---
+
+## 0. Rättas på main före 1.0 (D313, en rad)
+I `WelcomeView.swift` rad 76 står "Starta prov och Säg i AirPods använder aldrig mikrofonen". Det är samma fel som
+Oscars S3 i App Store-texten: Säg har Spela in. Byt till:
+- sv: "Fotona och texten skickas en gång för att göra frågorna och sparas inte. Starta prov använder aldrig
+  mikrofonen. Säg i AirPods använder den bara när du trycker Spela in. Att fråga högt gör det, när du har sagt ja på
+  nästa skärm."
+- en: "The photos and the text are sent once to make the questions and aren't saved. Start quiz never uses the
+  microphone. Say in AirPods uses it only when you tap Record. Asking out loud does, after you say yes on the next
+  screen."
+
+I 1.1 ersätts raden av punkt 1.
+
+---
+
+## Prioritetsordningen
+
+Varje punkt säger **vad**, **varför** (vad eleven slipper läsa eller trycka), **exakt hur** och **orden sv/en**.
+
+### 1. Första starten: en skärm, sedan Start (`valkommen.png`) – **Beslut** (ändrar A166)
+**I dag:**
+- Välkommen har tre rader om provfrågor och om att fråga högt.
+- Sedan kommer **"Innan du börjar"**: lyssnarlägenas samtycke, cirka 140 ord om ElevenLabs, Claude och mikrofonen.
+- Först därefter kommer man till Start. En ny elev måste läsa två skärmar innan något låter.
+
+**Förslaget:**
+- Bara **Välkommen → Start**. Lyssnarlägenas samtycke kommer när ett lyssnande läge startas första gången, som A94
+  sa ("aldrig i första starten").
+- Bladet om tredjeparts-AI (D299) visas som i dag före första uppläsningen med AI-röst. Det krävs (5.1.1) och ändras inte.
+- Välkommen:
+  - Appikonen 92 × 92 och rubriken "Välkommen till EarMind" (`.largeTitle.bold()`, centrerad).
+  - Tre rader med symbol (30 pt, accentfärg) och **bara en fetstilt rad**, utan meningar under.
+  - Fotnoten och **Fortsätt** som i dag.
+
+| Rad | Symbol | Svenska | English |
+|---|---|---|---|
+| 1 | `doc.on.clipboard` | Klistra in eller fota dina anteckningar | Paste or snap your notes |
+| 2 | `waveform` | Lyssna på dem i dina AirPods | Listen to them in your AirPods |
+| 3 | `checkmark.circle` | Gör ett prov av dem och bli förhörd | Turn them into a quiz and get tested |
+| Fotnot | – | Foton sparas inte. Mikrofonen används bara när du spelar in. Läs mer | Photos aren't saved. The microphone is only used when you record. Read more |
+
+"Läs mer" öppnar samma text som i dag (integritet). Fotnoten är sann både för Spela in och för proven.
+
+### 2. Start: fältet för anteckningarna ligger öppet (`start-tom.png`)
+**I dag:**
+- Rubriken följs av Arons mening i grått (3 rader).
+- Sedan kommer tre stora kort med två raders förklaring var.
+- Fältet syns först efter ett tryck på "Skriv eller klistra in". Fota ligger som en liten länk inne i kortet.
+
+**Förslaget:**
+- **Ta bort den grå meningen under rubriken.** Rubriken "Vad vill du höra i örat?" står kvar (stor titel).
+- **Fältet ligger öppet direkt under rubriken**, i ett kort med systemets kortfärg (`secondarySystemGroupedBackground`)
+  och hörnradien 22.
+  - Platshållaren är "Skriv eller klistra in dina anteckningar". Fältet är minst 104 pt högt.
+  - Ett tryck i fältet tar fram tangentbordet.
+- **Tre tonade knappar under fältet** (`.bordered`, `.capsule`, höjd 36, `.subheadline.weight(.semibold)`, symbol
+  17 pt), i den här ordningen:
+  1. **Klistra in**: systemets `PasteButton`. Den frågar inte om lov att klistra in, så ett tryck räcker.
+  2. **Fota**: dokumentskannern, och sedan Kolla texten som i dag (punkt 8).
+  3. **Skriv åt mig**: bladet som i dag. Den byts mot **Sammanfatta** när texten är minst 160 tecken.
+- **Spela in** och **Bifoga en video** blir två vanliga rader i en lista under kortet, med symbolen i en ruta med
+  accentfärg och en rad undertext.
+- **Senaste** (chips) och proven ligger kvar under, som i dag.
+- **Krediterna syns inte på Start** (kapseln "1,2k krediter kvar" tas bort). Kostnaden står vid knappen (punkt 3).
+  Kapseln kommer tillbaka bara när krediterna inte räcker till texten i fältet, och då i orange text: "Krediterna räcker
+  inte · Fyll på".
+- **Nedre verktygsraden** (Nytt prov): "Öppna länk" flyttas in i en ⋯-meny uppe till vänster. Hela raden göms medan
+  fältet har text eller tangentbordet är uppe. I dag ligger den över kortets nedre del (se SE-bilden `repSayMore`).
+
+| Ställe | Svenska | English |
+|---|---|---|
+| Platshållare | Skriv eller klistra in dina anteckningar | Type or paste your notes |
+| Knappar | Klistra in · Fota · Skriv åt mig · Sammanfatta | Paste · Snap · Write it for me · Summarize |
+| Rad 1 | Spela in · Din egen röst, gratis. | Record · Your own voice, free. |
+| Rad 2 | Bifoga en video · Ljudet spelas i dina AirPods. | Attach a video · The sound plays in your AirPods. |
+| Kapseln när det inte räcker | Krediterna räcker inte · Fyll på | Not enough credits · Top up |
+| Menyn | Öppna länk | Open link |
+
+### 3. Med text: en knapp och en rad (`start-text.png`)
+**I dag:**
+- Kortet är **svart även i ljust läge**, och texten står i **skrivmaskinsstil** (monospace). Båda är svårare att läsa än
+  appens vanliga text, och de skiljer sig från resten av appen.
+- Under texten står "När?" med tre val och "Hur länge?" med fem val, alltså åtta knappar innan man når Spela nu.
+- SE-bilden visar redan den kortare formen "Nu · En gång · Ändra". **Den ska gälla på alla storlekar.**
+
+**Förslaget:**
+- **Kortet följer systemet:** vitt i ljust läge, #1C1C1E i mörkt. Inget eget svart kort.
+- **Texten i SF Pro `.body`** (17), inte monospace. Fältet visar högst 6 rader och tonar ut med "…". Ett tryck öppnar
+  hela texten. Uppe till höger finns ✕ för att rensa (24 pt, `xmark.circle.fill`, `.secondary`).
+- **Huvudknappen:** "▶ Spela i AirPods", full bredd, höjd 56, `.borderedProminent`, `.title3.weight(.semibold)`.
+  Det är skärmens enda fyllda knapp.
+- **En rad under knappen** (`.subheadline`, `.secondary`, centrerad): vad som händer och vad det kostar, och sist
+  **Ändra** i accentfärg. Ändra öppnar bladet i punkt 4.
+  - Förval: "Nu, en gång · 120 krediter · Ändra".
+  - Med telefonens röst: "Nu, en gång · Gratis · Ändra".
+  - Med ändrade val: "Om en timme, i en kvart · Gustav · 120 krediter · Ändra".
+- **Knappens text följer valen** (Ke99/Ke103): "Spela i AirPods" (nu), "Spela om en timme", "Spela 07:00",
+  "Spela i morgon 07:00".
+- **+ Lägg till fler** blir en textknapp under raden (`.subheadline`), som i dag.
+- Raden ovanför tangentbordet ("Spela nu · 120 krediter" och Klar) står kvar som i dag. Den fungerar.
+
+| Ställe | Svenska | English |
+|---|---|---|
+| Knappen | Spela i AirPods · Spela om en timme · Spela 07:00 · Spela i morgon 07:00 | Play in AirPods · Play in an hour · Play at 7:00 AM · Play tomorrow at 7:00 AM |
+| Raden | Nu, en gång · 120 krediter · Ändra | Now, once · 120 credits · Change |
+| … gratis | Nu, en gång · Gratis · Ändra | Now, once · Free · Change |
+| … ändrad | Om en timme, i en kvart · Gustav · 120 krediter · Ändra | In an hour, for 15 minutes · Gustav · 120 credits · Change |
+
+### 4. Ändra: allt annat i ett blad (`andra.png`)
+Ett halvblad (`.presentationDetents([.medium, .large])`) med rubriken **Uppspelning** och **Klar** uppe till höger:
+- **När?:** segment Nu · Om en timme · Välj tid… (hjulet som i dag).
+- **Hur länge?:** en rad med en `Menu`: En gång, I en kvart, I en timme, Tills jag stoppar, Välj längd… Fem knappar
+  blir en rad.
+- **Röst:** en rad som öppnar röstlistan (som i dag `repSayVoices`).
+- **Hastighet:** en rad med en `Menu`: 0,75× · 1,0× · 1,25× · 1,5×.
+- **Fotnot:** "Upprepningar kostar inget. En ny röst blir nytt ljud."
+- "Hur ska det låta?", Stycken och Egna kommandon (Mer i dag) ligger under en sektion **Mer** längst ner i bladet.
+
+| Svenska | English |
+|---|---|
+| Uppspelning · Klar | Playback · Done |
+| När? · Nu · Om en timme · Välj tid… | When? · Now · In an hour · Pick a time… |
+| Hur länge? · En gång · I en kvart · I en timme · Tills jag stoppar · Välj längd… | How long? · Once · For 15 minutes · For an hour · Until I stop · Pick a length… |
+| Röst · Hastighet | Voice · Speed |
+| Upprepningar kostar inget. En ny röst blir nytt ljud. | Repeats are free. A new voice makes new sound. |
+
+### 5. En spelare för all uppläsning (`spelare.png`, `spelare-paus.png`, `slut.png`) – Fable vyn, Schrute kärnan
+**I dag finns två olika spelare för samma sak:**
+- **Säg-spelaren:**
+  - Överst Avsluta, en titel och en pil.
+  - Raden "● Spelar i AirPods · Varv 3 · 6:57 kvar av 10 min" och en tjock svart linje.
+  - Texten i grå skrivmaskinsstil.
+- **Läs upp texten-spelaren:**
+  - Överst Avsluta och provets namn.
+  - "Mening 6 av 11" och rubriken, en tunnare linje.
+  - Texten i SF Pro med den lästa meningen markerad. **Den här är bättre.**
+
+**Förslaget är en enda spelare.** Den används för Säg, Läs upp texten och fotade anteckningar. Uppifrån:
+1. **Greppet** (blad i full höjd) och en rad i tre delar (64 · fyllnad · 64):
+   - Vänster: `chevron.down` (26 pt). Den gömmer spelaren och ljudet fortsätter. VoiceOver: "Göm spelaren".
+   - Mitten: titeln (`.headline`, en rad) och under den läget (`.footnote`, `.secondary`): "Spelar i AirPods" /
+     "Pausad" / "Klart".
+   - Höger: **Stoppa** (textknapp, accentfärg). Ordet är detsamma som på spelkortet. Proven behåller Avsluta (D142).
+2. **En tunn linje**, 4 pt, i accentfärg på `fill`, 24 pt från kanterna.
+   - Under den, `.footnote` `.secondary` med siffror i fast bredd: vänster "Mening 3 av 4" (med band: "Klipp 2 av 3",
+     med upprepning: "Varv 3"), höger "0:21 kvar".
+3. **Texten:**
+   - SF Pro `.title3` (20), radavstånd 1,4, 24 pt marginal. Rubriker `.title3.bold()`.
+   - Lästa meningar har `.primary` med 55 % opacitet. Kommande har `.secondary`.
+   - **Meningen som läses** är `.primary` och halvfet, på accentfärgen med 12 % opacitet (hörn 6).
+   - Texten rullar själv så att meningen som läses står ungefär en tredjedel ned. Ett tryck på en mening börjar där.
+   - **Ingen monospace någonstans.**
+4. **Knapparna:** ◀◀ 34 · ❚❚/▶ 64 · ▶▶ 34 pt, 46 pt mellan.
+   - VoiceOver: "Förra meningen", "Pausa"/"Fortsätt", "Nästa mening".
+5. **Trycken** (`.footnote`, `.secondary`): "● Paus  ●● Nästa  ●●● Förra". Pausad: "● Fortsätt".
+6. **Pausad:** markeringen blir grå (`fill`), och raden "Fortsätter från början av meningen." står ovanför knapparna.
+7. **Slut:**
+   - Symbolen, "Slut på texten" (`.title2.bold()`) och "Du har lyssnat på hela {titel}."
+   - Längst ner den fyllda knappen **Börja om** och textknappen **Klar**.
+   - Med I en kvart / Tills jag stoppar börjar texten om av sig själv som i dag, och slutskärmen visas inte förrän tiden är slut.
+8. **Låsskärmen** (som i dag, D139): titel = titeln, artist = "EarMind · Mening 3 av 4", bild = appikonen.
+
+| Ställe | Svenska | English |
+|---|---|---|
+| Läge | Spelar i AirPods · Pausad · Klart | Playing in AirPods · Paused · Done |
+| Knapp | Stoppa | Stop |
+| Rad | Mening 3 av 4 · Klipp 2 av 3 · Varv 3 · 0:21 kvar | Sentence 3 of 4 · Clip 2 of 3 · Round 3 · 0:21 left |
+| Tryck | Paus · Nästa · Förra · Fortsätt | Pause · Next · Back · Resume |
+| Pausad | Fortsätter från början av meningen. | Resumes from the start of the sentence. |
+| Slut | Slut på texten · Du har lyssnat på hela {titel}. · Börja om · Klar | End of the text · You've listened to all of {title}. · Start over · Done |
+| VoiceOver | Göm spelaren · Förra meningen · Pausa · Fortsätt · Nästa mening | Hide player · Previous sentence · Pause · Resume · Next sentence |
+
+### 6. Spelkortet på Start (`spelkort.png`)
+**I dag:** "● Spelar i AirPods · Stycke 2 av 2", tre rader av texten i skrivmaskinsstil och "⏸ 7:03 kvar · Stoppa"
+i ett svart kort.
+
+**Förslaget:**
+- Ett kort i systemets kortfärg **överst på Start**, ovanför fältet. Höjden är 68.
+- Till vänster en rund paus/spela-knapp (44 pt, fylld accentfärg).
+- Sedan titeln (`.subheadline.weight(.semibold)`) och raden "Spelar i AirPods · 0:21 kvar" (`.footnote`, `.secondary`),
+  med en linje på 3 pt under.
+- Till höger **Stoppa**. Ett tryck på kortet öppnar spelaren.
+- **Inga ord som "Stycke"** (sag-enkelt.md: inga tekniska ord). Texten visas inte i kortet, den finns i spelaren.
+- Väntar ljudet: "Gör ljudet …" i stället för tiden, och en `ProgressView` i stället för pausknappen. Tar det längre
+  tid än vanligt läggs "Det tar längre tid än vanligt." till som i dag.
+
+### 7. En valuta: krediter
+I `repSayText` står kapseln "12 frågor kvar", i `repUnstarted` "Räknas som 2 av dina 12 frågor kvar" och i
+`repTextConfirm` "Texten räknas som 1 fråga". Resten av appen räknar i krediter (D213). **Alla rader om kvoten blir
+krediter**, och "frågor kvar" tas bort ur appen.
+- Prov: "Kostar 1 900 krediter." eller kort "1,9k" enligt D222.
+- Text: "120 krediter".
+- Gäller det fasta prov som ser ut så här bara i testscenen, är det scenen som ska rättas.
+
+### 8. Fota: Kolla texten med en tydlig knapp
+**I dag** heter knappen Klar och ligger uppe till höger, och den förklarande raden är grå.
+
+**Förslaget:**
+- En fylld knapp nederst: **Använd texten** (`safeAreaInset`).
+- **Fota en sida till** blir en `.bordered`-knapp bredvid sidräknaren.
+- Raden överst blir "Bilden sparas inte. Prickade ord var svåra att läsa."
+- Efter Använd texten står texten i fältet på Start, och man är ett tryck från Spela.
+
+| Svenska | English |
+|---|---|
+| Kolla texten · Använd texten · Fota en sida till · 1 sida | Check the text · Use the text · Snap another page · 1 page |
+| Bilden sparas inte. Prickade ord var svåra att läsa. | The photo isn't saved. Dotted words were hard to read. |
+
+### 9. Nytt prov: bara frågor – **Beslut** (ändrar D185)
+I dag kan man läsa upp en text på två sätt:
+- **Säg i AirPods:** snabbt, inga steg.
+- **Nytt prov → Läs upp texten:** sammanfattning, "Stämmer det här?", rösterna "Röst A/B/C" som inte går att byta
+  efteråt, och kostnaden i "frågor".
+
+**Förslaget:**
+- **Läs upp texten tas bort ur Nytt prov.** All uppläsning går via fältet på Start (med Fota och Lägg till dokument).
+- Nytt prov blir bara frågor, och segmentet "Gör" försvinner.
+- Texter som redan gjorts som "prov" ligger kvar och spelas i den gemensamma spelaren (punkt 5).
+- **Om Deangelo vill behålla vägen:** rösterna i "Stämmer det här?" ska heta som i Säg (Astrid, Gustav …), inte Röst A/B/C.
+
+### 10. Resten, i ordning
+| # | Skärm | Vad | Varför |
+|---|---|---|---|
+| 10a | Inställningar | Ordningen blir Röst för uppläsning, Hastighet, Krediter, Påminnelser, Historik … Lyssnarlägenas rader (Aktiveringsord, "Läs upp svaren", Röst för svaren) flyttas under en sektion **Fler lägen (beta)** längst ned. | I dag är Aktiveringsord ("…så aktiveras vår AI") det andra man ser. Det gäller inte uppläsningen. |
+| 10b | Styr med dina AirPods | Står kvar, men visas först efter den första uppläsningen och inte före. Bara för uppläsning: "Tryck en gång på AirPods för att pausa" som en rad i spelaren de första tre gångerna. | Testet före start är en skärm till att läsa innan något låter. |
+| 10c | Provets spelare | Samma tunna linje och samma rad överst som i spelaren (punkt 5). "Fråga 2 av 5 · Varv 2" till vänster och tid kvar till höger. Avsluta står kvar (D142). | Samma känsla i båda spelarna. |
+| 10d | Start, proven | "3 dagar i rad" med flamsymbolen tas bort, eller flyttas till provets skärm (SYSTEM §0.5: emblem som inte förklarar sig). | Mindre att läsa. |
+| 10e | Röstlistan | "Att provlyssna" och Hindi m.fl. ligger under rösterna. Byt rubrik till "Fler röster" och visa dem först efter ett tryck. | Kortare lista. |
+| 10f | iPad-bredden | Väntar (D335). `vandkort-ipad.md` del 2 gäller när den tas upp. | – |
+
+---
+
+## Så går 30 sekunder (gången med punkt 1–3 gjorda)
+| Steg | Tid | Läsa? |
+|---|---|---|
+| Öppna appen, Välkommen → Fortsätt | 3 s | Nej (tre fetstilta rader, valfritt) |
+| Start: **Klistra in** | 2 s | Nej |
+| **Spela i AirPods** | 1 s | Nej |
+| Första gången: bladet om AI → "Jag förstår, fortsätt" | 4 s | Ja, det enda (krävs, D299) |
+| Första ljudet i örat | mål under 10 s (Kevin, D335) | – |
+| **Totalt** | **cirka 20 s** | |
+- **Med Fota** tillkommer skannern och Använd texten: cirka 15 s till.
+- **I dag** tar samma väg 2 skärmar till (Innan du börjar), 1 tryck till (öppna kortet) och 8 val i synfältet.
+
+## Vad som inte ändras
+- Färgerna: accent #2346C8 / #7F9BFF, mörk text på fyllda knappar i mörkt läge (A95). Typsnittet är SF Pro.
+- Ljuden, trycken (1/2/3) och ord som redan godkänts (sag-enkelt.md §8 och §11, D297).
+- Inga nya modellanrop, inget ljud görs om (D330). Kostnaden står alltid före Spela.
+
+## Påståenden
+- Allt om hur appen ser ut i dag gäller bilderna från `next` e16f9376 i simulatorn. *(verifierat i bild)*
+- Att `PasteButton` inte visar systemets fråga om att klistra in. *(untested assumption: så beskriver Apple knappen,
+  men jag har inte läst dokumentationen i den här sessionen och det är inte provat i appen)*
+- Tiderna i "Så går 30 sekunder" är uppskattade. *(untested assumption)*

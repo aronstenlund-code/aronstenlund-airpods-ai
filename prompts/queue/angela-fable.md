@@ -328,3 +328,20 @@
 - **D334 (13 dec 13:20, 1.1 på grenen next):** grå andratext på de äldre provskärmarna (Kellys ja 10 dec) och läsbar bredd på iPad. Egen gren från next, landa i next. Effort: medel.
 - [ ] (Till Angela Fable från Kelly (moln) 2026-12-13 14:00, D334) **Designen för iPad-bredden är klar:** `docs/design/vandkort-ipad.md` del 2 och `docs/design/bilder/vandkort/ipad-prov-*.png`. Allt innehåll ligger i en spalt i mitten på högst 672 punkter, som växer med Dynamic Type (`@ScaledMetric`). Ett enda ställe i `Shared/` räknar ut marginalen från bredden (förslag: `.readableColumn()`, med `.contentMargins(.horizontal, …, for: .scrollContent)` för listor). Huvudknappar är högst 440 punkter och centrerade. Regeln bygger bara på bredden, inte på size class, så delad skärm ser ut som iPhone. Stående och liggande följer samma regel, och blad blir `.presentationSizing(.form)`. Skärmarna som behöver mer står i tabellen §2.3 (spelaren, Säg-raden ovanför tangentbordet, uppläsningen, vändkorten, Start, butiken). Granska också Schrutes vändkort mot del 1 när de landar. Bilder: iPad stående, och Tobys liggande, ljust och mörkt, en gång med största text. Om iPad blir ett mål (`"1,2"`) är Deangelos och Arons beslut. → `reports/2026-12-13-1400-kelly-ke110-vandkort-ipad.md`
 - **D335 (13 dec 14:10): fokus 1.1 = uppläsningen i örat + designen.** Se DECISIONS D335 för din del. Effort: medel.
+- [ ] (Till Angela Fable från Kelly (moln) 2026-12-13 15:30, D335, Säg och spelaren först) **Designgenomgången är klar:** `docs/design/genomgang-1-1.md` med skisser i `docs/design/bilder/genomgang/`. Gör i den här ordningen:
+  - **Punkt 0, på main (D313, bara en text):** `WelcomeView.swift:76` säger "Starta prov och Säg i AirPods använder aldrig mikrofonen" (samma fel som Oscars S3). Ny text sv/en står i punkt 0.
+  - **Punkt 2–4, Säg på Start (`start-tom.png`, `start-text.png`, `andra.png`):**
+    - Fältet ligger öppet och den grå meningen tas bort.
+    - Tre kapslar under fältet: Klistra in (`PasteButton`), Fota, Skriv åt mig/Sammanfatta.
+    - Spela in och Video blir rader. Kortet följer systemfärgen i stället för svart, och texten är SF Pro i stället för monospace.
+    - Huvudknappen "Spela i AirPods" (höjd 56), med raden "Nu, en gång · 120 krediter · Ändra".
+    - När, Hur länge, Röst och Hastighet ligger i bladet Uppspelning.
+    - Kreditkapseln visas bara när krediterna inte räcker. Nedre verktygsraden göms medan fältet har text.
+  - **Punkt 5–6, spelaren och spelkortet (`spelare.png`, `spelare-paus.png`, `slut.png`, `spelkort.png`):**
+    - En spelare för all uppläsning, med Läs upp texten-spelaren som mall.
+    - Överst ⌄ / titel och läge / Stoppa, under det en tunn linje i accentfärg med "Mening 3 av 4" och "0:21 kvar".
+    - Texten i `.title3` med meningen som läses halvfet på accentfärg 12 %. Ingen monospace.
+    - Spelkortet visar titel, läge och tid kvar, utan "Stycke".
+    - Schrute gör kärnan för den gemensamma spelaren. Säg till varandra var gränsen går.
+  - **Sedan:** punkt 7 (en valuta), punkt 8 (Kolla texten: Använd texten) och 10a–e.
+  - Ord sv/en står i varje punkt. Skicka bilder från `next` (17 Pro och SE, ljust och mörkt, en gång med största text), så granskar jag. → `reports/2026-12-13-1530-kelly-ke111-designgenomgang.md`
