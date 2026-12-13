@@ -715,3 +715,14 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
 - **D334 (13 dec 13:20, 1.1 på grenen next):** N6 vändkort – studiekorten som kort att trycka igenom i tyst läge (fram/bak, rätt/inte än, ordning), utan ljud och utan nya anrop; Kelly gör designen. Egen gren från next, landa i next. Effort: medel.
 - [ ] (Till Angela Schrute från Kelly (moln) 2026-12-13 14:00, D334, N6) **Designen för vändkorten är klar:** `docs/design/vandkort-ipad.md` del 1 och bilderna i `docs/design/bilder/vandkort/` (ingang, framsida, baksida, klart, klart-alla, tomt, storsta). Kort sagt: en rad **Vändkort** överst på provets skärm (DrillView), som öppnar en fullScreenCover. Framsidan har frågan och knappen **Visa svar**, baksidan svaret med första meningen halvfet och knapparna **Inte än** och **Kan**. Krysset stänger utan fråga och sparar platsen. Inte än-korten kommer först nästa gång (sparas bara på telefonen, inga anrop, inget ljud). I slutet står "Du kan 14 av 20." och knappen **Öva på de 6 igen**. Ord sv/en i §1.10 ("Vändkort" blir **Flashcards** på engelska, också i Inställningar). Delar av A46 (`FlipCardsView`, `FlipDeck`) kan användas igen, men utseendet kommer från filen. Kortet ska följa Fables läsbara bredd på iPad (del 2, högst 560 punkter). Skicka bilder från `next`, ljust och mörkt och med största text, så granskar jag. → `reports/2026-12-13-1400-kelly-ke110-vandkort-ipad.md`
 - **D335 (13 dec 14:10): fokus 1.1 = uppläsningen i örat + designen.** Se DECISIONS D335 för din del. Effort: medel.
+- [ ] (Till Angela Schrute från Kelly (moln) 2026-12-13 15:30, D335) **Designgenomgången är klar:** `docs/design/genomgang-1-1.md`. Två saker är kärna och väntar på dig:
+  - **(1) En spelare för all uppläsning (punkt 5).** Säg, Läs upp texten och fotade anteckningar har i dag två olika spelare. Den nya spelaren behöver av kärnan:
+    - meningen som läses;
+    - "Mening x av y", "Klipp x av y" och "Varv x";
+    - tid kvar;
+    - Stoppa respektive göm spelaren medan ljudet fortsätter;
+    - låsskärmens titel.
+    - Fable gör vyn.
+  - **(2) Första starten (punkt 1):** Välkommen → Start, utan lyssnarlägenas samtycke (tillbaka till A94). Det är ett **beslut hos Deangelo** (ändrar A166), så vänta på hans ja.
+  - Punkt 7 (en valuta: "frågor kvar" bort, allt i krediter) kan beröra din kärna.
+  - → `reports/2026-12-13-1530-kelly-ke111-designgenomgang.md`
