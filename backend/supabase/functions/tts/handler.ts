@@ -154,7 +154,12 @@ export async function drillAudioHash(text: string, model: string, voiceId: strin
   const d = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
   return Array.from(d, (b) => b.toString(16).padStart(2, "0")).join("");
 }
-export const TTS_CACHE_LOOKUP_MS = 800;
+/**
+ * K125, D335: how long the saved-audio lookup may take before it counts as a miss. Cache first: a long saved file can
+ * take seconds to read, and a miss makes (and bills) the same text again, so the cap is a safety net for a hung store,
+ * not a speed limit (it was 800 ms). A lookup slower than 1 s is logged (tts_cache_lookup), one that gives up too.
+ */
+export const TTS_CACHE_LOOKUP_MS = 5000;
 /** The bucket's own limit (drill_audio: 5 MB, audio/mpeg only); a larger file is streamed but not saved. */
 export const TTS_CACHE_MAX_BYTES = 5 * 1024 * 1024;
 export async function ttsCacheKey(k: { text: string; model: string; voiceId: string; format: string; language: string; settings: Record<string, number | boolean> | null }): Promise<string> {
@@ -293,12 +298,23 @@ export function createTtsHandler(deps: TtsDeps): (req: Request) => Promise<Respo
           ? drillAudioHash(pronounce(text, language), modelId, voiceId).then((h) => deps.cache!.getDrill!(h)).catch(() => null)
           : Promise.resolve(null);
         let lookupTimer: ReturnType<typeof setTimeout> | undefined; // Oscar O110 omtest (6): cleared after the race
-        const [own, drill] = await Promise.race([
-          Promise.all([deps.cache!.get(cacheKey, format).catch(() => null), drillP]),
-          new Promise<[null, null]>((r) => {
-            lookupTimer = setTimeout(() => r([null, null]), deps.cacheLookupMs ?? TTS_CACHE_LOOKUP_MS);
+        // D335 (cache first): the saved file answers as soon as it is found, without waiting for the drill lookup; a
+        // miss answers when both lookups have said no; only a lookup slower than the cap counts as a miss (logged)
+        const lookupMs = deps.cacheLookupMs ?? TTS_CACHE_LOOKUP_MS;
+        const l0 = performance.now();
+        const ownP = deps.cache!.get(cacheKey, format).catch(() => null);
+        type Found = [Uint8Array | null, Uint8Array | null];
+        const [own, drill] = await Promise.race<Found>([
+          ownP.then((o): Found | Promise<Found> => o && o.byteLength ? [o, null] : drillP.then((d): Found => [null, d])),
+          new Promise<Found>((r) => {
+            lookupTimer = setTimeout(() => {
+              console.warn("tts_cache_slow", JSON.stringify({ lookup_ms: lookupMs, drill: sameAsDrill }));
+              r([null, null]);
+            }, lookupMs);
           }),
         ]).finally(() => clearTimeout(lookupTimer));
+        const lookupTook = Math.round(performance.now() - l0);
+        if (lookupTook > 1000) console.log("tts_cache_lookup", JSON.stringify({ lookup_ms: lookupTook, hit: !!(own || drill) }));
         const hit = own && own.byteLength ? own : drill && drill.byteLength ? drill : null;
         const how = own && own.byteLength ? "hit" : "hit-drill";
         if (hit && hit.byteLength) {

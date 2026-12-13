@@ -32,6 +32,8 @@ const voiceFor = (real: string | null) => currentTest()?.test ? TEST_VOICE_ID : 
  *  {"action":"get"|"status", "id"} -> {"drill", "items": [{..., "audio": {"question": {...}, "long": {...}}}],
  *     "audio": {"done", "total", "failed", "chars", "est_usd", "bytes"}}   (signed URLs for done files, 1 hour)
  *     "status" also moves the queue on (if a background run stopped, polling finishes the work).
+ *     D335: "status" with "wait_ms" (0-8000) answers as soon as one more file is done or failed (or when the wait is up).
+ *     "save" with "wait_ms" does the same when it queued new files (with "start": true the first part comes first).
  *  {"action":"list"} -> {"drills": [{"id","title","subject","grade","items","audio":{"done","total"},"updated_at"}]}
  *  {"action":"delete", "id"} -> {"deleted": true}
  * K47 (D143), sharing with classmates (spec §9: anyone with the code and an account; the copy is the recipient's own):
@@ -520,12 +522,81 @@ export function publicView(r: PublicationRow, school: SchoolRow, title: string, 
 
 const clean = (s: unknown, max: number) =>
   typeof s === "string" ? s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max) : "";
+/** D335: files made at the same time by one pump (the database cap, K55, still decides how many run in all). */
+export const PUMP_SLOTS = 3;
+/** D335: tries to store a file ElevenLabs already made before it counts as failed (it would be made and billed again). */
+export const STORE_TRIES = 4;
+const STORE_RETRY_MS = 400;
+/** D335: the longest a status call waits for the next file (`wait_ms`), and how often it looks. */
+export const STATUS_WAIT_MAX_MS = 8000;
+const STATUS_WAIT_STEP_MS = 400;
+class StoreError extends Error {}
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function createDrillHandler(deps: DrillDeps) {
   const now = deps.now ?? Date.now;
   const json = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...CORS_HEADERS } });
+
+  const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+
+  /**
+   * D335: stores a file ElevenLabs just made and marks it done, with retries (the bytes stay in memory meanwhile), so a
+   * storage or database hiccup after the call never makes, and bills, the same text again. Logs the file's times
+   * (`drill_audio_timing`: queue wait, ElevenLabs, storing; no text) so "Spela -> first sound" can be measured in the logs.
+   */
+  async function keep(j: AudioRow, r: Awaited<ReturnType<Synth["speak"]>>, credits: number | null, t: { claimed: number; speakMs: number }): Promise<void> {
+    const s0 = performance.now();
+    const tm = timings(j.text, r.starts, r.ends, j.short_chars);
+    const patch = {
+      status: "done" as const, chars: j.text.length, bytes: r.audio.length, duration_ms: tm.duration_ms, short_end_ms: tm.short_end_ms,
+      words: tm.words, credits, error: null, done_at: new Date(now()).toISOString(),
+      ...(j.sentence_ends?.length ? { sentences: sentenceTimes(r.starts, r.ends, j.sentence_ends) } : {}),
+    };
+    for (const [step, run] of [["upload", () => deps.storage.upload(audioPath(j.hash), r.audio)], ["finish", () => deps.db.finish(j.hash, patch)]] as const) {
+      for (let i = 1; ; i++) {
+        try {
+          await run();
+          break;
+        } catch (e) {
+          if (i >= STORE_TRIES) throw new StoreError(`${step}: ${e instanceof Error ? e.message.slice(0, 200) : String(e).slice(0, 200)}`);
+          console.warn("drill_audio_store_retry", JSON.stringify({ hash: j.hash.slice(0, 12), step, try: i }));
+          await sleep(STORE_RETRY_MS * i);
+        }
+      }
+    }
+    const queued = Date.parse(j.queued_at ?? "");
+    console.log("drill_audio_timing", JSON.stringify({
+      hash: j.hash.slice(0, 12), seq: j.seq ?? null, chars: j.text.length,
+      wait_ms: Number.isFinite(queued) ? Math.max(0, t.claimed - queued) : null,
+      speak_ms: Math.round(t.speakMs), store_ms: Math.round(performance.now() - s0), duration_ms: tm.duration_ms,
+    }));
+  }
+
+  /**
+   * D335: waits (at most STATUS_WAIT_MAX_MS, `wait_ms` from the request) until one more of these files is done or
+   * failed. True when one was; false at once without `wait_ms`. Looks every STATUS_WAIT_STEP_MS.
+   */
+  async function waitForNext(hashes: string[], asked: unknown): Promise<boolean> {
+    const waitMs = Math.min(STATUS_WAIT_MAX_MS, Math.max(0, Math.floor(Number(asked) || 0)));
+    if (!waitMs || !hashes.length) return false;
+    const settled = async () => (await deps.db.audio(hashes)).filter((a) => a.status === "done" || a.status === "failed").length;
+    const before = await settled();
+    if (before >= hashes.length) return false;
+    for (let i = 0; i < Math.ceil(waitMs / STATUS_WAIT_STEP_MS); i++) {
+      await sleep(STATUS_WAIT_STEP_MS);
+      if (await settled() > before) return true;
+    }
+    return false;
+  }
+
+  /** Makes one claimed file. D335: the ElevenLabs time is measured on its own; a storing error is never taken for an ElevenLabs one. */
+  async function make(j: AudioRow, credits: (r: { credits?: number | null }) => number | null): Promise<void> {
+    const claimed = now();
+    const s0 = performance.now();
+    const r = await deps.synth!.speak(j.text, j.model, j.voice_id);
+    await keep(j, r, credits(r), { claimed, speakMs: performance.now() - s0 });
+  }
 
   /**
    * K62b (Oscar O61 fynd 1): a test request never starts the shared queue (it would make other people's files with
@@ -543,14 +614,7 @@ export function createDrillHandler(deps: DrillDeps) {
         continue;
       }
       try {
-        const r = await deps.synth.speak(j.text, j.model, j.voice_id);
-        await deps.storage.upload(audioPath(j.hash), r.audio);
-        const t = timings(j.text, r.starts, r.ends, j.short_chars);
-        await deps.db.finish(j.hash, {
-          status: "done", chars: j.text.length, bytes: r.audio.length, duration_ms: t.duration_ms, short_end_ms: t.short_end_ms,
-          words: t.words, credits: 0, error: null, done_at: new Date(now()).toISOString(),
-          ...(j.sentence_ends?.length ? { sentences: sentenceTimes(r.starts, r.ends, j.sentence_ends) } : {}),
-        });
+        await make(j, () => 0);
         made++;
       } catch (e) {
         console.error("drill_test_audio_failed", j.hash.slice(0, 12), e instanceof Error ? e.message.slice(0, 120) : String(e));
@@ -565,18 +629,65 @@ export function createDrillHandler(deps: DrillDeps) {
     else return p;
   };
 
-  /** Makes queued files until the queue is empty or the time is up. Never throws. */
+  /**
+   * Makes queued files until the queue is empty or the time is up. Never throws.
+   * D335: a pool of PUMP_SLOTS: a slot is refilled as soon as its file is done (before: a batch of three waited for its
+   * slowest file), so the parts after a long first part arrive while it plays. The database cap (K55,
+   * drill_settings.tts_concurrency, all instances) and the order (first part first) are unchanged.
+   */
   async function pump(budgetMs = 110_000): Promise<number> {
     if (!deps.synth) return 0;
     const t0 = now();
     let made = 0;
+    let stopped = false; // K62: out of credits: the other files would fail the same way
     const seenYoung = new Set<string>(); // K64: files put back because their drill may be saving
-    const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+    const running = new Set<Promise<void>>();
+    const one = async (j: AudioRow) => {
+      try {
+        await make(j, (r) => r.credits ?? null);
+        made++;
+      } catch (e) {
+        const msg = e instanceof Error ? e.message.slice(0, 300) : String(e).slice(0, 300);
+        if (e instanceof StoreError) {
+          // D335: made but not stored after STORE_TRIES: counted as a try like any other failure
+          console.error("drill_audio_store_failed", j.hash.slice(0, 12), msg);
+          await deps.db.finish(j.hash, { status: (j.attempts ?? 1) >= 3 ? "failed" : "pending", error: msg }).catch(() => {});
+          return;
+        }
+        if (/\b429\b|concurrent_limit|rate_limit/i.test(msg)) {
+          // K55: ElevenLabs is busy (plan: 3 at a time): back in the queue, not counted as a try
+          await deps.db.finish(j.hash, { status: "pending", attempts: Math.max(0, (j.attempts ?? 1) - 1), error: null }).catch(() => {});
+          await sleep(1500);
+          return;
+        }
+        console.error("drill_audio_failed", j.hash.slice(0, 12), msg);
+        if (/quota|credit|\b401\b|\b402\b/i.test(msg)) {
+          // K62: out of credits: the file says so (the app shows "Ljudet kan inte göras just nu"), files that are
+          // done stay playable, and it is tried again later (status, after UNAVAILABLE_RETRY_MS) without counting a try
+          await deps.db.finish(j.hash, {
+            status: "failed", attempts: Math.max(0, (j.attempts ?? 1) - 1), error: `${AUDIO_UNAVAILABLE}: ${msg.slice(0, 200)}`,
+            done_at: new Date(now()).toISOString(),
+          }).catch(() => {});
+          stopped = true;
+          return;
+        }
+        await deps.db.finish(j.hash, { status: (j.attempts ?? 1) >= 3 ? "failed" : "pending", error: msg }).catch(() => {});
+      }
+    };
+    const start = (j: AudioRow) => {
+      const p: Promise<void> = one(j).finally(() => running.delete(p));
+      running.add(p);
+    };
     try {
-      while (now() - t0 < budgetMs) {
+      while (!stopped && now() - t0 < budgetMs) {
         // K55: the database keeps at most drill_settings.tts_concurrency files in the making, for all instances
-        const jobs = await deps.db.claim(3);
+        const free = PUMP_SLOTS - running.size;
+        const jobs = free > 0 ? await deps.db.claim(free) : [];
         if (!jobs.length) {
+          if (running.size) {
+            await Promise.race(running); // D335: a slot frees up: claim the next file at once
+            continue;
+          }
           if (!(await deps.db.pending())) break;
           await sleep(1500); // others are making files: wait for a free slot instead of stopping
           continue;
@@ -598,50 +709,19 @@ export function createDrillHandler(deps: DrillDeps) {
               : { status: "failed", attempts: 3, error: "unused: no question uses this file (K64)" }).catch(() => {});
           }
         }
-        // only recent files already seen this round: stop (the next save or status picks them up)
-        if (skip.size === jobs.length && !fresh && jobs.every((j) => seenYoung.has(j.hash))) break;
-        await Promise.all(jobs.filter((j) => !skip.has(j.hash)).map(async (j) => {
-          try {
-            const r = await deps.synth!.speak(j.text, j.model, j.voice_id);
-            await deps.storage.upload(audioPath(j.hash), r.audio);
-            const t = timings(j.text, r.starts, r.ends, j.short_chars);
-            await deps.db.finish(j.hash, {
-              status: "done",
-              chars: j.text.length,
-              bytes: r.audio.length,
-              duration_ms: t.duration_ms,
-              short_end_ms: t.short_end_ms,
-              words: t.words,
-              credits: r.credits ?? null,
-              error: null,
-              done_at: new Date(now()).toISOString(),
-              ...(j.sentence_ends?.length ? { sentences: sentenceTimes(r.starts, r.ends, j.sentence_ends) } : {}),
-            });
-            made++;
-          } catch (e) {
-            const msg = e instanceof Error ? e.message.slice(0, 300) : String(e).slice(0, 300);
-            if (/\b429\b|concurrent_limit|rate_limit/i.test(msg)) {
-              // K55: ElevenLabs is busy (plan: 3 at a time): back in the queue, not counted as a try
-              await deps.db.finish(j.hash, { status: "pending", attempts: Math.max(0, (j.attempts ?? 1) - 1), error: null }).catch(() => {});
-              await sleep(1500);
-              return;
-            }
-            console.error("drill_audio_failed", j.hash.slice(0, 12), msg);
-            if (/quota|credit|\b401\b|\b402\b/i.test(msg)) {
-              // K62: out of credits: the file says so (the app shows "Ljudet kan inte göras just nu"), files that are
-              // done stay playable, and it is tried again later (status, after UNAVAILABLE_RETRY_MS) without counting a try
-              await deps.db.finish(j.hash, {
-                status: "failed", attempts: Math.max(0, (j.attempts ?? 1) - 1), error: `${AUDIO_UNAVAILABLE}: ${msg.slice(0, 200)}`,
-                done_at: new Date(now()).toISOString(),
-              }).catch(() => {});
-              throw e; // stop: the other files would fail the same way
-            }
-            await deps.db.finish(j.hash, { status: (j.attempts ?? 1) >= 3 ? "failed" : "pending", error: msg }).catch(() => {});
-          }
-        }));
+        for (const j of jobs) if (!skip.has(j.hash)) start(j);
+        // only recent files already seen this round: stop claiming (the next save or status picks them up)
+        if (skip.size === jobs.length && !fresh && jobs.every((j) => seenYoung.has(j.hash))) {
+          if (!running.size) break;
+          await Promise.race(running);
+          continue;
+        }
+        if (running.size >= PUMP_SLOTS) await Promise.race(running);
       }
+      await Promise.all(running);
     } catch (e) {
       console.error("drill_pump_stopped", e instanceof Error ? e.message.slice(0, 200) : String(e));
+      await Promise.all(running).catch(() => {});
     }
     return made;
   }
@@ -1096,7 +1176,10 @@ export function createDrillHandler(deps: DrillDeps) {
       ...fresh.map((f) => ({ ...f, status: "pending" as const, queued_at: at })),
     ];
     // with a background queue the files are still being made when the answer goes (without one, tests make them first)
-    return json({ ...(await view(saved, rows, deps.background ? nowAudio : undefined)), new_chars: newChars, generated_questions: generated, cost, unit: "chars", ...(picked ? { voice_reason: picked.reason } : {}) });
+    // D335: `wait_ms` with new files queued: the answer waits until one more file is done (the first part comes first),
+    // so the app can play it without a status call; then the files are read again
+    const waited = deps.background && (fresh.length || failed.length) ? await waitForNext([...files.keys()], b?.wait_ms) : false;
+    return json({ ...(await view(saved, rows, deps.background && !waited ? nowAudio : undefined)), new_chars: newChars, generated_questions: generated, cost, unit: "chars", ...(picked ? { voice_reason: picked.reason } : {}) });
   }
 
   /** K100: new rows get their id here, so the answer can be built without reading them back */
@@ -1271,7 +1354,7 @@ export function createDrillHandler(deps: DrillDeps) {
       }
       if (action === "get" || action === "status") {
         const d = await owned(user.id, b?.id);
-        const v = await view(d);
+        let v = await view(d);
         if (action === "status") {
           // K62: files that failed for lack of credits are tried again after a while (when credits are back)
           const its = await deps.db.items([d.id]);
@@ -1283,6 +1366,9 @@ export function createDrillHandler(deps: DrillDeps) {
           ).map((a) => a.hash);
           if (again.length) await deps.db.requeue(again);
           if (again.length || v.audio.done + v.audio.failed < v.audio.total) await kick(hs);
+          // D335: `wait_ms`: answers as soon as one more file is done or failed, instead of the app finding out at its
+          // next poll. Without it the answer comes at once, as before.
+          if (v.audio.done + v.audio.failed < v.audio.total && await waitForNext(hs, b?.wait_ms)) v = await view(d);
         }
         // K78 (D200): never charged for audio that was not made; the app shows the text with the notice
         const refunded = await refundUnavailable(d, user.id).catch(() => 0);
