@@ -1,4 +1,4 @@
-# Lagring (K59), 2026-12-12
+# Lagring (K59), 2026-12-13
 
 - **Totalt i Storage:** 163.8 MB av 1 GB (16.4%). Varning vid 70 %.
 - **drill_audio:** 163.8 MB i 2307 filer.
