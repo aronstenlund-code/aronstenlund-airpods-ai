@@ -106,16 +106,28 @@ struct NotesE2ETests {
         check(reading, "it plays (a reader and 'Stycke 1 av 3') within 90 s")
         check(problem == CloudDrillAudio.phoneLine, "the card says '\(CloudDrillAudio.phoneLine)'")
         check(repetition.sayingPart.map { $0 == (1, 3) } ?? false, "Stycke 1 av 3 at the start")
-        check(repetition.session.reader?.stepsBySection == true, "the presses step by part in Säg i AirPods (A172)")
+        // A172 stepped by part; Angela Schrute's change after D338 (2026-12-13, angela/spelare-karna) steps by
+        // sentence in every Säg text (`stepsBySection` false). Both are checked, each by what the reader says it does.
+        let byPart = repetition.session.reader?.stepsBySection == true
+        out.notes.append("presses step by \(byPart ? "part (A172)" : "sentence (after D338)")")
 
         // 5. Fake remote commands (the AirPods' 2 and 3 presses, the Lock Screen's buttons).
         let hub = container.remote
-        await hub.route(.next)
-        check(await waitFor(10) { repetition.sayingPart.map { $0 == (2, 3) } ?? false }, "next → Stycke 2 av 3 (\(describe(repetition.sayingPart)))")
-        await hub.route(.next)
-        check(await waitFor(10) { repetition.sayingPart.map { $0 == (3, 3) } ?? false }, "next → Stycke 3 av 3 (\(describe(repetition.sayingPart)))")
-        await hub.route(.previous) // within the part's first 3 s: the part before
-        check(await waitFor(10) { repetition.sayingPart.map { $0 == (2, 3) } ?? false }, "previous at once → Stycke 2 av 3 (\(describe(repetition.sayingPart)))")
+        if byPart {
+            await hub.route(.next)
+            check(await waitFor(10) { repetition.sayingPart.map { $0 == (2, 3) } ?? false }, "next → Stycke 2 av 3 (\(describe(repetition.sayingPart)))")
+            await hub.route(.next)
+            check(await waitFor(10) { repetition.sayingPart.map { $0 == (3, 3) } ?? false }, "next → Stycke 3 av 3 (\(describe(repetition.sayingPart)))")
+            await hub.route(.previous) // within the part's first 3 s: the part before
+            check(await waitFor(10) { repetition.sayingPart.map { $0 == (2, 3) } ?? false }, "previous at once → Stycke 2 av 3 (\(describe(repetition.sayingPart)))")
+        } else {
+            let first = repetition.session.reader?.sentenceIndex ?? -1
+            await hub.route(.next)
+            check(await waitFor(10) { (repetition.session.reader?.sentenceIndex ?? -1) >= first + 1 }, "next → the next sentence (\(first + 1) → \(repetition.session.reader?.sentenceIndex ?? -1) + 1)")
+            let after = repetition.session.reader?.sentenceIndex ?? -1
+            await hub.route(.previous)
+            check(await waitFor(10) { (repetition.session.reader?.sentenceIndex ?? -1) < after }, "previous → back a sentence (now \((repetition.session.reader?.sentenceIndex ?? -1) + 1))")
+        }
         await hub.route(.pause)
         check(await waitFor(5) { repetition.session.reader?.isPaused == true }, "pause pauses")
         await hub.route(.pause)

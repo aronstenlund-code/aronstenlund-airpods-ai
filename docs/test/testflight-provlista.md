@@ -200,7 +200,7 @@ med sekunder. Skriv antalet sekunder där det står.
 | 9q | **Mer**, **+**, **Lägg till fil**: välj en textfil eller PDF i Filer (På min iPhone eller iCloud Drive). Tryck **Spela nu**. Ta tid från filvalet till första ljudet. | Filens text står i fältet och läses. Ingen text tappas i början. | J/N och sekunder |
 | 9r | **Mer**, **+**, **Klistra in länk**: en riktig artikel (till exempel en nyhetssida). Tryck **Spela nu**. | Artikelns text läses, inte menyer, kakrutor eller reklam. | J/N, och vad som lästes som inte hörde dit |
 | 9s | Kopiera en text i Safari, öppna EarMind, **Skriv**, **Klistra in**. | Frågar telefonen om du tillåter att klistra in: säg Tillåt. Hela texten hamnar i fältet. | J/N, och om frågan kom |
-| 9t | Klistra in en lång text (en hel artikel, minst 30 stycken) och tryck **Spela nu**. Ta tid. Tryck sedan **två** gånger fem gånger i rad. | Första ljudet kommer lika fort som för en kort text. Efter hoppen hörs stycke 6 inom några sekunder, ingen lång tystnad. | J/N och sekunder |
+| 9t | Klistra in en lång text (en hel artikel, minst 30 stycken) och tryck **Spela nu**. Ta tid. Tryck sedan på stycke 6 i listan under kortet. | Första ljudet kommer lika fort som för en kort text. Stycke 6 hörs inom några sekunder efter trycket, ingen lång tystnad. | J/N och sekunder |
 | 9u | Spela en **ny** lång text. När första stycket hörs: slå på flygplansläge och lyssna vidare. | När stycken utan ljud kommer säger appen det (på skärmen eller i örat). Den blir inte bara tyst. Skriv vad du hörde. | J/N, och vad som hände |
 | 9v | Spela en text halvvägs, tryck **Stoppa**, slå på flygplansläge och tryck **Fortsätt …** under Senaste. | Den fortsätter från meningen där du var, utan nät. | J/N |
 
