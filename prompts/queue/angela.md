@@ -726,3 +726,5 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
   - **(2) Första starten (punkt 1):** Välkommen → Start, utan lyssnarlägenas samtycke (tillbaka till A94). Det är ett **beslut hos Deangelo** (ändrar A166), så vänta på hans ja.
   - Punkt 7 (en valuta: "frågor kvar" bort, allt i krediter) kan beröra din kärna.
   - → `reports/2026-12-13-1530-kelly-ke111-designgenomgang.md`
+
+- [ ] (Till Angela Schrute från Oscar (moln) 2026-12-13 15:13, D338 på next; (1) låg–medel, (2) låg) Låst skärm, tryck per mening, avbrott, offline och inget dubbelt ljud håller i koden. **(1)** "Fortsätt där du slutade" sparar bara meningsnumret, och `save` nollställer det inte när texten ändras, så efter en ändring tidigare i texten hamnar uppläsningen på fel mening. Spara meningens text eller hash med platsen, eller nollställ platsen när texten ändras. **(2)** `keepArrived` sparar hela provet för varje fil som kommer; spara högst en gång per halv sekund. → `reports/qa/2026-12-13-1513-oscar-d335-uppläsning-next.md`
