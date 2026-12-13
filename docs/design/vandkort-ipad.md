@@ -37,14 +37,14 @@ A46-koden går säkert att använda igen (vändningen, kortleken), men utseendet
   (`.navigationSubtitle`). Till höger står "7 av 20". Under det finns en tunn `ProgressView` i accentfärg.
 - **Kortet** har kortfärgen `secondarySystemGroupedBackground` mot `systemGroupedBackground` och hörnradien 20.
   Det har ingen skugga och ingen ram (SYSTEM §0.5).
-  - Överst står etiketten "Fråga" (`.footnote`, `.secondary`), och under den frågan i `.title.bold()`.
-  - Längst ner på kortet står "Tryck på kortet för att vända det" (`.footnote`, `.secondary`).
+  - Överst står etiketten "Fråga" (`.footnote`, `LumenColor.secondaryText`), och under den frågan i `.title.bold()`.
+  - Längst ner på kortet står "Tryck på kortet för att vända det" (`.footnote`, `LumenColor.secondaryText`).
 - **Hela kortet är en knapp.** Under kortet ligger den fyllda knappen **Visa svar**, fast nederst
   (`safeAreaInset`). Den gör samma sak som ett tryck på kortet, för den som inte ser att kortet går att trycka på.
 - Krysset stänger direkt, utan "Är du säker?". Platsen sparas (1.6).
 
 ### 1.4 Baksidan (`baksida.png`)
-- Etiketten "Svar", och under den frågan i liten text (`.subheadline`, `.secondary`), så att man minns vad som
+- Etiketten "Svar", och under den frågan i liten text (`.subheadline`, `LumenColor.secondaryText`), så att man minns vad som
   frågades.
 - **Svaret i `.title3`.** Första meningen, alltså det korta svaret (D145), är halvfet och resten vanlig, som i
   spelaren. Långa svar rullar inuti kortet. Knapparna stannar nederst.
@@ -52,7 +52,7 @@ A46-koden går säkert att använda igen (vändningen, kortleken), men utseendet
 - Två knappar i bredd: **Inte än** (`.bordered`) till vänster och **Kan** (`.borderedProminent`) till höger.
   Båda tar fram nästa kort med framsidan upp.
 - **Utan svar** (en fråga användaren har lagt till men inte skrivit svar på): kortet visar "Inget svar än." i
-  `.secondary`, och under det "Skriv svaret i frågelistan.". Kan och Inte än finns kvar.
+  `LumenColor.secondaryText`, och under det "Skriv svaret i frågelistan.". Kan och Inte än finns kvar.
 
 ### 1.5 Vändningen och känslan
 - Kortet vänder sig runt den lodräta axeln på cirka 0,3 s (halva varvet in, ytan byts, halva varvet ut). Det är
@@ -101,6 +101,10 @@ frågor, så det här är ett skydd och inte det vanliga.
   - Positionen läses som "Kort 7 av 20".
   - Kan och Inte än har sina egna ord som etikett.
 - **Mörkt läge** använder systemfärgerna. Fyllda knappar har mörk text på #7F9BFF (A95).
+
+**Grå text på kortet (Fable 13 dec):** etiketterna, tipsen och den lilla frågan på baksidan har appens grå
+`LumenColor.secondaryText`, inte systemets `.secondary` (3,8:1 på vitt). Det är samma grå som på de äldre provskärmarna
+efter D334: 5,9:1 på grå grund och 6,6:1 på vitt, med Öka kontrast #45454B / #C7C7CE.
 
 ### 1.10 Orden (sv → en)
 | Svenska | English |
