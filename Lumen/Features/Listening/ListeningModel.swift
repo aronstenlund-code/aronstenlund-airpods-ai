@@ -2707,6 +2707,21 @@ final class ListeningModel: TranscriptSink, AnswerSink {
         flipCards.record(card, knew: knew, for: plan)
     }
 
+    /// N6 (D334): the round as it stands, kept so that it goes on where it stopped.
+    func keepFlipRound(_ deck: FlipDeck, for plan: ExamPlan) {
+        flipCards.keep(deck, for: plan)
+    }
+
+    /// N6 (D334): the exam has a round half done.
+    func hasFlipRoundToContinue(for plan: ExamPlan) -> Bool {
+        flipCards.hasRoundToContinue(for: plan)
+    }
+
+    /// N6 (D334): the round half done is forgotten; a new one, the most missed first.
+    func startFlipDeckOver(for plan: ExamPlan) -> FlipDeck? {
+        flipCards.startOver(for: plan)
+    }
+
     /// Five questions by voice, inside Provläge (the backend's test for the last session, else its cards first).
     func startMiniTest() async {
         guard let studyCards else { return }

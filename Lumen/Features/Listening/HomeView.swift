@@ -154,12 +154,14 @@ struct HomeView: View {
             }
         }
         .fullScreenCover(item: $flipping) { session in
-            FlipCardsView(plan: session.plan, deck: session.deck) { card, knew in
+            FlipCardsView(plan: session.plan, deck: session.deck, onMark: { card, knew in
                 model.recordFlip(card, knew: knew, for: session.plan)
-            } onClose: {
+            }, onClose: {
                 flipping = nil
                 Task { await model.refreshStudyPlan() } // A19: today's pass follows the answers
-            }
+            }, onKeep: { deck in
+                model.keepFlipRound(deck, for: session.plan) // N6 (D334): it goes on where it stopped
+            })
         }
         .fullScreenCover(item: $photographing) { plan in
             PagePhotoPicker { image in
@@ -544,7 +546,8 @@ struct HomeView: View {
                 if let deck = model.flipDeck(for: plan) {
                     // A46 (N6): the cards on the screen, without the voice.
                     Button {
-                        flipping = FlipSession(plan: plan, deck: deck)
+                        // N6 (D334): the round as it stands at the tap, not as it stood when the card was drawn.
+                        flipping = FlipSession(plan: plan, deck: model.flipDeck(for: plan) ?? deck)
                     } label: {
                         Label("Öva med \(deck.cards.count) vändkort", systemImage: "rectangle.on.rectangle")
                     }
