@@ -844,9 +844,53 @@ final class CloudDrillAudio: DrillAudioProviding {
     /// K124: said on the exam's screen while the phone reads (Kevin's words).
     nonisolated static var phoneLine: String { String(localized: "Telefonens röst läser just nu.") }
 
+    /// D340 (1): texts whose sound did not come, so the phone's own voice reads what is missing (`phoneTakesOver`).
+    /// What the server has made is played as it is, also what comes later. It ends when all the server's sound is here.
+    private(set) var phoneTookOver: Set<UUID> = []
+    /// D340 (1): exams whose last Starta prov or Spela got no answer from the server (`startGotNoContact`).
+    @ObservationIgnored private var noContactAtStart: Set<UUID> = []
+
+    func startGotNoContact(_ drill: Drill) -> Bool { noContactAtStart.contains(drill.id) }
+
+    /// D340 (1): the sound of part `part` did not come: the phone's own voice makes what is missing, that part
+    /// first, so the text goes on from the sentence where it stood. No call to anyone, no credits.
+    func phoneTakesOver(_ drill: Drill, from part: Int) async -> Bool {
+        let latest = store.drill(drill.id) ?? drill
+        guard latest.isText, latest.items.indices.contains(part), phoneVoice != nil else { return false }
+        if reading(for: latest, part: part) != nil { return true }
+        let wasOurs = phoneTookOver.contains(drill.id)
+        phoneTookOver.insert(drill.id)
+        guard let phone = phone(for: latest) else { return false }
+        let missing = latest.items.indices.filter { !exists(latest.items[$0].longAudio) }
+        let order = missing.filter { $0 >= part } + missing.filter { $0 < part }
+        Log.repetition.info("Drill audio: the sound did not come; the phone's own voice reads from part \(part + 1, privacy: .public) (D340)")
+        await phone.prepare(latest, parts: [part])
+        guard phone.has(text: latest.items[part].long) else {
+            if !wasOurs { phoneTookOver.remove(drill.id) }
+            Log.repetition.error("Drill audio: the phone's own voice could not make part \(part + 1, privacy: .public)")
+            return false
+        }
+        made += 1
+        let id = drill.id
+        Task { [weak self] in // the rest, in reading order; a part whose sound has come from the server is left
+            await phone.prepare(latest, parts: Array(order.dropFirst(order.first == part ? 1 : 0))) { index in
+                guard let self, let now = self.store.drill(id), now.items.indices.contains(index) else { return true }
+                return self.exists(now.items[index].longAudio)
+            }
+            self?.made += 1
+        }
+        return true
+    }
+
+    /// True when every part of the text has the server's own sound on the phone.
+    private func hasAllServerSound(_ drill: Drill) -> Bool {
+        !drill.items.isEmpty && drill.items.allSatisfy { exists($0.longAudio) }
+    }
+
     /// K124: the phone's voice for this exam, when the voice service is out for it and the phone may read.
+    /// D340 (1): also when its sound did not come and the phone took over.
     func phone(for drill: Drill) -> DeviceVoiceDrillAudio? {
-        guard problems[drill.id] == Self.unavailableLine, let phoneVoice else { return nil }
+        guard problems[drill.id] == Self.unavailableLine || phoneTookOver.contains(drill.id), let phoneVoice else { return nil }
         let language = Self.spokenLanguage(drill)
         if let made = phoneVoices[language] { return made }
         let made = phoneVoice(language)
@@ -992,7 +1036,11 @@ final class CloudDrillAudio: DrillAudioProviding {
 
     func progress(for drill: Drill) -> (ready: Int, total: Int) {
         _ = made
-        if let phone = phone(for: drill) { return phone.progress(for: drill) } // K124
+        if let phone = phone(for: drill) { // K124
+            // D340 (1): after a take-over a part is ready with the server's sound or with the phone's.
+            guard drill.isText, phoneTookOver.contains(drill.id) else { return phone.progress(for: drill) }
+            return (drill.items.filter { exists($0.longAudio) || phone.has(text: $0.long) }.count, drill.audioFileCount)
+        }
         let ready = drill.items.reduce(0) { $0 + (exists($1.questionAudio) ? 1 : 0) + (exists($1.longAudio) ? 1 : 0) }
         return (ready, drill.audioFileCount)
     }
@@ -1159,6 +1207,8 @@ final class CloudDrillAudio: DrillAudioProviding {
             latest.needsUpload = nil
             latest = await download(view, into: latest)
             store.save(latest)
+            // D340 (1): all the server's sound is here, so the phone's voice has nothing left to read.
+            if phoneTookOver.contains(drill.id), hasAllServerSound(latest) { phoneTookOver.remove(drill.id) }
             if (view.refunded_questions ?? view.refunded_credits ?? 0) > 0 { refunds += 1 } // A112 (K78): the quota went back up
             if latest.awaitsAudioStart {
                 // A107 (D190): saved, and no sound is asked for until Starta prov. Nothing to wait for.
@@ -1419,10 +1469,17 @@ final class CloudDrillAudio: DrillAudioProviding {
             store.save(latest)
             answer = view
             quotaExceeded.remove(drill.id) // T55: the credits cover it now (a top-up, a new month)
+            noContactAtStart.remove(drill.id)
             Log.repetition.info("Drill audio started: \(view.audio.done, privacy: .public)/\(view.audio.total, privacy: .public)")
         } catch {
             if case .refused(_, let code, _) = error, code == "quota_exceeded" { quotaExceeded.insert(drill.id) }
             problems[drill.id] = error.userMessage
+            // D340 (1): no answer at all (no network, no contact, a server that is down). Nothing was asked for, so
+            // the phone's own voice may read. A no from the server (credits, a limit, the text) is not this.
+            switch error {
+            case .offline: noContactAtStart.insert(drill.id)
+            case .refused(let status, _, _): if status >= 500 { noContactAtStart.insert(drill.id) } else { noContactAtStart.remove(drill.id) }
+            }
             // K124 (Kevin, D267): 503 `tts_quota` is the voice service's quota, the same as `audio_unavailable`.
             if case .refused(_, let code, _) = error, code == "tts_quota" { problems[drill.id] = Self.unavailableLine }
             if let latest = store.drill(drill.id), phone(for: latest) != nil {

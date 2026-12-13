@@ -764,7 +764,14 @@ final class RepetitionModel {
             // A172: the phone may be locked right after Spela. The playback session is on (with silence) while the
             // server is asked, so iOS does not suspend the app before the first sound.
             session.holdWhileStarting()
-            let ok = await startAudio(drill)
+            // D340 (1): a server that takes too long to answer is not waited for in silence. The text begins with
+            // the phone's own voice, and the server's sound is used when it comes.
+            guard let ok = await startAudioOrGoOn(drill) else {
+                guard stillWanted?() != false else { session.releaseHold(); return }
+                Log.repetition.info("Start: no answer from the server yet; the phone's own voice begins (D340)")
+                await read(store.drill(drill.id) ?? drill, at: index, waitingForSound: true)
+                return
+            }
             if !ok || stillWanted?() == false { session.releaseHold() }
             Log.repetition.info("Start: the server answered after \(Date().timeIntervalSince(asked), format: .fixed(precision: 1), privacy: .public) s (\(ok ? "started" : "not started", privacy: .public))")
             // A135 (D219.3): the one who asked has stopped waiting (10 s). The sound goes on being made and fetched,
@@ -780,6 +787,10 @@ final class RepetitionModel {
                     // nothing. The exam's own screen says what it costs and what is left, with Fyll på, so it is
                     // opened. A text from "Säg i AirPods" says it on its own card instead.
                     openDrill = drill.id
+                } else if drill.isText, phoneFallback != nil, audio.startGotNoContact(drill) {
+                    // D340 (1): no network or no contact with the server. Nothing was asked for or counted; the
+                    // phone's own voice reads the text. A no from the server (credits, a limit) is not this.
+                    await read(store.drill(drill.id) ?? drill, at: index, waitingForSound: true)
                 }
                 return
             }
@@ -879,16 +890,100 @@ final class RepetitionModel {
         }
         let saying = sayOptions
         sayOptions = nil
-        session.startReading(drill, at: sentence, tempo: tempo, saying: saying) { part in
+        soundWait = nil
+        soundCouldNotBeMade = nil
+        session.startReading(drill, at: sentence, tempo: tempo, saying: saying) { [weak self] part in
             let latest = store.drill(id) ?? drill
-            if let sound = audio.reading(for: latest, part: part) { return sound }
+            if let sound = audio.reading(for: latest, part: part) {
+                self?.soundCame(for: id)
+                return sound
+            }
             audio.listenerWaits(for: latest) // D335: the server is asked again soon while the player stands still
+            self?.waitsForSound(latest, part: part) // D340 (1): not without end
             return nil
         }
         // A132 (D215.6, Kelly Ke72): a text from "Säg i AirPods" plays on its card on Start ("Spelar i AirPods", the
         // time left, pause and Stoppa); a tap on the text opens the player with the sentences. Without sound (D200)
         // the player opens as before, since the text is then read on the screen.
         showsPlayer = saying == nil || isReadingAloudOff(drill)
+    }
+
+    // MARK: When the sound does not come (D340)
+
+    /// D340 (1): says one line with the phone's own voice when no sound can be made at all. Set by the app; with it
+    /// the phone's own voice also takes over a text whose sound does not come. Nil (tests, the mock mode): a part
+    /// without sound is waited for as before.
+    @ObservationIgnored var phoneFallback: (any PhoneLineSpeaking)?
+    /// The clock and the network for the wait (tests set them).
+    @ObservationIgnored var soundClock: @MainActor () -> Date = { Date() }
+    @ObservationIgnored var isOnlineNow: @MainActor () -> Bool = { NetworkStatus.shared.isOnline }
+    @ObservationIgnored var startAnswerLimit: Duration = NoSoundText.startAnswer
+
+    /// The text whose sound could not be made, not even by the phone's own voice: the line was said in the ear and
+    /// the player is paused. Nil again when a sound of it comes or it is started again.
+    private(set) var soundCouldNotBeMade: UUID?
+
+    private struct SoundWait {
+        var drill: UUID
+        var part: Int
+        var since: Date
+        var last: Date
+        var tried = false
+    }
+
+    @ObservationIgnored private var soundWait: SoundWait?
+
+    private func soundCame(for id: UUID) {
+        if soundWait?.drill == id { soundWait = nil }
+        if soundCouldNotBeMade == id { soundCouldNotBeMade = nil }
+    }
+
+    /// The player looked for part `part`'s sound and it was not here (said a few times a second while it stands
+    /// still). When that has gone on for `NoSoundText.wait`, the phone's own voice reads the part and what follows.
+    private func waitsForSound(_ drill: Drill, part: Int) {
+        guard phoneFallback != nil, drill.isText else { return }
+        let at = soundClock()
+        if let wait = soundWait, wait.drill == drill.id, wait.part == part,
+           at.timeIntervalSince(wait.last) <= NoSoundText.gap {
+            soundWait?.last = at
+        } else {
+            soundWait = SoundWait(drill: drill.id, part: part, since: at, last: at)
+        }
+        guard let wait = soundWait, !wait.tried else { return }
+        let chars = drill.items.indices.contains(part) ? drill.items[part].long.count : 0
+        let limit = NoSoundText.wait(asked: !drill.awaitsAudioStart, phoneReads: isReadByPhone(drill),
+                                     online: isOnlineNow(), chars: chars)
+        guard at.timeIntervalSince(wait.since) >= limit else { return }
+        soundWait?.tried = true
+        Task { [weak self] in await self?.phoneReads(drill, from: part) }
+    }
+
+    private func phoneReads(_ drill: Drill, from part: Int) async {
+        if await audio.phoneTakesOver(drill, from: part) { return } // the session's next look finds the sound
+        // Still the same text, standing at the same part without a sound?
+        guard let wait = soundWait, wait.drill == drill.id, wait.part == part, session.drill?.id == drill.id,
+              let reader = session.reader, reader.phase == .waitingForAudio, !reader.isPaused,
+              audio.reading(for: store.drill(drill.id) ?? drill, part: part) == nil, let phoneFallback else { return }
+        Log.repetition.error("Reading: no sound could be made for part \(part + 1, privacy: .public); said in the ear, paused (D340)")
+        phoneFallback.say(NoSoundText.line, language: NoSoundText.language)
+        soundCouldNotBeMade = drill.id
+        session.pauseForNoSound()
+    }
+
+    /// The answer to "start the sound": true or false from the server, or nil when it has not answered within
+    /// `startAnswerLimit` and the phone's own voice can begin meanwhile (the call goes on; its sound is used when
+    /// it comes).
+    private func startAudioOrGoOn(_ drill: Drill) async -> Bool? {
+        guard drill.isText, phoneFallback != nil else { return await startAudio(drill) }
+        let (answers, answer) = AsyncStream<Bool?>.makeStream()
+        Task { [weak self] in answer.yield(await self?.startAudio(drill) ?? false) }
+        let limit = startAnswerLimit
+        Task {
+            try? await Task.sleep(for: limit)
+            answer.yield(nil)
+        }
+        for await first in answers { return first }
+        return false
     }
 
     // MARK: Säg i AirPods (A115, D203)
