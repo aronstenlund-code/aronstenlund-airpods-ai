@@ -416,3 +416,29 @@ Aron (2026-11-08): demosidan måste bli väldigt bra.
   - **S5:** punkt 4 bör säga "the smallest quiz" om välkomstkrediterna inte kommer.
 
   → `reports/qa/2026-12-12-2048-oscar-slappkandidat-apple.md`
+
+- **D332 (13 dec 01:10): Ke78 får publiceras (Arons ja).** Byt avsnittet Ansvar i docs/legal/villkor.md och site/villkor.html (sv + en) mot texten nedan, ordagrant. Publicera integritet och villkor på earmind.vercel.app först när Aron har gett vårdnadshavarens namn (Deangelo skickar det i chatten); lägg namnet bara i den publicerade kopian, aldrig i repot. Effort: låg.
+### Ny text: avsnittet Ansvar i villkor.md (ersätter hela det gamla avsnittet)
+
+## Ansvar
+- EarMind tillhandahålls i befintligt skick och i mån av tillgång. Vi lovar inte att tjänsten fungerar utan avbrott eller fel, eller att svar, frågor, sammanfattningar, uppläsningar, påminnelser eller annat som appen eller AI tar fram är rätt, fullständigt eller passar ditt syfte.
+- Du använder appen på eget ansvar. Kontrollera alltid viktiga uppgifter själv. Appen ersätter inte lärare, läkare, psykolog eller annan rådgivning. Är du i fara eller mår mycket dåligt: ring 112 eller kontakta vården.
+- Lyssna på en säker volym, och använd inte appen när du behöver höra omgivningen, till exempel i trafiken.
+- Vi ansvarar inte för indirekta skador eller följdskador, till exempel betyg eller provresultat, förlorad data, missade påminnelser eller tider, eller förlorad tid.
+- Vi ansvarar inte för det du eller andra lägger in, publicerar eller delar, och inte för fel hos Apple, Anthropic, ElevenLabs, Supabase, Vercel eller andra leverantörer.
+- Om vi ändå blir skyldiga att ersätta dig är ersättningen högst det belopp du har betalat för EarMind under de senaste 12 månaderna.
+- Du ersätter oss om någon annan kräver oss på grund av något du har lagt in, publicerat eller gjort med appen i strid med villkoren eller lag.
+- Begränsningarna gäller så långt svensk lag tillåter. De gäller inte om skadan har orsakats med uppsåt eller grov vårdslöshet, och de inskränker inte dina rättigheter enligt tvingande konsumentlag.
+
+Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshavare godkänna att du använder appen och gör köp."
+
+### English (replaces the Responsibility part of the English summary)
+- EarMind is provided as is and as available. We do not promise that it works without interruption or errors, or that answers, questions, summaries, read-outs, reminders or anything else the app or AI produces is correct, complete or fit for your purpose.
+- You use the app at your own risk. Always check important information yourself. The app does not replace a teacher, doctor, psychologist or other advice. If you are in danger or feel very bad, call 112 or contact healthcare.
+- Listen at a safe volume and do not use the app when you need to hear your surroundings, for example in traffic.
+- We are not liable for indirect or consequential loss, such as grades or test results, lost data, missed reminders or appointments, or lost time.
+- We are not liable for what you or others add, publish or share, or for faults at Apple, Anthropic, ElevenLabs, Supabase, Vercel or other providers.
+- If we are still found liable to compensate you, compensation is limited to what you have paid for EarMind in the last 12 months.
+- You compensate us if someone else makes a claim against us because of something you added, published or did with the app in breach of these terms or the law.
+- These limits apply as far as Swedish law allows. They do not apply to damage caused intentionally or by gross negligence, and they do not limit your rights under mandatory consumer law.
+- If you are under 18, your guardian must approve your use of the app and any purchases.
