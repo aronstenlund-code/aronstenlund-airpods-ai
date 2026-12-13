@@ -6366,7 +6366,7 @@
 {
 "comment": "",
 "file": "NoteParts",
-"key": "Läst på telefonen. Bilden sparas inte."
+"key": "Bilden sparas inte."
 },
 {
 "comment": "",
@@ -11672,6 +11672,11 @@
 "comment": "",
 "file": "SayStart",
 "key": "Hastighet"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Ändra texten först"
 }
 ]
 },

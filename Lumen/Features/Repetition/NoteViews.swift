@@ -13,11 +13,17 @@ struct NoteCheck: Identifiable {
 }
 
 /// "Kolla texten": the text of the photographed pages, read on the phone, in an ordinary field that can be
-/// corrected. What the phone was unsure of is underlined with dots. Klar puts the text in the Säg field; Fota en
-/// sida till adds a page after what is there. The photos are gone when their text has been read.
+/// corrected. What the phone was unsure of is underlined with dots. Fota en sida till adds a page after what is
+/// there. The photos are gone when their text has been read.
+///
+/// Ke111 §8 (D335: a photo goes straight to sound): at its foot the filled button "Spela i AirPods", which plays the
+/// text at once with what is chosen on Start, and under it "Ändra texten först", which puts the text in the Säg
+/// field and plays nothing (what Klar at the top did before).
 struct CheckTextSheet: View {
     let reader: any NoteReading
-    /// Klar: the text, as corrected.
+    /// "Spela i AirPods": the text, as corrected, to play at once. Nil where nothing can play it.
+    let onPlay: ((String) -> Void)?
+    /// "Ändra texten först": the text, as corrected, into the field.
     let onDone: (String) -> Void
     @State private var waiting: [Data]
     @State private var scan = ScannedText.none
@@ -26,11 +32,13 @@ struct CheckTextSheet: View {
     @State private var isReading = true
     @State private var isTaking = false
     @State private var cameraNote: String?
+    @State private var keyboardIsUp = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(pages: [Data], reader: any NoteReading, onDone: @escaping (String) -> Void) {
+    init(pages: [Data], reader: any NoteReading, onPlay: ((String) -> Void)? = nil, onDone: @escaping (String) -> Void) {
         self.reader = reader
+        self.onPlay = onPlay
         self.onDone = onDone
         _waiting = State(initialValue: pages)
     }
@@ -39,6 +47,7 @@ struct CheckTextSheet: View {
     /// The pictures: the sheet with a page already read.
     init(staged: ScannedText, pages: Int) {
         reader = VisionNoteReader()
+        onPlay = { _ in }
         onDone = { _ in }
         _waiting = State(initialValue: [])
         _scan = State(initialValue: staged)
@@ -49,6 +58,27 @@ struct CheckTextSheet: View {
     #endif
 
     private var found: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+    /// Ke111 §8: what stands at the sheet's foot.
+    enum Foot: Equatable, Sendable {
+        /// "Spela i AirPods" the whole width, "Ändra texten först" under it.
+        case stacked
+        /// The keyboard is up: the two in one row, so the text that is corrected keeps its room.
+        case row
+        /// Nothing can play the text here: "Klar" alone.
+        case doneOnly
+    }
+
+    nonisolated static func foot(found: Bool, canPlay: Bool, keyboardIsUp: Bool) -> Foot? {
+        guard found else { return nil }
+        guard canPlay else { return .doneOnly }
+        return keyboardIsUp ? .row : .stacked
+    }
+
+    /// Ke111 §8: the line over the text: "Bilden sparas inte.", and what the dots mean when there are dots.
+    nonisolated static func topLine(uncertain: Bool) -> String {
+        uncertain ? NoteText.readOnPhone + " " + NoteText.uncertainHint : NoteText.readOnPhone
+    }
 
     /// D313 (Kelly 10 Dec): the lines about the page as they stand last in what scrolls, under the text, at the
     /// accessibility text sizes. Fixed above the text they took half an iPhone SE there, and the text to check got
@@ -96,16 +126,14 @@ struct CheckTextSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Avbryt")) { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "Klar")) {
-                        onDone(text.trimmingCharacters(in: .whitespacesAndNewlines))
-                        dismiss()
-                    }
-                    .disabled(!found || isReading)
-                    .accessibilityIdentifier("noteCheck.done")
-                }
+            }
+            // Ke111 §8: the buttons at the foot (Klar stood at the top right before).
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if let foot = Self.foot(found: found, canPlay: onPlay != nil, keyboardIsUp: keyboardIsUp) { footButtons(foot) }
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardIsUp = true }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardIsUp = false }
         .sheet(isPresented: $isTaking) {
             NoteCamera { taken in
                 isTaking = false
@@ -120,18 +148,84 @@ struct CheckTextSheet: View {
         .accessibilityIdentifier("noteCheck.sheet")
     }
 
+    private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    /// Ke111 §8: "Spela i AirPods" (filled, the sheet's one big button) and "Ändra texten först" (a text button).
+    @ViewBuilder
+    private func footButtons(_ foot: Foot) -> some View {
+        let play = Button {
+            onPlay?(trimmed)
+            dismiss()
+        } label: {
+            FilledButtonLabel {
+                Label(SayStartText.playInAirPods, systemImage: "play.fill")
+                    .font(foot == .stacked ? .title3.weight(.semibold) : .subheadline.weight(.semibold))
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: foot == .stacked ? .infinity : nil, minHeight: foot == .stacked ? 30 : nil)
+            }
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.capsule)
+        .controlSize(foot == .stacked ? .large : .regular)
+        .disabled(isReading)
+        .accessibilityIdentifier("noteCheck.play")
+        // (Its id is the one Klar had: it does what Klar did.)
+        let done = Button {
+            onDone(trimmed)
+            dismiss()
+        } label: {
+            Text(verbatim: foot == .doneOnly ? String(localized: "Klar") : NoteText.editFirst)
+                .font(.subheadline.weight(foot == .doneOnly ? .semibold : .regular))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: foot == .row ? nil : .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .disabled(isReading)
+        .accessibilityIdentifier("noteCheck.done")
+        Group {
+            switch foot {
+            case .stacked:
+                VStack(spacing: 2) {
+                    play
+                    done
+                }
+            case .row:
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) {
+                        done
+                        Spacer(minLength: 8)
+                        play
+                    }
+                    VStack(spacing: 2) {
+                        play
+                        done
+                    }
+                }
+            case .doneOnly:
+                done
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .padding(.bottom, foot == .row ? 6 : 4)
+        .frame(maxWidth: .infinity)
+        .background(Color(.systemGroupedBackground))
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+
     private var checked: some View {
         let lines = Self.scrollingLines(largeText: typeSize.isAccessibilitySize, uncertain: !scan.uncertain.isEmpty)
         return VStack(alignment: .leading, spacing: 10) {
             if lines == nil {
-                VStack(alignment: .leading, spacing: 2) {
-                    // D313 (the audit of 2026-12-10): the two lines are never cut; the text under them gives way.
-                    Text(verbatim: NoteText.readOnPhone).fixedSize(horizontal: false, vertical: true)
-                    if !scan.uncertain.isEmpty { Text(verbatim: NoteText.uncertainHint).fixedSize(horizontal: false, vertical: true) }
-                }
-                .font(.footnote)
-                .foregroundStyle(LumenColor.secondaryText)
-                .padding(.horizontal, 20)
+                // D313 (the audit of 2026-12-10): the line is never cut; the text under it gives way.
+                Text(verbatim: Self.topLine(uncertain: !scan.uncertain.isEmpty))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .font(.footnote)
+                    .foregroundStyle(LumenColor.secondaryText)
+                    .padding(.horizontal, 20)
             }
             CheckedTextView(text: $text, scan: scan, lines: lines)
                 .padding(.horizontal, 12)

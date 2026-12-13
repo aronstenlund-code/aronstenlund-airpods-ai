@@ -390,6 +390,8 @@ struct SayInAirPodsField: View {
     @State private var isTakingPhotos = false
     /// A171 (D276, Ke98 §2): the pages just photographed (or chosen), on their way to "Kolla texten".
     @State private var noteCheck: NoteCheck?
+    /// Ke111 §8: "Spela i AirPods" was pressed in Kolla texten; it plays when that sheet is down.
+    @State private var playsAfterCheck = false
     @State private var takenPages: [Data] = []
     @State private var isPickingPhotos = false
     @State private var photoItems: [PhotosPickerItem] = []
@@ -654,8 +656,18 @@ struct SayInAirPodsField: View {
         // A116: the camera for notes, and A171: the text of the photos, read on the phone, to correct before it
         // goes into the field.
         .sheet(isPresented: $isTakingPhotos, onDismiss: checkTakenPages) { camera.ignoresSafeArea() }
-        .sheet(item: $noteCheck) { check in
-            CheckTextSheet(pages: check.pages, reader: model.noteReader) { add($0) }
+        // Ke111 §8: "Spela i AirPods" in the sheet puts the text in the field and plays it when the sheet is down,
+        // with what is chosen on Start. (Not when the credits are known not to cover it: the text then stands in
+        // the field with the way to more credits.)
+        .sheet(item: $noteCheck, onDismiss: {
+            guard playsAfterCheck else { return }
+            playsAfterCheck = false
+            if !isEmpty, !isStarting, !tooMany { play() }
+        }) { check in
+            CheckTextSheet(pages: check.pages, reader: model.noteReader, onPlay: { read in
+                add(read)
+                playsAfterCheck = true
+            }, onDone: { add($0) })
         }
         .sheet(isPresented: $showsVoices) { SayVoicesSheet(model: model, chosen: $storedVoice, mix: $mixVoices) }
         .sheet(isPresented: $showsCredits) { CreditsSheet(model: model) }

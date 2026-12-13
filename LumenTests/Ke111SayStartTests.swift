@@ -234,4 +234,23 @@ import UIKit
         #expect(en("Fortsätt") == "Continue" && en("Börja om") == "Start over")
     }
 
+
+    // MARK: Kolla texten (Ke111 §8): the photo goes straight to sound
+
+    @Test func kollaTextenHasSpelaAtItsFoot() {
+        // The filled button the whole width and "Ändra texten först" under it; with the keyboard up the two share
+        // one row, so the text that is corrected keeps its room and both are still within reach.
+        #expect(CheckTextSheet.foot(found: true, canPlay: true, keyboardIsUp: false) == .stacked)
+        #expect(CheckTextSheet.foot(found: true, canPlay: true, keyboardIsUp: true) == .row)
+        #expect(CheckTextSheet.foot(found: false, canPlay: true, keyboardIsUp: false) == nil, "nothing to play before a text is read")
+        #expect(CheckTextSheet.foot(found: true, canPlay: false, keyboardIsUp: false) == .doneOnly, "where nothing can play it")
+        #expect(NoteText.editFirst == "Ändra texten först")
+        #expect(NoteText.readOnPhone == "Bilden sparas inte.")
+        #expect(CheckTextSheet.topLine(uncertain: false) == "Bilden sparas inte.")
+        #expect(CheckTextSheet.topLine(uncertain: true) == "Bilden sparas inte. Prickade rader var svåra att läsa.")
+        func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
+        #expect(en("Ändra texten först") == "Edit the text first")
+        #expect(en("Bilden sparas inte.") == "The photo isn't saved.")
+    }
+
 }

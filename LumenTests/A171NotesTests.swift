@@ -211,7 +211,7 @@ import Testing
         func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
         #expect(en("Fota anteckningar") == "Snap your notes")
         #expect(en("Kolla texten") == "Check the text")
-        #expect(en("Läst på telefonen. Bilden sparas inte.") == "Read on your phone. The photo isn't saved.")
+        #expect(en("Bilden sparas inte.") == "The photo isn't saved.") // Ke111 §8
         #expect(String(format: en("Delar · %lld"), 6) == "Parts · 6")
         #expect(String(format: en("Stycke %lld av %lld"), 2, 6) == "Part 2 of 6")
         #expect(en("Skriv, klistra in eller fota dina anteckningar") == "Type, paste or snap your notes")
@@ -241,11 +241,11 @@ import Testing
     /// says them.
     @Test func theLinesAboutThePageScrollWithTheTextAtTheLargestSizes() {
         #expect(CheckTextSheet.scrollingLines(largeText: false, uncertain: true) == nil)
-        #expect(CheckTextSheet.scrollingLines(largeText: true, uncertain: false) == "Läst på telefonen. Bilden sparas inte.")
+        #expect(CheckTextSheet.scrollingLines(largeText: true, uncertain: false) == "Bilden sparas inte.")
         #expect(CheckTextSheet.scrollingLines(largeText: true, uncertain: true)
-            == "Läst på telefonen. Bilden sparas inte.\nPrickade rader var svåra att läsa.")
+            == "Bilden sparas inte.\nPrickade rader var svåra att läsa.")
         #expect(CheckTextSheet.spokenTitle(lines: nil) == "Kolla texten")
-        #expect(CheckTextSheet.spokenTitle(lines: "Läst på telefonen. Bilden sparas inte.\nPrickade rader var svåra att läsa.")
-            == "Kolla texten. Läst på telefonen. Bilden sparas inte. Prickade rader var svåra att läsa.")
+        #expect(CheckTextSheet.spokenTitle(lines: "Bilden sparas inte.\nPrickade rader var svåra att läsa.")
+            == "Kolla texten. Bilden sparas inte. Prickade rader var svåra att läsa.")
     }
 }

@@ -282,7 +282,10 @@ enum NoteText {
     static var snap: String { String(localized: "Fota anteckningar") }
     static var placeholder: String { String(localized: "Skriv, klistra in eller fota dina anteckningar") }
     static var checkTitle: String { String(localized: "Kolla texten") }
-    static var readOnPhone: String { String(localized: "Läst på telefonen. Bilden sparas inte.") }
+    /// Ke111 §8: the line over the text. (It said "Läst på telefonen." first; the short line says what matters.)
+    static var readOnPhone: String { String(localized: "Bilden sparas inte.") }
+    /// Ke111 §8: the text button under "Spela i AirPods": the text goes into the field on Start, and nothing plays.
+    static var editFirst: String { String(localized: "Ändra texten först") }
     static var another: String { String(localized: "Fota en sida till") }
     static func pages(_ count: Int) -> String { count == 1 ? String(localized: "1 sida") : String(localized: "\(count) sidor") }
     static var nothingFound: String { String(localized: "Ingen text hittades. Fota rakt ovanifrån i bra ljus.") }
