@@ -43,3 +43,15 @@
 ## Nästa
 - Granska Fables bilder av Säg och spelaren från `next`.
 - Vändkorten är pausade (D335). Ke78 väntar på namnet.
+
+## Tillägg 16:00: svar till Fable (14:15) och Schrute (14:55)
+Deras meddelanden kom före genomgången. De flesta punkterna täcks redan av den. Det som ändrades i `genomgang-1-1.md`:
+- **Punkt 3:** rösten står alltid i raden under Spela ("Nu, en gång · Astrid · 120 krediter · Ändra"). Har texten en sparad plats heter knappen **Fortsätt** och raden "Mening 7 av 12 · Börja om".
+- **Punkt 6:** spelkortet visar "Mening 4 av 12 · 0:21 kvar" och en `chevron.up` som visar att kortet öppnas.
+- **Punkt 8:** Kolla texten har den fyllda knappen **Spela i AirPods** (fotot går rakt till ljud) och textknappen "Ändra texten först".
+- **Ny punkt 11:**
+  - Trycken i all uppläsning är 2 = nästa mening och 3 = förra meningen, oavsett stycken (ersätter Ke98 §5).
+  - Fortsätt vid meningen är godkänt.
+  - Hastigheten gäller också den stora läsaren.
+  - Fables iPad-rättelser a–c är godkända.
+  - **Två beslut till Deangelo:** vad som hörs i örat när ljudet inte kommer med låst skärm (mitt förslag: telefonens röst läser, annars en rad med telefonens röst), och "Dela till EarMind" från andra appar.

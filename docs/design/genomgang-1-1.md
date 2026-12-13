@@ -111,9 +111,13 @@ Varje punkt säger **vad**, **varför** (vad eleven slipper läsa eller trycka),
   Det är skärmens enda fyllda knapp.
 - **En rad under knappen** (`.subheadline`, `.secondary`, centrerad): vad som händer och vad det kostar, och sist
   **Ändra** i accentfärg. Ändra öppnar bladet i punkt 4.
-  - Förval: "Nu, en gång · 120 krediter · Ändra".
+  - Förval: "Nu, en gång · Astrid · 120 krediter · Ändra". **Rösten står alltid i raden** (Fable 13 dec): man ser
+    vem som läser utan att leta, och Ändra leder dit. Ett tryck på röstnamnet öppnar röstlistan direkt.
   - Med telefonens röst: "Nu, en gång · Gratis · Ändra".
   - Med ändrade val: "Om en timme, i en kvart · Gustav · 120 krediter · Ändra".
+- **Har texten en sparad plats** (Schrute 13 dec, kärnan har `resumePoint`) heter knappen **▶ Fortsätt** och raden
+  "Mening 7 av 12 · Börja om". Börja om är en textknapp i accentfärg. Spela skriver aldrig över platsen utan att man
+  valt Börja om.
 - **Knappens text följer valen** (Ke99/Ke103): "Spela i AirPods" (nu), "Spela om en timme", "Spela 07:00",
   "Spela i morgon 07:00".
 - **+ Lägg till fler** blir en textknapp under raden (`.subheadline`), som i dag.
@@ -197,8 +201,9 @@ i ett svart kort.
 **Förslaget:**
 - Ett kort i systemets kortfärg **överst på Start**, ovanför fältet. Höjden är 68.
 - Till vänster en rund paus/spela-knapp (44 pt, fylld accentfärg).
-- Sedan titeln (`.subheadline.weight(.semibold)`) och raden "Spelar i AirPods · 0:21 kvar" (`.footnote`, `.secondary`),
-  med en linje på 3 pt under.
+- Sedan titeln (`.subheadline.weight(.semibold)`) med en liten `chevron.up` (13 pt, `.secondary`) efter, som visar att
+  kortet öppnas. Under titeln står raden "Mening 4 av 12 · 0:21 kvar" (`.footnote`, `.secondary`), och under den en
+  linje på 3 pt (Fable 13 dec: kortet ska visa var man är).
 - Till höger **Stoppa**. Ett tryck på kortet öppnar spelaren.
 - **Inga ord som "Stycke"** (sag-enkelt.md: inga tekniska ord). Texten visas inte i kortet, den finns i spelaren.
 - Väntar ljudet: "Gör ljudet …" i stället för tiden, och en `ProgressView` i stället för pausknappen. Tar det längre
@@ -216,14 +221,15 @@ krediter**, och "frågor kvar" tas bort ur appen.
 **I dag** heter knappen Klar och ligger uppe till höger, och den förklarande raden är grå.
 
 **Förslaget:**
-- En fylld knapp nederst: **Använd texten** (`safeAreaInset`).
+- En fylld knapp nederst: **▶ Spela i AirPods** (`safeAreaInset`). Den spelar direkt med valen i raden på Start
+  (Schrute 13 dec: fotot ska gå rakt till ljud).
+- Under den en textknapp: **Ändra texten först**. Den lägger texten i fältet på Start utan att spela.
 - **Fota en sida till** blir en `.bordered`-knapp bredvid sidräknaren.
 - Raden överst blir "Bilden sparas inte. Prickade ord var svåra att läsa."
-- Efter Använd texten står texten i fältet på Start, och man är ett tryck från Spela.
 
 | Svenska | English |
 |---|---|
-| Kolla texten · Använd texten · Fota en sida till · 1 sida | Check the text · Use the text · Snap another page · 1 page |
+| Kolla texten · Spela i AirPods · Ändra texten först · Fota en sida till · 1 sida | Check the text · Play in AirPods · Edit the text first · Snap another page · 1 page |
 | Bilden sparas inte. Prickade ord var svåra att läsa. | The photo isn't saved. Dotted words were hard to read. |
 
 ### 9. Nytt prov: bara frågor – **Beslut** (ändrar D185)
@@ -250,11 +256,29 @@ I dag kan man läsa upp en text på två sätt:
 
 ---
 
+### 11. Svar på Fables och Schrutes frågor (13 dec 16:00)
+- **Trycken i all uppläsning:** 1 = paus/fortsätt, **2 = nästa mening, 3 = förra meningen**, oavsett hur många stycken
+  texten har (Schrutes f och g). Det gäller AirPods, låsskärmen och spelarens ◀◀ ▶▶. "Säg det där igen" blir då billigt,
+  och spelarens rad "Paus · Nästa · Förra" stämmer alltid. Ersätter Ke98 §5 (3 tryck = styckets början).
+- **Fortsätt vid meningen** (Schrutes 1 och 2) är godkänt. Raden heter "Fortsätt där du slutade" / "Pick up where you
+  left off". "Fortsätt vid stycke 3" byts mot samma rad, eftersom ordet stycke inte ska stå i gränssnittet.
+- **Hastighet** finns i bladet Uppspelning (punkt 4) och gäller också den stora läsaren (Schrutes g).
+- **När ljudet inte kommer med låst skärm** (Schrutes e) – **Beslut**, mitt förslag:
+  1. Kan servern inte göra ljudet, läser telefonens egen röst texten (K124), och spelaren säger "Telefonens röst".
+  2. Går inte det heller, säger telefonens röst en enda rad i örat: "Ljudet gick inte att göra. Öppna EarMind." /
+     "The sound couldn't be made. Open EarMind."
+  - Ingen ElevenLabs, ingen ton.
+- **Dela till EarMind** från Anteckningar, Safari och Filer (Schrutes d) – **Beslut** (ny del). Om ja: i delningsbladet
+  står "Spela i EarMind" / "Play in EarMind", och texten hamnar i fältet på Start med knappen Spela i AirPods. Inget mer
+  att välja i delningsbladet.
+- **Fables rättelser a–c** (spelarens topp och botten i spalten på iPad, spelarens tysta text i `LumenColor.secondaryText`,
+  provsidans rubrik i spalten) är godkända. **iPadens navigeringsfält** får vara systemets (Fables 5).
+
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
 |---|---|---|
 | Öppna appen, Välkommen → Fortsätt | 3 s | Nej (tre fetstilta rader, valfritt) |
-| Start: **Klistra in** | 2 s | Nej |
+| Start: **Klistra in** (fältet ligger öppet) | 2 s | Nej |
 | **Spela i AirPods** | 1 s | Nej |
 | Första gången: bladet om AI → "Jag förstår, fortsätt" | 4 s | Ja, det enda (krävs, D299) |
 | Första ljudet i örat | mål under 10 s (Kevin, D335) | – |
