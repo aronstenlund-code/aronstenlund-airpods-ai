@@ -77,6 +77,48 @@ import Testing
         #expect(session.readingSecondsLeft == nil)
     }
 
+    // MARK: "Igen" and whole clips (Kelly Ke111 §11)
+
+    /// "Igen" is heard a moment after the sentence it is about has ended: early in a sentence it means the one
+    /// before, later the sentence itself.
+    @Test func igenReadsTheSentenceThatWasJustRead() throws {
+        let source = MockSource()
+        let reader = ReadingPlayer(parts: A172Notes.drill.readingParts, audio: { A172Notes.audio($0) },
+                                   source: source, timer: MockTimer())
+        reader.start()
+        reader.handle(.short)
+        reader.handle(.short) // the paragraph's second sentence, which begins 2 s into its file
+        let file = try #require(source.made.last)
+        #expect(reader.sentenceIndex == 2 && file.currentTime == 2)
+        file.advance(1)
+        reader.readAgain()
+        #expect(reader.sentenceIndex == 1 && file.currentTime == 0 && file.isPlaying, "1 s in: the sentence before")
+        file.advance(3.5)
+        reader.readAgain()
+        #expect(reader.sentenceIndex == 1 && file.currentTime == 0, "well into it: the sentence itself")
+        #expect(source.made.count == 2, "the same file all along")
+    }
+
+    /// A recording or a video's sound has no sentences: "igen" and 3 presses play it from its beginning, and never
+    /// go to what was before it.
+    @Test func aWholeClipIsPlayedAgainFromItsBeginning() throws {
+        let source = MockSource()
+        let reader = ReadingPlayer(parts: A172Notes.drill.readingParts, audio: { A172Notes.audio($0) },
+                                   source: source, timer: MockTimer())
+        reader.wholeParts = [2]
+        reader.start()
+        reader.jump(to: 3) // the third part
+        let file = try #require(source.made.last)
+        file.advance(1)
+        reader.readAgain()
+        #expect(reader.sentenceIndex == 3 && file.currentTime == 0 && file.isPlaying)
+        file.advance(1)
+        reader.handle(.pauseToggle) // 3 presses
+        #expect(reader.sentenceIndex == 3 && file.currentTime == 0 && source.made.last === file)
+        reader.handle(.short) // 2 presses: on to the next
+        #expect(reader.sentenceIndex == 4)
+    }
+
     /// A text from Läs upp texten (not from Säg i AirPods) is read aloud too: the one player can be hidden for it
     /// while Start shows what plays, and the sound goes on.
     @Test func aTextThatIsReadAloudIsKnownWhateverItsKind() async throws {

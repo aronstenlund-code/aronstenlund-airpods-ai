@@ -81,7 +81,11 @@ import Testing
         #expect(stage.model.steersByCommand)
         stage.source.last.finish()
         #expect(stage.session.reader?.sectionIndex == 1)
-        #expect(stage.model.steer(heard: "repris") == .again && stage.session.reader?.sectionIndex == 1)
+        // D335 (Kelly Ke111 §11): "igen" is the sentence that was just read. "Två." has only just begun: "Ett." again.
+        #expect(stage.model.steer(heard: "repris") == .again && stage.session.reader?.sentenceIndex == 0)
+        stage.source.last.currentTime = 4 // well into a sentence: that sentence again
+        #expect(stage.model.steer(heard: "repris") == .again && stage.session.reader?.sentenceIndex == 0)
+        #expect(stage.source.last.currentTime == 0 && stage.source.last.isPlaying)
         #expect(stage.model.steer(heard: "nog nu") == .stop && stage.session.reader == nil)
     }
 }

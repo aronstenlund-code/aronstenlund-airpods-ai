@@ -1244,7 +1244,8 @@ final class RepetitionModel {
         let store = self.store
         let pieces = plan.pieces
         let saying = RepetitionSession.SayOptions(repeatMinutes: repeatMinutes,
-                                                  band: .init(starts: plan.starts, titles: plan.titles),
+                                                  band: .init(starts: plan.starts, titles: plan.titles,
+                                                              files: Set(pieces.indices.filter { pieces[$0].file != nil })),
                                                   untilStopped: untilStopped)
         session.startReading(plan.drill, tempo: tempo, saying: saying) { part in
             guard pieces.indices.contains(part) else { return nil }
@@ -1266,12 +1267,13 @@ final class RepetitionModel {
     /// Does what an own command asks of what plays in "Säg i AirPods". False when nothing of it plays.
     @discardableResult
     func steer(_ action: BandAction) -> Bool {
-        guard steersByCommand, let reader = session.reader else { return false }
+        guard steersByCommand, session.reader != nil else { return false }
         switch action {
         case .next:
             session.remote(.next)
         case .again:
-            session.read(fromSection: reader.sectionIndex)
+            // D335 (Kelly Ke111 §11): the sentence that was just read; a recording or a video from its beginning.
+            session.readAgain()
         case .stop:
             end()
         }

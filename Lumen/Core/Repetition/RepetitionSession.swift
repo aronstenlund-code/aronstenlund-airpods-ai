@@ -83,8 +83,8 @@ final class RepetitionSession {
         reader.tempo = tempo
         reader.inPace = saying?.inPace ?? false
         // D335 (Kelly Ke111 §11, replaces A172's step by stycke): 2 presses = the next sentence and 3 = the one
-        // before in every text that is read aloud, whatever its stycken. Only a band is stepped by its clips.
-        reader.stepsBySection = saying?.band != nil
+        // before in everything that is read aloud. A band's recordings and videos are stepped as whole clips.
+        reader.wholeParts = saying?.band?.files ?? []
         let defaults = self.defaults
         let id = drill.id
         reader.onProgress = { [weak self] index in
@@ -441,6 +441,12 @@ final class RepetitionSession {
         updateNowPlaying()
     }
 
+    /// The own command "igen" (`ReadingPlayer.readAgain`).
+    func readAgain() {
+        reader?.readAgain()
+        updateNowPlaying()
+    }
+
     /// The speed, heard at once in what plays (and kept for the next part).
     func setTempo(_ tempo: Double) {
         reader?.tempo = tempo
@@ -501,6 +507,8 @@ final class RepetitionSession {
         struct Band: Equatable, Sendable {
             var starts: [Int]
             var titles: [String]
+            /// D335: the parts that are a recording's or a video's own file (no sentences to step by).
+            var files: Set<Int> = []
         }
     }
 

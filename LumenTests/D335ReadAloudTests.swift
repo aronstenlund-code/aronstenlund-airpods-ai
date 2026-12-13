@@ -475,7 +475,6 @@ import Testing
         let session = A172Notes.session(source)
         session.startReading(oneStycke, saying: .init(repeatMinutes: nil)) { oneAudio($0) }
         let reader = try #require(session.reader)
-        #expect(!reader.stepsByStycke)
         session.press(.short) // 2 presses
         #expect(!reader.isAtEnd && reader.sentenceIndex == 1 && source.last.currentTime == 1, "the next sentence, in the same file")
         session.press(.short)
@@ -513,7 +512,6 @@ import Testing
         let session = A172Notes.session(source)
         session.startReading(A172Notes.drill, saying: .init(repeatMinutes: nil)) { A172Notes.audio($0) }
         let reader = try #require(session.reader)
-        #expect(!reader.stepsByStycke)
         session.press(.short)
         #expect(reader.sectionIndex == 0 && reader.sentenceIndex == 1, "the next sentence, in the same stycke")
         session.press(.pauseToggle)
