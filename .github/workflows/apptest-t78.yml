@@ -1,0 +1,88 @@
+name: Apptest T78 (uppläsningen på next, bilder)
+
+# Toby (moln) 2026-12-13: T78 (D334/D335/D338, Angela Schrute's reading in the ear) on the branch next, with its
+# pictures and logs pushed to toby/t78-shots (the artifact cannot be opened from the cloud sessions). Fake audio only
+# (D180), no model call (D323). Manual only; dispatch it on toby/next (app_ref "next" for the newest app code).
+# Simulator only, never a device.
+on:
+  workflow_dispatch:
+    inputs:
+      app_ref:
+        description: "Branch or full commit id whose app code to test (empty = this branch)."
+        required: false
+        default: ""
+
+concurrency:
+  # One group per app code: a control on an old commit must not cancel the run on the branch (run 49023656294).
+  group: apptest-t78-${{ inputs.app_ref || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  t78:
+    name: T78 reading aloud on next (Simulator)
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: App code from app_ref
+        if: inputs.app_ref != ''
+        run: |
+          set -euo pipefail
+          # A full commit id or a branch (a short id cannot be fetched).
+          git fetch -q origin "${{ inputs.app_ref }}" --depth 1
+          git checkout FETCH_HEAD -- Lumen project.yml
+          git log -1 --format='app from %h %s' FETCH_HEAD
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE_APP"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: T78
+        id: run
+        continue-on-error: true
+        run: |
+          bash scripts/apptest/t78.sh
+          STATUS=$?
+          cat apptest-out/t78/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $STATUS
+
+      - name: Push the pictures to toby/t78-shots
+        # Not when T78 did not run (run 49020828173 overwrote the pictures with an empty branch).
+        if: always() && steps.run.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          brew install pngquant || true
+          mkdir -p pics
+          find apptest-out/t78/screens -name '*.png' -exec cp {} pics/ \; 2>/dev/null || true
+          cp apptest-out/t78/*.txt apptest-out/t78/summary.md apptest-out/t78/logs/app.log apptest-out/t78/logs/net.log pics/ 2>/dev/null || true
+          cd pics
+          for f in *.png; do
+            [ -e "$f" ] || continue
+            sips -Z 1200 "$f" >/dev/null
+            pngquant --force --ext .png --quality 60-90 "$f" || true
+          done
+          printf 'run: %s\ncommit: %s\napp_ref: %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" "${{ inputs.app_ref }}" > RUN.txt
+          git init -q -b pictures
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "T78 ${GITHUB_RUN_ID} (${GITHUB_SHA:0:7}) [skip ci]"
+          # A run on other app code (a control) gets its own branch, so it never overwrites the branch run's pictures.
+          REF="${{ inputs.app_ref }}"; DEST="toby/t78-shots${REF:+-${REF:0:8}}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "pictures:refs/heads/$DEST"
+
+      - name: Result
+        if: steps.run.outcome == 'failure'
+        run: exit 1
