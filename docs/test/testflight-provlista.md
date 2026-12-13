@@ -174,6 +174,30 @@ Köp i TestFlight görs i Apples sandlåda: du betalar inget, även om priset st
 | 8b | Något som kändes fel, långsamt eller oklart? | – | Fritt, en rad per sak |
 | 8c | **Sist av allt**, när du inte behöver något mer från testet: **Inställningar › Radera konto**, bekräfta. | Före bekräftelsen: **Radera kontot?** och "Allt du har gjort raderas, både på telefonen och hos oss: prov, texter, ljud, krediter, historik och inställningar. Det går inte att ångra.", och raden om att veckokortet sägs upp i iOS Inställningar. Efteråt: **Kontot är raderat** och "EarMind börjar om som ny på den här telefonen." | J/N + skärmbild av texten före bekräftelsen |
 
+## 9. Version 1.1: anteckningar i örat (20 min, D335)
+
+**Bara för ett bygge från grenen `next`**, inte för 1.0. Angela Schrutes rader (2026-12-13). Ha AirPods i och en klocka
+med sekunder. Skriv antalet sekunder där det står.
+
+| | Gör | Ska hända | Skicka |
+|---|---|---|---|
+| 9a | Skriv två nya meningar i **Skriv** och tryck **Spela nu**. Ta tid från trycket till första ljudet. | Ljudet börjar inom några sekunder. | J/N och sekunder |
+| 9b | Klistra in en ny text med sex stycken (en tomrad mellan dem) och tryck **Spela nu**. Ta tid. | Första stycket börjar utan att vänta på de andra. Det blir ingen lång tystnad mellan styckena. | J/N och sekunder |
+| 9c | Tryck **Stoppa** och spela samma text igen. | Den börjar direkt. | J/N |
+| 9d | Skriv en ny text, tryck **Spela nu** och lås telefonen direkt, innan ljudet har börjat. | Ljudet börjar ändå, med låst skärm. | J/N |
+| 9e | Spela en text på minst tio minuter (**I en kvart** går bra) med låst skärm och telefonen i fickan. | Den läser hela tiden, genom alla stycken. | J/N, och när den tystnade om den gjorde det |
+| 9f | Titta på låsskärmen medan den läser. | Styckets namn, **Stycke 2 av 6** och knapparna paus, nästa och förra. Knapparna gör det de visar. | J/N |
+| 9g | Med flera stycken: tryck **en** gång på AirPods, en gång till, sedan **två** gånger, sedan **tre** gånger. | Paus, fortsätter, nästa stycke, förra stycket (eller början av samma stycke). | J/N |
+| 9h | Spela anteckningar som är **en enda paragraf utan radbrytning** (minst fem meningar; en fotad sida med tät text duger). Tryck **två** gånger, sedan **tre**. | Två tryck går till nästa mening, tre till förra. Texten tar inte slut av trycken. | J/N |
+| 9i | Tryck **Stoppa** mitt i de anteckningarna. Titta under **Senaste**. Tryck på raden. | Raden **Fortsätt där du slutade** finns. Den börjar vid meningen där du stoppade, inte från början. | J/N |
+| 9j | Spela texten med sex stycken, vänta till mitten av stycke 3 och tryck **Stoppa**. Tryck **Fortsätt vid stycke 3**. | Den börjar vid meningen där du stoppade, inte från styckets början. | J/N |
+| 9k | Spela en text, stäng appen helt (svep bort den) mitt i och öppna den igen. | Raden **Fortsätt …** finns under Senaste och börjar där du var. | J/N |
+| 9l | Pausa med ett tryck på AirPods, lås telefonen och vänta fem minuter. Tryck en gång på AirPods. | Den fortsätter från början av meningen. | J/N |
+| 9m | Ring telefonen från en annan telefon medan den läser. Lägg på. | Den pausar under samtalet. Efteråt fortsätter den av sig själv, eller efter ett tryck. | J/N, och vilket |
+| 9n | Ta ut en AirPod medan den läser. Sätt in den igen. | Den pausar och fortsätter. | J/N |
+| 9o | Ta tid från Start: **Skriv**, **eller fota en sida**, fota en sida anteckningar, **Klar**, **Spela nu**, till första ljudet. | Målet är under 30 sekunder. | Sekunder, och var det tog tid |
+| 9p | Slå på flygplansläge och spela en text som du har spelat förut. | Den börjar direkt, utan nät. | J/N |
+
 ---
 
 **Inte på listan:** röstkommandon, Sömnläget och de långa proven. De finns i `docs/DEVICE-TEST-QUICK.md` och

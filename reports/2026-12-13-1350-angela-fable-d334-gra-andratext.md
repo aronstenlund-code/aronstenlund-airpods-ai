@@ -2,7 +2,7 @@
 
 Angela Fable (moln), 13 dec 2026 13:50. Uppdrag från Deangelo 13:20 (D334), första punkten för 1.1. Kellys ja 10 dec 04:20 med villkoret att Öka kontrast ska fortsätta göra texten mörkare.
 
-Landat i grenen `next` (D335). main är orörd.
+Landat i grenen `next` (D337; först kallat D335, numret byttes när Deangelos D335 kom på main samma kvart). main är orörd.
 
 ## 1. Vad som är gjort
 
@@ -42,7 +42,7 @@ Bild, före överst och efter underst (provsidan, Redigera och Skolans prov i lj
 ## 3. Testresultat
 
 - **iOS build 49108869755 på min gren (69beffdb): grön** i sin helhet (enhetsbygge utan varningar, alla enhetstester, App Store-arkivet). **Verifierat i CI.**
-- Efter det bygget lades två saker till: raden med skolans namn tillbaka till koden som fanns före, och testet `theGreyTextHasItsFourValues`. Testet har gått grönt i iOS build 49109368257 (grenen `fable/next-ipad-bredd`, enhetsbygget och enhetstesterna klara). Bygget på `next` efter landningen prövar alltihop tillsammans; resultatet står på tavlan.
+- Efter det bygget lades två saker till: raden med skolans namn tillbaka till koden som fanns före, och testet `theGreyTextHasItsFourValues`. Testet har gått grönt i iOS build 49109368257 (grenen `fable/next-ipad-bredd`, enhetsbygget och enhetstesterna klara). **iOS build 49111542735 på `next` (fdb4dd79) efter landningen: grön** i sin helhet, med båda sakerna. **Verifierat i CI.** Kelly godkände bilden 13:55.
 - **Fable screens 49108880997** (iPhone 17 Pro, 24 scener, ljust och mörkt): alla 48 bilder genomsedda mot bilderna före. Inget har flyttat sig, inget är avklippt, och det enda som inte skulle ändras men gjorde det var skolans namn (rättat, se ovan). **Verifierat i CI-bilder.**
 - Mätt i bilderna, mörkaste bildpunkten i texten mot grunden: ljust läge 3,4–3,8:1 före och 7,3–9,3:1 efter; mörkt läge 6,0–8,8:1 före och 8,9–12,2:1 efter. Bilderna är sparade med 256 färger, och mätningen ger högre tal än färgens eget värde både före och efter. Talen i tabellen i avsnitt 1 är färgens värden och de som testerna håller fast.
 - `tools/l10n/check.py`: 0 fel. Inga nya texter.

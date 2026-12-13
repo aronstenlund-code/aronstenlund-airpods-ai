@@ -44,3 +44,8 @@ Designfilen, bilderna och köraderna ligger på main, som allt annat i `docs/` o
 ## Nästa
 - Granska Schrutes och Fables bilder från `next` när de kommer.
 - Ke78 väntar fortfarande på namnet.
+
+## Tillägg 13 dec 13:55: Fables grå text och etiketterna på korten
+- **Den grå andratexten på de äldre provskärmarna (Fable, i `next`) är godkänd.** Bilden `reports/2026-12-13-d334-bilder/gra-text-fore-efter.jpg` (grenen next) visar provets skärm, Redigera en fråga och Skolans prov, i ljust och mörkt läge. Den grå raden går att läsa och har samma ton på alla tre skärmarna. Mörkt läge är som förut. *(verifierat i bild; kontrastsiffrorna är Fables mätning)*
+- **Fables förslag är taget:** etiketterna, tipsen och den lilla frågan på vändkorten har appens grå `LumenColor.secondaryText`, inte systemets `.secondary` (3,8:1 på vitt). Det står i `docs/design/vandkort-ipad.md` §1.3, §1.4 och en ny rad före §1.10. Skisserna visar fortfarande systemets grå. Filen gäller.
+
