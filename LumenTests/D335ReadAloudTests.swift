@@ -188,10 +188,10 @@ import Testing
 
     @Test func aWaitThatIsOverIsNotHurriedFor() async throws {
         let (audio, _, cloud, drill) = try rig()
-        var clock = Date()
-        audio.now = { clock }
+        let clock = Clock()
+        audio.now = { clock.at }
         audio.listenerWaits(for: drill)
-        clock += CloudDrillAudio.waitCounts + 1 // the player was closed: nobody has waited for a while
+        clock.at += CloudDrillAudio.waitCounts + 1 // the player was closed: nobody has waited for a while
         let follow = Task { await audio.prepare(drill) }
         await wait { cloud.statusCalls == 1 }
         try await Task.sleep(for: .milliseconds(150))
@@ -287,6 +287,11 @@ import Testing
         var at = Date()
     }
 
+    /// Something a test turns on while a closure looks at it.
+    @MainActor final class Flag {
+        var on = false
+    }
+
     /// T24 L6 said "Ljudet dröjer" after a number of polls; asked more often, that would have come too early.
     @Test func theSlowLineComesAfterItsTimeNotAfterAFewQuickQuestions() async throws {
         let (audio, _, cloud, drill) = try rig(eagerPolls: 1_000)
@@ -310,14 +315,14 @@ import Testing
     @Test func theReaderBeginsAsSoonAsItsSoundIsHere() throws {
         let source = MockSource()
         let timer = MockTimer()
-        var here = false
-        let reader = ReadingPlayer(parts: A172Notes.drill.readingParts, audio: { here ? A172Notes.audio($0) : nil },
+        let here = Flag()
+        let reader = ReadingPlayer(parts: A172Notes.drill.readingParts, audio: { here.on ? A172Notes.audio($0) : nil },
                                    source: source, timer: timer)
         reader.start()
         #expect(reader.phase == .waitingForAudio && source.made.isEmpty)
         reader.lookForSound()
         #expect(reader.phase == .waitingForAudio && source.made.isEmpty, "nothing to read yet")
-        here = true
+        here.on = true
         reader.lookForSound()
         #expect(reader.phase == .reading && source.made.count == 1 && source.last.isPlaying)
         #expect(reader.hasSounded && timer.pending == nil, "the look a second later is not waited for")
@@ -327,12 +332,12 @@ import Testing
 
     @Test func aPausedReaderDoesNotBeginByItself() throws {
         let source = MockSource()
-        var here = false
-        let reader = ReadingPlayer(parts: A172Notes.drill.readingParts, audio: { here ? A172Notes.audio($0) : nil },
+        let here = Flag()
+        let reader = ReadingPlayer(parts: A172Notes.drill.readingParts, audio: { here.on ? A172Notes.audio($0) : nil },
                                    source: source, timer: MockTimer())
         reader.start()
         reader.handle(.long) // paused while it waits
-        here = true
+        here.on = true
         reader.lookForSound()
         #expect(reader.isPaused && source.made.isEmpty)
         reader.handle(.long)
@@ -342,11 +347,11 @@ import Testing
     @Test func theSessionLooksForTheSoundByItself() async throws {
         let source = MockSource()
         let session = A172Notes.session(source)
-        var here = false
-        session.startReading(A172Notes.drill, saying: .init(repeatMinutes: nil)) { here ? A172Notes.audio($0) : nil }
+        let here = Flag()
+        session.startReading(A172Notes.drill, saying: .init(repeatMinutes: nil)) { here.on ? A172Notes.audio($0) : nil }
         let reader = try #require(session.reader)
         #expect(reader.phase == .waitingForAudio)
-        here = true
+        here.on = true
         await wait { reader.phase == .reading } // no timer is fired by hand
         #expect(reader.phase == .reading && source.made.count == 1)
         session.stop()
