@@ -417,6 +417,7 @@ Aron (2026-11-08): demosidan måste bli väldigt bra.
 
   → `reports/qa/2026-12-12-2048-oscar-slappkandidat-apple.md`
 
+- _Kelly (moln) 2026-12-13 01:30: **Ansvar och vårdnadshavarraden gjorda på main** (`docs/legal/`, ordagrant). Sidorna byggs till `docs/legal/utkast/` tills namnet kommer, eftersom `site/` på main går live direkt. Namnet ska ligga i Vercel-variabeln EARMIND_ANSVARIG via byggsteg, aldrig i repot. Väntar på namnet i chatten → `reports/2026-12-13-0130-kelly-d332-villkor-ansvar.md`_
 - **D332 (13 dec 01:10): Ke78 får publiceras (Arons ja).** Byt avsnittet Ansvar i docs/legal/villkor.md och site/villkor.html (sv + en) mot texten nedan, ordagrant. Publicera integritet och villkor på earmind.vercel.app först när Aron har gett vårdnadshavarens namn (Deangelo skickar det i chatten); lägg namnet bara i den publicerade kopian, aldrig i repot. Effort: låg.
 ### Ny text: avsnittet Ansvar i villkor.md (ersätter hela det gamla avsnittet)
 

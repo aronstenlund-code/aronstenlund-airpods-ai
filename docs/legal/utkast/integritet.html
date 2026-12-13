@@ -1,0 +1,109 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integritet · EarMind</title><meta name="robots" content="index"><link rel="icon" href="favicon-32.png">
+<style>:root{--bg:#fff;--ink:#141A2E;--mut:#5E6779;--line:#E3E7EF;--blue:#2346C8;--warn:#FFF3BF}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1218;--ink:#EEF1F7;--mut:#A3ABBA;--line:#262C38;--blue:#7F9BFF;--warn:#4A3F10}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}header{max-width:720px;margin:0 auto;padding:16px 16px 0;display:flex;align-items:center;gap:10px;font-weight:700}
+header img{width:28px;height:28px;border-radius:7px}a{color:var(--blue)}h1{font-size:2rem;line-height:1.15;margin:12px 0 4px}h2{font-size:1.25rem;margin:32px 0 6px}
+p,li{color:var(--ink)}.meta{color:var(--mut);font-size:.9375rem}nav.lang{font-size:.9375rem;margin:8px 0 0}
+mark.o{background:var(--warn);color:inherit;padding:0 3px;border-radius:3px}.o-box{background:var(--warn);border-radius:10px;padding:12px 14px;margin:16px 0;font-size:.9375rem}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}</style></head><body><header><img src="img/ikon-64.webp" alt=""><a href="./" style="color:inherit;text-decoration:none">EarMind</a></header>
+<main><h1>Integritet</h1>
+<p>Senast ändrad den 5 december 2026. <a href="#in-english">In English</a></p>
+<h2 id="kort">Kort</h2>
+<ul>
+<li>Du behöver inget konto med namn eller e-post. Appen skapar ett anonymt konto på din telefon.</li>
+<li>Det du skriver eller fotar skickas till oss och till våra AI-leverantörer för att göra ljud, frågor och svar.</li>
+<li>Foton och dokument sparas inte. Texter, frågor, svar och ljud sparas på ditt konto så att du kan spela dem igen.</li>
+<li>Mikrofonen används bara när du spelar in din egen röst och i lägena som lyssnar. Uppläsning av text och Starta prov använder den aldrig.</li>
+<li>Din egen inspelning, ljudet från en video och det du fotar med Fota anteckningar stannar på telefonen.</li>
+<li>Lägena som lyssnar (Fler lägen, beta) frågar först, visar hela tiden att de lyssnar, och vi sparar inget ljud.</li>
+<li>Vi säljer inga uppgifter och har ingen reklam och ingen spårning.</li>
+</ul>
+<h2 id="vem-som-ansvarar">Vem som ansvarar</h2>
+<p>Personuppgiftsansvarig för EarMind är <mark class="o"><a href="https://earmind.vercel.app/sv/support">namnet på den ansvariga fylls i av Vercel vid publiceringen]</mark>. Frågor om dina uppgifter skickar du via kontaktformuläret på [earmind.vercel.app/support</a>, eller i appen under <strong>Inställningar › Feedback och förslag</strong>.</p>
+<h2 id="ditt-konto">Ditt konto</h2>
+<p>När du öppnar appen första gången skapas ett anonymt konto hos vår databasleverantör Supabase. Kontot har ett id men inget namn, ingen e-post och inget telefonnummer. Id:t knyter dina prov, texter, ljud och krediter till din telefon.</p>
+<h2 id="det-du-skriver-fotar-och-l-gger-till">Det du skriver, fotar och lägger till</h2>
+<ul>
+<li><strong>Säg i AirPods och Läs upp texten:</strong> texten du skriver eller klistrar in skickas till vår server. Ljudet görs av ElevenLabs. Texten och ljudet sparas på ditt konto och på telefonen. Ljudet för en text görs en gång: har någon annan redan exakt samma text med samma röst används samma ljudfil. Filen är kopplad till texten, inte till ditt konto, och raderas inte efter en viss tid.</li>
+<li><strong>Skriv åt mig, Sammanfatta och Komprimera:</strong> ämnet eller texten skickas till vår server och till Anthropic (Claude), som skriver eller kortar texten. Först kontrolleras texten efter tecken på att någon mår mycket dåligt; då får du en stödtext med telefonnummer i stället. Kan servern inte svara gör telefonens egen modell (Apple) det, och då lämnar texten inte telefonen.</li>
+<li><strong>Fråga om EarMind (hjälpen):</strong> frågan skickas till vår server och till Anthropic (Claude), som svarar utifrån appens hjälptext. Frågan sparas inte hos oss.</li>
+<li><strong>Mina svar (i Provläget):</strong> det du spelar in skrivs ut av telefonens egen taligenkänning, och ljudet lämnar aldrig telefonen. Bara texten skickas till Anthropic (Claude), som hjälper dig att skriva eller rätta svaret. Texten sparas inte hos oss; dina sparade svar finns på telefonen.</li>
+<li><strong>Fota anteckningar och "eller fota en sida":</strong> texten läses på telefonen med Apples textigenkänning. Bilden skickas inte och sparas inte.</li>
+<li><strong>Spela in och Spela in själv:</strong> din inspelning sparas bara på telefonen och skickas aldrig till oss.</li>
+<li><strong>Bifoga en video:</strong> ljudet tas ut på telefonen. Videon skickas aldrig och sparas inte; ljudet sparas på telefonen.</li>
+<li><strong>Telefonens röst:</strong> kan ElevenLabs inte läsa upp läser telefonens egen röst, på telefonen.</li>
+<li><strong>Siri:</strong> säger du till exempel "Hej Siri, nästa klipp i EarMind" hanteras det av Apple. EarMind använder inte mikrofonen för det.</li>
+<li><strong>Frågor och svar (Nytt prov):</strong> foton, dokument, länkar och text skickas till vår server och till Anthropic (Claude), som läser materialet och skriver frågor och svar. Fotona och dokumenten används en gång. De raderas direkt när frågorna är gjorda, också om det misslyckas, och det som ändå blir kvar tas bort inom en timme.</li>
+<li><strong>Hur ska det låta?:</strong> texten du skriver där skickas till Anthropic, som lägger till tecken för hur rösten ska låta. Själva texten ändras inte.</li>
+<li><strong>Publicera och dela:</strong> ett prov du delar eller publicerar kan ses av andra. Foton och dokument följer aldrig med. Ditt användarnamn visas bara om du själv slår på det.</li>
+</ul>
+<h2 id="analys-av-fr-gor-och-svar-rapporter-och-delad-historik">Analys av frågor och svar, rapporter och delad historik</h2>
+<ul>
+<li><strong>Frågor och svar i proven</strong> skickas inte till utvecklaren för analys. Har du slagit på Dela historik (nedan) skickas också nya och ändrade frågor och svar ur proven, utan koppling till ditt konto, och de raderas inom 14 dagar.</li>
+<li><strong>Lägena som lyssnar:</strong> har du gett samtycke sparas frågor och svar i högst 14 dagar för att göra svaren bättre, utan koppling till ditt konto. Tal från andra sparas aldrig.</li>
+<li><strong>Rapporter:</strong> trycker du "Fel svar?", säger "rapportera" eller skickar något under Feedback och förslag, får vi frågan, svaret och din kommentar, kopplat till ditt konto, tills ärendet är klart och högst 90 dagar.</li>
+<li><strong>Delad historik:</strong> om du själv slår på den delar du dina frågor och appens svar, kopplat till ditt konto, i högst 12 månader. Slår du av den tas den bort.</li>
+</ul>
+<p>Inget av detta delas med någon annan.</p>
+<h2 id="l-gena-som-lyssnar-fler-l-gen-beta">Lägena som lyssnar (Fler lägen, beta)</h2>
+<ul>
+<li>Innan ett läge som lyssnar startar första gången visar appen vad som händer och frågar om lov. Först därefter frågar iPhone om mikrofonen.</li>
+<li>Så länge appen lyssnar syns en rad överst på varje skärm, med en knapp för att stoppa.</li>
+<li>Ljudet strömmas till ElevenLabs för att bli text. EarMind sparar inte ljudet. ElevenLabs kan behålla det enligt sina egna villkor; vi ber om att det inte loggas, men det gäller bara vissa av deras avtal.</li>
+<li>Texten skickas till Anthropic för att få ett svar. Frågan, svaret och en kort sammanfattning sparas i historiken på telefonen i högst två år (se också Analys ovan).</li>
+<li>Det du ber appen komma ihåg sparas på telefonen.</li>
+<li>Sömnläget sparar sina ljudklipp bara på telefonen.</li>
+</ul>
+<h2 id="kalender-p-minnelser-och-kontakter">Kalender, påminnelser och kontakter</h2>
+<p>I lägena som lyssnar kan du be appen lägga in händelser och påminnelser, berätta vad som finns i kalendern eller ringa en kontakt. Appen frågar om lov först.</p>
+<ul>
+<li><strong>Kalendern:</strong> när du frågar vad som finns skickas de händelser du frågar om (titel, tid och plats, högst 20) till vår server och till Anthropic, för att svaret ska kunna skrivas. Händelserna sparas inte hos oss. Svaret du får kan nämna dem, och det svaret räknas som ett svar i ett läge som lyssnar (se Analys ovan).</li>
+<li><strong>Kontakter:</strong> numret stannar på telefonen. Passar flera kontakter namnet du säger skickas deras namn (högst fyra) till vår server, så att appen kan fråga vem du menar.</li>
+<li><strong>Påminnelser:</strong> appen lägger bara till dem och läser inget.</li>
+</ul>
+<h2 id="k-p">Köp</h2>
+<p>Betalningen sköts av Apple. Vi får uppgifter om köpet (vilken produkt och när) för att ge dig krediter eller veckokortet, men aldrig ditt kort eller ditt namn.</p>
+<h2 id="loggar">Loggar</h2>
+<p>Servern sparar för varje anrop vilken funktion som användes, hur lång tid det tog och vad det kostade, men ingen text. På webbsidan räknas demons frågor per anonym inloggning och per nätverk med en förvrängd (hashad) IP-adress.</p>
+<h2 id="webbsidan">Webbsidan</h2>
+<p>Om du skriver upp dig på väntelistan på earmind.vercel.app sparar vi din e-post, när du gav samtycke och vilken länk du kom från, bara för att berätta när appen finns.</p>
+<h2 id="leverant-rer">Leverantörer</h2>
+<ul>
+<li>Supabase (databas och server), med databasen i Stockholm och funktionerna i Frankfurt.</li>
+<li>Anthropic (Claude), USA.</li>
+<li>ElevenLabs (röst och taligenkänning), USA.</li>
+<li>Apple (köp), Vercel (webbsidan).</li>
+</ul>
+<p>Överföring till USA sker med EU:s standardavtalsklausuler eller ett annat skydd som dataskyddsförordningen godtar, enligt leverantörernas avtal.</p>
+<h2 id="hur-l-nge">Hur länge</h2>
+<p>Texter, prov och ljud finns kvar tills du tar bort dem eller ber oss radera ditt konto. Loggar utan text (funktion, tid och kostnad) sparas tills kontot raderas. Frågor och svar för analys raderas inom 14 dagar, rapporter inom 90 dagar och delad historik inom 12 månader. Väntelistans e-post sparas tills appen finns eller du ber oss ta bort den.</p>
+<h2 id="dina-r-ttigheter">Dina rättigheter</h2>
+<p>Du kan be om att få se, rätta eller radera dina uppgifter, och du kan klaga hos Integritetsskyddsmyndigheten (IMY). Du raderar kontot och allt som hör till det, på telefonen och hos oss, i appen: <strong>Inställningar › Konto › Radera konto</strong>. Det går inte att ångra. Veckokortet avslutas inte av det; säg upp det i Inställningar › ditt namn › Prenumerationer. Vill du se eller rätta något, skriv till oss via kontaktformuläret på <a href="https://earmind.vercel.app/sv/support">earmind.vercel.app/support</a>, eller i appen under <strong>Inställningar › Feedback och förslag</strong>.</p>
+<h2 id="barn">Barn</h2>
+<p>EarMind är gjord för elever från 13 år.</p>
+<h2 id="ndringar">Ändringar</h2>
+<p>Ändras något viktigt säger vi det i appen.</p>
+<hr>
+<h2 id="in-english">In English</h2>
+<p>Last updated 5 December 2026.</p>
+<ul>
+<li><strong>Account:</strong> the app creates an anonymous account on your phone, with no name, email or phone number.</li>
+<li><strong>What you type, snap or add</strong> is sent to our server and to our AI providers to make audio (ElevenLabs) and questions and answers (Anthropic, Claude). Photos and documents are used once and deleted right after; anything left over is removed within an hour. Texts, questions, answers and audio are stored on your account so you can play them again.</li>
+<li><strong>Analysis:</strong> quiz questions and answers are not sent for analysis unless you turn on Share history (then new and edited ones are kept up to 14 days, not linked to your account). In listening modes, with your consent, questions and answers are kept up to 14 days, not linked to your account. Reports you send are kept up to 90 days, shared history (only if you turn it on) up to 12 months. Photos, documents and Say texts are never sent for analysis.</li>
+<li><strong>The microphone</strong> is only used when you record your own voice and in the listening modes. Reading text aloud and Start quiz never use it.</li>
+<li><strong>Stays on your phone:</strong> your own recordings, the sound taken from a video (the video is never uploaded), and notes you snap with Snap your notes (read on the phone with Apple's text recognition).</li>
+<li><strong>Write it for me, Summarize and Compress:</strong> the topic or text goes to our server and to Anthropic (Claude). It is first checked for signs that someone is in crisis; then you get a support message with helplines instead. If the server can't, the phone's own model (Apple) does it and nothing leaves the phone.</li>
+<li><strong>Ask about EarMind (help) and My answers (Quiz mode):</strong> your question goes to our server and to Anthropic (Claude). What you record in My answers is written out by the phone's own speech recognition and the audio never leaves the phone; only the text goes to Claude. Nothing of this is stored by us, and your saved answers stay on your phone.</li>
+<li><strong>Siri:</strong> "Hey Siri, next clip in EarMind" is handled by Apple; EarMind does not use the microphone for it.</li>
+<li><strong>Calendar and contacts (listening modes only):</strong> when you ask what is in your calendar, the events you ask about (up to 20) are sent to our server to write the answer; if several contacts match a name, up to four names are sent so the app can ask which one. Phone numbers are never sent.</li>
+<li><strong>Listening modes (More modes, beta)</strong> ask for permission first and always show a bar while listening. Audio is streamed to ElevenLabs for speech recognition and is not stored by EarMind; ElevenLabs may keep it under its own terms.</li>
+<li><strong>Purchases</strong> are handled by Apple. We receive the purchase details needed to give you credits or the weekly pass, never your card or name.</li>
+<li><strong>No ads, no tracking, no selling of data.</strong></li>
+<li><strong>Providers:</strong> Supabase (Stockholm, Frankfurt), Anthropic (USA), ElevenLabs (USA), Apple, Vercel. Transfers to the USA use the EU Standard Contractual Clauses or another safeguard the GDPR accepts, under the providers' agreements.</li>
+<li><strong>Audio</strong> for a text is made once and reused when someone has exactly the same text and voice; the file is linked to the text, not your account, and is not deleted after a set time.</li>
+<li><strong>Delete your account</strong> and everything on our server in the app: Settings › Account › Delete account. It cannot be undone, and it does not cancel the weekly pass.</li>
+<li><strong>Your rights:</strong> ask to see, correct or delete your data through the contact form at <a href="https://earmind.vercel.app/support">earmind.vercel.app/support</a>, or in the app under <strong>Settings › Feedback and suggestions</strong>. You can complain to the Swedish Authority for Privacy Protection (IMY).</li>
+<li><strong>Controller:</strong> <mark class="o">[namnet på den ansvariga fylls i av Vercel vid publiceringen]</mark>.</li>
+</ul></main></body></html>
