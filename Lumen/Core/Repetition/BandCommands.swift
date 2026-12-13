@@ -2,9 +2,10 @@ import Foundation
 
 /// A179 (D289, D285 point 5): what an own command (D37) can do to the band in "Säg i AirPods".
 enum BandAction: String, CaseIterable, Sendable {
-    /// The next clip (as 2 presses).
+    /// As 2 presses: the next sentence, or the next clip after a recording or a video (D335). Siri: the next clip.
     case next
-    /// The clip that plays, from its beginning.
+    /// The sentence that was just read; a recording or a video from its beginning (D335). Siri: the clip from its
+    /// beginning.
     case again
     /// Stoppa.
     case stop

@@ -443,6 +443,12 @@ final class RepetitionSession {
         updateNowPlaying()
     }
 
+    /// Siri's "Nästa klipp" (A181): the next clip, whatever the clip is (`ReadingPlayer.nextSection`).
+    func readNextSection() {
+        reader?.nextSection()
+        updateNowPlaying()
+    }
+
     /// The own command "igen" (`ReadingPlayer.readAgain`).
     func readAgain() {
         reader?.readAgain()

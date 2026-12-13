@@ -1266,11 +1266,15 @@ final class RepetitionModel {
 
     /// Does what an own command asks of what plays in "Säg i AirPods". False when nothing of it plays.
     @discardableResult
-    func steer(_ action: BandAction) -> Bool {
-        guard steersByCommand, session.reader != nil else { return false }
+    func steer(_ action: BandAction, byClip: Bool = false) -> Bool {
+        guard steersByCommand, let reader = session.reader else { return false }
         switch action {
+        case .next where byClip:
+            session.readNextSection()
         case .next:
             session.remote(.next)
+        case .again where byClip:
+            session.read(fromSection: reader.sectionIndex)
         case .again:
             // D335 (Kelly Ke111 §11): the sentence that was just read; a recording or a video from its beginning.
             session.readAgain()

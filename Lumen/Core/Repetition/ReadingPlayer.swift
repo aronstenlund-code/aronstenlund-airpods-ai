@@ -392,6 +392,22 @@ final class ReadingPlayer {
         jump(to: sections[index].firstSentence)
     }
 
+    /// A181: Siri's "Nästa klipp" is named after the clip, so it goes to the next clip (stycke) also where two presses
+    /// go to the next sentence (D335). After the last clip the band ends or goes round, as after its last sentence.
+    func nextSection() {
+        guard isRunning, phase != .atEnd, !sections.isEmpty else { return }
+        let target = sectionIndex + 1
+        guard target < sections.count else {
+            step("next clip after the last")
+            reachEnd()
+            return
+        }
+        repeatingSection = nil
+        step("next clip → \(target + 1)")
+        let sentence = sections[target].firstSentence
+        if isPaused { place(at: sentence) } else { read(from: sentence) }
+    }
+
     /// "Upprepa stycket": the stycke is read again each time it ends. Nil turns it off.
     func setRepeat(section index: Int?) {
         guard index.map({ sections.indices.contains($0) }) ?? true else { return }
