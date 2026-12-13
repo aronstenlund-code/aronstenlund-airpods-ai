@@ -29,7 +29,7 @@ Oscars S3 i App Store-texten: Säg har Spela in. Byt till:
   microphone. Say in AirPods uses it only when you tap Record. Asking out loud does, after you say yes on the next
   screen."
 
-I 1.1 ersätts raden av punkt 1.
+I 1.1 ersätts raden av punkt 1. **Angela Schrute gör punkt 0** (filen är hennes, 13 dec 15:06).
 
 ---
 
@@ -260,6 +260,7 @@ I dag kan man läsa upp en text på två sätt:
 - **Trycken i all uppläsning:** 1 = paus/fortsätt, **2 = nästa mening, 3 = förra meningen**, oavsett hur många stycken
   texten har (Schrutes f och g). Det gäller AirPods, låsskärmen och spelarens ◀◀ ▶▶. "Säg det där igen" blir då billigt,
   och spelarens rad "Paus · Nästa · Förra" stämmer alltid. Ersätter Ke98 §5 (3 tryck = styckets början).
+  Låsskärmen säger "EarMind · Mening 3 av 4" (med band "Klipp 2 av 3"), aldrig "Stycke". Ersätter A172:s steg per stycke.
 - **Fortsätt vid meningen** (Schrutes 1 och 2) är godkänt. Raden heter "Fortsätt där du slutade" / "Pick up where you
   left off". "Fortsätt vid stycke 3" byts mot samma rad, eftersom ordet stycke inte ska stå i gränssnittet.
 - **Hastighet** finns i bladet Uppspelning (punkt 4) och gäller också den stora läsaren (Schrutes g).
