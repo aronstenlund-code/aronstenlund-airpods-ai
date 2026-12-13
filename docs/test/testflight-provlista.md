@@ -174,9 +174,9 @@ Köp i TestFlight görs i Apples sandlåda: du betalar inget, även om priset st
 | 8b | Något som kändes fel, långsamt eller oklart? | – | Fritt, en rad per sak |
 | 8c | **Sist av allt**, när du inte behöver något mer från testet: **Inställningar › Radera konto**, bekräfta. | Före bekräftelsen: **Radera kontot?** och "Allt du har gjort raderas, både på telefonen och hos oss: prov, texter, ljud, krediter, historik och inställningar. Det går inte att ångra.", och raden om att veckokortet sägs upp i iOS Inställningar. Efteråt: **Kontot är raderat** och "EarMind börjar om som ny på den här telefonen." | J/N + skärmbild av texten före bekräftelsen |
 
-## 9. Version 1.1: anteckningar i örat (20 min, D335)
+## 9. Version 1.1: anteckningar i örat (30 min, D335)
 
-**Bara för ett bygge från grenen `next`**, inte för 1.0. Angela Schrutes rader (2026-12-13). Ha AirPods i och en klocka
+**Bara för ett bygge från grenen `next`**, inte för 1.0. Angela Schrutes rader (2026-12-13); 9q–9v är Toby (moln), T78. Ha AirPods i och en klocka
 med sekunder. Skriv antalet sekunder där det står.
 
 | | Gör | Ska hända | Skicka |
@@ -197,6 +197,12 @@ med sekunder. Skriv antalet sekunder där det står.
 | 9n | Ta ut en AirPod medan den läser. Sätt in den igen. | Den pausar och fortsätter. | J/N |
 | 9o | Ta tid från Start: **Skriv**, **eller fota en sida**, fota en sida anteckningar, **Klar**, **Spela nu**, till första ljudet. | Målet är under 30 sekunder. | Sekunder, och var det tog tid |
 | 9p | Slå på flygplansläge och spela en text som du har spelat förut. | Den börjar direkt, utan nät. | J/N |
+| 9q | **Mer**, **+**, **Lägg till fil**: välj en textfil eller PDF i Filer (På min iPhone eller iCloud Drive). Tryck **Spela nu**. Ta tid från filvalet till första ljudet. | Filens text står i fältet och läses. Ingen text tappas i början. | J/N och sekunder |
+| 9r | **Mer**, **+**, **Klistra in länk**: en riktig artikel (till exempel en nyhetssida). Tryck **Spela nu**. | Artikelns text läses, inte menyer, kakrutor eller reklam. | J/N, och vad som lästes som inte hörde dit |
+| 9s | Kopiera en text i Safari, öppna EarMind, **Skriv**, **Klistra in**. | Frågar telefonen om du tillåter att klistra in: säg Tillåt. Hela texten hamnar i fältet. | J/N, och om frågan kom |
+| 9t | Klistra in en lång text (en hel artikel, minst 30 stycken) och tryck **Spela nu**. Ta tid. Tryck sedan **två** gånger fem gånger i rad. | Första ljudet kommer lika fort som för en kort text. Efter hoppen hörs stycke 6 inom några sekunder, ingen lång tystnad. | J/N och sekunder |
+| 9u | Spela en **ny** lång text. När första stycket hörs: slå på flygplansläge och lyssna vidare. | När stycken utan ljud kommer säger appen det (på skärmen eller i örat). Den blir inte bara tyst. Skriv vad du hörde. | J/N, och vad som hände |
+| 9v | Spela en text halvvägs, tryck **Stoppa**, slå på flygplansläge och tryck **Fortsätt …** under Senaste. | Den fortsätter från meningen där du var, utan nät. | J/N |
 
 ---
 

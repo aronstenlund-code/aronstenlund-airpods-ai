@@ -206,7 +206,13 @@ final class D338ReadAloudTests: XCTestCase {
         // Two presses: the next stycke (stycke 4 starts at sentence 10).
         let next = pressAndRead(2)
         log.append("T78 six stycken, after 2 presses: \(placeLine)")
-        if let next, next.sentence != 10 { ok = miss("2 presses in a text of six stycken went to sentence \(next.sentence), expected 10 (stycke 4)") }
+        // D338 steps by stycke in a Säg text of several stycken; Angela Schrute's next change (2026-12-13 15:15,
+        // angela/spelare-karna) steps by sentence in every text. Either is right; which one is logged.
+        if let next, let from = paused {
+            if next.sentence == 10 { log.append("T78 2 presses: by stycke (D338)") }
+            else if next.sentence == from.sentence + 1 { log.append("T78 2 presses: by sentence (Angela's change after D338)") }
+            else { ok = miss("2 presses in a text of six stycken went from sentence \(from.sentence) to \(next.sentence): neither the next stycke (10) nor the next sentence") }
+        }
         _ = pressAndRead(3)
         log.append("T78 six stycken, after 3 presses: \(placeLine)")
         // Back into stycke 3 for the place to leave (sentence 8), whatever 3 presses did.
@@ -230,7 +236,10 @@ final class D338ReadAloudTests: XCTestCase {
         log.append("T78 say.continue: \(resume.label)")
         var ok = true
         let part = sixLeftAt.map { ($0 - 1) / 3 + 1 }
-        if let part, part > 1, !resume.label.hasPrefix("Fortsätt vid stycke \(part)") { ok = miss("say.continue says '\(resume.label)', expected 'Fortsätt vid stycke \(part)'") }
+        // "Fortsätt vid stycke N" (D338) or always "Fortsätt där du slutade" (Angela's change after D338).
+        if let part, part > 1, !resume.label.hasPrefix("Fortsätt vid stycke \(part)"), !resume.label.hasPrefix("Fortsätt där du slutade") {
+            ok = miss("say.continue says '\(resume.label)', expected 'Fortsätt vid stycke \(part)' or 'Fortsätt där du slutade'")
+        }
         screen("fortsatt-stycke", "Fortsätt vid stycke N")
         guard timed("Fortsätt vid stycke (sparat ljud)", tapping: resume) != nil else { return false }
         Self.press(1); pause(1.5)
