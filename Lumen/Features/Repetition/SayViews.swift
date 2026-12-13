@@ -766,7 +766,8 @@ struct SayInAirPodsField: View {
         // Ke111 §4: what "Mer" held is in the sheet Uppspelning (a style, the voice the server chose, the wheels).
         if SayText.stagedVoicesSheet {
             showsVoices = true
-        } else if SayText.stagedMore || SayText.stagedStyle != nil || SayText.stagedPicked != nil || SayText.stagedWheel != nil {
+        } else if SayText.stagedKeyboard == nil, // the keyboard's own pictures show the field, not the sheet
+                  SayText.stagedMore || SayText.stagedStyle != nil || SayText.stagedPicked != nil || SayText.stagedWheel != nil {
             showsPlayback = true
         }
         if SayText.stagedTopic != nil { askingTopic = true }
@@ -865,14 +866,19 @@ struct SayInAirPodsField: View {
         // Ke111 §2: the grey sentence that stood under it is gone; the field, open under the question, says the rest.
         // The heading is smaller when the band or an opened choice stands there, and on a low screen (an iPhone SE)
         // once there is a text, so that Spela is in sight there too.
+        // (One view for each size: when the same text went from the big size to the small one in the card's
+        // animation, its first letter stood cut at the left edge afterwards. Seen in the pictures of the band,
+        // 2026-12-13, and in older ones.)
+        let big = SayStart.bigQuestion(stand: stand, lowScreen: isLowScreen, isEmpty: isEmpty, plays: playing != nil)
         Text(verbatim: SayStartText.question)
-            .font(SayStart.bigQuestion(stand: stand, lowScreen: isLowScreen, isEmpty: isEmpty, plays: playing != nil) ? .largeTitle.bold() : .title2.bold())
+            .font(big ? .largeTitle.bold() : .title2.bold())
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 4)
             .padding(.bottom, 2)
             .dynamicTypeSize(...DynamicTypeSize.accessibility1) // at the largest text it must not fill the screen
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("say.question")
+            .id(big)
     }
 
     private var partsList: some View {

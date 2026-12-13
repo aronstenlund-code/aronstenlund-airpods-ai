@@ -1,5 +1,6 @@
 #if DEBUG
 import SwiftUI
+import UIKit
 
 /// A79–A81 (Kelly Ke49 §7): the repetition mode's screens for the Simulator screenshots, with a made-up biology exam
 /// (no student text). The screenshot mode uses the mocks (no network, no ElevenLabs).
@@ -327,6 +328,9 @@ enum RepetitionDemo {
         SayText.stagedVoicesSheet = false
         SayText.stagedKeyboard = nil
         SayText.stagedKeyboardNumbers = false
+        // Ke111 §2: the system's paste control is greyed out when there is nothing to paste. Two pictures show it
+        // with a text to paste, the others without.
+        if name == "repSaySimple" || name == "repSayStart" { UIPasteboard.general.string = "Fotosyntesen" } else { UIPasteboard.general.items = [] }
         // A83: demo schools and publications instead of the server; my school is set except for the empty list.
         model.publishing = DemoPublishing(empty: name == "repSchoolsEmpty", failure: DemoPublishing.failure(for: name),
                                           noSchools: name == "repSchoolSearchNone")
