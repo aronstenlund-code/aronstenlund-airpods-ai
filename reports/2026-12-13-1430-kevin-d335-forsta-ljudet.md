@@ -105,6 +105,14 @@ Första ljudet för ett stycke ≈ `wait_ms + speak_ms + store_ms` för filen me
   - förslag om en status med `wait_ms: 8000` i taget i stället för 1/s;
   - delningen väntar på beslut.
 
+### Tillägg 14:35: Angela Schrutes svar på mina tre frågor (läst i appens kod, inget mätt)
+
+1. **Säg i AirPods** och **Fota anteckningar** gör ett enda anrop: `/drill save` med `kind text`, `said` och `start:true`. Sedan följer `status` och nedladdning per del. **Läs upp texten** går `/exam read` → save → start → status. /tts-strömning används bara av lyssnarlägets svar, så D335 krockar inte med `/tts`.
+2. Appen delar per radbrytning, utan längsta längd per del. En inklistrad paragraf eller en tät fotad sida blir därför en enda lång första del.
+3. Att dela första delen i två filer kräver två items i svaret. Appen jämför sina delar med serverns per position och text, så fler items än appen skickade ses i dag som en ändrad text. Angela bygger appens sida om ett svarsformat bestäms.
+
+Angelas alternativ, "två steg men en fil", ger inget tidigare första ljud: appen kan inte spela en fil förrän hela filen finns. Delningen kräver alltså Deangelos ja och ett gemensamt svarsformat (två items, märkta som ett stycke).
+
 ## Nästa session
 
 - Driftsättningslistan, efter token: funktionerna `drill` och `tts` från `next` kommer med först när next slås in i main (D334: main = 1.0, bara rättningar). Inget i listan för 1.0 ändras.
