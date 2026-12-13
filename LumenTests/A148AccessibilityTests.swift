@@ -84,6 +84,21 @@ import UIKit
         }
     }
 
+    // Angela Schrute (13 Dec): without Increase Contrast the grey is exactly what it was, on every screen.
+    @Test func theGreyTextHasItsFourValues() {
+        func hex(dark: Bool, high: Bool) -> String {
+            let traits = UITraitCollection(userInterfaceStyle: dark ? .dark : .light)
+                .modifyingTraits { $0.accessibilityContrast = high ? .high : .normal }
+            var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+            UIColor(LumenColor.secondaryText).resolvedColor(with: traits).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+            return String(format: "%02X%02X%02X", Int((red * 255).rounded()), Int((green * 255).rounded()), Int((blue * 255).rounded()))
+        }
+        #expect(hex(dark: false, high: false) == "5C5C63", "as before 1.1")
+        #expect(hex(dark: true, high: false) == "ABABB3", "as before 1.1")
+        #expect(hex(dark: false, high: true) == "45454B")
+        #expect(hex(dark: true, high: true) == "C7C7CE")
+    }
+
     @Test func theRedTextPassesAAWhereRaderaKontoStands() {
         for dark in [false, true] {
             #expect(contrast(LumenColor.redText, on: .secondarySystemGroupedBackground, dark: dark) >= 4.5)

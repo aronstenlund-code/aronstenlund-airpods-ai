@@ -11,6 +11,8 @@ enum ReadableColumn {
     static let gutter: CGFloat = 20
     /// The main button at the bottom follows the column but is never wider than this.
     static let mainButton: CGFloat = 440
+    /// Ke110 §2.3: a flip card is at most this wide, in the middle.
+    static let card: CGFloat = 560
 
     /// The margin on each side that leaves `column` in the middle of `width`. Nil: no column, the screen as it is.
     static func margin(in width: CGFloat, column: CGFloat = ReadableColumn.width) -> CGFloat? {
