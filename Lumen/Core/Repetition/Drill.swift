@@ -119,6 +119,9 @@ struct Drill: Codable, Identifiable, Equatable, Sendable {
     /// A105: "Mening 5 av 9".
     var sentenceCount: Int { items.reduce(0) { $0 + $1.readingSentences.count } }
 
+    /// D335: every sentence of the text in order, to find a saved place by its words (`ReadingProgress.place`).
+    var readingTexts: [String] { items.flatMap(\.readingSentences) }
+
     /// A105 (D185): a new text from `/exam read`'s parts, saved like an exam (`RepetitionModel.save`).
     static func text(title: String, summary: DrillSummary, parts: [DrillItem]) -> Drill {
         var drill = Drill(title: title, summary: summary, items: parts)

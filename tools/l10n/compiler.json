@@ -6331,16 +6331,6 @@
 {
 "comment": "",
 "file": "NoteParts",
-"key": "Tryck 2 gånger för nästa stycke, 3 för förra."
-},
-{
-"comment": "",
-"file": "NoteParts",
-"key": "Fortsätt vid stycke %lld"
-},
-{
-"comment": "",
-"file": "NoteParts",
 "key": "Spelar från den här delen"
 },
 {
@@ -8707,11 +8697,6 @@
 "comment": "",
 "file": "RepetitionSession",
 "key": "EarMind · %@ · %lld av %lld"
-},
-{
-"comment": "",
-"file": "RepetitionSession",
-"key": "EarMind · %@ · mening %lld av %lld"
 },
 {
 "comment": "",

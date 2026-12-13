@@ -8035,19 +8035,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "EarMind · %@ · mening %lld av %lld": {
+    "EarMind · Mening %lld av %lld": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "EarMind · %@ · sentence %lld of %lld"
+            "value": "EarMind · Sentence %lld of %lld"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "EarMind · %@ · mening %lld av %lld"
+            "value": "EarMind · Mening %lld av %lld"
           }
         }
       },
@@ -9129,24 +9129,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fortsätt där du slutade"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Fortsätt vid stycke %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Continue at part %lld"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fortsätt vid stycke %lld"
           }
         }
       },
@@ -29042,6 +29024,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Tryck 2 gånger för nästa mening, 3 för förra.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Press twice for the next sentence, three times for the previous one."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryck 2 gånger för nästa mening, 3 för förra."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Tryck 2 gånger för nästa mening.": {
       "extractionState": "manual",
       "localizations": {
@@ -29055,24 +29055,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tryck 2 gånger för nästa mening."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Tryck 2 gånger för nästa stycke, 3 för förra.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Press twice for the next part, three times for the previous one."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tryck 2 gånger för nästa stycke, 3 för förra."
           }
         }
       },

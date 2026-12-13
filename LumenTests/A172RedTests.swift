@@ -8,15 +8,16 @@ import Testing
 @Suite struct A172RedTests {
     typealias MockSource = A78RepetitionTests.MockSource
 
-    @Test func twoPressesGoToTheNextStycke() throws {
+    /// D335 (Kelly Ke111 §11, replaces A172's step by stycke): 2 presses = the next sentence in a said text too.
+    @Test func twoPressesGoToTheNextSentence() throws {
         let source = MockSource()
         let session = A172Notes.session(source)
         session.startReading(A172Notes.drill, saying: .init(repeatMinutes: nil)) { A172Notes.audio($0) }
         let reader = try #require(session.reader)
         #expect(source.last.url.lastPathComponent == "n0.mp3")
         session.press(.short)
-        #expect(reader.position?.part == 2, "the next stycke (the paragraph without a heading), not the next sentence")
-        #expect(source.last.url.lastPathComponent == "n2.mp3")
+        #expect(reader.sentenceIndex == 1 && reader.position?.part == 1, "the next sentence, not the next stycke")
+        #expect(source.last.url.lastPathComponent == "n1.mp3")
     }
 
     @Test func aNewSpeedIsHeardAtOnce() throws {

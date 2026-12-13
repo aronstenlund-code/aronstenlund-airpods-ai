@@ -801,6 +801,10 @@ final class CloudDrillAudio: DrillAudioProviding {
     @ObservationIgnored private var waitedFor: [UUID: Date] = [:]
     /// The clock (tests set it).
     @ObservationIgnored var now: @MainActor () -> Date = { Date() }
+    /// D335 (Oscar): a text's arrived files are kept at most this often (`keepArrived`).
+    @ObservationIgnored var keepEvery: Duration = .milliseconds(500)
+    @ObservationIgnored private var toKeep: [UUID: Drill] = [:]
+    @ObservationIgnored private var keeping: Task<Void, Never>?
     /// A wait counts for this long after it was last said.
     static let waitCounts: TimeInterval = 3
     /// D335 (Kevin, `wait_ms`): while someone waits, the server is asked to hold its answer this long, until one more
@@ -1272,13 +1276,34 @@ final class CloudDrillAudio: DrillAudioProviding {
             }
             if exists(name) { drill.cueAudio = name }
         }
+        toKeep[drill.id] = nil // the one who asked saves all of it now; an older copy must not be saved after that
         return drill
     }
 
     /// D335 (a fast start): a file that has just been fetched is kept with its exam at once, so the player can begin
     /// with the first part while the rest is still being fetched (before, a text of ten parts was silent until all
     /// ten were here). Not when the exam was removed or its text changed meanwhile: the follow's own save decides then.
+    ///
+    /// Oscar (13 dec): at most one save per `keepEvery`. Every save writes all exams, and a long text has up to 150
+    /// files. The first file is saved at once (the fast start); what comes within the half second is saved when it
+    /// is over, also while the next file is still on its way.
     private func keepArrived(_ drill: Drill) {
+        guard keeping == nil else {
+            toKeep[drill.id] = drill
+            return
+        }
+        keep(drill)
+        keeping = Task { [weak self, keepEvery] in
+            try? await Task.sleep(for: keepEvery)
+            guard let self, !Task.isCancelled else { return }
+            self.keeping = nil
+            let waiting = self.toKeep.values
+            self.toKeep = [:]
+            for drill in waiting { self.keepArrived(drill) }
+        }
+    }
+
+    private func keep(_ drill: Drill) {
         guard let stored = store.drill(drill.id), stored.items.count == drill.items.count,
               zip(stored.items, drill.items).allSatisfy({ $0.question == $1.question && $0.sameText(as: $1) }) else { return }
         store.save(drill)

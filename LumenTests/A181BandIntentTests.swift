@@ -57,6 +57,29 @@ import Testing
         #expect(stage.source.last === player, "the file that was open, moved back")
     }
 
+    /// D335: two presses step by sentence in a text clip (Kelly Ke111 §11). Siri's two are named after the clip and
+    /// keep to it.
+    @Test func inTextClipsSiriStillStepsByClip() async throws {
+        let stage = try A174.Stage()
+        try stage.voiced(["Ett.", "Två.", "Tre.", "Fyra."])
+        stage.band.addText("Ett.\nTvå.")
+        stage.band.addText("Tre.\nFyra.")
+        #expect(await stage.band.play(.untilStopped) == .playing)
+        wire(stage)
+        _ = try await NextBandClipIntent().perform()
+        #expect(stage.band.playing?.clip == 2, "the next clip, not the next sentence of the first")
+        #expect(stage.source.last.url.lastPathComponent == stage.voice.url(text: "Tre.").lastPathComponent)
+        stage.session.press(.short) // two presses: the clip's second sentence
+        #expect(stage.source.last.url.lastPathComponent == stage.voice.url(text: "Fyra.").lastPathComponent)
+        _ = try await RepeatBandClipIntent().perform()
+        #expect(stage.band.playing?.clip == 2 && stage.source.last.isPlaying)
+        #expect(stage.source.last.url.lastPathComponent == stage.voice.url(text: "Tre.").lastPathComponent, "the clip from its beginning")
+        // On the last clip the band goes round.
+        _ = try await NextBandClipIntent().perform()
+        #expect(stage.band.playing?.clip == 1 && stage.session.readingLap == 2)
+        stage.model.end()
+    }
+
     @Test func stopIsStoppa() async throws {
         let stage = try await playing(clips: 2)
         wire(stage)
