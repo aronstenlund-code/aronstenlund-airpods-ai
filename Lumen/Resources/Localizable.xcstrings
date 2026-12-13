@@ -6771,24 +6771,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Du kan spela in här vad du vill säga, eller så kan du bifoga en video, så tar vi ut ljudet och spelar det i dina AirPods.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "You can record what you want to say here, or attach a video, and we'll take out the sound and play it in your AirPods."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du kan spela in här vad du vill säga, eller så kan du bifoga en video, så tar vi ut ljudet och spelar det i dina AirPods."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Du kan spela in själv och bifoga video utan det här.": {
       "extractionState": "manual",
       "localizations": {
@@ -9134,6 +9116,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Fota": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Snap"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fota"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Fota anteckningar": {
       "extractionState": "manual",
       "localizations": {
@@ -11444,6 +11444,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Har du veckokortet? Det avslutas inte när kontot raderas. Säg upp det i Inställningar › ditt namn › Prenumerationer."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Hastighet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Speed"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hastighet"
           }
         }
       },
@@ -15230,6 +15248,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Krediterna räcker inte": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Not enough credits"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krediterna räcker inte"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Krediterna räcker inte till det här provet.": {
       "extractionState": "manual",
       "localizations": {
@@ -16142,6 +16178,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Ljudet spelas i dina AirPods.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The sound plays in your AirPods."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ljudet spelas i dina AirPods."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Ljudet stannar på din telefon. Det är gratis.": {
       "extractionState": "manual",
       "localizations": {
@@ -16742,24 +16796,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lägg till kommando"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Lägg till material": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Add material"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lägg till material"
           }
         }
       },
@@ -18776,6 +18812,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "När ska det börja?"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "När, hur länge, röst och hastighet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "When, how long, voice and speed"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "När, hur länge, röst och hastighet"
           }
         }
       },
@@ -21140,6 +21194,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Rensa texten": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Clear the text"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rensa texten"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Replace command": {
       "extractionState": "manual",
       "localizations": {
@@ -22944,19 +23016,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Skriv eller klistra in här": {
+    "Skriv eller klistra in dina anteckningar": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Type or paste here"
+            "value": "Type or paste your notes"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skriv eller klistra in här"
+            "value": "Skriv eller klistra in dina anteckningar"
           }
         }
       },
@@ -24402,6 +24474,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spela i %@"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Spela i AirPods": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Play in AirPods"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela i AirPods"
           }
         }
       },
@@ -25903,6 +25993,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stycke %lld av %lld"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Stycken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Parts"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stycken"
           }
         }
       },
@@ -29557,6 +29665,42 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Upprepningar kostar inget. En ny röst blir nytt ljud.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Repeats are free. A new voice makes new sound."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upprepningar kostar inget. En ny röst blir nytt ljud."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Uppspelning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Playback"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uppspelning"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Use the goals in answers": {
       "extractionState": "manual",
       "localizations": {
@@ -30348,24 +30492,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vi tar bara ljudet. Videon lämnar inte din telefon. Det är gratis."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Vi tar ut ljudet och spelar det i dina AirPods.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "We take out the sound and play it in your AirPods."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vi tar ut ljudet och spelar det i dina AirPods."
           }
         }
       },
@@ -31434,24 +31560,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "det"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "eller fota en sida": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "or snap a page"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "eller fota en sida"
           }
         }
       },

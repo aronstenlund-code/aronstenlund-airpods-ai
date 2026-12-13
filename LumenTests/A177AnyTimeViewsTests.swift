@@ -78,14 +78,6 @@ import Testing
         #expect(SayStartText.change == "Ändra")
     }
 
-    /// Pictures at the largest text (2026-12-01): one and a half choice fit the first screen. There a choice says its
-    /// title only; a text that is already written is always said.
-    @Test func atTheLargestTextAChoiceSaysItsTitleOnly() {
-        #expect(SayStart.showsChoiceLine(largeText: false, hasDraft: false))
-        #expect(!SayStart.showsChoiceLine(largeText: true, hasDraft: false))
-        #expect(SayStart.showsChoiceLine(largeText: true, hasDraft: true) && SayStart.showsChoiceLine(largeText: false, hasDraft: true))
-    }
-
     /// Kelly (2026-12-09): while the sound is made Spela was grey with only a spinner. It says "Gör ljudet …" then;
     /// not while the sheet about third-party AI is up (nothing is made before the answer), and never when it is
     /// "Försök igen".

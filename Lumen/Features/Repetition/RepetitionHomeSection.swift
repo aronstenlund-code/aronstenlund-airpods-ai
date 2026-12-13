@@ -30,6 +30,8 @@ struct RepetitionHomeSection: View {
     @State private var showsLaunchOffer = false // A161 (D259)
     @State private var opensShopAfterOffer = false
     @State private var showsShop = false
+    /// Ke111 §2: what the field says to Start: there is a text in it, and the credits do not reach for it.
+    @State private var stage = SayStage()
     /// A165 (D263): the deck whose screen is up, and the deck to practise once that screen has closed.
     @State private var ownDeck: OwnDeckSheet?
     /// A168: "Öva de 3 igen" was pressed; it starts when the summary sheet is down.
@@ -43,8 +45,6 @@ struct RepetitionHomeSection: View {
     @State private var pastedCode = ""
     @AppStorage("repetition.controlsChecked") private var controlsChecked = false
     @AppStorage("repetition.textControlsChecked") private var textControlsChecked = false // A106 (Ke63 §4.1)
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     private var reduceMotion: Bool { SayMotion.reduces(systemReduceMotion) }
 
@@ -132,15 +132,16 @@ struct RepetitionHomeSection: View {
                     // D313: the ground comes when the keys are there. Laid out at once it reached down to the
                     // screen's edge and emptied the lower half of the screen before the keys had come up.
                     .background {
-                        (scheme == .dark ? SayText.fieldDark : SayText.field)
+                        Color(.systemGroupedBackground) // Ke111: the screen's own ground, in light and dark
                             .opacity(foot == .filled ? 1 : 0)
                             .ignoresSafeArea(.all, edges: .bottom)
                     }
                     .animation(.easeOut(duration: 0.15), value: keyboardHasArrived) // a fade, nothing moves
                     .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { keyboardStripBottom = $0 }
                     .accessibilityHidden(true)
-            } else if hasList || showsMoreModes {
-                bottomRow
+            } else if (hasList || showsMoreModes),
+                      !SayStart.hidesBottomRow(fieldHasText: stage.fieldHasText, keyboardIsUp: keyboardIsUp) {
+                bottomRow // Ke111 §2: not while there is a text in the field; then Spela is the screen's one button
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { note in
@@ -163,6 +164,9 @@ struct RepetitionHomeSection: View {
             keyboardTop = SayKeyboard.top(from: note)
         }
         .toolbar { barItems }
+        // A141 (D224, K98): the welcome credits are asked for once per installation, when Start is first shown.
+        // (The capsule that asked is gone from Start, Ke111 §2.)
+        .task { await model.shop?.claimWelcome() }
         .sheet(isPresented: $isCreating, onDismiss: { openOwnDecksIfAsked() }) { // A165: the free way, asked for in Nytt prov
             NewDrillView(model: model) { drill in opened = drill.id }
         }
@@ -258,29 +262,38 @@ struct RepetitionHomeSection: View {
                     .accessibilityLabel("Testläget är på. Öppna inställningar")
             }
         }
-        if !testModeOn, model.quota != nil {
-            // A117 (D205, Ke69): the month's questions, where one can see them. (With the test mode on, its word
-            // stands here.)
-            ToolbarItem(placement: .topBarLeading) { CreditsCapsule(model: model) }
+        if !testModeOn {
+            // Ke111 §2: the credits are not counted on Start (what a text costs stands by its button). They come
+            // here only when they do not reach for the text in the field, in orange words that open the shop.
+            // Otherwise a small menu: the shared exam's link, and the way to the credits.
+            ToolbarItem(placement: .topBarLeading) {
+                if stage.creditsShort {
+                    Button { showsShop = true } label: {
+                        Text(verbatim: SayStartText.notEnough + " · " + ShopText.refill).font(.subheadline)
+                    }
+                    .tint(SayText.warn)
+                    .accessibilityIdentifier("say.short.bar")
+                } else {
+                    Menu {
+                        Button("Öppna länk", systemImage: "link") { askingCode = true }
+                        if let quota = model.quota {
+                            Button(CreditsText.capsule(quota), systemImage: "creditcard") { showsShop = true }
+                        }
+                    } label: {
+                        Label("Mer", systemImage: "ellipsis.circle")
+                    }
+                    .accessibilityIdentifier("start.more")
+                }
+            }
         }
         ToolbarItem(placement: .topBarTrailing) {
             Button(action: onSettings) {
                 Label("Inställningar", systemImage: "gearshape")
             }
         }
-        if typeSize.isAccessibilitySize, !model.examDrills.isEmpty {
-            // Kelly S3: with the accessibility sizes the bottom row has room for Nytt prov only.
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    Button("Öppna länk", systemImage: "link") { askingCode = true }
-                } label: {
-                    Label("Mer", systemImage: "ellipsis.circle")
-                }
-            }
-        }
     }
 
-    /// The bottom row, as in Påminnelser: Nytt prov to the left with its text, Öppna länk to the right; without an
+    /// The bottom row, as in Påminnelser: Nytt prov to the left with its text (Öppna länk is in the ⋯ menu, Ke111 §2); without an
     /// exam, Fler lägen. Kelly S3: a fixed row with the system's material and a hairline, not a floating toolbar
     /// (in iOS 26 the toolbar's buttons lay over the text and over Starta prov, CI 43531494112).
     private var bottomRow: some View {
@@ -304,10 +317,6 @@ struct RepetitionHomeSection: View {
                     .fontWeight(.semibold)
                 }
                 Spacer(minLength: 0)
-                if !typeSize.isAccessibilitySize {
-                    Button("Öppna länk") { askingCode = true }
-                        .accessibilityHint("Öppnar ett prov som någon har delat med dig")
-                }
             }
         }
         .frame(minHeight: 44)
@@ -405,7 +414,7 @@ struct RepetitionHomeSection: View {
 
     /// A115 (D203, Ke69): "Säg i AirPods" is the first thing on Start, above Nästa prov.
     private var sayField: some View {
-        SayInAirPodsField(model: model)
+        SayInAirPodsField(model: model, stage: stage)
     }
 
     private var examList: some View {

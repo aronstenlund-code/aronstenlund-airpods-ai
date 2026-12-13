@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 
 // A173 (D280, Kelly Ke99 `docs/design/sag-enkelt.md`): "Säg i AirPods" so simple that a child understands it: one
 // question, three big choices, two small questions and one button. What the screen shows and says is decided here,
@@ -187,10 +188,6 @@ enum SayStart {
     /// screens the rows stand as they are.
     static func foldsAnswers(lowScreen: Bool, unfolded: Bool) -> Bool { lowScreen && !unfolded }
 
-    /// At the largest text sizes a choice says its title only, so the three choices are in sight together (pictures
-    /// of 2026-12-01: one and a half choice fit the screen). A draft is always said: the text is still there.
-    static func showsChoiceLine(largeText: Bool, hasDraft: Bool) -> Bool { hasDraft || !largeText }
-
     /// D289 (Deangelo 2026-12-01, after Kelly's Ke102): the row "Egna kommandon" under Mer is not shown until one's
     /// own words steer the band (Angela Schrute's A179). Today the commands are heard only in the listening modes, and
     /// "Säg i AirPods" has no microphone while something plays, so the row would promise what does not happen.
@@ -204,14 +201,93 @@ enum SayStart {
         let all = [voice, word, tempo].compactMap { $0 }.filter { !$0.isEmpty }
         return all.isEmpty ? nil : all.joined(separator: " · ")
     }
+
+    // MARK: Ke111 (D335, Kelly's review `docs/design/genomgang-1-1.md` §2–§4)
+
+    /// What stands under the question. Ke111 §2: the field for the notes lies open, nothing is chosen first. A
+    /// recording and a video open where the field stood; with clips on the band the band stands there (A178), and
+    /// "Skriv" on it opens the field. What plays has its card above all of it (§6): the field stays under it, the
+    /// band and an opened choice step aside until it has stopped.
+    enum Stand: Equatable, Sendable {
+        case field
+        case band
+        /// Spela in or Bifoga en video.
+        case open(SayChoice)
+        /// Only the card of what plays.
+        case nothing
+    }
+
+    static func stand(chosen: SayChoice?, plays: Bool, bandShown: Bool, offered: [SayChoice]) -> Stand {
+        if let chosen, chosen != .write, offered.contains(chosen) { return plays ? .nothing : .open(chosen) }
+        if chosen == nil, bandShown { return plays ? .nothing : .band }
+        return .field
+    }
+
+    /// The field was opened from the band ("Skriv" under Lägg till fler): it then has a way back to the band.
+    static func goesBackToBand(chosen: SayChoice?, bandShown: Bool) -> Bool { chosen == .write && bandShown }
+
+    /// Ke111 §2: Spela in and Bifoga en video are two plain rows under the empty field. With a text there is one
+    /// button instead; nothing is recorded while something plays; and the band has its own three choices.
+    static func rows(isEmpty: Bool, plays: Bool, bandShown: Bool, offered: [SayChoice]) -> [SayChoice] {
+        guard isEmpty, !plays, !bandShown else { return [] }
+        return offered.filter { $0 != .write }
+    }
+
+    /// The third button under the field. Ke111 §2: "Skriv åt mig" becomes "Sammanfatta" when the text is long enough
+    /// to shorten (`SayCompression.offers`), and after it "Ångra".
+    enum Helper: Equatable, Sendable { case write, summarize, undo }
+
+    static func helper(canUndo: Bool, offersSummary: Bool, hasWriter: Bool) -> Helper? {
+        if canUndo { return .undo }
+        guard hasWriter else { return nil }
+        return offersSummary ? .summarize : .write
+    }
+
+    /// Kelly Ke104 (3): the screen's one question is its big heading while the open field stands under it. It is
+    /// smaller when the band or an opened choice stands there, and on a low screen once there is a text or something
+    /// plays, so that Spela is in sight there too.
+    static func bigQuestion(stand: Stand, lowScreen: Bool, isEmpty: Bool, plays: Bool) -> Bool {
+        stand == .field && !(lowScreen && (!isEmpty || plays))
+    }
+
+    /// Ke111 §3: the field shows at most six rows and then "…". Four on a low screen (an iPhone SE) and three at
+    /// the largest text sizes, so the button is in sight without scrolling (Ke104 part 2).
+    static func fieldRows(lowScreen: Bool, largeText: Bool) -> Int { largeText ? 3 : lowScreen ? 4 : 6 }
+
+    /// Ke111 §2: the empty field is at least this high (it is seen to be a place to write in).
+    static func fieldMinHeight(lowScreen: Bool) -> Double { lowScreen ? 72 : 104 }
+
+    /// The line under the button: when and how long, who reads, what it costs. An unknown part leaves no gap.
+    static func line(summary: String, voice: String?, cost: String?) -> [String] {
+        [summary, voice, cost].compactMap { $0 }.filter { !$0.isEmpty }
+    }
+
+    /// Ke111 §2: the bottom row of Start (Nytt prov) lay over the card's lower part on a small phone. It is hidden
+    /// while the field has a text or the keyboard is up.
+    static func hidesBottomRow(fieldHasText: Bool, keyboardIsUp: Bool) -> Bool { fieldHasText || keyboardIsUp }
+
+    /// Ke111 §4: "När?" as the system's segments: Nu · Om en timme · a time of one's own.
+    static func whenSegment(_ when: SayWhen) -> Int {
+        switch when {
+        case .now: 0
+        case .inAnHour: 1
+        case .at: 2
+        }
+    }
+}
+
+/// Ke111 §2: what Start needs to know about the field: the bottom row steps aside while it has a text, and the
+/// credits come back to the bar only when they do not cover that text. Set by the field, read by Start.
+@MainActor
+@Observable
+final class SayStage {
+    var fieldHasText = false
+    var creditsShort = false
 }
 
 /// Kelly's words (Ke99 §8). No technical words on the first screen.
 enum SayStartText {
     static var question: String { String(localized: "Vad vill du höra i örat?") }
-    static var intro: String {
-        String(localized: "Du kan spela in här vad du vill säga, eller så kan du bifoga en video, så tar vi ut ljudet och spelar det i dina AirPods.")
-    }
 
     static func title(_ choice: SayChoice) -> String {
         switch choice {
@@ -223,11 +299,59 @@ enum SayStartText {
 
     static func line(_ choice: SayChoice) -> String {
         switch choice {
-        case .write: String(localized: "Skriv själv, eller låt oss skriva åt dig.")
+        case .write: String(localized: "Skriv själv, eller låt oss skriva åt dig.") // (the band's own row; the field has no line)
         // D281 (Aron): what one records is played just as it is: no made voice and no credits.
         case .record: String(localized: "Din egen röst, gratis.")
-        case .video: String(localized: "Vi tar ut ljudet och spelar det i dina AirPods.")
+        case .video: String(localized: "Ljudet spelas i dina AirPods.") // Ke111 §2: one row's worth
         }
+    }
+
+    // Ke111 (D335) §2–§4
+    static var notesPrompt: String { String(localized: "Skriv eller klistra in dina anteckningar") }
+    static var paste: String { String(localized: "Klistra in") }
+    static var snap: String { String(localized: "Fota") }
+    static var clear: String { String(localized: "Rensa texten") }
+    static var playInAirPods: String { String(localized: "Spela i AirPods") }
+    static var notEnough: String { String(localized: "Krediterna räcker inte") }
+    static var playback: String { String(localized: "Uppspelning") }
+    static var voice: String { String(localized: "Röst") }
+    static var speedTitle: String { String(localized: "Hastighet") }
+    static var time: String { String(localized: "Tid") }
+    static var repeatsAreFree: String { String(localized: "Upprepningar kostar inget. En ny röst blir nytt ljud.") }
+    static var openLink: String { String(localized: "Öppna länk") }
+    /// What VoiceOver says "Ändra" leads to.
+    static var changeHint: String { String(localized: "När, hur länge, röst och hastighet") }
+    /// Ke111 §6: where the reading is, on the card of what plays: "Mening 4 av 12".
+    static func sentence(_ number: Int, of count: Int) -> String { String(localized: "Mening \(number) av \(count)") }
+
+    /// The one button follows when it plays (Ke99/Ke103): "Spela i AirPods" now, else "Spela om en timme",
+    /// "Spela 07:00", "Spela i morgon 07:00". How long stands in the line under it.
+    static func playNow(_ when: SayWhen, now: Date = Date(), calendar: Calendar = .current, locale: Locale = .current) -> String {
+        when == .now ? playInAirPods : play(when, .once, now: now, calendar: calendar, locale: locale)
+    }
+
+    /// What the button says while Spela waits (as `playTitle`, without the length).
+    static func mainTitle(starting: Bool, sheetIsUp: Bool, canRetry: Bool, when: SayWhen) -> String {
+        if canRetry { return String(localized: "Försök igen") }
+        if starting, !sheetIsUp { return String(localized: "Gör ljudet …") }
+        return playNow(when)
+    }
+
+    /// How long, as it stands after the time in the line: "en gång", "i en kvart", "i 1 tim 30 min".
+    static func lengthWords(_ howLong: SayHowLong) -> String {
+        switch howLong {
+        case .once: String(localized: "en gång")
+        case .minutes(15): String(localized: "i en kvart")
+        case .minutes(60): String(localized: "i en timme")
+        case .minutes(let minutes): String(localized: "i \(length(minutes))")
+        case .untilStopped: String(localized: "tills jag stoppar")
+        }
+    }
+
+    /// The first words of the line under the button: "Nu, en gång", "Om en timme, i en kvart".
+    static func summary(_ when: SayWhen, _ howLong: SayHowLong, now: Date = Date(), calendar: Calendar = .current,
+                        locale: Locale = .current) -> String {
+        String(localized: "\(title(when, now: now, calendar: calendar, locale: locale)), \(lengthWords(howLong))")
     }
 
     // Spela in (Ke99 §2b)
@@ -276,7 +400,6 @@ enum SayStartText {
     }
 
     // Skriv eller klistra in
-    static var fieldPrompt: String { String(localized: "Skriv eller klistra in här") }
     static var writeForMe: String { String(localized: "Skriv åt mig") }
     static var writing: String { String(localized: "Skriver …") }
     static var summarize: String { String(localized: "Sammanfatta") }
@@ -284,7 +407,6 @@ enum SayStartText {
     static var about: String { String(localized: "Vad ska det handla om?") }
     static var example: String { String(localized: "T.ex. glosor vecka 12, eller fotosyntesen för åk 8") }
     static var write: String { String(localized: "Skriv") }
-    static var orSnap: String { String(localized: "eller fota en sida") }
     static var written: String { String(localized: "Skrivet åt dig. Ändra om du vill.") }
     static var summarized: String { String(localized: "Kortare nu. Ändra om du vill.") }
     /// Ke102 (D286): neither the server nor the phone's model could write: a way on is said.

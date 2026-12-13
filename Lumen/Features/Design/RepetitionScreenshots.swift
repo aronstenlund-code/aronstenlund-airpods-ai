@@ -565,7 +565,7 @@ enum RepetitionDemo {
         // A184: after "Inte nu" the phone's own voice reads, and the same line stands under Spela.
         SayText.stagedPhoneVoice = name == "repNotesPhone" || name == "repAINotNow"
         SayText.stagedClips = name == "repSayStart"
-        SayText.stagedMore = name == "repSayMore" || name == "repNotes" || name == "repNotesPhone" // the parts are one step in
+        SayText.stagedMore = name == "repSayMore" // Ke111 §4: the sheet Uppspelning is up
         SayText.stagedAI = name == "repAISheet" || name == "repAIOverNew" || name == "repAIOverPlayer" ? "sheet" : nil // A184
         SayText.stagedTopic = name == "repSayWriteForMe" ? demo("fotosyntesen för åk 8", "photosynthesis for grade 8") : nil
         if name == "repSayRecord" || name == "repSayVideo" || name == "repSayBand" || name == "repSayLater" || name == "repSayReminder" { // A173: the clips (A174's band)

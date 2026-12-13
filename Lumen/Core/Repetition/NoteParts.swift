@@ -256,6 +256,8 @@ enum NoteText {
             : String(localized: "\(parts) stycken · ett varv ca \(minutes) min")
     }
     static func place(_ part: Int, of count: Int) -> String { String(localized: "Stycke \(part) av \(count)") }
+    /// Ke111 §4: the row under "Mer" in the sheet Uppspelning that opens the parts of the text.
+    static var partsTitle: String { String(localized: "Stycken") }
     static var compressPart: String { String(localized: "Komprimera stycket") }
     static var deletePart: String { String(localized: "Ta bort stycket") }
     // A172 (Ke98 §3, §5, §7): what the player can do with the parts

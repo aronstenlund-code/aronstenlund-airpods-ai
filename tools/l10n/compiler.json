@@ -8836,11 +8836,6 @@
 {
 "comment": "",
 "file": "SayStart",
-"key": "Du kan spela in här vad du vill säga, eller så kan du bifoga en video, så tar vi ut ljudet och spelar det i dina AirPods."
-},
-{
-"comment": "",
-"file": "SayStart",
 "key": "Skriv eller klistra in"
 },
 {
@@ -8862,11 +8857,6 @@
 "comment": "",
 "file": "SayStart",
 "key": "Din egen röst, gratis."
-},
-{
-"comment": "",
-"file": "SayStart",
-"key": "Vi tar ut ljudet och spelar det i dina AirPods."
 },
 {
 "comment": "",
@@ -8981,11 +8971,6 @@
 {
 "comment": "",
 "file": "SayStart",
-"key": "Skriv eller klistra in här"
-},
-{
-"comment": "",
-"file": "SayStart",
 "key": "Skriv åt mig"
 },
 {
@@ -9017,11 +9002,6 @@
 "comment": "",
 "file": "SayStart",
 "key": "Skriv"
-},
-{
-"comment": "",
-"file": "SayStart",
-"key": "eller fota en sida"
 },
 {
 "comment": "",
@@ -9547,11 +9527,6 @@
 "comment": "",
 "file": "SayViews",
 "key": "Klistra in"
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Lägg till material"
 },
 {
 "comment": "",
@@ -11642,6 +11617,61 @@
 "comment": "",
 "file": "SettingsView",
 "key": "Tempo i proven"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Stycken"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Ljudet spelas i dina AirPods."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Skriv eller klistra in dina anteckningar"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Rensa texten"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Spela i AirPods"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Krediterna räcker inte"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Upprepningar kostar inget. En ny röst blir nytt ljud."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "När, hur länge, röst och hastighet"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Fota"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Uppspelning"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Hastighet"
 }
 ]
 },
