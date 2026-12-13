@@ -39,3 +39,9 @@ Bara kod och tester, inga riktiga anrop. **Inget är provat på telefon**; låst
   - AirPods ur och i;
   - tunnelbana, alltså utan nät;
   - Fortsätt efter att appen har stängts.
+
+## Tillägg 16:15: Angelas rättelse (D339, bd5bc742, på `next` i 86f06072)
+- **Fynd 1 rättat i koden.** `ReadingProgress` sparar nu meningens ord (`text`) med numret. `place(in:)` letar upp meningen i texten som den är nu: först på samma nummer, sedan den närmaste meningen med samma ord. Finns meningen inte kvar blir det ingen Fortsätt-rad. Både `resumePoint` och `savedSentence` använder `place(in:)`; widgeten gör det också men faller tillbaka på numret. Orden som sparas kommer från `drill.readingParts`, och uppslaget görs i `drill.readingTexts`. Båda bygger på `items.readingSentences`, så samma mening ger samma ord. Platser från äldre versioner (bara nummer) fungerar som förut. *(i koden)*
+- **Fynd 2 rättat i koden.** `keepArrived` sparar den första filen direkt och sedan högst en gång per `keepEvery` (500 ms). Det som kommer under tiden sparas när halvsekunden är slut, och följningens egen sparning tar bort det som väntar så att en äldre kopia inte skrivs över. *(i koden)*
+- **Tester:** 8 nya i `D335ReadAloudTests`, bland annat en mening borttagen ovanför platsen, en mening som är borta och en mening som finns två gånger. iOS-bygget 49121229755 (gren `angela/fortsatt-ratt`, 8e6e7da7) är grönt, och det tidigare bygget 49119594312 på `next` blev också grönt. *(i CI)*
+- **Kvar:** Kevins låga fynd 3 och 4 samt Arons telefonprov.
