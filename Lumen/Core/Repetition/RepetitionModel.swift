@@ -215,6 +215,9 @@ final class RepetitionModel {
     }
     @ObservationIgnored private let defaults: UserDefaults
 
+    /// N6 (D334, Kelly Ke110): where each exam's flashcards stand. On the phone only; no sound and no request.
+    let flashcards: FlashcardStore
+
     /// The playing screen is up.
     var showsPlayer = false
     /// A share link opened in the app: the exam to add.
@@ -234,6 +237,7 @@ final class RepetitionModel {
         self.remote = remote
         self.cloud = cloud
         self.defaults = defaults
+        self.flashcards = FlashcardStore(file: store.flashcardsURL)
         self.practice = PracticeTracker(defaults: defaults)
         watchNetwork()
         wirePractice()
@@ -470,6 +474,7 @@ final class RepetitionModel {
     func delete(_ drill: Drill) {
         if session.drill?.id == drill.id { end() }
         store.delete(drill.id)
+        flashcards.forget(drill.id) // N6
         if let cloud, let id = drill.serverID {
             Task { try? await cloud.delete(id: id) }
         }

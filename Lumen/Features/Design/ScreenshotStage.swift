@@ -219,6 +219,9 @@ struct ScreenshotStage: View {
             case "listeningProv", "practice", "practiceResult": ListeningScreen(model: model) {} // set up in `seed`
             case "addExamFirst": AddExamView(model: model, isFirstStart: true) {}.lumenScreen()
             // A46 (N6): the flip cards, the question, the answer with Kunde / Kunde inte, and the end.
+            // N6 for 1.1 (D334, Kelly Ke110): an exam's questions as flashcards.
+            case "flashFront", "flashBack", "flashNoAnswer", "flashDone", "flashDoneAll", "flashEmpty":
+                FlashcardsView(title: FlashDemo.title, deck: FlashDemo.deck(name), onKeep: { _ in }, onClose: {})
             case "flipCards", "flipCardsBack", "flipCardsDone":
                 FlipCardsView(plan: FlipDemo.plan, deck: FlipDemo.deck(name), onMark: { _, _ in }, onClose: {})
             // A43: "Så redo är du".
@@ -317,6 +320,50 @@ private enum ReadinessDemo {
                           .init(concept: "kolets kretslopp", score: 0, why: "inte övat än"),
                           .init(concept: "mitokondrier", score: 0.4, why: "dags att repetera")],
                 explain: "Räknat på 12 begrepp, 7 övade. Ett begrepp räknas fullt när du har haft rätt tre gånger i rad."))
+    }
+}
+
+/// N6 (D334): demo flashcards, twenty questions like Kelly's sketches (`docs/design/bilder/vandkort/`).
+private enum FlashDemo {
+    static let title = "Biologi åk 8"
+    static let cards: [Flashcard] = {
+        var cards = [
+            Flashcard(question: "Vad behöver en växt för fotosyntesen?",
+                      answer: "Ljus, koldioxid och vatten. Klorofyllet i bladen fångar ljusets energi, och av koldioxiden och vattnet bygger växten socker. Syret som blir över släpps ut genom klyvöppningarna."),
+            Flashcard(question: "Var i cellen sker cellandningen?",
+                      answer: "I mitokondrierna. Där blir socker och syre till energi, koldioxid och vatten."),
+            Flashcard(question: "Vad är klorofyll?", answer: "Det gröna ämnet i bladen. Det fångar ljusets energi."),
+            Flashcard(question: "Vad gör klyvöppningarna?", answer: ""),
+        ]
+        for number in 5...20 {
+            cards.append(Flashcard(question: "Fråga \(number) om fotosyntesen?", answer: "Ett kort svar. Och en mening till om saken."))
+        }
+        return cards
+    }()
+
+    static func deck(_ name: String) -> FlashcardDeck {
+        if name == "flashEmpty" { return FlashcardDeck(cards: []) }
+        var deck = FlashcardDeck(cards: cards)
+        func answer(_ answers: [Bool]) {
+            for known in answers {
+                deck.turn()
+                deck.mark(known: known)
+            }
+        }
+        switch name {
+        case "flashBack":
+            deck.turn()
+        case "flashNoAnswer":
+            answer([true, true, true])
+            deck.turn()
+        case "flashDone":
+            answer((1...20).map { $0 % 3 != 0 || $0 > 18 }) // six did not sit
+        case "flashDoneAll":
+            answer(Array(repeating: true, count: 20))
+        default:
+            break
+        }
+        return deck
     }
 }
 

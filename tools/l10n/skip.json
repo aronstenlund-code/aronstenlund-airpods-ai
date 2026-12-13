@@ -373,6 +373,9 @@
   "är": "language data: what is listened for (Swedish commands and words), not a text on the screen"
  },
  "Lumen/Core/Commands/CommandTips.swift": {
+  ", byt till provläge": "the rest of a spoken example after the shown name (WakeWord.shown)",
+  ", …": "the rest of a spoken example after the shown name (WakeWord.shown)",
+  ", …”": "the rest of a spoken example after the shown name (WakeWord.shown)",
   "Tips: säg ”": "spoken: follows the language listened for, not the texts' language",
   "för ett exempel": "spoken: follows the language listened for, not the texts' language",
   "för fem snabba frågor": "spoken: follows the language listened for, not the texts' language",
@@ -385,10 +388,7 @@
   "om rösten är för hög": "spoken: follows the language listened for, not the texts' language",
   "om svaren är för långa": "spoken: follows the language listened for, not the texts' language",
   "så hamnar svaret i Anteckningar": "spoken: follows the language listened for, not the texts' language",
-  "så hör du när nästa prov är": "spoken: follows the language listened for, not the texts' language",
-  ", byt till provläge": "the rest of a spoken example after the shown name (WakeWord.shown)",
-  ", …": "the rest of a spoken example after the shown name (WakeWord.shown)",
-  ", …”": "the rest of a spoken example after the shown name (WakeWord.shown)"
+  "så hör du när nästa prov är": "spoken: follows the language listened for, not the texts' language"
  },
  "Lumen/Core/Commands/MoreOffer.swift": {
   "berätta mer": "language data: what is listened for (Swedish commands and words), not a text on the screen",
@@ -408,6 +408,7 @@
   "utveckla gärna": "language data: what is listened for (Swedish commands and words), not a text on the screen"
  },
  "Lumen/Core/Commands/VoiceChannel.swift": {
+  "EarMind": "the name the app shows in its texts",
   "Earmind": "language data: what is listened for (Swedish commands and words), not a text on the screen",
   "Intervjuläge.": "spoken: follows the language listened for, not the texts' language",
   "Lumen": "language data: what is listened for (Swedish commands and words), not a text on the screen",
@@ -516,8 +517,7 @@
   "är": "language data: what is listened for (Swedish commands and words), not a text on the screen",
   "öh": "language data: what is listened for (Swedish commands and words), not a text on the screen",
   "öhm": "language data: what is listened for (Swedish commands and words), not a text on the screen",
-  "översätt": "language data: what is listened for (Swedish commands and words), not a text on the screen",
-  "EarMind": "the name the app shows in its texts"
+  "översätt": "language data: what is listened for (Swedish commands and words), not a text on the screen"
  },
  "Lumen/Core/Commands/VoiceCommand.swift": {
   "avsluta": "language data: what is listened for (Swedish commands and words), not a text on the screen",
@@ -1629,18 +1629,22 @@
   "A": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "B": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Biologi": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
+  "Biologi åk 8": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "C": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "D": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Delvis rätt. Cellandningen sker i mitokondrierna. Det som bildas är koldioxid, vatten och energi.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Det gröna ämnet i bladen som fångar ljusets energi.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
+  "Det gröna ämnet i bladen. Det fångar ljusets energi.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "E": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Engelska": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
+  "Ett kort svar. Och en mening till om saken.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "F": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Fotosyntes är när växter gör socker av koldioxid och vatten med ljusenergi. Syre blir över.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Fotosyntesen bygger upp glukos och lagrar energi. Cellandningen bryter ner glukos och frigör energin. De är varandras motsats.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Fotosyntesen bygger upp socker och lagrar energi. Cellandningen bryter ner sockret och frigör energin.": "demo data for the pictures (Debug only); the scene shows it in the app's language (Historik)",
   "Fotosyntesen är när växter använder ljusenergi för att göra socker av koldioxid och vatten. Syre bildas som en restprodukt.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Fotosyntesen är när växter gör socker av koldioxid och vatten med ljusenergi. Syre blir över.": "demo data for the pictures (Debug only); the scene shows it in the app's language (A166)",
+  "Fråga \\(number) om fotosyntesen?": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Förklara hur fotosyntes och cellandning hänger ihop. Använd begreppen glukos och syre.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Historia": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Hjälp mig": "demo data for the pictures (Debug only); the scene shows it in the app's language (A166)",
@@ -1649,6 +1653,7 @@
   "Klorofyll är det gröna ämnet i bladen som fångar ljuset.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Ljus, koldioxid och vatten": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Ljus, koldioxid och vatten. Klorofyllet i bladen fångar ljuset.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
+  "Ljus, koldioxid och vatten. Klorofyllet i bladen fångar ljusets energi, och av koldioxiden och vattnet bygger växten socker. Syret som blir över släpps ut genom klyvöppningarna.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Mitokondrierna är cellens kraftverk. Där sker cellandningen som ger energi i form av ATP.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Mitokondrierna är cellens kraftverk. Där sker cellandningen som ger energi.": "demo data for the pictures (Debug only); the scene shows it in the app's language (Historik)",
   "Provfrågor": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
@@ -1658,6 +1663,7 @@
   "Vad behöver en växt för att fotosyntesen ska fungera?": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Vad behöver en växt för fotosyntesen?": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Vad gör klorofyllet?": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
+  "Vad gör klyvöppningarna?": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Vad är cellandning?": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Vad är fotosyntes?": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Vad är klorofyll?": "demo data for the pictures (Debug only); Swedish until the English pictures need it",

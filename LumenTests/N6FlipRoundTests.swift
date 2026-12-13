@@ -76,7 +76,7 @@ import Testing
         let tooFar = FlipDeck.Saved(order: ids, index: 99, known: [], missed: [], savedAt: Self.start)
         #expect(FlipDeck(resuming: tooFar, from: cards) == nil)
         let negative = FlipDeck.Saved(order: ids, index: -3, known: [], missed: [], savedAt: Self.start)
-        #expect(try #require(FlipDeck(resuming: negative, from: cards)).index == 0)
+        #expect(FlipDeck(resuming: negative, from: cards)?.index == 0)
     }
 
     @Test func theKeptRoundHoldsNoneOfTheCardsText() throws {
@@ -212,7 +212,8 @@ import Testing
 
         for knew in [true, false] { // what the screen does for each card
             deck.flip()
-            let card = try #require(deck.mark(knew: knew))
+            let marked = deck.mark(knew: knew) // outside the macro: it changes the deck
+            let card = try #require(marked)
             first.model.recordFlip(card, knew: knew, for: exam)
             first.model.keepFlipRound(deck, for: exam)
         }
@@ -236,17 +237,18 @@ import Testing
         var deck = try #require(rig.model.flipDeck(for: exam))
         for knew in [true, true, false, true] {
             deck.flip()
-            let card = try #require(deck.mark(knew: knew))
+            let marked = deck.mark(knew: knew) // outside the macro: it changes the deck
+            let card = try #require(marked)
             rig.model.recordFlip(card, knew: knew, for: exam)
             rig.model.keepFlipRound(deck, for: exam)
         }
         #expect(deck.isFinished && !rig.model.hasFlipRoundToContinue(for: exam))
-        #expect(try #require(rig.model.flipDeck(for: exam)).index == 0)
+        #expect(rig.model.flipDeck(for: exam)?.index == 0)
 
         // "Öva på det igen": the round with the missed one is the one to go on with.
         let again = try #require(deck.againWithMissed())
         rig.model.keepFlipRound(again, for: exam)
-        #expect(try #require(rig.model.flipDeck(for: exam)).cards.map(\.id) == again.cards.map(\.id))
+        #expect(rig.model.flipDeck(for: exam)?.cards.map(\.id) == again.cards.map(\.id))
     }
 
     @Test func flipCardsMakeNoSoundAndAskNothingOfTheNetwork() throws {
@@ -256,7 +258,8 @@ import Testing
         var deck = try #require(rig.model.flipDeck(for: exam))
         for knew in [true, false, true] {
             deck.flip()
-            let card = try #require(deck.mark(knew: knew))
+            let marked = deck.mark(knew: knew) // outside the macro: it changes the deck
+            let card = try #require(marked)
             rig.model.recordFlip(card, knew: knew, for: exam)
             rig.model.keepFlipRound(deck, for: exam)
         }
