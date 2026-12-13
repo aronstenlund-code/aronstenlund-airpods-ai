@@ -104,3 +104,7 @@ de gick i samma bygge som ändringen.
 ## Concerns
 
 Inga. Inget ljud från mikrofonen sparas; det som sparas är appens egen röst som läser appens egna rader.
+
+## Tillägg 2026-12-13 01:12: main-bygget
+
+iOS build 49040921130 på main (629df405) är grönt på första försöket: **verifierat i CI**. Oscar har granskat D329 och D330 i koden och servern för §1 i förra rapporten: håller (`reports/qa/2026-12-13-0055-oscar-elevenlabs-server.md`). Fortfarande inte provat på telefon.
