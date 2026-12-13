@@ -1,0 +1,428 @@
+import Foundation
+import Testing
+@testable import Lumen
+
+/// D335 (Aron 2026-12-13: the reading in the ear first): the three largest gaps in the way from one's notes to
+/// hearing them, after a walk through the whole flow.
+/// 1. A fast start: the phone's own share of the wait for the first sound (the server was asked every 3 s, a text
+///    was silent until all its parts were fetched, the answer to Spela was not used, the reader looked once a second).
+/// 2. Going on where one stopped: from the sentence, also in the first stycke and in notes that are one stycke.
+/// 3. The presses in notes of one stycke: by sentence, so two presses do not end the whole text.
+/// A pretend server, pretend players and hand-fired timers; no sound, no model, 0 ElevenLabs (D180, D323).
+@MainActor
+@Suite struct D335ReadAloudTests {
+    typealias MockSource = A78RepetitionTests.MockSource
+    typealias MockTimer = A78RepetitionTests.MockTimer
+
+    // MARK: A pretend server for a text
+
+    @MainActor final class TextCloud: DrillCloudSyncing {
+        var items: [DrillItem] = []
+        /// How many parts the server has made the sound of.
+        var done = 0
+        /// The server makes one more part at this status call (1-based), when set.
+        var makesOneAtStatus: Int?
+        var started = true
+        var statusCalls = 0
+        var startCalls = 0
+        var saveStartingCalls = 0
+        var downloads: [String] = []
+        /// A file whose download waits until this is cleared.
+        var held: String?
+
+        func view() -> DrillCloudView {
+            var info = DrillCloudView.Info(id: "srv-1", title: "Anteckningar", subject: "", grade: "", covers: "",
+                                           long_words: nil, shared_from: nil)
+            info.kind = "text"
+            info.audio_started = started
+            info.said = true
+            let missing = DrillCloudView.File(status: "missing", url: nil, duration_ms: nil, short_end_ms: nil)
+            let made = min(done, items.count)
+            return DrillCloudView(drill: info, items: items.enumerated().map { i, item in
+                let text: DrillCloudView.File = i < made
+                    ? .init(status: "done", url: "https://x.supabase.co/storage/v1/object/sign/drill_audio/ab/p\(i).mp3?t=1",
+                            duration_ms: 3000, short_end_ms: nil, sentences: [[0, 3000]])
+                    : .init(status: "pending", url: nil, duration_ms: nil, short_end_ms: nil)
+                return DrillCloudView.Item(id: "i\(i)", position: i, question: "", short: "", long: item.long,
+                                           audio: .init(question: missing, long: missing, text: text),
+                                           part: "para", sentences: [item.long])
+            }, audio: .init(done: made, total: items.count, failed: 0))
+        }
+
+        func save(_ drill: Drill) async throws(DrillCloudError) -> DrillCloudView {
+            items = drill.items
+            return view()
+        }
+
+        func saveStarting(_ drill: Drill) async throws(DrillCloudError) -> DrillCloudView? {
+            saveStartingCalls += 1
+            items = drill.items
+            started = true
+            return view()
+        }
+
+        func start(id: String) async throws(DrillCloudError) -> DrillCloudView {
+            startCalls += 1
+            started = true
+            return view()
+        }
+
+        func status(id: String) async throws(DrillCloudError) -> DrillCloudView {
+            statusCalls += 1
+            if statusCalls == makesOneAtStatus { done += 1 }
+            return view()
+        }
+
+        func download(_ url: URL) async throws(DrillCloudError) -> Data {
+            let name = url.lastPathComponent
+            downloads.append(name)
+            while held == name { try? await Task.sleep(for: .milliseconds(2)) }
+            return Data([1, 2, 3])
+        }
+
+        func list() async throws(DrillCloudError) -> [DrillCloudListEntry] { [] }
+        func delete(id: String) async throws(DrillCloudError) {}
+        func share(id: String) async throws(DrillCloudError) -> DrillShareLink { throw DrillCloudError.offline("test") }
+        func importShared(code: String) async throws(DrillCloudError) -> DrillCloudView { throw DrillCloudError.offline("test") }
+    }
+
+    /// Notes of three parts, saved on the phone: `started` = their sound is asked for (it is followed with `status`).
+    private func notes(started: Bool) -> Drill {
+        var drill = Drill.text(title: "Anteckningar", summary: DrillSummary(subject: "", grade: "", covers: ""),
+                               parts: ["Växter gör socker.", "De behöver ljus.", "Syret släpps ut."].map { DrillItem.textPart($0, part: .para) })
+        drill.said = true
+        if started {
+            drill.serverID = "srv-1"
+            drill.audioStarted = nil
+        } else {
+            drill.audioStarted = false
+        }
+        return drill
+    }
+
+    private func rig(started: Bool = true, poll: Duration = .seconds(30), eager: Duration = .milliseconds(5),
+                     eagerPolls: Int = 30) throws -> (CloudDrillAudio, DrillStore, TextCloud, Drill) {
+        let folder = try A79A81RepetitionTests.folder("d335")
+        let store = DrillStore(url: folder.appendingPathComponent("drills.json"))
+        let cloud = TextCloud()
+        let audio = CloudDrillAudio(cloud: cloud, store: store, folder: folder, pollInterval: poll, maxPolls: 400,
+                                    eagerPollInterval: eager, eagerPolls: eagerPolls)
+        let drill = notes(started: started)
+        store.save(drill)
+        cloud.items = drill.items
+        cloud.started = started
+        return (audio, store, cloud, drill)
+    }
+
+    private func wait(_ seconds: Double = 3, until done: @MainActor () -> Bool) async {
+        for _ in 0..<Int(seconds * 200) where !done() { try? await Task.sleep(for: .milliseconds(5)) }
+    }
+
+    // MARK: 1. A fast start
+
+    /// Before: the parts were kept with the text only when all that were done had been fetched, so a text whose
+    /// sound was ready on the server was silent until the last file was here.
+    @Test func theFirstPartCanPlayWhileTheRestIsStillFetched() async throws {
+        let (audio, store, cloud, drill) = try rig()
+        cloud.done = 3
+        cloud.held = "p1.mp3" // the second file is slow
+        let follow = Task { await audio.prepare(drill) }
+        await wait { cloud.downloads.count == 2 }
+        let now = try #require(store.drill(drill.id))
+        #expect(audio.reading(for: now, part: 0) != nil, "the first part can be read while the second is on its way")
+        #expect(audio.reading(for: now, part: 1) == nil)
+        cloud.held = nil
+        await follow.value
+        let all = try #require(store.drill(drill.id))
+        #expect((0..<3).allSatisfy { audio.reading(for: all, part: $0) != nil })
+        #expect(cloud.downloads == ["p0.mp3", "p1.mp3", "p2.mp3"], "each file once")
+    }
+
+    /// Before: the answer to Spela said the sound was done, and the server was asked once more before it was fetched.
+    @Test func theAnswerToSpelaIsUsedWithoutAskingAgain() async throws {
+        let (audio, store, cloud, drill) = try rig(started: false)
+        cloud.done = 3 // the same words were read before: the server has the sound already
+        #expect(await audio.startAudio(drill))
+        await wait { audio.progress(for: store.drill(drill.id) ?? drill).ready == 3 }
+        let fetched = try #require(store.drill(drill.id))
+        #expect(audio.reading(for: fetched, part: 0) != nil && audio.progress(for: fetched).ready == 3)
+        #expect(cloud.saveStartingCalls == 1 && cloud.startCalls == 0 && cloud.statusCalls == 0,
+                "one call to the server: saved, started and what was done fetched from its answer")
+    }
+
+    /// Before: the next question to the server came after 3 s whoever waited.
+    @Test func whileSomeoneWaitsTheServerIsAskedAgainSoon() async throws {
+        let (audio, store, cloud, drill) = try rig() // the usual pace is 30 s in this test
+        cloud.makesOneAtStatus = 3
+        let at = Date()
+        audio.now = { at } // the wait stays fresh: the reader says it again several times a second
+        audio.listenerWaits(for: drill)
+        let follow = Task { await audio.prepare(drill) }
+        await wait { audio.reading(for: store.drill(drill.id) ?? drill, part: 0) != nil }
+        #expect(audio.reading(for: store.drill(drill.id) ?? drill, part: 0) != nil, "the first part came within seconds, not after a minute")
+        #expect(cloud.statusCalls >= 3)
+        follow.cancel()
+        await follow.value
+    }
+
+    @Test func withNobodyWaitingTheServerIsAskedAtTheUsualPace() async throws {
+        let (audio, _, cloud, drill) = try rig()
+        let follow = Task { await audio.prepare(drill) }
+        await wait { cloud.statusCalls == 1 }
+        try await Task.sleep(for: .milliseconds(150))
+        #expect(cloud.statusCalls == 1, "sound that is followed in the background is not hurried")
+        follow.cancel()
+        await follow.value
+    }
+
+    @Test func aWaitThatIsOverIsNotHurriedFor() async throws {
+        let (audio, _, cloud, drill) = try rig()
+        var clock = Date()
+        audio.now = { clock }
+        audio.listenerWaits(for: drill)
+        clock += CloudDrillAudio.waitCounts + 1 // the player was closed: nobody has waited for a while
+        let follow = Task { await audio.prepare(drill) }
+        await wait { cloud.statusCalls == 1 }
+        try await Task.sleep(for: .milliseconds(150))
+        #expect(cloud.statusCalls == 1)
+        follow.cancel()
+        await follow.value
+    }
+
+    @Test func theHurryHasAnEnd() async throws {
+        let (audio, _, cloud, drill) = try rig(eagerPolls: 2)
+        let at = Date()
+        audio.now = { at }
+        audio.listenerWaits(for: drill)
+        let follow = Task { await audio.prepare(drill) }
+        await wait { cloud.statusCalls == 3 }
+        try await Task.sleep(for: .milliseconds(150))
+        #expect(cloud.statusCalls == 3, "two quick questions, then the usual pace")
+        follow.cancel()
+        await follow.value
+    }
+
+    /// T24 L6 said "Ljudet dröjer" after a number of polls; asked more often, that would have come too early.
+    @Test func theSlowLineComesAfterItsTimeNotAfterAFewQuickQuestions() async throws {
+        let (audio, _, cloud, drill) = try rig(eagerPolls: 1_000)
+        audio.slowAfter = .milliseconds(200) // 40 quick waits of 5 ms
+        let at = Date()
+        audio.now = { at }
+        audio.listenerWaits(for: drill)
+        let follow = Task { await audio.prepare(drill) }
+        await wait { cloud.statusCalls >= 5 }
+        if cloud.statusCalls < 30 {
+            #expect(audio.problem(for: drill) != CloudDrillAudio.slowLine, "not after a handful of questions")
+        }
+        await wait { audio.problem(for: drill) == CloudDrillAudio.slowLine }
+        #expect(audio.problem(for: drill) == CloudDrillAudio.slowLine)
+        #expect(cloud.statusCalls >= 41, "only when the waits add up to its time")
+        follow.cancel()
+        await follow.value
+    }
+
+    /// Before: a reader that waited for its sound looked for it once a second.
+    @Test func theReaderBeginsAsSoonAsItsSoundIsHere() throws {
+        let source = MockSource()
+        let timer = MockTimer()
+        var here = false
+        let reader = ReadingPlayer(parts: A172Notes.drill.readingParts, audio: { here ? A172Notes.audio($0) : nil },
+                                   source: source, timer: timer)
+        reader.start()
+        #expect(reader.phase == .waitingForAudio && source.made.isEmpty)
+        reader.lookForSound()
+        #expect(reader.phase == .waitingForAudio && source.made.isEmpty, "nothing to read yet")
+        here = true
+        reader.lookForSound()
+        #expect(reader.phase == .reading && source.made.count == 1 && source.last.isPlaying)
+        #expect(reader.hasSounded && timer.pending == nil, "the look a second later is not waited for")
+        reader.lookForSound()
+        #expect(source.made.count == 1, "a text that is read is left alone")
+    }
+
+    @Test func aPausedReaderDoesNotBeginByItself() throws {
+        let source = MockSource()
+        var here = false
+        let reader = ReadingPlayer(parts: A172Notes.drill.readingParts, audio: { here ? A172Notes.audio($0) : nil },
+                                   source: source, timer: MockTimer())
+        reader.start()
+        reader.handle(.long) // paused while it waits
+        here = true
+        reader.lookForSound()
+        #expect(reader.isPaused && source.made.isEmpty)
+        reader.handle(.long)
+        #expect(!reader.isPaused && source.made.count == 1)
+    }
+
+    @Test func theSessionLooksForTheSoundByItself() async throws {
+        let source = MockSource()
+        let session = A172Notes.session(source)
+        var here = false
+        session.startReading(A172Notes.drill, saying: .init(repeatMinutes: nil)) { here ? A172Notes.audio($0) : nil }
+        let reader = try #require(session.reader)
+        #expect(reader.phase == .waitingForAudio)
+        here = true
+        await wait { reader.phase == .reading } // no timer is fired by hand
+        #expect(reader.phase == .reading && source.made.count == 1)
+        session.stop()
+    }
+
+    /// The only thing the player knows of the server: it says that it waits.
+    @MainActor final class WaitingAudio: DrillAudioProviding {
+        var waited: [UUID] = []
+        func progress(for drill: Drill) -> (ready: Int, total: Int) { (0, drill.items.count) }
+        func prepare(_ drill: Drill) async {}
+        func tracks(for drill: Drill) -> [RepetitionTrack]? { nil }
+        func track(for drill: Drill, at index: Int) -> RepetitionTrack? { nil }
+        func problem(for drill: Drill) -> String? { nil }
+        func cue(for drill: Drill) -> URL? { nil }
+        func reading(for drill: Drill, part index: Int) -> ReadingAudio? { nil }
+        func listenerWaits(for drill: Drill) { waited.append(drill.id) }
+    }
+
+    @Test func aPlayerThatStandsStillSaysThatItWaits() async throws {
+        let folder = try A79A81RepetitionTests.folder("d335-model")
+        let store = DrillStore(url: folder.appendingPathComponent("drills.json"))
+        let defaults = try #require(UserDefaults(suiteName: "d335-\(UUID().uuidString)"))
+        let session = RepetitionSession(inputs: [], makeSource: { MockSource() }, makeTimer: { MockTimer() }, defaults: defaults,
+                                        activatesAudioSession: false)
+        let audio = WaitingAudio()
+        let model = RepetitionModel(store: store, session: session, maker: MockDrillMaker(), audio: audio,
+                                    sharing: DrillShareClient(cloud: nil), remote: RemoteCommandHub(), cloud: nil,
+                                    defaults: defaults)
+        let drill = notes(started: true)
+        store.save(drill)
+        await model.read(drill, waitingForSound: true)
+        #expect(session.reader?.phase == .waitingForAudio)
+        #expect(audio.waited.first == drill.id, "the sound's follower is told at once")
+        model.end()
+    }
+
+    // MARK: Notes that are one stycke
+
+    private var oneStycke: Drill {
+        var only = DrillItem.textPart("Ett. Två. Tre. Fyra.", part: .para)
+        only.sentences = ["Ett.", "Två.", "Tre.", "Fyra."]
+        var drill = Drill.text(title: "Anteckningar", summary: DrillSummary(subject: "", grade: "", covers: ""), parts: [only])
+        drill.said = true
+        return drill
+    }
+
+    private func oneAudio(_ part: Int) -> ReadingAudio {
+        ReadingAudio(url: URL(fileURLWithPath: "/tmp/one.mp3"), times: [0...1, 1...2, 2...3, 3...4])
+    }
+
+    // MARK: 2. Going on where one stopped
+
+    /// Before: the place was only kept from the second stycke on, so notes written as one long stycke always began
+    /// again from the top.
+    @Test func notesOfOneStyckeCanBeGoneOnWith() throws {
+        let defaults = try #require(UserDefaults(suiteName: "d335-\(UUID().uuidString)"))
+        let drill = oneStycke
+        let source = MockSource()
+        let session = A172Notes.session(source, defaults: defaults)
+        session.startReading(drill, saying: .init(repeatMinutes: nil)) { oneAudio($0) }
+        #expect(session.reader?.sections.count == 1)
+        source.last.advance(2.5) // in the third sentence
+        session.reader?.followSound()
+        session.stop() // Stoppa, or the app is closed
+
+        let again = A172Notes.session(MockSource(), defaults: defaults)
+        let point = try #require(again.resumePoint(for: drill))
+        #expect(point.section == 0 && point.sectionCount == 1 && point.sentence == 2)
+        #expect(again.lastResumable(among: [drill])?.drill.id == drill.id, "it is offered under Senaste")
+    }
+
+    /// Before: a text went on from the top of the stycke it was left in, however long the stycke.
+    @Test func itGoesOnFromTheSentenceNotFromTheTopOfTheStycke() throws {
+        let defaults = try #require(UserDefaults(suiteName: "d335-\(UUID().uuidString)"))
+        let drill = oneStycke
+        ReadingProgress.save(drill.id, sentence: 2, defaults)
+        let source = MockSource()
+        let session = A172Notes.session(source, defaults: defaults)
+        let point = try #require(session.resumePoint(for: drill))
+        session.startReading(drill, at: point.sentence, saying: .init(repeatMinutes: nil)) { oneAudio($0) }
+        #expect(session.reader?.sentenceIndex == 2)
+        #expect(source.last.currentTime == 2 && source.last.isPlaying, "the file begins at the third sentence")
+    }
+
+    @Test func aTextLeftInItsFirstSentenceBeginsFromTheBeginning() throws {
+        let defaults = try #require(UserDefaults(suiteName: "d335-\(UUID().uuidString)"))
+        let drill = oneStycke
+        let source = MockSource()
+        let session = A172Notes.session(source, defaults: defaults)
+        session.startReading(drill, saying: .init(repeatMinutes: nil)) { oneAudio($0) }
+        source.last.advance(0.5)
+        session.reader?.followSound()
+        session.stop()
+        #expect(session.resumePoint(for: drill) == nil && session.lastResumable(among: [drill]) == nil)
+    }
+
+    @Test func aTextReadToItsEndBeginsFromTheBeginning() throws {
+        let defaults = try #require(UserDefaults(suiteName: "d335-\(UUID().uuidString)"))
+        let drill = oneStycke
+        let source = MockSource()
+        let session = A172Notes.session(source, defaults: defaults)
+        session.startReading(drill, saying: .init(repeatMinutes: nil)) { oneAudio($0) }
+        source.last.advance(3.5)
+        session.reader?.followSound()
+        source.last.finish()
+        #expect(session.reader?.isAtEnd == true && session.resumePoint(for: drill) == nil)
+    }
+
+    @Test func theFirstStyckeIsNotCalledStyckeOne() {
+        #expect(NoteText.continueAt(1) == String(localized: "Fortsätt där du slutade"))
+        #expect(NoteText.continueAt(1) != NoteText.continueAt(2) && NoteText.continueAt(2) != NoteText.continueAt(3))
+    }
+
+    // MARK: 3. The presses in notes of one stycke
+
+    /// Before: 2 presses were "the next stycke", and with one stycke that was the end of the text: it stopped, and
+    /// its place was forgotten. 3 presses read everything again from the top.
+    @Test func inNotesOfOneStyckeThePressesStepBySentence() throws {
+        let source = MockSource()
+        let session = A172Notes.session(source)
+        session.startReading(oneStycke, saying: .init(repeatMinutes: nil)) { oneAudio($0) }
+        let reader = try #require(session.reader)
+        #expect(reader.stepsBySection && !reader.stepsByStycke)
+        session.press(.short) // 2 presses
+        #expect(!reader.isAtEnd && reader.sentenceIndex == 1 && source.last.currentTime == 1, "the next sentence, in the same file")
+        session.press(.short)
+        #expect(reader.sentenceIndex == 2)
+        session.press(.pauseToggle) // 3 presses
+        #expect(reader.sentenceIndex == 1 && source.last.currentTime == 1, "the sentence before, not the whole text again")
+        #expect(source.made.count == 1)
+    }
+
+    @Test func twoPressesByMistakeDoNotLoseThePlace() throws {
+        let defaults = try #require(UserDefaults(suiteName: "d335-\(UUID().uuidString)"))
+        let drill = oneStycke
+        let source = MockSource()
+        let session = A172Notes.session(source, defaults: defaults)
+        session.startReading(drill, saying: .init(repeatMinutes: nil)) { oneAudio($0) }
+        source.last.advance(1.5)
+        session.reader?.followSound()
+        session.press(.short)
+        #expect(session.reader?.isAtEnd == false)
+        session.stop()
+        #expect(session.resumePoint(for: drill)?.sentence == 2, "the text did not end, and its place is kept")
+    }
+
+    @Test func afterTheLastSentenceTheTextEndsAsBefore() throws {
+        let source = MockSource()
+        let session = A172Notes.session(source)
+        session.startReading(oneStycke, saying: .init(repeatMinutes: nil)) { oneAudio($0) }
+        for _ in 0..<4 { session.press(.short) }
+        #expect(session.reader?.isAtEnd == true)
+    }
+
+    @Test func notesOfSeveralStyckenStillStepByStycke() throws {
+        let source = MockSource()
+        let session = A172Notes.session(source)
+        session.startReading(A172Notes.drill, saying: .init(repeatMinutes: nil)) { A172Notes.audio($0) }
+        let reader = try #require(session.reader)
+        #expect(reader.stepsByStycke)
+        session.press(.short)
+        #expect(reader.sectionIndex == 1 && reader.sentenceIndex == 3, "Kelly's Ke98 §5 as before")
+    }
+}

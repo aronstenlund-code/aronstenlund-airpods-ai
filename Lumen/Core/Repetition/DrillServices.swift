@@ -807,12 +807,16 @@ protocol DrillAudioProviding: AnyObject, Sendable {
     func startAudio(_ drill: Drill) async -> Bool
     /// A107: Starta prov is asking for the sound right now.
     func isStarting(_ drill: Drill) -> Bool
+    /// D335 (a fast start): the player waits for this exam's sound right now (said at every look for a part that is
+    /// not here). The server's sound is then asked for more often; the phone's own voice has nothing to hurry.
+    func listenerWaits(for drill: Drill)
 }
 
 extension DrillAudioProviding {
     /// A107 (D190): the on-phone voice (mock mode) has nothing to start.
     func startAudio(_ drill: Drill) async -> Bool { true }
     func isStarting(_ drill: Drill) -> Bool { false }
+    func listenerWaits(for drill: Drill) {}
 
     /// A105: all of an exam's sound is on the phone (a text has no tracks, so it is counted by its files).
     func hasAllSound(_ drill: Drill) -> Bool {

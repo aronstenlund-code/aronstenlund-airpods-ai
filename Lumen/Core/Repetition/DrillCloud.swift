@@ -778,6 +778,25 @@ final class CloudDrillAudio: DrillAudioProviding {
     @ObservationIgnored private let folder: URL
     @ObservationIgnored private let pollInterval: Duration
     @ObservationIgnored private let maxPolls: Int
+    /// D335 (a fast start): while someone waits for a sound that is not on the phone yet (Spela was just pressed, or
+    /// the player stands still at a part), the server is asked this often instead of every `pollInterval`, at most
+    /// `eagerPolls` times per follow. Up to 3 s of the wait for the first sound was the phone's own.
+    @ObservationIgnored private let eagerPollInterval: Duration
+    @ObservationIgnored private let eagerPolls: Int
+    /// When a listener last waited for each exam's sound (`listenerWaits`).
+    @ObservationIgnored private var waitedFor: [UUID: Date] = [:]
+    /// The clock (tests set it).
+    @ObservationIgnored var now: @MainActor () -> Date = { Date() }
+    /// A wait counts for this long after it was last said.
+    static let waitCounts: TimeInterval = 3
+
+    /// D335: the player waits for this exam's sound right now (said at every look for a part that is not here).
+    func listenerWaits(for drill: Drill) { waitedFor[drill.id] = now() }
+
+    private func isWaitedFor(_ id: UUID) -> Bool {
+        guard let at = waitedFor[id] else { return false }
+        return now().timeIntervalSince(at) <= Self.waitCounts
+    }
 
     /// K124 (D270): the phone's own voice for an exam while the voice service is out (the server said
     /// `audio_unavailable`, or 503 `tts_quota`). Given a spoken language ("sv-SE" or "en-US"). Nil: the exam stays
@@ -829,7 +848,8 @@ final class CloudDrillAudio: DrillAudioProviding {
     }
 
     init(cloud: any DrillCloudSyncing, store: DrillStore, folder: URL? = nil,
-         pollInterval: Duration = .seconds(3), maxPolls: Int = 400) {
+         pollInterval: Duration = .seconds(3), maxPolls: Int = 400,
+         eagerPollInterval: Duration = .seconds(1), eagerPolls: Int = 30) {
         self.cloud = cloud
         self.store = store
         let base = folder ?? (try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
@@ -845,6 +865,8 @@ final class CloudDrillAudio: DrillAudioProviding {
         self.folder = base
         self.pollInterval = pollInterval
         self.maxPolls = maxPolls
+        self.eagerPollInterval = min(eagerPollInterval, pollInterval)
+        self.eagerPolls = eagerPolls
         // Deangelo 2026-11-27 (a fast start): the clean-up of unused files is not done here, before the first screen,
         // but after it (`AppContainer.startAfterFirstFrame`).
     }
@@ -1011,16 +1033,20 @@ final class CloudDrillAudio: DrillAudioProviding {
         await readWithPhone(drill) // K124: only when the voice service is out and the phone may read
     }
 
-    private func prepareFromServer(_ drill: Drill) async {
+    /// `first`: the server's answer to Starta prov or Spela, when there is one (D335): what it says is already done
+    /// is fetched at once, without asking the server again first.
+    private func prepareFromServer(_ drill: Drill, first: DrillCloudView? = nil) async {
         guard !preparing.contains(drill.id) else { return }
         preparing.insert(drill.id)
         defer { preparing.remove(drill.id) }
         problems[drill.id] = nil
+        var first = first
         var polls = 0
-        // T24 L6: polls in a row that brought no new file.
-        var stillPolls = 0
+        // T24 L6: how long the server has brought no new file (the waits between the polls, added up).
+        var still: Duration = .zero
         var lastReady = -1
-        let slowPolls = max(1, Int((slowAfter / pollInterval).rounded(.up)))
+        var lastWait = pollInterval
+        var eagerLeft = eagerPolls
         while polls < maxPolls, !Task.isCancelled {
             guard let current = store.drill(drill.id) else { return } // deleted meanwhile
             let view: DrillCloudView
@@ -1031,6 +1057,8 @@ final class CloudDrillAudio: DrillAudioProviding {
                     if await staysOnPhone(current, asks: false) { return }
                     view = try await cloud.save(current)
                     Log.repetition.info("Drill saved: \(view.items.count, privacy: .public) items, audio \(view.audio.done, privacy: .public)/\(view.audio.total, privacy: .public)")
+                } else if let given = first {
+                    view = given
                 } else if let id = current.serverID {
                     view = try await cloud.status(id: id)
                 } else {
@@ -1079,6 +1107,10 @@ final class CloudDrillAudio: DrillAudioProviding {
                 }
                 return
             }
+            // The answer to the start says what was done when it was written; that nothing more will come is only
+            // taken from a later answer.
+            let wasGiven = first != nil
+            first = nil
             // The phone may have changed while we waited: merge only into the latest copy, and only when the texts match.
             guard var latest = store.drill(drill.id) else { return }
             let edited = latest.items.map(\.question) != current.items.map(\.question)
@@ -1118,11 +1150,11 @@ final class CloudDrillAudio: DrillAudioProviding {
                 problems[drill.id] = Self.unavailableLine
                 return
             }
-            if p.ready == lastReady { stillPolls += 1 } else { stillPolls = 0; lastReady = p.ready }
+            if p.ready == lastReady { still += lastWait } else { still = .zero; lastReady = p.ready }
             let firstMissing = latest.isText ? reading(for: latest, part: 0) == nil : track(for: latest, at: 0) == nil
             // T24 L6: "Ljud: 0 av 6 klara" that never moves says why.
-            problems[drill.id] = stillPolls >= slowPolls && firstMissing ? Self.slowLine : nil
-            if view.audio.done + (view.audio.failed ?? 0) >= view.audio.total, view.audio.done == p.ready {
+            problems[drill.id] = still >= slowAfter && firstMissing ? Self.slowLine : nil
+            if !wasGiven, view.audio.done + (view.audio.failed ?? 0) >= view.audio.total, view.audio.done == p.ready {
                 // Nothing more will come: some files failed on the server; the next open asks again.
                 let failed = max(1, (p.total - p.ready + 1) / 2)
                 let files = view.items.flatMap(\.audio.files)
@@ -1132,7 +1164,11 @@ final class CloudDrillAudio: DrillAudioProviding {
                 return
             }
             polls += 1
-            try? await Task.sleep(for: pollInterval)
+            // D335: someone is waiting for a sound right now, so the server is asked again soon.
+            let eager = eagerLeft > 0 && isWaitedFor(drill.id)
+            if eager { eagerLeft -= 1 }
+            lastWait = eager ? eagerPollInterval : pollInterval
+            try? await Task.sleep(for: lastWait)
         }
     }
 
@@ -1145,11 +1181,13 @@ final class CloudDrillAudio: DrillAudioProviding {
             if let file = item.audio.text {
                 // K70 (D185): a text part's one file, kept as the long file, and its sentence times.
                 guard file.isDone, let name = file.fileName, let link = file.url, let url = URL(string: link) else { continue }
+                var fetched = false
                 if !exists(name) {
                     do throws(DrillCloudError) {
                         let data = try await cloud.download(url)
                         guard write(data, to: name, for: drill.id) else { continue }
                         made += 1
+                        fetched = true
                     } catch {
                         Log.repetition.error("Drill text audio download: \(error.userMessage, privacy: .public)")
                         continue
@@ -1158,8 +1196,10 @@ final class CloudDrillAudio: DrillAudioProviding {
                 drill.items[i].longAudio = name
                 drill.items[i].sentenceTimesMs = file.sentences
                 if let words = file.words { drill.items[i].wordTimesMs = words } // A136: for "Skriv i takt"
+                if fetched { keepArrived(drill) }
                 continue
             }
+            var arrived = false
             for kind in [0, 1] {
                 let file = kind == 0 ? item.audio.question : item.audio.long
                 guard file.isDone, let name = file.fileName, let link = file.url, let url = URL(string: link) else { continue }
@@ -1168,6 +1208,7 @@ final class CloudDrillAudio: DrillAudioProviding {
                         let data = try await cloud.download(url)
                         guard write(data, to: name, for: drill.id) else { continue }
                         made += 1
+                        arrived = true
                     } catch {
                         Log.repetition.error("Drill audio download: \(error.userMessage, privacy: .public)")
                         continue
@@ -1180,6 +1221,7 @@ final class CloudDrillAudio: DrillAudioProviding {
                     drill.items[i].shortEndMs = file.short_end_ms
                 }
             }
+            if arrived { keepArrived(drill) } // D335: the question can be played now, whatever is still to fetch
         }
         // Kelly N1: the cue "Tryck en gång för svaret." in the same voice.
         if let file = view.cue?.press_for_answer, file.isDone, let name = file.fileName, let link = file.url,
@@ -1195,6 +1237,15 @@ final class CloudDrillAudio: DrillAudioProviding {
             if exists(name) { drill.cueAudio = name }
         }
         return drill
+    }
+
+    /// D335 (a fast start): a file that has just been fetched is kept with its exam at once, so the player can begin
+    /// with the first part while the rest is still being fetched (before, a text of ten parts was silent until all
+    /// ten were here). Not when the exam was removed or its text changed meanwhile: the follow's own save decides then.
+    private func keepArrived(_ drill: Drill) {
+        guard let stored = store.drill(drill.id), stored.items.count == drill.items.count,
+              zip(stored.items, drill.items).allSatisfy({ $0.question == $1.question && $0.sameText(as: $1) }) else { return }
+        store.save(drill)
     }
 
     /// A103: a failed write (a full phone) is logged and said, never taken for a downloaded file.
@@ -1237,6 +1288,7 @@ final class CloudDrillAudio: DrillAudioProviding {
         starting.insert(drill.id)
         defer { starting.remove(drill.id) }
         problems[drill.id] = nil
+        listenerWaits(for: drill) // D335: someone pressed just now
         // A save that is still on its way first (it brings the server id).
         for _ in 0..<100 where preparing.contains(drill.id) { try? await Task.sleep(for: .milliseconds(100)) }
         // Aron's phone 2026-11-17 (Kevin K87): "Säg i AirPods" saved the same text twice, 2 s apart, one copy started
@@ -1256,6 +1308,7 @@ final class CloudDrillAudio: DrillAudioProviding {
             }
             return false
         }
+        var answer: DrillCloudView?
         #if LUMEN_TESTMODE
         // Toby (T64): `-SayServerDelay 22` makes the answer to save and start wait that many seconds, so the race
         // between Spela giving up and the phone's own voice taking over (K124) can be tried every time.
@@ -1303,6 +1356,7 @@ final class CloudDrillAudio: DrillAudioProviding {
             latest = Drill.from(view, merging: latest)
             latest.audioStarted = nil // started, whatever an older server says
             store.save(latest)
+            answer = view
             quotaExceeded.remove(drill.id) // T55: the credits cover it now (a top-up, a new month)
             Log.repetition.info("Drill audio started: \(view.audio.done, privacy: .public)/\(view.audio.total, privacy: .public)")
         } catch {
@@ -1317,7 +1371,12 @@ final class CloudDrillAudio: DrillAudioProviding {
             return false
         }
         let started = store.drill(drill.id) ?? drill
-        Task { await self.prepare(started) } // follows "Gör ljudet …" and downloads
+        listenerWaits(for: started) // the answer may have taken a while; the press still waits
+        let given = answer
+        Task { // follows "Gör ljudet …" and downloads
+            await self.prepareFromServer(started, first: given)
+            await self.readWithPhone(started) // K124, as `prepare`
+        }
         return true
     }
 

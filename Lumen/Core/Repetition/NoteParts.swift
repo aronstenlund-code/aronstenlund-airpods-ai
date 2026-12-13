@@ -264,8 +264,11 @@ enum NoteText {
     static var repeats: String { String(localized: "Upprepas") }
     /// Said under the card the first time a text of several parts plays.
     static var taps: String { String(localized: "Tryck 2 gånger för nästa stycke, 3 för förra.") }
-    /// 1-based: "Fortsätt vid stycke 3".
-    static func continueAt(_ part: Int) -> String { String(localized: "Fortsätt vid stycke \(part)") }
+    /// 1-based: "Fortsätt vid stycke 3". D335: in the first stycke (also notes that are one stycke) it is "Fortsätt
+    /// där du slutade" (Kelly's words, Ke98 §8), since "stycke 1" sounds like the beginning.
+    static func continueAt(_ part: Int) -> String {
+        part <= 1 ? String(localized: "Fortsätt där du slutade") : String(localized: "Fortsätt vid stycke \(part)")
+    }
     static var playFromHere: String { String(localized: "Spelar från det här stycket") }
     /// Where the cost stands, while the voice service is out and the phone's own voice reads (D270; Ke98 §4).
     static var phoneVoice: String { String(localized: "Läses med telefonens röst – gratis") }
