@@ -310,17 +310,19 @@ import Testing
         #expect(again.reader?.sectionIndex == 2)
     }
 
-    @Test func aTextLeftInTheMiddleOfAStyckeGoesOnFromThatStyckesStart() throws {
+    /// D335: the place is the sentence, also in the first stycke (before: the stycke's start, and never the first).
+    @Test func aTextLeftInTheMiddleOfAStyckeGoesOnFromThatSentence() throws {
         let defaults = try #require(UserDefaults(suiteName: "a172-\(UUID().uuidString)"))
         let drill = A172Notes.drill
         let source = MockSource()
         let session = A172Notes.session(source, defaults: defaults)
         session.startReading(drill, saying: .init(repeatMinutes: nil)) { A172Notes.audio($0) }
-        #expect(session.resumePoint(for: drill) == nil, "in the first stycke there is nothing to go on from")
+        #expect(session.resumePoint(for: drill) == nil, "in the first sentence there is nothing to go on from")
         source.last.finish()       // the heading
         source.last.advance(2.5)   // the paragraph's second sentence
         session.reader?.followSound()
-        #expect(session.resumePoint(for: drill) == nil, "still the first stycke")
+        let first = try #require(session.resumePoint(for: drill))
+        #expect(first.section == 0 && first.sentence == 2, "still the first stycke, at its third sentence")
         session.press(.short)
         session.press(.short)
         session.stop()

@@ -142,6 +142,7 @@ final class RepetitionSession {
             while !Task.isCancelled {
                 try? await Task.sleep(for: Self.followInterval)
                 guard let self, !Task.isCancelled, let reader = self.reader else { return }
+                reader.lookForSound() // D335
                 reader.followSound()
                 self.tick(reading: reader.phase == .reading && !reader.isPaused)
             }
@@ -452,14 +453,18 @@ final class RepetitionSession {
         updateNowPlaying()
     }
 
-    /// A172 (Kelly Ke98 §7): where a text was left, as the stycke to go on from ("Fortsätt vid stycke 3"). Nil when it
-    /// was never started, was read to its end, or was left in its first stycke. Kept in UserDefaults at every
-    /// sentence, so it is there after the app was closed.
+    /// A172 (Kelly Ke98 §7): where a text was left ("Fortsätt vid stycke 3"). Nil when it was never started, was read
+    /// to its end, or was left in its very first sentence. Kept in UserDefaults at every sentence, so it is there
+    /// after the app was closed.
+    ///
+    /// D335: it goes on from the sentence it was left in, not from the stycke's beginning, and also in the first
+    /// stycke. Before, notes written as one long stycke could never be gone on with (the place was only kept from
+    /// the second stycke on), and a long stycke was read again from its top. The stycke is still what is shown.
     struct ResumePoint: Equatable, Sendable {
         /// 0-based.
         var section: Int
         var sectionCount: Int
-        /// The sentence to start from: the stycke's first.
+        /// The sentence to start from: the one that was being read (from its beginning, as after a pause, D164).
         var sentence: Int
         var savedAt: Date
     }
@@ -467,8 +472,8 @@ final class RepetitionSession {
     func resumePoint(for drill: Drill) -> ResumePoint? {
         guard let saved = ReadingProgress.load(drill.id, defaults), saved.sentence > 0, saved.sentence < drill.sentenceCount else { return nil }
         let sections = ReadingSections.of(drill)
-        guard let index = sections.lastIndex(where: { $0.firstSentence <= saved.sentence }), index > 0 else { return nil }
-        return ResumePoint(section: index, sectionCount: sections.count, sentence: sections[index].firstSentence, savedAt: saved.savedAt)
+        guard let index = sections.lastIndex(where: { $0.firstSentence <= saved.sentence }) else { return nil }
+        return ResumePoint(section: index, sectionCount: sections.count, sentence: saved.sentence, savedAt: saved.savedAt)
     }
 
     /// The text that was listened to last among `drills` and has a place to go on from ("Fortsätt där du slutade").
