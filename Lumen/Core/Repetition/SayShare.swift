@@ -34,6 +34,16 @@ enum SayShare {
         return Replaced(earlier: earlier, isInRecent: recent.contains { Self.words($0) == words })
     }
 
+    /// T78 (Toby): "Spela i AirPods" in Kolla texten plays the page that was photographed. A text that stood in the
+    /// field and has been played is under Senaste, so the page takes its place and is heard from its start. A text
+    /// that was written but never played is nowhere else: it is kept, and the page comes after it, as before.
+    static func textToPlay(field: String, page: String, recent: [String]) -> String {
+        guard let earlier = replaced(earlier: field, by: page, recent: recent) else {
+            return String(page.prefix(SaidText.maxChars))
+        }
+        return String((earlier.isInRecent ? page : field + "\n" + page).prefix(SaidText.maxChars))
+    }
+
     /// How long the row about the earlier text stands. Six seconds when the text is under Senaste (Kelly). When it
     /// is not (it was written but never played), Ångra is the only way back to it: the row then stands until the
     /// pupil writes in the field or plays.

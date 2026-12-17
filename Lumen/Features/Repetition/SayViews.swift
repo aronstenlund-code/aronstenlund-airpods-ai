@@ -697,7 +697,7 @@ struct SayInAirPodsField: View {
         // A116: the camera for notes, and A171: the text of the photos, read on the phone, to correct before it
         // goes into the field.
         .sheet(isPresented: $isTakingPhotos, onDismiss: checkTakenPages) { camera.ignoresSafeArea() }
-        // Ke111 §8: "Spela i AirPods" in the sheet puts the text in the field and plays it when the sheet is down,
+        // Ke111 §8: "Spela i AirPods" in the sheet puts the page in the field and plays it when the sheet is down,
         // with what is chosen on Start. (Not when the credits are known not to cover it: the text then stands in
         // the field with the way to more credits.)
         .sheet(item: $noteCheck, onDismiss: {
@@ -706,8 +706,7 @@ struct SayInAirPodsField: View {
             if !isEmpty, !isStarting, !tooMany { play() }
         }) { check in
             CheckTextSheet(pages: check.pages, reader: model.noteReader, onPlay: { read in
-                add(read)
-                playsAfterCheck = true
+                playChecked(read)
             }, onDone: { add($0) })
         }
         .sheet(isPresented: $showsVoices) { SayVoicesSheet(model: model, chosen: $storedVoice, mix: $mixVoices) }
@@ -2073,6 +2072,13 @@ struct SayInAirPodsField: View {
             materialNote = FetchedPage.unreadableLine
         }
         isReadingMaterial = false
+    }
+
+    /// T78 (Toby): "Spela i AirPods" in Kolla texten. The page is what is played: a text that has been played is
+    /// under Senaste and gives its place; one that was only written is kept, with the page after it.
+    private func playChecked(_ read: String) {
+        text = SayShare.textToPlay(field: text, page: read, recent: model.recentSaid.prefix(3).map(\.noteText))
+        playsAfterCheck = true
     }
 
     /// After what is already there, and never more than the server reads.

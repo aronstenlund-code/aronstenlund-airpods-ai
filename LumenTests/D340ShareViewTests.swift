@@ -22,6 +22,19 @@ import Testing
         #expect(SayShare.fieldText(SharedToSay(id: UUID(), text: long)).count == SaidText.maxChars)
     }
 
+    /// T78 (Toby): Kolla texten's "Spela i AirPods" plays the page, not the text that stood in the field before it.
+    @Test func aPhotographedPageIsPlayedAloneUnlessAnUnplayedTextWouldBeLost() {
+        #expect(SayShare.textToPlay(field: " ", page: "Sidan", recent: []) == "Sidan")
+        // The field's text has been played: it is under Senaste, and the page is heard from its start.
+        #expect(SayShare.textToPlay(field: "Gammal text", page: "Sidan", recent: ["Gammal  text\n"]) == "Sidan")
+        // A text that was written but never played is kept, with the page after it.
+        #expect(SayShare.textToPlay(field: "Bara skriven", page: "Sidan", recent: ["Gammal text"]) == "Bara skriven\nSidan")
+        // The same page again is not said twice.
+        #expect(SayShare.textToPlay(field: "Sidan", page: "Sidan", recent: []) == "Sidan")
+        let long = String(repeating: "a", count: SaidText.maxChars)
+        #expect(SayShare.textToPlay(field: "Skriven", page: long, recent: []).count == SaidText.maxChars)
+    }
+
     @Test func aTextThatWasReplacedIsKeptForUndo() {
         // An empty field: nothing was replaced, and nothing is said.
         #expect(SayShare.replaced(earlier: " \n", by: "Ny text", recent: []) == nil)
