@@ -1,7 +1,8 @@
-# D335: en spelare för all uppläsning, spelkortets tid kvar och fem mindre punkter
+# D335: en spelare för all uppläsning, spelkortets tid kvar, Kellys granskning av Start och fem mindre punkter
 
 Angela Fable (moln), 2026-12-17. Uppdrag: Deangelo D335 och Kellys designgenomgång Ke111
-(`docs/design/genomgang-1-1.md`), punkt 5, 6, 7, 10b, 10c, 10d och 10e. Allt ligger på `next` (D334), inte på main.
+(`docs/design/genomgang-1-1.md`), punkt 5, 6, 7, 10b, 10c, 10d och 10e, och hennes granskning av Start (§12, 17 dec).
+Allt ligger på `next` (D334), inte på main.
 Mina val står i D345.
 
 ## Kort
@@ -16,6 +17,10 @@ Mina val står i D345.
 - **En text startar utan skärmen "Styr med dina AirPods".** Spelaren säger i stället "Tryck en gång på AirPods för
   att pausa." de tre första gångerna.
 - **När ljudet inte gick att göra** (Angela Schrutes D343) säger spelaren och spelkortet det, och vad man gör.
+- **Kellys granskning av Start (§12) är rättad:** de tre sätten att lägga in text står på en rad, bladet Uppspelning
+  har hel bakgrund, kapseln "Krediterna räcker inte" är borta, och spelkortet säger varvet.
+- **Bandet har samma knapp, rad och blad som en text** (Kellys nej till mitt val 9). De åtta knapparna före Spela är
+  borta från kortet.
 - **Inget är provat på telefon.** Allt är verifierat i bygget och i simulatorns bilder.
 - Ljudlogiken är orörd. Inga nya modellanrop. 0 ElevenLabs och 0 modellanrop i testerna.
 
@@ -72,6 +77,23 @@ Kärnan säger i örat "Ljudet gick inte att göra. Öppna EarMind." och pausar.
 | 10d | "3 dagar i rad" med flamman är borta från Start. Efter ett prov säger sammanfattningen "Du har övat 3 dagar i rad." (från dag två) |
 | 10e | "Att provlyssna" heter "Fler röster" och är stängd tills man trycker. Den är öppen från början om den valda rösten ligger där |
 
+### Kellys granskning av Start (§12)
+
+| Kellys punkt | Vad som är gjort |
+|---|---|
+| Svar 1: tre kapslar på en rad | Raden provar först vanlig storlek, sedan en tätare (10 pt i sidled, 6 pt mellan), sedan två rader. Skriv åt mig följer med i den täta raden |
+| Svar 2: bladets bakgrund | Bladet Uppspelning har hel bakgrund, så Start syns inte igenom |
+| Svar 3: När? vid största text | Från första tillgänglighetsstorleken är När? en rad med meny, som Hur länge? |
+| R1: rösten i raden och i bladet | Den fanns redan när röstlistan är känd. Bilderna saknade den för att scenerna inte hade några röster. Nu har de Astrid, Elsa och Gustav |
+| R2: kapseln "Krediterna räcker inte · Fyll på" | Borta från rubrikraden. Menyn (⋯) står alltid där; beskedet står kvar vid Spela |
+| R3: varvet på spelkortet | "Varv 2 · Mening 3 av 8 · 4:10 kvar" när tiden är vald som antal gånger eller minuter |
+| R4: bladet bakom tangentbordet | Det var ett fel i bildscenen, inte i appen. Rättat i 6a7a7a3 |
+| R5: engelska bilder | Körningarna tas med svenska och engelska |
+| Nej till 9: bandet | Knappen "Spela i AirPods" (eller "Spela om en timme", "Spela 19:00"), raden "Nu, en gång · Astrid · 240 krediter · Ändra" och bladet Uppspelning med När? och Hur länge?. Klipplistan och Lägg till fler står kvar |
+
+Bandets rad säger rösten bara när bandets alla texter har samma röst. Varje klipp behåller rösten det gjordes med,
+så bandets blad har ingen rad Röst. Eget ljud är "Gratis" i raden.
+
 ## 2. Mina val (D345), att säga ja eller nej till
 
 | | Val | Varför |
@@ -85,6 +107,8 @@ Kärnan säger i örat "Ljudet gick inte att göra. Öppna EarMind." och pausar.
 | 7 | "Gör ljudet …" står under titeln, inte över knapparna | Det är läget, och lägena står på ett ställe |
 | 8 | Dagar i rad sägs som en hel mening i sammanfattningen, från dag två | "1 dag i rad" är ingen rad. Kelly gav två vägar (ta bort eller flytta); påminnelserna talar om sviten, så jag flyttade |
 | 9 | Raden när ljudet inte gick att göra säger "Tryck på spela för att försöka igen." | Kärnan försöker igen vid ett tryck; raden i örat säger bara "Öppna EarMind" |
+| 10 | Bandets rad säger rösten bara när alla texter i bandet har samma | Annars vore namnet fel för något klipp |
+| 11 | Bandets blad har inte Röst, Hastighet och Mer | Rösten valdes när klippet gjordes, och eget ljud har ingen hastighet att välja |
 
 ## 3. Teknik
 
@@ -97,6 +121,9 @@ Kärnan säger i örat "Ljudet gick inte att göra. Öppna EarMind." och pausar.
   `DrillView.swift` och `RepetitionHomeSection.swift` (start utan kontrollen; dagar i rad borta),
   `PracticeSummaryViews.swift` (dagar i rad), `NewDrillView.swift` (raden om frågor), och bildscenerna i
   `Lumen/Features/Design/RepetitionScreenshots.swift`.
+- §12: `SayFieldViews.swift` (När? och Hur länge? är egna vyer, `SayWhenSection` och `SayHowLongRow`, som textens
+  och bandets blad delar; nytt `SayBandPlaybackSheet`), `SayBandViews.swift` (kortets knapp och rad), `SayStart.swift`
+  (`whenIsARow`, `bandVoice`), `SayViews.swift` (raden med de tre sätten), `RepetitionHomeSection.swift` (kapseln).
 - Kärnan (Angela Schrutes) är orörd. Jag läser `session.readingSecondsLeft`, `reader.wholeTime`,
   `model.playingBandClip`, `model.isReadByPhone`, `model.soundCouldNotBeMade` och anropar `model.end()`,
   `session.readFromStart()`, `session.press`.
@@ -112,7 +139,12 @@ TEST_PLATS
 - Tiden kvar för en text som läses en gång är kärnans uppskattning (D339). Den visas inte när kärnan inte kan säga
   något.
 - **Tobys tester behöver ändras** (hans filer, inte mina): spelaren för texter har "Stoppa" i stället för
-  "Avsluta", en text väntar inte på kontrollskärmen, och "1 dag i rad" står inte på Start. Listan står i hans kö.
+  "Avsluta", en text väntar inte på kontrollskärmen, "1 dag i rad" står inte på Start, kapseln `say.short.bar` är
+  borta, och bandets När? och Hur länge? (och "Om 2 minuter (test)") ligger i bladet bakom Ändra (`say.change`).
+  Listan står i hans kö.
+- Bandets blad har ingen egen bild. Det är samma delar som textens blad, som har bilder.
+- `SayAnswersRow` och `SayStart.foldsAnswers` används inte längre av någon vy (bandet var sist). De står kvar tills
+  Kelly har sett bandet; sedan tar jag bort dem.
 - Plattan med runda hörn ritas av en egen `NSLayoutManager`. Det är sett i simulatorns bilder, inte på telefon.
 
 ## 6. Kvar
