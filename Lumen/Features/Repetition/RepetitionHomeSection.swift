@@ -100,8 +100,14 @@ struct RepetitionHomeSection: View {
 
 
     var body: some View {
-        Group {
-            if hasList { examList } else { emptyState }
+        ScrollViewReader { top in
+            Group {
+                if hasList { examList } else { emptyState }
+            }
+            // D340: a share has come into the field. Start shows itself from its top, where the field and Spela are.
+            .onChange(of: stage.shareArrivals) { withAnimation { top.scrollTo(Self.sayFieldID, anchor: .top) } }
+            // … and waits while one of Start's own pages is open over it.
+            .onChange(of: opened != nil || showsSchool, initial: true) { _, covered in stage.startIsCovered = covered }
         }
         // A165 (D263): the screen of an own deck, and the sheet that points there when the server says no. The
         // sheet's button: once the sheet is down (or Nytt prov, when it was said there), the new deck comes up.
@@ -330,7 +336,7 @@ struct RepetitionHomeSection: View {
         GeometryReader { proxy in
             ScrollView {
                 VStack(spacing: 0) {
-                    sayField.padding(.horizontal, 16).padding(.top, 8)
+                    sayField.padding(.horizontal, 16).padding(.top, 8).id(Self.sayFieldID)
                     emptyContent.frame(maxWidth: .infinity, minHeight: max(0, proxy.size.height - 220))
                 }
             }
@@ -407,6 +413,9 @@ struct RepetitionHomeSection: View {
         .frame(maxWidth: .infinity)
     }
 
+    /// D340: the field's place, for showing Start from its top.
+    private static let sayFieldID = "start.say"
+
     /// A115 (D203, Ke69): "Säg i AirPods" is the first thing on Start, above Nästa prov.
     private var sayField: some View {
         SayInAirPodsField(model: model, stage: stage)
@@ -418,6 +427,7 @@ struct RepetitionHomeSection: View {
                 sayField
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
+                    .id(Self.sayFieldID)
             }
             if let next = model.examDrills.first {
                 Section {

@@ -302,6 +302,11 @@ enum SayStart {
 final class SayStage {
     var fieldHasText = false
     var creditsShort = false
+    /// D340: set by Start. A page of Start's own is open over the field (an exam's page, Skolans prov), so a share
+    /// waits. (Sheets and the player are seen by the field itself.)
+    var startIsCovered = false
+    /// D340: counted up by the field when it has taken a share. Start then shows itself from its top.
+    var shareArrivals = 0
 }
 
 /// Kelly's words (Ke99 §8). No technical words on the first screen.

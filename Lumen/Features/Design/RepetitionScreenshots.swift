@@ -107,6 +107,8 @@ enum RepetitionDemo {
                                       // they are when the phone can play clips, A174), the opened text with
                                       // "Hur länge?" and the one button, "Mer" unfolded, and "Skriv åt mig"
                                       "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe",
+                                      // D340: a text was shared to EarMind while another stood in the field
+                                      "repSayShared",
                                       // … Spela in and Bifoga en video opened, and a band of two texts
                                       "repSayRecord", "repSayVideo", "repSayBand",
                                       // … the band while it waits for its time (D281), and "Mer" folded with a
@@ -343,7 +345,7 @@ enum RepetitionDemo {
         if name == "repSaySimple" || name == "repSayStart" { UIPasteboard.general.string = "Fotosyntesen" } else { UIPasteboard.general.items = [] }
         // Ke111 §12 (Kelly): who reads always stands in the line under the button and in the sheet. The scenes of
         // Start have the catalog a real account has (they had none, so the line said "Nu, en gång · 120 krediter").
-        if ["repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe", "repShopShort", "repSayBand"].contains(name) {
+        if ["repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe", "repShopShort", "repSayBand", "repSayShared"].contains(name) {
             model.stageSayVoices([SayVoice(voice_id: "astrid0000000001", name: "Astrid"),
                                   SayVoice(voice_id: "elsa00000000002", name: "Elsa"),
                                   SayVoice(voice_id: "gustav000000003", name: "Gustav")], defaultName: "Astrid")
@@ -620,7 +622,16 @@ enum RepetitionDemo {
             UserDefaults.standard.set("astrid0000000001", forKey: SayText.voiceKey)
             UserDefaults.standard.set(1.5, forKey: RepetitionModel.tempoKey)
         }
-        if name == "repSaySimple" || name == "repSayChanged" { SayText.stagedCost = 120 } // the line under the button
+        if name == "repSaySimple" || name == "repSayChanged" || name == "repSayShared" { SayText.stagedCost = 120 } // the line under the button
+        if name == "repSayShared" { // D340: a share waits; the field takes it and says what became of its own text
+            let inbox = ShareInbox(root: FileManager.default.temporaryDirectory.appendingPathComponent("SceneShareInbox", isDirectory: true))
+            var material = SharedMaterial()
+            material.text = demo("Mitokondrien är cellens kraftverk. Där bryts sockret ner med syre.", "The mitochondrion is the cell's power plant. There the sugar is broken down with oxygen.")
+            if let folder = try? inbox.begin(material.id), inbox.commit(material, in: folder) {
+                model.shareInbox = inbox
+                model.lookForShared()
+            }
+        }
         if name == "repSayTime" || name == "repSayTimeWheel" || name == "repSayLengthWheel" { // A177
             SayText.stagedTime = name != "repSayLengthWheel"
             UserDefaults.standard.set(SayHowLong.minutes(90).rawValue, forKey: SayHowLong.key)
@@ -628,6 +639,7 @@ enum RepetitionDemo {
         }
         if name == "repSayNoEnd" { UserDefaults.standard.set(SayHowLong.untilStopped.rawValue, forKey: SayHowLong.key) }
         if name == "repNotes" || name == "repNotesPhone" || name == "repSaySimple" || name == "repSayMore" || name == "repSayWriteForMe"
+            || name == "repSayShared"
             || name == "repSayChanged" || name == "repSayTime" || name == "repSayNoEnd" || name == "repSayTimeWheel"
             || name == "repSayLengthWheel" || name == "repAISheet" || name == "repAINotNow" {
             // A171: notes of three parts in the field. A173: the same text in the simple card.
@@ -947,7 +959,7 @@ enum RepetitionDemo {
                  "repOwnHome", "repOwnHomeFirst", "repOwnHomeEmpty", "repOwnOffer", "repOwnOfferDown",
                  "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes", "repNotesPhone",
                  "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe", "repSayRecord", "repSayVideo", "repSayBand",
-                 "repSayLater", "repSayChanged", "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
+                 "repSayShared", "repSayLater", "repSayChanged", "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
                  "repAISheet", "repAINotNow", "repSayReminder",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",

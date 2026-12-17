@@ -1,0 +1,56 @@
+import Foundation
+
+/// D340 (Kelly's `docs/design/dela-till-earmind.md`, part 3): what the Säg field on Start does with what was shared
+/// to EarMind ("Spela i EarMind" in the share sheet). The share itself, and that it waits, is the core's
+/// (`RepetitionModel.sharedWaits`, `takeShared()`); here are the field's rules, tested without views.
+///
+/// Nothing plays by itself: playing costs credits, so the pupil presses Spela. The shared text stands in the field
+/// with the one button under it.
+enum SayShare {
+    /// The field takes a share only when the pupil is on Start with nothing over it. Nothing comes up in the middle
+    /// of an exam, over a sheet, or while the field is busy with something else; the share waits meanwhile.
+    static func takesNow(waits: Bool, startIsShown: Bool, somethingIsOver: Bool, busy: Bool) -> Bool {
+        waits && startIsShown && !somethingIsOver && !busy
+    }
+
+    /// What stands in the field before a link, files or pages have been read: the shared text, or nothing. Never
+    /// more than the field holds.
+    static func fieldText(_ shared: SharedToSay) -> String {
+        String((shared.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines).prefix(SaidText.maxChars))
+    }
+
+    /// A text that a share replaced. It is kept so that one press on Ångra gives it back.
+    struct Replaced: Equatable, Sendable {
+        var earlier: String
+        /// The earlier text is one of those under Senaste (it has been played), so it is not lost.
+        var isInRecent: Bool
+    }
+
+    /// The shared text replaces what stood in the field. Nothing is said when the field was empty, or held the very
+    /// text that was shared.
+    static func replaced(earlier: String, by shared: String, recent: [String]) -> Replaced? {
+        let words = Self.words(earlier)
+        guard !words.isEmpty, words != Self.words(shared) else { return nil }
+        return Replaced(earlier: earlier, isInRecent: recent.contains { Self.words($0) == words })
+    }
+
+    /// How long the row about the earlier text stands. Six seconds when the text is under Senaste (Kelly). When it
+    /// is not (it was written but never played), Ångra is the only way back to it: the row then stands until the
+    /// pupil writes in the field or plays.
+    static func rowSeconds(_ replaced: Replaced) -> Double? { replaced.isInRecent ? 6 : nil }
+
+    /// A text as its words, so that spaces and line breaks do not make two of the same text.
+    private static func words(_ text: String) -> String {
+        text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+    }
+}
+
+/// Kelly's words (`dela-till-earmind.md` part 3).
+enum SayShareText {
+    /// Said by VoiceOver when the shared text is in the field (the focus is on Spela i AirPods).
+    static var inField: String { String(localized: "Texten från delningen ligger i fältet.") }
+    /// The row under the field. The second line is for a text that was never played, so it is not under Senaste.
+    static func replaced(inRecent: Bool) -> String {
+        inRecent ? String(localized: "Din förra text ligger i Senaste") : String(localized: "Delningen ersatte din förra text")
+    }
+}

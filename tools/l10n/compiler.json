@@ -11662,6 +11662,21 @@
 "comment": "",
 "file": "RepetitionPlayerView",
 "key": "Fortsätter från början av frågan"
+},
+{
+"comment": "",
+"file": "SayShare",
+"key": "Texten från delningen ligger i fältet."
+},
+{
+"comment": "",
+"file": "SayShare",
+"key": "Din förra text ligger i Senaste"
+},
+{
+"comment": "",
+"file": "SayShare",
+"key": "Delningen ersatte din förra text"
 }
 ]
 },
