@@ -9314,19 +9314,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Fotona och texten skickas en gång för att göra frågorna och sparas inte. Starta prov och Säg i AirPods använder aldrig mikrofonen. Att fråga högt gör det, när du har sagt ja på nästa skärm.": {
+    "Fotona och texten skickas en gång för att göra frågorna och sparas inte. Starta prov använder aldrig mikrofonen. Säg i AirPods använder den bara när du trycker Spela in. Att fråga högt gör det, när du har sagt ja på nästa skärm.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "The photos and the text are sent once to make the questions and aren't saved. Start quiz and Say in AirPods never use the microphone. Asking out loud does, after you say yes on the next screen."
+            "value": "The photos and the text are sent once to make the questions and aren't saved. Start quiz never uses the microphone. Say in AirPods uses it only when you tap Record. Asking out loud does, after you say yes on the next screen."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fotona och texten skickas en gång för att göra frågorna och sparas inte. Starta prov och Säg i AirPods använder aldrig mikrofonen. Att fråga högt gör det, när du har sagt ja på nästa skärm."
+            "value": "Fotona och texten skickas en gång för att göra frågorna och sparas inte. Starta prov använder aldrig mikrofonen. Säg i AirPods använder den bara när du trycker Spela in. Att fråga högt gör det, när du har sagt ja på nästa skärm."
           }
         }
       },
@@ -15957,6 +15957,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ljudet för %@ kunde inte göras. EarMind försöker igen av sig själv."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Ljudet gick inte att göra. Öppna EarMind.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The sound couldn't be made. Open EarMind."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ljudet gick inte att göra. Öppna EarMind."
           }
         }
       },

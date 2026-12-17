@@ -33,6 +33,8 @@ import Testing
         var waits: [Int] = []
         /// Run when the server is asked to hold its answer (a test lets time pass here).
         var whileHolding: (@MainActor () -> Void)?
+        /// D340: what the server answers Spela with instead of starting, when set.
+        var startFails: DrillCloudError?
 
         func view() -> DrillCloudView {
             var info = DrillCloudView.Info(id: "srv-1", title: "Anteckningar", subject: "", grade: "", covers: "",
@@ -60,6 +62,7 @@ import Testing
 
         func saveStarting(_ drill: Drill) async throws(DrillCloudError) -> DrillCloudView? {
             saveStartingCalls += 1
+            if let startFails { throw startFails }
             items = drill.items
             started = true
             return view()
@@ -67,6 +70,7 @@ import Testing
 
         func start(id: String) async throws(DrillCloudError) -> DrillCloudView {
             startCalls += 1
+            if let startFails { throw startFails }
             started = true
             return view()
         }
