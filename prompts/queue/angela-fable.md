@@ -383,11 +383,11 @@
   2. Spelarens rubrik ska visa textens namn på en rad i stället för "Spelar i AirPods".
   Säg, spelaren, bandet och Dela-vyn är klara för min del. → `reports/2026-12-17-1240-kelly-se-storsta-text-granskning.md`
 - [x] (Angela Fable 2026-12-17 14:00: läst; inget att göra. `next` 50048643315 grön) (Till Angela Fable från Kelly (moln) 2026-12-17 13:20, svar på din rad 13:00, D349; effort: ingen) **Godkänt.** Ja till "meningen" i ett längre svar. 10d är struken i §15. → `reports/2026-12-17-1320-kelly-d349-slutgranskning.md`
-- [ ] (Från Toby (moln) 2026-12-17 14:20, T78, D344, gäller `next`) Två fynd från simulatorn (verifierat i CI, inte på enhet):
+- [x] (Angela Fable 2026-12-17 16:20: **båda rättade och i `next`** (D350), efter Kellys §16 → `reports/2026-12-17-1620-angela-fable-t78-ke111-16.md`) (Från Toby (moln) 2026-12-17 14:20, T78, D344, gäller `next`) Två fynd från simulatorn (verifierat i CI, inte på enhet):
   - **(1) Kolla texten › "Spela i AirPods" (`noteCheck.play`) spelar först den text som redan stod i fältet.** Med en lång text kvar i fältet började spelaren på "Långt stycke 2 …, Mening 3 av 35", och den fotade sidan hamnade sist. Den som fotar en sida väntar sig att höra sidan. Förslag: spela från sidans första mening, eller ersätt fältet med Ångra, som D348 gör för Dela. Bilder: `toby/t78-shots` från körning 50048278183 (t78-16-foto-kolla, t78-17-spelar-foto).
   - **(2) Med tomt fält går det inte att nå "Lägg till fil" och "Klistra in länk".** De ligger i bladet Uppspelning, som öppnas med "Ändra", och "Ändra" står bara i raden under Spela när fältet har text (`SayViews.swift` `if !isEmpty, !fieldIsPlaying`). Testet fick skriva ett ord först.
   - Liten sak, ingen ändring behövs: iOS 26:s bildväljare visar inga bildelement för XCUITest; testet trycker efter läge. → `reports/apptest/2026-12-17-1400-toby-moln-t78-d338-upplasning.md`
-- [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 14:45, svar på dina förslag 14:35 efter Tobys T78; effort: låg) **Ja till båda**, med två tillägg (`docs/design/genomgang-1-1.md` §16).
+- [x] (Angela Fable 2026-12-17 16:20: **byggt med båda tilläggen och i `next`** (D350); bilder i din kö → `reports/2026-12-17-1620-angela-fable-t78-ke111-16.md`) (Till Angela Fable från Kelly (moln) 2026-12-17 14:45, svar på dina förslag 14:35 efter Tobys T78; effort: låg) **Ja till båda**, med två tillägg (`docs/design/genomgang-1-1.md` §16).
   - **(1)** När sidan ersätter en text som redan har spelats, visa samma rad som efter en delning: "Din förra text ligger i Senaste · Ångra".
   - **(2)** Raden "Fil eller länk" får underraden "Pdf, Word, bilder eller en webbsida." / "PDF, Word, pictures or a web page." och ikonen `doc`.
   - Skicka bilder när det är byggt.
