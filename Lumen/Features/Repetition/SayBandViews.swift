@@ -7,24 +7,21 @@ import UniformTypeIdentifiers
 // and the band: the clips after each other, "När?", "Hur länge?" and the one button. Nothing is uploaded, nothing is
 // counted for one's own sound, and what plays or waits to play is always on the screen.
 
-/// The dark card of "Säg i AirPods" (Ke69), for the cards that stand where the field stands.
-private struct SayDarkCard: ViewModifier {
-    @Environment(\.colorScheme) private var scheme
-
+/// The card of "Säg i AirPods", for the cards that stand where the field stands. Ke111 §3 (D335): the system's own
+/// card (white in light mode, the raised grey in dark mode), as the field's; Ke69's card was black in both modes.
+private struct SayCard: ViewModifier {
     func body(content: Content) -> some View {
         content
             .frame(maxWidth: .infinity, alignment: .topLeading)
             .padding(16)
             .foregroundStyle(SayText.ink)
-            .background(scheme == .dark ? SayText.fieldDark : SayText.field, in: RoundedRectangle(cornerRadius: 16))
-            .overlay { if scheme == .dark { RoundedRectangle(cornerRadius: 16).strokeBorder(Color.white.opacity(0.12), lineWidth: 0.5) } }
-            .clipShape(RoundedRectangle(cornerRadius: 16))
-            .environment(\.colorScheme, .dark)
+            .background(SayText.field, in: RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
     }
 }
 
 extension View {
-    func sayDarkCard() -> some View { modifier(SayDarkCard()) }
+    func sayCard() -> some View { modifier(SayCard()) }
 }
 
 /// The opened choice says which it is, and closes back to the choices.
@@ -119,7 +116,7 @@ struct SayRecordCard: View {
             .frame(maxWidth: .infinity)
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        .sayDarkCard()
+        .sayCard()
         // A recording was kept: by the press, or because the longest time was reached.
         .onChange(of: band.clips.count) { old, new in if new > old { onDone() } }
         .onDisappear { if band.isRecording { band.cancelRecording() } } // nothing records unseen
@@ -173,8 +170,7 @@ struct SayVideoCard: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        .sayDarkCard()
-        // Outside the card's dark colour scheme, so the system's pickers look as usual.
+        .sayCard()
         .photosPicker(isPresented: $isPicking, selection: $picked, matching: .videos)
         .fileImporter(isPresented: $isImporting, allowedContentTypes: [.movie], allowsMultipleSelection: false) { result in
             if case .success(let urls) = result, let url = urls.first { Task { await add(url) } }
@@ -197,8 +193,7 @@ struct SayVideoCard: View {
         Button { isPicking = true } label: { Label(SayStartText.chooseVideo, systemImage: "video").lineLimit(1) }
             .buttonStyle(.borderedProminent)
             .buttonBorderShape(.capsule)
-            .tint(SayText.accent)
-            .foregroundStyle(Color.black)
+            .foregroundStyle(LumenColor.onBlue)
             .accessibilityIdentifier("say.video.choose")
         Button { isImporting = true } label: {
             Text(verbatim: SayStartText.fromFiles)
@@ -274,7 +269,7 @@ struct SayWaitingCard: View {
             .accessibilityIdentifier("say.later.cancel")
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        .sayDarkCard()
+        .sayCard()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("say.waiting")
     }
@@ -401,7 +396,7 @@ struct SayBandCard: View {
         .animation(SayMotion.change(reduceMotion), value: answersUnfolded)
         // D313: the line above Spela ("I 1 tim 30 min. …", the battery's words) comes and goes with the length.
         .animation(SayMotion.change(reduceMotion), value: storedHowLong)
-        .sayDarkCard()
+        .sayCard()
         .modifier(SayWheels(askingTime: $askingTime, askingLength: $askingLength, when: $when, storedHowLong: $storedHowLong))
         .task(id: band.clips) { cost = await band.cost() }
         .onDisappear { band.stopPreview() }
@@ -554,8 +549,7 @@ struct SayBandCard: View {
         .buttonStyle(.borderedProminent)
         .buttonBorderShape(.capsule)
         .controlSize(.large)
-        .tint(SayText.accent)
-        .foregroundStyle(isStarting ? SayText.ink.opacity(0.85) : Color.black)
+        .foregroundStyle(isStarting ? SayText.ink.opacity(0.85) : LumenColor.onBlue)
         .disabled(isStarting || band.isRecording || band.videoProgress != nil)
         .accessibilityIdentifier("say.play")
     }

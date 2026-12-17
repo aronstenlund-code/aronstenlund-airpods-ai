@@ -151,6 +151,7 @@ struct OwnDeckView: View {
                 .foregroundStyle(LumenColor.secondaryText)
             }
         }
+        .readableColumn() // Ke110 §2: in the column on a wide screen
         .listStyle(.insetGrouped)
         .listSectionSpacing(.compact)
         .scrollDismissesKeyboard(.interactively)

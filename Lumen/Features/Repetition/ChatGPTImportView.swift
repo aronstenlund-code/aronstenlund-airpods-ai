@@ -103,6 +103,7 @@ struct ChatGPTImportView: View {
                 .foregroundStyle(LumenColor.secondaryText)
             }
         }
+        .readableColumn() // Ke110 §2: in the column on a wide screen
         .listStyle(.insetGrouped)
     }
 
@@ -259,6 +260,7 @@ struct ChatGPTImportView: View {
 
             if let note { Section { Text(verbatim: note) } }
         }
+        .readableColumn() // Ke110 §2: in the column on a wide screen
         .listStyle(.insetGrouped)
         .safeAreaInset(edge: .bottom) {
             MainActionBar(title: String(localized: "Spara frågorna"), note: String(localized: "Ljudet görs som vanligt när frågorna är sparade.")) {
@@ -312,6 +314,7 @@ struct ChatGPTImportView: View {
                 .foregroundStyle(LumenColor.secondaryText)
             }
         }
+        .readableColumn() // Ke110 §2: in the column on a wide screen
         .listStyle(.insetGrouped)
     }
 }

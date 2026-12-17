@@ -65,7 +65,7 @@ Förslaget skickades till Angela 16:20:
 - första delen behåller styckets id; andra delen får ett nytt id och `continues: true`;
 - var del har egen `audio.text` och egna `sentences`.
 
-Hennes svar hade inte kommit när rapporten skrevs. Ändrar hon något lägger jag det i nästa runda. Appen skickar inte `split_first` förrän hon har byggt sin sida, så servern ändrar ingenting i appen nu.
+**Tillägg 2026-12-17:** Angela Schrute sa ja till formatet som det står. Hon bygger visningen och uppläsningen av `continues` (ett stycke, läses i följd, Fortsätt på meningens ord) efter D340 (3), och har lagt en rad i sin kö. Appen skickar inte `split_first` förrän hon har byggt sin sida, så servern ändrar ingenting i appen nu.
 
 ## Test
 

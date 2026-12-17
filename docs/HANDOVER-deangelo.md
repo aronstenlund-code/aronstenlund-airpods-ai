@@ -29,3 +29,4 @@
 - Veckogränsen 77 % den 16 dec 22:30 (återställs fredag 16:00). Spara tokens: en session åt gången, Opus 5.5 medium för kod, Sonnet 5.5 för granskning/design/test.
 - Grönt installerbart 1.1-bygge (next, D339): körning 49126334715, artefakt 16682678070. Telefonrader: docs/test/testflight-provlista.md avsnitt 9.
 - Kvar i uppläsningen (D340): telefonens röst som reserv, tre tryck = förra meningen, Dela till EarMind. Kevins D338/D341 på next ej driftsatta (token saknas).
+- 2026-12-17: Prompta via Claude in Chrome (tabs_context_mcp → navigate → computer: screenshot i skala 0.5, klicka i rutan "Type / for commands", type, Return). JavaScript och inbyggda webbläsaren är spärrade på claude.ai. Modell/effort byts via knappen längst ned till höger (t.ex. "Opus 5.5 Medium").

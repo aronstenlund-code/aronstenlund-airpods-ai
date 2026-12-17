@@ -407,6 +407,7 @@ struct NewDrillView: View {
                 GradeChoice(grade: $grade) // A88
             }
         }
+        .readableColumn() // Ke110 §2: in the column on a wide screen
         .safeAreaInset(edge: .bottom) {
             // Kelly N3: the reason while the button is grey. A84 (D155): else what is left of the month's questions.
             // A160 (D258): while the server's model is down the button says so, with what still works, for two
@@ -868,6 +869,7 @@ struct NewDrillView: View {
                 DrillVoiceChoice(voice: $voice) // A84 (D151): before the sound is made
             }
         }
+        .readableColumn() // Ke110 §2: in the column on a wide screen
         .safeAreaInset(edge: .bottom) {
             MainActionBar(title: String(localized: "Ser rätt ut"), note: textDraft.map(countsLine), isDisabled: textDraft.map(tooLong) ?? true) {
                 if let textDraft { saveText(textDraft) }
@@ -1019,6 +1021,7 @@ struct NewDrillView: View {
                 DrillVoiceChoice(voice: $voice) // A84 (D151): before the sound is made, it cannot be changed afterwards
             }
         }
+        .readableColumn() // Ke110 §2: in the column on a wide screen
         .safeAreaInset(edge: .bottom) {
             // A154: by the button too, where the eye is when it has just been pressed.
             MainActionBar(title: isAnswering ? String(localized: "Skriver svar …") : String(localized: "Ser rätt ut"),

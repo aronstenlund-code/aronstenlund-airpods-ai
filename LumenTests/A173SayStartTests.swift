@@ -41,7 +41,7 @@ import Testing
         #expect(SayStartText.line(.write) == "Skriv själv, eller låt oss skriva åt dig.")
         #expect(SayStartText.line(.record) == "Din egen röst, gratis.", "D281: no made voice and no credits")
         #expect(SayStartText.recordPrompt == "Spela in här vad du vill säga.")
-        #expect(SayStartText.line(.video) == "Vi tar ut ljudet och spelar det i dina AirPods.")
+        #expect(SayStartText.line(.video) == "Ljudet spelas i dina AirPods.", "Ke111 §2")
         #expect(SayChoice.allCases.map(\.symbol) == ["square.and.pencil", "mic", "video"])
         let offered = SayStart.choices(clips: true)
         #expect(offered == SayChoice.allCases)
@@ -266,11 +266,11 @@ import Testing
         #expect(en("Vi tar bara ljudet. Videon lämnar inte din telefon. Det är gratis.") == "We only take the sound. The video doesn't leave your phone. It's free.")
         #expect(en("Lägg till fler") == "Add more" && en("Flytta upp") == "Move up" && en("Flytta ned") == "Move down")
         #expect(en("Bifoga en video") == "Attach a video")
-        #expect(en("Vi tar ut ljudet och spelar det i dina AirPods.") == "We take out the sound and play it in your AirPods.")
-        #expect(en("Skriv eller klistra in här") == "Type or paste here")
+        #expect(en("Ljudet spelas i dina AirPods.") == "The sound plays in your AirPods.") // Ke111 §2
+        #expect(en("Skriv eller klistra in dina anteckningar") == "Type or paste your notes") // Ke111 §2
         #expect(en("Skriv åt mig") == "Write it for me" && en("Sammanfatta") == "Summarize")
         #expect(en("Vad ska det handla om?") == "What's it about?") // Kelly 2026-12-09: the longer one was cut on an iPhone SE
-        #expect(en("eller fota en sida") == "or snap a page")
+        #expect(en("Fota") == "Snap") // Ke111 §2
         #expect(en("Nu") == "Now" && en("Om en timme") == "In an hour")
         #expect(en("En gång") == "Once" && en("I en kvart") == "For 15 minutes" && en("I en timme") == "For an hour")
         #expect(en("Spela nu") == "Play now" && en("Spela i en kvart") == "Play for 15 minutes" && en("Spela om en timme") == "Play in an hour")

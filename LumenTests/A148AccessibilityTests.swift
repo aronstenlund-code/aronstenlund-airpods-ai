@@ -99,6 +99,16 @@ import UIKit
         #expect(hex(dark: true, high: true) == "C7C7CE")
     }
 
+    // D335: the player's quiet text (the sentences that are not being read, the headings) is there to be read along
+    // with. The system's grey gave 4.4:1 for the text and 3.6:1 for the headings on white.
+    @Test func theQuietTextInThePlayerPassesAA() {
+        for dark in [false, true] {
+            #expect(contrast(Color(SentenceText.Coordinator.quiet), on: .systemBackground, dark: dark) >= 4.5)
+            #expect(contrast(Color(SentenceText.Coordinator.quiet), on: .secondarySystemGroupedBackground, dark: dark) >= 4.5,
+                    "the text's own screen, on its card")
+        }
+    }
+
     @Test func theRedTextPassesAAWhereRaderaKontoStands() {
         for dark in [false, true] {
             #expect(contrast(LumenColor.redText, on: .secondarySystemGroupedBackground, dark: dark) >= 4.5)
@@ -120,14 +130,18 @@ import UIKit
     }
 
     @Test func thePlaceholdersOnTheSayCardPassAA() {
-        // The placeholder is the card's text colour at `promptOpacity` over the card.
-        let ink = UIColor(SayText.ink), card = UIColor(SayText.field)
-        var ir: CGFloat = 0, ig: CGFloat = 0, ib: CGFloat = 0, cr: CGFloat = 0, cg: CGFloat = 0, cb: CGFloat = 0, alpha: CGFloat = 0
-        ink.getRed(&ir, green: &ig, blue: &ib, alpha: &alpha)
-        card.getRed(&cr, green: &cg, blue: &cb, alpha: &alpha)
-        let o = CGFloat(SayText.promptOpacity)
-        let mixed = UIColor(red: ir * o + cr * (1 - o), green: ig * o + cg * (1 - o), blue: ib * o + cb * (1 - o), alpha: 1)
-        let a = luminance(mixed), b = luminance(card)
-        #expect((max(a, b) + 0.05) / (min(a, b) + 0.05) >= 4.5)
+        // The placeholder is the card's text colour at `promptOpacity` over the card. Ke111: the card has the
+        // system's colours, so it is counted in light and in dark.
+        for style in [UIUserInterfaceStyle.light, .dark] {
+            let traits = UITraitCollection(userInterfaceStyle: style)
+            let ink = UIColor(SayText.ink).resolvedColor(with: traits), card = UIColor(SayText.field).resolvedColor(with: traits)
+            var ir: CGFloat = 0, ig: CGFloat = 0, ib: CGFloat = 0, cr: CGFloat = 0, cg: CGFloat = 0, cb: CGFloat = 0, alpha: CGFloat = 0
+            ink.getRed(&ir, green: &ig, blue: &ib, alpha: &alpha)
+            card.getRed(&cr, green: &cg, blue: &cb, alpha: &alpha)
+            let o = CGFloat(SayText.promptOpacity)
+            let mixed = UIColor(red: ir * o + cr * (1 - o), green: ig * o + cg * (1 - o), blue: ib * o + cb * (1 - o), alpha: 1)
+            let a = luminance(mixed), b = luminance(card)
+            #expect((max(a, b) + 0.05) / (min(a, b) + 0.05) >= 4.5, "style \(style.rawValue)")
+        }
     }
 }

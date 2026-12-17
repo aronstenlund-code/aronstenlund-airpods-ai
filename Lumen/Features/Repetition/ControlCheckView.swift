@@ -71,6 +71,7 @@ struct ControlCheckView: View {
                 .padding(.bottom, 24)
                 .frame(maxWidth: .infinity)
             }
+            .readableColumn() // Ke110 §2: in the column on a wide screen
             .safeAreaInset(edge: .bottom) { actions }
             .navigationTitle("Styr med dina AirPods")
             .navigationBarTitleDisplayMode(.inline)

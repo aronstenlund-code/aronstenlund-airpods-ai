@@ -163,7 +163,7 @@ struct SentenceText: UIViewRepresentable {
         func colour(_ view: UITextView) {
             let storage = view.textStorage
             let current = shown?.current
-            let quiet = UIColor.secondaryLabel
+            let quiet = Self.quiet
             storage.beginEditing()
             for (i, range) in ranges.enumerated() where range.location + range.length <= storage.length {
                 let heading = headings.contains(i)
@@ -178,6 +178,11 @@ struct SentenceText: UIViewRepresentable {
             }
             storage.endEditing()
         }
+
+        /// D335: the sentences that are not being read, and the headings. The app's grey (`LumenColor.secondaryText`,
+        /// 6.6:1 on white), not the system's (measured 4.4:1 for the text and 3.6:1 for the headings in light mode):
+        /// the text is there to be read along with, also before and after the sentence that is lit.
+        static let quiet = UIColor(LumenColor.secondaryText)
 
         /// Ke63 `tintsoft`: the accent, soft, behind the sentence being read.
         private static let mark = UIColor { traits in
@@ -254,7 +259,7 @@ struct ReadingPlayerView: View {
             if reader.isAtEnd {
                 ended
             } else {
-                text
+                text.readableWidth() // Ke110 §2.3: rows of about 60–70 characters on a wide screen
             }
         }
         .safeAreaInset(edge: .bottom) { bottom }
@@ -413,6 +418,7 @@ struct ReadingPlayerView: View {
         .padding(.horizontal, 20)
         .padding(.top, 12)
         .padding(.bottom, 8)
+        .readableWidth() // Ke110 §2.3 (D335): Avsluta and the line stand where the text does on a wide screen
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .contentShape(Rectangle())
         .gesture(foldGesture)
@@ -463,6 +469,7 @@ struct ReadingPlayerView: View {
             Label("Slut på texten", systemImage: "text.alignleft")
         } description: {
             Text("Du har lyssnat igenom hela \(drill.title).")
+                .foregroundStyle(LumenColor.secondaryText) // D337: the system's grey here was 3.3:1 on white
         } actions: {
             Button {
                 follows = true
@@ -519,7 +526,7 @@ struct ReadingPlayerView: View {
         .padding(.horizontal, 20)
         .padding(.top, 12)
         .padding(.bottom, 8)
-        .frame(maxWidth: .infinity)
+        .readableWidth() // Ke110 §2.3 (D335): in the column, like the text above it
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .background(Color(.systemBackground))
     }

@@ -1,58 +1,10 @@
 import SwiftUI
 
-// A173 (D280, Kelly Ke99 `docs/design/sag-enkelt.md`): the pieces of the simple "Säg i AirPods": the card of a choice,
-// the small questions as buttons side by side, and the sheet of "Skriv åt mig".
+// A173 (D280, Kelly Ke99 `docs/design/sag-enkelt.md`): the pieces of the simple "Säg i AirPods": the small questions
+// as buttons side by side (on the band), the wheels, and the sheet of "Skriv åt mig". (Ke111: the three big choices
+// are gone; the field lies open, see `SayFieldViews.swift`.)
 
-/// One of the three big choices: the symbol to the left, the title, and one line under it. The whole width.
-struct SayChoiceCard: View {
-    let choice: SayChoice
-    /// The beginning of a text that is already in the field, said in the place of the line (nothing is lost by
-    /// going back to the choices).
-    var draft: String?
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    var body: some View {
-        HStack(spacing: 14) {
-            // A178: the symbol in a filled square, so each choice is seen to be a big button.
-            Image(systemName: choice.symbol)
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(Color(.systemBackground)) // white on the blue in light mode, black on the light blue in dark
-                .frame(width: 48, height: 48)
-                .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(verbatim: SayStartText.title(choice))
-                    .font(.headline)
-                    .foregroundStyle(Color.primary)
-                // At the largest text sizes the line is left out, so the three choices are in sight together; it is
-                // still read out (the label below). A draft is always shown: it says the text is still there.
-                if SayStart.showsChoiceLine(largeText: typeSize.isAccessibilitySize, hasDraft: draft != nil) {
-                    Text(verbatim: draft ?? SayStartText.line(choice))
-                        .font(.subheadline)
-                        .foregroundStyle(LumenColor.secondaryText)
-                        .lineLimit(draft == nil ? nil : 1)
-                }
-            }
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(verbatim: SayStartText.title(choice) + ", " + (draft ?? SayStartText.line(choice))))
-            Spacer(minLength: 4)
-            if !typeSize.isAccessibilitySize {
-                Image(systemName: "chevron.right")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color(.secondaryLabel))
-                    .accessibilityHidden(true)
-            }
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, minHeight: 80, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-    }
-}
-
-/// A178 (Aron 2026-12-01: "lite flummigt, man ser inte så tydligt"): a secondary button on the dark card. A solid
+/// A178 (Aron 2026-12-01: "lite flummigt, man ser inte så tydligt"): a secondary button on a Säg card. A solid
 /// raised capsule with an edge and full-strength text, a finger high. No see-through tint on the card.
 struct SayCapsuleStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
@@ -95,7 +47,7 @@ struct SayRecentCapsuleStyle: ButtonStyle {
 
 /// A small question with a few answers ("Hur länge?": En gång · I en kvart · I en timme): buttons side by side, the
 /// chosen one filled; under each other when they do not fit (the largest text, a small screen). Nothing is cut.
-/// On the dark card of the field.
+/// On the band's card.
 ///
 /// A177 (D287, Kelly Ke103): one more answer can be chosen freely ("Välj tid…", "Välj längd…"). It stands last as a
 /// button that opens the wheel; when a free answer is chosen, the button is filled and says it ("07:00",

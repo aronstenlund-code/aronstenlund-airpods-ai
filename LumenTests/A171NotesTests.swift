@@ -202,22 +202,22 @@ import Testing
     // MARK: The words (Ke98 §8)
 
     @Test func theWordsSayHowManyPartsAndHowLong() {
-        #expect(NoteText.heading(6) == "Stycken · 6")
+        #expect(NoteText.heading(6) == "Delar · 6") // Ke111 §11: no "stycke" in the views
         #expect(NoteText.about(41) == "ca 40 s" && NoteText.about(3) == "ca 5 s" && NoteText.about(130) == "ca 2 min")
-        #expect(NoteText.round(parts: 6, seconds: 236) == "6 stycken · ett varv ca 4 min")
-        #expect(NoteText.round(parts: 1, seconds: 20) == "1 stycke · ett varv ca 1 min")
+        #expect(NoteText.round(parts: 6, seconds: 236) == "6 delar · ett varv ca 4 min")
+        #expect(NoteText.round(parts: 1, seconds: 20) == "1 del · ett varv ca 1 min")
         #expect(NoteText.place(2, of: 6) == "Stycke 2 av 6")
         #expect(NoteParts.seconds(chars: 560) == 40 && NoteParts.seconds(chars: 560, tempo: 2) == 20)
         func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
         #expect(en("Fota anteckningar") == "Snap your notes")
         #expect(en("Kolla texten") == "Check the text")
-        #expect(en("Läst på telefonen. Bilden sparas inte.") == "Read on your phone. The photo isn't saved.")
-        #expect(String(format: en("Stycken · %lld"), 6) == "Parts · 6")
+        #expect(en("Bilden sparas inte.") == "The photo isn't saved.") // Ke111 §8
+        #expect(String(format: en("Delar · %lld"), 6) == "Parts · 6")
         #expect(String(format: en("Stycke %lld av %lld"), 2, 6) == "Part 2 of 6")
         #expect(en("Skriv, klistra in eller fota dina anteckningar") == "Type, paste or snap your notes")
         #expect(NoteText.uncertainHint == "Prickade rader var svåra att läsa.") // Kelly: the dots mark lines
         // A172 (Ke98 §8): the words of what the player does with the parts
-        #expect(NoteText.repeatPart == "Upprepa stycket" && en("Upprepa stycket") == "Repeat this part")
+        #expect(NoteText.repeatPart == "Upprepa varje del" && en("Upprepa varje del") == "Repeat each part")
         // D335 (Kelly Ke111 §11): the presses step by sentence, and the place is not said by its stycke
         #expect(NoteText.taps == "Tryck 2 gånger för nästa mening, 3 för förra.")
         #expect(en("Tryck 2 gånger för nästa mening, 3 för förra.") == "Press twice for the next sentence, three times for the previous one.")
@@ -242,11 +242,11 @@ import Testing
     /// says them.
     @Test func theLinesAboutThePageScrollWithTheTextAtTheLargestSizes() {
         #expect(CheckTextSheet.scrollingLines(largeText: false, uncertain: true) == nil)
-        #expect(CheckTextSheet.scrollingLines(largeText: true, uncertain: false) == "Läst på telefonen. Bilden sparas inte.")
+        #expect(CheckTextSheet.scrollingLines(largeText: true, uncertain: false) == "Bilden sparas inte.")
         #expect(CheckTextSheet.scrollingLines(largeText: true, uncertain: true)
-            == "Läst på telefonen. Bilden sparas inte.\nPrickade rader var svåra att läsa.")
+            == "Bilden sparas inte.\nPrickade rader var svåra att läsa.")
         #expect(CheckTextSheet.spokenTitle(lines: nil) == "Kolla texten")
-        #expect(CheckTextSheet.spokenTitle(lines: "Läst på telefonen. Bilden sparas inte.\nPrickade rader var svåra att läsa.")
-            == "Kolla texten. Läst på telefonen. Bilden sparas inte. Prickade rader var svåra att läsa.")
+        #expect(CheckTextSheet.spokenTitle(lines: "Bilden sparas inte.\nPrickade rader var svåra att läsa.")
+            == "Kolla texten. Bilden sparas inte. Prickade rader var svåra att läsa.")
     }
 }

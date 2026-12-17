@@ -23,6 +23,8 @@ struct DrillView: View {
     @State private var publishing = false // A83
     @State private var showsChatGPT = false // A93
     @State private var editMode: EditMode = .inactive
+    /// Ke110 §2 (D335): on a wide screen the list lies in the column, and so does the title, as the list's first row.
+    @State private var hasColumn = false
     @AppStorage("repetition.controlsChecked") private var controlsChecked = false
     /// A106 (Ke63 §4.1): a text's presses mean other things, so the check is shown the first time a text is started.
     @AppStorage("repetition.textControlsChecked") private var textControlsChecked = false
@@ -36,6 +38,9 @@ struct DrillView: View {
 
     private var drill: Drill? { model.store.drill(drillID) }
 
+    /// The title is the list's first row: with the largest text (SYSTEM §10) and on a wide screen (Ke110 §2).
+    private var titleIsInList: Bool { typeSize.isAccessibilitySize || hasColumn }
+
     var body: some View {
         Group {
             if let drill {
@@ -44,8 +49,11 @@ struct DrillView: View {
                 ContentUnavailableView("Provet finns inte längre", systemImage: "doc")
             }
         }
-        .navigationTitle(drill?.title ?? String(localized: "Prov"))
-        .navigationBarTitleDisplayMode(typeSize.isAccessibilitySize ? .inline : .large)
+        .readsReadableColumn($hasColumn)
+        // On a wide screen the bar's big title would stand at the window's edge, beside the column: the title is
+        // the list's first row there, and the bar is empty.
+        .navigationTitle(DrillText.barTitle(drill?.title ?? String(localized: "Prov"), inList: titleIsInList, largeText: typeSize.isAccessibilitySize))
+        .navigationBarTitleDisplayMode(titleIsInList ? .inline : .large)
         .toolbar {
             if let drill { barItems(drill) }
         }
@@ -155,7 +163,7 @@ struct DrillView: View {
         let canStart = model.canStart(drill)
         return List {
             Section {
-                if typeSize.isAccessibilitySize { WrappingTitleRow(title: drill.title) }
+                if titleIsInList { WrappingTitleRow(title: drill.title) }
                 statusLine(drill)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
@@ -253,6 +261,7 @@ struct DrillView: View {
                 }
             }
         }
+        .readableColumn() // Ke110 §2: in the column on a wide screen
         .listStyle(.insetGrouped)
         .environment(\.editMode, $editMode)
         .safeAreaInset(edge: .bottom) {
@@ -285,7 +294,7 @@ struct DrillView: View {
         let canStart = model.canStart(drill)
         return List {
             Section {
-                if typeSize.isAccessibilitySize { WrappingTitleRow(title: drill.title) }
+                if titleIsInList { WrappingTitleRow(title: drill.title) }
                 statusLine(drill)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
@@ -330,6 +339,7 @@ struct DrillView: View {
                 }
             }
         }
+        .readableColumn() // Ke110 §2: in the column on a wide screen
         .listStyle(.insetGrouped)
         .safeAreaInset(edge: .bottom) {
             // A112 (D200): while reading aloud is off the calm line stands under the button, also for an exam that is not
@@ -509,6 +519,14 @@ enum DrillShareGate {
     static func isOffered(_ drill: Drill) -> Bool { !drill.awaitsAudioStart }
 }
 
+extension DrillText {
+    /// What the navigation bar says. With the title as the list's first row on a wide screen (Ke110 §2) the bar is
+    /// empty, so the name does not stand twice. With the largest text the bar keeps it, small (SYSTEM §10 rule 4).
+    static func barTitle(_ title: String, inList: Bool, largeText: Bool) -> String {
+        inList && !largeText ? "" : title
+    }
+}
+
 /// Kelly (SYSTEM §10 rule 4): a big title is never cut off. With the accessibility sizes the navigation title goes
 /// inline and the title is the list's first row, where it wraps ("Prov från di…", "Biologiprov…" with the largest text).
 struct WrappingTitleRow: View {
@@ -578,6 +596,7 @@ struct MainActionBar: View {
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .disabled(isDisabled)
+            .mainButtonWidth() // Ke110 §2: at most 440 points wide on a wide screen
             // A95: the bar stops growing at the first accessibility size, so a long press shows the title large
             // (the system's large content viewer, as for tab bars).
             .accessibilityShowsLargeContentViewer()
@@ -680,6 +699,7 @@ struct DrillItemEditor: View {
                 }
                 if let problem { Section { Text(verbatim: problem) } }
             }
+            .readableColumn() // Ke110 §2: in the column on a wide screen
             .navigationTitle(itemID.flatMap { id in drill.items.firstIndex { $0.id == id } }.map { String(localized: "Fråga \($0 + 1)") } ?? String(localized: "Ny fråga"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

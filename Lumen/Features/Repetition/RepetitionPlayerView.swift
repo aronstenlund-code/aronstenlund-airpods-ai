@@ -107,6 +107,7 @@ struct RepetitionPlayerView: View {
                 .frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .readableColumn() // Ke110 §2.3: the question in the column on a wide screen
         }
     }
 
@@ -132,6 +133,7 @@ struct RepetitionPlayerView: View {
                 .controlSize(.large)
                 .font(.headline)
                 .labelStyle(.titleOnly)
+                .mainButtonWidth() // Ke110 §2.2: two buttons side by side are at most 440 points together
             }
             Button {
                 model.end()
@@ -143,6 +145,7 @@ struct RepetitionPlayerView: View {
             .tint(Color.primary)
             .accessibilityHint("Avslutar provet. Du kan fortsätta där du var nästa gång.")
             .accessibilityShowsLargeContentViewer() // A95: the bar is capped at the first accessibility size
+            .mainButtonWidth() // Ke110 §2.3: Avsluta is at most 440 points wide
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)
@@ -416,7 +419,7 @@ struct PressesRow: View {
             Text(verbatim: String(repeating: "●", count: dots)).font(.caption2)
             Text(verbatim: title).font(.footnote.weight(lit == event ? .semibold : .regular))
         }
-        .foregroundStyle(lit == event ? Color.primary : Color.secondary)
+        .foregroundStyle(lit == event ? Color.primary : LumenColor.secondaryText) // D335: 3.6:1 with the system's grey
         .accessibilityLabel("\(title), \(dots) tryck på AirPods")
     }
 }
