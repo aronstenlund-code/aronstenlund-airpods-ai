@@ -715,6 +715,8 @@ final class D338ReadAloudTests: XCTestCase {
         for _ in 0..<5 {
             answerReminder()
             if element("say.question").exists, find(["Avsluta"])?.isHittable != true { return }
+            let hide = element("reading.hide") // D345
+            if hide.exists, hide.isHittable { hide.tap(); pause(1); continue }
             if let back = find(["Tillbaka till Start"]), back.isHittable { back.tap(); pause(1); continue }
             if app.alerts.firstMatch.exists { app.alerts.firstMatch.buttons.element(boundBy: 0).tap(); pause(1); continue }
             if !tap(["Avbryt", "Stäng", "Klar"], "back to Start", quiet: true) { app.swipeDown(velocity: .fast) }
