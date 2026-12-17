@@ -81,7 +81,9 @@ final class D338ReadAloudTests: XCTestCase {
 
     private var place: (sentence: Int, of: Int)? {
         // "Mening 5 av 9" (the player's place line; the sentences themselves never start with "Mening").
-        for line in Self.labels(in: app.debugDescription, kind: "StaticText") where line.hasPrefix("Mening ") && line.contains(" av ") {
+        // D344: Start's line under the button says the same words (`say.line.place`); that one is left out.
+        let rows = app.debugDescription.split(separator: "\n").filter { !$0.contains("say.line.place") }.joined(separator: "\n")
+        for line in Self.labels(in: rows, kind: "StaticText") where line.hasPrefix("Mening ") && line.contains(" av ") {
             let numbers = line.split { !$0.isNumber }.compactMap { Int($0) }
             if numbers.count >= 2 { return (numbers[0], numbers[1]) }
         }
@@ -129,17 +131,18 @@ final class D338ReadAloudTests: XCTestCase {
         if isPlaying { Self.press(1); pause(1) }
         leftAt = place?.sentence
         log.append("T78 one stycke, left at: \(placeLine) (playing: \(isPlaying))")
-        guard tap(["Avsluta"], "Avsluta in the player") else { return miss("no Avsluta in the player") }
+        guard endInPlayer() else { return miss("no Avsluta in the player") }
         pause(2)
         answerReminder()
         goToStart()
         closeWrite()
-        let resume = element("say.continue")
-        if resume.waitForExistence(timeout: 6) {
-            log.append("T78 say.continue after Avsluta: \(resume.label)")
-            if !resume.label.hasPrefix("Fortsätt där du slutade") { ok = miss("say.continue says '\(resume.label)', expected 'Fortsätt där du slutade' (one stycke)") }
+        if let resume = resumeButton() {
+            log.append("T78 resume after Avsluta: \(resume.identifier) '\(resume.label)', line '\(element("say.line.place").exists ? element("say.line.place").label : "-")'")
+            if let left = leftAt, element("say.line.place").exists, !element("say.line.place").label.hasPrefix("Mening \(left) ") {
+                ok = miss("the line under Fortsätt says '\(element("say.line.place").label)', it was left at sentence \(left)")
+            }
         } else {
-            ok = miss("no 'Fortsätt där du slutade' (say.continue) after Avsluta in sentence \(leftAt ?? 0) of a text of one stycke (D338)")
+            ok = miss("no Fortsätt (say.play 'Fortsätt' or say.continue) after Avsluta in sentence \(leftAt ?? 0) of a text of one stycke (D338)")
         }
         screen("fortsatt-rad", "Start after Avsluta")
         return ok
@@ -150,11 +153,9 @@ final class D338ReadAloudTests: XCTestCase {
     private func continueAfterRelaunch(expectFirstPart: Bool) -> Bool {
         relaunch()
         closeWrite()
-        let resume = element("say.continue")
-        guard resume.waitForExistence(timeout: 10) else { return miss("no say.continue after the app was closed and opened") }
-        log.append("T78 say.continue after relaunch: \(resume.label)")
+        guard let resume = resumeButton() else { return miss("no Fortsätt (say.play or say.continue) after the app was closed and opened") }
+        log.append("T78 resume after relaunch: \(resume.identifier) '\(resume.label)'")
         var ok = true
-        if expectFirstPart, !resume.label.hasPrefix("Fortsätt där du slutade") { ok = miss("say.continue says '\(resume.label)'") }
         screen("fortsatt-efter-omstart", "Start after a relaunch")
         guard timed("Fortsätt efter omstart (sparat ljud)", tapping: resume) != nil else { return false }
         Self.press(1); pause(1.5)
@@ -169,7 +170,7 @@ final class D338ReadAloudTests: XCTestCase {
             ok = miss("no place to compare (left at \(leftAt.map(String.init) ?? "-"), now \(placeLine))")
         }
         screen("fortsatt-spelare", "The player after Fortsätt")
-        tap(["Avsluta"], "Avsluta")
+        endInPlayer()
         pause(2)
         answerReminder()
         return ok
@@ -224,7 +225,7 @@ final class D338ReadAloudTests: XCTestCase {
         sixLeftAt = place?.sentence
         log.append("T78 six stycken, left at: \(placeLine)")
         screen("sex-lamnad", "Where the text is left")
-        guard tap(["Avsluta"], "Avsluta in the player") else { return miss("no Avsluta") }
+        guard endInPlayer() else { return miss("no Avsluta") }
         pause(2)
         answerReminder()
         return ok
@@ -233,13 +234,12 @@ final class D338ReadAloudTests: XCTestCase {
     private func continueSixParts() -> Bool {
         goToStart()
         closeWrite()
-        let resume = element("say.continue")
-        guard resume.waitForExistence(timeout: 8) else { return miss("no say.continue after Avsluta in stycke 3") }
-        log.append("T78 say.continue: \(resume.label)")
+        guard let resume = resumeButton() else { return miss("no Fortsätt after Avsluta in stycke 3") }
+        log.append("T78 resume: \(resume.identifier) '\(resume.label)'")
         var ok = true
         let part = sixLeftAt.map { ($0 - 1) / 3 + 1 }
         // "Fortsätt vid stycke N" (D338) or always "Fortsätt där du slutade" (Angela's change after D338).
-        if let part, part > 1, !resume.label.hasPrefix("Fortsätt vid stycke \(part)"), !resume.label.hasPrefix("Fortsätt där du slutade") {
+        if resume.identifier == "say.continue", let part, part > 1, !resume.label.hasPrefix("Fortsätt vid stycke \(part)"), !resume.label.hasPrefix("Fortsätt där du slutade") {
             ok = miss("say.continue says '\(resume.label)', expected 'Fortsätt vid stycke \(part)' or 'Fortsätt där du slutade'")
         }
         screen("fortsatt-stycke", "Fortsätt vid stycke N")
@@ -259,7 +259,7 @@ final class D338ReadAloudTests: XCTestCase {
         if isPlaying { Self.press(1); pause(1.5) }
         sixLeftAt = place?.sentence
         log.append("T78 six stycken, left at (for the offline part): \(placeLine)")
-        tap(["Avsluta"], "Avsluta")
+        endInPlayer()
         pause(2)
         answerReminder()
         return ok
@@ -270,9 +270,8 @@ final class D338ReadAloudTests: XCTestCase {
         closeWrite()
         guard network(on: false) else { return false }
         var ok = true
-        let resume = element("say.continue")
-        if resume.waitForExistence(timeout: 8) {
-            log.append("T78 offline say.continue: \(resume.label)")
+        if let resume = resumeButton() {
+            log.append("T78 offline resume: \(resume.identifier) '\(resume.label)'")
             if let seconds = timed("utan nät: Fortsätt (sparat ljud)", tapping: resume) {
                 if seconds > 3 { note("offline Fortsätt took \(String(format: "%.1f", seconds)) s to the first sound") }
                 // Let it play on to the end of the text (stycke 5 and 6, about 12 s) and look at the card every 2 s.
@@ -342,7 +341,7 @@ final class D338ReadAloudTests: XCTestCase {
         timings.append(String(format: "lång text: 5 stycken fram, till ljud: %.1f s (%@)", waited, isPlaying ? "spelar" : "inget ljud på 30 s"))
         if !isPlaying { ok = miss("no sound 30 s after jumping to stycke 6 of the long text") }
         screen("lang-hopp", "The long text after five jumps")
-        tap(["Avsluta"], "Avsluta")
+        endInPlayer()
         pause(2)
         answerReminder()
         return ok
@@ -363,6 +362,12 @@ final class D338ReadAloudTests: XCTestCase {
         guard element("noteCheck.sheet").waitForExistence(timeout: 30) else { return miss("no 'Kolla texten' (noteCheck.sheet) after the photo") }
         pause(2)
         screen("foto-kolla", "Kolla texten")
+        let direct = element("noteCheck.play")
+        if direct.exists {
+            // D344 (V1 of D338): "Spela i AirPods" right in Kolla texten.
+            log.append("T78 Kolla texten has \(direct.label) (noteCheck.play)")
+            return timed("foto (låtsassidan) via Kolla texten › Spela i AirPods", tapping: direct).map { _ in stopAfterLook("foto") } ?? false
+        }
         guard let done = button("noteCheck.done"), done.isEnabled else { return miss("Klar (noteCheck.done) not tappable") }
         done.tap()
         log.append("TAP Klar (noteCheck.done)")
@@ -490,6 +495,29 @@ final class D338ReadAloudTests: XCTestCase {
         return true
     }
 
+    /// D344: with a saved place for the text in the field the main button says "Fortsätt" (`say.play`, with
+    /// `say.line.place` and "Börja om" under it); a text not in the field goes on from Senaste (`say.continue`).
+    private func resumeButton() -> XCUIElement? {
+        let end = Date().addingTimeInterval(8)
+        repeat {
+            let play = element("say.play")
+            if play.exists, play.label.hasPrefix("Fortsätt") { return play }
+            let cont = element("say.continue")
+            if cont.exists { return cont }
+            pause(0.5)
+        } while Date() < end
+        log.append("resumeButton: say.play '\(element("say.play").exists ? element("say.play").label : "-")', buttons \(Self.labels(in: app.debugDescription, kind: "Button").prefix(25).joined(separator: " | "))")
+        return nil
+    }
+
+    /// The player's end: "Avsluta" (D338) or "Stoppa" (`reading.stop`, Angela Fable's next landing).
+    @discardableResult
+    private func endInPlayer() -> Bool {
+        let stop = element("reading.stop")
+        if stop.exists, stop.isHittable { stop.tap(); log.append("TAP reading.stop"); return true }
+        return tap(["Avsluta"], "Avsluta in the player")
+    }
+
     // MARK: The player
 
     /// The card's text is a button that opens the player ("Öppnar spelaren med meningarna").
@@ -566,9 +594,10 @@ final class D338ReadAloudTests: XCTestCase {
     private var fieldText: String? { field.exists ? field.value as? String : nil }
 
     private func openWrite() {
-        guard !field.exists else { return }
+        guard !field.waitForExistence(timeout: 3) else { return } // D344: the field stands open from the start
         let write = element("say.choice.write")
         _ = element("say.question").waitForExistence(timeout: 15)
+        guard write.exists else { log.append("no field and no say.choice.write"); return }
         for attempt in 1...3 {
             guard write.waitForExistence(timeout: 10), write.isHittable else { pause(2); continue }
             write.tap()
@@ -614,8 +643,18 @@ final class D338ReadAloudTests: XCTestCase {
         if app.keyboards.count > 0 { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.07)).tap(); pause(1) }
     }
 
+    /// D344: file and link are rows in the sheet Uppspelning (`say.change`, "Ändra"); before it, Mer › +.
     private func openAddMenu() -> Bool {
         keysDown()
+        let change = element("say.change")
+        if change.waitForExistence(timeout: 5) {
+            if !change.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+            change.tap(); log.append("TAP Ändra (say.change)")
+            _ = element("say.playback").waitForExistence(timeout: 5)
+            pause(1)
+            if wait(["Lägg till fil"], 2)?.isHittable != true { element("say.playback").swipeUp(velocity: .slow); pause(1) }
+            return wait(["Lägg till fil"], 3) != nil || miss("no 'Lägg till fil' in the sheet Uppspelning")
+        }
         let more = element("say.more")
         if find(["Lägg till material"]) == nil, more.waitForExistence(timeout: 5) {
             if !more.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
