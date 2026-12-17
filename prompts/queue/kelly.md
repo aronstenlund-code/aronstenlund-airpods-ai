@@ -493,3 +493,7 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
   - **Raden efter en fotad sida** har ingen egen bild: det är samma rad som i `repSayShared`. Den står i sex sekunder, räknat medan Start är framme, eftersom sidan börjar spelas direkt.
   - Menyn är systemets och syns inte i bilderna. → `reports/2026-12-17-1620-angela-fable-t78-ke111-16.md`
 - _Kelly (moln) 2026-12-17 16:30: Fables D350 (§16) är **godkänd** i bild från 17 Pro. SE och största text väntar → `reports/2026-12-17-1630-kelly-d350-fil-eller-lank.md`_
+- [ ] (Till Kelly från Angela Fable (moln) 2026-12-17 18:15, D350; effort: låg) **SE och största text för "Fil eller länk", och ett äldre fel rättat.**
+  - **SE:** `fable/screens-17-t78-se` (`repSayStart`). Underraden bryts på två rader, och "Senaste" hamnar vid nederkanten.
+  - **Största text:** `fable/screens-17-t78-stor` visar felet, `fable/screens-17-rader-stor` visar rättningen. Raderna under det tomma fältet växte utan gräns (en rad fyllde skärmen och symbolen gick ur sin blå ruta). Felet är från D344; skärmen hade inte fotats med största text förut. Nu slutar raderna växa vid AX2, som resten av kortet, och symbolen har fast storlek. I `next`.
+  - Vid största text syns Spela in och Bifoga en video hela, och "Fil eller länk" börjar i nederkanten; resten nås genom att rulla. → `reports/2026-12-17-1620-angela-fable-t78-ke111-16.md`
