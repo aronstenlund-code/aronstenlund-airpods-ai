@@ -55,8 +55,9 @@ final class D338ReadAloudTests: XCTestCase {
         if env["LUMEN_T78_ONLY"] == "material" {
             // Run 50048278183: only the parts that did not get through (t78.sh T78_ONLY=material).
             section("Foto i ett tomt fält: Kolla texten › Spela i AirPods", { photo() })
-            section("Länk: Klistra in länk (example.com) till Spela", { link() })
-            section("Fil: Lägg till fil (T78-fil.txt) till Spela", { file() })
+            section("Foto efter en spelad text: sidan tar fältets plats (D350, F2)", { photoAfterPlayed() })
+            section("Länk: Fil eller länk i ett tomt fält › Klistra in länk (D350, F3)", { link() })
+            section("Fil: Fil eller länk i ett tomt fält › Lägg till fil (D350, F3)", { file() })
             return
         }
         section("Lång text: 30 stycken, tid till första ljudet, hopp framåt", { longPaste() })
@@ -388,6 +389,58 @@ final class D338ReadAloudTests: XCTestCase {
         return playAndTime("foto (låtsassidan, 3 stycken)").map { _ in stopAfterLook("foto") } ?? false
     }
 
+    /// D350 (F2 in run 50057442006): a text already played stays in Senaste; Kolla texten › Spela i AirPods plays only
+    /// the page, which takes the field's place, with "Din förra text ligger i Senaste" (`say.share.replaced`) and
+    /// `say.share.undo` under the field for six seconds.
+    private func photoAfterPlayed() -> Bool {
+        goToStart()
+        openWrite()
+        stopOnCard()
+        clearField()
+        guard focusField() else { return miss("the field got no keyboard") }
+        let old = "Gammal text körning \(Self.run). Den spelades först."
+        field.typeText(old)
+        pause(1)
+        guard (fieldText ?? "").contains("Gammal text") else { return miss("the old text is not in the field") }
+        guard playAndTime("gammal text (2 meningar) före fotot") != nil else { return false }
+        pause(1.5)
+        stopOnCard()
+        log.append("T78 the field before the photo: \((fieldText ?? "").prefix(80))")
+        let snap = element("say.snap")
+        guard snap.waitForExistence(timeout: 8) else { return miss("no say.snap with a played text in the field") }
+        keysDown()
+        snap.tap()
+        log.append("TAP say.snap (\(snap.label))")
+        pause(2)
+        systemAlerts()
+        guard pickPhoto() else { return false }
+        guard element("noteCheck.sheet").waitForExistence(timeout: 30) else { return miss("no 'Kolla texten' after the photo") }
+        pause(2)
+        let play = element("noteCheck.play")
+        guard play.waitForExistence(timeout: 5) else { return miss("no noteCheck.play in Kolla texten") }
+        play.tap()
+        mark("SPELA foto efter spelad text")
+        log.append("TAP \(play.label) (noteCheck.play)")
+        var ok = true
+        let replaced = element("say.share.replaced")
+        let seen = replaced.waitForExistence(timeout: 8)
+        let undo = element("say.share.undo").exists
+        log.append("T78 say.share.replaced \(seen ? "seen: \(replaced.label)" : "not seen in 8 s"); say.share.undo \(undo ? "seen" : "not seen")")
+        if seen { screen("foto-ersatte", "Din förra text ligger i Senaste") } else { ok = miss("no say.share.replaced after the photo replaced a played text") }
+        let playing = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Spelar i AirPods'")).firstMatch
+        if !playing.waitForExistence(timeout: 60) { ok = miss("no 'Spelar i AirPods' 60 s after noteCheck.play") }
+        pause(1.5)
+        let card = Self.labels(in: app.debugDescription, kind: "StaticText").filter { $0.contains("Mening") }.prefix(3)
+        log.append("T78 the card while playing: \(card.joined(separator: " | "))")
+        stopOnCard()
+        let read = fieldText ?? ""
+        log.append("T78 the field after the photo: \(read.prefix(160))")
+        if !read.contains("Fotosyntesen") { ok = miss("the page's text is not in the field") }
+        if read.contains("Gammal text") { ok = miss("the played old text is still in the field with the page (F2 not fixed)") }
+        if let recent = find(["Gammal text*"]) { log.append("T78 the old text is in Senaste: \(recent.label.prefix(60))") }
+        return ok
+    }
+
     private func link() -> Bool {
         goToStart()
         openWrite()
@@ -672,6 +725,22 @@ final class D338ReadAloudTests: XCTestCase {
     /// D344: file and link are rows in the sheet Uppspelning (`say.change`, "Ändra"); before it, Mer › +.
     private func openAddMenu() -> Bool {
         keysDown()
+        // D350 (F3): with an empty field the line "Fil eller länk" (`say.choice.material`) is last in the card.
+        let material = element("say.choice.material")
+        if (fieldText ?? "").count < 5 || (fieldText ?? "") == "Säg i AirPods" || material.exists {
+            if material.waitForExistence(timeout: 5) {
+                if !material.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+                material.tap(); log.append("TAP Fil eller länk (say.choice.material): \(material.label)")
+                pause(1)
+                if wait(["Lägg till fil"], 4) != nil {
+                    screen("fil-eller-lank", "The menu Fil eller länk with an empty field")
+                    return true
+                }
+                note("say.choice.material opened no menu with 'Lägg till fil'")
+            } else {
+                note("with an empty field there is no say.choice.material (D350)")
+            }
+        }
         let change = element("say.change")
         if !change.waitForExistence(timeout: 3) {
             // Run 50048278183: with an empty field there is no "Ändra" (the line under Spela comes with a text), so

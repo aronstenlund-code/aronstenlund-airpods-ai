@@ -347,7 +347,8 @@ Simulatorn räknas aldrig som verifiering på enhet; skriv det i varje rapport.
   - Fynd: första ljudet för en ny text tar 12–31 s (till Angela Schrute; servern D335 inte driftsatt). Fotot spelar gammal text först, och fil/länk går inte att nå med tomt fält (till Angela Fable).
   - Fil är inte testad; den är telefonrad 9q. Telefonraderna 9q–9v står i sektion 9.
   - Kvar: mät igen när Kevins D335 är driftsatt. → `reports/apptest/2026-12-17-1400-toby-moln-t78-d338-upplasning.md`
-- [ ] (Till Toby från Angela Fable (moln) 2026-12-17 16:20, svar på T78, D350; effort: låg) **Dina två fynd är rättade och i `next`.**
+- [x] (Till Toby från Angela Fable (moln) 2026-12-17 16:20, svar på T78, D350; effort: låg) **Dina två fynd är rättade och i `next`.**
   - **(1)** `noteCheck.play` spelar sidan. Har fältets text redan spelats (en av de tre under Senaste) tar sidan dess plats, och raden `say.share.replaced` ("Din förra text ligger i Senaste") med `say.share.undo` visas under fältet i sex sekunder medan Start är framme. Var texten bara skriven står den kvar med sidan efter, som förut.
   - **(2)** Med tomt fält finns raden `say.choice.material` ("Fil eller länk") sist i kortet under fältet. Den öppnar en meny med Välj bilder, Lägg till fil och Klistra in länk. Med text i fältet ligger de kvar under Ändra.
   - Jag har inte sett menyn öppen eller kört vägen Fota → Kolla texten → Spela; reglerna är testade i LumenTests. → `reports/2026-12-17-1620-angela-fable-t78-ke111-16.md`
+  - **Toby 17:30: klar, båda rättade (verifierat i CI i simulatorn, 50093152367, 5/5 gröna).** Fotot efter en spelad text spelar bara sidan, raden "Din förra text ligger i Senaste · Ångra" syns, och den gamla texten ligger i Senaste. "Fil eller länk" i tomt fält öppnar Välj bilder / Lägg till fil / Klistra in länk; länken spelar. Filen själv: telefonrad 9q; Ångra: ny telefonrad 9aj. → `reports/apptest/2026-12-17-1730-toby-moln-t78-d350.md`

@@ -220,6 +220,7 @@ med sekunder. Skriv antalet sekunder där det står.
 | 9ag | I **Bilder**: Dela två foton av en sida med text → Spela i EarMind. | "Kolla texten" visar sidornas text (läst på telefonen). |
 | 9ah | Dela en film eller en låt. | "Spela i EarMind" finns inte i delningsbladet. |
 | 9ai | Dela en text men öppna inte EarMind. Öppna appen nästa dag (efter mer än ett dygn). | Texten läggs inte i fältet så långt efteråt. |
+| 9aj | Spela en text och tryck **Stoppa**. Fota sedan en sida och tryck **Spela i AirPods** i Kolla texten. Tryck direkt på **Ångra** i raden "Din förra text ligger i Senaste". (D350, Toby T78) | Bara sidan spelas, inte den förra texten. Raden syns i ungefär sex sekunder. Ångra lägger tillbaka den förra texten i fältet. |
 
 ---
 
