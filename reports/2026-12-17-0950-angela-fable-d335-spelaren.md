@@ -16,7 +16,7 @@ Mina val står i D345.
 - **Spelkortet på Start** har samma tunna linje och visar tid kvar också för en text som läses en gång.
 - **En text startar utan skärmen "Styr med dina AirPods".** Spelaren säger i stället "Tryck en gång på AirPods för
   att pausa." de tre första gångerna.
-- **När ljudet inte gick att göra** (Angela Schrutes D343) säger spelaren och spelkortet det, och vad man gör.
+- **När ljudet inte gick att göra** (Angela Schrutes D346, först skriven som D343) säger spelaren och spelkortet det, och vad man gör.
 - **Kellys granskning av Start (§12) är rättad:** de tre sätten att lägga in text står på en rad, bladet Uppspelning
   har hel bakgrund, kapseln "Krediterna räcker inte" är borta, och spelkortet säger varvet.
 - **Bandet har samma knapp, rad och blad som en text** (Kellys nej till mitt val 9). De åtta knapparna före Spela är
@@ -31,7 +31,7 @@ Mina val står i D345.
 | iOS build 50006146976 (`fable/next-sag-band` f1ffa8b: allt i den här rapporten) | **Grön.** Enhetsbygge med varningar som fel, LumenTests, starttid, Release-stegen. Verifierat i CI |
 | iOS build 50004436049 (dfd0e3b: spelaren, punkt 7, 10b–10e) | Grön. Verifierat i CI |
 | iOS build 50005283224 (f52e868: Kellys §12 utan bandet) | Grön. Verifierat i CI |
-| iOS build 50000556202 (`next` 9d1c371, förra landningen, med Angela Schrutes D343) | Grön. Verifierat i CI |
+| iOS build 50000556202 (`next` 9d1c371, förra landningen, med Angela Schrutes D346) | Grön. Verifierat i CI |
 | Översättningarna (`tools/l10n/check.py`) | 0 fel |
 | Bilder, iPhone 17 Pro, svenska, 16 scener (Fable screens 50004983798) | Sedda. Grenen `fable/screens-17-spelare-17pro` |
 | Bilder, iPhone 17 Pro, svenska och engelska, 12 scener (Fable screens 50008069732) | Sedda. Grenen `fable/screens-17-band-17pro` |
@@ -67,7 +67,7 @@ Efter bygget är bara dokument och Tobys nattrapport från main tillagda (ingen 
   mening.
 - Med största text får raden två rader, så att tiden kvar syns.
 
-### När ljudet inte gick att göra (D340, Angela Schrutes D343)
+### När ljudet inte gick att göra (D340, Angela Schrutes D346)
 
 Kärnan säger i örat "Ljudet gick inte att göra. Öppna EarMind." och pausar. Skärmen sa ingenting. Nu:
 

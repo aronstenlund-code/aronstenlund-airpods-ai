@@ -334,6 +334,18 @@ struct SayWaitClock: Equatable {
 }
 
 /// Ke69 `prov-tom.png` and `prov-text.png`: the field with its controls.
+/// D340: whether something is shown over Start (a sheet, the player, an alert), whoever put it there. A share waits
+/// then.
+@MainActor
+enum SayShareScreen {
+    static func somethingIsOver() -> Bool {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        guard let window = scenes.first(where: { $0.activationState == .foregroundActive })?.keyWindow,
+              let root = window.rootViewController else { return true } // not in front at all: wait
+        return root.presentedViewController != nil
+    }
+}
+
 struct SayInAirPodsField: View {
     let model: RepetitionModel
     /// Ke111 §2: what Start needs to know about the field (the bottom row, the credits in the bar).
@@ -373,6 +385,12 @@ struct SayInAirPodsField: View {
     @State private var afterSheet: SayAfterSheet?
     /// Ke111 §3: the text that ✕ took away, so one press on Ångra gives it back.
     @State private var cleared: String?
+    /// D340: the text that a share replaced, and whether it is under Senaste; the row under the field gives it back.
+    @State private var replacedByShare: SayShare.Replaced?
+    /// D340: the field is on the screen (not under an opened exam's page).
+    @State private var isShown = false
+    /// D340: VoiceOver goes to Spela i AirPods when a shared text has come into the field.
+    @AccessibilityFocusState private var playIsFocused: Bool
     /// A172 (Ke98 §5): the line about the AirPods' presses is said the first time a text of several parts plays.
     @AppStorage("say.seenTaps") private var seenTaps = false
     /// The row about the presses stood on the screen for the text that plays.
@@ -449,7 +467,7 @@ struct SayInAirPodsField: View {
               waitNote: waitNote, picked: picked?.voiceID, materialNote: materialNote, hasPlayed: hasPlayed,
               canRetry: canRetry, isStarting: isStarting, isReading: isReadingMaterial, hasVoices: !model.sayVoices.isEmpty,
                  waitsForSound: playing.map { $0.reader.phase == .waitingForAudio && !$0.reader.hasSounded } ?? false,
-                 canUndo: compression.canUndo || cleared != nil, rows: choiceRows.count)
+                 canUndo: compression.canUndo || cleared != nil || replacedByShare != nil, rows: choiceRows.count)
     }
 
     /// A173: a recording and a video are clips, played by the band (A174, `model.band`). Without it (tests and
@@ -554,7 +572,28 @@ struct SayInAirPodsField: View {
         var sound: SaySound
     }
 
-    var body: some View {
+    var body: some View { watchingShares(wholeField) }
+
+    /// D340: what was shared to EarMind is taken when Start is in front, and waits until then. (On its own, not in
+    /// the field's long row of modifiers: with these the compiler could not type-check that row in reasonable time.)
+    private func watchingShares(_ field: some View) -> some View {
+        field
+            .onAppear { isShown = true }
+            .onDisappear { isShown = false }
+            .task(id: model.sharedWaits) { await takeShareWhenStartIsInFront() }
+            .task(id: replacedByShare) { await dropShareRowInTime() }
+            .onChange(of: focused) { _, writes in if writes { replacedByShare = nil } } // the shared text is the pupil's now
+            .onChange(of: isStarting) { _, starts in if starts { replacedByShare = nil } }
+    }
+
+    /// The row about a text that is under Senaste goes away by itself (`SayShare.rowSeconds`).
+    private func dropShareRowInTime() async {
+        guard let replaced = replacedByShare, let seconds = SayShare.rowSeconds(replaced) else { return }
+        try? await Task.sleep(for: .seconds(seconds))
+        if !Task.isCancelled { replacedByShare = nil }
+    }
+
+    private var wholeField: some View {
         VStack(alignment: .leading, spacing: 10) {
             #if DEBUG
             if SayText.stagedKeyboardNumbers { Text(verbatim: keyboardNumbers).font(.caption2.monospaced()) }
@@ -1288,6 +1327,7 @@ struct SayInAirPodsField: View {
                 }
             }
             fieldText
+            if let replaced = replacedByShare { shareRow(replaced) }
             if isReadingMaterial || materialNote != nil {
                 HStack(spacing: 8) {
                     if isReadingMaterial { ProgressView().controlSize(.small) }
@@ -1356,6 +1396,7 @@ struct SayInAirPodsField: View {
     private var clearButton: some View {
         Button {
             cleared = text
+            replacedByShare = nil // one Ångra at a time: the one for what ✕ took
             text = ""
         } label: {
             Image(systemName: "xmark.circle.fill")
@@ -1763,7 +1804,9 @@ struct SayInAirPodsField: View {
 
     private var lineDot: some View { Text(verbatim: " · ").accessibilityHidden(true) }
 
-    /// "Nu, en gång · Astrid".
+    /// "Nu, en gång · Astrid". Ke111 §13 (Kelly): the name is never cut ("Astr…" stood in the English line, with
+    /// room to spare: the row shared its width evenly). It takes its own width, and the line goes on two rows when
+    /// one is too narrow.
     private var lineStart: some View {
         HStack(spacing: 0) {
             Text(verbatim: SayStartText.summary(when, howLong))
@@ -1773,13 +1816,13 @@ struct SayInAirPodsField: View {
             if let who = lineVoice {
                 lineDot
                 if readByPhone || voiceLabel == nil {
-                    Text(verbatim: who).lineLimit(1).accessibilityIdentifier("say.phoneVoice")
+                    Text(verbatim: who).lineLimit(1).fixedSize().accessibilityIdentifier("say.phoneVoice")
                 } else {
                     Button {
                         focused = false
                         showsVoices = true
                     } label: {
-                        Text(verbatim: who).lineLimit(1).frame(minHeight: 44).contentShape(Rectangle())
+                        Text(verbatim: who).lineLimit(1).fixedSize().frame(minHeight: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(.pressFeedback)
                     .accessibilityLabel("Röst, \(who)")
@@ -1815,6 +1858,10 @@ struct SayInAirPodsField: View {
 
     /// A173 (Ke99 §5; D215.1): the one big filled button, the whole width, there when there is a text to play.
     private var mainButton: some View {
+        mainButtonItself.accessibilityFocused($playIsFocused) // D340: where VoiceOver goes after a share
+    }
+
+    private var mainButtonItself: some View {
         Button {
             playOrGoOn() // Ke111 §3: on from the saved place when the text has one
         } label: {
@@ -1868,6 +1915,78 @@ struct SayInAirPodsField: View {
         } onCancel: {
             isTakingPhotos = false
         }
+    }
+
+    // MARK: Dela till EarMind (D340, Kelly's dela-till-earmind.md part 3)
+
+    /// A share waits (`model.sharedWaits`). It is put in the field when the pupil is on Start with nothing over it,
+    /// and waits until then: nothing comes up in the middle of an exam or over a sheet. Looked at twice a second
+    /// while it waits; nothing runs when nothing waits.
+    private func takeShareWhenStartIsInFront() async {
+        while model.sharedWaits != nil, !Task.isCancelled {
+            let busy = isStarting || isReadingMaterial || isSummarizing || isCompressing
+            if SayShare.takesNow(waits: true, startIsShown: isShown && stage?.startIsCovered != true,
+                                 somethingIsOver: SayShareScreen.somethingIsOver(), busy: busy) {
+                // Its own task: taking the share ends this one (nothing waits any more), and the link's page and
+                // the files must still be read to their end.
+                Task { await placeShare() }
+                return
+            }
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+    }
+
+    /// The share goes the same ways as the field's own: a text into the field, a link through the page reading, a
+    /// pdf or Word file as Lägg till fil, and pictures to Kolla texten. It replaces what stood in the field (the row
+    /// under the field gives that back). Nothing is played: the pupil presses Spela.
+    private func placeShare() async {
+        guard let shared = model.takeShared() else { return }
+        focused = false
+        let new = SayShare.fieldText(shared)
+        replacedByShare = SayShare.replaced(earlier: text, by: new, recent: model.recentSaid.prefix(3).map(\.noteText))
+        if text != new { text = new }
+        materialNote = nil
+        stage?.shareArrivals += 1
+        if let link = shared.link { await addLink(link) }
+        for file in shared.files { await addFile(file) }
+        if !shared.pages.isEmpty {
+            noteCheck = NoteCheck(pages: shared.pages) // as Fota: Kolla texten, with Spela i AirPods at its foot
+        } else if !isEmpty {
+            // VoiceOver: to the button, and what happened. (A little later, so the words are not cut by the move.)
+            playIsFocused = true
+            try? await Task.sleep(for: .milliseconds(600))
+            AccessibilityNotification.Announcement(SayShareText.inField).post()
+        }
+    }
+
+    /// "Din förra text ligger i Senaste · Ångra". Ångra puts the earlier text back.
+    private func shareRow(_ replaced: SayShare.Replaced) -> some View {
+        let words = SayShareText.replaced(inRecent: replaced.isInRecent)
+        let undo = Button {
+            replacedByShare = nil
+            text = replaced.earlier
+        } label: {
+            Text(verbatim: SayCompressText.undo).fontWeight(.semibold).lineLimit(1).frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.pressFeedback)
+        .foregroundStyle(SayText.accent)
+        .accessibilityIdentifier("say.share.undo")
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 0) {
+                Text(verbatim: words + " · ").lineLimit(1)
+                undo
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                Text(verbatim: words).fixedSize(horizontal: false, vertical: true)
+                undo
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(SayText.dim)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .transition(.opacity)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("say.share.replaced")
     }
 
     /// The camera's sheet is down: the sheet with the text comes (two sheets cannot change places at once).

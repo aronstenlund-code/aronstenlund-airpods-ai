@@ -408,55 +408,33 @@ struct ReadingPlayerView: View {
                 // The same handle as on the system's sheets: this can be pulled down.
                 Capsule().fill(LumenColor.secondaryText.opacity(0.4)).frame(width: 36, height: 5).accessibilityHidden(true)
             }
-            ZStack {
-                VStack(spacing: 1) {
-                    if !typeSize.isAccessibilitySize { // the largest text: the state, which is the news, has the row
+            if typeSize.isAccessibilitySize {
+                // The largest text: the state, which is the news, has the row, between the arrow and Stoppa. (Laid
+                // over each other as below, "Spelar i AirPods" ran into "Stoppa".)
+                HStack(spacing: 8) {
+                    foldButton
+                    stateWord.frame(maxWidth: .infinity)
+                    stopButton
+                }
+                .padding(.horizontal, 14)
+            } else {
+                ZStack {
+                    VStack(spacing: 1) {
                         Text(verbatim: title)
                             .font(.headline)
                             .lineLimit(1)
                             .accessibilityAddTraits(.isHeader)
+                        stateWord
                     }
-                    Text(verbatim: PlayerLook.word(state, phoneVoice: model.isReadByPhone(drill)))
-                        .font(.footnote)
-                        .foregroundStyle(LumenColor.secondaryText)
-                        .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
-                        .minimumScaleFactor(0.85)
-                        .multilineTextAlignment(.center)
-                        .accessibilityIdentifier("reading.state")
+                    .padding(.horizontal, 76)
+                    .accessibilityElement(children: .combine)
+                    HStack {
+                        foldButton
+                        Spacer()
+                        stopButton
+                    }
+                    .padding(.horizontal, 14)
                 }
-                .padding(.horizontal, 76)
-                .accessibilityElement(children: .combine)
-                HStack {
-                    // A150 (D231): a text from "Säg i AirPods" plays on its card on Start. The arrow takes the player
-                    // down and the text plays on. (A text opened from its own page has no card to go down to, so it
-                    // has no arrow: nothing may play without being seen.)
-                    if canFold {
-                        Button {
-                            model.showsPlayer = false
-                        } label: {
-                            Image(systemName: "chevron.down")
-                                .font(.system(size: 22, weight: .semibold))
-                                .frame(minWidth: 44, minHeight: 44)
-                                .contentShape(Rectangle())
-                        }
-                        .accessibilityLabel(PlayerLook.hide)
-                        .accessibilityHint("Texten spelas vidare.")
-                        .accessibilityIdentifier("reading.hide")
-                    }
-                    Spacer()
-                    if !reader.isAtEnd { // at the end Klar closes it, under Börja om
-                        Button {
-                            model.end()
-                        } label: {
-                            Text("Stoppa").lineLimit(1).fixedSize()
-                                .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
-                                .contentShape(Rectangle())
-                        }
-                        .accessibilityHint("Stoppar uppläsningen. Du fortsätter från samma mening nästa gång.")
-                        .accessibilityIdentifier("reading.stop")
-                    }
-                }
-                .padding(.horizontal, 14)
             }
             lineAndPlace.padding(.horizontal, 24)
         }
@@ -470,6 +448,51 @@ struct ReadingPlayerView: View {
 
     /// Ke111 §5.2: the thin line, and under it where the text is and how much is left. The clock is asked once a
     /// second (the core's time is not something the view is told about).
+    private var stateWord: some View {
+        Text(verbatim: PlayerLook.word(state, phoneVoice: model.isReadByPhone(drill)))
+            .font(.footnote)
+            .foregroundStyle(LumenColor.secondaryText)
+            .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+            .minimumScaleFactor(0.85)
+            .multilineTextAlignment(.center)
+            .accessibilityIdentifier("reading.state")
+    }
+
+    /// A150 (D231): a text from "Säg i AirPods" plays on its card on Start. The arrow takes the player down and the
+    /// text plays on. (A text opened from its own page has no card to go down to, so it has no arrow: nothing may
+    /// play without being seen.)
+    @ViewBuilder
+    private var foldButton: some View {
+        if canFold {
+            Button {
+                model.showsPlayer = false
+            } label: {
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 22, weight: .semibold))
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel(PlayerLook.hide)
+            .accessibilityHint("Texten spelas vidare.")
+            .accessibilityIdentifier("reading.hide")
+        }
+    }
+
+    @ViewBuilder
+    private var stopButton: some View {
+        if !reader.isAtEnd { // at the end Klar closes it, under Börja om
+            Button {
+                model.end()
+            } label: {
+                Text("Stoppa").lineLimit(1).fixedSize()
+                    .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityHint("Stoppar uppläsningen. Du fortsätter från samma mening nästa gång.")
+            .accessibilityIdentifier("reading.stop")
+        }
+    }
+
     private var lineAndPlace: some View {
         TimelineView(.periodic(from: .now, by: 1)) { _ in
             let clip = model.playingBandClip
@@ -480,10 +503,19 @@ struct ReadingPlayerView: View {
             VStack(spacing: 6) {
                 ThinLine(fraction: PlayerLook.fraction(atEnd: reader.isAtEnd, sentence: reader.sentenceIndex, count: reader.sentenceCount,
                                                        time: clip == nil ? reader.wholeTime : nil))
-                HStack(alignment: .firstTextBaseline) {
-                    Text(verbatim: place).accessibilityIdentifier("reading.place")
-                    Spacer(minLength: 8)
-                    if let left { Text(verbatim: left).accessibilityIdentifier("reading.left") }
+                // On one row when it fits. "Mening 2 av 2 · Varv 3" and "7:00 kvar" do not at the largest text: then
+                // the time stands under the place, and nothing is cut.
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(verbatim: place).fixedSize().accessibilityIdentifier("reading.place")
+                        Spacer(minLength: 8)
+                        if let left { Text(verbatim: left).fixedSize().accessibilityIdentifier("reading.left") }
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: place).accessibilityIdentifier("reading.place")
+                        if let left { Text(verbatim: left).accessibilityIdentifier("reading.left") }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .font(.footnote)
                 .monospacedDigit()

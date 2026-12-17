@@ -23,6 +23,8 @@ struct PracticeSummarySheet: View {
         }
         .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
         .presentationDragIndicator(.visible)
+        // Ke111 §13 (Kelly): a solid sheet, as Uppspelning. Start's blue button showed through, blurred.
+        .presentationBackground(Color(.systemGroupedBackground))
         // Toby (T30 46201069173): the sheet's identifier went on to its buttons and replaced their own. As a
         // container it keeps to itself.
         .accessibilityElement(children: .contain)

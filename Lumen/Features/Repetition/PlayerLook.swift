@@ -41,10 +41,17 @@ enum PlayerLook {
     /// `sentence` is 0-based.
     static func place(clip: (clip: Int, of: Int)?, lap: Int?, sentence: Int, count: Int) -> String {
         if let clip { return SayBandText.place(clip.clip, of: clip.of) }
-        if let lap { return String(localized: "Varv \(lap)") }
         let total = max(count, 1)
-        return SayStartText.sentence(min(max(sentence, 0) + 1, total), of: total)
+        let place = SayStartText.sentence(min(max(sentence, 0) + 1, total), of: total)
+        // Ke111 §13 (Kelly, 17 Dec): the sentence stands first and the round after it, as on the card.
+        if let lap { return place + " · " + String(localized: "Varv \(lap)") }
+        return place
     }
+
+    /// Ke111 §13: what an exam's pause says about where it goes on. The sound goes on from the start of the sentence
+    /// (D164). Over a question that is the question, and that is the word; in an answer, which can be several
+    /// sentences, it is the sentence.
+    static func examPauseNamesTheQuestion(readingAnswer: Bool) -> Bool { !readingAnswer }
 
     /// Right: "0:21 kvar". Of the text when it is read once (nil when nothing can be said: no number is made up),
     /// of the chosen time when it goes round for a time ("sista varvet" when the time is out and the round is read
@@ -83,7 +90,7 @@ enum PlayerLook {
 
     /// Above the buttons while it is paused (D164: it goes on from the sentence's beginning).
     static var resumesLine: String { String(localized: "Fortsätter från början av meningen.") }
-    /// D340 (Angela Schrute's D343): no sound could be made, not even by the phone's own voice. The ear was told
+    /// D340 (Angela Schrute's D346): no sound could be made, not even by the phone's own voice. The ear was told
     /// "Ljudet gick inte att göra. Öppna EarMind." and the text is paused; the screen says what to do now (one
     /// press, or the play button, tries again). The card on Start has room for the first half only.
     static var noSoundLine: String { String(localized: "Ljudet gick inte att göra. Tryck på spela för att försöka igen.") }

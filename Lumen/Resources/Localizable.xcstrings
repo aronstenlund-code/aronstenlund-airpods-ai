@@ -4956,6 +4956,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Delningen ersatte din förra text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The share replaced your earlier text"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delningen ersatte din förra text"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Delvis": {
       "extractionState": "manual",
       "localizations": {
@@ -6060,6 +6078,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Din fråga och svaret skickas ordagrant till utvecklarna."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Din förra text ligger i Senaste": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Your earlier text is in Recent"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din förra text ligger i Senaste"
           }
         }
       },
@@ -9111,6 +9147,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fortsätt öva"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Fortsätter från början av frågan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Continues from the start of the question"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsätter från början av frågan"
           }
         }
       },
@@ -28366,6 +28420,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Texten börjar"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Texten från delningen ligger i fältet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The shared text is in the field."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texten från delningen ligger i fältet."
           }
         }
       },

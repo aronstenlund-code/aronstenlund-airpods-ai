@@ -373,6 +373,9 @@
   "är": "language data: what is listened for (Swedish commands and words), not a text on the screen"
  },
  "Lumen/Core/Commands/CommandTips.swift": {
+  ", byt till provläge": "the rest of a spoken example after the shown name (WakeWord.shown)",
+  ", …": "the rest of a spoken example after the shown name (WakeWord.shown)",
+  ", …”": "the rest of a spoken example after the shown name (WakeWord.shown)",
   "Tips: säg ”": "spoken: follows the language listened for, not the texts' language",
   "för ett exempel": "spoken: follows the language listened for, not the texts' language",
   "för fem snabba frågor": "spoken: follows the language listened for, not the texts' language",
@@ -385,10 +388,7 @@
   "om rösten är för hög": "spoken: follows the language listened for, not the texts' language",
   "om svaren är för långa": "spoken: follows the language listened for, not the texts' language",
   "så hamnar svaret i Anteckningar": "spoken: follows the language listened for, not the texts' language",
-  "så hör du när nästa prov är": "spoken: follows the language listened for, not the texts' language",
-  ", byt till provläge": "the rest of a spoken example after the shown name (WakeWord.shown)",
-  ", …": "the rest of a spoken example after the shown name (WakeWord.shown)",
-  ", …”": "the rest of a spoken example after the shown name (WakeWord.shown)"
+  "så hör du när nästa prov är": "spoken: follows the language listened for, not the texts' language"
  },
  "Lumen/Core/Commands/MoreOffer.swift": {
   "berätta mer": "language data: what is listened for (Swedish commands and words), not a text on the screen",
@@ -408,6 +408,7 @@
   "utveckla gärna": "language data: what is listened for (Swedish commands and words), not a text on the screen"
  },
  "Lumen/Core/Commands/VoiceChannel.swift": {
+  "EarMind": "the name the app shows in its texts",
   "Earmind": "language data: what is listened for (Swedish commands and words), not a text on the screen",
   "Intervjuläge.": "spoken: follows the language listened for, not the texts' language",
   "Lumen": "language data: what is listened for (Swedish commands and words), not a text on the screen",
@@ -516,8 +517,7 @@
   "är": "language data: what is listened for (Swedish commands and words), not a text on the screen",
   "öh": "language data: what is listened for (Swedish commands and words), not a text on the screen",
   "öhm": "language data: what is listened for (Swedish commands and words), not a text on the screen",
-  "översätt": "language data: what is listened for (Swedish commands and words), not a text on the screen",
-  "EarMind": "the name the app shows in its texts"
+  "översätt": "language data: what is listened for (Swedish commands and words), not a text on the screen"
  },
  "Lumen/Core/Commands/VoiceCommand.swift": {
   "avsluta": "language data: what is listened for (Swedish commands and words), not a text on the screen",
@@ -1568,6 +1568,7 @@
   "Matematik": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Matteprovet": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Med ljusets energi blir de till socker och syre.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
+  "Mitokondrien är cellens kraftverk. Där bryts sockret ner med syre.": "demo data for the pictures (Debug only); the English stands beside it",
   "Mitokondrierna gör om socker och syre till energi i form av ATP, koldioxid och vatten.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Mörk och tydlig, passar en lärare.": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "Mörk, tydlig": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
