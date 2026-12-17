@@ -497,7 +497,9 @@ struct DrillView: View {
             Task { await model.start(drill, at: index) }
             return
         }
-        if drill.isText ? textControlsChecked : controlsChecked {
+        // Ke111 §10b: a text starts without the check (the player says what one press does).
+        if !PlayerLook.checksControlsFirst(isText: drill.isText, checked: controlsChecked) {
+            if drill.isText { textControlsChecked = true } // a first text has been started (Start shows "Fler lägen")
             Task { await model.start(drill, at: index) }
         } else {
             pendingIndex = index

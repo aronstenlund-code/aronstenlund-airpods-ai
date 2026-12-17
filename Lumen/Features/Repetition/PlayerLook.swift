@@ -88,6 +88,19 @@ enum PlayerLook {
     /// VoiceOver's word for the arrow that takes the player down while the text plays on.
     static var hide: String { String(localized: "Göm spelaren") }
 
+    // MARK: The AirPods' presses, said when they are needed (§10b)
+
+    /// Ke111 §10b: "Styr med dina AirPods" is a screen to read before anything is heard, so a text starts without
+    /// it; the player says the one thing that is needed instead (`pauseHint`). The questions of an exam keep the
+    /// check before the first start: their presses choose the answer, which nothing on the player's screen can teach
+    /// in a row.
+    static func checksControlsFirst(isText: Bool, checked: Bool) -> Bool { !isText && !checked }
+
+    /// "Tryck en gång på AirPods för att pausa." stands above the buttons the first three times a text plays.
+    static let pauseHintTimes = 3
+    static func showsPauseHint(shownBefore: Int) -> Bool { shownBefore < pauseHintTimes }
+    static var pauseHint: String { String(localized: "Tryck en gång på AirPods för att pausa.") }
+
     // MARK: The card on Start (§6)
 
     /// "Mening 4 av 12 · 0:21 kvar"; a band's clip is "Klipp 2 av 3". That the phone's own voice reads is said: it

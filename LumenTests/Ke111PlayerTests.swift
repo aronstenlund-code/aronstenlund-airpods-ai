@@ -114,3 +114,24 @@ import Testing
         #expect(!SayVoicesSheet.showsMore(chosen: "", more: []))
     }
 }
+
+/// Ke111 §10b: nothing to read before the first sound of a text. The player says the one press that is needed, the
+/// first three times.
+@MainActor
+@Suite struct Ke111ControlsTests {
+    @Test func aTextStartsWithoutTheCheckAndAnExamKeepsIt() {
+        #expect(!PlayerLook.checksControlsFirst(isText: true, checked: false))
+        #expect(!PlayerLook.checksControlsFirst(isText: true, checked: true))
+        #expect(PlayerLook.checksControlsFirst(isText: false, checked: false))
+        #expect(!PlayerLook.checksControlsFirst(isText: false, checked: true))
+    }
+
+    @Test func theOnePressIsSaidThreeTimes() {
+        #expect(PlayerLook.showsPauseHint(shownBefore: 0))
+        #expect(PlayerLook.showsPauseHint(shownBefore: 2))
+        #expect(!PlayerLook.showsPauseHint(shownBefore: 3))
+        #expect(PlayerLook.pauseHint == "Tryck en gång på AirPods för att pausa.")
+        let en = AppLanguage.en.bundle.localizedString(forKey: "Tryck en gång på AirPods för att pausa.", value: "(missing)", table: nil)
+        #expect(en == "Press once on your AirPods to pause.")
+    }
+}

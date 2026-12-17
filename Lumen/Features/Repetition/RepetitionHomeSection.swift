@@ -612,7 +612,9 @@ struct RepetitionHomeSection: View {
             opened = drill.id
             return
         }
-        if model.isReadingAloudOff(drill) || (drill.isText ? textControlsChecked : controlsChecked) { // A112b: no check without sound
+        // A112b: no check without sound. Ke111 §10b: and none before a text (the player says what one press does).
+        if model.isReadingAloudOff(drill) || !PlayerLook.checksControlsFirst(isText: drill.isText, checked: controlsChecked) {
+            if drill.isText, !model.isReadingAloudOff(drill) { textControlsChecked = true } // a first text has been started
             Task { await model.start(drill, at: place(drill) ?? 0) }
         } else {
             checking = drill

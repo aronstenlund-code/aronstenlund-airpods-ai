@@ -285,6 +285,9 @@ struct ReadingPlayerView: View {
     @State private var pull: CGFloat = 0
     @State private var height: CGFloat = 0
     @State private var isFolding = false
+    /// Ke111 §10b: how many times the row about the one press has been shown, and whether this time is one of them.
+    @AppStorage("reading.pauseHintShown") private var pauseHintShown = 0
+    @State private var showsPauseHint = false
 
     private var session: RepetitionSession { model.session }
 
@@ -311,6 +314,11 @@ struct ReadingPlayerView: View {
         // Toby (T36 44439180293, and T48 point 3): a tap on the card's text did not open the player, once in a
         // while. With the card's own line this says whether the tap came and whether the player was shown.
         .onAppear { Log.repetition.info("Reading: the player is on the screen") }
+        .onAppear {
+            guard !reader.isAtEnd, PlayerLook.showsPauseHint(shownBefore: pauseHintShown) else { return }
+            showsPauseHint = true
+            pauseHintShown += 1
+        }
         #if DEBUG
         .task { if SayText.stagedFold { await runFoldDemo() } }
         #endif
@@ -550,7 +558,8 @@ struct ReadingPlayerView: View {
             // "Gör ljudet …" stands under the title; only what is not as usual is said here.
             return model.isOffline ? String(localized: "Ingen internetanslutning. Resten av texten kommer när du är uppkopplad.") : nil
         }
-        return nil
+        // Ke111 §10b: the first three times, the one press that is needed, said while it plays.
+        return showsPauseHint && !typeSize.isAccessibilitySize ? PlayerLook.pauseHint : nil
     }
 
     private var bottom: some View {
