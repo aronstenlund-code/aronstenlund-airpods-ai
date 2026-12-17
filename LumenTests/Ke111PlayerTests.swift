@@ -102,3 +102,15 @@ import Testing
                 == "Mening 1 av 2 · Telefonens röst · pausad")
     }
 }
+
+/// Ke111 §10e: the voice list is short. The voices under review stand under "Fler röster", closed until it is
+/// tapped, and open from the start only when the chosen voice is one of them (the check mark must be seen).
+@MainActor
+@Suite struct Ke111VoiceListTests {
+    @Test func moreVoicesAreClosedUntilTheChosenOneIsAmongThem() {
+        #expect(SayVoicesSheet.moreTitle == "Fler röster")
+        #expect(!SayVoicesSheet.showsMore(chosen: "astrid", more: ["hindi", "maja"]))
+        #expect(SayVoicesSheet.showsMore(chosen: "hindi", more: ["hindi", "maja"]))
+        #expect(!SayVoicesSheet.showsMore(chosen: "", more: []))
+    }
+}
