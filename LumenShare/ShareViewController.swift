@@ -9,9 +9,10 @@ enum ShareLines {
     static var swedish: Bool { AppLanguage.current == .sv }
     static var working: String { swedish ? "Lägger det i EarMind …" : "Putting it in EarMind …" }
     /// The app did not come up by itself: the share waits in it.
-    static var saved: String { swedish ? "Sparat. Öppna EarMind och tryck Spela." : "Saved. Open EarMind and tap Play." }
-    static var nothing: String { swedish ? "Det här går inte att läsa upp i EarMind." : "EarMind can't read this aloud." }
-    static var failed: String { swedish ? "Det gick inte att lägga det i EarMind." : "It couldn't be put in EarMind." }
+    /// Kelly (`docs/design/dela-till-earmind.md` del 2): also the ordinary way when the app does not open by itself.
+    static var saved: String { swedish ? "Det ligger i EarMind. Öppna appen och tryck Spela i AirPods." : "It's in EarMind. Open the app and tap Play in AirPods." }
+    static var nothing: String { swedish ? "Det här går inte att läsa upp. Dela en text, en länk, en pdf eller en bild." : "This can't be read aloud. Share a text, a link, a PDF or a picture." }
+    static var failed: String { swedish ? "Det gick inte att lägga det i EarMind. Försök igen." : "It couldn't be put in EarMind. Try again." }
     static var done: String { "OK" }
 }
 
@@ -66,7 +67,14 @@ final class ShareViewController: UIViewController {
         button.configuration?.title = ShareLines.done
         button.isHidden = true
         button.addTarget(self, action: #selector(finish), for: .touchUpInside)
-        spinner.startAnimating()
+        spinner.hidesWhenStopped = true
+        line.isHidden = true // Kelly: nothing is shown for the first half second; most shares are done by then
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(500))
+            guard let self, self.button.isHidden else { return }
+            self.line.isHidden = false
+            self.spinner.startAnimating()
+        }
         let stack = UIStackView(arrangedSubviews: [spinner, line, button])
         stack.axis = .vertical
         stack.alignment = .center
@@ -118,7 +126,7 @@ final class ShareViewController: UIViewController {
     /// The line stays until OK: nothing here goes away by itself.
     private func say(_ text: String) {
         spinner.stopAnimating()
-        spinner.isHidden = true
+        line.isHidden = false
         line.text = text
         button.isHidden = false
         UIAccessibility.post(notification: .screenChanged, argument: line)
