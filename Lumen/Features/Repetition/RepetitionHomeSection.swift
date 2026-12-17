@@ -241,7 +241,9 @@ struct RepetitionHomeSection: View {
                        offerReminder()
                    }
                }) { summary in
-            PracticeSummarySheet(summary: summary) {
+            // A109 (D194): the days in a row of the repetition flow (3 questions or 2 minutes of a text a day), or
+            // the listening modes' when that is longer.
+            PracticeSummarySheet(summary: summary, streakDays: max(streakDays, model.practice.streak.current)) {
                 practisesMissed = summary
                 model.practiceSummary = nil
             } onDone: {
@@ -263,27 +265,20 @@ struct RepetitionHomeSection: View {
             }
         }
         if !testModeOn {
-            // Ke111 §2: the credits are not counted on Start (what a text costs stands by its button). They come
-            // here only when they do not reach for the text in the field, in orange words that open the shop.
-            // Otherwise a small menu: the shared exam's link, and the way to the credits.
+            // Ke111 §2: the credits are not counted on Start (what a text costs stands by its button). A small
+            // menu: the shared exam's link, and the way to the credits. Ke111 §12 (Kelly): when the credits do not
+            // reach for the text the row under the button says so, where the finger is; "Krediterna räcker inte ·
+            // Fyll på" stood here as well, which said it a third time.
             ToolbarItem(placement: .topBarLeading) {
-                if stage.creditsShort {
-                    Button { showsShop = true } label: {
-                        Text(verbatim: SayStartText.notEnough + " · " + ShopText.refill).font(.subheadline)
+                Menu {
+                    Button("Öppna länk", systemImage: "link") { askingCode = true }
+                    if let quota = model.quota {
+                        Button(CreditsText.capsule(quota), systemImage: "creditcard") { showsShop = true }
                     }
-                    .tint(SayText.warn)
-                    .accessibilityIdentifier("say.short.bar")
-                } else {
-                    Menu {
-                        Button("Öppna länk", systemImage: "link") { askingCode = true }
-                        if let quota = model.quota {
-                            Button(CreditsText.capsule(quota), systemImage: "creditcard") { showsShop = true }
-                        }
-                    } label: {
-                        Label("Mer", systemImage: "ellipsis.circle")
-                    }
-                    .accessibilityIdentifier("start.more")
+                } label: {
+                    Label("Mer", systemImage: "ellipsis.circle")
                 }
+                .accessibilityIdentifier("start.more")
             }
         }
         ToolbarItem(placement: .topBarTrailing) {
@@ -429,19 +424,9 @@ struct RepetitionHomeSection: View {
                     nextExam(next)
                     // Kelly Ke64 L2: a text has no questions.
                     navigationRow(next.isText ? String(localized: "Texten") : String(localized: "Frågor och svar"), detail: nil) { opened = next.id }
-                } footer: {
-                    // A109 (D194): the days in a row of the repetition flow (3 questions or 2 minutes of a text a
-                    // day), or the listening modes' when that is longer.
-                    let days = max(streakDays, model.practice.streak.current)
-                    if days > 0 {
-                        Label {
-                            Text(verbatim: days == 1 ? String(localized: "1 dag i rad") : String(localized: "\(days) dagar i rad"))
-                        } icon: {
-                            Image(systemName: "flame").accessibilityHidden(true) // A95 (Toby): not read as "Flamma"
-                        }
-                        .foregroundStyle(LumenColor.secondaryText) // A148: AA, as the other grey text
-                    }
                 }
+                // Ke111 §10d: "3 dagar i rad" with its flame stood here, under the next exam, where nothing said
+                // what it counted. It is said after an exam instead, in the summary (`PracticeSummarySheet`).
             }
 
             otherExams
@@ -612,7 +597,9 @@ struct RepetitionHomeSection: View {
             opened = drill.id
             return
         }
-        if model.isReadingAloudOff(drill) || (drill.isText ? textControlsChecked : controlsChecked) { // A112b: no check without sound
+        // A112b: no check without sound. Ke111 §10b: and none before a text (the player says what one press does).
+        if model.isReadingAloudOff(drill) || !PlayerLook.checksControlsFirst(isText: drill.isText, checked: controlsChecked) {
+            if drill.isText, !model.isReadingAloudOff(drill) { textControlsChecked = true } // a first text has been started
             Task { await model.start(drill, at: place(drill) ?? 0) }
         } else {
             checking = drill

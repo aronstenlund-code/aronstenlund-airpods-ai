@@ -896,9 +896,11 @@ struct NewDrillView: View {
         return draft.countsAs > quota.left
     }
 
-    /// Ke63 §5: "Texten räknas som 1 fråga. 11 kvar sedan.", or why it cannot be saved.
+    /// What saving the text costs, or why it cannot be saved. Ke111 §7: one currency, credits (D213). While the
+    /// account's credits are not known nothing is said: "Texten räknas som 1 fråga." stood here then, in a
+    /// currency the app no longer has. (The lines in questions below are only for a server that answers in them.)
     private func countsLine(_ draft: DrillTextDraft) -> String {
-        guard let quota = model.quota else { return ReadingText.countsAs(draft.countsAs) }
+        guard let quota = model.quota else { return "" }
         if quota.isCredits { // A131 (D213, Ke71): in credits, with the server's number; nothing is counted here
             guard let cost = draft.cost else { return "" }
             return cost > quota.left ? CreditText.notEnough(cost: cost, left: quota.left, resetsDay: quota.resetsDay)

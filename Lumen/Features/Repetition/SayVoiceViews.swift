@@ -56,6 +56,7 @@ struct SayVoicesSheet: View {
     @State private var found: [SayVoice]?
     @State private var isSearching = false
     @State private var preview = VoicePreview()
+    @State private var showsMore = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
@@ -65,7 +66,11 @@ struct SayVoicesSheet: View {
     // A140 (D223): mine, for Kelly to review.
     nonisolated static var mixTitle: String { String(localized: "Blanda röster") }
     nonisolated static var mixLine: String { String(localized: "Varje stycke får en egen röst, samma varje gång.") }
-    nonisolated static var reviewTitle: String { String(localized: "Att provlyssna") }
+    /// Ke111 §10e: the voices under review stand under "Fler röster", shown after a tap (before: a heading "Att
+    /// provlyssna" and the voices right under the others, which made the list long).
+    nonisolated static var moreTitle: String { String(localized: "Fler röster") }
+    /// Shown from the start only when the chosen voice is one of them.
+    nonisolated static func showsMore(chosen: String, more: [String]) -> Bool { more.contains(chosen) }
     nonisolated static var notInCatalog: String { String(localized: "Kan bara provlyssnas") } // Kelly"
 
     private var query: String { search.trimmingCharacters(in: .whitespaces) }
@@ -91,9 +96,12 @@ struct SayVoicesSheet: View {
                     let review = model.sayVoices.filter(\.isUnderReview)
                     if !review.isEmpty {
                         Section {
-                            ForEach(review) { row($0) }
-                        } header: {
-                            Text(verbatim: Self.reviewTitle)
+                            DisclosureGroup(isExpanded: $showsMore) {
+                                ForEach(review) { row($0) }
+                            } label: {
+                                Text(verbatim: Self.moreTitle)
+                            }
+                            .accessibilityIdentifier("say.voices.more")
                         }
                     }
                 } else {
@@ -120,6 +128,9 @@ struct SayVoicesSheet: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Klar") { dismiss() } }
             }
             .onDisappear { preview.stop() }
+            .onAppear {
+                if Self.showsMore(chosen: chosen, more: model.sayVoices.filter(\.isUnderReview).map(\.id)) { showsMore = true }
+            }
             // A150 (D231): the check mark moves to the chosen row with a fade, and the choice is felt.
             .animation(SayMotion.change(reduceMotion), value: chosen)
             .animation(SayMotion.change(reduceMotion), value: mix)

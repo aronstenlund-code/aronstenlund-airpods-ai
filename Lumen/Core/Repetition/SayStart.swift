@@ -279,6 +279,20 @@ enum SayStart {
         case .at: 2
         }
     }
+
+    /// Ke111 §12 (Kelly, 17 Dec): a band's line says who reads, as a text's does. Every text clip keeps the voice
+    /// it was made with, so there is a name to say only when they all have the same one ("Blandat" when they all
+    /// mix); nothing when they differ, when the band has no text, or when the name is not known.
+    static func bandVoice(_ sounds: [SaySound], name: (String) -> String?, defaultName: String?, mixTitle: String) -> String? {
+        guard let first = sounds.first, sounds.allSatisfy({ $0.voiceID == first.voiceID && $0.mix == first.mix }) else { return nil }
+        if first.mix { return mixTitle }
+        if let id = first.voiceID { return name(id) }
+        return defaultName
+    }
+
+    /// Ke111 §12 (Kelly, 17 Dec): the system's segments do not grow with the text, so from the first of the largest
+    /// text sizes "När?" is a row with a menu, as "Hur länge?" is. Below that it is the segments.
+    static func whenIsARow(largeText: Bool) -> Bool { largeText }
 }
 
 /// Ke111 §2: what Start needs to know about the field: the bottom row steps aside while it has a text, and the
@@ -326,6 +340,8 @@ enum SayStartText {
     static var openLink: String { String(localized: "Öppna länk") }
     /// What VoiceOver says "Ändra" leads to.
     static var changeHint: String { String(localized: "När, hur länge, röst och hastighet") }
+    /// The band's Ändra: its sheet has when and for how long.
+    static var bandChangeHint: String { String(localized: "När och hur länge") }
     /// Ke111 §6: where the reading is, on the card of what plays: "Mening 4 av 12".
     static func sentence(_ number: Int, of count: Int) -> String { String(localized: "Mening \(number) av \(count)") }
 

@@ -7796,6 +7796,26 @@
 {
 "comment": "",
 "file": "ReadingViews",
+"key": "Texten spelas vidare."
+},
+{
+"comment": "",
+"file": "ReadingViews",
+"key": "Stoppa"
+},
+{
+"comment": "",
+"file": "ReadingViews",
+"key": "Stoppar uppläsningen. Du fortsätter från samma mening nästa gång."
+},
+{
+"comment": "",
+"file": "ReadingViews",
+"key": "Till meningen"
+},
+{
+"comment": "",
+"file": "ReadingViews",
 "key": "Nästa mening"
 },
 {
@@ -7806,92 +7826,7 @@
 {
 "comment": "",
 "file": "ReadingViews",
-"key": "Mening %lld av %lld"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Spelar i AirPods"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Klart"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Pausad"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Spelar inte"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Varv %lld · %@ kvar av %@"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Varv %lld · sista varvet"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Avsluta"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Avslutar uppläsningen. Du fortsätter från samma mening nästa gång."
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Tillbaka till Start"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Texten spelas vidare."
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Till meningen"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Slut på texten"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Du har lyssnat igenom hela %@."
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Börja om"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Pausad. Fortsätter från början av meningen."
-},
-{
-"comment": "",
-"file": "ReadingViews",
 "key": "Ingen internetanslutning. Resten av texten kommer när du är uppkopplad."
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Gör ljudet …"
 },
 {
 "comment": "",
@@ -7916,32 +7851,92 @@
 {
 "comment": "",
 "file": "ReadingViews",
-"key": "Förra meningen"
-},
-{
-"comment": "",
-"file": "ReadingViews",
-"key": "Nästa mening"
-},
-{
-"comment": "",
-"file": "ReadingViews",
 "key": "Börja om"
 },
 {
 "comment": "",
 "file": "ReadingViews",
+"key": "Klar"
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": "Pausad"
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": "Klart"
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": "Gör ljudet …"
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": "Spelar inte"
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": "Varv %lld"
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": "sista varvet"
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": "%@ kvar"
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": "Nästa"
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": "Förra"
+},
+{
+"comment": "",
+"file": "PlayerLook",
 "key": "Fortsätt"
 },
 {
 "comment": "",
-"file": "ReadingViews",
+"file": "PlayerLook",
 "key": "Paus"
 },
 {
 "comment": "",
-"file": "ReadingViews",
-"key": "Nästa mening"
+"file": "PlayerLook",
+"key": "Fortsätter från början av meningen."
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": "Slut på texten"
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": "Du har lyssnat på hela %@."
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": "Göm spelaren"
+},
+{
+"comment": "",
+"file": "PlayerLook",
+"key": " · pausad"
 },
 {
 "comment": "",
@@ -8142,16 +8137,6 @@
 "comment": "",
 "file": "RepetitionHomeSection",
 "key": "Frågor och svar"
-},
-{
-"comment": "",
-"file": "RepetitionHomeSection",
-"key": "1 dag i rad"
-},
-{
-"comment": "",
-"file": "RepetitionHomeSection",
-"key": "%lld dagar i rad"
 },
 {
 "comment": "",
@@ -9571,7 +9556,7 @@
 {
 "comment": "",
 "file": "SayVoiceViews",
-"key": "Att provlyssna"
+"key": "Fler röster"
 },
 {
 "comment": "",
@@ -11662,6 +11647,16 @@
 "comment": "",
 "file": "NoteParts",
 "key": "Ändra texten först"
+},
+{
+"comment": "",
+"file": "PracticeSummaryViews",
+"key": "Du har övat %lld dagar i rad."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "När och hur länge"
 }
 ]
 },

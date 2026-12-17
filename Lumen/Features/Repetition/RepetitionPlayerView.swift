@@ -190,7 +190,9 @@ struct RepetitionPlayerView: View {
     private func header(_ player: RepetitionPlayer, _ drill: Drill) -> some View {
         // Kelly R-granskning: "Varv" from lap 2.
         let place = String(localized: "Fråga \(player.index + 1) av \(player.count)") + (player.lap > 0 ? String(localized: " · Varv \(player.lap + 1)") : "")
-        return VStack(spacing: 8) {
+        // Ke111 §10c: the same thin line and the same quiet row under it as in the player of a text.
+        return VStack(spacing: 6) {
+            ThinLine(fraction: Double(player.index + 1) / Double(max(player.count, 1)))
             Group {
                 if typeSize.isAccessibilitySize {
                     // Kelly S2: the thinking time as "6 s" on this row, and "Pausad" while paused.
@@ -209,18 +211,15 @@ struct RepetitionPlayerView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     HStack(alignment: .firstTextBaseline) {
-                        Text(verbatim: place).fontWeight(.semibold).monospacedDigit()
+                        Text(verbatim: place).monospacedDigit()
                         Spacer(minLength: 8)
                         // A165 (Ke89 §3): an own deck says that it is the user's own recording.
                         Text(verbatim: model.ownDecks?.deck(drill.id) != nil ? OwnDeckText.ownRecording : drill.title).lineLimit(1)
                     }
                 }
             }
-            .font(.subheadline)
+            .font(typeSize.isAccessibilitySize ? .subheadline : .footnote)
             .foregroundStyle(LumenColor.secondaryText)
-            ProgressView(value: Double(player.index + 1), total: Double(max(player.count, 1)))
-                .tint(Color.primary)
-                .accessibilityHidden(true)
         }
         .accessibilityElement(children: .combine)
     }
