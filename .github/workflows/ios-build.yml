@@ -291,6 +291,7 @@ jobs:
           }
           check "$RELEASE/PrivacyInfo.xcprivacy" Lumen/Resources/PrivacyInfo.xcprivacy
           check "$RELEASE/PlugIns/LumenControls.appex/PrivacyInfo.xcprivacy" LumenControls/PrivacyInfo.xcprivacy
+          check "$RELEASE/PlugIns/LumenShare.appex/PrivacyInfo.xcprivacy" LumenShare/PrivacyInfo.xcprivacy # D340 (2)
           plutil -p "$RELEASE/PrivacyInfo.xcprivacy"
           # What the app's own binary really imports of the required reason APIs (the linker drops unused code).
           echo "== Required reason API symbols the Release binary imports"
@@ -330,13 +331,14 @@ jobs:
           ARCHIVE="build/Lumen-release.xcarchive"
           APP="$ARCHIVE/Products/Applications/Lumen.app"
           APPEX="$APP/PlugIns/LumenControls.appex"
+          SHARE="$APP/PlugIns/LumenShare.appex" # D340 (2): "Spela i EarMind" in the share sheet
           DEBUG="DerivedData/Build/Products/Debug-iphoneos/Lumen.app"
-          test -d "$APP" && test -d "$APPEX" && test -d "$DEBUG"
+          test -d "$APP" && test -d "$APPEX" && test -d "$SHARE" && test -d "$DEBUG"
           plist() { /usr/libexec/PlistBuddy -c "Print :$2" "$1" 2>/dev/null || true; }
           fail() { echo "::error::$1"; exit 1; }
 
           echo "== Version and build number"
-          for BUNDLE in "$APP" "$APPEX"; do
+          for BUNDLE in "$APP" "$APPEX" "$SHARE"; do
             V="$(plist "$BUNDLE/Info.plist" CFBundleShortVersionString)"; B="$(plist "$BUNDLE/Info.plist" CFBundleVersion)"
             echo "  $(basename "$BUNDLE"): version $V, build $B"
             [ "$V" = "1.0.0" ] || fail "$(basename "$BUNDLE") has version '$V', not 1.0.0"

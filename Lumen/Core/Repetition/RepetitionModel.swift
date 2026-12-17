@@ -566,6 +566,7 @@ final class RepetitionModel {
     func appBecameActive() {
         warmServer()
         askForMissingSound()
+        lookForShared() // D340 (2): something was shared to EarMind while the app was away
         // A174 (D281): "Om en timme" whose time has come begins now that the app is open.
         if let band { Task { await band.cameBack() } }
     }
@@ -582,6 +583,9 @@ final class RepetitionModel {
         lastWarm = now
         Task { await cloud.warm() }
     }
+
+    /// D340 (2): the app group's inbox for what the share sheet hands over; nil in the tests and without the group.
+    @ObservationIgnored var shareInbox: ShareInbox?
 
     @ObservationIgnored private var foregroundObserver: (any NSObjectProtocol)?
 
@@ -1675,11 +1679,36 @@ final class RepetitionModel {
             if store.drill(id) != nil { openDrill = id } // a quiz deleted since then: the app opens on Start
             return true
         }
-        if PracticeWidgetSnapshot.isSayLink(url) { return true } // Start is where the field is
+        if PracticeWidgetSnapshot.isSayLink(url) { // Start is where the field is
+            lookForShared() // D340 (2): the share sheet opens the app with the same link
+            return true
+        }
         if shop?.handle(url) == true { return true } // A141 (K98): an invitation, `earmind://invite/<code>`
         guard let code = DrillShareClient.code(in: url) else { return false }
         open(code: code)
         return true
+    }
+
+    // MARK: Dela till EarMind (D340 point 2)
+
+    /// The share that waits for the Säg field ("Spela i EarMind" in the share sheet), by its id; nil when nothing
+    /// waits. The field takes it with `takeShared()` when it is on the screen. Looked for when the app opens or
+    /// comes back, and when the share sheet opens the app.
+    private(set) var sharedWaits: UUID?
+
+    func lookForShared() {
+        guard let shareInbox else { return }
+        let waits = shareInbox.waiting(now: clock())?.id
+        if waits != sharedWaits { sharedWaits = waits }
+    }
+
+    /// The Säg field takes what was shared: a text, a link, files or pages, the same things its "+" gives it. The
+    /// inbox is empty afterwards, so the share is put in the field once.
+    func takeShared() -> SharedToSay? {
+        defer { sharedWaits = nil }
+        guard let taken = shareInbox?.take(now: clock()) else { return nil }
+        Log.repetition.info("Share: taken by the field (text \(taken.text?.count ?? 0, privacy: .public) characters, link \(taken.link != nil, privacy: .public), \(taken.files.count, privacy: .public) files, \(taken.pages.count, privacy: .public) pages)")
+        return taken
     }
 
     /// "Har du fått ett prov?": a pasted link or code.

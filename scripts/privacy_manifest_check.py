@@ -56,6 +56,9 @@ LINKED_PACKAGE_CODE = {
 TARGETS = {
     "Lumen": ("Lumen/Resources/PrivacyInfo.xcprivacy", ["Lumen", "Shared", "Packages/LumenScoring/Sources", "Packages/LumenVAD/Sources"]),
     "LumenControls": ("LumenControls/PrivacyInfo.xcprivacy", ["LumenControls", "Shared"]),
+    # D340 (2): the share extension compiles two files of Shared (project.yml); the whole folder is checked, which
+    # asks for no less.
+    "LumenShare": ("LumenShare/PrivacyInfo.xcprivacy", ["LumenShare", "Shared"]),
 }
 
 

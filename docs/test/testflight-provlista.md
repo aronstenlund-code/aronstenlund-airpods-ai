@@ -203,11 +203,17 @@ med sekunder. Skriv antalet sekunder där det står.
 | 9z | Bara om du redan använder ett eget röstkommando för "igen": säg det mitt i en mening i en text. | Meningen läses om från början. Säger du det precis när en mening har börjat läses meningen före. | J/N |
 | 9å | Spela en text med sex meningar och tryck **Stoppa** i den fjärde. Ändra texten: skriv en ny mening allra först och spara. Tryck **Fortsätt där du slutade**. | Den börjar vid samma mening som du stoppade i, inte en mening för tidigt. | J/N |
 | 9ä | Fota en tät sida, tryck Spela: hörs en skarv efter första meningen? (D341. Bara när Kevin har sagt att delningen är på för ditt konto; före det delas inget.) | Nej. Första meningen och resten låter som en uppläsning: ingen extra paus och inget nytt tonfall vid andra meningen. Skicka även sekunderna till första ljudet. | J/N + s |
-| 9ö | Spela en lång text med AirPods. Slå på flygplansläge mitt i. | Uppläsningen fortsätter med telefonens egen röst från samma mening inom några sekunder (D343). |
+| 9ö | Spela en lång text med AirPods. Slå på flygplansläge mitt i. | Uppläsningen fortsätter med telefonens egen röst från samma mening inom några sekunder (D346). |
 | 9ø | Skriv en ny text i flygplansläge och tryck **Spela**. | Telefonens egen röst läser texten. Ingen ElevenLabs-röst, inget felmeddelande som stoppar. |
 | 9aa | Som 9ö men med låst skärm. | Telefonens röst hörs i AirPods också med låst skärm. Om det blir tyst: skriv vid vilken mening. |
 | 9ab | Tryck **tre** gånger tidigt i en mening (under 3 s), och sedan tre gånger långt in i en mening. Gör det också på låsskärmen. | Tidigt: förra meningen spelas. Långt in: samma mening börjar om. |
 | 9ac | (Svårt att framkalla; bara om det händer.) Om du hör "Ljudet gick inte att göra. Öppna EarMind." | Uppläsningen pausas. Ett tryck på AirPods ska försöka igen. Skriv vad som hände före. |
+| 9ad | Markera en text i **Anteckningar**, tryck Dela och välj **Spela i EarMind**. | EarMind öppnas på Start med texten i fältet och Spela överst. Öppnas inte appen: raden "Det ligger i EarMind. Öppna appen och tryck Spela i AirPods." – öppna då appen själv och se att texten är där. Skriv vilket som hände. |
+| 9ae | I **Safari**: Dela en artikel → Spela i EarMind. | Artikelns text hamnar i fältet (läst från sidan), inte bara rubriken. |
+| 9af | I **Filer**: Dela en PDF med text → Spela i EarMind. | PDF:ens text hamnar i fältet. |
+| 9ag | I **Bilder**: Dela två foton av en sida med text → Spela i EarMind. | "Kolla texten" visar sidornas text (läst på telefonen). |
+| 9ah | Dela en film eller en låt. | "Spela i EarMind" finns inte i delningsbladet. |
+| 9ai | Dela en text men öppna inte EarMind. Öppna appen nästa dag (efter mer än ett dygn). | Texten läggs inte i fältet så långt efteråt. |
 
 ---
 

@@ -1,6 +1,6 @@
 # D340 punkt 1 och 2 (Deangelos ordning): telefonens röst när ljudet inte kommer, tre tryck = förra meningen
 
-Angela Schrute (moln). Landat i `next` 2026-12-17 (gren `angela/d340-rost`, c91ec17c). Beslut D343. Inte i 1.0.
+Angela Schrute (moln). Landat i `next` 2026-12-17 (gren `angela/d340-rost`, c91ec17c). Beslut D346 (först skrivet som D343, numret var Deangelos). Inte i 1.0.
 
 ## Vad som gjordes
 1. **Telefonens röst tar över när ljudet inte kommer (Kellys förslag, D340).** När en text spelas och nästa

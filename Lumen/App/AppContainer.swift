@@ -281,6 +281,14 @@ final class AppContainer {
         // A171: a page that is always read the same, for the Simulator (no camera there) and Toby's tests.
         if PretendNoteReader.isRequested() { repetitionModel.noteReader = PretendNoteReader() }
         #endif
+        // D340 (2): what "Spela i EarMind" in the share sheet handed over waits in the app group for the Säg field.
+        repetitionModel.shareInbox = ShareInbox.shared()
+        #if LUMEN_TESTMODE
+        // The Simulator has no share sheet to test with: `-SharedText "…"` or `-SharedLink <address>` is a share
+        // that waits when the app starts (Toby's tests, the pictures).
+        if let pretend = PretendShare.inbox() { repetitionModel.shareInbox = pretend }
+        #endif
+        repetitionModel.lookForShared()
         repetitionModel.publishing = drillCloud as? DrillCloudClient // A83 (K49)
         // D340 (1): a text whose sound does not come is read by the phone's own voice, and when not even that can
         // be done one line is said in the ear. Only with the server's sound; the mock mode makes its own on the phone.
