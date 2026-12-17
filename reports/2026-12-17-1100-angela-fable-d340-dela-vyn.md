@@ -19,7 +19,21 @@ inte på main. Mina val står i D348. Kärnan för delningen är Angela Schrutes
   bild där en delning väntar i simulatorn.
 - Inga nya modellanrop. 0 ElevenLabs och 0 modellanrop i testerna.
 
-RESULTAT_PLATS
+## Resultat
+
+| Kontroll | Resultat |
+|---|---|
+| iOS build 50018070206 (`fable/next-dela` 64449c6: allt i den här rapporten) | **Grön.** Enhetsbygge med varningar som fel, LumenTests, starttid, Release-stegen. Verifierat i CI |
+| iOS build 50014950169 (`fable/next-kelly-13` 1c3ecb4: Kellys §13 utan delningen) | Grön. Verifierat i CI |
+| iOS build 50015962084 (första försöket med delningen) | **Röd**: kompilatorn hann inte typkontrollera fältets rad av modifierare. Rättat (delningens bevakning i en egen del) |
+| iOS build 50014656138 (`next` 9ecb7e3: min förra landning och Angela Schrutes delningskärna) | Grön. Verifierat i CI |
+| Översättningarna (`tools/l10n/check.py`) | 0 fel |
+| Bilder, iPad, 11 scener (Fable screens 50018187655, på 64449c6) | Sedda. Grenen `fable/screens-17-dela-ipad`. `repSayShared` visar den delade texten i fältet, raden med Ångra och Spela i AirPods |
+| Bilder, iPhone 17 Pro med största text, 8 scener (Fable screens 50012443514, på f1ffa8b, före rättningen) | Sedda. Grenen `fable/screens-17-band-stor`. Här syntes felen i spelarens topp; rättningen har ingen egen bild än |
+| Bilder, iPhone SE | **Körs när det här skrivs.** Grenen blir `fable/screens-17-dela-se` |
+| Telefon och AirPods | **Inte provat.** Delningen är inte provad från ett riktigt delningsblad |
+
+Efter bygget är bara dokument tillagda (ingen appkod).
 
 ## 1. Vad som är byggt
 
@@ -89,7 +103,16 @@ RESULTAT_PLATS
 
 ## 4. Tester
 
-TEST_PLATS
+Nya och ändrade tester, körda i bygget ovan (gröna):
+
+- `LumenTests/D340ShareViewTests.swift` (ny, tre tester): fältet tar en delning bara på Start utan något över; den
+  delade texten är fältets text (aldrig längre än fältet rymmer); en ersatt text behålls för Ångra, och raden säger
+  "Senaste" bara när texten ligger där.
+- `Ke111PlayerTests`: platsen med upprepning är "Mening 2 av 2 · Varv 3".
+- `Ke111StartReviewTests`: provets paus säger "frågan" utom när ett svar läses.
+
+Angela Schrutes `D340ShareTests` (kärnan) är orörda och gröna. Inga riktiga anrop: 0 ElevenLabs och 0 modellanrop
+(D180, D323). Hela sviten körde i bygget före landningen.
 
 ## 5. Kända brister och risker
 
@@ -101,6 +124,11 @@ TEST_PLATS
 - VoiceOver-flytten och orden är inte hörda.
 - Stilen ("Hur ska det låta?") hör till texten och följer inte med tillbaka vid Ångra.
 - Tobys tester behöver följa med (hans kö).
+- **Rubriken över bandet ser kapad ut i vänsterkanten i bilderna** (`repSayBand`, telefon och iPad). Min rättning
+  från den 13 december (en vy per storlek) hjälpte inte. Det ser ut som att skenet runt knappen uppe till vänster
+  ligger över första bokstaven när den mindre rubriken står högre. Inte rättat; om det syns på telefon är okänt.
+- I bilden `repPaused` läses ett svar ("Långt svar" är markerat), så raden säger "meningen". Det finns ingen bild av
+  pausen över en fråga.
 
 ## 6. Kvar
 
