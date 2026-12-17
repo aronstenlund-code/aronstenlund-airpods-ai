@@ -409,12 +409,23 @@ struct ReadingPlayerView: View {
                 Capsule().fill(LumenColor.secondaryText.opacity(0.4)).frame(width: 36, height: 5).accessibilityHidden(true)
             }
             if typeSize.isAccessibilitySize {
-                // The largest text: the state, which is the news, has the row, between the arrow and Stoppa. (Laid
-                // over each other as below, "Spelar i AirPods" ran into "Stoppa".)
-                HStack(spacing: 8) {
-                    foldButton
-                    stateWord.frame(maxWidth: .infinity)
-                    stopButton
+                // The largest text (Ke111 §15, Kelly): the text's name on one row between the arrow and Stoppa, cut
+                // with "…". (Laid over each other as below, the words ran into "Stoppa".) That it plays is seen on
+                // the pause button, so the state has a row only when it says something else.
+                VStack(spacing: 2) {
+                    HStack(spacing: 8) {
+                        foldButton
+                        Text(verbatim: title)
+                            .font(.headline)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityValue(Text(verbatim: PlayerLook.word(state, phoneVoice: model.isReadByPhone(drill))))
+                            .accessibilityIdentifier("reading.title")
+                        stopButton
+                    }
+                    if PlayerLook.largeTextShowsState(state, phoneVoice: model.isReadByPhone(drill)) { stateWord }
                 }
                 .padding(.horizontal, 14)
             } else {

@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import UIKit
 @testable import Lumen
 
 /// Ke111 §5–§6 (D335, Kelly's review `docs/design/genomgang-1-1.md`): the one player for every text that is read
@@ -183,6 +184,24 @@ import Testing
     }
 
     /// §13: an exam's pause says "från början av frågan" over a question; in an answer it is the sentence.
+    /// §15: with the largest text the top has the name; the state has a row only when the buttons do not say it.
+    @Test func withTheLargestTextTheStateIsShownOnlyWhenTheButtonsDoNotSayIt() {
+        #expect(!PlayerLook.largeTextShowsState(.playing, phoneVoice: false))
+        #expect(PlayerLook.largeTextShowsState(.playing, phoneVoice: true))
+        #expect(!PlayerLook.largeTextShowsState(.paused, phoneVoice: false))
+        #expect(!PlayerLook.largeTextShowsState(.done, phoneVoice: true))
+        #expect(PlayerLook.largeTextShowsState(.makingSound, phoneVoice: false))
+        #expect(PlayerLook.largeTextShowsState(.byHand, phoneVoice: false))
+    }
+
+    /// §15: Klistra in always has room, also before the system has drawn it, and more room with larger text.
+    @Test func pasteHasRoomBeforeTheSystemHasDrawnIt() {
+        let usual = SayPasteButton.roomBeforeDrawn(UITraitCollection(preferredContentSizeCategory: .large))
+        let large = SayPasteButton.roomBeforeDrawn(UITraitCollection(preferredContentSizeCategory: .accessibilityLarge))
+        #expect(usual.width > 80 && usual.height >= SayToolStyle.height)
+        #expect(large.width > usual.width)
+    }
+
     @Test func anExamsPauseSaysWhereTheSoundGoesOn() {
         // A question is one sentence: it is read from its start.
         #expect(PlayerLook.examResume(readingAnswer: false, answerSentences: 3) == .question)

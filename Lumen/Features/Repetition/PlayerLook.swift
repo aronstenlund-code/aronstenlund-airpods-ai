@@ -35,6 +35,17 @@ enum PlayerLook {
         }
     }
 
+    /// Ke111 §15 (Kelly): with the largest text the top has the text's name, and the state only when the buttons do
+    /// not already say it: the sound is being made, it is not coming, or the phone's own voice reads (why it sounds
+    /// different, §11). Playing, paused and done are seen on the button and on the screen.
+    static func largeTextShowsState(_ state: State, phoneVoice: Bool) -> Bool {
+        switch state {
+        case .playing: phoneVoice
+        case .paused, .done: false
+        case .makingSound, .byHand: true
+        }
+    }
+
     // MARK: Under the line
 
     /// Left: "Mening 3 av 4"; a band is "Klipp 2 av 3"; a text that goes round is "Varv 3". Never "Stycke".
