@@ -157,12 +157,16 @@ struct SayChoiceRows: View {
         }
         .background(SayText.field, in: RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
         .clipShape(RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
+        // The largest text (seen in a picture 2026-12-17): the rows grew without end, one row filled the screen and
+        // the last was out of sight. They stop at AX2, as the rest of the card does.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
     private func row(symbol: String, title: String, line: String, opensMenu: Bool = false) -> some View {
         HStack(spacing: 14) {
             Image(systemName: symbol)
-                .font(.footnote.weight(.semibold))
+                // A set size: the symbol stands in a square of 30 points, and grew out of it with the text.
+                .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(LumenColor.onBlue)
                 .frame(width: 30, height: 30)
                 .background(SayText.accent, in: RoundedRectangle(cornerRadius: 7, style: .continuous))

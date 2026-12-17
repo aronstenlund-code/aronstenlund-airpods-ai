@@ -418,6 +418,13 @@ Med det är Säg, spelaren, bandet och Dela-vyn klara för min del.
    - Ett tryck öppnar systemets meny med Välj bilder, Lägg till fil och Klistra in länk.
    - Öppna länk står kvar i menyn ⋯.
 
+**Byggt (Fables D350, 17 dec 16:20), godkänt i bild:**
+- Raden "Fil eller länk" / "File or link" står sist i kortet med systemets pilar för en meny, i ljust och mörkt läge och
+  på svenska och engelska. Den syns inte med text i fältet.
+- Raden efter en fotad sida är samma som efter en delning och står i 6 sekunder medan Start är framme.
+- Underlag: `fable/screens-17-t78-17pro`. *(verifierat i bild, simulator)*
+- SE och största text granskas när de kommer.
+
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
 |---|---|---|
