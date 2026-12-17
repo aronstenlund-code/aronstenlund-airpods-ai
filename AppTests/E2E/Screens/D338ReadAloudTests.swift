@@ -52,6 +52,13 @@ final class D338ReadAloudTests: XCTestCase {
         UIPasteboard.general.string = Self.longText
         launch()
         guard section("Första starten till Start", { firstStart() }) else { return }
+        if env["LUMEN_T78_ONLY"] == "material" {
+            // Run 50048278183: only the parts that did not get through (t78.sh T78_ONLY=material).
+            section("Foto i ett tomt fält: Kolla texten › Spela i AirPods", { photo() })
+            section("Länk: Klistra in länk (example.com) till Spela", { link() })
+            section("Fil: Lägg till fil (T78-fil.txt) till Spela", { file() })
+            return
+        }
         section("Lång text: 30 stycken, tid till första ljudet, hopp framåt", { longPaste() })
         section("Skriva: en text i ett stycke, Spela, tryck per mening, Stoppa mitt i", { writeOneParagraph() })
         UIPasteboard.general.string = Self.sixParts
@@ -93,6 +100,8 @@ final class D338ReadAloudTests: XCTestCase {
     private func writeOneParagraph() -> Bool {
         openWrite()
         guard field.waitForExistence(timeout: 10) else { return miss("no field 'Säg i AirPods'") }
+        stopOnCard()
+        clearField() // run 50048278183: the long text was still in the field (39 sentences)
         guard focusField() else { return miss("the field got no keyboard") }
         field.typeText(Self.oneParagraph)
         pause(1)
@@ -348,7 +357,9 @@ final class D338ReadAloudTests: XCTestCase {
     private func photo() -> Bool {
         goToStart()
         openWrite()
+        stopOnCard()
         clearField()
+        log.append("T78 the field before the photo: \((fieldText ?? "").count) characters")
         let snap = element("say.snap")
         guard snap.waitForExistence(timeout: 8) else { return miss("no say.snap under Skriv") }
         keysDown()
@@ -662,6 +673,13 @@ final class D338ReadAloudTests: XCTestCase {
     private func openAddMenu() -> Bool {
         keysDown()
         let change = element("say.change")
+        if !change.waitForExistence(timeout: 3) {
+            // Run 50048278183: with an empty field there is no "Ändra" (the line under Spela comes with a text), so
+            // file and link cannot be reached from Säg. A word in the field first; the material comes after it.
+            note("with an empty field 'Lägg till fil' and 'Klistra in länk' cannot be reached (no say.change); a word is written first")
+            if focusField() { field.typeText("Läs. "); pause(1) }
+            keysDown()
+        }
         if change.waitForExistence(timeout: 5) {
             if !change.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
             change.tap(); log.append("TAP Ändra (say.change)")

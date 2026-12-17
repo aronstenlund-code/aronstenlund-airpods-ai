@@ -112,6 +112,7 @@ WATCHER=$!
 run_test() {
   rm -rf "$RESULT"
   TEST_RUNNER_LUMEN_T78_OUT="$OUT" \
+  TEST_RUNNER_LUMEN_T78_ONLY="${T78_ONLY:-}" \
   xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreenTour \
     -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$DD" -resultBundlePath "$RESULT" \
     -only-testing:"LumenScreenTour/D338ReadAloudTests" CODE_SIGNING_ALLOWED=NO \
