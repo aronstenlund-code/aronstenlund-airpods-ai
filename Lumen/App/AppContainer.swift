@@ -282,6 +282,9 @@ final class AppContainer {
         if PretendNoteReader.isRequested() { repetitionModel.noteReader = PretendNoteReader() }
         #endif
         repetitionModel.publishing = drillCloud as? DrillCloudClient // A83 (K49)
+        // D340 (1): a text whose sound does not come is read by the phone's own voice, and when not even that can
+        // be done one line is said in the ear. Only with the server's sound; the mock mode makes its own on the phone.
+        if drillCloud != nil { repetitionModel.phoneFallback = SystemPhoneLine() }
         repetitionModel.help = mock ? MockHelp() as any HelpAnswering
             : HelpClient(config: .lumen, auth: auth, http: http) as any HelpAnswering // A92 (K57)
         (repetitionModel.help as? HelpClient)?.consent = aiConsent // D308 (D299)

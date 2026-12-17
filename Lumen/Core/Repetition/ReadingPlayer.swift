@@ -301,8 +301,8 @@ final class ReadingPlayer {
     /// Always false since D335. Still here only because Toby's E2E test for notes reads it; it goes when his test
     /// has been changed.
     var stepsBySection: Bool { false }
-    /// "Igen" within this many seconds of a sentence's start means the sentence before it: the word is heard a
-    /// moment after the sentence it is about has ended.
+    /// D340 (3): 3 presses (and "igen") within this many seconds of a sentence's start go to the sentence before
+    /// it; after that the sentence itself begins again, as back in Apple's players.
     static let previousWindow: TimeInterval = 3
     /// A172 ("Upprepa stycket"): this stycke is read again when it ends, until it is turned off or another is chosen.
     private(set) var repeatingSection: Int?
@@ -530,6 +530,13 @@ final class ReadingPlayer {
             if isPaused { place(at: sentenceIndex) } else { read(from: sentenceIndex) }
             return
         }
+        // D340 (3), as back in Apple's players: a sentence that has been heard for more than `previousWindow` begins
+        // again; within that time 3 presses go to the sentence before.
+        if delta < 0, phase != .atEnd, heardOfSentence > Self.previousWindow {
+            step("previous → the beginning of sentence \(sentenceIndex + 1)")
+            if isPaused { place(at: sentenceIndex) } else { read(from: sentenceIndex) }
+            return
+        }
         let target = sentenceIndex + delta
         if phase == .atEnd {
             // 2 presses at the end do nothing; 3 presses read the last sentence again.
@@ -554,6 +561,13 @@ final class ReadingPlayer {
         }
     }
 
+    /// Seconds heard of the sentence that is read: the file's own time since the sentence began, at the speed it
+    /// plays. 0 when no file of it is open (its sound is waited for, or the place was moved while paused).
+    private var heardOfSentence: TimeInterval {
+        guard let position, let current, let audio = currentAudio, currentPart == position.part else { return 0 }
+        return max(0, current.currentTime - audio.start(of: position.sentence)) / Double(voiceRate)
+    }
+
     /// "Upprepa stycket" ends when a press leaves the stycke (as when another stycke is chosen in the list).
     private func endRepeat(unlessIn sentence: Int) {
         guard let repeating = repeatingSection, sections.indices.contains(repeating) else { return }
@@ -562,16 +576,14 @@ final class ReadingPlayer {
     }
 
     /// The own command "igen" (A179; Kelly Ke111 §11): the sentence that was just read is read again. Within the
-    /// first seconds of a sentence that is the one before it, later the sentence itself. A recording or a video's
+    /// first seconds of a sentence that is the one before it, later the sentence itself (as 3 presses, D340). A recording or a video's
     /// sound is played again from its beginning. At the end: the last sentence.
     func readAgain() {
         guard isRunning, !positions.isEmpty else { return }
         var target = min(max(sentenceIndex, 0), positions.count - 1)
         if phase == .atEnd {
             target = positions.count - 1
-        } else if let position, !wholeParts.contains(position.part), target > 0,
-                  let current, let audio = currentAudio, currentPart == position.part,
-                  current.currentTime - audio.start(of: position.sentence) < Self.previousWindow {
+        } else if let position, !wholeParts.contains(position.part), target > 0, heardOfSentence <= Self.previousWindow {
             target -= 1
         }
         isPaused = false
@@ -586,6 +598,14 @@ final class ReadingPlayer {
     func systemPaused(_ why: String) {
         guard isRunning, !isPaused, phase != .atEnd else { return }
         step("system pause: \(why)")
+        pause(bySystem: true)
+    }
+
+    /// D340 (1): the sound that is waited for cannot be made at all (said in the ear by the phone's voice). Paused
+    /// with the place kept, so nothing plays silence without end; the next 1 press looks for the sound again.
+    func pauseForNoSound() {
+        guard isRunning, !isPaused, phase == .waitingForAudio else { return }
+        step("no sound can be made")
         pause(bySystem: true)
     }
 
