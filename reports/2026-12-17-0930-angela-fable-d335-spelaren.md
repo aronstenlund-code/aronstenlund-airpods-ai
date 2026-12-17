@@ -86,7 +86,7 @@ Kärnan säger i örat "Ljudet gick inte att göra. Öppna EarMind." och pausar.
 | Svar 3: När? vid största text | Från första tillgänglighetsstorleken är När? en rad med meny, som Hur länge? |
 | R1: rösten i raden och i bladet | Den fanns redan när röstlistan är känd. Bilderna saknade den för att scenerna inte hade några röster. Nu har de Astrid, Elsa och Gustav |
 | R2: kapseln "Krediterna räcker inte · Fyll på" | Borta från rubrikraden. Menyn (⋯) står alltid där; beskedet står kvar vid Spela |
-| R3: varvet på spelkortet | "Varv 2 · Mening 3 av 8 · 4:10 kvar" när tiden är vald som antal gånger eller minuter |
+| R3: varvet på spelkortet | "Mening 2 av 2 · Varv 3 · 7:00 kvar" när tiden är vald som antal gånger eller minuter |
 | R4: bladet bakom tangentbordet | Det var ett fel i bildscenen, inte i appen. Rättat i 6a7a7a3 |
 | R5: engelska bilder | Körningarna tas med svenska och engelska |
 | Nej till 9: bandet | Knappen "Spela i AirPods" (eller "Spela om en timme", "Spela 19:00"), raden "Nu, en gång · Astrid · 240 krediter · Ändra" och bladet Uppspelning med När? och Hur länge?. Klipplistan och Lägg till fler står kvar |
