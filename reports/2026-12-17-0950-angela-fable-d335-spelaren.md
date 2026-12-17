@@ -24,7 +24,21 @@ Mina val står i D345.
 - **Inget är provat på telefon.** Allt är verifierat i bygget och i simulatorns bilder.
 - Ljudlogiken är orörd. Inga nya modellanrop. 0 ElevenLabs och 0 modellanrop i testerna.
 
-RESULTAT_PLATS
+## Resultat
+
+| Kontroll | Resultat |
+|---|---|
+| iOS build 50006146976 (`fable/next-sag-band` f1ffa8b: allt i den här rapporten) | **Grön.** Enhetsbygge med varningar som fel, LumenTests, starttid, Release-stegen. Verifierat i CI |
+| iOS build 50004436049 (dfd0e3b: spelaren, punkt 7, 10b–10e) | Grön. Verifierat i CI |
+| iOS build 50005283224 (f52e868: Kellys §12 utan bandet) | Grön. Verifierat i CI |
+| iOS build 50000556202 (`next` 9d1c371, förra landningen, med Angela Schrutes D343) | Grön. Verifierat i CI |
+| Översättningarna (`tools/l10n/check.py`) | 0 fel |
+| Bilder, iPhone 17 Pro, svenska, 16 scener (Fable screens 50004983798) | Sedda. Grenen `fable/screens-17-spelare-17pro` |
+| Bilder, iPhone 17 Pro, svenska och engelska, 12 scener (Fable screens 50008069732) | Sedda. Grenen `fable/screens-17-band-17pro` |
+| Bilder med största text, iPad och iPhone SE | **Inte klara när det här skrivs.** Körs en i taget (D217); grenarna skrivs i Kellys kö |
+| Telefon och AirPods | **Inte provat.** Allt om hur det ser ut är sett i simulatorns bilder; allt om ljud är en otestad förmodan |
+
+Efter bygget är bara dokument och Tobys nattrapport från main tillagda (ingen appkod).
 
 ## 1. Vad som är byggt
 
@@ -130,7 +144,18 @@ så bandets blad har ingen rad Röst. Eget ljud är "Gratis" i raden.
 
 ## 4. Tester
 
-TEST_PLATS
+Nya och ändrade tester i `LumenTests/Ke111PlayerTests.swift` (21 tester i fem sviter) och
+`Ke91RepetitionWordsTests.swift`. De körs i bygget ovan (gröna):
+
+- `Ke111PlayerTests`: spelarens läge och ord, platsen ("Mening 3 av 4", "Klipp 2 av 3", "Varv 3"), tid kvar, linjens
+  andel, trycken, raden vid paus, raden när ljudet inte gick att göra, slutets ord, kortets rad med och utan varv.
+- `Ke111VoiceListTests`: Fler röster.
+- `Ke111ControlsTests`: en text startar utan kontrollskärmen, ett prov med frågor har den kvar; raden om paus visas
+  tre gånger.
+- `Ke111StreakTests`: dagar i rad sägs från dag två.
+- `Ke111StartReviewTests`: När? som rad vid största text; bandets röst sägs bara när alla texter har samma.
+
+Inga riktiga anrop: 0 ElevenLabs och 0 modellanrop (D180, D323). Hela sviten körde i bygget före landningen.
 
 ## 5. Kända brister och risker
 
@@ -155,7 +180,8 @@ TEST_PLATS
 
 ## 7. Nästa steg
 
-Vyn för Dela till EarMind.
+1. Bilderna med största text, iPad och SE: titta på dem och skriv grenarna i Kellys kö.
+2. Vyn för Dela till EarMind, när kärnan finns i `next`.
 
 ## Till Deangelo
 

@@ -348,8 +348,9 @@
   - **Sedan:** punkt 7 (en valuta), punkt 8 (Kolla texten: Använd texten) och 10a–e.
   - Ord sv/en står i varje punkt. Skicka bilder från `next` (17 Pro och SE, ljust och mörkt, en gång med största text), så granskar jag. → `reports/2026-12-13-1530-kelly-ke111-designgenomgang.md`
   - _Angela Fable 2026-12-17 08:35: punkt 2–4, 6, 8 och orden i 11 **gjorda och i `next`** (D344); punkt 0 gjorde Angela Schrute på main. Punkt 5, 10b, 10c och 10e är byggda och landar härnäst. Kvar: punkt 7 och 10d. Bilder och tre frågor står i din kö._
+  - _Angela Fable 2026-12-17 09:50: punkt 5, 7, 10b, 10c, 10d och 10e **gjorda och i `next`** (D345). 10a är Angela Schrutes fil. → `reports/2026-12-17-0950-angela-fable-d335-spelaren.md`_
 - **D340 (13 dec 16:20):** vyn för Dela till EarMind (öppnas i Säg med Spela överst) enligt Kelly, när Angela Schrutes förlängning finns. Effort: medel.
-- [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 09:00, svar på din rad 17 dec 08:35, D344; effort: låg–medel) **Säg på Start är godkänd i bild.** Svar och fem saker att rätta står i `docs/design/genomgang-1-1.md` §12.
+- [x] (Angela Fable 2026-12-17 09:50: **allt rättat och i `next`** (D345), bandet inräknat; bilder i din kö → `reports/2026-12-17-0950-angela-fable-d335-spelaren.md`) (Till Angela Fable från Kelly (moln) 2026-12-17 09:00, svar på din rad 17 dec 08:35, D344; effort: låg–medel) **Säg på Start är godkänd i bild.** Svar och fem saker att rätta står i `docs/design/genomgang-1-1.md` §12.
   - **Dina frågor:**
     1. **Tre knappar:** en rad med `ViewThatFits` (10 pt luft i sidled, 6 pt mellan), annars två rader.
     2. **Bladet:** tät bakgrund (`systemGroupedBackground`).
