@@ -1,7 +1,6 @@
 import Foundation
 import Testing
 import UIKit
-import UniformTypeIdentifiers
 @testable import Lumen
 
 /// D340 (2): "Spela i EarMind" in the share sheet. What was shared waits in the app group's inbox and the Säg field
@@ -260,29 +259,17 @@ struct D340ShareTests {
     }
 
     /// The rule that decides where "Spela i EarMind" is offered: texts, pages on the web, PDF and Word files and
-    /// pictures; not films, sound or anything else.
+    /// pictures; not films, sound or anything else. (`UTI-CONFORMS-TO` is evaluated by the share sheet only, not by
+    /// NSPredicate in a test, so the rule's words are checked.)
     @Test func theShareSheetOffersItForWhatCanBeReadAloud() throws {
         let info = try extensionInfo()
         let about = try #require(info["NSExtension"] as? [String: Any])
         let attributes = try #require(about["NSExtensionAttributes"] as? [String: Any])
-        let words = try #require(attributes["NSExtensionActivationRule"] as? String)
-        let rule = NSPredicate(format: words)
-        func offered(_ types: [String]) -> Bool {
-            let item = NSExtensionItem()
-            item.attachments = types.map { NSItemProvider(item: nil, typeIdentifier: $0) }
-            return rule.evaluate(with: ["extensionItems": [item]] as NSDictionary)
-        }
-        #expect(offered([UTType.plainText.identifier])) // Anteckningar
-        #expect(offered([UTType.utf8PlainText.identifier]))
-        #expect(offered([UTType.url.identifier])) // Safari
-        #expect(offered([UTType.pdf.identifier])) // Filer
-        #expect(offered(["org.openxmlformats.wordprocessingml.document"]))
-        #expect(offered([UTType.jpeg.identifier])) // Bilder
-        #expect(offered([UTType.heic.identifier]))
-        #expect(offered([UTType.png.identifier, UTType.jpeg.identifier]))
-        #expect(!offered([UTType.mpeg4Movie.identifier]))
-        #expect(!offered([UTType.mp3.identifier]))
-        #expect(!offered([UTType.zip.identifier]))
-        #expect(!offered([]))
+        let rule = try #require(attributes["NSExtensionActivationRule"] as? String)
+        let offered = ["public.plain-text", "public.url", "com.adobe.pdf", "org.openxmlformats.wordprocessingml.document", "public.image"]
+        for type in offered { #expect(rule.contains("UTI-CONFORMS-TO \"\(type)\"")) }
+        #expect(rule.components(separatedBy: "UTI-CONFORMS-TO").count - 1 == offered.count)
+        for type in ["public.movie", "public.audio", "public.data", "public.item", "public.content"] { #expect(!rule.contains("\"\(type)\"")) }
+        #expect(rule.hasPrefix("SUBQUERY(extensionItems"))
     }
 }
