@@ -117,7 +117,9 @@ final class D338ReadAloudTests: XCTestCase {
             if b.sentence != a.sentence + 1 || c.sentence != b.sentence + 1 {
                 ok = miss("2 presses in a text of one stycke did not go one sentence on (\(a.sentence) → \(b.sentence) → \(c.sentence))")
             }
-            if d.sentence >= c.sentence { ok = miss("3 presses did not go back (\(c.sentence) → \(d.sentence))") }
+            // D343: three presses go to the sentence before, but after more than 3 s heard the sentence starts over.
+            if d.sentence > c.sentence { ok = miss("3 presses went on (\(c.sentence) → \(d.sentence))") }
+            if d.sentence == c.sentence { note("3 presses started sentence \(c.sentence) over instead of going back (D343: right after more than 3 s heard)") }
             if b.of != 10 { note("the player counts \(b.of) sentences in a text of 10") }
         } else {
             ok = miss("no 'Mening N av M' in the player")
