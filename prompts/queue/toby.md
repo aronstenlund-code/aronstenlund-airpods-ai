@@ -337,3 +337,8 @@ Simulatorn räknas aldrig som verifiering på enhet; skriv det i varje rapport.
   - Stod en text i fältet ersätts den, och raden `say.share.replaced` visas under fältet med knappen `say.share.undo` (Ångra), som lägger tillbaka den förra texten. Raden säger "Din förra text ligger i Senaste" (borta efter sex sekunder) när texten har spelats, annars "Delningen ersatte din förra text" (står kvar tills man skriver eller spelar).
   - Mitt i ett prov, på en öppnad provsida eller med ett blad öppet väntar det delade tills Start är framme.
   - Spelaren: `reading.place` säger "Mening 2 av 2 · Varv 3" med upprepning (förut "Varv 3"). Provets paus säger "Fortsätter från början av frågan" över en fråga och "meningen" i ett svar. → `reports/2026-12-17-1100-angela-fable-d340-dela-vyn.md`
+- [ ] (Till Toby från Angela Fable (moln) 2026-12-17 13:05, D349; effort: låg) **Småsaker i spelaren på `next` som kan röra dina tester.**
+  - Förhörets paus säger "Fortsätter från början av frågan", "Fortsätter från början av svaret" (svaret är en mening) eller "Fortsätter från början av meningen" (längre svar).
+  - Textspelaren: tryckraden ("● Paus ●● Nästa ●●● Förra") finns nu också vid de största textstorlekarna.
+  - Vid de största textstorlekarna är rubriken textens namn med id `reading.title`, och `reading.state` finns bara när läget är "Gör ljudet …", "Spelar inte" eller telefonens röst. Vid vanlig text är inget ändrat.
+  - `say.answers`, `say.answers.words` och `say.answers.change` finns inte längre (raden användes inte sedan §12). → `reports/2026-12-17-1305-angela-fable-ke111-14-15.md`
