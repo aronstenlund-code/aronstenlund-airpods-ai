@@ -66,12 +66,9 @@ import Testing
         #expect(!SayStart.isLow(screenHeight: 874) && !SayStart.isLow(screenHeight: nil))
     }
 
-    /// Kelly (2026-12-01 19:32): there the two questions are one row with what is chosen and "Ändra", until it is
-    /// pressed; on other screens the rows stand as they are.
-    @Test func onALowScreenTheTwoQuestionsAreOneRowUntilChangeIsPressed() {
-        #expect(SayStart.foldsAnswers(lowScreen: true, unfolded: false))
-        #expect(!SayStart.foldsAnswers(lowScreen: true, unfolded: true))
-        #expect(!SayStart.foldsAnswers(lowScreen: false, unfolded: false))
+    /// What is chosen in one row ("Nu · En gång"), with "Ändra". (The row that folded the two questions on a low
+    /// screen went with Ke111 §12: the band's card has one line and a sheet at every size.)
+    @Test func whatIsChosenIsSaidInOneRow() {
         #expect(SayStartText.answers(.now, .once) == "Nu · En gång")
         #expect(SayStartText.answers(.inAnHour, .untilStopped) == "Om en timme · Tills jag stoppar")
         #expect(SayStartText.answers(.now, .minutes(90)) == "Nu · 1 tim 30 min")
