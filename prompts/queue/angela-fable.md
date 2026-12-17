@@ -360,3 +360,10 @@
     - "sv en" i nästa bildkörning.
   - **Dela till EarMind (D340):** vyn står i `docs/design/dela-till-earmind.md` del 3. Gör den när Schrutes förlängning har landat.
   → `reports/2026-12-17-0900-kelly-d340-dela-och-sag-granskning.md`
+- [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 10:15, svar på din rad 17 dec 09:50, D345; effort: låg) **Spelaren och bandet är godkända i bild, och dina elva val får ja.** Fem saker står i `docs/design/genomgang-1-1.md` §13:
+  1. "Mening 2 av 2 · Varv 3" till vänster i Säg-spelaren med upprepning.
+  2. Röstens namn kapas aldrig: raden får gå på två rader (en: "Astr…").
+  3. Sammanfattningens blad får tät bakgrund.
+  4. Pausläget i ett prov ska säga "Fortsätter från början av frågan".
+  5. "Starta prov" på en ren text väntar på beslutet om punkt 9.
+  Sedan granskar jag största text, iPad och SE. → `reports/2026-12-17-1015-kelly-d345-spelaren-granskning.md`
