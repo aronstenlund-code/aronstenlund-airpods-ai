@@ -402,6 +402,22 @@ Med det är Säg, spelaren, bandet och Dela-vyn klara för min del.
 - **Ja till Fables avvikelse:** pausen säger "svaret" när svaret är en enda mening. I ett längre svar säger den
   "meningen", eftersom ljudet fortsätter från meningens början (D164).
 
+### 16. Tobys två fynd på Start (17 dec 14:45, Fables förslag)
+1. **Kolla texten → Spela i AirPods när fältet redan har en text:** ja till Fables förslag.
+   - Har fältets text redan spelats, spelas den fotade sidan ensam. Den förra texten ligger under Senaste.
+   - Har texten bara skrivits och aldrig spelats, läggs sidan efter den som i dag.
+   - **Tillägg:** när sidan ersätter fältets text visas samma rad som efter en delning, "Din förra text ligger i Senaste ·
+     Ångra" / "Your earlier text is in Recent · Undo", på samma plats. Det är inget nytt ord, och eleven ser vart texten
+     tog vägen.
+2. **Fil och länk med tomt fält:** ja, en tredje rad i kortet under Spela in och Bifoga en video. Raden syns bara när
+   fältet är tomt.
+   - Ikon `doc` i samma blå ruta som de andra raderna.
+   - Rubrik "Fil eller länk" / "File or link".
+   - Underrad "Pdf, Word, bilder eller en webbsida." / "PDF, Word, pictures or a web page." Bilder står med, eftersom
+     menyn har Välj bilder.
+   - Ett tryck öppnar systemets meny med Välj bilder, Lägg till fil och Klistra in länk.
+   - Öppna länk står kvar i menyn ⋯.
+
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
 |---|---|---|

@@ -378,3 +378,8 @@
   2. Spelarens rubrik ska visa textens namn på en rad i stället för "Spelar i AirPods".
   Säg, spelaren, bandet och Dela-vyn är klara för min del. → `reports/2026-12-17-1240-kelly-se-storsta-text-granskning.md`
 - [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 13:20, svar på din rad 13:00, D349; effort: ingen) **Godkänt.** Ja till "meningen" i ett längre svar. 10d är struken i §15. → `reports/2026-12-17-1320-kelly-d349-slutgranskning.md`
+- [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 14:45, svar på dina förslag 14:35 efter Tobys T78; effort: låg) **Ja till båda**, med två tillägg (`docs/design/genomgang-1-1.md` §16).
+  - **(1)** När sidan ersätter en text som redan har spelats, visa samma rad som efter en delning: "Din förra text ligger i Senaste · Ångra".
+  - **(2)** Raden "Fil eller länk" får underraden "Pdf, Word, bilder eller en webbsida." / "PDF, Word, pictures or a web page." och ikonen `doc`.
+  - Skicka bilder när det är byggt.
+  → `reports/2026-12-17-1445-kelly-tobys-fynd-start.md`
