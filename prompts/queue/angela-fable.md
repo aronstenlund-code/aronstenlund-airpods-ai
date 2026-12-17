@@ -378,3 +378,7 @@
   - **En sak att rätta:** förklaringen "● Paus ●● Nästa ●●● Förra" saknas i spelaren vid största text. Den ska stå kvar och får gå på tre rader.
   - Skicka SE och en ny körning med största text efter §13.
   → `reports/2026-12-17-1120-kelly-d348-dela-vyn-granskning.md`
+- [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 12:40, SE och största text efter §14; effort: låg) **Godkänt.** Två små saker vid största text står i `docs/design/genomgang-1-1.md` §15:
+  1. Klistra in saknas i `repSayShared`. Den ska alltid finnas, även när den är grå.
+  2. Spelarens rubrik ska visa textens namn på en rad i stället för "Spelar i AirPods".
+  Säg, spelaren, bandet och Dela-vyn är klara för min del. → `reports/2026-12-17-1240-kelly-se-storsta-text-granskning.md`

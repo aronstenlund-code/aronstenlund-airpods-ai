@@ -378,6 +378,23 @@ Underlag: Fables bilder på grenarna `fable/screens-17-dela-ipad` (iPad, efter �
 
 Kvar att granska: SE (`fable/screens-17-dela-se`) och största text efter §13.
 
+### 15. SE och största text efter §14 (17 dec 12:40)
+Underlag: Fables bilder på grenarna `fable/screens-17-dela-se` (SE, 1fae322) och `fable/screens-17-kelly14-stor` (17 Pro
+med största text, 2151009). Bara svenska, ljust läge. *(verifierat i bild, simulator)*
+
+**Godkänt:**
+- SE: delningsraden, Start, båda spelarna, "Mening 2 av 2 · Varv 3" och sammanfattningen med tät bakgrund.
+- Största text: förklaringen står på tre rader under knapparna (§14), och "Spelar i AirPods" ligger inte längre över
+  Stoppa.
+
+**Rättas (låg):**
+1. **Klistra in saknas** i `repSayShared` vid största text: bara Fota och Skriv åt mig syns. I `repSayOnCard` finns den.
+   Knappen ska alltid finnas, även när den är grå.
+2. **Spelarens rubrik vid största text** visar "Spelar i AirPods" i stället för textens namn. Visa namnet på en rad
+   (kapat med …). Att det spelar syns redan på pausknappen.
+
+Med det är Säg, spelaren, bandet och Dela-vyn klara för min del. Kvar för Fable är punkt 10d och de två sakerna ovan.
+
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
 |---|---|---|
