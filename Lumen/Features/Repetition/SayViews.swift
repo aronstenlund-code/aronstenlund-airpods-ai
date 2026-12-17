@@ -1256,7 +1256,10 @@ struct SayInAirPodsField: View {
         let left = playsWithoutEnd ? SayStartText.untilStopped
             : PlayerLook.timeLeft(atEnd: reader.isAtEnd, untilStopped: false, repeats: !playsOnce,
                                   repeatLeft: model.session.repeatSecondsLeft, onceLeft: model.session.readingSecondsLeft)
+        // Ke111 §12 (Kelly): "Mening 2 av 2 · 7:04 kvar" looked wrong, seven minutes of two sentences. The time is
+        // the chosen time's, so the round is said too, as in the player.
         return PlayerLook.cardLine(clip: model.playingBandClip, sentence: reader.sentenceIndex, count: reader.sentenceCount,
+                                   lap: playsOnce || playsWithoutEnd ? nil : model.session.readingLap,
                                    timeLeft: left, phoneVoice: model.isReadByPhone(drill), paused: reader.isPaused,
                                    noSound: model.soundCouldNotBeMade == drill.id)
     }
@@ -1367,8 +1370,9 @@ struct SayInAirPodsField: View {
         .accessibilityIdentifier("say.clear")
     }
 
-    /// Ke111 §2: Klistra in · Fota · and the helper that fits the text. Side by side when they fit, else the helper
-    /// on a row of its own, else under each other. Their words are never cut.
+    /// Ke111 §2: Klistra in · Fota · and the helper that fits the text. Side by side when they fit, a little tighter
+    /// when that is what makes them fit (Ke111 §12: an iPhone 17 Pro), else the helper on a row of its own, else
+    /// under each other. Their words are never cut.
     private var toolRow: some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: 8) {
@@ -1376,6 +1380,12 @@ struct SayInAirPodsField: View {
                 snapTool
                 helperTool
             }
+            HStack(spacing: 6) {
+                pasteTool
+                snapTool
+                helperTool
+            }
+            .environment(\.sayToolsAreTight, true)
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 8) {
                     pasteTool
@@ -1406,12 +1416,7 @@ struct SayInAirPodsField: View {
             focused = false
             takePhotos()
         } label: {
-            // (Not a `Label`: with its ideal size asked for it gave only the symbol. Seen on an iPhone SE, 2026-12-01.)
-            HStack(spacing: 6) {
-                Image(systemName: "camera").accessibilityHidden(true)
-                Text(verbatim: SayStartText.snap)
-            }
-            .fixedSize()
+            SayToolWords(symbol: "camera", title: SayStartText.snap)
         }
         .buttonStyle(SayToolStyle())
         .disabled(isReadingMaterial)
@@ -1429,11 +1434,7 @@ struct SayInAirPodsField: View {
                 focused = false
                 askingTopic = true
             } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "sparkles").accessibilityHidden(true)
-                    Text(verbatim: SayStartText.writeForMe)
-                }
-                .fixedSize()
+                SayToolWords(symbol: "sparkles", title: SayStartText.writeForMe)
             }
             .buttonStyle(SayToolStyle())
             .disabled(isCompressing || isStarting || isReadingMaterial)
@@ -1443,11 +1444,7 @@ struct SayInAirPodsField: View {
             Button {
                 if let writer = model.writer { summarize(with: writer) }
             } label: {
-                HStack(spacing: 6) {
-                    if isSummarizing { ProgressView().controlSize(.small).accessibilityHidden(true) } else { Image(systemName: "sparkles").accessibilityHidden(true) }
-                    Text(verbatim: isSummarizing ? SayStartText.summarizing : SayStartText.summarize)
-                }
-                .fixedSize()
+                SayToolWords(symbol: "sparkles", title: isSummarizing ? SayStartText.summarizing : SayStartText.summarize, busy: isSummarizing)
             }
             .buttonStyle(SayToolStyle())
             .disabled(isCompressing || isStarting)
@@ -1462,11 +1459,7 @@ struct SayInAirPodsField: View {
                     text = original
                 }
             } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "arrow.uturn.backward").accessibilityHidden(true)
-                    Text(verbatim: SayCompressText.undo)
-                }
-                .fixedSize()
+                SayToolWords(symbol: "arrow.uturn.backward", title: SayCompressText.undo)
             }
             .buttonStyle(SayToolStyle())
             .disabled(isCompressing || isStarting)

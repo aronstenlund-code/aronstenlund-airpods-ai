@@ -113,10 +113,13 @@ enum PlayerLook {
 
     /// "Mening 4 av 12 · 0:21 kvar"; a band's clip is "Klipp 2 av 3". That the phone's own voice reads is said: it
     /// is why it sounds different (Toby's T64).
-    static func cardLine(clip: (clip: Int, of: Int)?, sentence: Int, count: Int, timeLeft: String?, phoneVoice: Bool, paused: Bool,
-                         noSound: Bool = false) -> String {
+    /// A text that goes round for a chosen time says the round too ("Mening 2 av 2 · Varv 3 · 7:04 kvar", Ke111
+    /// §12): the time is the chosen time's, not the two sentences'.
+    static func cardLine(clip: (clip: Int, of: Int)?, sentence: Int, count: Int, lap: Int? = nil, timeLeft: String?, phoneVoice: Bool,
+                         paused: Bool, noSound: Bool = false) -> String {
         if noSound, paused { return noSoundShort } // D340: why it stands still is the news, not where
         var words = [place(clip: clip, lap: nil, sentence: sentence, count: count)]
+        if let lap, clip == nil { words.append(String(localized: "Varv \(lap)")) }
         if let timeLeft { words.append(timeLeft) }
         if phoneVoice { words.append(SayText.phoneVoiceName) }
         return words.joined(separator: " · ") + (paused ? String(localized: " · pausad") : "")

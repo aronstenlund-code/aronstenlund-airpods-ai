@@ -279,6 +279,10 @@ enum SayStart {
         case .at: 2
         }
     }
+
+    /// Ke111 §12 (Kelly, 17 Dec): the system's segments do not grow with the text, so from the first of the largest
+    /// text sizes "När?" is a row with a menu, as "Hur länge?" is. Below that it is the segments.
+    static func whenIsARow(largeText: Bool) -> Bool { largeText }
 }
 
 /// Ke111 §2: what Start needs to know about the field: the bottom row steps aside while it has a text, and the

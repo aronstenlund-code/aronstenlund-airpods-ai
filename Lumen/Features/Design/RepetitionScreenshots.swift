@@ -341,6 +341,13 @@ enum RepetitionDemo {
         // Ke111 §2: the system's paste control is greyed out when there is nothing to paste. Two pictures show it
         // with a text to paste, the others without.
         if name == "repSaySimple" || name == "repSayStart" { UIPasteboard.general.string = "Fotosyntesen" } else { UIPasteboard.general.items = [] }
+        // Ke111 §12 (Kelly): who reads always stands in the line under the button and in the sheet. The scenes of
+        // Start have the catalog a real account has (they had none, so the line said "Nu, en gång · 120 krediter").
+        if ["repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe", "repShopShort", "repSayBand"].contains(name) {
+            model.stageSayVoices([SayVoice(voice_id: "astrid0000000001", name: "Astrid"),
+                                  SayVoice(voice_id: "elsa00000000002", name: "Elsa"),
+                                  SayVoice(voice_id: "gustav000000003", name: "Gustav")], defaultName: "Astrid")
+        }
         // A83: demo schools and publications instead of the server; my school is set except for the empty list.
         model.publishing = DemoPublishing(empty: name == "repSchoolsEmpty", failure: DemoPublishing.failure(for: name),
                                           noSchools: name == "repSchoolSearchNone")

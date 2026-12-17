@@ -102,6 +102,14 @@ import Testing
                 == "Mening 1 av 2 · Telefonens röst · pausad")
     }
 
+    /// Ke111 §12 (Kelly): "Mening 2 av 2 · 7:04 kvar" looked wrong. A text that goes round for a time says the round.
+    @Test func theCardSaysTheRoundWhenTheTimeIsTheChosenTimes() {
+        #expect(PlayerLook.cardLine(clip: nil, sentence: 1, count: 2, lap: 3, timeLeft: "7:04 kvar", phoneVoice: false, paused: false)
+                == "Mening 2 av 2 · Varv 3 · 7:04 kvar")
+        // A band's clip is its own place; the round is not said there.
+        #expect(PlayerLook.cardLine(clip: (2, 3), sentence: 0, count: 5, lap: 3, timeLeft: nil, phoneVoice: false, paused: false) == "Klipp 2 av 3")
+    }
+
     // MARK: No sound could be made (D340)
 
     /// The ear was told "Ljudet gick inte att göra. Öppna EarMind." and the text is paused. The screen that is
@@ -161,5 +169,15 @@ import Testing
         #expect(PracticeSummaryText.streak(0) == nil)
         #expect(PracticeSummaryText.streak(1) == nil)
         #expect(PracticeSummaryText.streak(3) == "Du har övat 3 dagar i rad.")
+    }
+}
+
+/// Ke111 §12 (Kelly's review of Start, 17 Dec).
+@MainActor
+@Suite struct Ke111StartReviewTests {
+    /// The system's segments do not grow with the text: from the first of the largest sizes När? is a row with a menu.
+    @Test func whenIsARowWithAMenuAtTheLargestTextSizes() {
+        #expect(SayStart.whenIsARow(largeText: true))
+        #expect(!SayStart.whenIsARow(largeText: false))
     }
 }

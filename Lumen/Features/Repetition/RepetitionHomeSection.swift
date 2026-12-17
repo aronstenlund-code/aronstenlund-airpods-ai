@@ -265,27 +265,20 @@ struct RepetitionHomeSection: View {
             }
         }
         if !testModeOn {
-            // Ke111 §2: the credits are not counted on Start (what a text costs stands by its button). They come
-            // here only when they do not reach for the text in the field, in orange words that open the shop.
-            // Otherwise a small menu: the shared exam's link, and the way to the credits.
+            // Ke111 §2: the credits are not counted on Start (what a text costs stands by its button). A small
+            // menu: the shared exam's link, and the way to the credits. Ke111 §12 (Kelly): when the credits do not
+            // reach for the text the row under the button says so, where the finger is; "Krediterna räcker inte ·
+            // Fyll på" stood here as well, which said it a third time.
             ToolbarItem(placement: .topBarLeading) {
-                if stage.creditsShort {
-                    Button { showsShop = true } label: {
-                        Text(verbatim: SayStartText.notEnough + " · " + ShopText.refill).font(.subheadline)
+                Menu {
+                    Button("Öppna länk", systemImage: "link") { askingCode = true }
+                    if let quota = model.quota {
+                        Button(CreditsText.capsule(quota), systemImage: "creditcard") { showsShop = true }
                     }
-                    .tint(SayText.warn)
-                    .accessibilityIdentifier("say.short.bar")
-                } else {
-                    Menu {
-                        Button("Öppna länk", systemImage: "link") { askingCode = true }
-                        if let quota = model.quota {
-                            Button(CreditsText.capsule(quota), systemImage: "creditcard") { showsShop = true }
-                        }
-                    } label: {
-                        Label("Mer", systemImage: "ellipsis.circle")
-                    }
-                    .accessibilityIdentifier("start.more")
+                } label: {
+                    Label("Mer", systemImage: "ellipsis.circle")
                 }
+                .accessibilityIdentifier("start.more")
             }
         }
         ToolbarItem(placement: .topBarTrailing) {

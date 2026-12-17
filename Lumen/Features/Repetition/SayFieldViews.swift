@@ -11,6 +11,7 @@ struct SayToolStyle: ButtonStyle {
     static let height: CGFloat = 36
 
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.sayToolsAreTight) private var tight
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
@@ -18,7 +19,7 @@ struct SayToolStyle: ButtonStyle {
             .font(.subheadline.weight(.semibold))
             .lineLimit(1)
             .foregroundStyle(isEnabled ? SayText.accent : SayText.dim)
-            .padding(.horizontal, 14)
+            .padding(.horizontal, tight ? 10 : 14)
             .frame(minHeight: Self.height)
             .background(SayText.toned, in: Capsule())
             .frame(minHeight: 44)
@@ -26,6 +27,35 @@ struct SayToolStyle: ButtonStyle {
             .opacity(configuration.isPressed ? 0.7 : 1)
             .scaleEffect(SayMotion.pressed(0.97, isPressed: configuration.isPressed, reduceMotion: SayMotion.reduces(systemReduceMotion)))
             .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
+    }
+}
+
+extension EnvironmentValues {
+    /// Ke111 §12 (Kelly, 17 Dec): the three capsules under the field stand on one row on an iPhone 17 Pro when they
+    /// are a little tighter (10 points of air at the sides, not 14, and less between the symbol and the word). They
+    /// are only that when it is what makes them fit; the height is the same.
+    @Entry var sayToolsAreTight = false
+}
+
+/// The symbol and the word of a capsule under the field. (Not a `Label`: with its ideal size asked for it gave only
+/// the symbol. Seen on an iPhone SE, 2026-12-01.)
+struct SayToolWords: View {
+    let symbol: String
+    let title: String
+    /// A small spinner where the symbol is, while the helper works.
+    var busy = false
+    @Environment(\.sayToolsAreTight) private var tight
+
+    var body: some View {
+        HStack(spacing: tight ? 4 : 6) {
+            if busy {
+                ProgressView().controlSize(.small).accessibilityHidden(true)
+            } else {
+                Image(systemName: symbol).accessibilityHidden(true)
+            }
+            Text(verbatim: title)
+        }
+        .fixedSize()
     }
 }
 
@@ -181,6 +211,7 @@ struct SayPlaybackSheet<Parts: View>: View {
     @State private var askingLength = false
     @State private var showsVoices = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var howLong: SayHowLong { SayHowLong.chosen(stored: storedHowLong) }
     private static var paceTag: Double { -1 }
@@ -214,6 +245,9 @@ struct SayPlaybackSheet<Parts: View>: View {
             }
         }
         .presentationDetents([.medium, .large])
+        // Ke111 §12 (Kelly): a solid ground. Through the system's glass at half height the blue button showed
+        // behind the title and the exam's heading behind Hastighet.
+        .presentationBackground(Color(.systemGroupedBackground))
         .modifier(SayWheels(askingTime: $askingTime, askingLength: $askingLength, when: $when, storedHowLong: $storedHowLong))
         .sheet(isPresented: $showsVoices) { SayVoicesSheet(model: model, chosen: $storedVoice, mix: $mixVoices) }
         #if DEBUG
@@ -241,16 +275,35 @@ struct SayPlaybackSheet<Parts: View>: View {
                 askingTime = true
             }
         })
+        let third = SayStart.whenSegment(when) == 2 ? SayStartText.title(when) : SayStartText.pickTime
         return Section {
-            Picker(SayStartText.when, selection: segment) {
-                Text(verbatim: SayStartText.title(.now)).tag(0)
-                Text(verbatim: SayStartText.title(.inAnHour)).tag(1)
-                Text(verbatim: SayStart.whenSegment(when) == 2 ? SayStartText.title(when) : SayStartText.pickTime).tag(2)
+            if SayStart.whenIsARow(largeText: typeSize.isAccessibilitySize) {
+                // Ke111 §12 (Kelly): the system's segments do not grow with the text. From the first of the
+                // largest sizes När? is a row with a menu, as Hur länge? is.
+                LabeledContent(SayStartText.when) {
+                    Menu {
+                        Picker(SayStartText.when, selection: segment) {
+                            Text(verbatim: SayStartText.title(.now)).tag(0)
+                            Text(verbatim: SayStartText.title(.inAnHour)).tag(1)
+                            Text(verbatim: third).tag(2)
+                        }
+                    } label: {
+                        menuLabel(SayStartText.title(when))
+                    }
+                    .accessibilityLabel(Text(verbatim: "\(SayStartText.when) \(SayStartText.title(when))"))
+                    .accessibilityIdentifier("say.when")
+                }
+            } else {
+                Picker(SayStartText.when, selection: segment) {
+                    Text(verbatim: SayStartText.title(.now)).tag(0)
+                    Text(verbatim: SayStartText.title(.inAnHour)).tag(1)
+                    Text(verbatim: third).tag(2)
+                }
+                .pickerStyle(.segmented)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+                .accessibilityIdentifier("say.when")
             }
-            .pickerStyle(.segmented)
-            .listRowInsets(EdgeInsets())
-            .listRowBackground(Color.clear)
-            .accessibilityIdentifier("say.when")
             if SayStart.whenSegment(when) == 2 {
                 Button {
                     askingTime = true
@@ -267,7 +320,9 @@ struct SayPlaybackSheet<Parts: View>: View {
                 .accessibilityIdentifier("say.when.choose")
             }
         } header: {
-            Text(verbatim: SayStartText.when).foregroundStyle(LumenColor.secondaryText)
+            if !SayStart.whenIsARow(largeText: typeSize.isAccessibilitySize) { // the row says "När?" itself
+                Text(verbatim: SayStartText.when).foregroundStyle(LumenColor.secondaryText)
+            }
         } footer: {
             if let line = SayBandText.laterLine(when, now: Date()) {
                 Text(verbatim: line).foregroundStyle(LumenColor.secondaryText)
