@@ -807,7 +807,8 @@ struct SayInAirPodsField: View {
         case .band:
             if let band = model.band {
                 // A173 (Ke99 §6): what is to be played, or waits for its time, with "Lägg till fler".
-                SayBandCard(band: band, waits: waiting != nil, compact: isLowScreen, storedHowLong: $storedHowLong) { choice = $0 }
+                SayBandCard(band: band, waits: waiting != nil, compact: isLowScreen, voiceName: bandVoice(band),
+                            storedHowLong: $storedHowLong) { choice = $0 }
                     .transition(SayMotion.appear)
             }
         case .open(let kind):
@@ -1540,6 +1541,13 @@ struct SayInAirPodsField: View {
             text = compression.took(outcome, forPart: part.id, in: asked)
             if let note = compression.note { AccessibilityNotification.Announcement(note).post() }
         }
+    }
+
+    /// Who reads a band's texts, for the band's line: one name when they all have the same voice (Ke111 §12).
+    private func bandVoice(_ band: SayBandModel) -> String? {
+        guard !model.sayVoices.isEmpty else { return nil }
+        return SayStart.bandVoice(band.clips.filter { $0.kind == .text }.map(\.sound), name: { model.sayVoiceName($0) },
+                                  defaultName: model.sayDefaultVoice, mixTitle: SayText.mixCapsule)
     }
 
     /// Who reads, as the line and the sheet say it: "Blandat", the chosen voice, the one the server chose from the

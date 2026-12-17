@@ -180,4 +180,23 @@ import Testing
         #expect(SayStart.whenIsARow(largeText: true))
         #expect(!SayStart.whenIsARow(largeText: false))
     }
+
+    /// "Nej till 9": the band's line says who reads, as a text's. Each clip keeps its own voice, so there is a name
+    /// only when all the texts have the same one.
+    @Test func theBandsLineNamesTheVoiceOnlyWhenAllItsTextsHaveTheSame() {
+        let names = ["a": "Astrid", "g": "Gustav"]
+        func voice(_ sounds: [SaySound]) -> String? {
+            SayStart.bandVoice(sounds, name: { names[$0] }, defaultName: "Elsa", mixTitle: "Blandat")
+        }
+        #expect(voice([SaySound(voiceID: "a"), SaySound(voiceID: "a", style: "lugn")]) == "Astrid")
+        #expect(voice([SaySound(voiceID: "a"), SaySound(voiceID: "g")]) == nil)
+        #expect(voice([.plain, .plain]) == "Elsa") // no voice chosen: the default reads
+        #expect(voice([.plain, SaySound(voiceID: "a")]) == nil)
+        #expect(voice([SaySound(mix: true), SaySound(mix: true)]) == "Blandat")
+        #expect(voice([SaySound(mix: true), .plain]) == nil)
+        #expect(voice([SaySound(voiceID: "okänd")]) == nil) // a voice that is no longer in the list
+        #expect(voice([]) == nil) // only one's own sound: nobody reads
+        #expect(SayStart.line(summary: "Nu, en gång", voice: voice([SaySound(voiceID: "a")]), cost: "240 krediter")
+            == ["Nu, en gång", "Astrid", "240 krediter"])
+    }
 }

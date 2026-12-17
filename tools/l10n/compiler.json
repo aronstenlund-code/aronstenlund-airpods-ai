@@ -11652,6 +11652,11 @@
 "comment": "",
 "file": "PracticeSummaryViews",
 "key": "Du har övat %lld dagar i rad."
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "När och hur länge"
 }
 ]
 },

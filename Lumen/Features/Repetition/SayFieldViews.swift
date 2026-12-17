@@ -183,6 +183,183 @@ enum SayAfterSheet: Equatable {
     case later(TimeInterval)
 }
 
+/// What a row with a menu shows: the chosen words and the system's two small arrows.
+struct SayMenuLabel: View {
+    let words: String
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Text(verbatim: words).monospacedDigit()
+            Image(systemName: "chevron.up.chevron.down").font(.footnote.weight(.semibold)).accessibilityHidden(true)
+        }
+        .frame(minHeight: 44)
+        .contentShape(Rectangle())
+    }
+}
+
+/// Ke111 §4: "När?" in the sheet Uppspelning, for a text and for a band. Nu · Om en timme · a time of one's own. The
+/// third choice takes the next whole hour and opens the wheel; the row under it says the time and opens the wheel
+/// again.
+struct SayWhenSection: View {
+    @Binding var when: SayWhen
+    @Binding var askingTime: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let segment = Binding<Int>(get: { SayStart.whenSegment(when) }, set: { new in
+            switch new {
+            case 0: when = .now
+            case 1: when = .inAnHour
+            default:
+                if SayStart.whenSegment(when) != 2 { when = Self.nextHour(after: Date()) }
+                askingTime = true
+            }
+        })
+        let third = SayStart.whenSegment(when) == 2 ? SayStartText.title(when) : SayStartText.pickTime
+        let isARow = SayStart.whenIsARow(largeText: typeSize.isAccessibilitySize)
+        return Section {
+            if isARow {
+                // Ke111 §12 (Kelly): the system's segments do not grow with the text. From the first of the
+                // largest sizes När? is a row with a menu, as Hur länge? is.
+                LabeledContent(SayStartText.when) {
+                    Menu {
+                        Picker(SayStartText.when, selection: segment) {
+                            Text(verbatim: SayStartText.title(.now)).tag(0)
+                            Text(verbatim: SayStartText.title(.inAnHour)).tag(1)
+                            Text(verbatim: third).tag(2)
+                        }
+                    } label: {
+                        SayMenuLabel(words: SayStartText.title(when))
+                    }
+                    .accessibilityLabel(Text(verbatim: "\(SayStartText.when) \(SayStartText.title(when))"))
+                    .accessibilityIdentifier("say.when")
+                }
+            } else {
+                Picker(SayStartText.when, selection: segment) {
+                    Text(verbatim: SayStartText.title(.now)).tag(0)
+                    Text(verbatim: SayStartText.title(.inAnHour)).tag(1)
+                    Text(verbatim: third).tag(2)
+                }
+                .pickerStyle(.segmented)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+                .accessibilityIdentifier("say.when")
+            }
+            if SayStart.whenSegment(when) == 2 {
+                Button {
+                    askingTime = true
+                } label: {
+                    LabeledContent(SayStartText.time) {
+                        HStack(spacing: 4) {
+                            Text(verbatim: SayStartText.title(when)).monospacedDigit()
+                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Color(.tertiaryLabel))
+                                .accessibilityHidden(true)
+                        }
+                    }
+                }
+                .foregroundStyle(Color.primary)
+                .accessibilityIdentifier("say.when.choose")
+            }
+        } header: {
+            if !isARow { // the row says "När?" itself
+                Text(verbatim: SayStartText.when).foregroundStyle(LumenColor.secondaryText)
+            }
+        } footer: {
+            if let line = SayBandText.laterLine(when, now: Date()) {
+                Text(verbatim: line).foregroundStyle(LumenColor.secondaryText)
+            }
+        }
+    }
+
+    /// The next whole hour, as the place the wheel starts from.
+    static func nextHour(after now: Date, calendar: Calendar = .current) -> SayWhen {
+        let hour = (calendar.component(.hour, from: now) + 1) % 24
+        return SayWhen.time(hour: hour, minute: 0, after: now, calendar: calendar)
+    }
+}
+
+/// Ke111 §4: "Hur länge?" as a row with a menu: En gång, I en kvart, I en timme, Tills jag stoppar, and a length of
+/// one's own (the wheel).
+struct SayHowLongRow: View {
+    @Binding var storedHowLong: Int
+    @Binding var askingLength: Bool
+
+    private var howLong: SayHowLong { SayHowLong.chosen(stored: storedHowLong) }
+
+    var body: some View {
+        let chosen = Binding<Int>(get: { howLong.rawValue }, set: { storedHowLong = $0 })
+        return LabeledContent(SayStartText.howLong) {
+            Menu {
+                Picker(SayStartText.howLong, selection: chosen) {
+                    ForEach(SayHowLong.offered, id: \.self) { option in
+                        Text(verbatim: SayStartText.title(option)).tag(option.rawValue)
+                    }
+                    if !SayHowLong.offered.contains(howLong) { // a length of one's own, as its choice says it
+                        Text(verbatim: SayStartText.title(howLong)).tag(howLong.rawValue)
+                    }
+                }
+                Button(SayStartText.pickLength) { askingLength = true }
+                    .accessibilityIdentifier("say.howLong.choose")
+            } label: {
+                SayMenuLabel(words: SayStartText.title(howLong))
+            }
+            .accessibilityLabel(Text(verbatim: "\(SayStartText.howLong) \(SayStartText.title(howLong))"))
+            .accessibilityIdentifier("say.howLong")
+        }
+    }
+}
+
+/// Ke111 §12 (Kelly, 17 Dec, her no to my choice 9): a band has the same sheet as a text, with what is the band's to
+/// choose: when it plays and for how long. (Who reads a text clip was chosen when the clip was made, and one's own
+/// sound has no speed to choose.)
+struct SayBandPlaybackSheet: View {
+    @Binding var when: SayWhen
+    @Binding var storedHowLong: Int
+    /// D281: in the test mode only, a wait of two minutes, to try on a phone what an hour does.
+    var testDelay: TimeInterval?
+    var onTestDelay: (TimeInterval) -> Void = { _ in }
+
+    @State private var askingTime = false
+    @State private var askingLength = false
+    @Environment(\.dismiss) private var dismiss
+
+    private var howLong: SayHowLong { SayHowLong.chosen(stored: storedHowLong) }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                SayWhenSection(when: $when, askingTime: $askingTime)
+                Section {
+                    SayHowLongRow(storedHowLong: $storedHowLong, askingLength: $askingLength)
+                } footer: {
+                    if let line = SayStartText.underLine(when, howLong) {
+                        Text(verbatim: line).foregroundStyle(LumenColor.secondaryText).accessibilityIdentifier("say.battery")
+                    }
+                }
+                if let testDelay {
+                    Section {
+                        Button(SayStartText.inTwoMinutes, systemImage: "clock") {
+                            onTestDelay(testDelay)
+                            dismiss()
+                        }
+                    }
+                }
+            }
+            .navigationTitle(SayStartText.playback)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(String(localized: "Klar")) { dismiss() }.accessibilityIdentifier("say.playback.done")
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        .presentationBackground(Color(.systemGroupedBackground))
+        .modifier(SayWheels(askingTime: $askingTime, askingLength: $askingLength, when: $when, storedHowLong: $storedHowLong))
+        .accessibilityIdentifier("say.playback")
+    }
+}
+
 /// Ke111 §4: "Uppspelning", everything that is not the text and the one button, in the system's own parts. "När?"
 /// as segments, "Hur länge?" and "Hastighet" as rows with a menu, "Röst" as a row that opens the voices, and under
 /// "Mer" how it is to sound, the parts of the text and the other ways to add text.
@@ -211,7 +388,6 @@ struct SayPlaybackSheet<Parts: View>: View {
     @State private var askingLength = false
     @State private var showsVoices = false
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var howLong: SayHowLong { SayHowLong.chosen(stored: storedHowLong) }
     private static var paceTag: Double { -1 }
@@ -263,102 +439,11 @@ struct SayPlaybackSheet<Parts: View>: View {
 
     // MARK: När?
 
-    /// Nu · Om en timme · a time of one's own. The third segment chooses the next whole hour and opens the wheel;
-    /// the row under the segments says the time and opens the wheel again.
-    private var whenSection: some View {
-        let segment = Binding<Int>(get: { SayStart.whenSegment(when) }, set: { new in
-            switch new {
-            case 0: when = .now
-            case 1: when = .inAnHour
-            default:
-                if SayStart.whenSegment(when) != 2 { when = Self.nextHour(after: Date()) }
-                askingTime = true
-            }
-        })
-        let third = SayStart.whenSegment(when) == 2 ? SayStartText.title(when) : SayStartText.pickTime
-        return Section {
-            if SayStart.whenIsARow(largeText: typeSize.isAccessibilitySize) {
-                // Ke111 §12 (Kelly): the system's segments do not grow with the text. From the first of the
-                // largest sizes När? is a row with a menu, as Hur länge? is.
-                LabeledContent(SayStartText.when) {
-                    Menu {
-                        Picker(SayStartText.when, selection: segment) {
-                            Text(verbatim: SayStartText.title(.now)).tag(0)
-                            Text(verbatim: SayStartText.title(.inAnHour)).tag(1)
-                            Text(verbatim: third).tag(2)
-                        }
-                    } label: {
-                        menuLabel(SayStartText.title(when))
-                    }
-                    .accessibilityLabel(Text(verbatim: "\(SayStartText.when) \(SayStartText.title(when))"))
-                    .accessibilityIdentifier("say.when")
-                }
-            } else {
-                Picker(SayStartText.when, selection: segment) {
-                    Text(verbatim: SayStartText.title(.now)).tag(0)
-                    Text(verbatim: SayStartText.title(.inAnHour)).tag(1)
-                    Text(verbatim: third).tag(2)
-                }
-                .pickerStyle(.segmented)
-                .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.clear)
-                .accessibilityIdentifier("say.when")
-            }
-            if SayStart.whenSegment(when) == 2 {
-                Button {
-                    askingTime = true
-                } label: {
-                    LabeledContent(SayStartText.time) {
-                        HStack(spacing: 4) {
-                            Text(verbatim: SayStartText.title(when)).monospacedDigit()
-                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Color(.tertiaryLabel))
-                                .accessibilityHidden(true)
-                        }
-                    }
-                }
-                .foregroundStyle(Color.primary)
-                .accessibilityIdentifier("say.when.choose")
-            }
-        } header: {
-            if !SayStart.whenIsARow(largeText: typeSize.isAccessibilitySize) { // the row says "När?" itself
-                Text(verbatim: SayStartText.when).foregroundStyle(LumenColor.secondaryText)
-            }
-        } footer: {
-            if let line = SayBandText.laterLine(when, now: Date()) {
-                Text(verbatim: line).foregroundStyle(LumenColor.secondaryText)
-            }
-        }
-    }
-
-    /// The next whole hour, as the place the wheel starts from.
-    static func nextHour(after now: Date, calendar: Calendar = .current) -> SayWhen {
-        let hour = (calendar.component(.hour, from: now) + 1) % 24
-        return SayWhen.time(hour: hour, minute: 0, after: now, calendar: calendar)
-    }
+    private var whenSection: some View { SayWhenSection(when: $when, askingTime: $askingTime) }
 
     // MARK: Hur länge?, Röst, Hastighet
 
-    private var howLongRow: some View {
-        let chosen = Binding<Int>(get: { howLong.rawValue }, set: { storedHowLong = $0 })
-        return LabeledContent(SayStartText.howLong) {
-            Menu {
-                Picker(SayStartText.howLong, selection: chosen) {
-                    ForEach(SayHowLong.offered, id: \.self) { option in
-                        Text(verbatim: SayStartText.title(option)).tag(option.rawValue)
-                    }
-                    if !SayHowLong.offered.contains(howLong) { // a length of one's own, as its choice says it
-                        Text(verbatim: SayStartText.title(howLong)).tag(howLong.rawValue)
-                    }
-                }
-                Button(SayStartText.pickLength) { askingLength = true }
-                    .accessibilityIdentifier("say.howLong.choose")
-            } label: {
-                menuLabel(SayStartText.title(howLong))
-            }
-            .accessibilityLabel(Text(verbatim: "\(SayStartText.howLong) \(SayStartText.title(howLong))"))
-            .accessibilityIdentifier("say.howLong")
-        }
-    }
+    private var howLongRow: some View { SayHowLongRow(storedHowLong: $storedHowLong, askingLength: $askingLength) }
 
     private func voiceRow(_ name: String) -> some View {
         Button {
@@ -397,14 +482,7 @@ struct SayPlaybackSheet<Parts: View>: View {
         }
     }
 
-    private func menuLabel(_ words: String) -> some View {
-        HStack(spacing: 4) {
-            Text(verbatim: words).monospacedDigit()
-            Image(systemName: "chevron.up.chevron.down").font(.footnote.weight(.semibold)).accessibilityHidden(true)
-        }
-        .frame(minHeight: 44)
-        .contentShape(Rectangle())
-    }
+    private func menuLabel(_ words: String) -> some View { SayMenuLabel(words: words) }
 
     // MARK: Mer
 

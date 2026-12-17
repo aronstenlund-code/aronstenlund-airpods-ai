@@ -300,15 +300,15 @@ struct SayBandCard: View {
     let band: SayBandModel
     /// The band waits for its time (the card above says when): then there is nothing to choose or press here.
     var waits = false
-    /// A low screen: the answers are a little lower, so Spela is nearer.
+    /// A low screen. (The two questions were folded there; they are in the sheet now.)
     var compact = false
+    /// Who reads the band's texts, when it is one voice for them all (`SayStart.bandVoice`); nil else.
+    var voiceName: String?
     @Binding var storedHowLong: Int
     var onAdd: (SayChoice) -> Void
 
     @State private var when: SayWhen = .now
-    @State private var askingTime = false
-    @State private var askingLength = false
-    @State private var answersUnfolded = false
+    @State private var showsPlayback = false
     @State private var isStarting = false
     @State private var cost: Int?
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -341,76 +341,55 @@ struct SayBandCard: View {
                 if problem == SayBandText.needsReminders { SayNotificationsButton() } // D298 (Ke107 §4)
             }
             if !waits, !band.clips.isEmpty {
-                if SayStart.foldsAnswers(lowScreen: compact, unfolded: answersUnfolded) {
-                    // Kelly (2026-12-01 19:32): on a low screen the two questions are one row, so Spela is in sight.
-                    SayAnswersRow(words: SayStartText.answers(when, howLong)) { answersUnfolded = true }
-                } else {
-                    question(SayStartText.when) {
-                        SaySegments(options: SayWhen.allCases, title: { (option: SayWhen) in SayStartText.title(option) },
-                                    selection: $when, identifier: "say.when", firstRow: 2,
-                                    choose: (SayStartText.pickTime, { askingTime = true }), compact: compact)
-                    }
-                    // D281: in the test mode only, a wait of two minutes, to try on a phone what an hour does.
-                    .contextMenu {
-                        if let delay = band.testDelay {
-                            Button(SayStartText.inTwoMinutes, systemImage: "clock") { play(after: delay) }
-                        }
-                    }
-                    if let line = SayBandText.laterLine(when, now: Date()) {
-                        Text(verbatim: line)
-                            .font(.footnote)
-                            .foregroundStyle(SayText.dim)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .transition(SayMotion.appear)
-                    }
-                    question(SayStartText.howLong) {
-                        SaySegments(options: SayHowLong.offered, title: { (option: SayHowLong) in SayStartText.title(option) },
-                                    selection: Binding(get: { howLong }, set: { storedHowLong = $0.rawValue }),
-                                    identifier: "say.howLong", firstRow: 3,
-                                    choose: (SayStartText.pickLength, { askingLength = true }), compact: compact)
-                    }
-                    // Kelly (2026-12-01 21:40): the length, where the button says the time only, and the battery's words.
-                    if let line = SayStartText.underLine(when, howLong) {
-                        Text(verbatim: line)
-                            .font(.footnote)
-                            .foregroundStyle(SayText.dim)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("say.battery")
-                    }
-                }
+                // Ke111 §12 (Kelly, 17 Dec): the same as for a text. One button, one line under it, and when and
+                // for how long in the sheet "Uppspelning". (Eight buttons stood here before Spela.)
                 playButton
-                // One's own sound is free; the texts' cost is said when it is known (no empty row meanwhile).
-                if let line = hasText ? cost.map({ SayStartText.cost($0) }) : SayStartText.free {
-                    Text(verbatim: line)
-                        .font(.footnote)
-                        .foregroundStyle(SayText.dim)
-                        .monospacedDigit()
-                        .frame(maxWidth: .infinity, alignment: .center)
-                        .accessibilityIdentifier("say.band.cost")
-                }
+                playLine
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .animation(SayMotion.change(reduceMotion), value: band.clips)
         .animation(SayMotion.change(reduceMotion), value: when)
-        .animation(SayMotion.change(reduceMotion), value: answersUnfolded)
-        // D313: the line above Spela ("I 1 tim 30 min. …", the battery's words) comes and goes with the length.
-        .animation(SayMotion.change(reduceMotion), value: storedHowLong)
         .sayCard()
-        .modifier(SayWheels(askingTime: $askingTime, askingLength: $askingLength, when: $when, storedHowLong: $storedHowLong))
+        .sheet(isPresented: $showsPlayback) {
+            SayBandPlaybackSheet(when: $when, storedHowLong: $storedHowLong, testDelay: band.testDelay) { delay in play(after: delay) }
+        }
         .task(id: band.clips) { cost = await band.cost() }
         .onDisappear { band.stopPreview() }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("say.band")
     }
 
-    private func question(_ title: String, @ViewBuilder answers: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(verbatim: title)
-                .font(.subheadline.weight(.semibold))
-                .accessibilityAddTraits(.isHeader)
-            answers()
+    /// "Nu, en gång · Astrid · 240 krediter · Ändra". One's own sound is free; the texts' cost is said when it is
+    /// known (no gap meanwhile). On two rows when one is too narrow.
+    private var playLine: some View {
+        let words = SayStart.line(summary: SayStartText.summary(when, howLong), voice: voiceName,
+                                  cost: hasText ? cost.map { SayStartText.cost($0) } : SayStartText.free)
+        let change = Button {
+            showsPlayback = true
+        } label: {
+            Text(verbatim: SayStartText.change).fontWeight(.semibold).lineLimit(1).frame(minHeight: 44).contentShape(Rectangle())
         }
+        .buttonStyle(.pressFeedback)
+        .foregroundStyle(SayText.accent)
+        .accessibilityHint(SayStartText.bandChangeHint)
+        .accessibilityIdentifier("say.change")
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 0) {
+                Text(verbatim: words.joined(separator: " · ") + " · ").lineLimit(1).accessibilityIdentifier("say.band.cost")
+                change
+            }
+            VStack(spacing: 0) {
+                Text(verbatim: words.joined(separator: " · ")).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                change
+            }
+        }
+        .font(.subheadline)
+        .monospacedDigit()
+        .foregroundStyle(SayText.dim)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("say.line")
     }
 
     private func symbol(_ kind: SayClip.Kind) -> String {
@@ -531,14 +510,15 @@ struct SayBandCard: View {
         }
     }
 
-    /// The one button says exactly what happens: "Spela nu", "Spela om en timme, i en kvart".
+    /// The one button, as a text's: "Spela i AirPods", or when it starts ("Spela om en timme", "Spela 19:00"). For
+    /// how long stands in the line under it.
     private var playButton: some View {
         Button {
             play()
         } label: {
             HStack(spacing: 8) {
                 if isStarting { ProgressView().controlSize(.small) } else { Image(systemName: when == .now ? "play.fill" : "clock").accessibilityHidden(true) }
-                Text(verbatim: SayStartText.button(when, howLong))
+                Text(verbatim: SayStartText.playNow(when))
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)
