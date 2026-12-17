@@ -11657,6 +11657,11 @@
 "comment": "",
 "file": "SayStart",
 "key": "När och hur länge"
+},
+{
+"comment": "",
+"file": "RepetitionPlayerView",
+"key": "Fortsätter från början av frågan"
 }
 ]
 },

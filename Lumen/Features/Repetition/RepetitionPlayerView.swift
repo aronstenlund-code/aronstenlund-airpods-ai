@@ -264,6 +264,11 @@ struct RepetitionPlayerView: View {
         }
     }
 
+    private func isReadingAnswer(_ player: RepetitionPlayer) -> Bool {
+        if case .answer = player.phase { return true }
+        return false
+    }
+
     @ViewBuilder
     private func status(_ player: RepetitionPlayer) -> some View {
         if player.isPaused {
@@ -275,7 +280,13 @@ struct RepetitionPlayerView: View {
                     .font(.title3.bold())
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("Fortsätter från början av meningen")
+                Group {
+                    if PlayerLook.examPauseNamesTheQuestion(readingAnswer: isReadingAnswer(player)) {
+                        Text("Fortsätter från början av frågan")
+                    } else {
+                        Text("Fortsätter från början av meningen")
+                    }
+                }
                     .font(.subheadline)
                     .foregroundStyle(LumenColor.secondaryText)
                     .multilineTextAlignment(.center)

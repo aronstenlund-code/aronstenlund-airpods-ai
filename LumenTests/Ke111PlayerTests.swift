@@ -36,7 +36,8 @@ import Testing
         #expect(PlayerLook.place(clip: nil, lap: nil, sentence: 2, count: 4) == "Mening 3 av 4")
         #expect(PlayerLook.place(clip: nil, lap: nil, sentence: 9, count: 4) == "Mening 4 av 4") // never past the end
         #expect(PlayerLook.place(clip: (2, 3), lap: 5, sentence: 0, count: 9) == "Klipp 2 av 3")
-        #expect(PlayerLook.place(clip: nil, lap: 3, sentence: 0, count: 9) == "Varv 3")
+        // Ke111 §13: with repetition the sentence stands first, then the round.
+        #expect(PlayerLook.place(clip: nil, lap: 3, sentence: 1, count: 2) == "Mening 2 av 2 · Varv 3")
         #expect(!PlayerLook.place(clip: nil, lap: nil, sentence: 0, count: 2).contains("Stycke"))
     }
 
@@ -179,6 +180,12 @@ import Testing
     @Test func whenIsARowWithAMenuAtTheLargestTextSizes() {
         #expect(SayStart.whenIsARow(largeText: true))
         #expect(!SayStart.whenIsARow(largeText: false))
+    }
+
+    /// §13: an exam's pause says "från början av frågan" over a question; in an answer it is the sentence.
+    @Test func anExamsPauseNamesTheQuestionUnlessAnAnswerIsRead() {
+        #expect(PlayerLook.examPauseNamesTheQuestion(readingAnswer: false))
+        #expect(!PlayerLook.examPauseNamesTheQuestion(readingAnswer: true))
     }
 
     /// "Nej till 9": the band's line says who reads, as a text's. Each clip keeps its own voice, so there is a name

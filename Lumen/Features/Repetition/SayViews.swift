@@ -1763,7 +1763,9 @@ struct SayInAirPodsField: View {
 
     private var lineDot: some View { Text(verbatim: " · ").accessibilityHidden(true) }
 
-    /// "Nu, en gång · Astrid".
+    /// "Nu, en gång · Astrid". Ke111 §13 (Kelly): the name is never cut ("Astr…" stood in the English line, with
+    /// room to spare: the row shared its width evenly). It takes its own width, and the line goes on two rows when
+    /// one is too narrow.
     private var lineStart: some View {
         HStack(spacing: 0) {
             Text(verbatim: SayStartText.summary(when, howLong))
@@ -1773,13 +1775,13 @@ struct SayInAirPodsField: View {
             if let who = lineVoice {
                 lineDot
                 if readByPhone || voiceLabel == nil {
-                    Text(verbatim: who).lineLimit(1).accessibilityIdentifier("say.phoneVoice")
+                    Text(verbatim: who).lineLimit(1).fixedSize().accessibilityIdentifier("say.phoneVoice")
                 } else {
                     Button {
                         focused = false
                         showsVoices = true
                     } label: {
-                        Text(verbatim: who).lineLimit(1).frame(minHeight: 44).contentShape(Rectangle())
+                        Text(verbatim: who).lineLimit(1).fixedSize().frame(minHeight: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(.pressFeedback)
                     .accessibilityLabel("Röst, \(who)")
