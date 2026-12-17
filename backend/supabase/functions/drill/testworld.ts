@@ -4,7 +4,8 @@ import { MemoryRateLimiter } from "../_shared/ratelimit.ts";
 import { TEST_VOICE_ID } from "../_shared/testmode.ts";
 import { type AudioRow, createDrillHandler, type DrillRow, type ItemRow, type PublicationRow, type SchoolRow, type ShareRow } from "./handler.ts";
 
-export function world(opts: { background?: (p: Promise<unknown>) => void; perDay?: number; noSynth?: boolean; credits?: number; busy?: number; outOfCredits?: boolean; styler?: (t: string, s: string) => Promise<string | null>; catalog?: { voice_id: string; name: string; language?: string | null }[]; picker?: (s: string, v: { voice_id: string }[]) => Promise<{ voice_id: string; reason: string } | null>; uploadFails?: number; finishFails?: number; delayMs?: (text: string) => number; realSleep?: boolean } = {}) {
+export function world(opts: { background?: (p: Promise<unknown>) => void; perDay?: number; noSynth?: boolean; credits?: number; busy?: number; outOfCredits?: boolean; styler?: (t: string, s: string) => Promise<string | null>; catalog?: { voice_id: string; name: string; language?: string | null }[]; picker?: (s: string, v: { voice_id: string }[]) => Promise<{ voice_id: string; reason: string } | null>; uploadFails?: number; finishFails?: number; delayMs?: (text: string) => number; realSleep?: boolean; splitFirst?: boolean | "admins" } = {}) {
+  const contexts: { text: string; previous: string | null; next: string | null }[] = []; // D341: what ElevenLabs got around a seam
   let uploadFails = opts.uploadFails ?? 0; // D335: storage or database errors after ElevenLabs made the file
   let finishFails = opts.finishFails ?? 0;
   const doneOrder: string[] = []; // D335: the texts in the order their files were made
@@ -174,6 +175,7 @@ export function world(opts: { background?: (p: Promise<unknown>) => void; perDay
         return Promise.resolve();
       },
       now: () => Date.parse("2026-11-13T12:00:00Z"),
+      ...(opts.splitFirst ? { splitFirst: opts.splitFirst } : {}),
       sleep: opts.realSleep ? (ms: number) => new Promise<void>((r) => setTimeout(r, Math.min(ms, 20))) : () => Promise.resolve(),
       rateLimiter: limiter,
       db,
@@ -189,7 +191,8 @@ export function world(opts: { background?: (p: Promise<unknown>) => void; perDay
         sign: (ps) => Promise.resolve(Object.fromEntries(ps.map((p) => [p, `https://signed/${p}`]))),
       },
       synth: opts.noSynth ? null : {
-        speak: (text, model) => {
+        speak: (text, model, _voice, ctx) => {
+          if (ctx) contexts.push({ text, previous: ctx.previous ?? null, next: ctx.next ?? null });
           if (out) return Promise.reject(new Error('elevenlabs 401: {"detail":{"code":"quota_exceeded"}}'));
           if (busy > 0) {
             busy--;
@@ -213,5 +216,5 @@ export function world(opts: { background?: (p: Promise<unknown>) => void; perDay
       usdPer1kChars: 0.08,
       charLimits: { perMinute: 1e9, perDay: opts.perDay ?? 1e9, globalPerDay: 1e9 },
     });
-  return { h, limiter, doneOrder, started, admins, drills, items, audio, uploads, spoken, shares, pubs, quota, credits, models, logged, setBusy: (n: number) => (busy = n), setOut: (v: boolean) => (out = v) };
+  return { h, limiter, doneOrder, contexts, started, admins, drills, items, audio, uploads, spoken, shares, pubs, quota, credits, models, logged, setBusy: (n: number) => (busy = n), setOut: (v: boolean) => (out = v) };
 }

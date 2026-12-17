@@ -810,6 +810,13 @@ protocol DrillAudioProviding: AnyObject, Sendable {
     /// D335 (a fast start): the player waits for this exam's sound right now (said at every look for a part that is
     /// not here). The server's sound is then asked for more often; the phone's own voice has nothing to hurry.
     func listenerWaits(for drill: Drill)
+    /// D340 (1): the sound of a text's part `part` did not come. The phone's own voice reads what is missing, that
+    /// part first. True when the part has a sound afterwards; false when the phone could not make it (or there is
+    /// no phone voice to take over with).
+    func phoneTakesOver(_ drill: Drill, from part: Int) async -> Bool
+    /// D340 (1): the last Starta prov or Spela for this exam got no answer from the server (no network, no contact,
+    /// a server that is down), so nothing was asked for and no sound will come.
+    func startGotNoContact(_ drill: Drill) -> Bool
 }
 
 extension DrillAudioProviding {
@@ -817,6 +824,8 @@ extension DrillAudioProviding {
     func startAudio(_ drill: Drill) async -> Bool { true }
     func isStarting(_ drill: Drill) -> Bool { false }
     func listenerWaits(for drill: Drill) {}
+    func phoneTakesOver(_ drill: Drill, from part: Int) async -> Bool { false }
+    func startGotNoContact(_ drill: Drill) -> Bool { false }
 
     /// A105: all of an exam's sound is on the phone (a text has no tracks, so it is counted by its files).
     func hasAllSound(_ drill: Drill) -> Bool {
@@ -916,16 +925,52 @@ final class DeviceVoiceDrillAudio: DrillAudioProviding {
         guard makesSound, !preparing.contains(drill.id) else { return }
         preparing.insert(drill.id)
         defer { preparing.remove(drill.id) }
-        for text in texts(drill) where !text.isEmpty {
-            let target = url(text: text)
-            if FileManager.default.fileExists(atPath: target.path) { continue }
-            do {
-                try await write(text, to: target)
-                made += 1
-            } catch {
-                Log.repetition.error("Device voice: \(error.localizedDescription, privacy: .public)")
-            }
+        for text in texts(drill) where !text.isEmpty { await make(text) }
+    }
+
+    /// D340 (1): only these parts of a text, in this order (the part that is waited for first). `unless`: asked
+    /// before each part; true = it has a sound by now (the server's came), so the phone does not make it.
+    func prepare(_ drill: Drill, parts: [Int], unless: @MainActor (Int) -> Bool = { _ in false }) async {
+        guard makesSound, drill.isText else { return }
+        for index in parts where drill.items.indices.contains(index) && !unless(index) {
+            let text = drill.items[index].long
+            if !text.isEmpty { await make(text) }
         }
+    }
+
+    /// True when the phone has made the sound of `text`.
+    func has(text: String) -> Bool {
+        _ = made
+        return FileManager.default.fileExists(atPath: url(text: text).path)
+    }
+
+    /// One file at a time: the phone's voice has one synthesizer, and two may ask for the same text.
+    private func make(_ text: String) async {
+        await takeTurn()
+        defer { endTurn() }
+        let target = url(text: text)
+        if FileManager.default.fileExists(atPath: target.path) { return }
+        do {
+            try await write(text, to: target)
+            made += 1
+        } catch {
+            Log.repetition.error("Device voice: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    @ObservationIgnored private var isMaking = false
+    @ObservationIgnored private var turns: [CheckedContinuation<Void, Never>] = []
+
+    private func takeTurn() async {
+        if isMaking {
+            await withCheckedContinuation { turns.append($0) }
+        } else {
+            isMaking = true
+        }
+    }
+
+    private func endTurn() {
+        if turns.isEmpty { isMaking = false } else { turns.removeFirst().resume() }
     }
 
     private func write(_ text: String, to target: URL) async throws {

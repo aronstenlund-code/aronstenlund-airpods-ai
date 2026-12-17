@@ -41,3 +41,31 @@ export function sentenceTimes(starts: number[], ends: number[], sentenceEnds: nu
   }
   return out;
 }
+
+/** D341: the first paragraph is split when it is at least `min` characters; its first part is whole sentences, `head`. */
+export const SPLIT_FIRST = { min: 300, headMin: 60, headMax: 220, contextMax: 220 };
+
+/**
+ * D341: a long paragraph as its first sentences (60-220 characters, whole sentences) and the rest, so the first sound
+ * comes after a short file. Null when it cannot be split that way (short, one long first sentence, or the sentence
+ * split would differ): the paragraph stays one part. The two parts' sentences are exactly the paragraph's.
+ */
+export function splitFirst(text: string, kind: "heading" | "para"): { head: string; rest: string } | null {
+  if (kind !== "para" || text.length < SPLIT_FIRST.min) return null;
+  const all = sentences(text);
+  if (all.length < 2) return null;
+  let cursor = 0;
+  for (let k = 0; k < all.length - 1; k++) {
+    const at = text.indexOf(all[k], cursor);
+    if (at < 0) return null;
+    cursor = at + all[k].length;
+    const head = text.slice(0, cursor).trim();
+    if (head.length > SPLIT_FIRST.headMax) return null;
+    if (head.length < SPLIT_FIRST.headMin) continue;
+    const rest = text.slice(cursor).trim();
+    if (!rest) return null;
+    const again = [...sentences(head), ...sentences(rest)];
+    return again.length === all.length && again.every((x, i) => x === all[i]) ? { head, rest } : null;
+  }
+  return null;
+}

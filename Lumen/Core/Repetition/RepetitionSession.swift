@@ -449,6 +449,12 @@ final class RepetitionSession {
         updateNowPlaying()
     }
 
+    /// D340 (1): no sound can be made for the part that is waited for (`ReadingPlayer.pauseForNoSound`).
+    func pauseForNoSound() {
+        reader?.pauseForNoSound()
+        updateNowPlaying()
+    }
+
     /// The own command "igen" (`ReadingPlayer.readAgain`).
     func readAgain() {
         reader?.readAgain()
