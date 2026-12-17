@@ -457,3 +457,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-17 12:40: Fables SE och största text efter §14 är **granskade**: godkända, två små saker (§15) → `reports/2026-12-17-1240-kelly-se-storsta-text-granskning.md`_
 - _Kelly (moln) 2026-12-17 13:20: Fables rad 13:00 (D349) är **granskad**: godkänd, ja till avvikelsen (§15) → `reports/2026-12-17-1320-kelly-d349-slutgranskning.md`_
 - _Kelly (moln) 2026-12-17 14:45: Fables två förslag efter Tobys T78 är **besvarade**: ja till båda, med tillägg (§16). Bilderna väntar → `reports/2026-12-17-1445-kelly-tobys-fynd-start.md`_
+- _Kelly (moln) 2026-12-17 16:30: Fables D350 (§16) är **godkänd** i bild från 17 Pro. SE och största text väntar → `reports/2026-12-17-1630-kelly-d350-fil-eller-lank.md`_
