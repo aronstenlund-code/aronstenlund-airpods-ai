@@ -73,7 +73,7 @@ struct WelcomeView: View {
         VStack(spacing: 0) {
             // Kelly (A95): this line is what Fortsätt agrees to, so it has the text colour, not the grey.
             // Kelly Ke93 (3): the next screen asks for the microphone, so the line says when it is used.
-            Text("Fotona och texten skickas en gång för att göra frågorna och sparas inte. Starta prov och Säg i AirPods använder aldrig mikrofonen. Att fråga högt gör det, när du har sagt ja på nästa skärm.")
+            Text("Fotona och texten skickas en gång för att göra frågorna och sparas inte. Starta prov använder aldrig mikrofonen. Säg i AirPods använder den bara när du trycker Spela in. Att fråga högt gör det, när du har sagt ja på nästa skärm.")
                 .font(.footnote)
                 .foregroundStyle(Color.primary)
                 .multilineTextAlignment(.center)
