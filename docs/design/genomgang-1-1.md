@@ -324,6 +324,33 @@ kvar. I dag har bandet de åtta knapparna kvar (`repSayBand`), och det är just 
 5. **Engelska:** körningen hade bara svenska. Ta med `languages: "sv en"` i nästa körning (spelaren), så att jag kan läsa
    raderna på engelska.
 
+### 13. Granskning av spelaren och bandet i `next` (17 dec 10:15, Fables D345)
+Underlag: Fables bilder från iPhone 17 Pro, ljust och mörkt, på grenarna `fable/screens-17-spelare-17pro` (svenska) och
+`fable/screens-17-band-17pro` (svenska och engelska). *(verifierat i bild, simulator)*
+
+**Godkänt:**
+- Spelaren (punkt 5): toppen, linjen, meningen på plattan, knapparna och förklaringen under dem, pausläget och slutskärmen.
+- Spelkortet med varvet (punkt 6).
+- Bandet med samma knapp, rad och blad som en text.
+- Start efter §12: tre kapslar på en rad, rösten i raden, raden Röst i bladet och kapseln borta.
+
+**Fables elva val i D345:** ja till alla.
+
+**Rättas, i ordning:**
+1. **Säg-spelaren med upprepning** säger bara "Varv 3" till vänster (`repSayPlay`). Meningen ska stå först, som i punkt 5:
+   "Mening 2 av 2 · Varv 3" / "Sentence 2 of 2 · Round 3". Till höger står "7:02 kvar" som nu.
+2. **Röstens namn kapas på engelska:** "Now, once · Astr… · 120 credits · Change" (`en-repSaySimple`). Namnet får aldrig
+   kapas. Låt raden gå på två rader (`.lineLimit(2)`, centrerad), och bryt helst före "120 credits".
+3. **Sammanfattningen efter ett prov** (`repSummary`) har samma genomskinliga blad som Uppspelning hade. En suddig blå
+   knapp syns ovanför "Öva de 3 igen". Den får också tät bakgrund (`systemGroupedBackground`).
+4. **Provets pausläge** (`repPaused`) säger "Fortsätter från början av meningen" över en fråga. I ett prov ska det stå
+   "Fortsätter från början av frågan" / "Continues from the start of the question".
+5. **Att veta, inget att göra nu:** en text som lagts in med Läs upp texten i Nytt prov har knappen "Starta prov"
+   (`repTextMaking`). Det hänger på beslutet i punkt 9. Blir svaret att vägen finns kvar, ska knappen heta "▶ Spela i
+   AirPods" när provet bara är en text.
+
+Kvar att granska: största text, iPad och SE.
+
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
 |---|---|---|
