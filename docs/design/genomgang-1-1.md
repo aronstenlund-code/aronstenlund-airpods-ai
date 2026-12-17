@@ -351,6 +351,33 @@ Underlag: Fables bilder från iPhone 17 Pro, ljust och mörkt, på grenarna `fab
 
 Kvar att granska: största text, iPad och SE.
 
+### 14. Dela-vyn, iPad och största text (17 dec 11:20, Fables D348)
+Underlag: Fables bilder på grenarna `fable/screens-17-dela-ipad` (iPad, efter §13) och `fable/screens-17-band-stor`
+(17 Pro med största text, tagna före §13). *(verifierat i bild, simulator)*
+
+**Godkänt:**
+- Dela-vyn (`repSayShared`).
+- iPad: spelaren i spalten, sammanfattningens täta blad och Start.
+- Största text: Start, bandet, spelkortet och slutskärmen.
+
+**Fables två val i delningen:** ja till båda.
+1. Det finns två rader:
+   - "Din förra text ligger i Senaste · Ångra" när den förra texten har spelats.
+   - "Delningen ersatte din förra text · Ångra" / "The share replaced your earlier text · Undo" när den bara var skriven.
+   - Raden står kvar tills eleven skriver eller spelar.
+2. Raden står under texten, ovanför kapslarna.
+
+**§13 punkt 4:** ja.
+- "Fortsätter från början av svaret" / "Continues from the start of the answer" när ett svar läses.
+- "frågan" när en fråga läses.
+- "meningen" bara i uppläsningen av en text.
+
+**Rättas:**
+1. **Förklaringen under knapparna i spelaren ("● Paus ●● Nästa ●●● Förra") saknas vid största text** (`repSayPlay`, `repTextPlay` i `-stor`). Den ska stå kvar, eftersom det är det enda stället där trycken förklaras. Den får gå på tre rader under knapparna; texten ovanför rullar.
+2. **Rubriken i spelaren vid största text:** Fable har redan rättat att "Spelar i AirPods" låg över "Stoppa". Jag granskar det i nästa bild.
+
+Kvar att granska: SE (`fable/screens-17-dela-se`) och största text efter §13.
+
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
 |---|---|---|
