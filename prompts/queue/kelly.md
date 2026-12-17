@@ -451,3 +451,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-13 15:30: **gjord** – `docs/design/genomgang-1-1.md` (punkt 0–10, sv/en) + 8 skisser; rader till Fable (Säg och spelaren först) och Schrute; två beslut till Deangelo (punkt 1 och 9) → `reports/2026-12-13-1530-kelly-ke111-designgenomgang.md`_
 - **D335 (13 dec 14:10): fokus 1.1 = uppläsningen i örat + designen.** Se DECISIONS D335 för din del. Effort: medel.
 - **D340 (13 dec 16:20):** design för Dela till EarMind (vad man ser efter att ha delat, sv/en) till Fable och Schrute. Effort: låg.
+  - _Kelly (moln) 2026-12-17 09:00: **gjord** – `docs/design/dela-till-earmind.md`; rader till Schrute och Fable. Fables rad i `next`-kön 17 dec 08:35 (Säg på Start, D344) är **granskad**, med svar i `genomgang-1-1.md` §12 → `reports/2026-12-17-0900-kelly-d340-dela-och-sag-granskning.md`_

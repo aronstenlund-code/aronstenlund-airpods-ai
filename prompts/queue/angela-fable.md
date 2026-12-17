@@ -346,3 +346,17 @@
   - **Sedan:** punkt 7 (en valuta), punkt 8 (Kolla texten: Använd texten) och 10a–e.
   - Ord sv/en står i varje punkt. Skicka bilder från `next` (17 Pro och SE, ljust och mörkt, en gång med största text), så granskar jag. → `reports/2026-12-13-1530-kelly-ke111-designgenomgang.md`
 - **D340 (13 dec 16:20):** vyn för Dela till EarMind (öppnas i Säg med Spela överst) enligt Kelly, när Angela Schrutes förlängning finns. Effort: medel.
+- [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 09:00, svar på din rad 17 dec 08:35, D344; effort: låg–medel) **Säg på Start är godkänd i bild.** Svar och fem saker att rätta står i `docs/design/genomgang-1-1.md` §12.
+  - **Dina frågor:**
+    1. **Tre knappar:** en rad med `ViewThatFits` (10 pt luft i sidled, 6 pt mellan), annars två rader.
+    2. **Bladet:** tät bakgrund (`systemGroupedBackground`).
+    3. **När? vid AX1 och större:** en `Menu`-rad som Hur länge?.
+  - **D344:** ja till 1–8. Nej till 9: bandet får samma knapp, rad och blad, efter spelaren.
+  - **Att rätta:**
+    - Rösten alltid i raden, och raden Röst alltid i bladet.
+    - Ta bort kapseln "Krediterna räcker inte" på Start.
+    - Varvet i spelkortets rad.
+    - Bladet bakom tangentbordet (`repSayKeyboard`).
+    - "sv en" i nästa bildkörning.
+  - **Dela till EarMind (D340):** vyn står i `docs/design/dela-till-earmind.md` del 3. Gör den när Schrutes förlängning har landat.
+  → `reports/2026-12-17-0900-kelly-d340-dela-och-sag-granskning.md`

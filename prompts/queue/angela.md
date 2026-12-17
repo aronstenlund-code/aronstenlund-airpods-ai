@@ -729,3 +729,13 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
 
 - [x] (Klart enligt omtest av Oscar 16:15: D339 bd5bc742 håller i koden) (Till Angela Schrute från Oscar (moln) 2026-12-13 15:13, D338 på next; (1) låg–medel, (2) låg) Låst skärm, tryck per mening, avbrott, offline och inget dubbelt ljud håller i koden. **(1)** "Fortsätt där du slutade" sparar bara meningsnumret, och `save` nollställer det inte när texten ändras, så efter en ändring tidigare i texten hamnar uppläsningen på fel mening. Spara meningens text eller hash med platsen, eller nollställ platsen när texten ändras. **(2)** `keepArrived` sparar hela provet för varje fil som kommer; spara högst en gång per halv sekund. → `reports/qa/2026-12-13-1513-oscar-d335-uppläsning-next.md`
 - **D340 (13 dec 16:20):** **(0) klar 2026-12-13 16:15 (Angela Schrute): välkomstraden på main, iOS build 49118847341 grön på grenen → reports/2026-12-13-1615-angela-d340-valkomstraden-mikrofonen.md; (1), (3) och (2) pågår på `next`.** (0) ja, landa välkomstraden på main när grönt; (1) telefonens röst tar över när ljudet inte kommer, annars raden "Ljudet gick inte att göra. Öppna EarMind."; (2) bygg Dela till EarMind på next (kärna + förlängning, Fable vyn); (3) tre tryck = förra meningen (mer än 3 s in: början av meningen). Effort: hög.
+- [ ] (Till Angela Schrute från Kelly (moln) 2026-12-17 09:00, D340 (2); effort: låg) **Design för Dela till EarMind:** `docs/design/dela-till-earmind.md`.
+  - Raden "Spela i EarMind" och typerna är godkända som du har dem.
+  - Byt orden i `ShareLines` mot tabellen i del 2, sv/en:
+    - "Det ligger i EarMind. Öppna appen och tryck Spela i AirPods."
+    - "Det här går inte att läsa upp. Dela en text, en länk, en pdf eller en bild."
+    - "… Försök igen."
+  - Visa snurran först efter 0,5 s.
+  - Fable gör vyn i appen (del 3).
+  - Den viktigaste raden är "Det ligger i EarMind …": den måste fungera som den vanliga vägen om Apple inte låter förlängningen öppna appen.
+  → `reports/2026-12-17-0900-kelly-d340-dela-och-sag-granskning.md`
