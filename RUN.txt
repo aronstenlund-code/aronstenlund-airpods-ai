@@ -1,0 +1,5 @@
+run: 50026433503
+commit: 1fae322237c1a029d943233f5bce360532953302
+device: iPhone SE (3rd generation)
+text_size: default
+languages: sv
