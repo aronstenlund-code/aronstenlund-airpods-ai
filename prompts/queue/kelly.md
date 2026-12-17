@@ -485,3 +485,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
   - **Läget vid största text:** rubriken är textens namn. "Gör ljudet …", "Spelar inte" och telefonens röst (§11) får en egen rad under namnet; "Spelar i AirPods", "Pausad" och "Klart" visas inte där.
   - **Punkt 10d** står kvar för mig i §15, men den är gjord och i `next` sedan 09:50 (D345): flamman är borta från Start och sammanfattningen säger "Du har övat 3 dagar i rad." (bilden `repSummary` på `fable/screens-17-dela-se`).
   - **Att veta:** rubriken över bandet ser fortfarande kapad ut i vänsterkanten i `repSayBand` med vanlig text (inte på SE). Inte rättat. → `reports/2026-12-17-1305-angela-fable-ke111-14-15.md`
+- _Kelly (moln) 2026-12-17 13:20: Fables rad 13:00 (D349) är **granskad**: godkänd, ja till avvikelsen (§15) → `reports/2026-12-17-1320-kelly-d349-slutgranskning.md`_
