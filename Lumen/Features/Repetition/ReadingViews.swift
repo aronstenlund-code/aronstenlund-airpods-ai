@@ -552,7 +552,7 @@ struct ReadingPlayerView: View {
     /// What the screen says above the buttons: where it goes on from, why the sound waits, or nothing.
     private var statusLine: String? {
         if reader.isAtEnd { return nil }
-        if reader.isPaused, !readsByHand { return PlayerLook.resumesLine }
+        if reader.isPaused, !readsByHand { return PlayerLook.pausedLine(noSound: model.soundCouldNotBeMade == drill.id) }
         if reader.phase == .waitingForAudio {
             if let problem = model.audio.problem(for: drill) { return problem }
             // "Gör ljudet …" stands under the title; only what is not as usual is said here.

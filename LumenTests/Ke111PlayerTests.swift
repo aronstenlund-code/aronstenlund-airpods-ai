@@ -101,6 +101,23 @@ import Testing
         #expect(PlayerLook.cardLine(clip: nil, sentence: 0, count: 2, timeLeft: nil, phoneVoice: true, paused: true)
                 == "Mening 1 av 2 · Telefonens röst · pausad")
     }
+
+    // MARK: No sound could be made (D340)
+
+    /// The ear was told "Ljudet gick inte att göra. Öppna EarMind." and the text is paused. The screen that is
+    /// opened says why it stands still and what to do, and so does the card on Start.
+    @Test func whenNoSoundCouldBeMadeTheScreenSaysSoAndHowToTryAgain() {
+        #expect(PlayerLook.pausedLine(noSound: false) == "Fortsätter från början av meningen.")
+        #expect(PlayerLook.pausedLine(noSound: true) == "Ljudet gick inte att göra. Tryck på spela för att försöka igen.")
+        #expect(PlayerLook.cardLine(clip: nil, sentence: 3, count: 12, timeLeft: "0:21 kvar", phoneVoice: false, paused: true, noSound: true)
+                == "Ljudet gick inte att göra")
+        // Once it plays again the line is the usual one, whatever the flag still says.
+        #expect(PlayerLook.cardLine(clip: nil, sentence: 3, count: 12, timeLeft: nil, phoneVoice: false, paused: false, noSound: true)
+                == "Mening 4 av 12")
+        func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
+        #expect(en("Ljudet gick inte att göra. Tryck på spela för att försöka igen.") == "The sound couldn't be made. Press play to try again.")
+        #expect(en("Ljudet gick inte att göra") == "The sound couldn't be made")
+    }
 }
 
 /// Ke111 §10e: the voice list is short. The voices under review stand under "Fler röster", closed until it is

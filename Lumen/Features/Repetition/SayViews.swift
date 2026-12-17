@@ -1228,7 +1228,7 @@ struct SayInAirPodsField: View {
                     .font(.footnote)
                     .foregroundStyle(SayText.dim)
                     .monospacedDigit()
-                    .lineLimit(1)
+                    .lineLimit(typeSize.isAccessibilitySize ? 2 : 1) // the largest text: the time left has its own row
                     .minimumScaleFactor(0.8)
             }
             if !waiting {
@@ -1257,7 +1257,8 @@ struct SayInAirPodsField: View {
             : PlayerLook.timeLeft(atEnd: reader.isAtEnd, untilStopped: false, repeats: !playsOnce,
                                   repeatLeft: model.session.repeatSecondsLeft, onceLeft: model.session.readingSecondsLeft)
         return PlayerLook.cardLine(clip: model.playingBandClip, sentence: reader.sentenceIndex, count: reader.sentenceCount,
-                                   timeLeft: left, phoneVoice: model.isReadByPhone(drill), paused: reader.isPaused)
+                                   timeLeft: left, phoneVoice: model.isReadByPhone(drill), paused: reader.isPaused,
+                                   noSound: model.soundCouldNotBeMade == drill.id)
     }
 
     /// A173 (Ke99 §4): "En gång": the text is read once and then it stops.

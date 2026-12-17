@@ -52,7 +52,7 @@ enum PlayerLook {
     static func timeLeft(atEnd: Bool, untilStopped: Bool, repeats: Bool, repeatLeft: TimeInterval, onceLeft: TimeInterval?) -> String? {
         if atEnd || untilStopped { return nil }
         if repeats { return repeatLeft > 0 ? left(repeatLeft) : String(localized: "sista varvet") }
-        return onceLeft.map(left)
+        return onceLeft.map { left($0) }
     }
 
     private static func left(_ seconds: TimeInterval) -> String { String(localized: "\(SayText.clock(seconds)) kvar") }
@@ -83,6 +83,14 @@ enum PlayerLook {
 
     /// Above the buttons while it is paused (D164: it goes on from the sentence's beginning).
     static var resumesLine: String { String(localized: "Fortsätter från början av meningen.") }
+    /// D340 (Angela Schrute's D343): no sound could be made, not even by the phone's own voice. The ear was told
+    /// "Ljudet gick inte att göra. Öppna EarMind." and the text is paused; the screen says what to do now (one
+    /// press, or the play button, tries again). The card on Start has room for the first half only.
+    static var noSoundLine: String { String(localized: "Ljudet gick inte att göra. Tryck på spela för att försöka igen.") }
+    static var noSoundShort: String { String(localized: "Ljudet gick inte att göra") }
+    /// What stands above the buttons while the text is paused: why, when the sound is the reason; else where it
+    /// goes on from.
+    static func pausedLine(noSound: Bool) -> String { noSound ? noSoundLine : resumesLine }
     static var endTitle: String { String(localized: "Slut på texten") }
     static func endLine(title: String) -> String { String(localized: "Du har lyssnat på hela \(title).") }
     /// VoiceOver's word for the arrow that takes the player down while the text plays on.
@@ -105,7 +113,9 @@ enum PlayerLook {
 
     /// "Mening 4 av 12 · 0:21 kvar"; a band's clip is "Klipp 2 av 3". That the phone's own voice reads is said: it
     /// is why it sounds different (Toby's T64).
-    static func cardLine(clip: (clip: Int, of: Int)?, sentence: Int, count: Int, timeLeft: String?, phoneVoice: Bool, paused: Bool) -> String {
+    static func cardLine(clip: (clip: Int, of: Int)?, sentence: Int, count: Int, timeLeft: String?, phoneVoice: Bool, paused: Bool,
+                         noSound: Bool = false) -> String {
+        if noSound, paused { return noSoundShort } // D340: why it stands still is the news, not where
         var words = [place(clip: clip, lap: nil, sentence: sentence, count: count)]
         if let timeLeft { words.append(timeLeft) }
         if phoneVoice { words.append(SayText.phoneVoiceName) }
