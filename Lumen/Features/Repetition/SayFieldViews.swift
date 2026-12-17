@@ -87,8 +87,19 @@ struct SayPasteButton: UIViewRepresentable {
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIPasteControl, context: Context) -> CGSize? {
         let fitted = uiView.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize)
-        guard fitted.width > 0, fitted.height > 0 else { return nil }
+        // Ke111 §15 (Kelly): a control that is new has no size yet (the system draws its words). It then got no
+        // room at all, the row was laid out as if it were not there, and Klistra in was gone (seen with the largest
+        // text when a share came). Until the control knows its size it has the room its words need.
+        guard fitted.width > 0, fitted.height > 0 else { return Self.roomBeforeDrawn(uiView.traitCollection) }
         return CGSize(width: fitted.width, height: max(fitted.height, SayToolStyle.height))
+    }
+
+    /// The room for the symbol and "Klistra in" in the row's font at this text size, with the capsule's edges.
+    static func roomBeforeDrawn(_ traits: UITraitCollection) -> CGSize {
+        let font = UIFont.preferredFont(forTextStyle: .subheadline, compatibleWith: traits)
+        let words = (SayStartText.paste as NSString).size(withAttributes: [.font: font]).width
+        let width = words * 1.08 + font.pointSize * 1.4 + 6 + 28 // semibold words, the symbol, the gap, the edges
+        return CGSize(width: width.rounded(.up), height: max(SayToolStyle.height, (font.lineHeight + 14).rounded(.up)))
     }
 
     /// What the control pastes into: it takes text only.

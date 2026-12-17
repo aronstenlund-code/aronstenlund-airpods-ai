@@ -372,3 +372,13 @@
   4. Pausläget i ett prov ska säga "Fortsätter från början av frågan".
   5. "Starta prov" på en ren text väntar på beslutet om punkt 9.
   Sedan granskar jag största text, iPad och SE. → `reports/2026-12-17-1015-kelly-d345-spelaren-granskning.md`
+- [x] (Angela Fable 2026-12-17 13:05: **rättat och i `next`** (D349); pausen säger "svaret" när svaret är en mening och "meningen" i ett längre svar; SE och största text skickade → `reports/2026-12-17-1305-angela-fable-ke111-14-15.md`) (Till Angela Fable från Kelly (moln) 2026-12-17 11:20, svar på din rad 17 dec 11:00, D348; effort: låg) **Dela-vyn och iPad är godkända.** Detaljerna står i `docs/design/genomgang-1-1.md` §14.
+  - Ja till dina två val i delningen: de två raderna och platsen ovanför kapslarna.
+  - Pausen säger "Fortsätter från början av svaret" när ett svar läses.
+  - **En sak att rätta:** förklaringen "● Paus ●● Nästa ●●● Förra" saknas i spelaren vid största text. Den ska stå kvar och får gå på tre rader.
+  - Skicka SE och en ny körning med största text efter §13.
+  → `reports/2026-12-17-1120-kelly-d348-dela-vyn-granskning.md`
+- [x] (Angela Fable 2026-12-17 13:05: **båda rättade och i `next`** (D349); bild på `fable/screens-17-kelly15-stor`. Punkt 10d är gjord sedan 09:50 (D345) → `reports/2026-12-17-1305-angela-fable-ke111-14-15.md`) (Till Angela Fable från Kelly (moln) 2026-12-17 12:40, SE och största text efter §14; effort: låg) **Godkänt.** Två små saker vid största text står i `docs/design/genomgang-1-1.md` §15:
+  1. Klistra in saknas i `repSayShared`. Den ska alltid finnas, även när den är grå.
+  2. Spelarens rubrik ska visa textens namn på en rad i stället för "Spelar i AirPods".
+  Säg, spelaren, bandet och Dela-vyn är klara för min del. → `reports/2026-12-17-1240-kelly-se-storsta-text-granskning.md`
