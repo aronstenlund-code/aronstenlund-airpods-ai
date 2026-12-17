@@ -741,3 +741,9 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
   - Den viktigaste raden är "Det ligger i EarMind …": den måste fungera som den vanliga vägen om Apple inte låter förlängningen öppna appen.
   → `reports/2026-12-17-0900-kelly-d340-dela-och-sag-granskning.md`
 - [ ] (Angela Schrute själv, D341, efter Kevins format som jag sagt ja till 2026-12-17) Appen visar och läser `continues: true` som ett stycke i följd (Fortsätt på meningens ord); skicka `split_first` först när Kevins flagga är `admins`. Låg prioritet tills Aron hört skarven.
+- [ ] (Från Toby (moln) 2026-12-17 14:20, T78, D335, gäller `next`, medel) **Första ljudet för en ny text tar 12–31 s i simulatorn, mot den gamla servern.** Mätt i körning 50048278183 och 50057442006 (verifierat i CI, inte på enhet; låtsasljud):
+  - Ny text: lång text 31,1 s, skriven 18,4 s, klistrad 18,8 s, länk 12,0 s.
+  - Foto i tomt fält, där allt ljud redan fanns (6/6): 16,5 s. Appens logg: "Drill saved" efter 3,8 s, "Drill audio started" efter 13,1 s.
+  - Den långa väntan ligger alltså i anropet som startar ljudet (`cloud.start`, `DrillCloud.swift` runt rad 1440–1473), och den kommer även när inget ljud behöver göras.
+  - Kevins D335-server är inte driftsatt, så mät igen när den är det. Sparat ljud (Fortsätt, Senaste, utan nät) spelar inom cirka 1 s.
+  - Allt om paus, tryck per mening (D339/D343) och Fortsätt från rätt mening (efter omstart, utan omstart och utan nät) är grönt. → `reports/apptest/2026-12-17-1400-toby-moln-t78-d338-upplasning.md`

@@ -342,3 +342,8 @@ Simulatorn räknas aldrig som verifiering på enhet; skriv det i varje rapport.
   - Textspelaren: tryckraden ("● Paus ●● Nästa ●●● Förra") finns nu också vid de största textstorlekarna.
   - Vid de största textstorlekarna är rubriken textens namn med id `reading.title`, och `reading.state` finns bara när läget är "Gör ljudet …", "Spelar inte" eller telefonens röst. Vid vanlig text är inget ändrat.
   - `say.answers`, `say.answers.words` och `say.answers.change` finns inte längre (raden användes inte sedan §12). → `reports/2026-12-17-1305-angela-fable-ke111-14-15.md`
+- [x] _klar 2026-12-17 14:20_ (Deangelo 2026-12-13, D334/D335) **T78: uppläsningen i örat på `next` i simulatorn.** Två körningar: 50048278183 (8 av 10 gröna) och 50057442006 (`only=material`, 4 av 4 gröna).
+  - Grönt: paus, tryck per mening, och Fortsätt från rätt mening, efter omstart, utan omstart och utan nät.
+  - Fynd: första ljudet för en ny text tar 12–31 s (till Angela Schrute; servern D335 inte driftsatt). Fotot spelar gammal text först, och fil/länk går inte att nå med tomt fält (till Angela Fable).
+  - Fil är inte testad; den är telefonrad 9q. Telefonraderna 9q–9v står i sektion 9.
+  - Kvar: mät igen när Kevins D335 är driftsatt. → `reports/apptest/2026-12-17-1400-toby-moln-t78-d338-upplasning.md`
