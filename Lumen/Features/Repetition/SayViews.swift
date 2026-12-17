@@ -572,7 +572,28 @@ struct SayInAirPodsField: View {
         var sound: SaySound
     }
 
-    var body: some View {
+    var body: some View { watchingShares(wholeField) }
+
+    /// D340: what was shared to EarMind is taken when Start is in front, and waits until then. (On its own, not in
+    /// the field's long row of modifiers: with these the compiler could not type-check that row in reasonable time.)
+    private func watchingShares(_ field: some View) -> some View {
+        field
+            .onAppear { isShown = true }
+            .onDisappear { isShown = false }
+            .task(id: model.sharedWaits) { await takeShareWhenStartIsInFront() }
+            .task(id: replacedByShare) { await dropShareRowInTime() }
+            .onChange(of: focused) { _, writes in if writes { replacedByShare = nil } } // the shared text is the pupil's now
+            .onChange(of: isStarting) { _, starts in if starts { replacedByShare = nil } }
+    }
+
+    /// The row about a text that is under Senaste goes away by itself (`SayShare.rowSeconds`).
+    private func dropShareRowInTime() async {
+        guard let replaced = replacedByShare, let seconds = SayShare.rowSeconds(replaced) else { return }
+        try? await Task.sleep(for: .seconds(seconds))
+        if !Task.isCancelled { replacedByShare = nil }
+    }
+
+    private var wholeField: some View {
         VStack(alignment: .leading, spacing: 10) {
             #if DEBUG
             if SayText.stagedKeyboardNumbers { Text(verbatim: keyboardNumbers).font(.caption2.monospaced()) }
@@ -638,17 +659,6 @@ struct SayInAirPodsField: View {
             else { choice = .write } // A173: a text that came into the field (Senaste, a link) is shown in it
         }
         .onAppear { setStage() }
-        // D340: what was shared to EarMind is taken when Start is in front, and waits until then.
-        .onAppear { isShown = true }
-        .onDisappear { isShown = false }
-        .task(id: model.sharedWaits) { await takeShareWhenStartIsInFront() }
-        .task(id: replacedByShare) {
-            guard let replaced = replacedByShare, let seconds = SayShare.rowSeconds(replaced) else { return }
-            try? await Task.sleep(for: .seconds(seconds))
-            if !Task.isCancelled { replacedByShare = nil }
-        }
-        .onChange(of: focused) { _, writes in if writes { replacedByShare = nil } } // the shared text is the pupil's now
-        .onChange(of: isStarting) { _, starts in if starts { replacedByShare = nil } }
         .onAppear {
             let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
             isLowScreen = SayStart.isLow(screenHeight: scene.map { Double($0.screen.bounds.height) })
