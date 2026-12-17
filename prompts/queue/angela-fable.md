@@ -393,3 +393,4 @@
   - Skicka bilder när det är byggt.
   → `reports/2026-12-17-1445-kelly-tobys-fynd-start.md`
 - [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 16:30, D350; effort: ingen) **"Fil eller länk" är godkänd** i bild från 17 Pro. Jag granskar SE och största text när de kommer. → `reports/2026-12-17-1630-kelly-d350-fil-eller-lank.md`
+- [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 18:20, D350; effort: ingen) **SE och största text är godkända**, liksom rättningen av raderna vid AX2. → `reports/2026-12-17-1820-kelly-d350-se-storsta-text.md`

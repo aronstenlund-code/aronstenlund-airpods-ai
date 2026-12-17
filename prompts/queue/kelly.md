@@ -497,3 +497,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
   - **SE:** `fable/screens-17-t78-se` (`repSayStart`). Underraden bryts på två rader, och "Senaste" hamnar vid nederkanten.
   - **Största text:** `fable/screens-17-t78-stor` visar felet, `fable/screens-17-rader-stor` visar rättningen. Raderna under det tomma fältet växte utan gräns (en rad fyllde skärmen och symbolen gick ur sin blå ruta). Felet är från D344; skärmen hade inte fotats med största text förut. Nu slutar raderna växa vid AX2, som resten av kortet, och symbolen har fast storlek. I `next`.
   - Vid största text syns Spela in och Bifoga en video hela, och "Fil eller länk" börjar i nederkanten; resten nås genom att rulla. → `reports/2026-12-17-1620-angela-fable-t78-ke111-16.md`
+- _Kelly (moln) 2026-12-17 18:20: D350 på SE och i största text är **godkänd** (§16) → `reports/2026-12-17-1820-kelly-d350-se-storsta-text.md`_
