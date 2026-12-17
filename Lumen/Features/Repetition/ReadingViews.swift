@@ -23,16 +23,16 @@ enum ReadingText {
 }
 
 /// The text with its headings, every sentence a place to tap. With `current` the sentence being read is full colour,
-/// semibold and has a soft tint behind it (grey while paused), and the others are quiet; without it (the text's own
-/// screen) everything is the text colour. `scrolls`: the player's text, which keeps the sentence being read in the
-/// upper third until the user scrolls away (`follows` turns false).
+/// semibold and has a soft tint with round corners behind it (grey while paused); the sentences that have been read
+/// are the text colour toned down and those to come are the app's grey (Ke111 §5.3). Without `current` (the text's
+/// own screen) everything is the text colour. `scrolls`: the player's text, which keeps the sentence being read in
+/// the upper third until the user scrolls away (`follows` turns false). The app's own type everywhere: the
+/// typewriter look that the texts of "Säg i AirPods" had is gone (Ke111 §5: no monospace anywhere).
 struct SentenceText: UIViewRepresentable {
     let parts: [ReadingParagraph]
     var current: Int? = nil
     var paused = false
     var large = false
-    /// A115 (Ke69): the text of "Säg i AirPods" in the system's monospaced type, in the body size.
-    var monospaced = false
     var scrolls = false
     var follows: Binding<Bool>? = nil
     let onTap: (Int) -> Void
@@ -40,11 +40,20 @@ struct SentenceText: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeUIView(context: Context) -> UITextView {
-        let view = FollowingTextView(usingTextLayoutManager: false)
+        // The text's own storage and rows, so that the mark behind the sentence can be drawn with round corners.
+        let storage = NSTextStorage()
+        let rows = RoundMarkLayoutManager()
+        storage.addLayoutManager(rows)
+        let container = NSTextContainer(size: CGSize(width: 0, height: CGFloat.greatestFiniteMagnitude))
+        container.widthTracksTextView = true
+        rows.addTextContainer(container)
+        context.coordinator.storage = storage
+        let view = FollowingTextView(frame: .zero, textContainer: container)
         view.isEditable = false
         view.isSelectable = false
         view.backgroundColor = .clear
-        view.textContainerInset = scrolls ? UIEdgeInsets(top: 8, left: 0, bottom: 24, right: 0) : .zero
+        // The player's text has room at its sides for the mark, which is a little wider than the sentence.
+        view.textContainerInset = scrolls ? UIEdgeInsets(top: 8, left: sentenceMarkRoom, bottom: 24, right: sentenceMarkRoom) : .zero
         view.textContainer.lineFragmentPadding = 0
         view.isScrollEnabled = scrolls
         view.showsVerticalScrollIndicator = false
@@ -67,9 +76,7 @@ struct SentenceText: UIViewRepresentable {
         coordinator.onTap = onTap
         coordinator.follows = follows
         let size = context.environment.dynamicTypeSize
-        if coordinator.parts != parts || coordinator.typeSize != size || coordinator.large != large
-            || coordinator.monospaced != monospaced {
-            coordinator.monospaced = monospaced
+        if coordinator.parts != parts || coordinator.typeSize != size || coordinator.large != large {
             coordinator.parts = parts
             coordinator.typeSize = size
             coordinator.large = large
@@ -104,8 +111,9 @@ struct SentenceText: UIViewRepresentable {
         var parts: [ReadingParagraph] = []
         var typeSize: DynamicTypeSize?
         var large = false
-        var monospaced = false
         var shown: Shown?
+        /// Kept here as long as the view lives.
+        var storage: NSTextStorage?
         var onTap: ((Int) -> Void)?
         var follows: Binding<Bool>?
         var wasFollowing = true
@@ -114,13 +122,10 @@ struct SentenceText: UIViewRepresentable {
         private var ranges: [NSRange] = []
         private var headings: Set<Int> = []
 
-        private var bodyFont: UIFont {
-            let font = UIFont.preferredFont(forTextStyle: large && !monospaced ? .title3 : .body)
-            guard monospaced, let mono = font.fontDescriptor.withDesign(.monospaced) else { return font }
-            return UIFont(descriptor: mono, size: font.pointSize)
-        }
+        /// Ke111 §5.3: the player's text is Title 3 and its headings the same size in bold.
+        private var bodyFont: UIFont { UIFont.preferredFont(forTextStyle: large ? .title3 : .body) }
         private var currentFont: UIFont { Self.weighted(bodyFont, .semibold) }
-        private var headingFont: UIFont { Self.weighted(UIFont.preferredFont(forTextStyle: large ? .title2 : .title3), .bold) }
+        private var headingFont: UIFont { Self.weighted(UIFont.preferredFont(forTextStyle: .title3), .bold) }
 
         private static func weighted(_ font: UIFont, _ weight: UIFont.Weight) -> UIFont {
             let descriptor = font.fontDescriptor.addingAttributes([.traits: [UIFontDescriptor.TraitKey.weight: weight]])
@@ -134,7 +139,7 @@ struct SentenceText: UIViewRepresentable {
             headings = []
             for (p, part) in parts.enumerated() {
                 let style = NSMutableParagraphStyle()
-                style.lineSpacing = 3
+                style.lineSpacing = large ? 4 : 3 // Ke111 §5.3: rows about 1.4 times the letters' height
                 style.paragraphSpacing = part.isHeading ? 4 : 14
                 if part.isHeading { // Kelly Ke64 L5: a heading is never broken in the middle of a word
                     style.hyphenationFactor = 0
@@ -169,7 +174,8 @@ struct SentenceText: UIViewRepresentable {
                 let heading = headings.contains(i)
                 let font = heading ? headingFont : (i == current ? currentFont : bodyFont)
                 storage.addAttribute(.font, value: font, range: range)
-                storage.addAttribute(.foregroundColor, value: current == nil || i == current ? UIColor.label : quiet, range: range)
+                let ink = current.map { i == $0 ? UIColor.label : i < $0 ? Self.read : quiet } ?? UIColor.label
+                storage.addAttribute(.foregroundColor, value: ink, range: range)
                 if i == current {
                     storage.addAttribute(.backgroundColor, value: shown?.paused == true ? UIColor.systemFill : Self.mark, range: range)
                 } else {
@@ -179,15 +185,19 @@ struct SentenceText: UIViewRepresentable {
             storage.endEditing()
         }
 
-        /// D335: the sentences that are not being read, and the headings. The app's grey (`LumenColor.secondaryText`,
+        /// D335: the sentences that are to come, and their headings. The app's grey (`LumenColor.secondaryText`,
         /// 6.6:1 on white), not the system's (measured 4.4:1 for the text and 3.6:1 for the headings in light mode):
         /// the text is there to be read along with, also before and after the sentence that is lit.
         static let quiet = UIColor(LumenColor.secondaryText)
 
-        /// Ke63 `tintsoft`: the accent, soft, behind the sentence being read.
+        /// Ke111 §5.3: the sentences that have been read: the text colour at 55 % (4.7:1 on white, 6.3:1 on black).
+        static let read = UIColor { traits in UIColor.label.resolvedColor(with: traits).withAlphaComponent(0.55) }
+
+        /// Ke111 §5.3: the accent, soft, behind the sentence being read: 12 % in light mode. In dark mode 12 % of
+        /// the light accent on black could hardly be seen, so it is 24 % there.
         private static let mark = UIColor { traits in
             let accent = UIColor(named: "AccentColor") ?? UIColor.systemBlue
-            return accent.resolvedColor(with: traits).withAlphaComponent(traits.userInterfaceStyle == .dark ? 0.30 : 0.14)
+            return accent.resolvedColor(with: traits).withAlphaComponent(traits.userInterfaceStyle == .dark ? 0.24 : 0.12)
         }
 
         /// The sentence being read in the upper third (Ke63 §3.2), once the text has its size.
@@ -223,6 +233,30 @@ struct SentenceText: UIViewRepresentable {
     }
 }
 
+/// How far the mark reaches outside the sentence at each side.
+private let sentenceMarkRoom: CGFloat = 4
+
+/// Ke111 §5.3: the mark behind the sentence being read, with round corners (6 points): one piece for each row, a
+/// little wider than the words. (The system's own background is square.)
+final class RoundMarkLayoutManager: NSLayoutManager {
+    override func fillBackgroundRectArray(_ rectArray: UnsafePointer<CGRect>, count rectCount: Int,
+                                          forCharacterRange charRange: NSRange, color: UIColor) {
+        guard rectCount > 0, let context = UIGraphicsGetCurrentContext() else {
+            super.fillBackgroundRectArray(rectArray, count: rectCount, forCharacterRange: charRange, color: color)
+            return
+        }
+        context.saveGState()
+        context.setFillColor(color.cgColor)
+        for i in 0..<rectCount {
+            let rect = rectArray[i].insetBy(dx: -sentenceMarkRoom, dy: -1)
+            let corner = max(0, min(6, rect.height / 2, rect.width / 2))
+            context.addPath(CGPath(roundedRect: rect, cornerWidth: corner, cornerHeight: corner, transform: nil))
+        }
+        context.fillPath()
+        context.restoreGState()
+    }
+}
+
 /// Tells when it has been laid out, so the first scroll to the sentence waits for the text's size.
 final class FollowingTextView: UITextView {
     var onLayout: (() -> Void)?
@@ -233,8 +267,12 @@ final class FollowingTextView: UITextView {
     }
 }
 
-/// Ke63 `spelare.png`: Avsluta and the name, "Mening 5 av 9" with the heading and a thin line, the text, the system's
-/// three player buttons and the presses as a quiet row. No microphone.
+/// Ke111 §5 (D335, `docs/design/bilder/genomgang/spelare.png`): the one player for every text that is read aloud
+/// (Säg i AirPods, a band, Läs upp texten, a photo's notes). From the top: the arrow that hides it (when Start shows
+/// what plays), the title with what happens under it, and Stoppa; a thin line with where the text is and how much is
+/// left; the text, with the sentence that is read lit; the three player buttons, and the presses as a quiet row.
+/// At the end: Börja om and Klar. No microphone. (Before this the texts of "Säg i AirPods" had their own look here:
+/// a typewriter type, a thick black line and "● Spelar i AirPods · Varv 3 · 6:57 kvar av 10 min".)
 struct ReadingPlayerView: View {
     let model: RepetitionModel
     let reader: ReadingPlayer
@@ -326,115 +364,138 @@ struct ReadingPlayerView: View {
     }
     #endif
 
-    // MARK: Top
+    // MARK: Top (Ke111 §5.1–§5.2)
 
-    private var place: String { String(localized: "Mening \(min(reader.sentenceIndex + 1, reader.sentenceCount)) av \(reader.sentenceCount)") }
-
-    /// A115 (D203, Ke69 `spelar.png`): a text from "Säg i AirPods". The player says that it plays, all the time it
-    /// does, and how much is left of the repetition.
+    /// A text from "Säg i AirPods" (a band too): it has its card on Start, so its player can be hidden while it plays.
     private var isSaying: Bool { session.saying != nil }
 
-    /// "● Spelar i AirPods" while sound is playing; otherwise what is true instead.
-    @ViewBuilder
-    private var sayingIndicator: some View {
-        let plays = reader.phase == .reading && !reader.isPaused
-        HStack(spacing: 6) {
-            // Kelly S1: not red (red is recording in iOS, and the microphone is not used): the accent colour.
-            Circle().fill(plays ? Color.accentColor : Color.secondary).frame(width: 8, height: 8).accessibilityHidden(true)
-            Text(plays ? String(localized: "Spelar i AirPods") : reader.isAtEnd ? String(localized: "Klart") : reader.isPaused ? String(localized: "Pausad") : String(localized: "Spelar inte"))
-                .font(.subheadline.weight(.semibold))
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
+    /// A112 (D200, Kelly U2): reading aloud is off and this part has no sound. The text is read on the screen and the
+    /// sentence is moved by hand (the buttons, the presses, a tap on a sentence).
+    private var readsByHand: Bool {
+        reader.phase == .waitingForAudio && model.soundIsNotComing(drill)
     }
 
-    /// "Varv 3 · 7:12 kvar av 10 min" while it repeats, else "Mening 2 av 5".
-    @ViewBuilder
-    private var placeLine: some View {
-        if let minutes = session.saying?.repeatMinutes {
-            TimelineView(.periodic(from: .now, by: 1)) { _ in
-                let left = session.repeatSecondsLeft
-                Text(verbatim: left > 0 ? String(localized: "Varv \(session.readingLap) · \(SayText.clock(left)) kvar av \(SayText.howLong(minutes))")
-                                        : String(localized: "Varv \(session.readingLap) · sista varvet"))
-            }
-        } else {
-            Text(verbatim: place)
-        }
+    private var state: PlayerLook.State {
+        PlayerLook.state(atEnd: reader.isAtEnd, paused: reader.isPaused, waiting: reader.phase == .waitingForAudio,
+                         soundIsNotComing: model.soundIsNotComing(drill))
+    }
+
+    /// What the text is called: a text from "Säg i AirPods" by its first line, a band's clip by its own name, a
+    /// text made in Nytt prov by its title.
+    private var title: String {
+        guard isSaying else { return drill.title }
+        if model.playingBandClip != nil, let clip = reader.currentSection?.title { return clip }
+        return SayText.name(drill.saidText)
+    }
+
+    /// The text goes round (for a time, or until it is stopped): the place is the round.
+    private var lap: Int? {
+        guard let saying = session.saying, saying.repeatMinutes != nil || saying.untilStopped else { return nil }
+        return session.readingLap
     }
 
     private var top: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 8) {
             if canFold {
                 // The same handle as on the system's sheets: this can be pulled down.
                 Capsule().fill(LumenColor.secondaryText.opacity(0.4)).frame(width: 36, height: 5).accessibilityHidden(true)
             }
             ZStack {
-                Text(verbatim: drill.title)
-                    .font(.subheadline)
-                    .foregroundStyle(LumenColor.secondaryText)
-                    .lineLimit(1)
-                    .padding(.horizontal, 84)
-                    .accessibilityHidden(typeSize.isAccessibilitySize)
-                    .opacity(typeSize.isAccessibilitySize ? 0 : 1)
+                VStack(spacing: 1) {
+                    if !typeSize.isAccessibilitySize { // the largest text: the state, which is the news, has the row
+                        Text(verbatim: title)
+                            .font(.headline)
+                            .lineLimit(1)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                    Text(verbatim: PlayerLook.word(state, phoneVoice: model.isReadByPhone(drill)))
+                        .font(.footnote)
+                        .foregroundStyle(LumenColor.secondaryText)
+                        .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+                        .minimumScaleFactor(0.85)
+                        .multilineTextAlignment(.center)
+                        .accessibilityIdentifier("reading.state")
+                }
+                .padding(.horizontal, 76)
+                .accessibilityElement(children: .combine)
                 HStack {
-                    Button("Avsluta") { model.end() }
-                        .accessibilityHint("Avslutar uppläsningen. Du fortsätter från samma mening nästa gång.")
-                    Spacer()
-                    // A150 (D231): a text from "Säg i AirPods" plays on its card on Start, and a tap on the card brought
-                    // this player up from below. It goes back down the same way and the text plays on; before this the
-                    // only way out was Avsluta, which stops it.
-                    if isSaying, !reader.isAtEnd, !model.isReadingAloudOff(drill) {
+                    // A150 (D231): a text from "Säg i AirPods" plays on its card on Start. The arrow takes the player
+                    // down and the text plays on. (A text opened from its own page has no card to go down to, so it
+                    // has no arrow: nothing may play without being seen.)
+                    if canFold {
                         Button {
                             model.showsPlayer = false
                         } label: {
                             Image(systemName: "chevron.down")
-                                .font(.body.weight(.semibold))
+                                .font(.system(size: 22, weight: .semibold))
                                 .frame(minWidth: 44, minHeight: 44)
                                 .contentShape(Rectangle())
                         }
-                        .accessibilityLabel("Tillbaka till Start")
+                        .accessibilityLabel(PlayerLook.hide)
                         .accessibilityHint("Texten spelas vidare.")
+                        .accessibilityIdentifier("reading.hide")
+                    }
+                    Spacer()
+                    if !reader.isAtEnd { // at the end Klar closes it, under Börja om
+                        Button {
+                            model.end()
+                        } label: {
+                            Text("Stoppa").lineLimit(1).fixedSize()
+                                .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
+                                .contentShape(Rectangle())
+                        }
+                        .accessibilityHint("Stoppar uppläsningen. Du fortsätter från samma mening nästa gång.")
+                        .accessibilityIdentifier("reading.stop")
                     }
                 }
+                .padding(.horizontal, 14)
             }
-            VStack(spacing: 8) {
-                if isSaying { sayingIndicator }
-                HStack(alignment: .firstTextBaseline) {
-                    placeLine.monospacedDigit()
-                    Spacer(minLength: 8)
-                    if let heading = reader.currentHeading, !typeSize.isAccessibilitySize {
-                        Text(verbatim: heading).lineLimit(1)
-                    }
-                }
-                .font(.subheadline)
-                .foregroundStyle(LumenColor.secondaryText)
-                ProgressView(value: Double(min(reader.sentenceIndex + 1, reader.sentenceCount)),
-                             total: Double(max(reader.sentenceCount, 1)))
-                    .tint(Color.primary)
-                    .accessibilityHidden(true)
-            }
-            .accessibilityElement(children: .combine)
+            lineAndPlace.padding(.horizontal, 24)
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 12)
+        .padding(.top, 10)
         .padding(.bottom, 8)
-        .readableWidth() // Ke110 §2.3 (D335): Avsluta and the line stand where the text does on a wide screen
+        .readableWidth() // Ke110 §2.3 (D335): the top stands where the text does on a wide screen
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .contentShape(Rectangle())
         .gesture(foldGesture)
     }
 
-    // MARK: The text
+    /// Ke111 §5.2: the thin line, and under it where the text is and how much is left. The clock is asked once a
+    /// second (the core's time is not something the view is told about).
+    private var lineAndPlace: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { _ in
+            let clip = model.playingBandClip
+            let place = PlayerLook.place(clip: clip, lap: lap, sentence: reader.sentenceIndex, count: reader.sentenceCount)
+            let left = PlayerLook.timeLeft(atEnd: reader.isAtEnd, untilStopped: session.saying?.untilStopped == true,
+                                           repeats: session.saying?.repeatMinutes != nil,
+                                           repeatLeft: session.repeatSecondsLeft, onceLeft: session.readingSecondsLeft)
+            VStack(spacing: 6) {
+                ThinLine(fraction: PlayerLook.fraction(atEnd: reader.isAtEnd, sentence: reader.sentenceIndex, count: reader.sentenceCount,
+                                                       time: clip == nil ? reader.wholeTime : nil))
+                HStack(alignment: .firstTextBaseline) {
+                    Text(verbatim: place).accessibilityIdentifier("reading.place")
+                    Spacer(minLength: 8)
+                    if let left { Text(verbatim: left).accessibilityIdentifier("reading.left") }
+                }
+                .font(.footnote)
+                .monospacedDigit()
+                .lineLimit(1)
+                .foregroundStyle(LumenColor.secondaryText)
+            }
+            .accessibilityElement(children: .combine)
+        }
+    }
+
+    // MARK: The text (Ke111 §5.3)
 
     private var text: some View {
         SentenceText(parts: reader.parts, current: reader.sentenceIndex, paused: reader.isPaused,
                      large: !typeSize.isAccessibilitySize, // the largest sizes: the body size is already big
-                     monospaced: isSaying,
                      scrolls: true, follows: $follows) { sentence in
             follows = true
             session.read(from: sentence)
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal, 20) // 24 with the room the text keeps for its mark
         // Kelly Ke64 L6: the row above the sentence fades out under the progress line instead of being cut off.
         .mask {
             VStack(spacing: 0) {
@@ -463,35 +524,31 @@ struct ReadingPlayerView: View {
         .accessibilityAction(named: "Förra meningen") { session.press(.pauseToggle) }
     }
 
-    /// Ke63 `spelare-slut.png`: the text does not start over by itself.
+    /// Ke111 §5.7 (`slut.png`): the text does not start over by itself. Börja om and Klar are at the bottom.
     private var ended: some View {
         ContentUnavailableView {
-            Label("Slut på texten", systemImage: "text.alignleft")
-        } description: {
-            Text("Du har lyssnat igenom hela \(drill.title).")
-                .foregroundStyle(LumenColor.secondaryText) // D337: the system's grey here was 3.3:1 on white
-        } actions: {
-            Button {
-                follows = true
-                session.readFromStart()
-            } label: {
-                FilledButtonLabel { Text("Börja om").font(.headline).padding(.horizontal, 24) }
+            Label {
+                Text(verbatim: PlayerLook.endTitle).font(.title2.bold())
+            } icon: {
+                Image(systemName: "text.alignleft")
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+        } description: {
+            Text(verbatim: PlayerLook.endLine(title: title))
+                .foregroundStyle(LumenColor.secondaryText) // D337: the system's grey here was 3.3:1 on white
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    // MARK: Bottom
+    // MARK: Bottom (Ke111 §5.4–§5.7)
 
-    /// What the screen says under the text: paused, waiting for the sound, or nothing.
+    /// What the screen says above the buttons: where it goes on from, why the sound waits, or nothing.
     private var statusLine: String? {
         if reader.isAtEnd { return nil }
-        if reader.isPaused, !readsByHand { return String(localized: "Pausad. Fortsätter från början av meningen.") }
+        if reader.isPaused, !readsByHand { return PlayerLook.resumesLine }
         if reader.phase == .waitingForAudio {
             if let problem = model.audio.problem(for: drill) { return problem }
-            return model.isOffline ? String(localized: "Ingen internetanslutning. Resten av texten kommer när du är uppkopplad.") : String(localized: "Gör ljudet …")
+            // "Gör ljudet …" stands under the title; only what is not as usual is said here.
+            return model.isOffline ? String(localized: "Ingen internetanslutning. Resten av texten kommer när du är uppkopplad.") : nil
         }
         return nil
     }
@@ -504,26 +561,31 @@ struct ReadingPlayerView: View {
                     .foregroundStyle(LumenColor.secondaryText)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("reading.status")
             }
-            if !reader.isAtEnd {
-                HStack(spacing: 44) {
-                    control("backward.fill", String(localized: "Förra meningen"), size: 26) { session.press(.pauseToggle) }
+            if reader.isAtEnd {
+                endButtons
+            } else {
+                HStack(spacing: 46) {
+                    control("backward.fill", String(localized: "Förra meningen"), size: 28) { session.press(.pauseToggle) }
                     if !readsByHand { // A112 (Kelly U2): nothing plays, so there is nothing to pause
-                        control(reader.isPaused ? "play.fill" : "pause.fill", reader.isPaused ? String(localized: "Fortsätt") : String(localized: "Pausa"), size: 44) {
+                        control(reader.isPaused ? "play.fill" : "pause.fill", reader.isPaused ? String(localized: "Fortsätt") : String(localized: "Pausa"), size: 48) {
                             session.press(.long)
                         }
                         .frame(minWidth: 64, minHeight: 64)
                     }
-                    control("forward.fill", String(localized: "Nästa mening"), size: 26) { session.press(.short) }
+                    control("forward.fill", String(localized: "Nästa mening"), size: 28) { session.press(.short) }
                 }
                 .frame(minHeight: 64)
                 .foregroundStyle(Color.primary)
+                // As for the questions (Kelly S2): with the largest text the presses are on the control check and
+                // the buttons say the same, so the text gets the room.
+                if !typeSize.isAccessibilitySize {
+                    PressesRow(titles: PlayerLook.presses(paused: reader.isPaused, byHand: readsByHand))
+                }
             }
-            // As for the questions (Kelly S2): with the largest text the presses are on the control check and the
-            // buttons say the same, so the text gets the room.
-            if !typeSize.isAccessibilitySize || reader.isAtEnd { PressesRow(titles: presses) }
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal, 24)
         .padding(.top, 12)
         .padding(.bottom, 8)
         .readableWidth() // Ke110 §2.3 (D335): in the column, like the text above it
@@ -531,19 +593,24 @@ struct ReadingPlayerView: View {
         .background(Color(.systemBackground))
     }
 
-    /// A112 (D200, Kelly U2): reading aloud is off and this part has no sound. The text is read on the screen and the
-    /// sentence is moved by hand (the buttons, the presses, a tap on a sentence).
-    private var readsByHand: Bool {
-        reader.phase == .waitingForAudio && model.soundIsNotComing(drill)
-    }
-
-    /// Ke63 §5: what the AirPods' presses do now.
-    private var presses: [(event: RepetitionEvent, dots: Int, title: String)] {
-        let previous: (event: RepetitionEvent, dots: Int, title: String) = (.pauseToggle, 3, String(localized: "Förra meningen"))
-        if readsByHand { return [(event: .short, dots: 2, title: String(localized: "Nästa mening")), previous] }
-        if reader.isAtEnd { return [(event: .long, dots: 1, title: String(localized: "Börja om")), previous] }
-        return [(event: .long, dots: 1, title: reader.isPaused ? String(localized: "Fortsätt") : String(localized: "Paus")),
-                (event: .short, dots: 2, title: String(localized: "Nästa mening")), previous]
+    /// Ke111 §5.7: the filled Börja om and, under it, Klar, which closes the player.
+    private var endButtons: some View {
+        VStack(spacing: 4) {
+            Button {
+                follows = true
+                session.readFromStart()
+            } label: {
+                FilledButtonLabel { Text("Börja om").font(.headline).frame(maxWidth: .infinity) }
+            }
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
+            .controlSize(.large)
+            .frame(maxWidth: 440) // Ke110: a main button is not wider than this on a wide screen
+            .accessibilityIdentifier("reading.restart")
+            Button("Klar") { model.end() }
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("reading.done")
+        }
     }
 
     private func control(_ symbol: String, _ label: String, size: CGFloat, action: @escaping () -> Void) -> some View {
@@ -555,5 +622,29 @@ struct ReadingPlayerView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
+    }
+}
+
+/// Ke111 §5.2 and §6: the thin line that says how far a text has come: the accent on the system's quiet fill.
+/// 4 points in the player, 3 on the card on Start. For the eye; the words under it say the same to VoiceOver.
+struct ThinLine: View {
+    var fraction: Double
+    var height: CGFloat = 4
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+
+    var body: some View {
+        Capsule()
+            .fill(Color(.systemFill))
+            .frame(height: height)
+            .overlay(alignment: .leading) {
+                GeometryReader { box in
+                    let width = box.size.width * min(max(fraction, 0), 1)
+                    Capsule()
+                        .fill(Color.accentColor)
+                        .frame(width: width > 0 ? max(width, height) : 0)
+                }
+            }
+            .animation(SayMotion.reduces(systemReduceMotion) ? nil : .linear(duration: 0.3), value: fraction)
+            .accessibilityHidden(true)
     }
 }

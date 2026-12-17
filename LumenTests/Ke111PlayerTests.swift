@@ -1,0 +1,104 @@
+import Foundation
+import Testing
+@testable import Lumen
+
+/// Ke111 §5–§6 (D335, Kelly's review `docs/design/genomgang-1-1.md`): the one player for every text that is read
+/// aloud. What it says and where its line stands is decided in `PlayerLook`, tested here without views or sound.
+@MainActor
+@Suite struct Ke111PlayerTests {
+    // MARK: The state under the title
+
+    @Test func theStateIsOneOfFewWords() {
+        #expect(PlayerLook.state(atEnd: false, paused: false, waiting: false, soundIsNotComing: false) == .playing)
+        #expect(PlayerLook.state(atEnd: false, paused: true, waiting: false, soundIsNotComing: false) == .paused)
+        #expect(PlayerLook.state(atEnd: true, paused: true, waiting: false, soundIsNotComing: false) == .done)
+        #expect(PlayerLook.state(atEnd: false, paused: false, waiting: true, soundIsNotComing: false) == .makingSound)
+        // The sound is not coming: the text is read on the screen, and nothing says that it plays.
+        #expect(PlayerLook.state(atEnd: false, paused: false, waiting: true, soundIsNotComing: true) == .byHand)
+        // A pause while the sound is being made is still a pause.
+        #expect(PlayerLook.state(atEnd: false, paused: true, waiting: true, soundIsNotComing: false) == .paused)
+    }
+
+    @Test func theStateIsSaidInKellysWords() {
+        #expect(PlayerLook.word(.playing) == "Spelar i AirPods")
+        #expect(PlayerLook.word(.paused) == "Pausad")
+        #expect(PlayerLook.word(.done) == "Klart")
+        #expect(PlayerLook.word(.makingSound) == "Gör ljudet …")
+        #expect(PlayerLook.word(.byHand) == "Spelar inte")
+        // Ke111 §11: while the phone's own voice reads, the player says so.
+        #expect(PlayerLook.word(.playing, phoneVoice: true) == "Spelar i AirPods · Telefonens röst")
+        #expect(PlayerLook.word(.paused, phoneVoice: true) == "Pausad")
+    }
+
+    // MARK: Under the line
+
+    @Test func thePlaceIsTheSentenceTheClipOrTheRound() {
+        #expect(PlayerLook.place(clip: nil, lap: nil, sentence: 2, count: 4) == "Mening 3 av 4")
+        #expect(PlayerLook.place(clip: nil, lap: nil, sentence: 9, count: 4) == "Mening 4 av 4") // never past the end
+        #expect(PlayerLook.place(clip: (2, 3), lap: 5, sentence: 0, count: 9) == "Klipp 2 av 3")
+        #expect(PlayerLook.place(clip: nil, lap: 3, sentence: 0, count: 9) == "Varv 3")
+        #expect(!PlayerLook.place(clip: nil, lap: nil, sentence: 0, count: 2).contains("Stycke"))
+    }
+
+    @Test func theTimeLeftIsTheTextsOrTheRepetitions() {
+        // Read once: about what is left of the text.
+        #expect(PlayerLook.timeLeft(atEnd: false, untilStopped: false, repeats: false, repeatLeft: 0, onceLeft: 21) == "0:21 kvar")
+        // Nothing can be said (in pace, or no text): no number that is made up.
+        #expect(PlayerLook.timeLeft(atEnd: false, untilStopped: false, repeats: false, repeatLeft: 0, onceLeft: nil) == nil)
+        // For a quarter of an hour: what is left of the quarter.
+        #expect(PlayerLook.timeLeft(atEnd: false, untilStopped: false, repeats: true, repeatLeft: 417, onceLeft: 21) == "6:57 kvar")
+        #expect(PlayerLook.timeLeft(atEnd: false, untilStopped: false, repeats: true, repeatLeft: 0, onceLeft: 21) == "sista varvet")
+        // Until it is stopped there is no end to count down to.
+        #expect(PlayerLook.timeLeft(atEnd: false, untilStopped: true, repeats: false, repeatLeft: 0, onceLeft: 21) == nil)
+        #expect(PlayerLook.timeLeft(atEnd: true, untilStopped: false, repeats: false, repeatLeft: 0, onceLeft: 0) == nil)
+    }
+
+    // MARK: The line
+
+    @Test func theLineFollowsTheTimeWhenItIsKnown() {
+        #expect(PlayerLook.fraction(atEnd: false, sentence: 2, count: 4, time: (30, 120)) == 0.25)
+        #expect(PlayerLook.fraction(atEnd: false, sentence: 2, count: 4, time: nil) == 0.5) // the sentences before this one
+        #expect(PlayerLook.fraction(atEnd: true, sentence: 0, count: 4, time: (1, 120)) == 1)
+        #expect(PlayerLook.fraction(atEnd: false, sentence: 0, count: 0, time: nil) == 0)
+        #expect(PlayerLook.fraction(atEnd: false, sentence: 2, count: 4, time: (500, 120)) == 1) // never past the end
+        #expect(PlayerLook.fraction(atEnd: false, sentence: 2, count: 4, time: (5, 0)) == 0.5) // no length: the sentences
+        #expect(PlayerLook.fraction(atEnd: false, sentence: -3, count: 4, time: nil) == 0)
+    }
+
+    // MARK: The presses
+
+    @Test func thePressesAreThreeShortWords() {
+        #expect(PlayerLook.presses(paused: false, byHand: false).map(\.title) == ["Paus", "Nästa", "Förra"])
+        #expect(PlayerLook.presses(paused: true, byHand: false).map(\.title) == ["Fortsätt", "Nästa", "Förra"])
+        #expect(PlayerLook.presses(paused: false, byHand: false).map(\.dots) == [1, 2, 3])
+        // Nothing plays, so there is nothing to pause: the sentence is moved by hand.
+        #expect(PlayerLook.presses(paused: false, byHand: true).map(\.title) == ["Nästa", "Förra"])
+        #expect(PlayerLook.presses(paused: false, byHand: true).map(\.dots) == [2, 3])
+    }
+
+    // MARK: The words
+
+    @Test func theWordsAreKellys() {
+        #expect(PlayerLook.resumesLine == "Fortsätter från början av meningen.")
+        #expect(PlayerLook.endTitle == "Slut på texten")
+        #expect(PlayerLook.endLine(title: "Fotosyntesen") == "Du har lyssnat på hela Fotosyntesen.")
+        #expect(PlayerLook.hide == "Göm spelaren")
+        func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
+        #expect(en("Fortsätter från början av meningen.") == "Resumes from the start of the sentence.")
+        #expect(String(format: en("Du har lyssnat på hela %@."), "Fotosyntesen") == "You've listened to all of Fotosyntesen.")
+        #expect(en("Göm spelaren") == "Hide player")
+        #expect(String(format: en("Varv %lld"), 3) == "Round 3")
+        #expect(en("Förra") == "Back")
+        #expect(en("sista varvet") == "last round")
+    }
+
+    // MARK: The play card on Start (§6)
+
+    @Test func theCardSaysTheSentenceAndTheTimeLeft() {
+        #expect(PlayerLook.cardLine(clip: nil, sentence: 3, count: 12, timeLeft: "0:21 kvar", phoneVoice: false, paused: false)
+                == "Mening 4 av 12 · 0:21 kvar")
+        #expect(PlayerLook.cardLine(clip: (2, 3), sentence: 0, count: 5, timeLeft: nil, phoneVoice: false, paused: false) == "Klipp 2 av 3")
+        #expect(PlayerLook.cardLine(clip: nil, sentence: 0, count: 2, timeLeft: nil, phoneVoice: true, paused: true)
+                == "Mening 1 av 2 · Telefonens röst · pausad")
+    }
+}

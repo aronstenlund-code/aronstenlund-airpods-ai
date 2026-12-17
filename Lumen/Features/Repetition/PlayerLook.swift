@@ -1,0 +1,101 @@
+import Foundation
+
+/// Ke111 §5–§6 (D335, Kelly's review `docs/design/genomgang-1-1.md`): the one player for every text that is read
+/// aloud (Säg i AirPods, Läs upp texten, a photo's notes) and its card on Start. What they say and where the line
+/// stands is decided here and tested without views (`Ke111PlayerTests`). The sound itself is the core's.
+@MainActor
+enum PlayerLook {
+    // MARK: The state under the title
+
+    enum State: Equatable {
+        case playing, paused, done
+        /// The first sound is being made or fetched.
+        case makingSound
+        /// The sound is not coming (the voice service is out, no network): the text is read on the screen and the
+        /// sentence is moved by hand. Nothing says that it plays.
+        case byHand
+    }
+
+    static func state(atEnd: Bool, paused: Bool, waiting: Bool, soundIsNotComing: Bool) -> State {
+        if atEnd { return .done }
+        if waiting, soundIsNotComing { return .byHand }
+        if paused { return .paused }
+        return waiting ? .makingSound : .playing
+    }
+
+    /// "Spelar i AirPods" / "Pausad" / "Klart". While the phone's own voice reads the player says so (Ke111 §11): it
+    /// is why it sounds different.
+    static func word(_ state: State, phoneVoice: Bool = false) -> String {
+        switch state {
+        case .playing: phoneVoice ? SayText.playingLine(voice: SayText.phoneVoiceName) : SayText.playingLine(voice: nil)
+        case .paused: String(localized: "Pausad")
+        case .done: String(localized: "Klart")
+        case .makingSound: String(localized: "Gör ljudet …")
+        case .byHand: String(localized: "Spelar inte")
+        }
+    }
+
+    // MARK: Under the line
+
+    /// Left: "Mening 3 av 4"; a band is "Klipp 2 av 3"; a text that goes round is "Varv 3". Never "Stycke".
+    /// `sentence` is 0-based.
+    static func place(clip: (clip: Int, of: Int)?, lap: Int?, sentence: Int, count: Int) -> String {
+        if let clip { return SayBandText.place(clip.clip, of: clip.of) }
+        if let lap { return String(localized: "Varv \(lap)") }
+        let total = max(count, 1)
+        return SayStartText.sentence(min(max(sentence, 0) + 1, total), of: total)
+    }
+
+    /// Right: "0:21 kvar". Of the text when it is read once (nil when nothing can be said: no number is made up),
+    /// of the chosen time when it goes round for a time ("sista varvet" when the time is out and the round is read
+    /// to its end). Nothing until it is stopped, and nothing at the end.
+    static func timeLeft(atEnd: Bool, untilStopped: Bool, repeats: Bool, repeatLeft: TimeInterval, onceLeft: TimeInterval?) -> String? {
+        if atEnd || untilStopped { return nil }
+        if repeats { return repeatLeft > 0 ? left(repeatLeft) : String(localized: "sista varvet") }
+        return onceLeft.map(left)
+    }
+
+    private static func left(_ seconds: TimeInterval) -> String { String(localized: "\(SayText.clock(seconds)) kvar") }
+
+    // MARK: The line
+
+    /// How far the thin line has come, 0…1. By the text's own time when a file is open (`ReadingPlayer.wholeTime`),
+    /// else by the sentences before the one that is read. Full at the end.
+    static func fraction(atEnd: Bool, sentence: Int, count: Int, time: (elapsed: TimeInterval, duration: TimeInterval)?) -> Double {
+        if atEnd { return 1 }
+        if let time, time.duration > 0 { return min(max(time.elapsed / time.duration, 0), 1) }
+        guard count > 0 else { return 0 }
+        return Double(min(max(sentence, 0), count)) / Double(count)
+    }
+
+    // MARK: The presses
+
+    /// What the AirPods' presses do now, in three short words (Ke111 §5.5, §11: two presses are the next sentence
+    /// and three the one before, in every text).
+    static func presses(paused: Bool, byHand: Bool) -> [(event: RepetitionEvent, dots: Int, title: String)] {
+        let next: (event: RepetitionEvent, dots: Int, title: String) = (.short, 2, String(localized: "Nästa"))
+        let previous: (event: RepetitionEvent, dots: Int, title: String) = (.pauseToggle, 3, String(localized: "Förra"))
+        if byHand { return [next, previous] } // nothing plays, so there is nothing to pause
+        return [(event: .long, dots: 1, title: paused ? String(localized: "Fortsätt") : String(localized: "Paus")), next, previous]
+    }
+
+    // MARK: The words
+
+    /// Above the buttons while it is paused (D164: it goes on from the sentence's beginning).
+    static var resumesLine: String { String(localized: "Fortsätter från början av meningen.") }
+    static var endTitle: String { String(localized: "Slut på texten") }
+    static func endLine(title: String) -> String { String(localized: "Du har lyssnat på hela \(title).") }
+    /// VoiceOver's word for the arrow that takes the player down while the text plays on.
+    static var hide: String { String(localized: "Göm spelaren") }
+
+    // MARK: The card on Start (§6)
+
+    /// "Mening 4 av 12 · 0:21 kvar"; a band's clip is "Klipp 2 av 3". That the phone's own voice reads is said: it
+    /// is why it sounds different (Toby's T64).
+    static func cardLine(clip: (clip: Int, of: Int)?, sentence: Int, count: Int, timeLeft: String?, phoneVoice: Bool, paused: Bool) -> String {
+        var words = [place(clip: clip, lap: nil, sentence: sentence, count: count)]
+        if let timeLeft { words.append(timeLeft) }
+        if phoneVoice { words.append(SayText.phoneVoiceName) }
+        return words.joined(separator: " · ") + (paused ? String(localized: " · pausad") : "")
+    }
+}

@@ -375,6 +375,8 @@ struct SayInAirPodsField: View {
     @State private var cleared: String?
     /// A172 (Ke98 §5): the line about the AirPods' presses is said the first time a text of several parts plays.
     @AppStorage("say.seenTaps") private var seenTaps = false
+    /// The row about the presses stood on the screen for the text that plays.
+    @State private var tapsWereShown = false
     /// A173 (K126): "Skriv åt mig" asks what the text should be about; "Sammanfatta" works on the text in the field.
     @State private var askingTopic = false
     @State private var isSummarizing = false
@@ -632,7 +634,7 @@ struct SayInAirPodsField: View {
             setStage()
             // What was counted while it played shows in the capsule when it has stopped.
             if !plays { Task { await model.refreshQuota() } }
-            if !plays, noteParts.count > 1 { seenTaps = true } // A172: the line has been there for one text
+            if !plays, tapsWereShown { seenTaps = true } // A172: the line has been there for one text
             // A text that has played and stopped leaves no press waiting: Spela can be pressed again, whatever became
             // of the answer that press waited for.
             if !plays, isStarting {
@@ -785,7 +787,9 @@ struct SayInAirPodsField: View {
     private var faces: some View {
         if let playing {
             playCard(playing.reader, playing.drill).transition(SayMotion.appear)
-            if fieldIsPlaying, noteParts.count > 1, !seenTaps { // A172 (Ke98 §5): the first time, what the AirPods do here
+            // A172 (Ke98 §5): the first time, what the AirPods do here. D339: the presses step by sentence in every
+            // text, so the row is there for every text of more than one sentence.
+            if fieldIsPlaying, playing.reader.sentenceCount > 1, !seenTaps {
                 Text(verbatim: NoteText.taps)
                     .font(.footnote)
                     .foregroundStyle(LumenColor.secondaryText)
@@ -793,6 +797,7 @@ struct SayInAirPodsField: View {
                     .padding(.horizontal, 4)
                     .accessibilityIdentifier("say.taps")
                     .transition(SayMotion.appear)
+                    .onAppear { tapsWereShown = true }
             }
         }
         switch stand {
@@ -1226,9 +1231,14 @@ struct SayInAirPodsField: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
-            if !waiting, model.playingBandClip == nil {
-                ProgressView(value: Double(min(reader.sentenceIndex + 1, reader.sentenceCount)), total: Double(max(reader.sentenceCount, 1)))
-                    .accessibilityHidden(true)
+            if !waiting {
+                // Ke111 §6: where it is, as a line of 3 points (the player's own line, a little thinner).
+                TimelineView(.periodic(from: .now, by: 1)) { _ in
+                    ThinLine(fraction: PlayerLook.fraction(atEnd: reader.isAtEnd, sentence: reader.sentenceIndex, count: reader.sentenceCount,
+                                                           time: model.playingBandClip == nil ? reader.wholeTime : nil),
+                             height: 3)
+                }
+                .padding(.top, 2)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1240,23 +1250,14 @@ struct SayInAirPodsField: View {
                                                                            once: playsOnce, untilStopped: playsWithoutEnd))
     }
 
-    /// "Mening 4 av 12 · 0:21 kvar"; a band's clip is "Klipp 2 av 3". The time is there while the text goes round for
-    /// a time (a text read once has no time that counts down, A173). That the phone's own voice reads is said: it is
-    /// why it sounds different (Toby's T64).
+    /// "Mening 4 av 12 · 0:21 kvar"; a band's clip is "Klipp 2 av 3". The time is the text's own when it is read once
+    /// (about, from the core, D339) and the chosen time's when it goes round; "Upprepas tills du stoppar" has no end.
     private func playCardLine(_ reader: ReadingPlayer, _ drill: Drill) -> String {
-        var words: [String] = []
-        if let clip = model.playingBandClip {
-            words.append(SayBandText.place(clip.clip, of: clip.of))
-        } else {
-            words.append(SayStartText.sentence(min(reader.sentenceIndex + 1, reader.sentenceCount), of: reader.sentenceCount))
-        }
-        if playsWithoutEnd {
-            words.append(SayStartText.untilStopped)
-        } else if !playsOnce {
-            words.append(String(localized: "\(SayText.clock(model.session.repeatSecondsLeft)) kvar"))
-        }
-        if model.isReadByPhone(drill) { words.append(SayText.phoneVoiceName) }
-        return words.joined(separator: " · ") + (reader.isPaused ? String(localized: " · pausad") : "")
+        let left = playsWithoutEnd ? SayStartText.untilStopped
+            : PlayerLook.timeLeft(atEnd: reader.isAtEnd, untilStopped: false, repeats: !playsOnce,
+                                  repeatLeft: model.session.repeatSecondsLeft, onceLeft: model.session.readingSecondsLeft)
+        return PlayerLook.cardLine(clip: model.playingBandClip, sentence: reader.sentenceIndex, count: reader.sentenceCount,
+                                   timeLeft: left, phoneVoice: model.isReadByPhone(drill), paused: reader.isPaused)
     }
 
     /// A173 (Ke99 §4): "En gång": the text is read once and then it stops.
