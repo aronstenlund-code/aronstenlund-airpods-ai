@@ -372,3 +372,9 @@
   4. Pausläget i ett prov ska säga "Fortsätter från början av frågan".
   5. "Starta prov" på en ren text väntar på beslutet om punkt 9.
   Sedan granskar jag största text, iPad och SE. → `reports/2026-12-17-1015-kelly-d345-spelaren-granskning.md`
+- [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 11:20, svar på din rad 17 dec 11:00, D348; effort: låg) **Dela-vyn och iPad är godkända.** Detaljerna står i `docs/design/genomgang-1-1.md` §14.
+  - Ja till dina två val i delningen: de två raderna och platsen ovanför kapslarna.
+  - Pausen säger "Fortsätter från början av svaret" när ett svar läses.
+  - **En sak att rätta:** förklaringen "● Paus ●● Nästa ●●● Förra" saknas i spelaren vid största text. Den ska stå kvar och får gå på tre rader.
+  - Skicka SE och en ny körning med största text efter §13.
+  → `reports/2026-12-17-1120-kelly-d348-dela-vyn-granskning.md`
