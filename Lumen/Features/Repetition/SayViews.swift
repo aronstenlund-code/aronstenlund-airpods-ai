@@ -387,6 +387,8 @@ struct SayInAirPodsField: View {
     @State private var cleared: String?
     /// D340: the text that a share replaced, and whether it is under Senaste; the row under the field gives it back.
     @State private var replacedByShare: SayShare.Replaced?
+    /// Ke111 §16: the row is about a page from Kolla texten, which starts to play at once: that start leaves the row.
+    @State private var shareRowIsForPage = false
     /// D340: the field is on the screen (not under an opened exam's page).
     @State private var isShown = false
     /// D340: VoiceOver goes to Spela i AirPods when a shared text has come into the field.
@@ -467,7 +469,8 @@ struct SayInAirPodsField: View {
               waitNote: waitNote, picked: picked?.voiceID, materialNote: materialNote, hasPlayed: hasPlayed,
               canRetry: canRetry, isStarting: isStarting, isReading: isReadingMaterial, hasVoices: !model.sayVoices.isEmpty,
                  waitsForSound: playing.map { $0.reader.phase == .waitingForAudio && !$0.reader.hasSounded } ?? false,
-                 canUndo: compression.canUndo || cleared != nil || replacedByShare != nil, rows: choiceRows.count)
+                 canUndo: compression.canUndo || cleared != nil || replacedByShare != nil,
+                 rows: choiceRows.count + (showsMaterialRow ? 1 : 0))
     }
 
     /// A173: a recording and a video are clips, played by the band (A174, `model.band`). Without it (tests and
@@ -500,6 +503,11 @@ struct SayInAirPodsField: View {
     /// Ke111 §2: Spela in and Bifoga en video, as rows under the empty field.
     private var choiceRows: [SayChoice] {
         SayStart.rows(isEmpty: isEmpty, plays: playing != nil, bandShown: bandIsShown, offered: offered)
+    }
+
+    /// Ke111 §16: "Fil eller länk", the last of the rows under the empty field.
+    private var showsMaterialRow: Bool {
+        SayStart.showsMaterialRow(isEmpty: isEmpty, plays: playing != nil, bandShown: bandIsShown)
     }
 
     /// Ke104 (4): the text is shown cut with "…" over the field while it is not written in.
@@ -583,14 +591,22 @@ struct SayInAirPodsField: View {
             .task(id: model.sharedWaits) { await takeShareWhenStartIsInFront() }
             .task(id: replacedByShare) { await dropShareRowInTime() }
             .onChange(of: focused) { _, writes in if writes { replacedByShare = nil } } // the shared text is the pupil's now
-            .onChange(of: isStarting) { _, starts in if starts { replacedByShare = nil } }
+            .onChange(of: isStarting) { _, starts in if starts, !shareRowIsForPage { replacedByShare = nil } }
+            .onChange(of: replacedByShare) { _, row in if row == nil { shareRowIsForPage = false } }
     }
 
     /// The row about a text that is under Senaste goes away by itself (`SayShare.rowSeconds`).
     private func dropShareRowInTime() async {
         guard let replaced = replacedByShare, let seconds = SayShare.rowSeconds(replaced) else { return }
-        try? await Task.sleep(for: .seconds(seconds))
-        if !Task.isCancelled { replacedByShare = nil }
+        // The seconds are counted while Start is in front: a page from Kolla texten starts to play at once, and its
+        // sheet (or the player) may still stand over Start (Ke111 §16).
+        var shown = 0.0
+        while shown < seconds {
+            try? await Task.sleep(for: .milliseconds(500))
+            if Task.isCancelled { return }
+            if isShown, !SayShareScreen.somethingIsOver() { shown += 0.5 }
+        }
+        replacedByShare = nil
     }
 
     private var wholeField: some View {
@@ -868,8 +884,8 @@ struct SayInAirPodsField: View {
     /// what is not as usual, the line that says what happens and what it costs, and "Lägg till fler". Senaste last.
     @ViewBuilder
     private var underField: some View {
-        if !choiceRows.isEmpty {
-            SayChoiceRows(choices: choiceRows) { kind in
+        if !choiceRows.isEmpty || showsMaterialRow {
+            SayChoiceRows(choices: choiceRows, onMaterial: showsMaterialRow ? { pickMaterial($0) } : nil) { kind in
                 focused = false
                 choice = kind
             }
@@ -2077,8 +2093,20 @@ struct SayInAirPodsField: View {
     /// T78 (Toby): "Spela i AirPods" in Kolla texten. The page is what is played: a text that has been played is
     /// under Senaste and gives its place; one that was only written is kept, with the page after it.
     private func playChecked(_ read: String) {
-        text = SayShare.textToPlay(field: text, page: read, recent: model.recentSaid.prefix(3).map(\.noteText))
+        let recent = model.recentSaid.prefix(3).map(\.noteText)
+        // Ke111 §16 (Kelly): the row says where the earlier text is, as after a share.
+        let earlier = SayShare.replacedByPage(field: text, page: read, recent: recent)
+        text = SayShare.textToPlay(field: text, page: read, recent: recent)
+        shareRowIsForPage = earlier != nil
+        replacedByShare = earlier
         playsAfterCheck = true
+    }
+
+    /// Ke111 §16: a row of the menu under "Fil eller länk". No sheet is up, so it is done at once.
+    private func pickMaterial(_ pick: SayAfterSheet) {
+        focused = false
+        afterSheet = pick
+        doAfterSheet()
     }
 
     /// After what is already there, and never more than the server reads.

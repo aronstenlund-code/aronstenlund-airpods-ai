@@ -11682,6 +11682,16 @@
 "comment": "",
 "file": "RepetitionPlayerView",
 "key": "Fortsätter från början av svaret"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Fil eller länk"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Pdf, Word, bilder eller en webbsida."
 }
 ]
 },

@@ -8918,6 +8918,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Fil eller länk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "File or link"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fil eller länk"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Filen gick inte att läsa.": {
       "extractionState": "manual",
       "localizations": {
@@ -19877,6 +19895,24 @@
           }
         }
       }
+    },
+    "Pdf, Word, bilder eller en webbsida.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "PDF, Word, pictures or a web page."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pdf, Word, bilder eller en webbsida."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
     "Playback (through AirPods while capturing)": {
       "extractionState": "manual",

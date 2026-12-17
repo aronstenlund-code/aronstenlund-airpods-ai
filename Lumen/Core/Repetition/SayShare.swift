@@ -44,6 +44,13 @@ enum SayShare {
         return String((earlier.isInRecent ? page : field + "\n" + page).prefix(SaidText.maxChars))
     }
 
+    /// Ke111 §16 (Kelly): when the page took the place of a text that has been played, the row says where that text
+    /// is ("Din förra text ligger i Senaste · Ångra"), as after a share. Nil when nothing was replaced.
+    static func replacedByPage(field: String, page: String, recent: [String]) -> Replaced? {
+        guard let earlier = replaced(earlier: field, by: page, recent: recent), earlier.isInRecent else { return nil }
+        return earlier
+    }
+
     /// How long the row about the earlier text stands. Six seconds when the text is under Senaste (Kelly). When it
     /// is not (it was written but never played), Ångra is the only way back to it: the row then stands until the
     /// pupil writes in the field or plays.

@@ -35,6 +35,26 @@ import Testing
         #expect(SayShare.textToPlay(field: "Skriven", page: long, recent: []).count == SaidText.maxChars)
     }
 
+    /// Ke111 §16 (Kelly): the row "Din förra text ligger i Senaste · Ångra" when the page took a played text's place.
+    @Test func aPageThatTookAPlayedTextsPlaceSaysWhereThatTextIs() {
+        let row = SayShare.replacedByPage(field: "Gammal text", page: "Sidan", recent: ["Gammal text"])
+        #expect(row == SayShare.Replaced(earlier: "Gammal text", isInRecent: true))
+        #expect(row.flatMap { SayShare.rowSeconds($0) } == 6)
+        // The page came after a text that was only written, or into an empty field: nothing was replaced.
+        #expect(SayShare.replacedByPage(field: "Bara skriven", page: "Sidan", recent: ["Gammal text"]) == nil)
+        #expect(SayShare.replacedByPage(field: "", page: "Sidan", recent: []) == nil)
+    }
+
+    /// Ke111 §16 (Toby's T78): with an empty field "Fil eller länk" is the way to a file, a link and pictures.
+    @Test func fileOrLinkIsARowUnderTheEmptyField() {
+        #expect(SayStart.showsMaterialRow(isEmpty: true, plays: false, bandShown: false))
+        #expect(!SayStart.showsMaterialRow(isEmpty: false, plays: false, bandShown: false)) // then they are under Ändra
+        #expect(!SayStart.showsMaterialRow(isEmpty: true, plays: true, bandShown: false))
+        #expect(!SayStart.showsMaterialRow(isEmpty: true, plays: false, bandShown: true))
+        #expect(SayStartText.fileOrLink == "Fil eller länk")
+        #expect(SayStartText.fileOrLinkLine == "Pdf, Word, bilder eller en webbsida.")
+    }
+
     @Test func aTextThatWasReplacedIsKeptForUndo() {
         // An empty field: nothing was replaced, and nothing is said.
         #expect(SayShare.replaced(earlier: " \n", by: "Ny text", recent: []) == nil)

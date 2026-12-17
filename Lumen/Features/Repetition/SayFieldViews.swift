@@ -127,6 +127,8 @@ struct SayPasteButton: UIViewRepresentable {
 /// the accent colour, the title and one line under it.
 struct SayChoiceRows: View {
     let choices: [SayChoice]
+    /// Ke111 §16 (Kelly): "Fil eller länk" as the last row, with the system's menu. Nil: the row is not there.
+    var onMaterial: ((SayAfterSheet) -> Void)?
     var onChoose: (SayChoice) -> Void
 
     var body: some View {
@@ -136,36 +138,47 @@ struct SayChoiceRows: View {
                 Button {
                     onChoose(kind)
                 } label: {
-                    row(kind)
+                    row(symbol: kind.symbol, title: SayStartText.title(kind), line: SayStartText.line(kind))
                 }
                 .buttonStyle(SayRowStyle())
                 .accessibilityIdentifier("say.choice.\(kind.rawValue)")
+            }
+            if let onMaterial {
+                if !choices.isEmpty { Divider().padding(.leading, 60) }
+                Menu {
+                    Button(String(localized: "Välj bilder"), systemImage: "photo") { onMaterial(.photos) }
+                    Button(SayStartText.addFile, systemImage: "doc") { onMaterial(.file) }
+                    Button(String(localized: "Klistra in länk"), systemImage: "link") { onMaterial(.link) }
+                } label: {
+                    row(symbol: "doc", title: SayStartText.fileOrLink, line: SayStartText.fileOrLinkLine, opensMenu: true)
+                }
+                .accessibilityIdentifier("say.choice.material")
             }
         }
         .background(SayText.field, in: RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
         .clipShape(RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
     }
 
-    private func row(_ kind: SayChoice) -> some View {
+    private func row(symbol: String, title: String, line: String, opensMenu: Bool = false) -> some View {
         HStack(spacing: 14) {
-            Image(systemName: kind.symbol)
+            Image(systemName: symbol)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(LumenColor.onBlue)
                 .frame(width: 30, height: 30)
                 .background(SayText.accent, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: SayStartText.title(kind))
+                Text(verbatim: title)
                     .font(.body)
                     .foregroundStyle(SayText.ink)
-                Text(verbatim: SayStartText.line(kind))
+                Text(verbatim: line)
                     .font(.subheadline)
                     .foregroundStyle(SayText.dim)
             }
             .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 4)
-            Image(systemName: "chevron.right")
+            Image(systemName: opensMenu ? "chevron.up.chevron.down" : "chevron.right")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(Color(.tertiaryLabel))
                 .accessibilityHidden(true)

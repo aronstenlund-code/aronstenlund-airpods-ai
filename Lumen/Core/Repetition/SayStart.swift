@@ -227,6 +227,11 @@ enum SayStart {
         return offered.filter { $0 != .write }
     }
 
+    /// Ke111 §16 (Toby's T78, Kelly): "Fil eller länk", the last row under the empty field. Välj bilder, Lägg till fil
+    /// and Klistra in länk are under Ändra, which is there only when the field has a text; with an empty field this
+    /// row is the way to them.
+    static func showsMaterialRow(isEmpty: Bool, plays: Bool, bandShown: Bool) -> Bool { isEmpty && !plays && !bandShown }
+
     /// The third button under the field. Ke111 §2: "Skriv åt mig" becomes "Sammanfatta" when the text is long enough
     /// to shorten (`SayCompression.offers`), and after it "Ångra".
     enum Helper: Equatable, Sendable { case write, summarize, undo }
@@ -564,6 +569,9 @@ enum SayStartText {
     // Mer
     /// Kelly (review of A173): the two small buttons under Mer have words: "+ Lägg till fil", "Hastighet 1,0×".
     static var addFile: String { String(localized: "Lägg till fil") }
+    /// Ke111 §16 (Kelly): the row under the empty field that opens the menu with pictures, a file and a link.
+    static var fileOrLink: String { String(localized: "Fil eller länk") }
+    static var fileOrLinkLine: String { String(localized: "Pdf, Word, bilder eller en webbsida.") }
     static func speed(_ tempo: String) -> String { String(localized: "Hastighet \(tempo)") }
     static var more: String { String(localized: "Mer") }
     static var less: String { String(localized: "Mindre") }
