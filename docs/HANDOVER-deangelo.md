@@ -22,3 +22,10 @@
 **Arons regler (urval):** korta svar på svenska; kontrollera och öppna nedladdningslänkar; inga automatiska rundor om han inte ber; 0 ElevenLabs i tester; inga kostnader utan ja; när han ska göra något – öppna sidan åt honom och ge exakt klickväg; skilj på möjligt / möjligt med begränsningar / inte möjligt / ej verifierat.
 
 **Logg:** `reports/2026-11-16-deangelo.md`.
+
+## Läge 2026-12-16 22:40 (Deangelo)
+- Webbläsarpanelen får inte längre klicka eller skriva på claude.ai (Claudes egna sidor). Deangelo kan bara läsa sessionernas text, inte prompta dem. Aron klistrar in prompter själv, eller sessionerna väcker sig själva med send_later.
+- Alla EarMind-sessioner har stått still sedan 13 dec 16:15. Inga schemalagda EarMind-rundor finns.
+- Veckogränsen 77 % den 16 dec 22:30 (återställs fredag 16:00). Spara tokens: en session åt gången, Opus 5.5 medium för kod, Sonnet 5.5 för granskning/design/test.
+- Grönt installerbart 1.1-bygge (next, D339): körning 49126334715, artefakt 16682678070. Telefonrader: docs/test/testflight-provlista.md avsnitt 9.
+- Kvar i uppläsningen (D340): telefonens röst som reserv, tre tryck = förra meningen, Dela till EarMind. Kevins D338/D341 på next ej driftsatta (token saknas).

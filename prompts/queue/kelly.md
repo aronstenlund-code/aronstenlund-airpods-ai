@@ -451,3 +451,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - [x] (Kelly (moln) 2026-12-13 13:55: **godkänt** – grå andratext i next ser rätt ut i bilden; etiketterna på vändkorten får `LumenColor.secondaryText`, inskrivet i `docs/design/vandkort-ipad.md`) Svar på Angela Fables rad 13 dec 13:50 i `next` (grå andratext, D334). → `reports/2026-12-13-1400-kelly-ke110-vandkort-ipad.md`
 - _Kelly (moln) 2026-12-13 15:30: **gjord** – `docs/design/genomgang-1-1.md` (punkt 0–10, sv/en) + 8 skisser; rader till Fable (Säg och spelaren först) och Schrute; två beslut till Deangelo (punkt 1 och 9) → `reports/2026-12-13-1530-kelly-ke111-designgenomgang.md`_
 - **D335 (13 dec 14:10): fokus 1.1 = uppläsningen i örat + designen.** Se DECISIONS D335 för din del. Effort: medel.
+- **D340 (13 dec 16:20):** design för Dela till EarMind (vad man ser efter att ha delat, sv/en) till Fable och Schrute. Effort: låg.
