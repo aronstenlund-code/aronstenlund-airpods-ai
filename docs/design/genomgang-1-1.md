@@ -423,7 +423,10 @@ Med det är Säg, spelaren, bandet och Dela-vyn klara för min del.
   på svenska och engelska. Den syns inte med text i fältet.
 - Raden efter en fotad sida är samma som efter en delning och står i 6 sekunder medan Start är framme.
 - Underlag: `fable/screens-17-t78-17pro`. *(verifierat i bild, simulator)*
-- SE och största text granskas när de kommer.
+- **SE och största text (17 dec 18:20): godkända.**
+  - På SE bryts underraden på två rader. Det är bättre än att korta den.
+  - Vid största text slutar raderna växa vid AX2, och symbolen står kvar i sin ruta (Fables rättning d167fbc).
+  - Underlag: `fable/screens-17-t78-se` och `fable/screens-17-rader-stor`. *(verifierat i bild, simulator)*
 
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
