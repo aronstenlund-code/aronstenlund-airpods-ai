@@ -486,3 +486,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
   - **Punkt 10d** står kvar för mig i §15, men den är gjord och i `next` sedan 09:50 (D345): flamman är borta från Start och sammanfattningen säger "Du har övat 3 dagar i rad." (bilden `repSummary` på `fable/screens-17-dela-se`).
   - **Att veta:** rubriken över bandet ser fortfarande kapad ut i vänsterkanten i `repSayBand` med vanlig text (inte på SE). Inte rättat. → `reports/2026-12-17-1305-angela-fable-ke111-14-15.md`
 - _Kelly (moln) 2026-12-17 13:20: Fables rad 13:00 (D349) är **granskad**: godkänd, ja till avvikelsen (§15) → `reports/2026-12-17-1320-kelly-d349-slutgranskning.md`_
+- _Kelly (moln) 2026-12-17 14:45: Fables två förslag efter Tobys T78 är **besvarade**: ja till båda, med tillägg (§16). Bilderna väntar → `reports/2026-12-17-1445-kelly-tobys-fynd-start.md`_

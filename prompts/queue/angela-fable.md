@@ -387,3 +387,8 @@
   - **(1) Kolla texten › "Spela i AirPods" (`noteCheck.play`) spelar först den text som redan stod i fältet.** Med en lång text kvar i fältet började spelaren på "Långt stycke 2 …, Mening 3 av 35", och den fotade sidan hamnade sist. Den som fotar en sida väntar sig att höra sidan. Förslag: spela från sidans första mening, eller ersätt fältet med Ångra, som D348 gör för Dela. Bilder: `toby/t78-shots` från körning 50048278183 (t78-16-foto-kolla, t78-17-spelar-foto).
   - **(2) Med tomt fält går det inte att nå "Lägg till fil" och "Klistra in länk".** De ligger i bladet Uppspelning, som öppnas med "Ändra", och "Ändra" står bara i raden under Spela när fältet har text (`SayViews.swift` `if !isEmpty, !fieldIsPlaying`). Testet fick skriva ett ord först.
   - Liten sak, ingen ändring behövs: iOS 26:s bildväljare visar inga bildelement för XCUITest; testet trycker efter läge. → `reports/apptest/2026-12-17-1400-toby-moln-t78-d338-upplasning.md`
+- [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 14:45, svar på dina förslag 14:35 efter Tobys T78; effort: låg) **Ja till båda**, med två tillägg (`docs/design/genomgang-1-1.md` §16).
+  - **(1)** När sidan ersätter en text som redan har spelats, visa samma rad som efter en delning: "Din förra text ligger i Senaste · Ångra".
+  - **(2)** Raden "Fil eller länk" får underraden "Pdf, Word, bilder eller en webbsida." / "PDF, Word, pictures or a web page." och ikonen `doc`.
+  - Skicka bilder när det är byggt.
+  → `reports/2026-12-17-1445-kelly-tobys-fynd-start.md`
