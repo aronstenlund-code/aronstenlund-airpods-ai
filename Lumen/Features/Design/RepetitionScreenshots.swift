@@ -129,6 +129,16 @@ enum RepetitionDemo {
                                       // A117 (D205, Ke69): the month's questions, visible
                                       "repCredits", "repHomeCredits"]
 
+    /// Ke111 §7: the staged accounts count in credits (D213), as every real one does. "12 frågor kvar" and
+    /// "Räknas som 2 av dina 12" were only ever seen in these scenes.
+    static func stagedCredits(_ remaining: Int, of limit: Int = 1500) -> DrillQuota {
+        var credits = DrillQuota(used: max(limit - remaining, 0), limit: limit, per: "month", resets: "2026-12-01")
+        credits.unit = "chars"
+        credits.remaining = remaining
+        credits.resets_day = "1 december"
+        return credits
+    }
+
     /// A117: the month as Kevin's `/drill quota` gives it (K82), with the price table.
     static let quotaWithPrices: DrillQuota = {
         var quota = DrillQuota(used: 88, limit: 400, per: "month", resets: "2026-12-01", serverLeft: 312, suggest: 20)
@@ -725,7 +735,7 @@ enum RepetitionDemo {
         if name.hasPrefix("repSay") { // A115 (D203)
             model.store.save(history)
             model.store.save(drill)
-            model.quota = DrillQuota(used: 3, limit: 15, resets: "2026-12-01", serverLeft: 12, suggest: 12)
+            model.quota = stagedCredits(1236)
             SayText.stagedForScreenshots = name == "repSayText" || name == "repSayRefused" ? said : nil
             // A130 (D212): the server refused Spela (402); its words and when the month is filled up.
             SayText.stagedRefusal = name == "repSayRefused"
@@ -733,7 +743,7 @@ enum RepetitionDemo {
                                        refill: RepetitionModel.refillLine("2026-12-01"))
                 : nil
             if name == "repSayRefused" {
-                model.quota = DrillQuota(used: 15, limit: 15, resets: "2026-12-01", serverLeft: 0, suggest: 0)
+                model.quota = stagedCredits(0)
                 return
             }
             guard name != "repSayText" else { return }
@@ -773,15 +783,16 @@ enum RepetitionDemo {
             return
         }
         if name.hasPrefix("repUnstarted") || name == "repHomeUnstarted" { // A107: the newest exam
-            model.store.save(unstarted)
+            var exam = RepetitionDemo.unstarted
+            exam.startCost = 1_900 // A131 (K90): the server's number for it, as a made exam has (Ke111 §7)
+            model.store.save(exam)
             if name == "repUnstartedText" { // A110
                 var text = reading
                 text.audioStarted = false
                 model.store.save(text)
             }
             // Kelly Ke64b N1: what starting counts as, and a month that does not cover it.
-            let left = name == "repUnstartedTooMany" ? 1 : 12
-            model.quota = DrillQuota(used: 15 - left, limit: 15, resets: "2026-12-01", serverLeft: left, suggest: left)
+            model.quota = stagedCredits(name == "repUnstartedTooMany" ? 88 : 1236)
             return
         }
         if name.hasPrefix("repText") || name == "repHomeText" { // A106: the text is the newest exam, with its sound

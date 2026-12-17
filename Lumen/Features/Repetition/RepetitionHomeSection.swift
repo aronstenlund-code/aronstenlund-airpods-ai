@@ -241,7 +241,9 @@ struct RepetitionHomeSection: View {
                        offerReminder()
                    }
                }) { summary in
-            PracticeSummarySheet(summary: summary) {
+            // A109 (D194): the days in a row of the repetition flow (3 questions or 2 minutes of a text a day), or
+            // the listening modes' when that is longer.
+            PracticeSummarySheet(summary: summary, streakDays: max(streakDays, model.practice.streak.current)) {
                 practisesMissed = summary
                 model.practiceSummary = nil
             } onDone: {
@@ -429,19 +431,9 @@ struct RepetitionHomeSection: View {
                     nextExam(next)
                     // Kelly Ke64 L2: a text has no questions.
                     navigationRow(next.isText ? String(localized: "Texten") : String(localized: "Frågor och svar"), detail: nil) { opened = next.id }
-                } footer: {
-                    // A109 (D194): the days in a row of the repetition flow (3 questions or 2 minutes of a text a
-                    // day), or the listening modes' when that is longer.
-                    let days = max(streakDays, model.practice.streak.current)
-                    if days > 0 {
-                        Label {
-                            Text(verbatim: days == 1 ? String(localized: "1 dag i rad") : String(localized: "\(days) dagar i rad"))
-                        } icon: {
-                            Image(systemName: "flame").accessibilityHidden(true) // A95 (Toby): not read as "Flamma"
-                        }
-                        .foregroundStyle(LumenColor.secondaryText) // A148: AA, as the other grey text
-                    }
                 }
+                // Ke111 §10d: "3 dagar i rad" with its flame stood here, under the next exam, where nothing said
+                // what it counted. It is said after an exam instead, in the summary (`PracticeSummarySheet`).
             }
 
             otherExams

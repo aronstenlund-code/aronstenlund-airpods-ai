@@ -152,3 +152,14 @@ import Testing
         #expect(en == "Press once on your AirPods to pause.")
     }
 }
+
+/// Ke111 §10d: "3 dagar i rad" with its flame is gone from Start. The days in a row are said as a whole sentence
+/// in the summary after an exam, from the second day.
+@MainActor
+@Suite struct Ke111StreakTests {
+    @Test func theDaysInARowAreSaidAfterAnExamFromTheSecondDay() {
+        #expect(PracticeSummaryText.streak(0) == nil)
+        #expect(PracticeSummaryText.streak(1) == nil)
+        #expect(PracticeSummaryText.streak(3) == "Du har övat 3 dagar i rad.")
+    }
+}

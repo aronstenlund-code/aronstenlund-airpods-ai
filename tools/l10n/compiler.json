@@ -8141,16 +8141,6 @@
 {
 "comment": "",
 "file": "RepetitionHomeSection",
-"key": "1 dag i rad"
-},
-{
-"comment": "",
-"file": "RepetitionHomeSection",
-"key": "%lld dagar i rad"
-},
-{
-"comment": "",
-"file": "RepetitionHomeSection",
 "key": "Prov från din skola"
 },
 {
@@ -11657,6 +11647,11 @@
 "comment": "",
 "file": "NoteParts",
 "key": "Ändra texten först"
+},
+{
+"comment": "",
+"file": "PracticeSummaryViews",
+"key": "Du har övat %lld dagar i rad."
 }
 ]
 },

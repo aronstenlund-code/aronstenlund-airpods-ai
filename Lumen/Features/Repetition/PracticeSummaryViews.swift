@@ -5,6 +5,8 @@ import SwiftUI
 /// server: the sound is on the phone. A half sheet that goes away with a tap or a pull.
 struct PracticeSummarySheet: View {
     let summary: PracticeSummary
+    /// Ke111 §10d: the days in a row are said here, after an exam, and not on Start.
+    var streakDays = 0
     let onPractise: () -> Void
     let onDone: () -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -35,6 +37,11 @@ struct PracticeSummarySheet: View {
                 Text(verbatim: PracticeSummaryText.title).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
                 Text(verbatim: PracticeSummaryText.heard(summary.heard, title: summary.title))
                     .foregroundStyle(LumenColor.secondaryText)
+                if let streak = PracticeSummaryText.streak(streakDays) {
+                    Text(verbatim: streak)
+                        .foregroundStyle(LumenColor.secondaryText)
+                        .accessibilityIdentifier("practiceSummary.streak")
+                }
             }
             if summary.missed.isEmpty {
                 Text(verbatim: PracticeSummaryText.noneAsked)
@@ -81,6 +88,11 @@ struct PracticeSummarySheet: View {
 /// The words of the summary. Honest about what the player knows: which answers were asked for, not right or wrong.
 enum PracticeSummaryText {
     static var title: String { String(localized: "Bra jobbat") }
+    /// Ke111 §10d: "Du har övat 3 dagar i rad." A whole sentence, no emblem. One day is not a row, so it says
+    /// nothing then.
+    static func streak(_ days: Int) -> String? {
+        days >= 2 ? String(localized: "Du har övat \(days) dagar i rad.") : nil
+    }
     static func heard(_ n: Int, title: String) -> String {
         String(localized: "\(title) · du hörde \(DrillText.questions(n))")
     }
