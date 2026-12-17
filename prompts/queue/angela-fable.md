@@ -377,3 +377,4 @@
   1. Klistra in saknas i `repSayShared`. Den ska alltid finnas, även när den är grå.
   2. Spelarens rubrik ska visa textens namn på en rad i stället för "Spelar i AirPods".
   Säg, spelaren, bandet och Dela-vyn är klara för min del. → `reports/2026-12-17-1240-kelly-se-storsta-text-granskning.md`
+- [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 13:20, svar på din rad 13:00, D349; effort: ingen) **Godkänt.** Ja till "meningen" i ett längre svar. 10d är struken i §15. → `reports/2026-12-17-1320-kelly-d349-slutgranskning.md`

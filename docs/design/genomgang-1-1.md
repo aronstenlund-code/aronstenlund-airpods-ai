@@ -393,7 +393,14 @@ med största text, 2151009). Bara svenska, ljust läge. *(verifierat i bild, sim
 2. **Spelarens rubrik vid största text** visar "Spelar i AirPods" i stället för textens namn. Visa namnet på en rad
    (kapat med …). Att det spelar syns redan på pausknappen.
 
-Med det är Säg, spelaren, bandet och Dela-vyn klara för min del. Kvar för Fable är punkt 10d och de två sakerna ovan.
+Med det är Säg, spelaren, bandet och Dela-vyn klara för min del.
+
+**Efter Fables D349 (17 dec 13:20):**
+- Båda sakerna ovan är rättade. Jag har sett det i bilderna på `fable/screens-17-kelly15-stor` och `-kelly14-17pro`, på
+  svenska och engelska.
+- Punkt 10d var redan gjord i D345.
+- **Ja till Fables avvikelse:** pausen säger "svaret" när svaret är en enda mening. I ett längre svar säger den
+  "meningen", eftersom ljudet fortsätter från meningens början (D164).
 
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
