@@ -48,10 +48,29 @@ enum PlayerLook {
         return place
     }
 
-    /// Ke111 §13: what an exam's pause says about where it goes on. The sound goes on from the start of the sentence
-    /// (D164). Over a question that is the question, and that is the word; in an answer, which can be several
-    /// sentences, it is the sentence.
-    static func examPauseNamesTheQuestion(readingAnswer: Bool) -> Bool { !readingAnswer }
+    /// Ke111 §13–§14 (Kelly): what an exam's pause says about where it goes on. The sound goes on from the start of
+    /// the sentence (D164). A question is one sentence, so that is "frågan". An answer of one sentence is "svaret".
+    /// In an answer of several sentences it is the sentence that is read again, not the answer, so there the word
+    /// is "meningen": the screen says what happens.
+    enum ExamResume: Equatable, Sendable { case question, answer, sentence }
+
+    static func examResume(readingAnswer: Bool, answerSentences: Int) -> ExamResume {
+        guard readingAnswer else { return .question }
+        return answerSentences <= 1 ? .answer : .sentence
+    }
+
+    /// How many sentences the answer that is read has, as the player counts them when it goes on after a pause
+    /// (`RepetitionTrack.longSentenceStart`): the server's sentence times, or without them the start and the short
+    /// answer's end. The short answer is the long file up to its end. Not known: two, the careful word.
+    static func answerSentences(short: Bool, track: RepetitionTrack?) -> Int {
+        guard let track else { return 2 }
+        var shortEnd: TimeInterval?
+        if case .prefix(let end) = track.short, end.isFinite, end > 0 { shortEnd = end }
+        var starts = track.longSentenceStarts
+        if starts.isEmpty { starts = [0] + (shortEnd.map { [$0] } ?? []) }
+        if short, let shortEnd { return max(1, starts.filter { $0 < shortEnd - 0.05 }.count) }
+        return max(1, starts.count)
+    }
 
     /// Right: "0:21 kvar". Of the text when it is read once (nil when nothing can be said: no number is made up),
     /// of the chosen time when it goes round for a time ("sista varvet" when the time is out and the round is read

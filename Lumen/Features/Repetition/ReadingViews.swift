@@ -619,11 +619,11 @@ struct ReadingPlayerView: View {
                 }
                 .frame(minHeight: 64)
                 .foregroundStyle(Color.primary)
-                // As for the questions (Kelly S2): with the largest text the presses are on the control check and
-                // the buttons say the same, so the text gets the room.
-                if !typeSize.isAccessibilitySize {
-                    PressesRow(titles: PlayerLook.presses(paused: reader.isPaused, byHand: readsByHand))
-                }
+                // Ke111 §14 (Kelly): the presses stand here at every text size. A text starts without the control
+                // check (§10b), so this is the one place that says what the presses do. At the largest sizes the row
+                // is three rows (`PressesRow`), and the text above it scrolls.
+                PressesRow(titles: PlayerLook.presses(paused: reader.isPaused, byHand: readsByHand))
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             }
         }
         .padding(.horizontal, 24)

@@ -183,9 +183,34 @@ import Testing
     }
 
     /// §13: an exam's pause says "från början av frågan" over a question; in an answer it is the sentence.
-    @Test func anExamsPauseNamesTheQuestionUnlessAnAnswerIsRead() {
-        #expect(PlayerLook.examPauseNamesTheQuestion(readingAnswer: false))
-        #expect(!PlayerLook.examPauseNamesTheQuestion(readingAnswer: true))
+    @Test func anExamsPauseSaysWhereTheSoundGoesOn() {
+        // A question is one sentence: it is read from its start.
+        #expect(PlayerLook.examResume(readingAnswer: false, answerSentences: 3) == .question)
+        // An answer of one sentence: from the answer's start (§14).
+        #expect(PlayerLook.examResume(readingAnswer: true, answerSentences: 1) == .answer)
+        // A longer answer goes on from the sentence, so the screen does not promise the whole answer again.
+        #expect(PlayerLook.examResume(readingAnswer: true, answerSentences: 2) == .sentence)
+    }
+
+    /// The sentences are counted as the player counts them when it goes on (`RepetitionTrack.longSentenceStart`).
+    @Test func anAnswersSentencesAreCountedAsThePlayerCountsThem() {
+        let file = URL(fileURLWithPath: "/tmp/a.m4a")
+        // No sentence times from the server: the start, and the short answer's end.
+        let plain = RepetitionTrack(question: file, long: file, short: .prefix(ofLongUntil: 3))
+        #expect(PlayerLook.answerSentences(short: false, track: plain) == 2)
+        #expect(PlayerLook.answerSentences(short: true, track: plain) == 1) // the short answer is the first sentence
+        // The server's sentence times.
+        let timed = RepetitionTrack(question: file, long: file, short: .prefix(ofLongUntil: 3), longSentenceStarts: [0, 3, 7.5])
+        #expect(PlayerLook.answerSentences(short: false, track: timed) == 3)
+        #expect(PlayerLook.answerSentences(short: true, track: timed) == 1)
+        // A long answer of one sentence, with a short answer in a file of its own.
+        let one = RepetitionTrack(question: file, long: file, short: .file(file), longSentenceStarts: [0])
+        #expect(PlayerLook.answerSentences(short: false, track: one) == 1)
+        // A short answer in a file of its own goes on by the same sentence times: counted as they are, the careful way.
+        let ownFile = RepetitionTrack(question: file, long: file, short: .file(file), longSentenceStarts: [0, 3, 7.5])
+        #expect(PlayerLook.answerSentences(short: true, track: ownFile) == 3)
+        // The sound is not known: the careful word.
+        #expect(PlayerLook.answerSentences(short: false, track: nil) == 2)
     }
 
     /// "Nej till 9": the band's line says who reads, as a text's. Each clip keeps its own voice, so there is a name

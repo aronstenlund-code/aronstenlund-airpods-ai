@@ -264,9 +264,13 @@ struct RepetitionPlayerView: View {
         }
     }
 
-    private func isReadingAnswer(_ player: RepetitionPlayer) -> Bool {
-        if case .answer = player.phase { return true }
-        return false
+    /// Where the sound goes on after the pause: the question, the answer, or a sentence in a longer answer.
+    private func resume(_ player: RepetitionPlayer) -> PlayerLook.ExamResume {
+        guard case .answer(let index, let kind) = player.phase else {
+            return PlayerLook.examResume(readingAnswer: false, answerSentences: 1)
+        }
+        let track = session.drill.flatMap { model.audio.track(for: $0, at: index) }
+        return PlayerLook.examResume(readingAnswer: true, answerSentences: PlayerLook.answerSentences(short: kind == .short, track: track))
     }
 
     @ViewBuilder
@@ -281,10 +285,10 @@ struct RepetitionPlayerView: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                 Group {
-                    if PlayerLook.examPauseNamesTheQuestion(readingAnswer: isReadingAnswer(player)) {
-                        Text("Fortsätter från början av frågan")
-                    } else {
-                        Text("Fortsätter från början av meningen")
+                    switch resume(player) {
+                    case .question: Text("Fortsätter från början av frågan")
+                    case .answer: Text("Fortsätter från början av svaret")
+                    case .sentence: Text("Fortsätter från början av meningen")
                     }
                 }
                     .font(.subheadline)
