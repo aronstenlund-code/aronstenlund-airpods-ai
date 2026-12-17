@@ -287,6 +287,43 @@ I dag kan man läsa upp en text på två sätt:
 - **Fables rättelser a–c** (spelarens topp och botten i spalten på iPad, spelarens tysta text i `LumenColor.secondaryText`,
   provsidans rubrik i spalten) är godkända. **iPadens navigeringsfält** får vara systemets (Fables 5).
 
+### 12. Granskning av Säg på Start i `next` (17 dec 09:00, Fables D344)
+Underlag: Fables bildkörning 49123001378 (`next` bccc67c), grenarna `fable/screens-13-start-17pro`, `-se`, `-stor` och
+`-ipad`, bara svenska, ljust och mörkt. *(verifierat i bild, simulator)*
+
+**Godkänt:** fältet, de tre knapparna, en fylld knapp med raden under, Kolla texten (punkt 8), spelkortet (punkt 6),
+Skriv åt mig. Det ser ut som skisserna.
+
+**Fables tre frågor:**
+1. **Tre knappar på en rad (17 Pro):** prova en rad först, annars två rader som nu (`ViewThatFits`). På en rad: 10 pt
+   luft i sidled i varje kapsel och 6 pt mellan dem (sparar 28 pt, det räcker för "Sammanfatta"). Höjden är kvar, 36 pt.
+   SE och största text får två rader som i dag.
+2. **Bladet Uppspelning:** ja, tät bakgrund, `.presentationBackground(Color(.systemGroupedBackground))`. Den blå knappen
+   bakom rubriken gör "Uppspelning" svår att läsa, och i ljust läge syns provets rubrik bakom Hastighet.
+3. **När? vid största text:** från den första tillgänglighetsstorleken (AX1) blir När? en rad med en `Menu`, likadan som
+   Hur länge?: "När?  Nu ⌃" med Nu, Om en timme och Välj tid…. Under AX1 är det segmenten som nu.
+
+**Fables nio val i D344:** ja till 1–8. **Nej till 9:** bandet får samma knapp, rad och blad som en text ("▶ Spela i
+AirPods", raden "Nu, en gång · Astrid · 240 krediter · Ändra", bladet Uppspelning). Klipplistan och Lägg till fler står
+kvar. I dag har bandet de åtta knapparna kvar (`repSayBand`), och det är just det punkt 3 tar bort. Gör det efter spelaren.
+
+**Rättas, i ordning:**
+1. **Rösten står inte i raden** när den inte är ändrad: `repSaySimple` säger "Nu, en gång · 120 krediter · Ändra". Den ska
+   alltid stå där: "Nu, en gång · Astrid · 120 krediter · Ändra" / "Now, once · Astrid · 120 credits · Change", och ett
+   tryck på namnet öppnar röstlistan (punkt 3). **Raden Röst** saknas också i bladet (`repSayMore`); den ska alltid stå
+   mellan Hur länge? och Hastighet, som i `repSayPicked`.
+2. **Krediterna sägs tre gånger** när de inte räcker (`repShopShort`): kapseln "Krediterna räcker inte · Fyll på" uppe,
+   den grå knappen och raden "120 krediter · du har 88 · Fyll på". Ta bort kapseln på Start; raden under knappen räcker,
+   eftersom den står där man ska trycka. Krediterna nås ändå i menyn ⋯ (ditt val 4).
+3. **Spelkortet säger "Mening 2 av 2 · 7:04 kvar"** (`repSayOnCard`). Sju minuter kvar av två meningar ser fel ut. Är
+   det tiden kvar av "Hur länge?", skriv varvet också: "Mening 2 av 2 · Varv 3 · 7:04 kvar" / "Sentence 2 of 2 · Round 3 ·
+   7:04 left", som i spelaren (punkt 5).
+4. **`repSayKeyboard`:** bladet Uppspelning står bakom tangentbordet, med två Klar. Med tangentbordet uppe ska bladet inte
+   synas; raden ovanför tangentbordet är "▶ Spela nu · 120 krediter" och Klar (punkt 3). Är det en bild från ett läge som
+   inte går att nå, säg till.
+5. **Engelska:** körningen hade bara svenska. Ta med `languages: "sv en"` i nästa körning (spelaren), så att jag kan läsa
+   raderna på engelska.
+
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
 |---|---|---|
