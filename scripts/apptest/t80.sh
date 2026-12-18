@@ -20,10 +20,21 @@ trap cleanup EXIT
 echo "::group::Generate and build"
 cp AppTests/E2E/project-e2e.yml ./project-e2e.yml
 xcodegen generate --spec project-e2e.yml || exit 1
+# Run 50401074443: unsigned, the Simulator gives the app no app group folder, so nothing can be shared.
+# Sign to run locally ("-") so the entitlements (app group) are embedded; fall back to unsigned if that fails.
 xcodebuild build-for-testing -project LumenE2E.xcodeproj -scheme LumenScreenTour -configuration Debug \
-  -destination 'generic/platform=iOS Simulator' -derivedDataPath "$DD" CODE_SIGNING_ALLOWED=NO \
+  -destination 'generic/platform=iOS Simulator' -derivedDataPath "$DD" \
+  CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- \
+  DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= \
   > "$OUT/logs/build-for-testing.log" 2>&1
 BUILD=$?
+if [ $BUILD -ne 0 ]; then
+  echo "ad-hoc signed build failed, building unsigned:"; grep -E "error:" "$OUT/logs/build-for-testing.log" | head -n 10
+  xcodebuild build-for-testing -project LumenE2E.xcodeproj -scheme LumenScreenTour -configuration Debug \
+    -destination 'generic/platform=iOS Simulator' -derivedDataPath "$DD" CODE_SIGNING_ALLOWED=NO \
+    > "$OUT/logs/build-for-testing.log" 2>&1
+  BUILD=$?
+fi
 tail -n 20 "$OUT/logs/build-for-testing.log"
 echo "::endgroup::"
 if [ $BUILD -ne 0 ]; then
@@ -34,6 +45,8 @@ fi
 APPEX="$(find "$DD/Build/Products" -name 'LumenShare.appex' -maxdepth 6 | head -n 1)"
 echo "share extension: ${APPEX:-not built}"
 [ -n "$APPEX" ] && { codesign -d --entitlements - "$APPEX" 2>&1 | head -n 20 || true; }
+APPDIR="$(find "$DD/Build/Products" -name 'Lumen.app' -maxdepth 3 | head -n 1)"
+[ -n "$APPDIR" ] && { echo "app: $APPDIR"; codesign -d --entitlements - "$APPDIR" 2>&1 | head -n 20 || true; }
 
 echo "::group::Simulator"
 JSON="$(xcrun simctl list devices available -j)"

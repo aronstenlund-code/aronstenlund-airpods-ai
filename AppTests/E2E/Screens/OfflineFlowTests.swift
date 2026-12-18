@@ -604,6 +604,8 @@ final class OfflineFlowTests: XCTestCase {
         // A132 (run 44163428569): Start's own "Klistra in" (empty field, text on the clipboard) stands behind a sheet
         // with the same label, and the first match was that one. Take a hittable button with the same label first.
         if !element.isHittable, let twin = hittableTwin(labels) { element = twin }
+        // goToStart probes labels quietly; a hidden "Avbryt" further down Start is not a way back, so don't scroll for it.
+        if quiet, !element.isHittable { return false }
         var swipes = 0
         while !element.isHittable, swipes < 6 {
             app.swipeUp()
