@@ -443,6 +443,18 @@ knappen; den förklarar inget nytt.
 
 Bilder vid största text och iPad granskas om Fable skickar dem.
 
+### 18. D353 (a) och (c) i `next` (18 dec 21:00)
+Underlag: Fables bilder `fable/screens-d353-17pro` och `-se` (`repHomeUnplayed`, `repAISettingsOn`, `repQuotaUsedUp`), ljust och
+mörkt, sv och en. *(verifierat i bild, simulator)*
+
+**Godkänt:**
+- **Pricken i Senaste:** en liten blå prick före den ospelade textens namn, ljust och mörkt, på 17 Pro och SE.
+- **Integritetsraden** "Delat till EarMind / Shared to EarMind" i kortet "Så görs ljudet och texten" i Inställningar: orden
+  är mina, och ingen rad lovar att något stannar på telefonen.
+- **Nytt prov utan nedre kreditrad** (§17): rättat.
+
+**Inte sett i bild:** hjälpraden om servern under fältet (ingen scen) och VoiceOver-texten "inte spelad än".
+
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
 |---|---|---|
