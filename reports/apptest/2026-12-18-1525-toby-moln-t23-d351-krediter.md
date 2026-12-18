@@ -21,3 +21,12 @@ Testet läser krediter nu, så `repQuotaUsedUp` kan bytas till `stagedCredits(0)
 ## Kvar
 - Kör T23 igen när Fable har bytt scenen, och ta då bort frågeraden ur `hasAny`.
 - Mät första ljudet igen när Kevins D335-server är driftsatt (väntar på Aron).
+
+## Tillägg 18:20: scenen är bytt (acca209)
+Angela Fable bytte `repQuotaUsedUp` till `stagedCredits(0)`. Därefter ändrades testet (2386e9de):
+- Kontrollen godtar bara "Du har inga krediter kvar*" eller "Inga krediter kvar*" (den kortare raden gäller vid största text).
+- Ingen text med "frågor kvar" får finnas. Den gamla frågeraden är borttagen ur kontrollen.
+
+Körning 50326958229 fick ingen maskin och avbröts. Körning 50341241154 blev **grön, 9/9** (verifierat i CI i simulatorn).
+
+Angela Schrute meddelade D352 (`split_first` för texter): mätningen av första ljudet efter Kevins driftsättning görs med serverflaggan både av och på (`admins`/`on`).

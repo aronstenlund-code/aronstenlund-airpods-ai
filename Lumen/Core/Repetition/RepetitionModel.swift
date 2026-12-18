@@ -936,6 +936,8 @@ final class RepetitionModel {
     }
 
     @ObservationIgnored private var soundWait: SoundWait?
+    /// D353: the texts the slow line has been said for (once per text).
+    @ObservationIgnored private var slowToldFor: Set<UUID> = []
 
     private func soundCame(for id: UUID) {
         if soundWait?.drill == id { soundWait = nil }
@@ -957,6 +959,14 @@ final class RepetitionModel {
         let chars = drill.items.indices.contains(part) ? drill.items[part].long.count : 0
         let limit = NoSoundText.wait(asked: !drill.awaitsAudioStart, phoneReads: isReadByPhone(drill),
                                      online: isOnlineNow(), chars: chars)
+        // D353 (Oscar's finding 6): a long part can be waited for nearly two minutes before the phone's voice takes
+        // over. After 20 s the phone says a short line in the ear, once per text, unless the take-over is near anyway.
+        if NoSoundText.saysSlow(waited: at.timeIntervalSince(wait.since), limit: limit), !slowToldFor.contains(drill.id),
+           let reader = session.reader, !reader.isPaused {
+            slowToldFor.insert(drill.id)
+            Log.repetition.info("Reading: still no sound after \(Int(NoSoundText.slowAfter), privacy: .public) s; a line in the ear (D353)")
+            phoneFallback?.say(NoSoundText.slowLine, language: NoSoundText.language)
+        }
         guard at.timeIntervalSince(wait.since) >= limit else { return }
         soundWait?.tried = true
         Task { [weak self] in await self?.phoneReads(drill, from: part) }
@@ -1158,6 +1168,7 @@ final class RepetitionModel {
              picked: (voiceID: String, reason: String?)? = nil, fromLine: Int = 0, untilStopped: Bool = false) async -> Drill? {
         let parts = SaidText.parts(text)
         guard !parts.isEmpty else { return nil }
+        unplayedWasPlayed(text) // D353: no longer an unplayed text
         sayAttempt += 1
         let mine = sayAttempt
         // A130 (D212, Aron's phone 2026-11-17 13:48): the server refused the text (402) and every press on Spela made
@@ -1699,8 +1710,86 @@ final class RepetitionModel {
 
     func lookForShared() {
         guard let shareInbox else { return }
+        shareInbox.sweep(now: clock()) // D353: what nobody took goes after 24 h, a half share after an hour
         let waits = shareInbox.waiting(now: clock())?.id
         if waits != sharedWaits { sharedWaits = waits }
+    }
+
+    /// D353 (Oscar's finding 5): Radera konto. The inbox's folder is emptied by the wipe; the model forgets what it
+    /// knew in the same step, and the texts kept as unplayed.
+    func accountWiped() {
+        sharedWaits = nil
+        unplayedLoaded = true
+        unplayedTexts = []
+        saveUnplayed()
+    }
+
+    // MARK: Unplayed texts in Senaste (D353, Oscar's finding 4)
+
+    /// A text that was written in the field and never played, and that a share took the place of. It stands under
+    /// Senaste marked as unplayed (Fable's view), so the text is not lost when the app is closed before Ångra.
+    /// Kept on the phone only: it is not an exam and is never sent anywhere until it is played.
+    struct UnplayedText: Codable, Equatable, Identifiable, Sendable {
+        var id = UUID()
+        var text: String
+        var date: Date
+    }
+
+    static let unplayedKey = "say.unplayed"
+    static let unplayedKept = 5
+
+    private(set) var unplayedTexts: [UnplayedText] = []
+    @ObservationIgnored private var unplayedLoaded = false
+
+    /// Read once, the first time it is asked for.
+    func loadUnplayed() {
+        guard !unplayedLoaded else { return }
+        unplayedLoaded = true
+        if let data = defaults.data(forKey: Self.unplayedKey),
+           let kept = try? JSONDecoder().decode([UnplayedText].self, from: data) {
+            unplayedTexts = kept
+        }
+    }
+
+    /// Keeps a text that a share replaced. Nothing for an empty text, a text already under Senaste, or one already
+    /// kept (it moves first). At most `unplayedKept`, the newest first.
+    func keepUnplayed(_ text: String) {
+        loadUnplayed()
+        let words = Self.plainWords(text)
+        guard !words.isEmpty else { return }
+        guard !recentSaid.contains(where: { Self.plainWords($0.saidText) == words }) else { return }
+        unplayedTexts.removeAll { Self.plainWords($0.text) == words }
+        unplayedTexts.insert(UnplayedText(text: String(text.prefix(SaidText.maxChars)), date: clock()), at: 0)
+        if unplayedTexts.count > Self.unplayedKept { unplayedTexts.removeLast(unplayedTexts.count - Self.unplayedKept) }
+        saveUnplayed()
+    }
+
+    /// The pupil took it back into the field (Ångra, a tap in Senaste) or removed it.
+    func forgetUnplayed(_ id: UUID) {
+        loadUnplayed()
+        unplayedTexts.removeAll { $0.id == id }
+        saveUnplayed()
+    }
+
+    /// Played: it is a text under Senaste now, so it is no longer an unplayed one.
+    func unplayedWasPlayed(_ text: String) {
+        loadUnplayed()
+        let words = Self.plainWords(text)
+        guard unplayedTexts.contains(where: { Self.plainWords($0.text) == words }) else { return }
+        unplayedTexts.removeAll { Self.plainWords($0.text) == words }
+        saveUnplayed()
+    }
+
+    private func saveUnplayed() {
+        if unplayedTexts.isEmpty {
+            defaults.removeObject(forKey: Self.unplayedKey)
+        } else if let data = try? JSONEncoder().encode(unplayedTexts) {
+            defaults.set(data, forKey: Self.unplayedKey)
+        }
+    }
+
+    nonisolated static func plainWords(_ text: String) -> String {
+        text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 
     /// The Säg field takes what was shared: a text, a link, files or pages, the same things its "+" gives it. The

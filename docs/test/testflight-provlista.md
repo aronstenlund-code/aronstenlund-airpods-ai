@@ -222,6 +222,9 @@ med sekunder. Skriv antalet sekunder där det står.
 | 9ai | Dela en text men öppna inte EarMind. Öppna appen nästa dag (efter mer än ett dygn). | Texten läggs inte i fältet så långt efteråt. |
 | 9aj | Spela en text och tryck **Stoppa**. Fota sedan en sida och tryck **Spela i AirPods** i Kolla texten. Tryck direkt på **Ångra** i raden "Din förra text ligger i Senaste". (D350, Toby T78) | Bara sidan spelas, inte den förra texten. Raden syns i ungefär sex sekunder. Ångra lägger tillbaka den förra texten i fältet. |
 | 9ak | (När Kevin har sagt att delningen är på för ditt konto, D341/D352.) Klistra in en text vars första stycke är långt (minst 5–6 meningar) i Säg och tryck **Spela**. Lyssna efter första två meningarna. Tryck sedan **Stoppa** mitt i stycket och **Fortsätt**. | Första ljudet kommer snabbare än förut. Ingen hörbar skarv, paus eller tonbyte efter de första meningarna. Fortsätt börjar på rätt mening. "Stycke 1 av …" räknar stycket som ett. Skriv om du hör skarven och efter vilken mening. |
+| 9al | Klistra in en lång text (första stycket minst 6–7 meningar) i Säg, slå på flygplansläge direkt efter **Spela** och vänta. (D353) | Efter cirka 20 s säger telefonens röst "Det tar lite längre tid." en gång. Pausar du före dess sägs inget. |
+| 9am | Skriv en text i Säg utan att spela den. Dela en annan text till EarMind, öppna appen och stäng den sedan helt. Öppna igen. (D353, när Fables markering finns) | Den skrivna texten står i Senaste med en prick (inte spelad än) och går att lägga tillbaka. |
+| 9an | Dela en text till EarMind och öppna inte appen på mer än ett dygn. Öppna sedan. (D353) | Inget läggs i fältet, och delningen är borta (den ligger inte kvar och tar plats). |
 
 ---
 
