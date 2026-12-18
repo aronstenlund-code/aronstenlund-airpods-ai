@@ -219,7 +219,11 @@ final class SayFlowTests: XCTestCase {
         pause(1.5) // the cost comes from the server about 0,7 s after the last key (A132 point 8)
         let cost = Self.labels(in: app.debugDescription, kind: "StaticText").first { $0.contains("krediter") && !$0.contains("kvar") }
         log.append("T46 cost by the button: \(cost ?? "-")")
-        if cost == nil, find(["Räknas som 1 fråga*", "Kostar *"]) == nil { note("no cost by Spela ('N krediter', A132)") }
+        // D356 (Angela Fable 0a7c470): no "Räknas som N frågor." any more; only credits, none before the quota is known.
+        if cost == nil, find(["Kostar *"]) == nil { note("no cost by Spela ('N krediter', A132)") }
+        if let old = Self.labels(in: app.debugDescription, kind: "StaticText").first(where: { $0.hasPrefix("Räknas som") }) {
+            _ = miss("the field still counts in questions ('\(old)', D356)")
+        }
         lockLineBefore = text(starting: "Du kan låsa telefonen") != nil
         log.append("T46 the locked-phone line before the first Spela: \(lockLineBefore)")
         if !lockLineBefore { note("no 'Du kan låsa telefonen. Det hörs i AirPods ändå.' before the first Spela (A132)") }
@@ -1466,7 +1470,7 @@ final class SayFlowTests: XCTestCase {
         log.append("T36 field after the link: \(value.prefix(120))")
         screen("lank", "The field after Klistra in länk")
         guard value.localizedCaseInsensitiveContains("example") else { return miss("the page's text did not come into the field in 40 s") }
-        let counts = Self.labels(in: app.debugDescription, kind: "StaticText").first { $0.hasPrefix("Räknas som") || $0.hasPrefix("Kostar") } ?? "-"
+        let counts = Self.labels(in: app.debugDescription, kind: "StaticText").first { $0.hasPrefix("Kostar") || ($0.contains("krediter") && !$0.contains("kvar")) } ?? "-" // D356: no "Räknas som"
         log.append("T36 the line before playing the page: \(counts)")
         guard playFromCard() else { return false }
         pause(3)
