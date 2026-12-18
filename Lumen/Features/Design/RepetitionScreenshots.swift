@@ -434,7 +434,7 @@ enum RepetitionDemo {
             credits.remaining = 1236
             model.quota = credits
             // D353 (Kelly §7): a written text that a share replaced before it was played, first under Senaste with a dot.
-            if name == "repHomeUnplayed" { model.keepUnplayed(demo("Fotosyntesen\nVäxter gör socker av ljus.", "Photosynthesis\nPlants make sugar from light.")) }
+            if name == "repHomeUnplayed" { model.keepUnplayed(demo("Fotosyntesen. Växter gör socker av ljus.", "Photosynthesis. Plants make sugar from light.")) }
             SayText.stagedForScreenshots = nil
             SayText.stagedRefusal = nil
             return
