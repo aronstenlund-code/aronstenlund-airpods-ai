@@ -973,7 +973,7 @@ struct SayInAirPodsField: View {
     /// What plays is the text in the field.
     private var fieldIsPlaying: Bool {
         guard let playing, !isEmpty else { return false }
-        return playing.drill.items.map(\.long) == SaidText.parts(text)
+        return playing.drill.textLines == SaidText.parts(text) // D341: a line split in two files is one line
     }
 
     /// A153: the answer changes the row above the keyboard; the numbers behind it change all the time.

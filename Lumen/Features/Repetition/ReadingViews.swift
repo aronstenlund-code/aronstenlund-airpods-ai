@@ -132,7 +132,8 @@ struct SentenceText: UIViewRepresentable {
             return UIFont(descriptor: descriptor, size: font.pointSize)
         }
 
-        /// The whole text once: headings bold with room above them, paragraphs with room between them.
+        /// The whole text once: headings bold with room above them, paragraphs with room between them. A part that
+        /// `continues` the one before it is drawn in the same paragraph (D341).
         func build(in view: UITextView) {
             let text = NSMutableAttributedString()
             ranges = []
@@ -157,7 +158,10 @@ struct SentenceText: UIViewRepresentable {
                     ranges.append(NSRange(location: start, length: text.length - start))
                 }
                 if p < parts.count - 1 {
-                    text.append(NSAttributedString(string: "\n", attributes: [.font: font, .paragraphStyle: style]))
+                    // D341: a part that continues this one (the rest of the paragraph, in a file of its own) goes on
+                    // in the same paragraph, after a space.
+                    let between = parts[p + 1].continues && !part.isHeading ? " " : "\n"
+                    text.append(NSAttributedString(string: between, attributes: [.font: font, .paragraphStyle: style]))
                 }
             }
             view.attributedText = text
