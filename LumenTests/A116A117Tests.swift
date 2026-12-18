@@ -49,37 +49,24 @@ import Testing
         #expect(quota.left == 312)
         #expect(quota.prices?.classes.map(\.name) == ["normal", "longer", "too_long"])
         #expect(quota.prices?.read?.chars_per_question == 800)
-        #expect(CreditsText.capsule(quota) == "312 frågor kvar")
+        // D351: the server no longer counts in questions; such a quota is not shown on Start or in the sheet.
+        #expect(!CreditsText.shows(quota))
     }
 
     @Test func anOlderServerWithoutPricesStillGivesTheNumber() throws {
         let quota = try JSONDecoder().decode(DrillQuota.self, from: Data(#"{"used": 14, "limit": 15}"#.utf8))
         #expect(quota.prices == nil)
-        #expect(CreditsText.capsule(quota) == "1 fråga kvar")
-        #expect(CreditsText.rows(quota.prices).isEmpty)
+        #expect(!CreditsText.shows(quota))
     }
 
-    @Test func oneRowWhileEveryLengthCostsTheSame() throws {
-        let quota = try JSONDecoder().decode(DrillQuota.self, from: Data(Self.quotaJSON.utf8))
-        let rows = CreditsText.rows(quota.prices)
-        // Today every question with new sound counts as 1 (K82); the table decides, not the app.
-        #expect(rows.map(\.title) == ["En fråga", "Läs upp eller Säg i AirPods", "Upprepa samma text"])
-        #expect(rows.map(\.value) == ["1", "1 per 800 tecken", "0"])
-    }
-
-    @Test func theThreeLengthsComeBackWhenTheServersNumbersDiffer() throws {
-        var quota = try JSONDecoder().decode(DrillQuota.self, from: Data(Self.quotaJSON.utf8))
-        quota.prices?.classes[1].questions = 1.5
-        quota.prices?.classes[2].questions = 2
-        let rows = CreditsText.rows(quota.prices)
-        #expect(rows.map(\.title) == ["Vanlig fråga", "Lite längre fråga", "Mycket lång fråga", "Läs upp eller Säg i AirPods",
-                                      "Upprepa samma text"])
-        #expect(rows.map(\.value) == ["1", "1,5", "2", "1 per 800 tecken", "0"])
-    }
-
-    @Test func theSheetSaysWhenItIsFilledUp() {
-        #expect(CreditsText.refill("2026-12-01") == "Fylls på den 1 december.")
-        #expect(CreditsText.refill("2027-01-15") == "Fylls på den 15 januari.")
-        #expect(CreditsText.refill(nil).hasPrefix("Fylls på den 1 "))
+    /// D351: credits and the account without a limit are what the capsule shows.
+    @Test func theCapsuleShowsCreditsOnly() {
+        var credits = DrillQuota(used: 264, limit: 1500, per: "month", resets: "2026-12-01")
+        credits.unit = "chars"
+        credits.remaining = 1236
+        #expect(CreditsText.shows(credits) && CreditsText.capsule(credits) == CreditText.capsule(credits.left))
+        var owner = DrillQuota(used: 0, limit: 0)
+        owner.unlimited = true
+        #expect(CreditsText.shows(owner) && CreditsText.capsule(owner) == "Obegränsat")
     }
 }

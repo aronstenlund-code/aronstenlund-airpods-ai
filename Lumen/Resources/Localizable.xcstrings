@@ -325,24 +325,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "%@ Prov som andra har delat eller publicerat kostar inget.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "%@ Quizzes that others have shared or published are free."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ Prov som andra har delat eller publicerat kostar inget."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "%@ av %@ krediter kvar den här månaden": {
       "extractionState": "manual",
       "localizations": {
@@ -552,42 +534,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "%@ och du har %lld kvar den här månaden. ": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "%@ and you have %lld left this month. "
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ och du har %lld kvar den här månaden. "
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "%@ till den 1 %@.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "%@ until %@ 1."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ till den 1 %@."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "%@ väntar. Ett varv tar bara några minuter.": {
       "extractionState": "manual",
       "localizations": {
@@ -695,24 +641,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · Ljudet hämtas när du startar"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "%@ · Räknas som %lld av dina %lld när du startar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "%@ · Counts as %lld of your %lld when you start"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · Räknas som %lld av dina %lld när du startar"
           }
         }
       },
@@ -2067,24 +1995,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 orolig period"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "1 per %lld tecken": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "1 credit per %lld characters"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1 per %lld tecken"
           }
         }
       },
@@ -8334,24 +8244,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "En fråga": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "One question"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En fråga"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "En gång": {
       "extractionState": "manual",
       "localizations": {
@@ -10016,24 +9908,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Frågor kvar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Questions left"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Frågor kvar"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Frågor och svar": {
       "extractionState": "manual",
       "localizations": {
@@ -10281,24 +10155,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fylls på den %lld %@."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Fylls på den 1 %@.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Refills on %@ 1."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fylls på den 1 %@."
           }
         }
       },
@@ -15951,24 +15807,6 @@
         }
       }
     },
-    "Lite längre fråga": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Slightly longer question"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lite längre fråga"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Lite längre än vanligt": {
       "extractionState": "manual",
       "localizations": {
@@ -16070,19 +15908,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Ljud: %lld av %lld klara. Resten görs den 1 %@, när du har frågor kvar.": {
+    "Ljud: %lld av %lld klara. Krediterna räcker inte till resten.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Audio: %lld of %lld ready. The rest is created on %@ 1, when you have credits."
+            "value": "Audio: %lld of %lld ready. Not enough credits for the rest."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ljud: %lld av %lld klara. Resten görs den 1 %@, när du har frågor kvar."
+            "value": "Ljud: %lld av %lld klara. Krediterna räcker inte till resten."
           }
         }
       },
@@ -17323,24 +17161,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Läs upp eller Säg i AirPods": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Read aloud or Say in AirPods"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Läs upp eller Säg i AirPods"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Läs upp svaren": {
       "extractionState": "manual",
       "localizations": {
@@ -18417,24 +18237,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mycket lång"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Mycket lång fråga": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Very long question"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mycket lång fråga"
           }
         }
       },
@@ -20470,24 +20272,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Provet har %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "The quiz has %@"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Provet har %@"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Provet i %@": {
       "extractionState": "manual",
       "localizations": {
@@ -21788,24 +21572,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Räknas som %@. Upprepningar kostar inget."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Räknas som %lld av dina %lld frågor kvar.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Counts as %lld of your %lld questions left."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Räknas som %lld av dina %lld frågor kvar."
           }
         }
       },
@@ -27622,24 +27388,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Ta bort frågor eller vänta": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Delete questions or wait"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ta bort frågor eller vänta"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Ta bort några sidor, eller vänta till den 1 %@.": {
       "extractionState": "manual",
       "localizations": {
@@ -28389,24 +28137,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Text · Räknas som %lld av dina %lld när du startar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Text · Counts as %lld of your %lld when you start"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Text · Räknas som %lld av dina %lld när du startar"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Text · cirka %lld min": {
       "extractionState": "manual",
       "localizations": {
@@ -28533,24 +28263,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Texten räknas som %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "The text counts as %@"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Texten räknas som %@"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Texten räknas som %@, och du har %lld kvar den här månaden. ": {
       "extractionState": "manual",
       "localizations": {
@@ -28600,24 +28312,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Texten räknas som %@."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Texten räknas som en fråga per påbörjade 800 tecken, ungefär en tredjedel av en boksida.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "The text counts as one question per started 800 characters, about a third of a book page."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Texten räknas som en fråga per påbörjade 800 tecken, ungefär en tredjedel av en boksida."
           }
         }
       },
@@ -30029,24 +29723,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Vad det kostar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "What it costs"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vad det kostar"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Vad du har kvar, vad saker kostar och fyll på.": {
       "extractionState": "manual",
       "localizations": {
@@ -30402,24 +30078,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Valfritt. Kapitel, områden eller begrepp."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Vanlig fråga": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Regular question"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vanlig fråga"
           }
         }
       },
@@ -31462,24 +31120,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Vänta": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Wait"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vänta"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Väntar på dina AirPods": {
       "extractionState": "manual",
       "localizations": {
@@ -31848,42 +31488,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "fler exempel"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "fråga kvar den här månaden": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "question left this month"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "fråga kvar den här månaden"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "frågor kvar den här månaden": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "questions left this month"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "frågor kvar den här månaden"
           }
         }
       },

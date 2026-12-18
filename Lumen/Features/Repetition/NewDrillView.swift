@@ -234,6 +234,8 @@ struct NewDrillView: View {
                 }
             }
 
+            // D351: the words for a quota in questions ("Du har inga frågor kvar …") stay only while Toby's T23 reads
+            // them in the scene `repQuotaUsedUp`; the server itself counts in credits.
             if model.quotaUsedUp { // A99 (D175, Kelly): said before anything is sent, not as an error afterwards
                 // Kelly Ke64 T2: with the largest text the long line filled the screen.
                 Section {
@@ -281,9 +283,6 @@ struct NewDrillView: View {
                         if make == .text {
                             VStack(alignment: .leading, spacing: 6) {
                                 Text("EarMind läser upp materialet som en löpande text, utan frågor. Du pausar och hoppar mellan meningar med AirPods.")
-                                if model.quota?.isCredits != true { // Ke91: an account with credits sees only credits
-                                    Text("Texten räknas som en fråga per påbörjade 800 tecken, ungefär en tredjedel av en boksida.")
-                                }
                             }
                         }
                     }
@@ -418,7 +417,8 @@ struct NewDrillView: View {
                               : model.quotaUsedUp ? CreditText.usedUpShort(credits: model.quota?.isCredits == true) // Kelly: the long line is at the top
                               : hasNoRoom ? String(localized: "Krediterna räcker inte till ett prov.") // A154 (D241): the long line is at the top
                               : model.isOffline ? (make == .text ? String(localized: "Skapa uppläsning kräver internet.") : String(localized: "Skapa frågor kräver internet."))
-                              : material.isEmpty ? String(localized: "Lägg till minst en sida, bild eller text.") : model.quota.map { $0.line + "." },
+                              : material.isEmpty ? String(localized: "Lägg till minst en sida, bild eller text.")
+                              : model.quota.flatMap { $0.isCredits ? $0.line + "." : nil }, // D351: credits only
                           isDisabled: material.isEmpty || readingDocument || model.quotaUsedUp || model.isOffline || hasNoRoom
                               || model.modelIsDown()) {
                 if make == .text { createText() } else { create(correction: nil) }

@@ -799,6 +799,7 @@
  "Ljud när EarMind börjar och slutar lyssna": "Sound when EarMind starts and stops listening",
  "Ljud som redan finns": "Audio that already exists",
  "Ljud: \\(p.ready) av \\(p.total) klara": "Audio: \\(p.ready) of \\(p.total) ready",
+ "Ljud: \\(p.ready) av \\(p.total) klara. Krediterna räcker inte till resten.": "Audio: \\(p.ready) of \\(p.total) ready. Not enough credits for the rest.",
  "Ljud: \\(p.ready) av \\(p.total) klara. Resten görs den 1 \\(ChatGPTImportView.nextMonth()), när du har frågor kvar.": "Audio: \\(p.ready) of \\(p.total) ready. The rest is created on \\(ChatGPTImportView.nextMonth()) 1, when you have credits.",
  "Ljudet blir text och sparas inte av EarMind. Sömnläget sparar klippen bara på din telefon.": "The audio becomes text and is not saved by EarMind. Sleep mode keeps its clips only on your phone.",
  "Ljudet blir text och sparas inte av EarMind. Sömnläget sparar klippen bara på din telefon. ": "The audio becomes text and is not saved by EarMind. Sleep mode keeps its clips only on your phone. ",

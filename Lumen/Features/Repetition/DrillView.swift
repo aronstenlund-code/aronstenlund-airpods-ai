@@ -375,28 +375,14 @@ struct DrillView: View {
             }
             return (CreditText.cardLine(cost: cost) + ".", false)
         }
-        let chars = drill.items.reduce(0) { $0 + $1.long.count }
-        let counts = drill.isText ? DrillTextDraft.countsAs(chars: chars) : drill.items.count
-        if counts > quota.left {
-            let what = drill.isText ? String(localized: "Texten räknas som \(DrillText.questions(counts))") : String(localized: "Provet har \(DrillText.questions(counts))")
-            return (String(localized: "\(what) och du har \(quota.left) kvar den här månaden. ")
-                    + String(localized: "\(drill.isText ? String(localized: "Vänta") : String(localized: "Ta bort frågor eller vänta")) till den 1 \(ChatGPTImportView.nextMonth())."), true)
-        }
-        return (String(localized: "Räknas som \(counts) av dina \(quota.left) frågor kvar."), false)
+        // D351: the server no longer counts in questions. A quota without credits says nothing here.
+        return nil
     }
 
-    /// Kelly (A99): "Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 december."
-    private static var usedUpLine: String {
-        String(localized: "Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 \(ChatGPTImportView.nextMonth()).")
-    }
-
-    /// T55: counted in credits (D213) the server's own words say it: what the exam costs, what is left and when new
-    /// credits come. The older line about the month's questions is for a server that still counts questions.
+    /// T55: the server's own words: what the exam costs, what is left and when new credits come (D213). D351: the
+    /// line about the month's questions is gone; the server no longer counts in questions.
     private func usedUp(_ drill: Drill) -> String {
-        if model.quota?.isCredits == true {
-            return model.audio.problem(for: drill) ?? String(localized: "Krediterna räcker inte till det här provet.")
-        }
-        return Self.usedUpLine
+        model.audio.problem(for: drill) ?? String(localized: "Krediterna räcker inte till det här provet.")
     }
 
     /// T55: the packs are one tap away, as on the "Säg i AirPods" card (A134).
@@ -433,7 +419,7 @@ struct DrillView: View {
             } else if model.quotaExceeded(drill) {
                 // Kelly Ke64 T1: nothing more is made this month, so no counter and no bar that seem to move.
                 Text(verbatim: facts)
-                Text(verbatim: String(localized: "Ljud: \(p.ready) av \(p.total) klara. Resten görs den 1 \(ChatGPTImportView.nextMonth()), när du har frågor kvar."))
+                Text(verbatim: String(localized: "Ljud: \(p.ready) av \(p.total) klara. Krediterna räcker inte till resten.")) // D351
                     .monospacedDigit()
             } else if model.audio.problem(for: drill) != nil {
                 Text(verbatim: facts) // A100 (K62): no counter that stands still; the problem is the next line

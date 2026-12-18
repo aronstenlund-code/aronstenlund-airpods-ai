@@ -141,15 +141,6 @@ enum RepetitionDemo {
         return credits
     }
 
-    /// A117: the month as Kevin's `/drill quota` gives it (K82), with the price table.
-    static let quotaWithPrices: DrillQuota = {
-        var quota = DrillQuota(used: 88, limit: 400, per: "month", resets: "2026-12-01", serverLeft: 312, suggest: 20)
-        quota.prices = DrillPrices(classes: [.init(name: "normal", min_chars: nil, max_chars: 800, questions: 1, tokens: 40),
-                                             .init(name: "longer", min_chars: 801, max_chars: 1600, questions: 1, tokens: 60),
-                                             .init(name: "too_long", min_chars: 1601, max_chars: 4000, questions: 1, tokens: 80)],
-                                   read: .init(chars_per_question: 800), free: ["shared", "published"])
-        return quota
-    }()
 
 
     /// Ke90 (Kelly, 2026-11-26): the demo data in the app's language, so the English pictures (the App Store page is
@@ -371,6 +362,8 @@ enum RepetitionDemo {
         if name != "repOwnHomeFirst" { model.store.save(history) } // A165: one quiz, so the way in shows under it
         model.store.save(drill)
         // A99: the month's questions are used up (D175); the server's length classes (D176).
+        // D351: still a quota in questions, because Toby's T23 reads "Du har inga frågor kvar …" here. When his test
+        // reads the credits' words, this becomes `stagedCredits(0)` and the last words in questions can go.
         if name == "repQuotaUsedUp" { model.quota = DrillQuota(used: 15, limit: 15, resets: "2026-12-01", serverLeft: 0, suggest: 0) }
         model.stageExamRoom(nil)
         if name == "repNewNoRoom" || name == "repNewFits" { // A154: a new account's 1 500 credits, or 3 300
@@ -385,7 +378,7 @@ enum RepetitionDemo {
         // A104: the sound is being made (no file yet, nothing wrong); the month's questions ran out for an exam.
         if name == "repSoundMaking" { model.store.save(chemistry) }
         if name == "repQuotaExam" { model.stagedQuotaExceeded.insert(history.id) }
-        if name == "repHelpTryUsedUp" { model.quota = DrillQuota(used: 15, limit: 15, resets: "2026-12-01", serverLeft: 0, suggest: 0) }
+        if name == "repHelpTryUsedUp" { model.quota = stagedCredits(0) } // D351: in credits, as every real account
         if name == "repNumbers" || name == "repNumbersEdit" { model.store.save(maths) } // A102
         if name == "repSoundProblemNone", let audio = model.audio as? DeviceVoiceDrillAudio {
             model.store.save(chemistry) // no files at all
@@ -742,7 +735,7 @@ enum RepetitionDemo {
         if name == "repCredits" || name == "repHomeCredits" { // A117
             model.store.save(history)
             model.store.save(drill)
-            model.quota = quotaWithPrices
+            model.quota = stagedCredits(1236) // D351: the sheet shows credits only
             if name == "repHomeCredits" { // Kelly G4 (A132): Start is shown in credits now (D213)
                 var credits = DrillQuota(used: 264, limit: 1500, per: "month", resets: "2026-12-01")
                 credits.unit = "chars"

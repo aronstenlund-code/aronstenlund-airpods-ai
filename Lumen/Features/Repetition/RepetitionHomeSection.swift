@@ -278,7 +278,7 @@ struct RepetitionHomeSection: View {
             ToolbarItem(placement: .topBarLeading) {
                 Menu {
                     Button("Öppna länk", systemImage: "link") { askingCode = true }
-                    if let quota = model.quota {
+                    if let quota = model.quota, CreditsText.shows(quota) { // D351
                         Button(CreditsText.capsule(quota), systemImage: "creditcard") { showsShop = true }
                     }
                 } label: {
@@ -555,7 +555,6 @@ struct RepetitionHomeSection: View {
                     if quota.isUnlimited { return String(localized: "Text · Ljudet görs när du startar") } // A133 (D216)
                     return drill.startCost.map { String(localized: "Text · \(CreditText.cardLine(cost: $0))") } ?? String(localized: "Text · Ljudet görs när du startar")
                 }
-                if let quota = model.quota { return String(localized: "Text · Räknas som \(startCount(drill)) av dina \(quota.left) när du startar") }
                 return String(localized: "Text · Ljudet görs när du startar")
             }
             let p = model.progress(drill)
@@ -572,9 +571,6 @@ struct RepetitionHomeSection: View {
                 if quota.isUnlimited { return String(localized: "\(DrillText.questions(drill.items.count)) · Ljudet görs när du startar") } // A133
                 return drill.startCost.map { "\(DrillText.questions(drill.items.count)) · \(CreditText.cardLine(cost: $0))" }
                     ?? String(localized: "\(DrillText.questions(drill.items.count)) · Ljudet görs när du startar")
-            }
-            if let quota = model.quota {
-                return String(localized: "\(DrillText.questions(drill.items.count)) · Räknas som \(startCount(drill)) av dina \(quota.left) när du startar")
             }
             return String(localized: "\(DrillText.questions(drill.items.count)) · Ljudet görs när du startar")
         }
@@ -602,8 +598,8 @@ struct RepetitionHomeSection: View {
             opened = drill.id
             return
         }
-        if model.awaitsAudioStart(drill), let quota = model.quota,
-           quota.isCredits ? (drill.startCost ?? 0) > quota.left : startCount(drill) > quota.left {
+        // D351: only credits are compared; the server no longer counts in questions.
+        if model.awaitsAudioStart(drill), let quota = model.quota, quota.isCredits, (drill.startCost ?? 0) > quota.left {
             opened = drill.id
             return
         }
@@ -617,10 +613,6 @@ struct RepetitionHomeSection: View {
     }
 
     /// A107 (D191): what starting an exam counts as of the month's questions (a text: every started 800 characters).
-    private func startCount(_ drill: Drill) -> Int {
-        drill.isText ? DrillTextDraft.countsAs(chars: drill.items.reduce(0) { $0 + $1.long.count }) : drill.items.count
-    }
-
     private func offerReminder() {
         // Toby T46: a text from "Säg i AirPods" plays on its card, and the question came up over it after the first
         // lap, hiding Pausa and Stoppa. It waits until nothing plays on the card.

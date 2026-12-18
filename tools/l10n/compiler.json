@@ -1591,46 +1591,6 @@
 {
 "comment": "",
 "file": "CreditsViews",
-"key": "fråga kvar den här månaden"
-},
-{
-"comment": "",
-"file": "CreditsViews",
-"key": "frågor kvar den här månaden"
-},
-{
-"comment": "",
-"file": "CreditsViews",
-"key": "Vanlig fråga"
-},
-{
-"comment": "",
-"file": "CreditsViews",
-"key": "Lite längre fråga"
-},
-{
-"comment": "",
-"file": "CreditsViews",
-"key": "Mycket lång fråga"
-},
-{
-"comment": "",
-"file": "CreditsViews",
-"key": "En fråga"
-},
-{
-"comment": "",
-"file": "CreditsViews",
-"key": "Läs upp eller Säg i AirPods"
-},
-{
-"comment": "",
-"file": "CreditsViews",
-"key": "1 per %lld tecken"
-},
-{
-"comment": "",
-"file": "CreditsViews",
 "key": "Upprepa samma text"
 },
 {
@@ -1641,22 +1601,12 @@
 {
 "comment": "",
 "file": "CreditsViews",
-"key": "Fylls på den 1 %@."
-},
-{
-"comment": "",
-"file": "CreditsViews",
 "key": "Visar vad som kostar vad"
 },
 {
 "comment": "",
 "file": "CreditsViews",
 "key": "Krediter"
-},
-{
-"comment": "",
-"file": "CreditsViews",
-"key": "Frågor kvar"
 },
 {
 "comment": "",
@@ -1672,21 +1622,6 @@
 "comment": "",
 "file": "CreditsViews",
 "key": "Så räknas det"
-},
-{
-"comment": "",
-"file": "CreditsViews",
-"key": "Vad det kostar"
-},
-{
-"comment": "",
-"file": "CreditsViews",
-"key": "%@ Prov som andra har delat eller publicerat kostar inget."
-},
-{
-"comment": "",
-"file": "CreditsViews",
-"key": "%@ Prov som andra har delat eller publicerat kostar inget."
 },
 {
 "comment": "",
@@ -2686,41 +2621,6 @@
 {
 "comment": "",
 "file": "DrillView",
-"key": "Texten räknas som %@"
-},
-{
-"comment": "",
-"file": "DrillView",
-"key": "Provet har %@"
-},
-{
-"comment": "",
-"file": "DrillView",
-"key": "%@ och du har %lld kvar den här månaden. "
-},
-{
-"comment": "",
-"file": "DrillView",
-"key": "Vänta"
-},
-{
-"comment": "",
-"file": "DrillView",
-"key": "Ta bort frågor eller vänta"
-},
-{
-"comment": "",
-"file": "DrillView",
-"key": "%@ till den 1 %@."
-},
-{
-"comment": "",
-"file": "DrillView",
-"key": "Räknas som %lld av dina %lld frågor kvar."
-},
-{
-"comment": "",
-"file": "DrillView",
 "key": "Du var på fråga %lld av %lld."
 },
 {
@@ -2812,11 +2712,6 @@
 "comment": "",
 "file": "DrillView",
 "key": "Ljudet hämtas när du startar provet."
-},
-{
-"comment": "",
-"file": "DrillView",
-"key": "Ljud: %lld av %lld klara. Resten görs den 1 %@, när du har frågor kvar."
 },
 {
 "comment": "",
@@ -5811,11 +5706,6 @@
 {
 "comment": "",
 "file": "NewDrillView",
-"key": "Texten räknas som en fråga per påbörjade 800 tecken, ungefär en tredjedel av en boksida."
-},
-{
-"comment": "",
-"file": "NewDrillView",
 "key": "Text"
 },
 {
@@ -8231,11 +8121,6 @@
 {
 "comment": "",
 "file": "RepetitionHomeSection",
-"key": "Text · Räknas som %lld av dina %lld när du startar"
-},
-{
-"comment": "",
-"file": "RepetitionHomeSection",
 "key": "Text · Ljudet görs när du startar"
 },
 {
@@ -8257,11 +8142,6 @@
 "comment": "",
 "file": "RepetitionHomeSection",
 "key": "%@ · Ljudet görs när du startar"
-},
-{
-"comment": "",
-"file": "RepetitionHomeSection",
-"key": "%@ · Räknas som %lld av dina %lld när du startar"
 },
 {
 "comment": "",
@@ -11692,6 +11572,11 @@
 "comment": "",
 "file": "SayStart",
 "key": "Pdf, Word, bilder eller en webbsida."
+},
+{
+"comment": "",
+"file": "DrillView",
+"key": "Ljud: %lld av %lld klara. Krediterna räcker inte till resten."
 }
 ]
 },

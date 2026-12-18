@@ -1,76 +1,28 @@
 import SwiftUI
 
-// A117 (D205, Kelly Ke69 `sag/krediter.png`): the month's questions, visible. A small capsule on Start ("312 frågor
-// kvar") opens a sheet with the number, what costs what and when it is filled up. The numbers and the price table
-// come from the server (`/drill quota`, Kevin's K82); nothing is hard-coded here. That more would be used than is
+// A117 (D205, Kelly Ke69 `sag/krediter.png`), A131 (D213): the credits, visible. A small capsule on Start ("1,2k
+// krediter kvar") opens a sheet with the number, how it is counted and the packs. The numbers come from the server
+// (`/drill quota`); nothing is hard-coded here. D351: the server no longer counts in questions, so a quota in questions
+// is not shown at all. That more would be used than is
 // left is said before the action (Nytt prov, Starta prov, Säg i AirPods), never after.
 
 /// The sheet's rows, made from the server's table.
 @MainActor
 enum CreditsText {
-    struct Row: Equatable, Identifiable {
-        var title: String
-        var value: String
-        var id: String { title }
-    }
+    /// D351: the server counts in credits; a quota in questions (an old server) is not shown on Start or in the sheet.
+    static func shows(_ quota: DrillQuota) -> Bool { quota.isCredits || quota.isUnlimited }
 
-    /// "312 frågor kvar".
+    /// "1,2k krediter kvar" (A131, D213). D351: always in credits.
     static func capsule(_ quota: DrillQuota) -> String {
         if quota.isUnlimited { return String(localized: "Obegränsat") } // A133 (D216): the owner's account
         if quota.hasWeeklyCard { return String(localized: "Veckokort") } // A139 (D222, K94): a subscription
-        return quota.isCredits ? CreditText.capsule(quota.left) : String(localized: "\(DrillText.questions(quota.left)) kvar") // A131 (D213)
+        return CreditText.capsule(quota.left)
     }
 
     /// The words under the sheet's number. With purchases the credits are not only the month's (Ke73: "krediter kvar").
     static func leftLine(_ quota: DrillQuota, withShop: Bool) -> String {
-        if quota.isCredits {
-            let noun = quota.left == 1 ? String(localized: "kredit kvar") : String(localized: "krediter kvar")
-            return withShop ? noun : String(localized: "\(noun) den här månaden")
-        }
-        return quota.left == 1 ? String(localized: "fråga kvar den här månaden") : String(localized: "frågor kvar den här månaden")
-    }
-
-    /// "1", "1,5", "2".
-    static func number(_ value: Double) -> String {
-        value == value.rounded() ? String(Int(value)) : AppLanguage.decimal(String(format: "%.1f", value))
-    }
-
-    static func className(_ name: String) -> String {
-        switch name {
-        case "normal": String(localized: "Vanlig fråga")
-        case "longer": String(localized: "Lite längre fråga")
-        case "too_long": String(localized: "Mycket lång fråga")
-        default: name
-        }
-    }
-
-    /// What costs what: the classes the server names, reading aloud per so many characters, and repeating for nothing.
-    static func rows(_ prices: DrillPrices?) -> [Row] {
-        guard let prices else { return [] }
-        // Kelly (review of A117): while every length costs the same, one row says it; the three come back when the
-        // server's numbers differ.
-        var rows: [Row]
-        if let first = prices.classes.first, prices.classes.allSatisfy({ $0.questions == first.questions }) {
-            rows = [Row(title: String(localized: "En fråga"), value: number(first.questions))]
-        } else {
-            rows = prices.classes.map { Row(title: className($0.name), value: number($0.questions)) }
-        }
-        if let read = prices.read {
-            rows.append(Row(title: String(localized: "Läs upp eller Säg i AirPods"), value: String(localized: "1 per \(read.chars_per_question) tecken")))
-        }
-        rows.append(Row(title: String(localized: "Upprepa samma text"), value: "0"))
-        return rows
-    }
-
-    /// "Fylls på den 1 december." from the server's "2026-12-01"; without a date, the first of next month.
-    static func refill(_ resets: String?) -> String {
-        let parts = (resets ?? "").split(separator: "-").compactMap { Int($0) }
-        guard parts.count == 3, (1...12).contains(parts[1]), (1...31).contains(parts[2]) else {
-            return String(localized: "Fylls på den 1 \(ChatGPTImportView.nextMonth()).")
-        }
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.locale = AppLanguage.current.locale
-        return String(localized: "Fylls på den \(parts[2]) \(calendar.monthSymbols[parts[1] - 1]).")
+        let noun = quota.left == 1 ? String(localized: "kredit kvar") : String(localized: "krediter kvar")
+        return withShop ? noun : String(localized: "\(noun) den här månaden")
     }
 }
 
@@ -82,14 +34,15 @@ struct CreditsCapsule: View {
     private var reduceMotion: Bool { SayMotion.reduces(systemReduceMotion) }
 
     var body: some View {
-        if let quota = model.quota {
+        if let quota = model.quota, CreditsText.shows(quota) {
+            let words = CreditsText.capsule(quota)
             Button {
                 showsSheet = true
             } label: {
                 // A150 (D231): the number rolls in place when it changes; it never jumps.
-                Text(verbatim: CreditsText.capsule(quota)).font(.subheadline).monospacedDigit()
+                Text(verbatim: words).font(.subheadline).monospacedDigit()
                     .contentTransition(SayMotion.number(reduceMotion))
-                    .animation(SayMotion.change(reduceMotion), value: CreditsText.capsule(quota))
+                    .animation(SayMotion.change(reduceMotion), value: words)
             }
             .accessibilityHint("Visar vad som kostar vad")
             .sheet(isPresented: $showsSheet) { CreditsSheet(model: model) }
@@ -99,7 +52,7 @@ struct CreditsCapsule: View {
     }
 }
 
-/// Ke69 "Frågor kvar": the number big, what costs what, and when it is filled up.
+/// Ke69, A131: "Krediter": the number big, how it is counted, and the packs.
 struct CreditsSheet: View {
     let model: RepetitionModel
     @Environment(\.dismiss) private var dismiss
@@ -125,13 +78,13 @@ struct CreditsSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                if let quota = model.quota {
+                if let quota = model.quota, CreditsText.shows(quota) { // D351: never a quota in questions
                     Section {
                         VStack(spacing: 2) {
                             // A134 (Ke73 §3): with the weekly card the sheet says so, and how much of the week is left.
                             let weekly = quota.hasWeeklyCard && !quota.isUnlimited ? quota.subscription : nil
                             Text(verbatim: quota.isUnlimited ? String(localized: "Obegränsat") : weekly != nil ? ShopText.weeklyTitle
-                                 : quota.isCredits ? CreditText.number(quota.left) : "\(quota.left)")
+                                 : CreditText.number(quota.left))
                                 .font(.system(.largeTitle, design: .rounded).weight(.bold))
                                 .monospacedDigit()
                                 .contentTransition(SayMotion.number(reduceMotion)) // A150: rolls up after a purchase
@@ -152,7 +105,6 @@ struct CreditsSheet: View {
                     if quota.isCredits, !quota.isUnlimited, let shop = model.shop {
                         ShopSections(model: model, shop: shop, quota: quota)
                     }
-                    let rows = CreditsText.rows(quota.prices)
                     if quota.isCredits {
                         // A131 (D213, Kelly Ke71): how it is counted, in credits.
                         Section {
@@ -165,27 +117,12 @@ struct CreditsSheet: View {
                             Text(verbatim: CreditText.footnote(limit: quota.limit, resetsDay: quota.resetsDay))
                                 .foregroundStyle(LumenColor.secondaryText)
                         }
-                    } else if !rows.isEmpty {
-                        Section {
-                            ForEach(rows) { row in
-                                LabeledContent(row.title, value: row.value)
-                            }
-                        } header: {
-                            Text("Vad det kostar")
-                        } footer: {
-                            Text(verbatim: String(localized: "\(CreditsText.refill(quota.resets)) Prov som andra har delat eller publicerat kostar inget."))
-                        }
-                    } else {
-                        Section {
-                            Text(verbatim: String(localized: "\(CreditsText.refill(quota.resets)) Prov som andra har delat eller publicerat kostar inget."))
-                                .foregroundStyle(LumenColor.secondaryText)
-                        }
                     }
                 }
             }
             .animation(SayMotion.change(reduceMotion), value: rows)
             .contentMargins(.top, 8, for: .scrollContent) // Kelly (review of A134): the number stands right under the title
-            .navigationTitle(model.quota?.isCredits == true ? String(localized: "Krediter") : String(localized: "Frågor kvar"))
+            .navigationTitle(String(localized: "Krediter"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Klar") { dismiss() } } }
             .task { await model.refreshQuota() }
