@@ -5,6 +5,9 @@ import Observation
 struct ReadingParagraph: Equatable, Sendable {
     var sentences: [String]
     var isHeading: Bool = false
+    /// D341: the rest of the paragraph before it, in a file of its own. The screen shows the two as one paragraph,
+    /// and they are one stycke.
+    var continues: Bool = false
 }
 
 /// A172 (D276, Kelly Ke98 §5–§7): a "stycke" of one's notes, as the list, the presses and the Lock Screen count them.
@@ -52,7 +55,11 @@ enum ReadingSections {
         /// The stycke being built is only headings so far: the next paragraph belongs to it.
         var openHeading = false
         for (index, part) in parts.enumerated() where !part.sentences.isEmpty {
-            if !part.isHeading, openHeading, !sections.isEmpty {
+            if part.continues, !sections.isEmpty {
+                // D341: the rest of the paragraph before it belongs to the same stycke.
+                sections[sections.count - 1].parts = sections[sections.count - 1].parts.lowerBound...index
+                sections[sections.count - 1].sentenceCount += part.sentences.count
+            } else if !part.isHeading, openHeading, !sections.isEmpty {
                 sections[sections.count - 1].parts = sections[sections.count - 1].parts.lowerBound...index
                 sections[sections.count - 1].sentenceCount += part.sentences.count
                 openHeading = false
@@ -92,7 +99,9 @@ extension ReadingSections {
         let parts = drill.readingParts
         if drill.said == true {
             let notes = drill.noteParts
-            if let given = make(parts, starts: notes.map(\.lines.lowerBound), titles: notes.map(\.title)) { return given }
+            // D341: the notes count lines; a line split by the server is two parts.
+            let starts = notes.map { drill.firstPart(ofLine: $0.lines.lowerBound) }
+            if let given = make(parts, starts: starts, titles: notes.map(\.title)) { return given }
         }
         return make(parts)
     }

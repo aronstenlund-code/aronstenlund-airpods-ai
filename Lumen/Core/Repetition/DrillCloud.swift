@@ -78,9 +78,11 @@ struct DrillCloudView: Decodable, Sendable, Equatable {
         var sentences: [String]? = nil
         /// A140 (K99): this part's voice when the voices are mixed.
         var voice_id: String? = nil
+        /// D341 (K142): the rest of the paragraph before it, in a file of its own.
+        var continues: Bool? = nil
 
         enum CodingKeys: String, CodingKey {
-            case id, position, question, short, long, audio, voice_chars, length_class, screen, part, text, sentences, voice_id
+            case id, position, question, short, long, audio, voice_chars, length_class, screen, part, text, sentences, voice_id, continues
         }
     }
 
@@ -133,6 +135,7 @@ extension DrillCloudView.Item {
         screen = try c.decodeIfPresent(DrillScreenText.self, forKey: .screen)
         sentences = try c.decodeIfPresent([String].self, forKey: .sentences)
         voice_id = try? c.decodeIfPresent(String.self, forKey: .voice_id)
+        continues = (try? c.decodeIfPresent(Bool.self, forKey: .continues)) ?? nil // D341 (K142)
     }
 
     var isTextPart: Bool { part != nil }
@@ -494,9 +497,14 @@ final class DrillCloudClient: DrillCloudSyncing {
             let parts: [[String: Any]] = drill.items.map { item in
                 var row: [String: Any] = ["kind": (item.part ?? .para).rawValue, "text": item.long]
                 if let id = item.serverID { row["id"] = id }
+                if item.continues == true { row["continues"] = true } // D341: sent back as it came, the same files
                 return row
             }
-            return ["action": "save", "drill": info, "items": parts, "defer_audio": true]
+            var body: [String: Any] = ["action": "save", "drill": info, "items": parts, "defer_audio": true]
+            // D341 (K142): the server may make the first sentences of a long first paragraph a short file of their
+            // own, so the first sound comes sooner. Only with its flag on (`DRILL_SPLIT_FIRST`); otherwise ignored.
+            if DrillSplit.asks { body["split_first"] = true }
+            return body
         }
         let items: [[String: Any]] = drill.items.map { item in
             var row: [String: Any] = ["question": item.question, "short": item.short, "long": item.long]
@@ -724,15 +732,25 @@ extension Drill {
     /// An exam from the server (another phone, a shared link), or the server's answer merged into the phone's copy.
     /// Items whose texts are unchanged keep their downloaded sound.
     static func from(_ view: DrillCloudView, merging local: Drill? = nil) -> Drill {
-        let items = view.items.sorted { $0.position < $1.position }.enumerated().map { offset, remote in
+        // D341: when the server split a paragraph, the parts after it moved one place; a part is found by its server
+        // id first, by its place only when it has none yet (the first save).
+        var taken = Set<Int>()
+        var line = -1
+        let items = view.items.sorted { $0.position < $1.position }.map { remote in
+            if remote.continues != true { line += 1 }
             var item = DrillItem(question: remote.question, short: remote.short, long: remote.long, serverID: remote.id)
+            item.continues = remote.continues == true ? true : nil
             item.part = remote.part.flatMap(DrillPart.init(rawValue:)) ?? (remote.isTextPart ? .para : nil) // K70
             item.sentences = remote.sentences
             item.voiceID = remote.voice_id // A140 (K99): this part's voice when they are mixed
             item.lengthClass = remote.length_class.flatMap(DrillLengthClass.init(rawValue:)) // K61 (D176)
             item.screen = remote.screen.flatMap { $0.isEmpty ? nil : $0 } // A102
-            if let local, local.items.indices.contains(offset) {
-                let mine = local.items[offset]
+            let byID = local?.items.firstIndex { $0.serverID != nil && $0.serverID == remote.id }
+            // Before the first save the phone's parts are the lines; a continuation has no part of its own there.
+            let byPlace = local.flatMap { $0.items.indices.contains(line) && $0.items[line].serverID == nil && remote.continues != true ? line : nil }
+            if let local, let index = byID ?? byPlace, !taken.contains(index) {
+                taken.insert(index)
+                let mine = local.items[index]
                 item.id = mine.id
                 if mine.sameText(as: item) {
                     item.questionAudio = mine.questionAudio
@@ -771,6 +789,13 @@ extension Drill {
 }
 
 // MARK: - K46: the sound from the server
+
+/// D341 (K142): the app asks for the first sentences of a long first paragraph as a file of their own. The server
+/// decides (its flag `DRILL_SPLIT_FIRST` is off until Aron has listened to the seam); with it off nothing changes.
+/// One switch here, so the app can stop asking without a server change.
+enum DrillSplit {
+    static let asks = true
+}
 
 /// K46 (D143, D145): the server makes every file with ElevenLabs when the exam is saved, in play order; the phone
 /// downloads them as they are done and keeps them (`Application Support/drill_audio/<hash>.mp3`). A repetition and a
