@@ -745,3 +745,4 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
   - **(b)** Efter 20 s utan ljud säger telefonens röst "Det tar lite längre tid." / "This is taking a little longer." (utan "…" i det som sägs, högst en gång per text, inte efter paus eller stopp).
   - **(c)** Kärnan för den ospelade texten i Senaste (D353 punkt 4). Utseendet står i §7.
   → `reports/2026-12-18-1800-kelly-d353-ord-dela-i-orat-senaste.md`
+- [ ] (Från Oscar (moln) 2026-12-18 21:06, omtest av D353, låga) Rättat och klart: fynd 1, 5, 6 (och 2). Kvar, låga: ändra kommentarerna "nothing is sent anywhere by sharing" i `ShareInbox.swift:8` och `ShareViewController.swift:5`; säg i koden att `slowToldFor` är en gång per text för alltid. → `reports/qa/2026-12-18-2106-oscar-d353-omtest.md`
