@@ -234,14 +234,13 @@ struct NewDrillView: View {
                 }
             }
 
-            // D351: the words for a quota in questions ("Du har inga frågor kvar …") stay only while Toby's T23 reads
-            // them in the scene `repQuotaUsedUp`; the server itself counts in credits.
+            // D351: the server counts in credits only, so the line is always the one about credits.
             if model.quotaUsedUp { // A99 (D175, Kelly): said before anything is sent, not as an error afterwards
                 // Kelly Ke64 T2: with the largest text the long line filled the screen.
                 Section {
                     Text(verbatim: typeSize.isAccessibilitySize
-                         ? CreditText.usedUpShort(credits: model.quota?.isCredits == true)
-                         : CreditText.usedUp(credits: model.quota?.isCredits == true))
+                         ? CreditText.usedUpShort(credits: true)
+                         : CreditText.usedUp(credits: true))
                 }
             } else if model.isOffline { // A104 (A103): said before the user has taken photos and waited
                 Section {
@@ -414,7 +413,7 @@ struct NewDrillView: View {
             MainActionBar(title: NewQuizText.title(down: model.modelIsDown(), base: make == .text ? String(localized: "Skapa uppläsning")
                               : fitsAfterNo != nil ? String(localized: "Skapa \(DrillText.questions(settings.questions))") : String(localized: "Skapa frågor")),
                           note: model.modelIsDown() ? NewQuizText.downNote
-                              : model.quotaUsedUp ? CreditText.usedUpShort(credits: model.quota?.isCredits == true) // Kelly: the long line is at the top
+                              : model.quotaUsedUp ? CreditText.usedUpShort(credits: true) // Kelly: the long line is at the top
                               : hasNoRoom ? String(localized: "Krediterna räcker inte till ett prov.") // A154 (D241): the long line is at the top
                               : model.isOffline ? (make == .text ? String(localized: "Skapa uppläsning kräver internet.") : String(localized: "Skapa frågor kräver internet."))
                               : material.isEmpty ? String(localized: "Lägg till minst en sida, bild eller text.")

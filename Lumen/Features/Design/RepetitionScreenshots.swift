@@ -361,10 +361,8 @@ enum RepetitionDemo {
         // The newest is Start's "Nästa prov": Historia first, so Biologiprovet is on the card.
         if name != "repOwnHomeFirst" { model.store.save(history) } // A165: one quiz, so the way in shows under it
         model.store.save(drill)
-        // A99: the month's questions are used up (D175); the server's length classes (D176).
-        // D351: still a quota in questions, because Toby's T23 reads "Du har inga frågor kvar …" here. When his test
-        // reads the credits' words, this becomes `stagedCredits(0)` and the last words in questions can go.
-        if name == "repQuotaUsedUp" { model.quota = DrillQuota(used: 15, limit: 15, resets: "2026-12-01", serverLeft: 0, suggest: 0) }
+        // A99: nothing left (D175); D351: in credits, as Toby's T23 reads them (b6fb2586).
+        if name == "repQuotaUsedUp" { model.quota = stagedCredits(0) }
         model.stageExamRoom(nil)
         if name == "repNewNoRoom" || name == "repNewFits" { // A154: a new account's 1 500 credits, or 3 300
             var credits = DrillQuota(used: 0, limit: 1500, per: "month", resets: "2026-12-01")
