@@ -135,6 +135,7 @@ extension DrillCloudView.Item {
         screen = try c.decodeIfPresent(DrillScreenText.self, forKey: .screen)
         sentences = try c.decodeIfPresent([String].self, forKey: .sentences)
         voice_id = try? c.decodeIfPresent(String.self, forKey: .voice_id)
+        continues = (try? c.decodeIfPresent(Bool.self, forKey: .continues)) ?? nil // D341 (K142)
     }
 
     var isTextPart: Bool { part != nil }
