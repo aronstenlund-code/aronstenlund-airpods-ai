@@ -21,8 +21,9 @@ enum ShareLines {
 enum ShareOpen {
     /// Apple documents `NSExtensionContext.open` for widgets only; from a share sheet it answers no. The way that
     /// does work there (asking the application object found through the responder chain) is a public call used
-    /// from a place Apple does not promise it for, so it is one switch (the report's question to Aron, D340).
-    static let asksApplication = true
+    /// from a place Apple does not promise it for, so it is one switch. D351 (3): off until Aron has tried it on his
+    /// phone (undocumented, a risk in the review); the line "Det ligger i EarMind …" is the way then.
+    static let asksApplication = false
 
     static func open(_ url: URL, from responder: UIResponder, context: NSExtensionContext?) async -> Bool {
         if let context, await asked(context, to: url) { return true }
