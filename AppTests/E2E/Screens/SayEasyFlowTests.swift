@@ -229,6 +229,10 @@ final class SayEasyFlowTests: XCTestCase {
         app = XCUIApplication()
         expectedSections = 5
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
+        // D354 + A100: a new user's Start has no "Fler lägen" until a first exam or text has been started
+        // (`repetition.textControlsChecked`), and since D354 the first start no longer asks for the listening consent.
+        // Run 50367282650: no way to the listening at all. The test plays a user who has read a text.
+        app.launchArguments += ["-repetition.textControlsChecked", "YES"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launchEnvironment["LUMEN_AUDIO_FILES"] = silence
         app.launchEnvironment["LUMEN_AUDIO_LOOP"] = "1"
