@@ -16,7 +16,7 @@ Kellys `docs/design/dela-till-earmind.md` §5 och §7, på Angela Schrutes kärn
 | Kontroll | Utfall |
 |---|---|
 | iOS build 50365235844 (`fable/next-d353`, enhetsbygge utan varningar, LumenTests) | grön vid omkörning *(verifierat i CI)*; första körningen föll på `EchoFlowTests` (lyssnarläget, tidsberoende, inte rört av mig) |
-| Bilder | @PICS@ |
+| Bilder | tagna och sedda: 17 Pro (50377746692, `fable/screens-d353-17pro`: `repHomeUnplayed`, `repAISettingsOn`, `repQuotaUsedUp`) och SE (50380449578, `fable/screens-d353-se`: `repHomeUnplayed`, `repAISettingsOn`), ljust och mörkt, sv och en *(verifierat i bild, simulator)* |
 | På telefon | inte provat (Arons telefonrad 9am) |
 
 ## 1. Tekniskt
@@ -48,4 +48,4 @@ Tobys fråga (D354): en ny användare har ingen Fler lägen på Start förrän e
 samtycket inte längre ges i första starten. Jag ändrar inget utan beslut.
 
 ## 5. Nästa session
-Kellys granskning av bilderna. "Räknas som N frågor." i Säg i AirPods väntar på Deangelos svar.
+Kellys granskning av bilderna. D356: "Räknas som N frågor." bort ur Säg i AirPods (nästa punkt). Oscars omtest 21:06 (fynd 3 och 4) gällde just dessa vyrader, som inte var landade då.
