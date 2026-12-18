@@ -79,6 +79,12 @@ struct ShareInbox: Sendable {
     static let longestSide = 1_600
     /// Where the app opens: Start, where the Säg field is (the widget's link too).
     static let appLink = URL(string: "earmind://say")!
+    /// D351 (3): the share sheet does not bring the app up by itself (an undocumented way; a risk in the review)
+    /// until Aron has tried it on his phone. Its line "Det ligger i EarMind …" is the way. Tested (D353).
+    static let opensApp = false
+    /// D353 (Oscar's finding 1): a folder the extension never finished (no `item.json`; it was stopped while
+    /// copying) is removed after an hour.
+    static let unfinishedKeptFor: TimeInterval = 3600
 
     let root: URL
 
@@ -137,13 +143,14 @@ struct ShareInbox: Sendable {
         return taken
     }
 
+
     /// Everything in the inbox is removed (a new share begins; the account is deleted).
     func clear() {
         let files = FileManager.default
         for item in (try? files.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)) ?? [] { try? files.removeItem(at: item) }
     }
 
-    private func committed() -> [(folder: URL, material: SharedMaterial)] {
+    func committed() -> [(folder: URL, material: SharedMaterial)] {
         let files = FileManager.default
         let folders = (try? files.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)) ?? []
         return folders.compactMap { folder in
