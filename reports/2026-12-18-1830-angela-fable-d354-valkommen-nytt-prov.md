@@ -10,7 +10,7 @@ tredjeparts-AI (D299) är orört. **Nytt prov gör bara frågor**: segmentet "G�
 | Kontroll | Utfall |
 |---|---|
 | iOS build 50340804248 (`fable/next-d354`, enhetsbygge utan varningar, LumenTests) | grön vid omkörning *(verifierat i CI)*; första körningen föll på `FeedbackTests` (lyssnarläget, tidsberoende, inte rört av mig) |
-| Bilder sv/en, 17 Pro och SE, ljust och mörkt | @PICS@ |
+| Bilder sv/en, 17 Pro och SE, ljust och mörkt | tagna och sedda: 17 Pro (50355924293, grenen `fable/screens-d354-17pro`) och SE (50358789459, `fable/screens-d354-se`), ljust och mörkt, sv och en: `fsWelcome`, `repMaterial`, `repQuotaUsedUp` *(verifierat i bild, simulator)* |
 | På telefon | inte provat |
 
 ## 1. Punkt 1: första starten
