@@ -50,7 +50,39 @@ struct Drill: Codable, Identifiable, Equatable, Sendable {
     }
 
     /// A132: the text as it was written in the field (one line per part).
-    var saidText: String { items.map(\.long).joined(separator: "\n") }
+    var saidText: String { textLines.joined(separator: "\n") }
+
+    /// D341: the text's lines as they were written: a part that continues the part before it (`DrillItem.continues`)
+    /// is the same line. Without a split these are the parts' texts, one per part.
+    var textLines: [String] {
+        var lines: [String] = []
+        for item in items {
+            if item.continues == true, let last = lines.popLast() {
+                lines.append(last + " " + item.long)
+            } else {
+                lines.append(item.long)
+            }
+        }
+        return lines
+    }
+
+    /// D341: the line (`textLines`) a part belongs to.
+    func line(ofPart part: Int) -> Int {
+        guard part > 0 else { return 0 }
+        let upTo = items.prefix(min(part, items.count - 1) + 1)
+        return max(0, upTo.reduce(0) { $0 + ($1.continues == true ? 0 : 1) } - 1)
+    }
+
+    /// D341: the first part of a line (the line's own part; a continuation is never the first).
+    func firstPart(ofLine line: Int) -> Int {
+        guard line > 0 else { return 0 }
+        var seen = -1
+        for (index, item) in items.enumerated() where item.continues != true {
+            seen += 1
+            if seen == line { return index }
+        }
+        return items.count
+    }
 
     /// A171 (D276, Ke98 §3): the lines where the parts ("stycken") of a said text begin, as the text was divided
     /// when it was played. A said text is kept line by line (the blank lines are not), so the parts are kept here.
@@ -59,7 +91,7 @@ struct Drill: Codable, Identifiable, Equatable, Sendable {
 
     /// A171: the text's parts: as they were when it was played, else as its lines divide now.
     var noteParts: [NotePart] {
-        NoteParts.parts(lines: items.map(\.long), starts: noteStarts) ?? NoteParts.split(saidText)
+        NoteParts.parts(lines: textLines, starts: noteStarts) ?? NoteParts.split(saidText)
     }
 
     /// A171: the text with a blank line between its parts, as it goes back into the field.
@@ -113,7 +145,7 @@ struct Drill: Codable, Identifiable, Equatable, Sendable {
 
     /// A105 (D185): the text as the reading player and the screen see it.
     var readingParts: [ReadingParagraph] {
-        items.map { ReadingParagraph(sentences: $0.readingSentences, isHeading: $0.part == .heading) }
+        items.map { ReadingParagraph(sentences: $0.readingSentences, isHeading: $0.part == .heading, continues: $0.continues == true) }
     }
 
     /// A105: "Mening 5 av 9".
@@ -206,6 +238,10 @@ struct DrillItem: Codable, Identifiable, Equatable, Sendable {
     var wordTimesMs: [[Int]]?
     /// A140 (K99): the voice of this part when the text's voices are mixed.
     var voiceID: String?
+    /// D341 (Kevin's K142): the server made the first sentences of a long first paragraph a file of their own; this
+    /// part is the rest of that paragraph. It is shown and counted as the same paragraph (the same line of the text)
+    /// and read right after the part before it. Nil = a part of its own.
+    var continues: Bool?
 
     init(id: UUID = UUID(), question: String, short: String, long: String, serverID: String? = nil) {
         self.id = id
