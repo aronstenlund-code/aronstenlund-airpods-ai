@@ -30,3 +30,8 @@
 - Grönt installerbart 1.1-bygge (next, D339): körning 49126334715, artefakt 16682678070. Telefonrader: docs/test/testflight-provlista.md avsnitt 9.
 - Kvar i uppläsningen (D340): telefonens röst som reserv, tre tryck = förra meningen, Dela till EarMind. Kevins D338/D341 på next ej driftsatta (token saknas).
 - 2026-12-17: Prompta via Claude in Chrome (tabs_context_mcp → navigate → computer: screenshot i skala 0.5, klicka i rutan "Type / for commands", type, Return). JavaScript och inbyggda webbläsaren är spärrade på claude.ai. Modell/effort byts via knappen längst ned till höger (t.ex. "Opus 5.5 Medium").
+
+## Läge 2026-12-18 13:00 (Deangelo, sista i den gamla chatten)
+- 17 dec: D340 (telefonens röst som reserv, tre tryck, Dela till EarMind) grönt i `next`; Fable D350 (Kolla texten, Fil eller länk), Kelly godkände; Toby T78 grön i simulatorn. Köerna var tomma 17 dec 18:06. D344–D350 står i `docs/DECISIONS.md` på `next`.
+- Veckogränsen återställs fredag 18 dec 16:00. Aron: "Jag ska göra absolut ingenting" – Deangelo byter själv chatt när den blir lång, och svarar sessionernas frågor så att ingen stannar.
+- 1.0 väntar fortfarande på Arons steg (namn, Supabase-token, Anthropic-nyckel efter Kevin, Team ID); be honom inte om annat.
