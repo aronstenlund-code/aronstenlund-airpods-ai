@@ -325,6 +325,7 @@ final class AppContainer {
                                             stopEverything: { [weak listening, weak repetitionModel] in
             if listening?.isActiveSession == true { await listening?.endSession() }
             repetitionModel?.end()
+            repetitionModel?.accountWiped() // D353: the share that waited and the unplayed texts, in the same step
         })
         listening.accountDeletion = deletion
         repetitionModel.watchForeground() // K87: back in the app, the sound that is missing is asked for again

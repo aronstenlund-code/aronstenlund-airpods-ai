@@ -1,0 +1,27 @@
+import Foundation
+
+/// The app's own side of the share inbox (D353). Kept out of `Shared/` on purpose: it reads the folders' dates
+/// (a required-reason API, C617.1 in the app's manifest), which the share and control extensions do not.
+extension ShareInbox {
+    /// D353 (Oscar's finding 1): what nobody took is removed when the app looks: a share older than `keptFor` and a
+    /// folder the extension never finished, older than `unfinishedKeptFor`. Returns how many folders went.
+    @discardableResult
+    func sweep(now: Date = Date()) -> Int {
+        let files = FileManager.default
+        let finished = Dictionary(committed().map { ($0.folder.standardizedFileURL.path, $0.material.date) }, uniquingKeysWith: max)
+        let folders = (try? files.contentsOfDirectory(at: root, includingPropertiesForKeys: [.creationDateKey, .contentModificationDateKey])) ?? []
+        var removed = 0
+        for folder in folders {
+            let old: Bool
+            if let date = finished[folder.standardizedFileURL.path] {
+                old = now.timeIntervalSince(date) >= Self.keptFor
+            } else {
+                let values = try? folder.resourceValues(forKeys: [.creationDateKey, .contentModificationDateKey])
+                let made = values?.contentModificationDate ?? values?.creationDate ?? now
+                old = now.timeIntervalSince(made) >= Self.unfinishedKeptFor
+            }
+            if old, (try? files.removeItem(at: folder)) != nil { removed += 1 }
+        }
+        return removed
+    }
+}

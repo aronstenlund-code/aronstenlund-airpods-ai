@@ -41,6 +41,16 @@ enum NoSoundText {
     }
 
     static let offline: TimeInterval = 4
+    /// D353 (Oscar's finding 6): said in the ear after `slowAfter` seconds without sound, once per text. Kelly's
+    /// words (`slowLine` is her proposal until her report has them).
+    static var slowLine: String { String(localized: "Det tar lite längre tid …") }
+    static let slowAfter: TimeInterval = 20
+    /// The line is not said when the phone's own voice takes over within this many seconds of it anyway.
+    static let slowMargin: TimeInterval = 5
+
+    static func saysSlow(waited: TimeInterval, limit: TimeInterval) -> Bool {
+        waited >= slowAfter && limit - slowAfter >= slowMargin
+    }
     /// Two looks for the same part further apart than this are two waits (the player was paused between them).
     static let gap: TimeInterval = 3
     /// The server's answer to Spela is waited for this long; then the text begins with the phone's own voice, and
