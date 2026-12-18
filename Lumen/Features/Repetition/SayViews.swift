@@ -292,14 +292,6 @@ enum SayText {
         return capsule(first)
     }
 
-    static func costLine(counts: Int, left: Int?, readingAloudOff: Bool) -> String {
-        if readingAloudOff { return CloudDrillAudio.unavailableLine }
-        if let left, counts > left {
-            return String(localized: "Texten räknas som \(DrillText.questions(counts)), och du har \(left) kvar. ")
-                + String(localized: "Korta texten eller vänta till den 1 \(ChatGPTImportView.nextMonth()).")
-        }
-        return String(localized: "Räknas som \(DrillText.questions(counts)). Upprepningar kostar inget.")
-    }
 }
 
 /// From when the wait after Spela is counted. Toby (T64, 2026-12-01 00:40) and Angela Schrute: the server answered
@@ -387,6 +379,9 @@ struct SayInAirPodsField: View {
     @State private var cleared: String?
     /// D340: the text that a share replaced, and whether it is under Senaste; the row under the field gives it back.
     @State private var replacedByShare: SayShare.Replaced?
+    /// D353 (Kelly §5): the server reads the link or the Word document that was put in the field. The row stands six
+    /// seconds under the field, after the row about the earlier text when both are there.
+    @State private var serverReads: String?
     /// Ke111 §16: the row is about a page from Kolla texten, which starts to play at once: that start leaves the row.
     @State private var shareRowIsForPage = false
     /// D340: the field is on the screen (not under an opened exam's page).
@@ -515,7 +510,6 @@ struct SayInAirPodsField: View {
     /// Ke111 §3: the field's rows while it is not written in: at most six, fewer on a low screen and at the largest text.
     private var restingRows: Int { SayStart.fieldRows(lowScreen: isLowScreen, largeText: typeSize.isAccessibilitySize) }
     private var chars: Int { SaidText.chars(text) }
-    private var counts: Int { SaidText.countsAs(text, perQuestion: model.quota?.prices?.read?.chars_per_question) }
     private var isEmpty: Bool { chars == 0 }
     /// The exam of this very text, if it was played before.
     private var sameAsMade: Drill? {
@@ -544,11 +538,11 @@ struct SayInAirPodsField: View {
         #endif
         return sameAsMade.map(model.isReadByPhone) ?? false
     }
-    /// The month does not cover the text (only a new text counts; the same sound again is free).
+    /// The credits do not cover the text (only a new text counts; the same sound again is free). D356: in credits
+    /// only, as the server answers; before it has answered nothing is short.
     private var tooMany: Bool {
         if let credits { return credits.cost > credits.left } // A131
-        guard sameAsMade == nil, let quota = model.quota else { return false }
-        return counts > quota.left
+        return false
     }
 
     /// A131 (D213), A132 (D215.8, K92): the month in credits, and what Spela costs as the server says it: asked a
@@ -586,13 +580,40 @@ struct SayInAirPodsField: View {
     /// the field's long row of modifiers: with these the compiler could not type-check that row in reasonable time.)
     private func watchingShares(_ field: some View) -> some View {
         field
-            .onAppear { isShown = true }
+            .onAppear { isShown = true; model.loadUnplayed() } // D353: the unplayed texts under Senaste
             .onDisappear { isShown = false }
+            .task(id: serverRowIsShown) { await dropServerRowInTime() }
             .task(id: model.sharedWaits) { await takeShareWhenStartIsInFront() }
             .task(id: replacedByShare) { await dropShareRowInTime() }
             .onChange(of: focused) { _, writes in if writes { replacedByShare = nil } } // the shared text is the pupil's now
             .onChange(of: isStarting) { _, starts in if starts, !shareRowIsForPage { replacedByShare = nil } }
             .onChange(of: replacedByShare) { _, row in if row == nil { shareRowIsForPage = false } }
+    }
+
+    /// D353: the row about the server is shown once the row about the earlier text is gone.
+    private var serverRowIsShown: Bool { serverReads != nil && replacedByShare == nil }
+
+    private func dropServerRowInTime() async {
+        guard serverRowIsShown else { return }
+        var shown = 0.0
+        while shown < SayShareText.serverRowSeconds {
+            try? await Task.sleep(for: .milliseconds(500))
+            if Task.isCancelled { return }
+            if isShown, !SayShareScreen.somethingIsOver() { shown += 0.5 }
+        }
+        serverReads = nil
+    }
+
+    /// D353 (Kelly §7): a written text that was never played is kept under Senaste with a dot when another text
+    /// takes its place, so Ångra holds after a restart too. The row then says it is under Senaste.
+    private func keepEarlier(_ replaced: SayShare.Replaced?) -> SayShare.Replaced? {
+        guard var replaced, !replaced.isInRecent else { return replaced }
+        model.keepUnplayed(replaced.earlier)
+        guard let kept = model.unplayedTexts.first,
+              SayShare.sameWords(kept.text, String(replaced.earlier.prefix(SaidText.maxChars))) else { return replaced }
+        replaced.isInRecent = true
+        replaced.keptID = kept.id
+        return replaced
     }
 
     /// The row about a text that is under Senaste goes away by itself (`SayShare.rowSeconds`).
@@ -1126,8 +1147,10 @@ struct SayInAirPodsField: View {
 
     @ViewBuilder
     private var recents: some View {
-        let said = Array(model.recentSaid.prefix(3)) // A135 (D219.4): every text once
-        if !said.isEmpty {
+        // D353 (Kelly §7): the unplayed texts first, with a dot, since they are the only ones that would be lost.
+        let unplayed = Array(model.unplayedTexts.prefix(3))
+        let said = Array(model.recentSaid.prefix(3 - unplayed.count)) // A135 (D219.4): every text once
+        if !said.isEmpty || !unplayed.isEmpty {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     Text("Senaste").font(.footnote).foregroundStyle(LumenColor.secondaryText)
@@ -1147,6 +1170,27 @@ struct SayInAirPodsField: View {
                         .accessibilityLabel(Text(verbatim: "\(NoteText.pickUp). \(SayText.name(resumable.drill.saidText))"))
                         .accessibilityIdentifier("say.continue")
                         .disabled(isStarting)
+                    }
+                    ForEach(unplayed) { kept in
+                        Button { takeBack(kept) } label: {
+                            HStack(spacing: 5) {
+                                Image(systemName: "circle.fill")
+                                    .font(.system(size: 6))
+                                    .foregroundStyle(SayText.accent)
+                                Text(verbatim: SayText.name(kept.text))
+                            }
+                            .font(.footnote)
+                            .lineLimit(1)
+                        }
+                        .buttonStyle(SayRecentCapsuleStyle())
+                        .accessibilityLabel(Text(verbatim: SayShareText.notPlayedYet(SayText.name(kept.text))))
+                        .accessibilityHint(String(localized: "Lägger texten i fältet"))
+                        .accessibilityIdentifier("say.unplayed")
+                        .disabled(isStarting)
+                        .contextMenu {
+                            Button("Ta bort", systemImage: "trash", role: .destructive) { model.forgetUnplayed(kept.id) }
+                        }
+                        .transition(SayMotion.appear)
                     }
                     ForEach(said) { drill in
                         Button {
@@ -1182,7 +1226,7 @@ struct SayInAirPodsField: View {
                         .transition(SayMotion.appear)
                     }
                 }
-                .animation(SayMotion.change(reduceMotion), value: said.map(\.id)) // A150: a removed capsule fades, the rest close the gap
+                .animation(SayMotion.change(reduceMotion), value: said.map(\.id) + unplayed.map(\.id)) // A150: a removed capsule fades, the rest close the gap
                 .padding(.horizontal, 2)
             }
             .dynamicTypeSize(...DynamicTypeSize.accessibility1)
@@ -1342,7 +1386,7 @@ struct SayInAirPodsField: View {
                 }
             }
             fieldText
-            if let replaced = replacedByShare { shareRow(replaced) }
+            if let replaced = replacedByShare { shareRow(replaced) } else if let serverReads { serverRow(serverReads) }
             if isReadingMaterial || materialNote != nil {
                 HStack(spacing: 8) {
                     if isReadingMaterial { ProgressView().controlSize(.small) }
@@ -1692,15 +1736,8 @@ struct SayInAirPodsField: View {
             .foregroundStyle(SayText.ink)
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             .accessibilityIdentifier("say.short")
-        } else if !readByPhone, model.quota?.isCredits != true {
-            // A server that still counts questions.
-            Text(verbatim: SayText.costLine(counts: counts, left: sameAsMade == nil ? model.quota?.left : nil, readingAloudOff: false))
-                .font(.footnote)
-                .foregroundStyle(SayText.dim)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity)
         }
+        // D356: no line in questions. Before the quota is fetched nothing is said here; then the credits.
     }
 
     /// Ke111 §3 (the core's resume point, D338): the text in the field was left in the middle, and it is to play
@@ -1958,7 +1995,7 @@ struct SayInAirPodsField: View {
         guard let shared = model.takeShared() else { return }
         focused = false
         let new = SayShare.fieldText(shared)
-        replacedByShare = SayShare.replaced(earlier: text, by: new, recent: model.recentSaid.prefix(3).map(\.noteText))
+        replacedByShare = keepEarlier(SayShare.replaced(earlier: text, by: new, recent: model.recentSaid.prefix(3).map(\.noteText)))
         if text != new { text = new }
         materialNote = nil
         stage?.shareArrivals += 1
@@ -1974,11 +2011,34 @@ struct SayInAirPodsField: View {
         }
     }
 
+    /// D353 (Kelly §5): "Länken läses av EarMinds server." under the field, in the place of the row about Senaste.
+    private func serverRow(_ words: String) -> some View {
+        Text(verbatim: words)
+            .font(.footnote)
+            .foregroundStyle(SayText.dim)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+            .transition(.opacity)
+            .accessibilityIdentifier("say.share.server")
+    }
+
+    /// D353 (Kelly §7): a tap on an unplayed text under Senaste puts it back in the field. A text that stood there
+    /// goes under Senaste as after a share, with the row and Ångra.
+    private func takeBack(_ kept: RepetitionModel.UnplayedText) {
+        focused = false
+        let earlier = keepEarlier(SayShare.replaced(earlier: text, by: kept.text, recent: model.recentSaid.prefix(3).map(\.noteText)))
+        model.forgetUnplayed(kept.id)
+        text = kept.text
+        replacedByShare = earlier
+    }
+
     /// "Din förra text ligger i Senaste · Ångra". Ångra puts the earlier text back.
     private func shareRow(_ replaced: SayShare.Replaced) -> some View {
         let words = SayShareText.replaced(inRecent: replaced.isInRecent)
         let undo = Button {
             replacedByShare = nil
+            if let kept = replaced.keptID { model.forgetUnplayed(kept) } // D353: back in the field, not under Senaste
             text = replaced.earlier
         } label: {
             Text(verbatim: SayCompressText.undo).fontWeight(.semibold).lineLimit(1).frame(minHeight: 44).contentShape(Rectangle())
@@ -2052,6 +2112,7 @@ struct SayInAirPodsField: View {
         if url.pathExtension.lowercased() == "docx" {
             guard let data = try? Data(contentsOf: url) else { materialNote = String(localized: "\(name) gick inte att öppna."); return }
             await reading { try await model.maker.documentText(docx: data) } // iOS cannot read Word; the server does
+            if materialNote == nil { serverReads = SayShareText.documentIsReadByServer } // D353 (Kelly §5)
             return
         }
         if let text = try? DocumentText.read(url) {
@@ -2071,6 +2132,7 @@ struct SayInAirPodsField: View {
             return
         }
         await reading { try await model.maker.fetchPage(address).text }
+        if materialNote == nil { serverReads = SayShareText.linkIsReadByServer } // D353 (Kelly §5)
     }
 
     /// Runs one reading with "Läser materialet …", then puts the text in the field or says why not.

@@ -9131,21 +9131,6 @@
 {
 "comment": "",
 "file": "SayViews",
-"key": "Texten räknas som %@, och du har %lld kvar. "
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Korta texten eller vänta till den 1 %@."
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Räknas som %@. Upprepningar kostar inget."
-},
-{
-"comment": "",
-"file": "SayViews",
 "key": "Fotosyntes: koldioxid + vatten + ljus blir socker och syre."
 },
 {
@@ -11482,6 +11467,26 @@
 "comment": "",
 "file": "WelcomeView",
 "key": "Foton sparas inte. Mikrofonen används bara när du spelar in."
+},
+{
+"comment": "",
+"file": "SayShare",
+"key": "Länken läses av EarMinds server."
+},
+{
+"comment": "",
+"file": "SayShare",
+"key": "Dokumentet läses av EarMinds server och sparas inte."
+},
+{
+"comment": "",
+"file": "SayShare",
+"key": "%@, inte spelad än"
+},
+{
+"comment": "",
+"file": "SayViews",
+"key": "Lägger texten i fältet"
 }
 ]
 },

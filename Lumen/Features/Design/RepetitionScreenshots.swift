@@ -56,7 +56,7 @@ enum RepetitionDemo {
                                       // A131 (D213, Ke71): the month in credits
                                       "repSayCredits", "repSayCreditsShort", "repCreditsSheet",
                                       // A132 (D215): said texts are "Senaste" under the field, not exams
-                                      "repHomeSaid", "repHomeSaidOnly", "repSayOnCard", "repSayUnlimited",
+                                      "repHomeSaid", "repHomeSaidOnly", "repHomeUnplayed", "repSayOnCard", "repSayUnlimited",
                                       // A136 (D220, Ke75): the style row, "I takt" and the voice sheet
                                       "repSayStyle", "repSayVoices",
                                       // Kelly Ke80 (the App Store page): the voice sheet as an ordinary user sees it
@@ -418,7 +418,7 @@ enum RepetitionDemo {
                 try? WAVWriter.write(samples: silence, sampleRate: 16_000, to: audio.url(text: text))
             }
         }
-        if name == "repHomeSaid" || name == "repHomeSaidOnly" { // A132 (D215)
+        if name == "repHomeSaid" || name == "repHomeSaidOnly" || name == "repHomeUnplayed" { // A132 (D215)
             if name == "repHomeSaid" {
                 model.store.save(history)
                 model.store.save(drill)
@@ -433,6 +433,8 @@ enum RepetitionDemo {
             credits.unit = "chars"
             credits.remaining = 1236
             model.quota = credits
+            // D353 (Kelly §7): a written text that a share replaced before it was played, first under Senaste with a dot.
+            if name == "repHomeUnplayed" { model.keepUnplayed(demo("Fotosyntesen. Växter gör socker av ljus.", "Photosynthesis. Plants make sugar from light.")) }
             SayText.stagedForScreenshots = nil
             SayText.stagedRefusal = nil
             return
@@ -939,7 +941,7 @@ enum RepetitionDemo {
             case "repSayPlay", "repSayPlayOnce": RepetitionPlayerView(model: model)
             case "repHome", "repHomeEmpty", "repHomeNew", "repHomeStarted", "repHomeSoundProblem", "repHomeText", "repHomeUnstarted",
                  "repSayText", "repSayRefused", "repHomeCredits", "repSayCredits", "repSayCreditsShort",
-                 "repHomeSaid", "repHomeSaidOnly", "repSayOnCard", "repSayUnlimited", "repSayStyle", "repSayVoices", "repSayVoicesUser",
+                 "repHomeSaid", "repHomeSaidOnly", "repHomeUnplayed", "repSayOnCard", "repSayUnlimited", "repSayStyle", "repSayVoices", "repSayVoicesUser",
                  "repOwnHome", "repOwnHomeFirst", "repOwnHomeEmpty", "repOwnOffer", "repOwnOfferDown",
                  "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes", "repNotesPhone",
                  "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe", "repSayRecord", "repSayVideo", "repSayBand",

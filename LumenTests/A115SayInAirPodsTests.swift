@@ -34,13 +34,6 @@ import Testing
         #expect(SaidText.title(String(repeating: "abcdefghij", count: 6)).count <= 34)
     }
 
-    @Test func theLineUnderTheFieldSaysTheCostBeforeAnythingIsMade() {
-        #expect(SayText.costLine(counts: 1, left: 12, readingAloudOff: false) == "Räknas som 1 fråga. Upprepningar kostar inget.")
-        #expect(SayText.costLine(counts: 3, left: nil, readingAloudOff: false) == "Räknas som 3 frågor. Upprepningar kostar inget.")
-        #expect(SayText.costLine(counts: 3, left: 1, readingAloudOff: false).hasPrefix("Texten räknas som 3 frågor, och du har 1 kvar."))
-        #expect(SayText.costLine(counts: 1, left: 12, readingAloudOff: true) == "Uppläsningen är tillfälligt avstängd. Texten fungerar som vanligt.")
-    }
-
     @Test func theButtonsSayHowLongAndTheTempo() {
         #expect(SayText.howLong(10) == "10 min")
         #expect(SayText.howLong(60) == "1 timme")

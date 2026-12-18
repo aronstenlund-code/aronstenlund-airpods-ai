@@ -381,7 +381,7 @@ struct NewDrillView: View {
             // minutes after the server's no; then it is itself again and a press asks anew.
             MainActionBar(title: NewQuizText.title(down: model.modelIsDown(), base: fitsAfterNo != nil ? String(localized: "Skapa \(DrillText.questions(settings.questions))") : String(localized: "Skapa frågor")),
                           note: model.modelIsDown() ? NewQuizText.downNote
-                              : model.quotaUsedUp ? CreditText.usedUpShort(credits: true) // Kelly: the long line is at the top
+                              : model.quotaUsedUp ? nil // Kelly §17 (D354): the line is at the top only, not again under the button
                               : hasNoRoom ? String(localized: "Krediterna räcker inte till ett prov.") // A154 (D241): the long line is at the top
                               : model.isOffline ? String(localized: "Skapa frågor kräver internet.")
                               : material.isEmpty ? String(localized: "Lägg till minst en sida, bild eller text.")
