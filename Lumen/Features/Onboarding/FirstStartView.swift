@@ -1,12 +1,11 @@
 import SwiftUI
 import UIKit
 
-/// A166 (D266): from a new install to the first answer on the shortest way, three presses. Välkommen (A94, Kelly
-/// Ke55: the repetition mode's consent, material is sent once to make the questions and the sound) → the listening
-/// consent, whole (`ConsentView`, the same page a listening mode shows), where the one button starts EarMind → iOS's
-/// own question about the microphone → Lyssnar, where the question is asked aloud. Fortsätt on Välkommen never grants
-/// the listening consent, and "Senare" on the consent leaves for Start with nothing listening (CLAUDE.md guardrails).
-/// What can wait is on Start: Nytt prov with its choices, and the question about sharing the history
+/// D354 (Kelly Ke111 §1, changes A166): the first start is Välkommen → Start. Välkommen (A94, Kelly Ke55) is the
+/// repetition mode's consent, material is sent once to make the questions and the sound. The listening consent is
+/// asked, whole (`ConsentView`), the first time a mode that listens is started (A94, RootView's sheet); Fortsätt on
+/// Välkommen never grants it (CLAUDE.md guardrails). The sheet about third-party AI (D299) comes before the first
+/// reading with an AI voice, as before. What can wait is on Start, and the question about sharing the history
 /// (`ListeningModel.sharingQuestionIsFree`).
 struct FirstStartView: View {
     let container: AppContainer
@@ -23,19 +22,7 @@ struct FirstStartView: View {
             case .welcome:
                 WelcomeView {
                     container.consent.grantWelcome()
-                    if let next = FirstStartPath.step(after: .welcome, returning: returning,
-                                                      listeningConsented: container.consent.isGranted) {
-                        step = next
-                    } else {
-                        finish()
-                    }
-                }
-            case .listeningConsent:
-                FirstListeningConsentView {
-                    finish() // Start is under Lyssnar, with the indicator line, from the first moment
-                    Task { await container.listening.firstStartConsentGiven() }
-                } onLater: {
-                    finish()
+                    finish() // D354: Start; the listening consent comes when a mode that listens is started
                 }
             }
         }
@@ -50,27 +37,19 @@ struct FirstStartView: View {
     }
 }
 
-/// A166: the first start's screens, in order.
+/// The first start's screens, in order. D354: only Välkommen.
 enum FirstStartStep: Equatable, Sendable {
     /// Välkommen: what the app is, and the repetition mode's consent.
     case welcome
-    /// The listening consent, whole, with the button that starts EarMind.
-    case listeningConsent
 }
 
-/// A166: what comes after a step of the first start. Nil is Start (or Lyssnar, when the consent's button was pressed).
+/// What comes after a step of the first start. Nil is Start. D354: Start always comes after Välkommen.
 enum FirstStartPath {
-    static func step(after step: FirstStartStep, returning: Bool, listeningConsented: Bool) -> FirstStartStep? {
-        switch step {
-        case .welcome: return returning || listeningConsented ? nil : .listeningConsent
-        case .listeningConsent: return nil
-        }
-    }
+    static func step(after step: FirstStartStep, returning: Bool, listeningConsented: Bool) -> FirstStartStep? { nil }
 }
 
-/// A166: the first start's second and last screen. The listening consent as it is everywhere (`ConsentView`): the one
-/// button, "Jag förstår, starta EarMind", gives the consent and starts the listening; iOS then asks about the
-/// microphone. "Senare" is for the one who does not want it to listen now: Start, and nothing listens.
+/// A166's second screen of the first start, no longer shown there (D354); kept for the picture `firstConsent`. The
+/// listening consent as it is everywhere (`ConsentView`), with "Senare".
 struct FirstListeningConsentView: View {
     let onAccept: () -> Void
     let onLater: () -> Void

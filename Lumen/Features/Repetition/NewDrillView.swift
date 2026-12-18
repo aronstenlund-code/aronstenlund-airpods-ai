@@ -20,11 +20,8 @@ struct NewDrillView: View {
     /// Välkommen. Then a line at the top says what to do, **Fota sidor** is the one bold row in the accent colour,
     /// and "Senare" (not Avbryt) calls this instead of closing a sheet.
     var onLater: (() -> Void)? = nil
-    /// The screenshots (A106): Läs upp texten chosen, or its "Stämmer det här?" with this text.
-    var stagedReading: StagedReading? = nil
     /// A154: the server's no to the asked number, with this many that fit, for the screenshots.
     var stagedFits: Int? = nil
-    enum StagedReading { case choice, confirm(DrillTextDraft) }
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
@@ -44,8 +41,6 @@ struct NewDrillView: View {
     }
 
     private enum Stage: Equatable { case material, making, confirm }
-    /// A106 (D185, Kelly Ke63): what is made of the material: questions, or the text read aloud as it is.
-    private enum Make: Hashable { case questions, text }
 
     @State private var stage: Stage = .material
     @State private var title = ""
@@ -66,8 +61,6 @@ struct NewDrillView: View {
     @State private var isImporting = false
     @State private var isAddingText = false
     @State private var draft: DrillDraft?
-    @State private var make: Make = .questions
-    @State private var textDraft: DrillTextDraft?
     @State private var correction = ""
     @State private var problem: String?
     @State private var making: Task<Void, Never>?
@@ -110,8 +103,7 @@ struct NewDrillView: View {
                 switch stage {
                 case .material: materialForm
                 case .making: makingView
-                case .confirm:
-                    if make == .text { textConfirmView } else { confirmView }
+                case .confirm: confirmView
                 }
             }
             .navigationTitle(stage == .confirm ? String(localized: "Stämmer det här?") : String(localized: "Nytt prov"))
@@ -216,7 +208,7 @@ struct NewDrillView: View {
                 }
             }
 
-            if make == .questions, !model.quotaUsedUp {
+            if !model.quotaUsedUp {
                 if model.newDrillHasNoRoom, let line = model.newDrillRoomLine {
                     // A154 (D241): the credits cover fewer than three questions. Said here, with Fyll på, instead of
                     // proposing an exam that cannot be saved.
@@ -266,32 +258,9 @@ struct NewDrillView: View {
                 }
             }
 
-            if !isFirstStart { // A106 (Ke63 §4.4; Kelly Ke64 L1: under the name, so the choice shows without scrolling): a new user makes questions; the choice shows from the second exam
-                Section {
-                    Picker("Gör", selection: $make) {
-                        Text("Frågor").tag(Make.questions)
-                        Text("Läs upp texten").tag(Make.text)
-                    }
-                    .pickerStyle(.segmented)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-                } header: {
-                    Text("Gör").foregroundStyle(LumenColor.secondaryText)
-                } footer: {
-                    Group {
-                        if make == .text {
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text("EarMind läser upp materialet som en löpande text, utan frågor. Du pausar och hoppar mellan meningar med AirPods.")
-                            }
-                        }
-                    }
-                    .foregroundStyle(LumenColor.secondaryText)
-                }
-            }
-
             // A178 (Aron 2026-12-01: "Trycker jag New quiz så kommer det bara Create questions eller Read aloud, men
             // inte ett val som gör att jag bara kan spela in"): the free way with one's own voice (D263) is a choice
-            // here too, beside the two. It closes Nytt prov and opens a new deck of one's own, as the row on Start.
+            // here too. D354 (Kelly Ke111 §9): Nytt prov makes questions only; a text is read aloud from Start's field. It closes Nytt prov and opens a new deck of one's own, as the row on Start.
             if !isFirstStart, model.ownDecks != nil {
                 Section {
                     OwnDeckEntryRow(identifier: "newDrill.ownDecks") {
@@ -395,7 +364,7 @@ struct NewDrillView: View {
                 } footer: {
                     questionsFooter
                 }
-            } else if make == .questions {
+            } else {
                 Section {
                     questionStepper
                 } footer: {
@@ -410,17 +379,16 @@ struct NewDrillView: View {
             // Kelly N3: the reason while the button is grey. A84 (D155): else what is left of the month's questions.
             // A160 (D258): while the server's model is down the button says so, with what still works, for two
             // minutes after the server's no; then it is itself again and a press asks anew.
-            MainActionBar(title: NewQuizText.title(down: model.modelIsDown(), base: make == .text ? String(localized: "Skapa uppläsning")
-                              : fitsAfterNo != nil ? String(localized: "Skapa \(DrillText.questions(settings.questions))") : String(localized: "Skapa frågor")),
+            MainActionBar(title: NewQuizText.title(down: model.modelIsDown(), base: fitsAfterNo != nil ? String(localized: "Skapa \(DrillText.questions(settings.questions))") : String(localized: "Skapa frågor")),
                           note: model.modelIsDown() ? NewQuizText.downNote
                               : model.quotaUsedUp ? CreditText.usedUpShort(credits: true) // Kelly: the long line is at the top
                               : hasNoRoom ? String(localized: "Krediterna räcker inte till ett prov.") // A154 (D241): the long line is at the top
-                              : model.isOffline ? (make == .text ? String(localized: "Skapa uppläsning kräver internet.") : String(localized: "Skapa frågor kräver internet."))
+                              : model.isOffline ? String(localized: "Skapa frågor kräver internet.")
                               : material.isEmpty ? String(localized: "Lägg till minst en sida, bild eller text.")
                               : model.quota.flatMap { $0.isCredits ? $0.line + "." : nil }, // D351: credits only
                           isDisabled: material.isEmpty || readingDocument || model.quotaUsedUp || model.isOffline || hasNoRoom
                               || model.modelIsDown()) {
-                if make == .text { createText() } else { create(correction: nil) }
+                create(correction: nil)
             }
             // A165 (D263): the server said no for credits or its model is down: the free way is said here, where the
             // user is, and its button closes Nytt prov (Start then opens "Spela in själv").
@@ -439,15 +407,6 @@ struct NewDrillView: View {
                 settings = model.newDrillSettings // A89
                 gradeLoaded = true
             }
-            if let stagedReading, make == .questions {
-                make = .text
-                if title.isEmpty { title = String(localized: "Biologiprovet") }
-                if pasted.isEmpty { pasted = String(localized: "Fotosyntesen. Växter tillverkar sin egen näring genom fotosyntes.") }
-                if case .confirm(let draft) = stagedReading {
-                    textDraft = draft
-                    stage = .confirm
-                }
-            }
             if let stagedFits, fitsAfterNo == nil {
                 fitsAfterNo = stagedFits
                 settings.questions = stagedFits
@@ -462,7 +421,7 @@ struct NewDrillView: View {
 
 
     /// A154 (D241): the credits cover no exam (questions only; a text read aloud is counted on its own length).
-    private var hasNoRoom: Bool { make == .questions && model.newDrillHasNoRoom }
+    private var hasNoRoom: Bool { model.newDrillHasNoRoom }
 
     /// Under Antal frågor: when the credits cover fewer questions than the standard, that is said too.
     @ViewBuilder
@@ -699,9 +658,7 @@ struct NewDrillView: View {
     // MARK: Läser materialet
 
     private nonisolated static var questionSteps: [String] { [String(localized: "Läser sidorna"), String(localized: "Tar reda på ämne och årskurs"), String(localized: "Gör frågor"), String(localized: "Skriver svar")] }
-    /// A106 (Ke63 §5).
-    private nonisolated static var textSteps: [String] { [String(localized: "Läser sidorna"), String(localized: "Tar reda på ämne och årskurs"), String(localized: "Gör texten klar för uppläsning")] }
-    private var steps: [String] { make == .text ? Self.textSteps : Self.questionSteps }
+    private var steps: [String] { Self.questionSteps }
 
     private var makingView: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -795,131 +752,6 @@ struct NewDrillView: View {
                 stage = draft == nil ? .material : .confirm
             }
         }
-    }
-
-    /// A106 (D185, K70 `/exam read`): the material cleaned for reading aloud. Nothing is saved or counted until
-    /// "Ser rätt ut".
-    private func createText() {
-        problem = nil
-        stage = .making
-        stepsDone = 0
-        let material = self.material
-        let name = title.trimmingCharacters(in: .whitespaces)
-        let gradeCode = grade?.rawValue
-        making = Task {
-            let ticks = Task {
-                try? await Task.sleep(for: .seconds(2))
-                if Task.isCancelled { return }
-                stepsDone = max(stepsDone, 1)
-                try? await Task.sleep(for: .seconds(4))
-                if Task.isCancelled { return }
-                stepsDone = max(stepsDone, 2)
-            }
-            defer { ticks.cancel() }
-            do throws(DrillMakingError) {
-                let made = try await model.readText(material, grade: gradeCode, title: name.isEmpty ? nil : name)
-                guard !Task.isCancelled else { return }
-                textDraft = made
-                stage = .confirm
-            } catch {
-                guard !Task.isCancelled else { return }
-                stage = .material
-                if error == .modelDown { // A160 (D258): the button says it, not an error
-                    AccessibilityNotification.Announcement(NewQuizText.title(down: true, base: "") + ". " + NewQuizText.downNote).post()
-                    return
-                }
-                problem = error.userMessage
-            }
-        }
-    }
-
-    /// Ke63 `lasa/las-stammer.png`: the headings with what is under each, how long the text is, and what it counts as
-    /// before the sound is made.
-    private var textConfirmView: some View {
-        Form {
-            if let draft = textDraft {
-                Section {
-                    if !draft.summary.subject.isEmpty { LabeledContent("Ämne") { Text(verbatim: draft.summary.subject).foregroundStyle(LumenColor.secondaryText) } }
-                    if !draft.summary.grade.isEmpty { LabeledContent("Årskurs") { Text(verbatim: draft.summary.grade).foregroundStyle(LumenColor.secondaryText) } }
-                }
-
-                let headings = Self.headings(draft.parts)
-                Section {
-                    ForEach(Array(headings.enumerated()), id: \.offset) { _, heading in
-                        LabeledContent(heading.title) { Text(verbatim: heading.paragraphs == 1 ? String(localized: "1 stycke") : String(localized: "\(heading.paragraphs) stycken")).foregroundStyle(LumenColor.secondaryText) }
-                    }
-                    if headings.isEmpty, let first = draft.parts.first {
-                        Text(verbatim: first.long).lineLimit(3)
-                    }
-                } header: {
-                    Text(headings.isEmpty ? String(localized: "Texten börjar") : String(localized: "Rubriker")).foregroundStyle(LumenColor.secondaryText)
-                } footer: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Cirka \(ReadingText.minutes(draft.drill)) min. Sidnummer och sidhuvuden är borttagna.")
-                        if draft.truncated {
-                            Text("Materialet var för långt. EarMind läser upp de första cirka \(max(1, draft.chars / 2400)) sidorna. Gör ett prov till av resten.")
-                                .foregroundStyle(Color.primary)
-                        }
-                        if let warning = draft.warning { Text(verbatim: warning) }
-                    }
-                    .foregroundStyle(LumenColor.secondaryText)
-                }
-
-                DrillVoiceChoice(voice: $voice) // A84 (D151): before the sound is made
-            }
-        }
-        .readableColumn() // Ke110 §2: in the column on a wide screen
-        .safeAreaInset(edge: .bottom) {
-            MainActionBar(title: String(localized: "Ser rätt ut"), note: textDraft.map(countsLine), isDisabled: textDraft.map(tooLong) ?? true) {
-                if let textDraft { saveText(textDraft) }
-            }
-        }
-    }
-
-    private static func headings(_ parts: [DrillItem]) -> [(title: String, paragraphs: Int)] {
-        var found: [(title: String, paragraphs: Int)] = []
-        for part in parts {
-            if part.part == .heading {
-                found.append((part.long, 0))
-            } else if !found.isEmpty {
-                found[found.count - 1].paragraphs += 1
-            }
-        }
-        return found
-    }
-
-    /// The month's questions do not cover the text (K70 `counts_as`).
-    private func tooLong(_ draft: DrillTextDraft) -> Bool {
-        guard let quota = model.quota else { return false }
-        if quota.isCredits { return (draft.cost ?? 0) > quota.left } // A131 (D213, K90): the server's cost
-        return draft.countsAs > quota.left
-    }
-
-    /// What saving the text costs, or why it cannot be saved. Ke111 §7: one currency, credits (D213). While the
-    /// account's credits are not known nothing is said: "Texten räknas som 1 fråga." stood here then, in a
-    /// currency the app no longer has. (The lines in questions below are only for a server that answers in them.)
-    private func countsLine(_ draft: DrillTextDraft) -> String {
-        guard let quota = model.quota else { return "" }
-        if quota.isCredits { // A131 (D213, Ke71): in credits, with the server's number; nothing is counted here
-            guard let cost = draft.cost else { return "" }
-            return cost > quota.left ? CreditText.notEnough(cost: cost, left: quota.left, resetsDay: quota.resetsDay)
-                : CreditText.sayLine(cost: cost)
-        }
-        if draft.countsAs > quota.left {
-            return String(localized: "Texten räknas som \(DrillText.questions(draft.countsAs)), och du har \(quota.left) kvar den här månaden. ")
-                + String(localized: "Ta bort några sidor, eller vänta till den 1 \(ChatGPTImportView.nextMonth()).")
-        }
-        return String(localized: "\(ReadingText.countsAs(draft.countsAs)) \(quota.left - draft.countsAs) kvar sedan.")
-    }
-
-    private func saveText(_ draft: DrillTextDraft) {
-        let name = title.trimmingCharacters(in: .whitespaces)
-        var made = draft.drill
-        if !name.isEmpty { made.title = name }
-        made.voiceModel = voice
-        let drill = model.save(made)
-        onSaved(drill)
-        dismiss()
     }
 
     /// Step 2 of K45 while the summary is read (R1: answers within 90 s).

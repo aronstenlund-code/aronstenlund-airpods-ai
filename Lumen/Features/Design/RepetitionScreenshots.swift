@@ -41,7 +41,7 @@ enum RepetitionDemo {
                                       // A104 (Angela Fable): empty and error states; A103: no network
                                       "repSchoolsOffline", "repSchoolsFailed", "repSchoolSearchNone", "repSchoolSearchFailed", "repPublishFailed", "repSoundMaking", "repQuotaExam", "repHelpTryUsedUp", "repNewOffline", "repExamOffline",
                                       // A106 (Angela Fable, Kelly Ke63): a text read aloud
-                                      "repTextNew", "repTextConfirm", "repText", "repTextMaking", "repTextPlay", "repTextPaused",
+                                      "repText", "repTextMaking", "repTextPlay", "repTextPaused",
                                       "repTextEnd", "repTextWaiting", "repHomeText", "repTextControls",
                                       // A107 (D190): the sound is made at Starta prov
                                       "repUnstarted", "repUnstartedEdit", "repHomeUnstarted", "repUnstartedTooMany",
@@ -844,7 +844,6 @@ enum RepetitionDemo {
         model.session.stageForScreenshot(drill, player: player)
     }
 
-    /// A106: Nytt prov with Läs upp texten chosen, or its "Stämmer det här?".
     // A165 (D263): the user's own decks as the pictures show them: the real core (A164) in a folder of its own,
     // with a silent voice, silent files for what is "recorded", and a recorder that records nothing.
     /// The deck whose screen the pictures show.
@@ -895,12 +894,6 @@ enum RepetitionDemo {
         }
         if name == "repOwnDeckNew" { ownShown = OwnDeckTidy.newDeck(in: decks).id }
         return decks
-    }
-
-    static func readingForm(_ model: RepetitionModel, _ staged: NewDrillView.StagedReading) -> NewDrillView {
-        var view = NewDrillView(model: model) { _ in }
-        view.stagedReading = staged
-        return view
     }
 
     /// The check after the three presses: all arrived, or AirPods 1/2 (two presses came as play/pause, three never).
@@ -993,11 +986,7 @@ enum RepetitionDemo {
                 }
             case "repMotionFold": // the player as the app shows it: a cover over Start
                 NavigationStack { HomeView(model: listening) }.modifier(RepetitionOverlay(model: model))
-            // A106 (Kelly Ke63): Läs upp texten
-            case "repTextNew": readingForm(model, .choice)
-            case "repTextConfirm":
-                readingForm(model, .confirm(DrillTextDraft(title: reading.title, summary: reading.summary, parts: reading.items,
-                                                           chars: 620, countsAs: 1)))
+            // A106 (Kelly Ke63): a text made as an exam before D354, played in the common player
             case "repText", "repTextMaking": NavigationStack { DrillView(model: model, drillID: reading.id) }
             case "repTextPlay", "repTextPaused", "repTextEnd", "repTextWaiting": RepetitionPlayerView(model: model)
             case "repTextControls":

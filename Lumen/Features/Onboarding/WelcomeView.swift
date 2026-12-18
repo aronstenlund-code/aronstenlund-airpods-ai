@@ -2,9 +2,9 @@ import SwiftUI
 
 /// A94 (D160, Kelly Ke55 `docs/design/forsta-starten.md`, `bilder/apple/fs-1-valkommen.png`): the first screen of the
 /// first start, built as Apple's own welcome screens: the app icon, "Välkommen till EarMind", three rows with a symbol,
-/// a bold line and a sentence, and **Fortsätt** fixed at the bottom. What is sent stands in one line above the button,
-/// with "Läs mer" for all of it. Nothing here is about listening: the modes that listen are BETA under Fler lägen and
-/// ask for their own consent (`ConsentView`) when one is started. The view stores nothing; Fortsätt calls `onContinue`.
+/// one bold line each, and **Fortsätt** fixed at the bottom. A footnote above the button, with "Läs mer" for all of it.
+/// D354 (Kelly Ke111 §1): Välkommen → Start. Nothing here is about listening: the modes that listen ask for their own
+/// consent (`ConsentView`) the first time one is started. The view stores nothing; Fortsätt calls `onContinue`.
 struct WelcomeView: View {
     let onContinue: () -> Void
     @State private var isReadingMore = false
@@ -18,7 +18,7 @@ struct WelcomeView: View {
                 // With the largest text the icon gives way to the words, so the first row starts above the bar
                 // with Fortsätt on an iPhone SE (Kelly G2, 10:51).
                 if !isLarge {
-                    AppMark(size: 72) // the app icon (D139)
+                    AppMark(size: 92) // the app icon (D139); 92 × 92 (Ke111 §1)
                         .padding(.top, 56)
                 }
                 Text("Välkommen till EarMind")
@@ -28,10 +28,10 @@ struct WelcomeView: View {
                     .accessibilityAddTraits(.isHeader)
                     .padding(.top, isLarge ? 8 : 20)
                 VStack(alignment: .leading, spacing: isLarge ? 20 : 26) {
-                    row("camera", String(localized: "Fota materialet"), String(localized: "EarMind gör provfrågor med A-svar."))
-                    row("waveform", String(localized: "Lyssna i dina AirPods"), String(localized: "Frågorna läses upp. Tryck för svaret."))
-                    // Kelly (A166/Ke90): the first start goes on to the listening consent, so the row says what comes.
-                    row("mic", String(localized: "Fråga högt"), String(localized: "Svaret kommer i örat. Nästa skärm frågar först."))
+                    // D354 (Kelly Ke111 §1): three rows, one bold line each, no sentence under.
+                    row("doc.on.clipboard", String(localized: "Klistra in eller fota dina anteckningar"))
+                    row("waveform", String(localized: "Lyssna på dem i dina AirPods"))
+                    row("checkmark.circle", String(localized: "Gör ett prov av dem och bli förhörd"))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, isLarge ? 16 : 36)
@@ -48,22 +48,20 @@ struct WelcomeView: View {
         .sheet(isPresented: $isReadingMore) { DataPrivacySheet() }
     }
 
-    /// A symbol in the accent colour, a bold line and one sentence. With the largest text the symbol stands above
-    /// the text, so the words get the whole width.
-    private func row(_ symbol: String, _ title: String, _ detail: String) -> some View {
+    /// A symbol in the accent colour (30 pt) and one bold line. With the largest text the symbol stands above the
+    /// text, so the words get the whole width.
+    private func row(_ symbol: String, _ title: String) -> some View {
         let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
-                             : AnyLayout(HStackLayout(alignment: .top, spacing: 16))
+                             : AnyLayout(HStackLayout(alignment: .center, spacing: 16))
         return layout {
             Image(systemName: symbol)
-                .font(.title)
+                .font(.system(size: 30))
                 .foregroundStyle(.tint)
                 .frame(width: isLarge ? nil : 44)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: title).font(.headline)
-                Text(verbatim: detail).font(.subheadline).foregroundStyle(Color.secondary)
-            }
-            .fixedSize(horizontal: false, vertical: true)
+            Text(verbatim: title)
+                .font(.headline)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
     }
@@ -72,8 +70,8 @@ struct WelcomeView: View {
     private var bottom: some View {
         VStack(spacing: 0) {
             // Kelly (A95): this line is what Fortsätt agrees to, so it has the text colour, not the grey.
-            // Kelly Ke93 (3): the next screen asks for the microphone, so the line says when it is used.
-            Text("Fotona och texten skickas en gång för att göra frågorna och sparas inte. Starta prov använder aldrig mikrofonen. Säg i AirPods använder den bara när du trycker Spela in. Att fråga högt gör det, när du har sagt ja på nästa skärm.")
+            // D354 (Kelly Ke111 §1): true for Spela in and for the exams; the modes that listen ask first.
+            Text("Foton sparas inte. Mikrofonen används bara när du spelar in.")
                 .font(.footnote)
                 .foregroundStyle(Color.primary)
                 .multilineTextAlignment(.center)

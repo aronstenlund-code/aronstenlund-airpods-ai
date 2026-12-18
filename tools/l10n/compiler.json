@@ -5681,27 +5681,7 @@
 {
 "comment": "",
 "file": "NewDrillView",
-"key": "Gör"
-},
-{
-"comment": "",
-"file": "NewDrillView",
 "key": "Frågor"
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "Läs upp texten"
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "Gör"
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "EarMind läser upp materialet som en löpande text, utan frågor. Du pausar och hoppar mellan meningar med AirPods."
 },
 {
 "comment": "",
@@ -5821,11 +5801,6 @@
 {
 "comment": "",
 "file": "NewDrillView",
-"key": "Skapa uppläsning"
-},
-{
-"comment": "",
-"file": "NewDrillView",
 "key": "Skapa %@"
 },
 {
@@ -5841,11 +5816,6 @@
 {
 "comment": "",
 "file": "NewDrillView",
-"key": "Skapa uppläsning kräver internet."
-},
-{
-"comment": "",
-"file": "NewDrillView",
 "key": "Skapa frågor kräver internet."
 },
 {
@@ -5857,11 +5827,6 @@
 "comment": "",
 "file": "NewDrillView",
 "key": "Biologiprovet"
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "Fotosyntesen. Växter tillverkar sin egen näring genom fotosyntes."
 },
 {
 "comment": "",
@@ -5986,11 +5951,6 @@
 {
 "comment": "",
 "file": "NewDrillView",
-"key": "Gör texten klar för uppläsning"
-},
-{
-"comment": "",
-"file": "NewDrillView",
 "key": "Det tar ungefär en minut. Du kan lämna appen."
 },
 {
@@ -6021,52 +5981,12 @@
 {
 "comment": "",
 "file": "NewDrillView",
-"key": "1 stycke"
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "%lld stycken"
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "Texten börjar"
-},
-{
-"comment": "",
-"file": "NewDrillView",
 "key": "Rubriker"
 },
 {
 "comment": "",
 "file": "NewDrillView",
-"key": "Cirka %lld min. Sidnummer och sidhuvuden är borttagna."
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "Materialet var för långt. EarMind läser upp de första cirka %lld sidorna. Gör ett prov till av resten."
-},
-{
-"comment": "",
-"file": "NewDrillView",
 "key": "Ser rätt ut"
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "Texten räknas som %@, och du har %lld kvar den här månaden. "
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "Ta bort några sidor, eller vänta till den 1 %@."
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "%@ %lld kvar sedan."
 },
 {
 "comment": "",
@@ -11296,41 +11216,6 @@
 {
 "comment": "",
 "file": "WelcomeView",
-"key": "Fota materialet"
-},
-{
-"comment": "",
-"file": "WelcomeView",
-"key": "EarMind gör provfrågor med A-svar."
-},
-{
-"comment": "",
-"file": "WelcomeView",
-"key": "Lyssna i dina AirPods"
-},
-{
-"comment": "",
-"file": "WelcomeView",
-"key": "Frågorna läses upp. Tryck för svaret."
-},
-{
-"comment": "",
-"file": "WelcomeView",
-"key": "Fråga högt"
-},
-{
-"comment": "",
-"file": "WelcomeView",
-"key": "Svaret kommer i örat. Nästa skärm frågar först."
-},
-{
-"comment": "",
-"file": "WelcomeView",
-"key": "Fotona och texten skickas en gång för att göra frågorna och sparas inte. Starta prov använder aldrig mikrofonen. Säg i AirPods använder den bara när du trycker Spela in. Att fråga högt gör det, när du har sagt ja på nästa skärm."
-},
-{
-"comment": "",
-"file": "WelcomeView",
 "key": "Godkänner att materialet skickas för att göra frågorna."
 },
 {
@@ -11577,6 +11462,26 @@
 "comment": "",
 "file": "DrillView",
 "key": "Ljud: %lld av %lld klara. Krediterna räcker inte till resten."
+},
+{
+"comment": "",
+"file": "WelcomeView",
+"key": "Klistra in eller fota dina anteckningar"
+},
+{
+"comment": "",
+"file": "WelcomeView",
+"key": "Lyssna på dem i dina AirPods"
+},
+{
+"comment": "",
+"file": "WelcomeView",
+"key": "Gör ett prov av dem och bli förhörd"
+},
+{
+"comment": "",
+"file": "WelcomeView",
+"key": "Foton sparas inte. Mikrofonen används bara när du spelar in."
 }
 ]
 },

@@ -2,8 +2,8 @@ import Foundation
 import Testing
 @testable import Lumen
 
-/// A166: from a new install to the first answer on the shortest way. Välkommen, the listening consent (whole, with the
-/// one button that starts EarMind), iOS's question about the microphone, and Lyssnar. What can wait, waits: Nytt prov
+/// A166: from a new install to the first answer on the shortest way. D354: Välkommen → Start; the listening consent
+/// (whole, with the one button that starts EarMind) comes when a mode that listens is first started. What can wait, waits: Nytt prov
 /// is on Start, and the question about sharing the history comes when the first listening is over.
 @MainActor
 @Suite struct A166FirstStartTests {
@@ -15,24 +15,10 @@ import Testing
 
     // MARK: The steps
 
-    @Test func aNewInstallHasTwoScreensBeforeTheMicrophone() {
-        var steps: [FirstStartStep] = [.welcome]
-        while let next = FirstStartPath.step(after: steps[steps.count - 1], returning: false, listeningConsented: false) {
-            steps.append(next)
-            if steps.count > 5 { break }
-        }
-        #expect(steps == [.welcome, .listeningConsent], "Välkommen, then the consent; nothing else before the first answer")
-    }
-
-    @Test func theConsentIsNeverSkippedForSomeoneWhoHasNotGivenIt() {
-        #expect(FirstStartPath.step(after: .welcome, returning: false, listeningConsented: false) == .listeningConsent)
-        #expect(FirstStartPath.step(after: .listeningConsent, returning: false, listeningConsented: false) == nil)
-    }
-
-    @Test func theOneWhoAlreadyUsesTheAppOnlySeesWelcome() {
-        // Finished the old first start: Välkommen once, then Start, as before (A94).
+    @Test func aNewInstallGoesFromWelcomeToStart() {
+        // D354 (Kelly Ke111 §1): Välkommen → Start. The listening consent waits for the first mode that listens.
+        #expect(FirstStartPath.step(after: .welcome, returning: false, listeningConsented: false) == nil)
         #expect(FirstStartPath.step(after: .welcome, returning: true, listeningConsented: false) == nil)
-        // The consent is already given: it is not asked again.
         #expect(FirstStartPath.step(after: .welcome, returning: false, listeningConsented: true) == nil)
     }
 
