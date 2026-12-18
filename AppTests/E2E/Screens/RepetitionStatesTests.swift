@@ -5,8 +5,8 @@ import XCTest
 /// T23 (Toby 2): the states of A99 and A100 that a test account cannot reach for real, through Angela's Debug scenes
 /// (`-LumenScreenshot <scene>`, `RepetitionScreenshots.swift`). No server, no ElevenLabs (D180).
 /// - (1) A100: `repHomeNew` has no Fler lägen and no BETA line; `repHomeStarted` has both.
-/// - (2) D175: `repQuotaUsedUp` says before Skapa frågor that the month's questions are used up. D351 (Angela Fable):
-///   the scene goes over to credits ("Du har inga krediter kvar …"); both wordings pass until it has, then only credits.
+/// - (2) D175: `repQuotaUsedUp` says before Skapa frågor that nothing is left. D351 (Angela Fable): in credits
+///   ("Du har inga krediter kvar …"), no line in questions.
 ///   `repHelpTryUsedUp` says "Inga krediter kvar." and `repCredits` shows 1 236 credits, no "Frågor kvar".
 /// - (3) D176: `repLength` shows "Lite längre än vanligt" and "Mycket lång" on the question rows, `repLengthEdit` the
 ///   note in the editor. Generated questions are nearly always normal (Oscar O60: 57/58), so a real one is rare.
@@ -25,8 +25,9 @@ final class RepetitionStatesTests: XCTestCase {
         }
         check("repHomeNew", "(1) new user's Start", has: [], hasNot: ["Fler lägen", "Beta · använder mikrofonen"])
         check("repHomeStarted", "(1) Start after the first exam", has: ["Fler lägen", "Beta · använder mikrofonen"], hasNot: [])
-        check("repQuotaUsedUp", "(2) Nytt prov with nothing left (D351: credits, before it questions)", has: [], hasNot: [],
-              hasAny: ["Du har inga krediter kvar*", "Du har inga frågor kvar den här månaden*"])
+        // D351 (acca209): the scene is `stagedCredits(0)`; the largest text size says only "Inga krediter kvar."
+        check("repQuotaUsedUp", "(2) Nytt prov with no credits left (D351)", has: [], hasNot: ["*frågor kvar*"],
+              hasAny: ["Du har inga krediter kvar*", "Inga krediter kvar*"])
         check("repHelpTryUsedUp", "(2) the help's try page with 0 credits (D351)", has: ["Inga krediter kvar*"],
               hasNot: ["*frågor kvar*"])
         check("repCredits", "(2) the credits sheet, 1 236 credits (D351)", has: ["*1?236*"],
