@@ -1658,6 +1658,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "**Delat till EarMind:** text, pdf och bilder läses på telefonen. En länk eller ett Word-dokument läses av vår server när du lägger det i fältet. Det som står i fältet skickas till oss först när du trycker Spela i AirPods, och foton och dokument sparas inte.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "**Shared to EarMind:** text, PDFs and pictures are read on your phone. A link or a Word document is read by our server when you put it in the field. What is in the field is sent to us only when you tap Play in AirPods, and photos and documents aren't saved."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "**Delat till EarMind:** text, pdf och bilder läses på telefonen. En länk eller ett Word-dokument läses av vår server när du lägger det i fältet. Det som står i fältet skickas till oss först när du trycker Spela i AirPods, och foton och dokument sparas inte."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "+%@ krediter för en inbjudan.": {
       "extractionState": "manual",
       "localizations": {
@@ -5802,19 +5820,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Det tar lite längre tid …": {
+    "Det tar lite längre tid.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "It's taking a little longer …"
+            "value": "This is taking a little longer."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Det tar lite längre tid …"
+            "value": "Det tar lite längre tid."
           }
         }
       },

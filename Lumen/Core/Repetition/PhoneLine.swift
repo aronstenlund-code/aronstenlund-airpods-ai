@@ -42,8 +42,8 @@ enum NoSoundText {
 
     static let offline: TimeInterval = 4
     /// D353 (Oscar's finding 6): said in the ear after `slowAfter` seconds without sound, once per text. Kelly's
-    /// words (`slowLine` is her proposal until her report has them).
-    static var slowLine: String { String(localized: "Det tar lite längre tid …") }
+    /// words (`docs/design/dela-till-earmind.md` §6). No "…" in what is said: the voice would read it out or pause oddly.
+    static var slowLine: String { String(localized: "Det tar lite längre tid.") }
     static let slowAfter: TimeInterval = 20
     /// The line is not said when the phone's own voice takes over within this many seconds of it anyway.
     static let slowMargin: TimeInterval = 5

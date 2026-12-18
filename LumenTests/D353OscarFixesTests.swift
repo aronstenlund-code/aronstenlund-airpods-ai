@@ -133,6 +133,16 @@ struct D353OscarFixesTests {
         #expect(!NoSoundText.saysSlow(waited: 30, limit: 20))
     }
 
+    @Test func theLineHasKellysWordsWithoutDots() {
+        #expect(NoSoundText.slowLine == "Det tar lite längre tid." || NoSoundText.slowLine == "This is taking a little longer.")
+        #expect(!NoSoundText.slowLine.contains("…"))
+    }
+
+    @Test func thePrivacyWordsDoNotSayASharedLinkStaysOnThePhone() {
+        let words = AIDisclosureText.sharedToEarMind
+        #expect(!words.contains("lämnar inte telefonen") && !words.contains("stannar på telefonen"))
+    }
+
     @Test func aLongPartWithoutSoundGetsOneLineInTheEarAfterTwentySeconds() async throws {
         let stage = try D340NoSoundTests.Stage()
         let long = String(repeating: "Växterna tar upp ljus och vatten och gör socker av det. ", count: 16) // ~900 characters

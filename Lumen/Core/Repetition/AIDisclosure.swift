@@ -83,6 +83,11 @@ enum AIDisclosureText {
     /// photos and documents; texts and their sound are kept on the account, to be played again.
     static var saved: String { String(localized: "Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.") }
     static var stays: String { String(localized: "Din egen inspelning, videor och telefonens egen modell stannar på telefonen.") }
+    /// D353 (a), Kelly (`docs/design/dela-till-earmind.md` §5): what happens to what is shared to EarMind. No line
+    /// may say it never leaves the phone: a link and a Word document are read by the server. Not in the D299 sheet.
+    static var sharedToEarMind: String {
+        String(localized: "**Delat till EarMind:** text, pdf och bilder läses på telefonen. En länk eller ett Word-dokument läses av vår server när du lägger det i fältet. Det som står i fältet skickas till oss först när du trycker Spela i AirPods, och foton och dokument sparas inte.")
+    }
     static var yes: String { String(localized: "Jag förstår, fortsätt") }
     static var notNow: String { String(localized: "Inte nu") }
     static var readMore: String { String(localized: "Läs mer om integritet") }
