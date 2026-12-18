@@ -229,6 +229,10 @@ final class SayEasyFlowTests: XCTestCase {
         app = XCUIApplication()
         expectedSections = 5
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
+        // D354 + A100: a new user's Start has no "Fler lägen" until a first exam or text has been started
+        // (`repetition.textControlsChecked`), and since D354 the first start no longer asks for the listening consent.
+        // Run 50367282650: no way to the listening at all. The test plays a user who has read a text.
+        app.launchArguments += ["-repetition.textControlsChecked", "YES"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launchEnvironment["LUMEN_AUDIO_FILES"] = silence
         app.launchEnvironment["LUMEN_AUDIO_LOOP"] = "1"
@@ -248,9 +252,32 @@ final class SayEasyFlowTests: XCTestCase {
     private func firstStartListening() -> Bool {
         guard wait(["Välkommen till EarMind"], 60) != nil else { return miss("Välkommen not shown") }
         tap(["Fortsätt"])
-        guard let consent = wait(["Jag förstår, starta EarMind"], 15) else {
+        // D354 (Angela Fable): Välkommen → Start; the listening consent is a sheet when a listening mode starts
+        // (RootView: ConsentView with Avbryt). The way there: Start › Fler lägen › Starta EarMind.
+        var consent = wait(["Jag förstår, starta EarMind"], 5)
+        if consent == nil {
+            guard wait(["Fler lägen", "Fler lägen · Beta"], 15) != nil else {
+                log.append("TEXTS: \(texts())")
+                return miss("no Fler lägen on Start after Fortsätt (D354)")
+            }
+            if find(["Fler lägen", "Fler lägen · Beta"])?.isHittable != true { app.swipeUp(); pause(1) }
+            tap(["Fler lägen", "Fler lägen · Beta"])
+            log.append("TAP Fler lägen (D354)")
+            guard let begin = wait(["Starta EarMind"], 15) else {
+                log.append("TEXTS: \(texts())")
+                return miss("no 'Starta EarMind' behind Fler lägen")
+            }
+            begin.tap()
+            log.append("TAP Starta EarMind (D354)")
+            consent = wait(["Jag förstår, starta EarMind"], 15)
+            if consent != nil {
+                if find(["Avbryt"]) == nil { note("the listening consent sheet has no Avbryt (D354)") }
+                shoot("samtycke-blad")
+            }
+        }
+        guard let consent else {
             log.append("TEXTS: \(texts())")
-            return miss("no 'Jag förstår, starta EarMind' after Fortsätt")
+            return miss("no 'Jag förstår, starta EarMind' after Fortsätt or Starta EarMind (D354)")
         }
         consent.tap()
         log.append("TAP Jag förstår, starta EarMind")

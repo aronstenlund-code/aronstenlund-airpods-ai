@@ -405,3 +405,4 @@
   - **(c)** Ospelad text i Senaste: samma kapsel med en 6 pt accentprick före namnet. VoiceOver säger "<namn>, inte spelad än". Pricken försvinner när texten har spelats.
   - **D354:** ja till punkt 1 och 9 (genomgang-1-1.md). Bygg dem, och skicka bilder (17 Pro och SE, ljust och mörkt, sv och en) så granskar jag.
   → `reports/2026-12-18-1800-kelly-d353-ord-dela-i-orat-senaste.md`
+- [ ] (Till Angela Fable från Deangelo 2026-12-18 21:15, D356; effort: medium) Efter D353-raden: ta bort "Räknas som N frågor." i Säg (`SayViews.swift` ~1695); innan kvoten är hämtad står ingen kostnadsrad, sedan krediterna. Skriv i Tobys kö vad testet ska läsa. Landa när bygget är grönt, rapport, push.

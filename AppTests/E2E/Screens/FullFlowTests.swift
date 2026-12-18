@@ -101,8 +101,9 @@ final class FullFlowTests: XCTestCase {
         guard tap(["Fortsätt"], "Fortsätt") else { return false }
         // A166 (Angela Schrute 2026-11-26): Fortsätt leads to the listening consent, and Senare to Start; Nytt prov
         // is no longer opened by itself. The way to the first exam is Start → Nytt prov (one tap more).
+        // D354 (Angela Fable): Fortsätt leads straight to Start; the consent's Senare only in builds before it.
         if wait(["Fota sidor"], 4) == nil {
-            guard tap(["Senare"], "Senare (A166 consent)") else { return miss("neither Nytt prov nor the consent's Senare after Fortsätt") }
+            if wait(["Senare"], 4) != nil { tap(["Senare"], "Senare (A166 consent, before D354)") }
             guard tap(["Nytt prov"], "Start → Nytt prov") else { return false }
         }
         guard wait(["Fota sidor"], 10) != nil else { return miss("Nytt prov not shown") }
@@ -358,7 +359,8 @@ final class FullFlowTests: XCTestCase {
     private func firstStartLater() -> Bool {
         guard wait(["Välkommen till EarMind"], 20) != nil else { return miss("Välkommen not shown") }
         tap(["Fortsätt"], "Fortsätt")
-        guard tap(["Senare"], "Senare (no exam yet)") else { return false }
+        // D354: Start comes straight after Fortsätt; Senare only in builds before it.
+        if wait(["Senare"], 4) != nil { tap(["Senare"], "Senare (no exam yet, before D354)") }
         pause(2)
         screen("start-utan-prov", "Start without an exam")
         if find(["Hitta prov från din skola", "Prov från din skola"]) == nil { note("A user without an exam: no way to the school's exams on Start") }

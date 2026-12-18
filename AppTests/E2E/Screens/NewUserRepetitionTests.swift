@@ -92,7 +92,8 @@ final class NewUserRepetitionTests: XCTestCase {
             let later = app.descendants(matching: .any).matching(identifier: "firstStart.later").firstMatch
             if later.waitForExistence(timeout: 5) { later.tap(); taps += 1; log.append("TAP Senare (firstStart.later)") } else { guard tap(["Senare"], "Senare on the consent") else { return } }
         } else {
-            note("no 'Innan du börjar' after Fortsätt (A166)")
+            // D354 (Angela Fable): Välkommen → Start; the listening consent comes when a listening mode starts.
+            log.append("no consent after Fortsätt: Start straight away (D354)")
         }
         guard wait(["Nytt prov"], 15) != nil else {
             screen("efter-samtycke", "After Senare: no Nytt prov on Start")
