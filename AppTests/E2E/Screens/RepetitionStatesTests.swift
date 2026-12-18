@@ -110,11 +110,18 @@ final class RepetitionStatesTests: XCTestCase {
         app.launch()
         RunLoop.current.run(until: Date().addingTimeInterval(2.5))
         let tree = app.debugDescription
-        let texts = Self.labels(in: tree)
+        var texts = Self.labels(in: tree)
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "t23-\(scene)"
         shot.lifetime = .keepAlways
         add(shot)
+        // Run 50304698417 (next, D335/D344): Start is taller with the field open, and a List only makes the rows on
+        // the screen, so "Fler lägen" was below the fold. Read the whole page: three swipes up, all texts together.
+        for _ in 0..<3 {
+            app.swipeUp()
+            RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+            texts += Self.labels(in: app.debugDescription).filter { !texts.contains($0) }
+        }
         var problems: [String] = []
         for pattern in has where !texts.contains(where: { Self.matches($0, pattern) }) { problems.append("missing '\(pattern)'") }
         for pattern in hasNot {
