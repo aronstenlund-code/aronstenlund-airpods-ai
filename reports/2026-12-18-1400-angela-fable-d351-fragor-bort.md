@@ -18,7 +18,7 @@ main. Inget nytt beslut: D351 är Deangelos. Ljudlogiken är orörd.
 
 | Kontroll | Resultat |
 |---|---|
-| iOS build @BUILD@ (`fable/next-d351` @SHA@) | @RESULT@ |
+| iOS build 50291355492 (`fable/next-d351` cb9170e) | grön (enhetsbygge utan varningar, LumenTests; andra försöket efter att första inte fick runner) |
 | Översättningarna (`tools/l10n/check.py`) | 0 fel |
 | Bilder | **Inga tagna.** Ändringen tar bort rader; de nya orden är en mening i provets ljudrad (se 1) |
 | Telefon | **Inte provat** |
