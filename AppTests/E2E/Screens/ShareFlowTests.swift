@@ -299,6 +299,7 @@ final class ShareFlowTests: XCTestCase {
         RunLoop.current.run(until: Date().addingTimeInterval(seconds))
     }
 
+    @discardableResult
     private func section(_ name: String, _ body: () -> Bool) -> Bool {
         let t0 = Date()
         log.append("=== \(name)")
