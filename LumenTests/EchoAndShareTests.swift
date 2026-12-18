@@ -55,7 +55,8 @@ import Testing
 
         try? await Task.sleep(for: .milliseconds(80))
         #expect(provider.requests.count == 1, "its own voice is not a question")
-        #expect(h.controller.eventLog.contains { $0.text.hasPrefix("Echo filtered") })
+        #expect(await waitUntil { h.controller.eventLog.contains { $0.text.hasPrefix("Echo filtered") } })
+        #expect(provider.requests.count == 1, "its own voice is not a question, even later")
     }
 }
 

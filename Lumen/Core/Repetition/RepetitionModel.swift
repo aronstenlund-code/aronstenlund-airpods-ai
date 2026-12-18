@@ -937,6 +937,8 @@ final class RepetitionModel {
 
     @ObservationIgnored private var soundWait: SoundWait?
     /// D353: the texts the slow line has been said for (once per text).
+    /// D353: the texts that have had the slow line. Once per text for as long as the app runs (Oscar's omtest):
+    /// a second wait in the same text, or the same text played again, gets no second line.
     @ObservationIgnored private var slowToldFor: Set<UUID> = []
 
     private func soundCame(for id: UUID) {

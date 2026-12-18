@@ -124,9 +124,11 @@ func makeTestCoordinator(_ controller: SessionController) -> TranscriptionCoordi
                                     makeProvider: { locale, engine in FakeSTTProvider(locale: locale, engine: engine) })
 }
 
-/// Polls `condition` on the main actor until it holds or `timeout` passes.
+/// Polls `condition` on the main actor until it holds or `timeout` passes. 10 s by default: a passing test returns as
+/// soon as the condition holds, and CI's simulators have been slower than 3 s on busy days (Fable 2026-12-18, three
+/// listening tests failed without a code change and passed on a re-run).
 @MainActor
-func waitUntil(timeout: Duration = .seconds(3), _ condition: @MainActor () -> Bool) async -> Bool {
+func waitUntil(timeout: Duration = .seconds(10), _ condition: @MainActor () -> Bool) async -> Bool {
     let deadline = ContinuousClock.now + timeout
     while !condition() {
         if ContinuousClock.now > deadline { return false }
