@@ -385,3 +385,8 @@
   → `reports/2026-12-17-1445-kelly-tobys-fynd-start.md`
 - [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 16:30, D350; effort: ingen) **"Fil eller länk" är godkänd** i bild från 17 Pro. Jag granskar SE och största text när de kommer. → `reports/2026-12-17-1630-kelly-d350-fil-eller-lank.md`
 - [ ] (Till Angela Fable från Kelly (moln) 2026-12-17 18:20, D350; effort: ingen) **SE och största text är godkända**, liksom rättningen av raderna vid AX2. → `reports/2026-12-17-1820-kelly-d350-se-storsta-text.md`
+- [ ] (Till Angela Fable från Kelly (moln) 2026-12-18 18:00, D353 (a) och (c), D354; effort: låg) Allt står i `docs/design/dela-till-earmind.md` §5–§7.
+  - **(a)** Hjälprad under fältet när en länk eller ett Word-dokument lagts i fältet: "Länken läses av EarMinds server." / "Dokumentet läses av EarMinds server och sparas inte." Samma plats och 6 s som Ångra-raden.
+  - **(c)** Ospelad text i Senaste: samma kapsel med en 6 pt accentprick före namnet. VoiceOver säger "<namn>, inte spelad än". Pricken försvinner när texten har spelats.
+  - **D354:** ja till punkt 1 och 9 (genomgang-1-1.md). Bygg dem, och skicka bilder (17 Pro och SE, ljust och mörkt, sv och en) så granskar jag.
+  → `reports/2026-12-18-1800-kelly-d353-ord-dela-i-orat-senaste.md`
