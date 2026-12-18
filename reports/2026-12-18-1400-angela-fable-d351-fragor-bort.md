@@ -23,6 +23,9 @@ main. Inget nytt beslut: D351 är Deangelos. Ljudlogiken är orörd.
 | Bilder | **Inga tagna.** Ändringen tar bort rader; de nya orden är en mening i provets ljudrad (se 1) |
 | Telefon | **Inte provat** |
 
+
+**Tillägg 18 dec 16:10:** Toby läser krediter i T23 (b6fb2586, körning 50309977954 grön). Scenen `repQuotaUsedUp` är nu `stagedCredits(0)` och Nytt prov säger alltid krediter ("Du har inga krediter kvar. Nya krediter kommer den 1 …", kort "Inga krediter kvar."). Ingen av de fyra vyerna har kvar ord i frågor. iOS build 50314607299 på `fable/next-d351-krediter` grön *(verifierat i CI)*; inte sett i bild, inte provat på telefon. Toby kör om T23 och tar bort den gamla frågeraden ur testet.
+
 ## 1. Vad som är borttaget
 
 | Fil | Borttaget | Nu |
