@@ -144,6 +144,7 @@ final class A107FlowTests: XCTestCase {
     /// Starta prov: the player opens at once and says "Gör ljudet …" with "n av m klara" until the sound is made.
     private func startAndWatch() -> Bool {
         goToStart()
+        _ = waitEnabled(["Starta prov"], 30) // 1.1: below the fold under the open field
         guard tap(["Starta prov"], "Starta prov") else { return false }
         mark("STARTED")
         if wait(["Styr med dina AirPods"], 8) != nil {
@@ -394,8 +395,17 @@ final class A107FlowTests: XCTestCase {
 
     private func waitEnabled(_ labels: [String], _ timeout: TimeInterval) -> Bool {
         let end = Date().addingTimeInterval(timeout)
+        // 1.1 (D335/D344, T27 run 50367282397): Start has the open field first, and a List only makes the rows on the
+        // screen, so "Starta prov" under Nästa prov can be below the fold. Not there at all: swipe up (at most 3 times).
+        var swipes = 0
+        var waited = 0
         repeat {
             if let element = find(labels), element.isEnabled { return true }
+            if find(labels) == nil, waited >= 3, swipes < 3, app.keyboards.count == 0 {
+                app.swipeUp(velocity: .slow); swipes += 1; waited = 0
+                log.append("swipe up looking for \(labels[0]) (\(swipes))")
+            }
+            waited += 1
             pause(1)
         } while Date() < end
         return false

@@ -227,15 +227,18 @@ final class SayEasyFlowTests: XCTestCase {
         springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
         app = XCUIApplication()
-        expectedSections = 5
+        expectedSections = 6
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
-        // D354 + A100: a new user's Start has no "Fler lägen" until a first exam or text has been started
-        // (`repetition.textControlsChecked`), and since D354 the first start no longer asks for the listening consent.
-        // Run 50367282650: no way to the listening at all. The test plays a user who has read a text.
-        app.launchArguments += ["-repetition.textControlsChecked", "YES"]
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launchEnvironment["LUMEN_AUDIO_FILES"] = silence
         app.launchEnvironment["LUMEN_AUDIO_LOOP"] = "1"
+        app.launch()
+        // D356 (Deangelo): a new user's Start has no "Fler lägen" until a first exam or text has been started (A100 +
+        // D354; the listening modes are beta). Locked here on a new installation, the whole page read.
+        section("Ny användare: ingen Fler lägen före första texten (D356)", { noMoreModesForNewUser() })
+        // Then a user who has read a text (`repetition.textControlsChecked`, what playing a text sets).
+        app.terminate()
+        app.launchArguments += ["-repetition.textControlsChecked", "YES"]
         app.launch()
 
         guard section("Första starten: Jag förstår, starta EarMind → Lyssnar", { firstStartListening() }) else { return }
@@ -249,9 +252,23 @@ final class SayEasyFlowTests: XCTestCase {
 
     /// Welcome → Fortsätt → "Innan du börjar" → "Jag förstår, starta EarMind" (A166, D266); iOS may ask about the
     /// microphone (the WAV files are used, but the app still asks).
-    private func firstStartListening() -> Bool {
+    private func noMoreModesForNewUser() -> Bool {
         guard wait(["Välkommen till EarMind"], 60) != nil else { return miss("Välkommen not shown") }
         tap(["Fortsätt"])
+        guard wait(["Inställningar"], 20) != nil else { log.append("TEXTS: \(texts())"); return miss("Start not shown after Fortsätt") }
+        pause(2)
+        var seen = Set(texts().components(separatedBy: " | "))
+        for _ in 0..<3 { app.swipeUp(); pause(0.8); seen.formUnion(texts().components(separatedBy: " | ")) }
+        shoot("ny-anvandare-start")
+        let more = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Fler lägen'")).firstMatch.exists
+        log.append("new user's Start (whole page): \(seen.sorted().prefix(40).joined(separator: " | "))")
+        if more || seen.contains(where: { $0.hasPrefix("Fler lägen") }) { return miss("a new user's Start shows Fler lägen before the first text (D356)") }
+        return true
+    }
+
+    private func firstStartListening() -> Bool {
+        // D356: the first start was done in the section before; a new launch comes to Start.
+        if wait(["Välkommen till EarMind"], 8) != nil { tap(["Fortsätt"]) }
         // D354 (Angela Fable): Välkommen → Start; the listening consent is a sheet when a listening mode starts
         // (RootView: ConsentView with Avbryt). The way there: Start › Fler lägen › Starta EarMind.
         var consent = wait(["Jag förstår, starta EarMind"], 5)
