@@ -160,6 +160,11 @@ struct AIDisclosureSettingsCard: View {
                 .font(.subheadline)
                 .foregroundStyle(LumenColor.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
+            // D353 (Kelly §5): what happens with what is shared to EarMind. In this card only, not in the D299 sheet.
+            Text(AIDisclosureText.attributed(AIDisclosureText.sharedToEarMind))
+                .font(.subheadline)
+                .foregroundStyle(LumenColor.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
             Divider()
             Toggle(isOn: Binding(get: { isGranted }, set: { onChange($0) })) {
                 Text(verbatim: AIDisclosureText.settingsSwitch)

@@ -24,6 +24,9 @@ enum SayShare {
         var earlier: String
         /// The earlier text is one of those under Senaste (it has been played), so it is not lost.
         var isInRecent: Bool
+        /// D353 (Kelly §7): the earlier text was never played and is kept under Senaste with a dot; Ångra takes it
+        /// out again.
+        var keptID: UUID? = nil
     }
 
     /// The shared text replaces what stood in the field. Nothing is said when the field was empty, or held the very
@@ -56,6 +59,9 @@ enum SayShare {
     /// pupil writes in the field or plays.
     static func rowSeconds(_ replaced: Replaced) -> Double? { replaced.isInRecent ? 6 : nil }
 
+    /// D353: two texts with the same words.
+    static func sameWords(_ a: String, _ b: String) -> Bool { words(a) == words(b) }
+
     /// A text as its words, so that spaces and line breaks do not make two of the same text.
     private static func words(_ text: String) -> String {
         text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
@@ -70,4 +76,11 @@ enum SayShareText {
     static func replaced(inRecent: Bool) -> String {
         inRecent ? String(localized: "Din förra text ligger i Senaste") : String(localized: "Delningen ersatte din förra text")
     }
+    /// D353 (Kelly §5): the row under the field when the server reads what was put there, a link or a Word document.
+    static var linkIsReadByServer: String { String(localized: "Länken läses av EarMinds server.") }
+    static var documentIsReadByServer: String { String(localized: "Dokumentet läses av EarMinds server och sparas inte.") }
+    /// D353 (Kelly §7): VoiceOver on a capsule under Senaste whose text has not been played.
+    static func notPlayedYet(_ name: String) -> String { String(localized: "\(name), inte spelad än") }
+    /// How long the row about the server stands while Start is in front (as the row about Senaste).
+    static let serverRowSeconds = 6.0
 }
