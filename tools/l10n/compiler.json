@@ -9131,21 +9131,6 @@
 {
 "comment": "",
 "file": "SayViews",
-"key": "Texten räknas som %@, och du har %lld kvar. "
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Korta texten eller vänta till den 1 %@."
-},
-{
-"comment": "",
-"file": "SayViews",
-"key": "Räknas som %@. Upprepningar kostar inget."
-},
-{
-"comment": "",
-"file": "SayViews",
 "key": "Fotosyntes: koldioxid + vatten + ljus blir socker och syre."
 },
 {

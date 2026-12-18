@@ -14924,24 +14924,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Korta texten eller vänta till den 1 %@.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Shorten the text or wait until %@ 1."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Korta texten eller vänta till den 1 %@."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Kortad av telefonens modell från %lld till %lld tecken. Ändra om du vill.": {
       "extractionState": "manual",
       "localizations": {
@@ -21410,24 +21392,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rädda mig"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Räknas som %@. Upprepningar kostar inget.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Counts as %@. Repeats are free."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Räknas som %@. Upprepningar kostar inget."
           }
         }
       },
@@ -28024,24 +27988,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Texten raderas när vi har läst den. På telefonen sparas de i Historik i högst två år, och du kan radera dem där."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Texten räknas som %@, och du har %lld kvar. ": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "The text counts as %@, and you have %lld left. "
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Texten räknas som %@, och du har %lld kvar. "
           }
         }
       },

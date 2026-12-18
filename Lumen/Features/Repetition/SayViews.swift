@@ -292,14 +292,6 @@ enum SayText {
         return capsule(first)
     }
 
-    static func costLine(counts: Int, left: Int?, readingAloudOff: Bool) -> String {
-        if readingAloudOff { return CloudDrillAudio.unavailableLine }
-        if let left, counts > left {
-            return String(localized: "Texten räknas som \(DrillText.questions(counts)), och du har \(left) kvar. ")
-                + String(localized: "Korta texten eller vänta till den 1 \(ChatGPTImportView.nextMonth()).")
-        }
-        return String(localized: "Räknas som \(DrillText.questions(counts)). Upprepningar kostar inget.")
-    }
 }
 
 /// From when the wait after Spela is counted. Toby (T64, 2026-12-01 00:40) and Angela Schrute: the server answered
@@ -518,7 +510,6 @@ struct SayInAirPodsField: View {
     /// Ke111 §3: the field's rows while it is not written in: at most six, fewer on a low screen and at the largest text.
     private var restingRows: Int { SayStart.fieldRows(lowScreen: isLowScreen, largeText: typeSize.isAccessibilitySize) }
     private var chars: Int { SaidText.chars(text) }
-    private var counts: Int { SaidText.countsAs(text, perQuestion: model.quota?.prices?.read?.chars_per_question) }
     private var isEmpty: Bool { chars == 0 }
     /// The exam of this very text, if it was played before.
     private var sameAsMade: Drill? {
@@ -547,11 +538,11 @@ struct SayInAirPodsField: View {
         #endif
         return sameAsMade.map(model.isReadByPhone) ?? false
     }
-    /// The month does not cover the text (only a new text counts; the same sound again is free).
+    /// The credits do not cover the text (only a new text counts; the same sound again is free). D356: in credits
+    /// only, as the server answers; before it has answered nothing is short.
     private var tooMany: Bool {
         if let credits { return credits.cost > credits.left } // A131
-        guard sameAsMade == nil, let quota = model.quota else { return false }
-        return counts > quota.left
+        return false
     }
 
     /// A131 (D213), A132 (D215.8, K92): the month in credits, and what Spela costs as the server says it: asked a
@@ -1745,15 +1736,8 @@ struct SayInAirPodsField: View {
             .foregroundStyle(SayText.ink)
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             .accessibilityIdentifier("say.short")
-        } else if !readByPhone, model.quota?.isCredits != true {
-            // A server that still counts questions.
-            Text(verbatim: SayText.costLine(counts: counts, left: sameAsMade == nil ? model.quota?.left : nil, readingAloudOff: false))
-                .font(.footnote)
-                .foregroundStyle(SayText.dim)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity)
         }
+        // D356: no line in questions. Before the quota is fetched nothing is said here; then the credits.
     }
 
     /// Ke111 §3 (the core's resume point, D338): the text in the field was left in the middle, and it is to play
