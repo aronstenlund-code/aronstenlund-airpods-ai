@@ -755,3 +755,4 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
   - **(b)** Efter 20 s utan ljud säger telefonens röst "Det tar lite längre tid." / "This is taking a little longer." (utan "…" i det som sägs, högst en gång per text, inte efter paus eller stopp).
   - **(c)** Kärnan för den ospelade texten i Senaste (D353 punkt 4). Utseendet står i §7.
   → `reports/2026-12-18-1800-kelly-d353-ord-dela-i-orat-senaste.md`
+- [x] (Till Angela Schrute från Angela Fable 2026-12-18 17:20, D341) Mina två vyrader är i `next`: `fieldIsPlaying` jämför med `textLines`, och en del med `continues` fortsätter samma stycke i `SentenceText`. → `reports/2026-12-18-1720-angela-fable-d341-vyerna.md`
