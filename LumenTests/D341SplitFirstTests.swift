@@ -102,7 +102,7 @@ struct D341SplitFirstTests {
     }
 
     @Test func withoutASplitNothingChanges() throws {
-        let drill = Drill.from(try A105ReadingTests.view())
+        let drill = Drill.from(try A105TextDrillTests.view())
         #expect(drill.items.allSatisfy { $0.continues == nil })
         #expect(drill.textLines == drill.items.map(\.long))
         #expect(ReadingSections.of(drill).count == 1)
