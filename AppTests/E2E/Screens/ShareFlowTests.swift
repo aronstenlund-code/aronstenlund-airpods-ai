@@ -160,23 +160,41 @@ final class ShareFlowTests: XCTestCase {
         screen("delningsblad-\(shot)", "The share sheet", in: safari)
         target.tap()
         log.append("TAP \(target.label)")
-        let said = safari.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@ OR label BEGINSWITH %@", "Det ligger i EarMind", "Det gick inte")).firstMatch
+        // Run 50404542450: the Simulator is English, so Safari hosts the extension in English ("It's in EarMind …").
+        let said = safari.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@ OR label BEGINSWITH %@ OR label BEGINSWITH %@ OR label BEGINSWITH %@", "Det ligger i EarMind", "It's in EarMind", "Det gick inte", "Couldn")).firstMatch
         let end = Date().addingTimeInterval(20)
         var line: String?
         while line == nil, Date() < end {
             if said.exists { line = said.label }
-            for label in Self.labels(in: safari.debugDescription) where label.hasPrefix("Det ligger i EarMind") || label.hasPrefix("Det gick inte") { line = label }
+            for label in Self.labels(in: safari.debugDescription) where Self.saidInEarMind(label) || label.hasPrefix("Det gick inte") || label.hasPrefix("Couldn") { line = label }
             pause(0.5)
         }
         screen("tillagg-\(shot)", "The extension", in: safari)
         log.append("T80 the extension says: \(line ?? "(nothing in 20 s)")")
         let okButton = safari.buttons["OK"]
         if okButton.waitForExistence(timeout: 5) { okButton.tap(); pause(1) }
-        guard let line, line.hasPrefix("Det ligger i EarMind") else { return miss("the extension did not say 'Det ligger i EarMind …' (\(line ?? "nothing"))") }
+        guard let line, Self.saidInEarMind(line) else { return miss("the extension did not say 'Det ligger i EarMind …' (\(line ?? "nothing"))") }
         return true
     }
 
+    private static func saidInEarMind(_ label: String) -> Bool {
+        label.hasPrefix("Det ligger i EarMind") || label.hasPrefix("It's in EarMind") || label.hasPrefix("It’s in EarMind")
+    }
+
     private func openShareSheet() -> Bool {
+        if openShareSheetOnce() { return true }
+        // Run 50404542450, second share: More and Page Menu existed but were not hittable (the bar was folded away).
+        // A tap at the bottom edge brings Safari's bar back; then try again.
+        log.append("Safari's bar is folded; tapping the bottom edge")
+        safari.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.96)).tap()
+        pause(2)
+        if openShareSheetOnce() { return true }
+        safari.swipeDown(velocity: .slow)
+        pause(2)
+        return openShareSheetOnce()
+    }
+
+    private func openShareSheetOnce() -> Bool {
         for label in ["Dela", "Share"] {
             let button = safari.buttons[label]
             if button.waitForExistence(timeout: 3), button.isHittable { button.tap(); log.append("TAP Safari \(label)"); return true }
