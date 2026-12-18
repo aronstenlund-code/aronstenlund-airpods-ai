@@ -221,6 +221,7 @@ med sekunder. Skriv antalet sekunder där det står.
 | 9ah | Dela en film eller en låt. | "Spela i EarMind" finns inte i delningsbladet. |
 | 9ai | Dela en text men öppna inte EarMind. Öppna appen nästa dag (efter mer än ett dygn). | Texten läggs inte i fältet så långt efteråt. |
 | 9aj | Spela en text och tryck **Stoppa**. Fota sedan en sida och tryck **Spela i AirPods** i Kolla texten. Tryck direkt på **Ångra** i raden "Din förra text ligger i Senaste". (D350, Toby T78) | Bara sidan spelas, inte den förra texten. Raden syns i ungefär sex sekunder. Ångra lägger tillbaka den förra texten i fältet. |
+| 9ak | (När Kevin har sagt att delningen är på för ditt konto, D341/D352.) Klistra in en text vars första stycke är långt (minst 5–6 meningar) i Säg och tryck **Spela**. Lyssna efter första två meningarna. Tryck sedan **Stoppa** mitt i stycket och **Fortsätt**. | Första ljudet kommer snabbare än förut. Ingen hörbar skarv, paus eller tonbyte efter de första meningarna. Fortsätt börjar på rätt mening. "Stycke 1 av …" räknar stycket som ett. Skriv om du hör skarven och efter vilken mening. |
 
 ---
 

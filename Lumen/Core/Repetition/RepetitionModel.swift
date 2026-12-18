@@ -291,7 +291,7 @@ final class RepetitionModel {
         let parts = SaidText.parts(text).map(plain)
         guard !parts.isEmpty else { return nil }
         return saidDrills.first { drill in
-            guard drill.items.map({ plain($0.long) }) == parts else { return false }
+            guard drill.textLines.map(plain) == parts else { return false } // D341: a split line is one line
             // A140 (K99): with a style and no chosen voice the server chose one; that text is this one again.
             if sound.serverPicksVoice, drill.voicePicked == true {
                 return Drill.cleanStyle(drill.style) == sound.style && drill.mixVoices != true
@@ -1165,7 +1165,7 @@ final class RepetitionModel {
         if let same = saidDrill(for: text, sound: sound)
             ?? lastSaid.flatMap({ $0.text == text && $0.sound == sound ? store.drill($0.drillID) : nil }) {
             // A171: the same words divided another way (a blank line moved) are the same sound, with the new parts.
-            if var known = store.drill(same.id), known.noteStarts != Self.noteStarts(text), known.items.count == parts.count {
+            if var known = store.drill(same.id), known.noteStarts != Self.noteStarts(text), known.textLines.count == parts.count {
                 known.noteStarts = Self.noteStarts(text)
                 store.save(known)
             }
@@ -1224,13 +1224,14 @@ final class RepetitionModel {
     /// `part(of:in:)`.
     nonisolated static func firstSentence(ofLine line: Int, in drill: Drill) -> Int {
         guard line > 0 else { return 0 }
-        return drill.items.prefix(line).reduce(0) { $0 + $1.readingSentences.count }
+        return drill.items.prefix(drill.firstPart(ofLine: line)).reduce(0) { $0 + $1.readingSentences.count } // D341
     }
 
     /// A171 (Ke98 §5): the part that is being read now, among the parts of the text that plays ("Stycke 2 av 6").
     /// Nil when nothing is read or the text is a single part.
     var sayingPart: (part: Int, of: Int)? {
-        guard let drill = session.drill, drill.isText, let line = session.reader?.position?.part else { return nil }
+        guard let drill = session.drill, drill.isText, let part = session.reader?.position?.part else { return nil }
+        let line = drill.line(ofPart: part) // D341: a split line is one line
         let parts = drill.noteParts
         guard parts.count > 1, let part = NoteParts.part(ofLine: line, in: parts) else { return nil }
         return (part + 1, parts.count)
