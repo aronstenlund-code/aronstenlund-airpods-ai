@@ -5,7 +5,9 @@ import XCTest
 /// T23 (Toby 2): the states of A99 and A100 that a test account cannot reach for real, through Angela's Debug scenes
 /// (`-LumenScreenshot <scene>`, `RepetitionScreenshots.swift`). No server, no ElevenLabs (D180).
 /// - (1) A100: `repHomeNew` has no Fler lägen and no BETA line; `repHomeStarted` has both.
-/// - (2) D175: `repQuotaUsedUp` says before Skapa frågor that the month's questions are used up.
+/// - (2) D175: `repQuotaUsedUp` says before Skapa frågor that the month's questions are used up. D351 (Angela Fable):
+///   the scene goes over to credits ("Du har inga krediter kvar …"); both wordings pass until it has, then only credits.
+///   `repHelpTryUsedUp` says "Inga krediter kvar." and `repCredits` shows 1 236 credits, no "Frågor kvar".
 /// - (3) D176: `repLength` shows "Lite längre än vanligt" and "Mycket lång" on the question rows, `repLengthEdit` the
 ///   note in the editor. Generated questions are nearly always normal (Oscar O60: 57/58), so a real one is rare.
 /// - (4) K62/A100: `repSoundProblem` and `repHomeSoundProblem` show "Uppläsningen är tillfälligt avstängd" (A112, D200; before: "Ljudet kan inte göras just nu") and no frozen
@@ -23,7 +25,12 @@ final class RepetitionStatesTests: XCTestCase {
         }
         check("repHomeNew", "(1) new user's Start", has: [], hasNot: ["Fler lägen", "Beta · använder mikrofonen"])
         check("repHomeStarted", "(1) Start after the first exam", has: ["Fler lägen", "Beta · använder mikrofonen"], hasNot: [])
-        check("repQuotaUsedUp", "(2) Nytt prov with no questions left", has: ["Du har inga frågor kvar den här månaden*"], hasNot: [])
+        check("repQuotaUsedUp", "(2) Nytt prov with nothing left (D351: credits, before it questions)", has: [], hasNot: [],
+              hasAny: ["Du har inga krediter kvar*", "Du har inga frågor kvar den här månaden*"])
+        check("repHelpTryUsedUp", "(2) the help's try page with 0 credits (D351)", has: ["Inga krediter kvar*"],
+              hasNot: ["*frågor kvar*"])
+        check("repCredits", "(2) the credits sheet, 1 236 credits (D351)", has: ["*1?236*"],
+              hasNot: ["Frågor kvar*", "*frågor kvar*", "Vad det kostar"])
         check("repLength", "(3) question list with length classes", has: ["Lite längre än vanligt", "Mycket lång"], hasNot: [])
         check("repLengthEdit", "(3) editor of a very long question", has: ["Frågan och svaret är mycket långa*"], hasNot: [])
         check("repSoundProblem", "(4) question list when the sound cannot be made", has: ["*Uppläsningen är tillfälligt avstängd*"], hasNot: ["Ljud: * av * klara", "*Ljudet kan inte göras just nu*"])
@@ -64,7 +71,7 @@ final class RepetitionStatesTests: XCTestCase {
                       "repMaterial", "repMakeError", "repVoice", "repList", "repEdit", "repShare", "repShareReady",
                       "repControls", "repControlsDone", "repControlsMissing", "repPlayFirst", "repPlayThink",
                       "repPlayAnswer", "repPaused", "repWaiting", "repPublish", "repSchools", "repSchoolsEmpty",
-                      "repPublication", "repHelp", "repHelpAnswer", "repHelpTry", "repQuotaUsedUp", "repLength",
+                      "repPublication", "repHelp", "repHelpAnswer", "repHelpTry", "repHelpTryUsedUp", "repCredits", "repQuotaUsedUp", "repLength",
                       "repLengthEdit", "repSoundProblem", "repHomeSoundProblem", "gptSteps", "gptFound", "gptWrong"]
         var wrong = 0
         for scene in scenes {
@@ -95,7 +102,7 @@ final class RepetitionStatesTests: XCTestCase {
     }
 
     /// Launches a scene and looks for texts. A pattern with * matches any text (as in a shell glob).
-    private func check(_ scene: String, _ what: String, has: [String], hasNot: [String]) {
+    private func check(_ scene: String, _ what: String, has: [String], hasNot: [String], hasAny: [String] = []) {
         let app = XCUIApplication()
         app.launchArguments = ["-LumenScreenshot", scene, "-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
         // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
@@ -112,6 +119,13 @@ final class RepetitionStatesTests: XCTestCase {
         for pattern in has where !texts.contains(where: { Self.matches($0, pattern) }) { problems.append("missing '\(pattern)'") }
         for pattern in hasNot {
             if let found = texts.first(where: { Self.matches($0, pattern) }) { problems.append("has '\(found)'") }
+        }
+        if !hasAny.isEmpty {
+            if let hit = hasAny.first(where: { pattern in texts.contains(where: { Self.matches($0, pattern) }) }) {
+                lines.append("    \(scene) matched '\(hit)'")
+            } else {
+                problems.append("none of " + hasAny.map { "'\($0)'" }.joined(separator: ", "))
+            }
         }
         lines.append("\(problems.isEmpty ? "OK " : "FEL") \(scene): \(what)" + (problems.isEmpty ? "" : " — " + problems.joined(separator: "; ")))
         lines.append("    texts: " + texts.prefix(40).joined(separator: " | "))
