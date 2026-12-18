@@ -66,7 +66,8 @@ final class A107FlowTests: XCTestCase {
     private func makeExam() -> Bool {
         guard wait(["Välkommen till EarMind"], 20) != nil else { return miss("Välkommen not shown") }
         guard tap(["Fortsätt"], "Fortsätt") else { return false }
-        guard tap(["Senare"], "Senare") else { return false }
+        // D354 (Angela Fable): after Fortsätt comes Start; the consent's Senare only in builds before it.
+        if wait(["Senare"], 4) != nil { tap(["Senare"], "Senare (before D354)") }
         pause(2)
         guard tap(["Nytt prov"], "Nytt prov") else { return false }
         if wait(["Gör med ChatGPT*"], 8) == nil { closeSheet(); goToStart(); tap(["Nytt prov"], "Nytt prov (again)") }

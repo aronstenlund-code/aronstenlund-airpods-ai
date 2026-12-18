@@ -86,7 +86,8 @@ final class OfflineFlowTests: XCTestCase {
     private func makeExam() -> Bool {
         guard wait(["Välkommen till EarMind"], 20) != nil else { return miss("Välkommen not shown") }
         guard tap(["Fortsätt"], "Fortsätt") else { return false }
-        guard tap(["Senare"], "Senare") else { return false }
+        // D354 (Angela Fable): after Fortsätt comes Start; the consent's Senare only in builds before it.
+        if wait(["Senare"], 4) != nil { tap(["Senare"], "Senare (before D354)") }
         pause(2)
         guard tap(["Nytt prov"], "Nytt prov") else { return false }
         // 46908879966: after A178 the row is last in Nytt prov and its middle was under the Skapa frågor bar, so

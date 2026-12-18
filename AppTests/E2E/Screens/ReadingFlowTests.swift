@@ -64,7 +64,8 @@ final class ReadingFlowTests: XCTestCase {
     private func makeText() -> Bool {
         guard wait(["Välkommen till EarMind"], 20) != nil else { return miss("Välkommen not shown") }
         guard tap(["Fortsätt"], "Fortsätt") else { return false }
-        guard tap(["Senare"], "Senare") else { return false }
+        // D354 (Angela Fable): after Fortsätt comes Start; the consent's Senare only in builds before it.
+        if wait(["Senare"], 4) != nil { tap(["Senare"], "Senare (before D354)") }
         pause(2)
         // Runs up to 43749392418: the Simulator's photo picker gave a sample photo and Skriv text takes no text from
         // XCUITest. Angela Schrute's LUMEN_TEST_MATERIAL (dbedcd6) puts the material in Nytt prov: relaunch with it now
@@ -78,6 +79,13 @@ final class ReadingFlowTests: XCTestCase {
             return miss("LUMEN_TEST_MATERIAL: Nytt prov did not open with the material")
         }
         pause(1)
+        guard find(["Läs upp texten"]) != nil else {
+            // D354 (Angela Fable): Nytt prov has no Gör/Läs upp texten in 1.1; a text is read from Start's field
+            // (D338), which T78 (D338ReadAloudTests) tests with presses, a tap on a sentence, Fortsätt and no network.
+            screen("ingen-las-upp", "No Läs upp texten (D354)")
+            note("D354: no 'Läs upp texten' in Nytt prov; the reading is T78's (D338ReadAloudTests)")
+            return false
+        }
         guard tap(["Läs upp texten"], "Gör: Läs upp texten") else { screen("ingen-las-upp", "No Läs upp texten"); return miss("no 'Läs upp texten' in Nytt prov") }
         screen("nytt-prov-text", "Nytt prov with the material and Läs upp texten")
         pause(1)
