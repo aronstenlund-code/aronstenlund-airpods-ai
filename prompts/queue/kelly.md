@@ -460,3 +460,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-17 16:30: Fables D350 (§16) är **godkänd** i bild från 17 Pro. SE och största text väntar → `reports/2026-12-17-1630-kelly-d350-fil-eller-lank.md`_
 - _Kelly (moln) 2026-12-17 18:20: D350 på SE och i största text är **godkänd** (§16) → `reports/2026-12-17-1820-kelly-d350-se-storsta-text.md`_
 - _Kelly (moln) 2026-12-18 18:00: **D353 gjord** (a) Dela-orden och integritetsraden, (b) raden efter 20 s, (c) ospelad text i Senaste → `docs/design/dela-till-earmind.md` §5–§7, `reports/2026-12-18-1800-kelly-d353-ord-dela-i-orat-senaste.md`. **D354:** väntar på Fables bilder._
+- _Kelly (moln) 2026-12-18 19:00: **D354 granskad**: godkänd, en liten sak (§17) → `reports/2026-12-18-1900-kelly-d354-granskning.md`_

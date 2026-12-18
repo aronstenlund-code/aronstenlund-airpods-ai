@@ -428,6 +428,21 @@ Med det är Säg, spelaren, bandet och Dela-vyn klara för min del.
   - Vid största text slutar raderna växa vid AX2, och symbolen står kvar i sin ruta (Fables rättning d167fbc).
   - Underlag: `fable/screens-17-t78-se` och `fable/screens-17-rader-stor`. *(verifierat i bild, simulator)*
 
+### 17. D354: Välkommen och Nytt prov i `next` (18 dec 19:00)
+Underlag: Fables bilder `fable/screens-d354-17pro` och `fable/screens-d354-se` (`fsWelcome`, `repMaterial`,
+`repQuotaUsedUp`), ljust och mörkt, sv och en. *(verifierat i bild, simulator)*
+
+**Godkänt:**
+- **Välkommen** (punkt 1): ikonen, de tre fetstilta raderna, fotnoten, Läs mer och Fortsätt, på 17 Pro och SE, ljust och
+  mörkt, sv och en.
+- **Nytt prov** (punkt 9): inget segment "Gör" och ingen "Läs upp texten". Bara namn, Spela in själv och Material.
+
+**En liten sak (låg):** `repQuotaUsedUp` säger samma sak två gånger: kortet överst ("Du har inga krediter kvar. Nya krediter
+kommer den 1 januari.") och raden under knappen ("Inga krediter kvar."). Behåll kortet överst och ta bort raden under
+knappen; den förklarar inget nytt.
+
+Bilder vid största text och iPad granskas om Fable skickar dem.
+
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
 |---|---|---|
