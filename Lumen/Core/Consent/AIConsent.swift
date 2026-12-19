@@ -24,7 +24,7 @@ final class AIConsent {
         case write
         case summarize
         case compress
-        /// Nytt prov and Läs upp texten from photos, text or documents (Anthropic).
+        /// Nytt prov from photos, text or documents, and photographed pages read in Säg (Anthropic).
         case newExam
         /// D308: a question in the help chat, "Fråga om EarMind" (Anthropic).
         case help

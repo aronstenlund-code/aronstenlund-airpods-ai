@@ -4,8 +4,9 @@ import UniformTypeIdentifiers
 
 // D340 (2): "Spela i EarMind" in the share sheet (Anteckningar, Safari, Filer, Bilder). The share extension is its
 // own process, so what was shared waits in the app group's folder until the app's Säg field takes it. It is the
-// same material the field's "+" takes today (a text, a link, a file, photographed pages): no new kinds of data,
-// nothing is sent anywhere by sharing, and the folder is emptied when the field has taken it.
+// same material the field's "+" takes today (a text, a link, a file, photographed pages): no new kinds of data, and
+// the folder is emptied when the field has taken it. The extension sends nothing; the field reads what it takes as
+// the "+" does: text, PDF and pictures on the phone, a link or a Word document by the server (D353, Kelly §5).
 
 /// What the share extension left for the app: the words about it (`item.json`) beside the files themselves.
 struct SharedMaterial: Codable, Equatable, Sendable {

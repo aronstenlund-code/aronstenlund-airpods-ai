@@ -2,7 +2,8 @@ import UIKit
 
 // D340 (2): "Spela i EarMind" in the share sheet. Nothing to choose here (Kelly, genomgang-1-1.md): what was shared
 // is put in the app group's inbox and EarMind opens on Start, where the Säg field takes it with Spela on top.
-// Nothing is sent anywhere from here, and no sound is made: that happens in the app, when Spela is pressed.
+// Nothing is sent from this extension and no sound is made here. In the app, the field reads a link or a Word
+// document with the server when it takes the share (D353), and the text goes to the server when Spela is pressed.
 
 /// The few lines this screen can say, in the language chosen in the app (D253; the choice is in the app group).
 enum ShareLines {
