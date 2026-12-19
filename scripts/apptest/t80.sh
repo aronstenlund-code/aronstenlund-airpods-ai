@@ -101,6 +101,19 @@ rm -f "$OUT"/t80-*.request "$OUT"/t80-*.done
       ls -la "$G/ShareInbox" > "$OUT/logs/inbox-after.txt" 2>&1
       echo "left:${LEFT:- (nothing)}" > "$OUT/t80-check.done"
     fi
+    # Where did the extension put the share? Every ShareInbox on the device (the app's group or another), with item.json.
+    for req in "$OUT"/t80-where-*.request; do
+      [ -f "$req" ] || continue
+      tag="$(basename "$req" .request)"; rm -f "$req"
+      DEV="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data"
+      {
+        echo "app group: $(group_dir)"
+        find "$DEV/Containers" -type d -name ShareInbox 2>/dev/null | while read -r d; do
+          echo "inbox $d: $(ls "$d" | wc -l | tr -d ' ') folders, $(find "$d" -name item.json | wc -l | tr -d ' ') item.json"
+        done
+      } > "$OUT/logs/$tag.txt" 2>&1
+      echo "$(grep -c '^inbox' "$OUT/logs/$tag.txt") inboxes; $(grep '^inbox' "$OUT/logs/$tag.txt" | sed 's#.*/Containers/##' | tr '\n' ';')" > "$OUT/$tag.done"
+    done
     sleep 1
   done
 ) &

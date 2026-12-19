@@ -236,7 +236,7 @@ final class SayFlowTests: XCTestCase {
     /// A132 (D215.6): Spela plays on the card on Start; the player over the whole screen opens only from the text.
     // A173: the one button says "Spela nu", "Spela i en kvart", "Spela om en timme"; "Spela i 10 min" is gone, and
     // "Spela in" (the recording choice) must not match.
-    static let playLabels = ["Spela nu*", "Spela i en *", "Spela om en *", "Spela i 10*", "Spela"]
+    static let playLabels = ["Spela i AirPods", "Spela nu*", "Spela i en *", "Spela om en *", "Spela i 10*", "Spela"]
     /// The text on the playing card is a button with the whole text; Senaste's capsule is only its first 23 characters + "…".
     static let cardText = [text, "Klorofyllet i bladen fångar ljuset.*"]
 

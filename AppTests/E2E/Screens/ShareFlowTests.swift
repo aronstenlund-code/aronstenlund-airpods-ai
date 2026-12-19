@@ -171,6 +171,8 @@ final class ShareFlowTests: XCTestCase {
         }
         screen("tillagg-\(shot)", "The extension", in: safari)
         log.append("T80 the extension says: \(line ?? "(nothing in 20 s)")")
+        // Run 50407887377: the extension said saved, the app found nothing. Where did it write?
+        log.append("T80 inboxes after the share (\(shot)): \(runner("where-\(shot)"))")
         let okButton = safari.buttons["OK"]
         if okButton.waitForExistence(timeout: 5) { okButton.tap(); pause(1) }
         guard let line, Self.saidInEarMind(line) else { return miss("the extension did not say 'Det ligger i EarMind …' (\(line ?? "nothing"))") }

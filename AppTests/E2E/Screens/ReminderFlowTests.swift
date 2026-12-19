@@ -6,7 +6,7 @@ import XCTest
 /// T30 (Toby (moln), Deangelo 2026-11-15 16:55; Angela Schrute's A108 and Angela Fable's A109, D194/D195): the streak
 /// and the reminder. In the Simulator: no notification question at the first start or before the first exam is played
 /// through; after a whole lap and Avsluta the sheet "Vill du ha en påminnelse?" (Påminn mig / Inte nu); Påminn mig
-/// gives iOS's question about notifications; Start says "1 dag i rad"; Settings has Påminnelse with "Påminn mig att
+/// gives iOS's question about notifications; Start has no "dagar i rad" (Ke111 §10d); Settings has Påminnelse with "Påminn mig att
 /// plugga" and Tid. The day boundary (midnight) and a missed day are Angela Schrute's unit tests: the Simulator's clock
 /// cannot be set from a UI test. Fake audio (D180). One Simulator (`scripts/apptest/t30.sh`). Never a device test.
 @MainActor
@@ -53,7 +53,7 @@ final class ReminderFlowTests: XCTestCase {
         launch(header)
         guard section("Första starten och ett prov, ingen fråga om notiser", { firstStartAndExam() }) else { return }
         section("Ett helt varv, Avsluta: frågan om påminnelse", { lapAndQuestion() })
-        section("Start: dagar i rad", { streakOnStart() })
+        section("Start: inga dagar i rad (Ke111 §10d)", { streakOnStart() })
         section("Inställningar: Påminnelse", { settings() })
         section("Ta bort provet", { cleanUp() })
     }
@@ -191,7 +191,8 @@ final class ReminderFlowTests: XCTestCase {
         let line = Self.labels(in: app.debugDescription, kind: "StaticText").first { $0.contains("i rad") }
         screen("start-streak", "Start after the first exam")
         log.append("T30 streak on Start: \(line ?? "(none)")")
-        return line?.contains("1 dag i rad") == true || miss("Start does not say '1 dag i rad' after a whole lap")
+        // Ke111 §10d (dfd0e3ba): "N dagar i rad" left Start; it is said in the summary after an exam, from 2 days.
+        return line == nil || miss("Start still says '\(line ?? "")' (Ke111 §10d: the streak is not on Start any more)")
     }
 
     private func settings() -> Bool {
