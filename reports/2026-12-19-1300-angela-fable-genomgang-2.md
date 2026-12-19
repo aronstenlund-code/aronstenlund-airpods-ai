@@ -21,11 +21,19 @@ Punkt 1 (Fler sätt) är inte gjord; den väntar på Deangelos beslut.
 
 ## Tester
 - Nytt: `LumenTests/K19ReviewTwoTests.swift` (titeln, Mer, två frågor, fältet hopfällt, Varv, 10 s, engelska).
-- Ändrat: `A178RecordAgainTests` (nya ordet), `Ke111PlayerTests` (pausraden borttagen), `D340ShareViewTests` (10 s).
+- Ändrat: `A178RecordAgainTests` och `A173SayStartTests` (nya ordet; A173 föll i första bygget 50464502168), `Ke111PlayerTests` (pausraden borttagen), `D340ShareViewTests` (10 s).
 - iOS build: BYGGRESULTAT. *(verifierat i CI)*
 
 ## Bilder
-BILDER
+Gren `fable/screens-g2-17pro` (iPhone 17 Pro, standardtext, ljust och mörkt, sv och en; körning 50464879724). *(verifierat i bild, simulator)*
+- `repSayOnCard`: kortet som spelar, under det **en rad "Lägg in något nytt"**, Starta prov tonad.
+- `repSayMore`: Uppspelning med **"Mer" hopfälld** med pil under fotnoten.
+- `repSummary`: två frågor och **"+1 till"**, en fylld knapp.
+- `repHomeSaid`: Senaste visar **"Fotosyntes"** och **"Historia…"**.
+- `repTextPlay`: ingen pausrad; bara prickraden Paus · Nästa · Förra.
+- `repSayText` (punkt 11): Spela i AirPods fylld, Starta prov tonad, **"Lägg till en text till"** under.
+- `repHomeLastPlayed` (punkt 9): **Fortsätt** är den enda fyllda knappen, "Du var på fråga 2 av 2" och en linje. Det är ett prov; raden "Mening 7 av 12 · Börja om" hör till en text och står i Senaste (Fortsätt-kapseln), som inte är i den här scenen.
+- `repHomeStarted` visar Starta prov (provets plats är sparad för ett annat prov än det första); använd `repHomeLastPlayed` för Fortsätt.
 
 ## Kända begränsningar och risker
 - Titeln kapar "HISTORIA – 1880–1918" till "Historia…": årtalen ryms inte på 18 tecken. *(verifierat i test)*
