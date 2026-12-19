@@ -264,7 +264,7 @@ import Testing
         #expect(en("Din egen röst, gratis.") == "Your own voice, free.")
         #expect(en("Ljudet stannar på din telefon. Det är gratis.") == "The sound stays on your phone. It's free.")
         #expect(en("Vi tar bara ljudet. Videon lämnar inte din telefon. Det är gratis.") == "We only take the sound. The video doesn't leave your phone. It's free.")
-        #expect(en("Lägg till fler") == "Add more" && en("Flytta upp") == "Move up" && en("Flytta ned") == "Move down")
+        #expect(en("Lägg till en text till") == "Add another text" && en("Flytta upp") == "Move up" && en("Flytta ned") == "Move down")
         #expect(en("Bifoga en video") == "Attach a video")
         #expect(en("Ljudet spelas i dina AirPods.") == "The sound plays in your AirPods.") // Ke111 §2
         #expect(en("Skriv eller klistra in dina anteckningar") == "Type or paste your notes") // Ke111 §2
