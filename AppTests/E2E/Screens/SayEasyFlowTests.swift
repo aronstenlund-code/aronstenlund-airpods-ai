@@ -729,7 +729,9 @@ final class SayEasyFlowTests: XCTestCase {
         let moreWays = element("say.choice.material")
         log.append("say.choice.material (Fler sätt): \(moreWays.exists ? "'\(moreWays.label)'" : "-")")
         if moreWays.exists, !moreWays.label.hasPrefix("Fler sätt") { ok = miss("say.choice.material says '\(moreWays.label)', not 'Fler sätt'") }
-        for kind in moreWays.exists ? ["write"] : ["write", "record", "video"] {
+        // 1.1 (Ke111, SayStart.choices): the field stands open, so there is no say.choice.write either.
+        if moreWays.exists, textField() == nil { ok = miss("no open field (Ke111) above Fler sätt") }
+        for kind in moreWays.exists ? [] : ["write", "record", "video"] {
             let choice = element("say.choice.\(kind)")
             log.append("say.choice.\(kind): exists \(choice.exists), hittable \(choice.exists && choice.isHittable), '\(choice.exists ? choice.label : "-")'")
             if !choice.exists { ok = miss("no say.choice.\(kind)") } else if !choice.isHittable { note("say.choice.\(kind) is not on the first screen") }
