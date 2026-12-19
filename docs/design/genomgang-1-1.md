@@ -511,6 +511,26 @@ krediter · Ändra", pausförklaringen med prickar, pricken i Senaste, "Fil elle
 
 **Prioritet:** 1 (Beslut), sedan 5, 3 och 4 (små), sedan 6, 7 och 8, sist 10.
 
+### 20. D357 "Fler sätt" i `next` (19 dec 16:00, svar på §19 punkt 1)
+Underlag: Fables bilder `fable/screens-d357-17pro`, `-se` och `-ax` (största text, 17 Pro), sv och en, ljust och mörkt
+(`repHomeNew`, `repHome`, `repSayText`, `repSayOnCard`, `repHomeSaid`). Menyn öppen finns inte i bild. *(verifierat i bild, simulator)*
+
+**Godkänt:**
+- Raden "Fler sätt" / "More ways" med underraden "Fil, länk, inspelning eller video." / "File, link, recording or video."
+  står under de tre kapslarna, med systemets pilar. Den ersätter tre rader. Start är lugnare och Nästa prov syns högre upp.
+- Den syns bara när fältet är tomt (med text är den borta, som i §16).
+- SE: raden ryms. Största text: underraden går på tre rader och raden växer, inget kapas.
+- Spelkortet har "Lägg in något nytt" (punkt 8) och "Lägg till en text till" (punkt 2). Båda är på plats.
+
+**Fynd (direkt till Angela Fables kö):**
+1. **Låg: ikonen.** En blå ruta med tre prickar ser ut som menyknappen uppe till vänster (⋯). Två olika menyer med samma
+   tecken. Byt rutans symbol till `plus` (raden lägger in material). Samma blå ruta.
+2. **Fråga: raden under Spela i AirPods saknar rösten.** I `repSayText` står "Nu, en gång · Ändra" (SE och 17 Pro). §3 säger
+   "Nu, en gång · Astrid · 120 krediter · Ändra" så att rösten alltid syns. Är det för att kvoten inte hämtats (D356), eller
+   visas rösten bara när den är ändrad? Rösten ska stå där oavsett kvot; bara krediterna får vänta.
+3. **Att veta, inget att göra:** menyn öppen (Lägg till fil, Klistra in länk, Välj bilder, Spela in, Bifoga en video) har
+   jag inte sett. Skicka en bild när du kan, helst 17 Pro ljust, så granskar jag ordningen.
+
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
 |---|---|---|
