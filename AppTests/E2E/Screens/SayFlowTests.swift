@@ -442,6 +442,7 @@ final class SayFlowTests: XCTestCase {
     }
 
     private func closePlayback() {
+        guard app.descendants(matching: .any).matching(identifier: "say.playback").firstMatch.exists else { return }
         if app.keyboards.count > 0 { app.swipeDown(velocity: .slow); pause(0.5) }
         let done = app.descendants(matching: .any).matching(identifier: "say.playback.done").firstMatch
         if done.exists { tapElement(done, "Klar (say.playback.done)") } else { app.swipeDown(velocity: .fast) }
@@ -835,7 +836,12 @@ final class SayFlowTests: XCTestCase {
         // Ke111 §4 (1.1): the style and the tempo are in the sheet Uppspelning (Ändra) – the tempo as a row, the
         // style under its Mer. The sheet is closed before Spela and opened again to put things back.
         let inSheet = openPlayback()
-        let styleField = app.textFields.matching(NSPredicate(format: "label ==[c] 'Hur ska det låta?'")).firstMatch
+        defer { if inSheet { closePlayback() } } // whatever happens below, the next section starts without the sheet
+        // Run 50488601468: in Uppspelning the row is there as say.style (no label "Hur ska det låta?", only the
+        // placeholder), and no say.more was seen. Find it by its identifier first.
+        let byLabel = app.textFields.matching(NSPredicate(format: "label ==[c] 'Hur ska det låta?'")).firstMatch
+        let byId = app.textFields.matching(identifier: "say.style").firstMatch
+        let styleField = inSheet ? byId : byLabel
         if inSheet {
             // Run 50478284521: openMore() left no trace in Uppspelning and the style row never came. Open Mer here.
             openMoreInPlayback(until: styleField)
@@ -846,7 +852,12 @@ final class SayFlowTests: XCTestCase {
         } else {
             openMore()
         }
-        guard styleField.waitForExistence(timeout: 8) else { screen("utan-stil", "No style row"); return miss("no 'Hur ska det låta?' with text in the field") }
+        guard styleField.waitForExistence(timeout: 8) else {
+            screen("utan-stil", "No style row")
+            if inSheet { closePlayback() } // run 50488601468: the open sheet made the next section fail too
+            return miss("no 'Hur ska det låta?' with text in the field")
+        }
+        if !styleField.isHittable { (inSheet ? app.descendants(matching: .any).matching(identifier: "say.playback").firstMatch : app).swipeUp(velocity: .slow); pause(0.7) }
         let voice = find(["Röst, *"])
         log.append("T50 voice capsule: \(voice?.label ?? "none (no catalogue from /voices)")")
         let costBefore = Self.labels(in: app.debugDescription, kind: "StaticText").first { $0.contains("krediter") && !$0.contains("kvar") }
