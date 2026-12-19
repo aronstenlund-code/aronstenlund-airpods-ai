@@ -397,12 +397,34 @@ final class SayFlowTests: XCTestCase {
     /// Ke111 §4 (1.1): opens Uppspelning with Ändra (say.change). False when there is no Ändra (the 1.0 screen).
     private func openPlayback() -> Bool {
         keysDown()
+        hideKeyboard()
+        pause(1) // run 50481194606: a tap on Ändra while the keys went down opened nothing
         let change = app.descendants(matching: .any).matching(identifier: "say.change").firstMatch
         guard change.waitForExistence(timeout: 3) else { return false }
-        tapElement(change, "Ändra (say.change)")
         let sheet = app.descendants(matching: .any).matching(identifier: "say.playback").firstMatch
-        if !sheet.waitForExistence(timeout: 6) { log.append("T36 Ändra opened no Uppspelning") }
+        for n in 1...3 where !sheet.exists {
+            if !change.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+            tapElement(change, "Ändra (say.change, try \(n))")
+            if sheet.waitForExistence(timeout: 4) { break }
+            log.append("T36 Ändra opened no Uppspelning (try \(n))")
+        }
         return true
+    }
+
+    /// Ke111 §4: opens Mer inside Uppspelning (say.more) until `until` is there.
+    @discardableResult
+    private func openMoreInPlayback(until target: XCUIElement) -> Bool {
+        let more = app.descendants(matching: .any).matching(identifier: "say.more").firstMatch
+        let found = more.waitForExistence(timeout: 5)
+        log.append("T36 say.more in Uppspelning: \(found ? "\(more.elementType.rawValue) '\(more.label)', hittable \(more.isHittable)" : "none")")
+        for n in 1...2 where found && !target.exists {
+            if !more.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+            if n == 1 { more.tap() } else { more.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap() }
+            testTaps += 1; log.append("TEST TAP Mer in Uppspelning (try \(n))")
+            _ = target.waitForExistence(timeout: 3)
+            if !target.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+        }
+        return target.exists
     }
 
     private func closePlayback() {
@@ -802,15 +824,7 @@ final class SayFlowTests: XCTestCase {
         let styleField = app.textFields.matching(NSPredicate(format: "label ==[c] 'Hur ska det låta?'")).firstMatch
         if inSheet {
             // Run 50478284521: openMore() left no trace in Uppspelning and the style row never came. Open Mer here.
-            let more = app.descendants(matching: .any).matching(identifier: "say.more").firstMatch
-            let found = more.waitForExistence(timeout: 5)
-            log.append("T36 say.more in Uppspelning: \(found ? "\(more.elementType.rawValue) '\(more.label)' at \(more.frame), hittable \(more.isHittable)" : "none")")
-            for n in 1...2 where found && !styleField.exists {
-                if !more.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
-                if n == 1 { more.tap() } else { more.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap() }
-                testTaps += 1; log.append("TEST TAP Mer in Uppspelning (try \(n))")
-                _ = styleField.waitForExistence(timeout: 3)
-            }
+            openMoreInPlayback(until: styleField)
             if !styleField.exists {
                 let lines = app.debugDescription.components(separatedBy: "\n").filter { $0.contains("say.") || $0.contains("Mer") }
                 log.append("T36 Uppspelning without the style row: " + lines.prefix(14).map { $0.trimmingCharacters(in: .whitespaces) }.joined(separator: " / "))
@@ -1622,6 +1636,15 @@ final class SayFlowTests: XCTestCase {
                 if n == 2 { material.tap() } else { material.coordinate(withNormalizedOffset: CGVector(dx: n == 1 ? 0.8 : 0.3, dy: 0.5)).tap() }
                 testTaps += 1; log.append("TEST TAP Fil eller länk (say.choice.material, try \(n))")
                 _ = app.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] 'Klistra in länk'")).firstMatch.waitForExistence(timeout: 3)
+            }
+            if find(["Klistra in länk"]) == nil {
+                // The other way (SayStart.showsMaterialRow): with a text in the field, Klistra in länk is under Ändra →
+                // Mer. A word in the field, then Uppspelning, and the link replaces it.
+                if focusField("Säg i AirPods (a word, for Ändra)") { field.typeText("Hej"); pause(1) }
+                if openPlayback() {
+                    openMoreInPlayback(until: app.buttons["Klistra in länk"])
+                    log.append("T36 Klistra in länk under Ändra → Mer: \(app.buttons["Klistra in länk"].exists)")
+                }
             }
             if find(["Klistra in länk"]) == nil {
                 let lines = app.debugDescription.components(separatedBy: "\n").filter { $0.contains("länk") || $0.contains("Välj bilder") || $0.contains("MenuItem") }
