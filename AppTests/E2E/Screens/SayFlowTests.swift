@@ -904,7 +904,8 @@ final class SayFlowTests: XCTestCase {
         let speed = app.descendants(matching: .any).matching(identifier: "say.speed").firstMatch
         let tempoLabel = inSheet ? (speed.exists ? speed.label : "-") : (find(["Tempo*"])?.label ?? "-")
         log.append("T50 tempo after Skriv i takt: \(tempoLabel)")
-        if tempoLabel != "Tempo, Skriv i takt" { ok = miss("the tempo capsule is '\(tempoLabel)', not 'Tempo, Skriv i takt'") }
+        // 1.1 (run 50495117342): the row in Uppspelning says "Hastighet, Tempo, Skriv i takt, I takt".
+        if inSheet ? !tempoLabel.contains("Skriv i takt") : tempoLabel != "Tempo, Skriv i takt" { ok = miss("the tempo capsule is '\(tempoLabel)', not 'Tempo, Skriv i takt'") }
         if inSheet { closePlayback() }
         mark("PACE-PLAY start")
         guard playFromCard() else { return false }
@@ -921,7 +922,11 @@ final class SayFlowTests: XCTestCase {
         if inSheet, !styleField.exists { openMoreInPlayback(until: styleField) }
         if styleField.exists, !((styleField.value as? String) ?? "").isEmpty, styleField.value as? String != "Hur ska det låta?" {
             tapElement(styleField, "Hur ska det låta? (clear)", counted: false)
-            styleField.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12))
+            pause(1)
+            // Run 50495117342: the row was gone from the snapshot after the tap (the Form rebuilt it), and typeText on it
+            // stopped the whole test. Type into whatever has the keys.
+            if app.keyboards.count > 0 { app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12)) }
+            else { log.append("T50 no keys after a tap on the style row; the style stays") }
             if app.keyboards.count > 0 { app.swipeDown(velocity: .slow) }
         }
         if inSheet { closePlayback() }
