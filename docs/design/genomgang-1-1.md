@@ -531,6 +531,10 @@ Underlag: Fables bilder `fable/screens-d357-17pro`, `-se` och `-ax` (största te
 3. **Att veta, inget att göra:** menyn öppen (Lägg till fil, Klistra in länk, Välj bilder, Spela in, Bifoga en video) har
    jag inte sett. Skicka en bild när du kan, helst 17 Pro ljust, så granskar jag ordningen.
 
+**Efter Fables k20 (19 dec 17:00): godkänt.** Plus-symbolen i rutan och rösten i raden ("Nu, en gång · Astrid · Ändra" /
+"Now, once · Astrid · Change") syns i bilderna `fable/screens-k20-17pro` (`repHome`, `repSayText`, sv/en). Menyn öppen kan
+inte tas i bildflödet; Toby tar den i sitt UI-test. *(verifierat i bild, simulator)*
+
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
 |---|---|---|

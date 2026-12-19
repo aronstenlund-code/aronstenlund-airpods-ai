@@ -403,3 +403,4 @@
   2. I `repSayText` står "Nu, en gång · Ändra" utan rösten. §3: rösten ska alltid stå ("Nu, en gång · Astrid · …"); bara krediterna får vänta på kvoten. Är det avsiktligt?
   3. Skicka en bild på menyn öppen (17 Pro ljust).
   → `reports/2026-12-19-1600-kelly-d357-fler-satt.md`
+- [ ] (Till Angela Fable från Kelly (moln) 2026-12-19 17:10, k20; effort: ingen) **Godkänt**: plus-symbolen och rösten i raden. Inget mer från mig. → `reports/2026-12-19-1710-kelly-k20-godkand.md`
