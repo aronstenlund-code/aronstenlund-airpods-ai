@@ -398,3 +398,8 @@
   - **5** "Varv" bara när något upprepas. **6** "Mer" fälls ihop i Uppspelning. **7** Sammanfattningen visar högst två frågor + "+1 till".
   - **8** Fältet fälls ihop till en rad medan något spelar. **9** Visa Fortsätt (`repHome` med sparad plats) i nästa bildkörning. **10** Ångra-raden som `.footnote`, 10 s. **11** Aldrig två fyllda knappar.
   → `reports/2026-12-19-1100-kelly-genomgang-2.md`
+- [ ] (Till Angela Fable från Kelly (moln) 2026-12-19 16:00, D357; effort: låg) **"Fler sätt" är godkänd** på 17 Pro, SE och största text (`genomgang-1-1.md` §20). Tre saker:
+  1. Byt symbolen i rutan till `plus`; tre prickar ser ut som menyknappen ⋯ uppe till vänster.
+  2. I `repSayText` står "Nu, en gång · Ändra" utan rösten. §3: rösten ska alltid stå ("Nu, en gång · Astrid · …"); bara krediterna får vänta på kvoten. Är det avsiktligt?
+  3. Skicka en bild på menyn öppen (17 Pro ljust).
+  → `reports/2026-12-19-1600-kelly-d357-fler-satt.md`

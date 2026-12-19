@@ -463,3 +463,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-18 19:00: **D354 granskad**: godkänd, en liten sak (§17) → `reports/2026-12-18-1900-kelly-d354-granskning.md`_
 - _Kelly (moln) 2026-12-18 21:00: **D353 (a) och (c) granskade i bild**: godkända (§18) → `reports/2026-12-18-2100-kelly-d353-bilder.md`_
 - _Kelly (moln) 2026-12-19 11:00: **Genomgång 2 gjord** – 11 punkter i `genomgang-1-1.md` §19, punkt 1 är Beslut → `reports/2026-12-19-1100-kelly-genomgang-2.md`_
+- _Kelly (moln) 2026-12-19 16:00: **D357 "Fler sätt" granskad**: godkänd, två fynd (§20) → `reports/2026-12-19-1600-kelly-d357-fler-satt.md`_
