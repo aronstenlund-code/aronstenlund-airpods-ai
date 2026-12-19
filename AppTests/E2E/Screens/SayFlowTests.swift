@@ -456,8 +456,11 @@ final class SayFlowTests: XCTestCase {
                 return false
             }
             log.append("T36 say.more: '\(more.label)', value '\((more.value as? String) ?? "-")', hittable \(more.isHittable)")
-            if more.isHittable { more.tap() } else { more.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap() }
-            testTaps += 1; log.append("TEST TAP Mer in Uppspelning (try \(n))")
+            // Run 50505180677: an element tap on Mer did nothing (as with the menus in this sheet); tap the chevron at
+            // the right end first, the middle the second time.
+            if !more.isHittable { (sheet.exists ? sheet : app).swipeDown(velocity: .slow); pause(0.7) }
+            more.coordinate(withNormalizedOffset: CGVector(dx: n == 1 ? 0.92 : 0.5, dy: 0.5)).tap()
+            testTaps += 1; log.append("TEST TAP Mer in Uppspelning (try \(n), at \(more.frame))")
             pause(1)
             toBottom()
             log.append("T36 after Mer (try \(n)): the row \(target.exists ? "is there" : "is not there")")
