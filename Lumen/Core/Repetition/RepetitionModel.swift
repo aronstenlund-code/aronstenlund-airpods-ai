@@ -1722,7 +1722,7 @@ final class RepetitionModel {
         if let waits {
             Log.repetition.info("Share: waits \(waits.uuidString, privacy: .public) (\(look.folders, privacy: .public) folders, \(swept, privacy: .public) swept)")
         } else {
-            Log.repetition.info("Share: nothing waits (\(look.folders, privacy: .public) folders, \(look.finished, privacy: .public) finished, \(look.tooOld, privacy: .public) too old, \(swept, privacy: .public) swept)")
+            Log.repetition.info("Share: nothing waits (\(look.folders, privacy: .public) folders, \(look.finished, privacy: .public) finished, \(look.tooOld, privacy: .public) too old, newest \(look.newestAge.map { "\(Int($0)) s old" } ?? "none", privacy: .public), \(swept, privacy: .public) swept)")
         }
         for problem in look.unreadable {
             Log.repetition.error("Share: item.json could not be read: \(problem, privacy: .public)")

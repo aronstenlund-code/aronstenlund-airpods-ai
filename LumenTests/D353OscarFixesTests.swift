@@ -79,6 +79,7 @@ struct D353OscarFixesTests {
         try Data("inte json".utf8).write(to: broken.appendingPathComponent(ShareInbox.itemName))
         let look = box.look(now: now)
         #expect(look.folders == 3 && look.finished == 1 && look.unreadable.count == 1 && look.tooOld == 0)
+        #expect(look.newestAge == 0)
         #expect(box.look(now: now + 25 * 3600).tooOld == 1)
     }
 
