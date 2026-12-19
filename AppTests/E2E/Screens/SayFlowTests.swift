@@ -343,18 +343,24 @@ final class SayFlowTests: XCTestCase {
         for n in 1...3 {
             guard menu.waitForExistence(timeout: 3) else { log.append("T36 no Hur länge? in Uppspelning (try \(n))"); continue }
             if menu.label.hasSuffix(answer) { chosen = true; break }
+            guard menu.isHittable else { log.append("T36 Hur länge? not hittable (try \(n))"); app.swipeUp(velocity: .slow); continue }
             menu.tap(); testTaps += 1
             log.append("TEST TAP Hur länge? (\(menu.label), try \(n))")
             pause(1)
-            let item = app.buttons.matching(NSPredicate(format: "label ==[c] %@", answer)).firstMatch
-            if item.waitForExistence(timeout: 3) {
-                item.tap(); testTaps += 1; log.append("TEST TAP \(answer)")
+            // Run 50463143058: the menu's choices are not buttons in app.buttons (a picker in a menu); take any element.
+            let named = NSPredicate(format: "label ==[c] %@", answer)
+            let item = [app.menuItems.matching(named).firstMatch, app.buttons.matching(named).firstMatch,
+                        app.descendants(matching: .any).matching(named).firstMatch].first { $0.waitForExistence(timeout: 2) }
+            if let item {
+                log.append("T36 the choice '\(answer)' is a \(item.elementType.rawValue), hittable \(item.isHittable)")
+                if item.isHittable { item.tap() } else { item.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+                testTaps += 1; log.append("TEST TAP \(answer)")
             } else {
-                log.append("T36 the menu has no '\(answer)': " + Self.labels(in: app.debugDescription, kind: "Button").prefix(20).joined(separator: " | "))
-                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).tap() // the menu closes
+                let menuish = app.debugDescription.components(separatedBy: "\n").filter { $0.contains("MenuItem") || $0.contains("kvart") || $0.contains("En gång") }
+                log.append("T36 the menu has no '\(answer)': " + menuish.prefix(12).joined(separator: " / "))
             }
             pause(1)
-            if menu.label.hasSuffix(answer) { chosen = true; break }
+            if menu.exists, menu.label.hasSuffix(answer) { chosen = true; break }
         }
         log.append("T36 Uppspelning: \(menu.exists ? menu.label : "-")")
         if answer != "En gång" { screen("uppspelning", "Uppspelning with Hur länge? \(answer)") }
