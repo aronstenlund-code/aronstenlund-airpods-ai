@@ -68,9 +68,14 @@ echo "::endgroup::"
 # The app group's inbox (Shared/ShareInbox.swift: group.se.earmind.app/ShareInbox), once the test has installed the app.
 group_dir() {
   local g
-  g="$(xcrun simctl get_app_container "$UDID" se.earmind.app group.se.earmind.app 2>/dev/null)"
+  # Run 50423096449: the runner never answered "plant"; simctl can hang, so each call gets 20 s (perl's alarm).
+  g="$(perl -e 'alarm 20; exec @ARGV' xcrun simctl get_app_container "$UDID" se.earmind.app group.se.earmind.app 2>/dev/null)"
   [ -n "$g" ] && [ -d "$g" ] && { echo "$g"; return; }
-  xcrun simctl get_app_container "$UDID" se.earmind.app groups 2>/dev/null | awk '/group.se.earmind.app/ {print $2}' | head -n 1
+  g="$(perl -e 'alarm 20; exec @ARGV' xcrun simctl get_app_container "$UDID" se.earmind.app groups 2>/dev/null | awk '/group.se.earmind.app/ {print $2}' | head -n 1)"
+  [ -n "$g" ] && [ -d "$g" ] && { echo "$g"; return; }
+  # Last way: the folder of the app group on the device, found by its metadata.
+  find "$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Containers/Shared/AppGroup" -maxdepth 2 -name .com.apple.mobile_container_manager.metadata.plist 2>/dev/null \
+    | while read -r m; do plutil -extract MCMMetadataIdentifier raw "$m" 2>/dev/null | grep -qx group.se.earmind.app && dirname "$m"; done | head -n 1
 }
 rm -f "$OUT"/t80-*.request "$OUT"/t80-*.done
 (

@@ -61,6 +61,7 @@ final class ShareFlowTests: XCTestCase {
     private func oldShares() -> Bool {
         let reply = runner("plant")
         log.append("T80 plant: \(reply)")
+        if reply.hasPrefix("no answer") { hasGroup = false; return miss("the runner did not answer 'plant' (\(reply)); nothing about sharing was tested") }
         guard reply.hasPrefix("ok") else {
             note("the Simulator build has no app group folder (\(reply)); the cleaning is a phone row (9al–9an) and LumenTests' D353OscarFixesTests")
             hasGroup = false
