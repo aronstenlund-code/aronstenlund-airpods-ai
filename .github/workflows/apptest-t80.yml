@@ -35,7 +35,7 @@ jobs:
           # A full commit id or a branch (a short id cannot be fetched).
           git fetch -q origin "${{ inputs.app_ref }}" --depth 1
           # Run 50434524469: Shared/ and LumenShare/ (the extension and ShareInbox) must come along, not only Lumen.
-          git checkout FETCH_HEAD -- Lumen Shared LumenShare Entitlements project.yml
+          git checkout FETCH_HEAD -- Lumen Shared LumenShare LumenControls Entitlements project.yml
           git log -1 --format='app from %h %s' FETCH_HEAD
 
       - name: Select Xcode 26

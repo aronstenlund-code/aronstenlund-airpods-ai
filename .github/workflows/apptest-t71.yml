@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags origin "${{ inputs.app_ref }}"
-          git checkout FETCH_HEAD -- Lumen project.yml
+          git checkout FETCH_HEAD -- Lumen Shared LumenShare LumenControls Entitlements project.yml
           # The app's project can name files outside Lumen/ (A175: testdata/crisis); take them from the app too.
           for extra in testdata LumenTests LumenWidget; do
             if git cat-file -e "FETCH_HEAD:$extra" 2>/dev/null; then git checkout FETCH_HEAD -- "$extra"; fi
