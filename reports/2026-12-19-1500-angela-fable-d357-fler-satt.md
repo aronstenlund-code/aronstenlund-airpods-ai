@@ -29,8 +29,8 @@
 ## Bilder
 - `fable/screens-d357-17pro` (iPhone 17 Pro, ljust/mörkt, sv/en): `repHome`, `repHomeNew`, `repHomeSaid`, `repSayText`,
   `repSayOnCard`. Raden "Fler sätt" under kapslarna, mer luft till Senaste. *(verifierat i bild, simulator)*
-- SE_BILDER
-- AX_BILDER
+- `fable/screens-d357-se` (iPhone SE, samma scener): kapslarna på två rader, raden "Fler sätt" på en rad, Starta prov i bild. *(verifierat i bild, simulator)*
+- `fable/screens-d357-ax` (17 Pro, största text, `repHome` och `repHomeSaid`): underraden bryts på två–tre rader, raden växer inte förbi AX2, Senaste står under. *(verifierat i bild, simulator)*
 - Menyn öppen syns inte i bilderna (scenerna kan inte öppna en systemmeny). *(untested assumption: att menyn visar de fem
   raderna i rätt ordning; koden är läst, inte sedd)*
 
