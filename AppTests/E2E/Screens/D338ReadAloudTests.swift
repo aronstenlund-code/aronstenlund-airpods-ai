@@ -56,8 +56,8 @@ final class D338ReadAloudTests: XCTestCase {
             // Run 50048278183: only the parts that did not get through (t78.sh T78_ONLY=material).
             section("Foto i ett tomt fält: Kolla texten › Spela i AirPods", { photo() })
             section("Foto efter en spelad text: sidan tar fältets plats (D350, F2)", { photoAfterPlayed() })
-            section("Länk: Fil eller länk i ett tomt fält › Klistra in länk (D350, F3)", { link() })
-            section("Fil: Fil eller länk i ett tomt fält › Lägg till fil (D350, F3)", { file() })
+            section("Länk: Fler sätt i ett tomt fält › Klistra in länk (D350, D357)", { link() })
+            section("Fil: Fler sätt i ett tomt fält › Lägg till fil (D350, D357)", { file() })
             return
         }
         section("Lång text: 30 stycken, tid till första ljudet, hopp framåt", { longPaste() })
@@ -725,16 +725,21 @@ final class D338ReadAloudTests: XCTestCase {
     /// D344: file and link are rows in the sheet Uppspelning (`say.change`, "Ändra"); before it, Mer › +.
     private func openAddMenu() -> Bool {
         keysDown()
-        // D350 (F3): with an empty field the line "Fil eller länk" (`say.choice.material`) is last in the card.
+        // D350 (F3), D357: with an empty field the line "Fler sätt" (`say.choice.material`) is last in the card.
         let material = element("say.choice.material")
         if (fieldText ?? "").count < 5 || (fieldText ?? "") == "Säg i AirPods" || material.exists {
             if material.waitForExistence(timeout: 5) {
                 if !material.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
-                material.tap(); log.append("TAP Fil eller länk (say.choice.material): \(material.label)")
-                pause(1)
-                if wait(["Lägg till fil"], 4) != nil {
-                    screen("fil-eller-lank", "The menu Fil eller länk with an empty field")
-                    return true
+                // D357: the row is "Fler sätt" now (same identifier). T36 (run 50474951862): a tap in the middle of a
+                // menu row opened nothing; tap its right part, then the element.
+                for n in 1...2 {
+                    if n == 1 { material.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap() } else { material.tap() }
+                    log.append("TAP Fler sätt (say.choice.material, try \(n)): \(material.label)")
+                    pause(1)
+                    if wait(["Lägg till fil"], 4) != nil {
+                        screen("fler-satt", "The menu Fler sätt with an empty field (D357)")
+                        return true
+                    }
                 }
                 note("say.choice.material opened no menu with 'Lägg till fil'")
             } else {

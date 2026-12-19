@@ -613,12 +613,14 @@ final class SayEasyFlowTests: XCTestCase {
         var ok = clipCount() == 0 || miss("\(clipCount()) clip(s) left after Ta bort")
         let question = element("say.question"), record = element("say.choice.record")
         if !question.exists { ok = miss("the question (say.question) does not come back after Ta bort") }
-        if !(record.exists && record.isHittable) { ok = miss("say.choice.record is not there to tap after Ta bort") }
+        let moreWays = element("say.choice.material") // D357: Spela in is under Fler sätt
+        if !(record.exists && record.isHittable), !(moreWays.exists && moreWays.isHittable) { ok = miss("neither say.choice.record nor Fler sätt (say.choice.material) is there to tap after Ta bort") }
         return ok
     }
 
     private func recordAgain() -> Bool {
-        let fromChoices = element("say.choice.record").exists && element("say.choice.record").isHittable
+        let fromChoices = (element("say.choice.record").exists && element("say.choice.record").isHittable)
+            || (element("say.choice.material").exists && element("say.choice.material").isHittable && !element("say.band.add").exists) // D357
         log.append("record again from: \(fromChoices ? "say.choice.record" : "Lägg till fler › Spela in")")
         if fromChoices {
             guard record(from: "say.choice.record") else { screenState("after (3) failed"); return false }
@@ -723,7 +725,11 @@ final class SayEasyFlowTests: XCTestCase {
         let question = element("say.question")
         log.append("say.question: '\(question.label)'")
         if !question.label.contains("Vad vill du höra i örat?") { ok = miss("the question is '\(question.label)'") }
-        for kind in ["write", "record", "video"] {
+        // D357: Spela in and Bifoga en video are in the menu Fler sätt (say.choice.material); only that row stands.
+        let moreWays = element("say.choice.material")
+        log.append("say.choice.material (Fler sätt): \(moreWays.exists ? "'\(moreWays.label)'" : "-")")
+        if moreWays.exists, !moreWays.label.hasPrefix("Fler sätt") { ok = miss("say.choice.material says '\(moreWays.label)', not 'Fler sätt'") }
+        for kind in moreWays.exists ? ["write"] : ["write", "record", "video"] {
             let choice = element("say.choice.\(kind)")
             log.append("say.choice.\(kind): exists \(choice.exists), hittable \(choice.exists && choice.isHittable), '\(choice.exists ? choice.label : "-")'")
             if !choice.exists { ok = miss("no say.choice.\(kind)") } else if !choice.isHittable { note("say.choice.\(kind) is not on the first screen") }
@@ -1485,8 +1491,8 @@ final class SayEasyFlowTests: XCTestCase {
     /// "Lägg till fler › Spela in" already opened the recorder.
     private func record(from choice: String?) -> Bool {
         if let choice {
-            let open = element(choice)
-            guard open.waitForExistence(timeout: 8) else { return miss("no \(choice)") }
+            // D357: with an empty field Spela in is in the menu "Fler sätt" (say.choice.material).
+            guard let open = choiceElement(choice) else { return miss("no \(choice) (nor under Fler sätt)") }
             open.tap(); pause(1)
             // 46793057547: the first tap after the first start left the three choices standing (no recorder, no alert);
             // the earlier runs opened it at once. Once more, and the log says so.
@@ -1506,8 +1512,35 @@ final class SayEasyFlowTests: XCTestCase {
         return true
     }
 
+    /// D357 (Angela Fable 2026-12-19): with an empty field the rows Spela in, Bifoga en video and Fil eller länk are
+    /// gone; one row "Fler sätt" (`say.choice.material`) opens the system menu Lägg till fil, Klistra in länk, Välj
+    /// bilder, Spela in (`say.choice.record`), Bifoga en video (`say.choice.video`). Returns the choice, from the menu
+    /// when it is not on the screen itself. A tap in the middle of a menu row has opened nothing in T36 (run
+    /// 50474951862), so the first try taps its right part.
+    private func choiceElement(_ id: String) -> XCUIElement? {
+        let direct = element(id)
+        if direct.waitForExistence(timeout: 2), direct.isHittable { return direct }
+        let menu = element("say.choice.material")
+        guard menu.waitForExistence(timeout: 6) else { log.append("no say.choice.material (Fler sätt)"); return nil }
+        let label = id == "say.choice.video" ? "Bifoga en video" : "Spela in"
+        let byLabel = app.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@", label)).firstMatch
+        for n in 1...3 {
+            if n == 2 { menu.tap() } else { menu.coordinate(withNormalizedOffset: CGVector(dx: n == 1 ? 0.85 : 0.3, dy: 0.5)).tap() }
+            log.append("TAP Fler sätt (say.choice.material '\(menu.label)', try \(n))")
+            if direct.waitForExistence(timeout: 2), direct.isHittable { return direct }
+            if byLabel.exists, byLabel.isHittable { return byLabel }
+        }
+        log.append("Fler sätt opened no menu with \(id); texts: \(texts())")
+        return nil
+    }
+
     private func addMore(_ kind: String) -> Bool {
         // A178: the three choices always stand on the band; before it, "Lägg till fler" unfolded them.
+        // D357: with no band yet, Bifoga en video and Spela in are under Fler sätt.
+        if !element("say.band.add.\(kind)").exists, !element("say.band.add").exists, let choice = choiceElement("say.choice.\(kind)") {
+            choice.tap(); pause(1)
+            return true
+        }
         if !element("say.band.add.\(kind)").exists {
             guard let more = button("say.band.add") else { log.append("labels: \(texts())"); return miss("no say.band.add (Lägg till fler)") }
             more.tap(); pause(1)
