@@ -455,6 +455,62 @@ mörkt, sv och en. *(verifierat i bild, simulator)*
 
 **Inte sett i bild:** hjälpraden om servern under fältet (ingen scen) och VoiceOver-texten "inte spelad än".
 
+### 19. Genomgång 2: en ny och en återkommande elev (19 dec 11:00, D335)
+**Underlag:** Fables bilder av `next` (98ef04b, D344–D355): `fable/screens-d354-17pro` (Välkommen), `-d353-17pro`, `-17-t78-17pro`,
+`-17-spelare-17pro`, `-17-band-17pro` och `-17-dela-ipad`. Det är simulatorbilder, ingen telefon. Jag har inte sett
+Fortsätt-raden i den nya designen (ingen bild finns), och D355–D356 är bara läst i texten. *(verifierat i bild, simulator)*
+Inga nya funktioner (D313): allt nedan tar bort, flyttar eller byter ord.
+
+**Den nya elevens väg (Välkommen → Start → Spela → första ljudet):** fyra steg och ett val: Fortsätt, trycka i fältet och
+klistra in, Spela i AirPods, "Jag förstår, fortsätt" i AI-bladet (D299, krävs). Det är kort. Det som är svårt ligger på Start.
+
+**Beslut** (ändrar något som är beslutat):
+1. **Beslut: tre sätt att lägga in blir ett ställe (ändrar Ke99/N-raderna "Spela in" och "Bifoga en video" på Start).** Med
+   ett tomt fält står sex vägar in: tre kapslar (Klistra in, Fota, Skriv åt mig) och tre rader (Spela in, Bifoga en
+   video, Fil eller länk). En ny elev ska göra en sak: klistra in. Behåll kapslarna och **en** rad under dem:
+   **"Fler sätt"** / **"More ways"** med underraden "Fil, länk, inspelning eller video." / "File, link, recording or video."
+   Ett tryck öppnar systemets meny med Lägg till fil, Klistra in länk, Välj bilder, Spela in och Bifoga en video. Menyn finns
+   redan för Fil eller länk. Spela in och Bifoga en video har kvar sina flöden; bara ingången flyttas. Det tar bort två rader
+   och ger mer luft mellan fältet och Senaste. Stöder genomgångens mål (30 sekunder, inget att läsa).
+
+**Direkt till Angela Fables kö** (inget beslut ändras):
+2. **"Lägg till fler" och "Fler sätt" är samma ord för två saker.** "Lägg till fler" under raden med Spela i AirPods lägger till
+   en text till i bandet. Med punkt 1 finns "Fler sätt" också. Byt bandets rad till **"Lägg till en text till"** / **"Add
+   another text"**.
+3. **Kapslarna i Senaste visar meningar.** "Fotosyntesen. Växter gö…" och "Fotosyntes: kolo…" ser nästan lika ut, och
+   "HISTORIA – 1880–…" är ett provnamn i versaler. Visa **bara första raden** (titeln), högst cirka 18 tecken före …, och
+   inte hela första meningen när raden är en rubrik.
+4. **Spelaren förklarar paus två gånger.** Raden "Tryck en gång på AirPods för att pausa." och förklaringen "● Paus ●● Nästa
+   ●●● Förra" står samtidigt. Visa bara förklaringen med prickar; den säger redan Paus. Raden under den är överflödig.
+5. **Tre räknare på en gång.** Spelarens topp har "Varv 3" och "7:02 kvar", spelkortet på Start har "Mening 2 av 2 · Varv 3 ·
+   7:00 kvar", och spelarens sidrad "Mening 6 av 11 · 0:20 kvar" kommer med en text. Behåll **tid kvar** (det eleven vill
+   veta) och meningen; **ta bort "Varv 3"** från spelkortet och spelarens topp när "Hur länge?" är En gång. "Varv" visas bara
+   när något upprepas (I en kvart, I en timme, Tills jag stoppar).
+6. **Bladet Uppspelning visar för mycket för den som bara vill höra.** Efter När?, Hur länge?, Röst och Hastighet kommer
+   en fotnot och sedan "Mer" med "Hur ska det låta?" och en rad kapslar. Fotnoten "Upprepningar kostar inget. En ny röst
+   blir nytt ljud." ska stå kvar, men **"Mer" fälls ihop** (en rad "Mer" med pil) tills man trycker på den. Fabels
+   hastighetsval i D344 står kvar.
+7. **Sammanfattningen efter ett prov har fyra block** (Bra jobbad, antal frågor och dagar i rad, "Du bad om svaret på 3
+   frågor" med tre frågor, Öva de 3 igen). Frågorna är bra när man bad om svar, men listan är lång. Visa **högst de två
+   första** frågorna och "+1 till" / "+1 more" på tredje raden.
+8. **Spelkortet och fältet står på samma skärm med tom ruta.** När en text spelar står kortet överst och fältet under det är
+   tomt, med kapslarna Klistra in/Fota/Skriv åt mig. Det ser ut som att man ska lägga in något nytt medan det spelar. Fäll
+   ihop fältet till en rad ("Lägg in något nytt") medan något spelar, och öppna det vid tryck.
+
+**Den återkommande eleven (Fortsätt, Senaste, Dela):**
+9. **Fortsätt:** jag har inte sett raden i den nya designen. Visa den i nästa bildkörning (`repHome` med sparad plats), så
+   granskar jag att den är den enda fyllda knappen och att "Mening 7 av 12 · Börja om" står under.
+10. **Dela:** raden "Delningen ersatte din förra text · Ångra" är liten (cirka 12 pt) och står i 6 sekunder. Gör den
+    `.footnote` och låt den stå i **10 sekunder**, eftersom den är det enda sättet att ångra. Den blå pricken i Senaste
+    (ospelad) är bra och ska stå kvar.
+11. **Starta prov-kortet** under fältet är fylld blå när fältet är tomt och tonad med text. Det är rätt. Se bara till att
+    en elev med ett prov och en text i fältet inte ser två fyllda knappar (jag såg inte det fallet i bild).
+
+**Vad som är bra och ska stå kvar:** rubriken, Välkommen med tre rader, en fylld knapp, raden "Nu, en gång · Astrid · 120
+krediter · Ändra", pausförklaringen med prickar, pricken i Senaste, "Fil eller länk" som meny.
+
+**Prioritet:** 1 (Beslut), sedan 5, 3 och 4 (små), sedan 6, 7 och 8, sist 10.
+
 ## Så går 30 sekunder (gången med punkt 1–3 gjorda)
 | Steg | Tid | Läsa? |
 |---|---|---|

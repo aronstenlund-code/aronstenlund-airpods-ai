@@ -188,6 +188,10 @@ enum SayStart {
     /// Set to true when A179 is green on main.
     static let showsOwnCommands = false
 
+    /// Kelly §19.6: "Mer" in the sheet Uppspelning is one folded row for the one who only wants to listen. A style
+    /// already written opens it, so a word that changes the sound is not folded away.
+    static func moreStartsOpen(style: String) -> Bool { !style.trimmingCharacters(in: .whitespaces).isEmpty }
+
     /// What "Mer" hides that is not as it usually is, so nothing changes the sound unseen: the chosen voice, the
     /// style's first word, another speed. Nil when all of it is as usual.
     static func changed(voice: String?, style: String, tempo: String?) -> String? {
@@ -227,9 +231,8 @@ enum SayStart {
         return offered.filter { $0 != .write }
     }
 
-    /// Ke111 §16 (Toby's T78, Kelly): "Fil eller länk", the last row under the empty field. Välj bilder, Lägg till fil
-    /// and Klistra in länk are under Ändra, which is there only when the field has a text; with an empty field this
-    /// row is the way to them.
+    /// Ke111 §16 (Toby's T78, Kelly), D357: with an empty field the menu "Fler sätt" has Lägg till fil, Klistra in
+    /// länk and Välj bilder. With a text they are under Ändra (Mer in Uppspelning).
     static func showsMaterialRow(isEmpty: Bool, plays: Bool, bandShown: Bool) -> Bool { isEmpty && !plays && !bandShown }
 
     /// The third button under the field. Ke111 §2: "Skriv åt mig" becomes "Sammanfatta" when the text is long enough
@@ -240,6 +243,13 @@ enum SayStart {
         if canUndo { return .undo }
         guard hasWriter else { return nil }
         return offersSummary ? .summarize : .write
+    }
+
+    /// Kelly §19.8: while something plays, an empty field under its card looked as if something new had to be put
+    /// in. It is one row then ("Lägg in något nytt") and opens with a tap. Never while it is written in or says
+    /// something (a share, a page being read, a note), and never once it has been opened.
+    static func foldsField(plays: Bool, isEmpty: Bool, opened: Bool, writing: Bool, saysSomething: Bool) -> Bool {
+        plays && isEmpty && !opened && !writing && !saysSomething
     }
 
     /// Kelly Ke104 (3): the screen's one question is its big heading while the open field stands under it. It is
@@ -416,7 +426,9 @@ enum SayStartText {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         return name.isEmpty ? action : "\(action), \(name)"
     }
-    static var addMore: String { String(localized: "Lägg till fler") }
+    /// Kelly §19.8: the folded field while something plays.
+    static var putInNew: String { String(localized: "Lägg in något nytt") }
+    static var addMore: String { String(localized: "Lägg till en text till") } // Kelly §19.2
     static var addToBand: String { String(localized: "Lägg till") }
     static var moveUp: String { String(localized: "Flytta upp") }
     static var moveDown: String { String(localized: "Flytta ned") }
@@ -569,8 +581,12 @@ enum SayStartText {
     // Mer
     /// Kelly (review of A173): the two small buttons under Mer have words: "+ Lägg till fil", "Hastighet 1,0×".
     static var addFile: String { String(localized: "Lägg till fil") }
-    /// Ke111 §16 (Kelly): the row under the empty field that opens the menu with pictures, a file and a link.
-    static var fileOrLink: String { String(localized: "Fil eller länk") }
+    /// D357 (Kelly §19.1): the one row under the empty field that opens the menu with a file, a link, pictures, a
+    /// recording and a video. Without clips (no band, A174) the menu has a file, a link and pictures only.
+    static var moreWays: String { String(localized: "Fler sätt") }
+    static func moreWaysLine(clips: Bool) -> String {
+        clips ? String(localized: "Fil, länk, inspelning eller video.") : fileOrLinkLine
+    }
     static var fileOrLinkLine: String { String(localized: "Pdf, Word, bilder eller en webbsida.") }
     static func speed(_ tempo: String) -> String { String(localized: "Hastighet \(tempo)") }
     static var more: String { String(localized: "Mer") }

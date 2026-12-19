@@ -123,42 +123,37 @@ struct SayPasteButton: UIViewRepresentable {
     }
 }
 
-/// Ke111 §2: Spela in and Bifoga en video as two plain rows in one card under the field: the symbol in a square of
-/// the accent colour, the title and one line under it.
+/// D357 (Kelly §19.1): one row under the empty field, "Fler sätt", in a card of its own: the symbol in a square of
+/// the accent colour, the title and one line under it. A tap opens the system's menu with Lägg till fil, Klistra in
+/// länk, Välj bilder, Spela in and Bifoga en video. (Before: Spela in, Bifoga en video and Fil eller länk as three
+/// rows, Ke111 §2 and §16; six ways in on an empty Start.) The flows behind the choices are as they were.
 struct SayChoiceRows: View {
+    /// Spela in and Bifoga en video, when the phone can play clips (A174).
     let choices: [SayChoice]
-    /// Ke111 §16 (Kelly): "Fil eller länk" as the last row, with the system's menu. Nil: the row is not there.
+    /// Lägg till fil, Klistra in länk and Välj bilder. Nil: they are not in the menu.
     var onMaterial: ((SayAfterSheet) -> Void)?
     var onChoose: (SayChoice) -> Void
 
     var body: some View {
-        VStack(spacing: 0) {
-            ForEach(Array(choices.enumerated()), id: \.element) { index, kind in
-                if index > 0 { Divider().padding(.leading, 60) }
-                Button {
-                    onChoose(kind)
-                } label: {
-                    row(symbol: kind.symbol, title: SayStartText.title(kind), line: SayStartText.line(kind))
-                }
-                .buttonStyle(SayRowStyle())
-                .accessibilityIdentifier("say.choice.\(kind.rawValue)")
-            }
+        Menu {
             if let onMaterial {
-                if !choices.isEmpty { Divider().padding(.leading, 60) }
-                Menu {
-                    Button(String(localized: "Välj bilder"), systemImage: "photo") { onMaterial(.photos) }
-                    Button(SayStartText.addFile, systemImage: "doc") { onMaterial(.file) }
-                    Button(String(localized: "Klistra in länk"), systemImage: "link") { onMaterial(.link) }
-                } label: {
-                    row(symbol: "doc", title: SayStartText.fileOrLink, line: SayStartText.fileOrLinkLine, opensMenu: true)
-                }
-                .accessibilityIdentifier("say.choice.material")
+                Button(SayStartText.addFile, systemImage: "doc") { onMaterial(.file) }
+                Button(String(localized: "Klistra in länk"), systemImage: "link") { onMaterial(.link) }
+                Button(String(localized: "Välj bilder"), systemImage: "photo") { onMaterial(.photos) }
             }
+            ForEach(choices, id: \.self) { kind in
+                Button(SayStartText.title(kind), systemImage: kind.symbol) { onChoose(kind) }
+                    .accessibilityIdentifier("say.choice.\(kind.rawValue)")
+            }
+        } label: {
+            row(symbol: "ellipsis", title: SayStartText.moreWays, line: SayStartText.moreWaysLine(clips: !choices.isEmpty),
+                opensMenu: true)
         }
+        .accessibilityIdentifier("say.choice.material")
         .background(SayText.field, in: RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
         .clipShape(RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
-        // The largest text (seen in a picture 2026-12-17): the rows grew without end, one row filled the screen and
-        // the last was out of sight. They stop at AX2, as the rest of the card does.
+        // The largest text (seen in a picture 2026-12-17): the row grew without end. It stops at AX2, as the rest of
+        // the card does.
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
@@ -191,13 +186,6 @@ struct SayChoiceRows: View {
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
         .contentShape(Rectangle())
-    }
-}
-
-/// A row that darkens under the finger, as a row of a list does.
-private struct SayRowStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.background(configuration.isPressed ? Color(.systemFill) : Color.clear)
     }
 }
 
@@ -415,6 +403,9 @@ struct SayPlaybackSheet<Parts: View>: View {
     @State private var askingTime = false
     @State private var askingLength = false
     @State private var showsVoices = false
+    /// Kelly §19.6: "Mer" is one row with an arrow until it is tapped. A style already written opens it, so what
+    /// changes the sound is never folded away unseen.
+    @State private var showsMore: Bool?
     @Environment(\.dismiss) private var dismiss
 
     private var howLong: SayHowLong { SayHowLong.chosen(stored: storedHowLong) }
@@ -514,62 +505,72 @@ struct SayPlaybackSheet<Parts: View>: View {
 
     // MARK: Mer
 
+    private var moreIsOpen: Bool { showsMore ?? SayStart.moreStartsOpen(style: style) }
+
     @ViewBuilder
     private var moreSection: some View {
         Section {
-            if hasText {
-                // A136 (D220, Ke75): how it is to sound, as a free line; a tap on a suggestion writes the word.
-                TextField(SayText.stylePrompt, text: $style)
-                    .submitLabel(.done)
-                    .onChange(of: style) { _, new in
-                        if new.count > SaidText.maxStyleChars { style = String(new.prefix(SaidText.maxStyleChars)) }
-                    }
-                    .accessibilityIdentifier("say.style")
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(SaySound.suggestions, id: \.self) { word in
-                            Button(word) { style = SaySound.adding(word, to: style) }
-                                .buttonStyle(.bordered)
-                                .buttonBorderShape(.capsule)
-                                .controlSize(.small)
-                        }
+            DisclosureGroup(isExpanded: Binding(get: { moreIsOpen }, set: { showsMore = $0 })) {
+                moreRows
+            } label: {
+                Text(verbatim: SayStartText.more)
+            }
+            .accessibilityIdentifier("say.more")
+        }
+    }
+
+    @ViewBuilder
+    private var moreRows: some View {
+        if hasText {
+            // A136 (D220, Ke75): how it is to sound, as a free line; a tap on a suggestion writes the word.
+            TextField(SayText.stylePrompt, text: $style)
+                .submitLabel(.done)
+                .onChange(of: style) { _, new in
+                    if new.count > SaidText.maxStyleChars { style = String(new.prefix(SaidText.maxStyleChars)) }
+                }
+                .accessibilityIdentifier("say.style")
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(SaySound.suggestions, id: \.self) { word in
+                        Button(word) { style = SaySound.adding(word, to: style) }
+                            .buttonStyle(.bordered)
+                            .buttonBorderShape(.capsule)
+                            .controlSize(.small)
                     }
                 }
-                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             }
-            if let roundLine {
-                NavigationLink {
-                    ScrollView { parts.padding(16) }
-                        .background(Color(.systemGroupedBackground))
-                        .navigationTitle(NoteText.partsTitle)
-                        .navigationBarTitleDisplayMode(.inline)
-                } label: {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: NoteText.partsTitle)
-                        Text(verbatim: roundLine)
-                            .font(.footnote)
-                            .foregroundStyle(LumenColor.secondaryText)
-                            .monospacedDigit()
-                            .accessibilityIdentifier("say.round")
-                    }
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        }
+        if let roundLine {
+            NavigationLink {
+                ScrollView { parts.padding(16) }
+                    .background(Color(.systemGroupedBackground))
+                    .navigationTitle(NoteText.partsTitle)
+                    .navigationBarTitleDisplayMode(.inline)
+            } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: NoteText.partsTitle)
+                    Text(verbatim: roundLine)
+                        .font(.footnote)
+                        .foregroundStyle(LumenColor.secondaryText)
+                        .monospacedDigit()
+                        .accessibilityIdentifier("say.round")
                 }
-                .accessibilityIdentifier("say.parts")
             }
-            Button(String(localized: "Välj bilder"), systemImage: "photo") { onPick(.photos) }
-            Button(SayStartText.addFile, systemImage: "doc") { onPick(.file) }
-            Button(String(localized: "Klistra in länk"), systemImage: "link") { onPick(.link) }
-            if SayStart.showsOwnCommands, model.ownCommands != nil {
-                // D285 (Deangelo): the same setting as in Inställningar (D37). D289: hidden until one's own words
-                // steer the band (A179); see `showsOwnCommands`.
-                Button(SettingsRow.customCommands.title, systemImage: "text.bubble") { onPick(.commands) }
-                    .accessibilityIdentifier("say.commands")
-            }
-            if asksWhen, let delay = model.band?.testDelay {
-                // D281: in the test mode only, a wait of two minutes, to try on a phone what an hour does.
-                Button(SayStartText.inTwoMinutes, systemImage: "clock") { onPick(.later(delay)) }
-            }
-        } header: {
-            Text(verbatim: SayStartText.more).foregroundStyle(LumenColor.secondaryText)
+            .accessibilityIdentifier("say.parts")
+        }
+        Button(String(localized: "Välj bilder"), systemImage: "photo") { onPick(.photos) }
+        Button(SayStartText.addFile, systemImage: "doc") { onPick(.file) }
+        Button(String(localized: "Klistra in länk"), systemImage: "link") { onPick(.link) }
+        if SayStart.showsOwnCommands, model.ownCommands != nil {
+            // D285 (Deangelo): the same setting as in Inställningar (D37). D289: hidden until one's own words
+            // steer the band (A179); see `showsOwnCommands`.
+            Button(SettingsRow.customCommands.title, systemImage: "text.bubble") { onPick(.commands) }
+                .accessibilityIdentifier("say.commands")
+        }
+        if asksWhen, let delay = model.band?.testDelay {
+            // D281: in the test mode only, a wait of two minutes, to try on a phone what an hour does.
+            Button(SayStartText.inTwoMinutes, systemImage: "clock") { onPick(.later(delay)) }
         }
     }
 }

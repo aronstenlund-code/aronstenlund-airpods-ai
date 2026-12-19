@@ -39,7 +39,7 @@ import Testing
     @Test func aPageThatTookAPlayedTextsPlaceSaysWhereThatTextIs() {
         let row = SayShare.replacedByPage(field: "Gammal text", page: "Sidan", recent: ["Gammal text"])
         #expect(row == SayShare.Replaced(earlier: "Gammal text", isInRecent: true))
-        #expect(row.flatMap { SayShare.rowSeconds($0) } == 6)
+        #expect(row.flatMap { SayShare.rowSeconds($0) } == 10) // Kelly §19.10
         // The page came after a text that was only written, or into an empty field: nothing was replaced.
         #expect(SayShare.replacedByPage(field: "Bara skriven", page: "Sidan", recent: ["Gammal text"]) == nil)
         #expect(SayShare.replacedByPage(field: "", page: "Sidan", recent: []) == nil)
@@ -51,8 +51,7 @@ import Testing
         #expect(!SayStart.showsMaterialRow(isEmpty: false, plays: false, bandShown: false)) // then they are under Ändra
         #expect(!SayStart.showsMaterialRow(isEmpty: true, plays: true, bandShown: false))
         #expect(!SayStart.showsMaterialRow(isEmpty: true, plays: false, bandShown: true))
-        #expect(SayStartText.fileOrLink == "Fil eller länk")
-        #expect(SayStartText.fileOrLinkLine == "Pdf, Word, bilder eller en webbsida.")
+        #expect(SayStartText.fileOrLinkLine == "Pdf, Word, bilder eller en webbsida.") // D357: "Fler sätt" without clips
     }
 
     @Test func aTextThatWasReplacedIsKeptForUndo() {
@@ -63,7 +62,7 @@ import Testing
         // A text that has been played is under Senaste: the row says so, for six seconds.
         let played = SayShare.replaced(earlier: "Glosor vecka 12", by: "Ny text", recent: ["Fotosyntesen", "Glosor  vecka 12\n"])
         #expect(played == SayShare.Replaced(earlier: "Glosor vecka 12", isInRecent: true))
-        #expect(played.flatMap(SayShare.rowSeconds) == 6)
+        #expect(played.flatMap(SayShare.rowSeconds) == 10)
         #expect(SayShareText.replaced(inRecent: true) == "Din förra text ligger i Senaste")
         // A text that was written but never played is nowhere else: the row does not say Senaste, and it stays.
         let written = SayShare.replaced(earlier: "Mina egna rader", by: "Ny text", recent: ["Fotosyntesen"])

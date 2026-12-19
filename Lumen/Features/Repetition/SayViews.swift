@@ -292,6 +292,33 @@ enum SayText {
         return capsule(first)
     }
 
+    /// Kelly §19.3: what a capsule under Senaste says, its title only. "Fotosyntesen. Växter gö…" and "Fotosyntes:
+    /// kolo…" looked nearly the same, and a heading in capitals read as shouting. The first line up to its first
+    /// sentence or colon, a line in capitals in ordinary letters, and at most about 18 characters, cut at a word.
+    /// VoiceOver still says the whole first line.
+    static let titleLength = 18
+    static func title(_ text: String) -> String {
+        var line = text.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.first { !$0.isEmpty } ?? ""
+        // A sentence ends before a capital ("v. 47" does not); a colon before anything. A question keeps its "?".
+        if let end = line.firstRange(of: /[.?!](?=\s+\p{Lu})|:(?=\s|$)/), end.lowerBound > line.startIndex {
+            line = String(line[..<end.lowerBound])
+        }
+        if line.hasSuffix("."), !line.hasSuffix("..") { line.removeLast() }
+        let letters = line.filter(\.isLetter)
+        if letters.count >= 4, letters == letters.uppercased() {
+            line = line.prefix(1).uppercased() + line.dropFirst().lowercased()
+        }
+        guard line.count > titleLength else { return line }
+        var kept = ""
+        for word in line.split(separator: " ") {
+            let next = kept.isEmpty ? String(word) : kept + " " + word
+            if next.count > titleLength - 1 { break }
+            kept = next
+        }
+        let trimmed = kept.trimmingCharacters(in: CharacterSet(charactersIn: " –-—,;"))
+        return (trimmed.isEmpty ? String(line.prefix(titleLength - 1)) : trimmed) + "…"
+    }
+
 }
 
 /// From when the wait after Spela is counted. Toby (T64, 2026-12-01 00:40) and Angela Schrute: the server answered
@@ -379,6 +406,8 @@ struct SayInAirPodsField: View {
     @State private var cleared: String?
     /// D340: the text that a share replaced, and whether it is under Senaste; the row under the field gives it back.
     @State private var replacedByShare: SayShare.Replaced?
+    /// Kelly §19.8: the folded field was tapped open while this text plays; it stays open until nothing plays.
+    @State private var fieldOpenedWhilePlaying = false
     /// D353 (Kelly §5): the server reads the link or the Word document that was put in the field. The row stands six
     /// seconds under the field, after the row about the earlier text when both are there.
     @State private var serverReads: String?
@@ -465,7 +494,7 @@ struct SayInAirPodsField: View {
               canRetry: canRetry, isStarting: isStarting, isReading: isReadingMaterial, hasVoices: !model.sayVoices.isEmpty,
                  waitsForSound: playing.map { $0.reader.phase == .waitingForAudio && !$0.reader.hasSounded } ?? false,
                  canUndo: compression.canUndo || cleared != nil || replacedByShare != nil,
-                 rows: choiceRows.count + (showsMaterialRow ? 1 : 0))
+                 rows: choiceRows.isEmpty && !showsMaterialRow ? 0 : 1) // D357: one row, "Fler sätt"
     }
 
     /// A173: a recording and a video are clips, played by the band (A174, `model.band`). Without it (tests and
@@ -495,12 +524,12 @@ struct SayInAirPodsField: View {
     private var stand: SayStart.Stand {
         SayStart.stand(chosen: choice, plays: playing != nil, bandShown: bandIsShown, offered: offered)
     }
-    /// Ke111 §2: Spela in and Bifoga en video, as rows under the empty field.
+    /// Ke111 §2, D357: Spela in and Bifoga en video, in the menu "Fler sätt" under the empty field.
     private var choiceRows: [SayChoice] {
         SayStart.rows(isEmpty: isEmpty, plays: playing != nil, bandShown: bandIsShown, offered: offered)
     }
 
-    /// Ke111 §16: "Fil eller länk", the last of the rows under the empty field.
+    /// Ke111 §16, D357: the file, the link and the pictures in the menu "Fler sätt" under the empty field.
     private var showsMaterialRow: Bool {
         SayStart.showsMaterialRow(isEmpty: isEmpty, plays: playing != nil, bandShown: bandIsShown)
     }
@@ -588,6 +617,7 @@ struct SayInAirPodsField: View {
             .onChange(of: focused) { _, writes in if writes { replacedByShare = nil } } // the shared text is the pupil's now
             .onChange(of: isStarting) { _, starts in if starts, !shareRowIsForPage { replacedByShare = nil } }
             .onChange(of: replacedByShare) { _, row in if row == nil { shareRowIsForPage = false } }
+            .onChange(of: playing == nil) { _, stopped in if stopped { fieldOpenedWhilePlaying = false } }
     }
 
     /// D353: the row about the server is shown once the row about the earlier text is gone.
@@ -877,8 +907,13 @@ struct SayInAirPodsField: View {
         }
         switch stand {
         case .field:
-            fieldCard
-            underField
+            if foldsField {
+                foldedField.transition(SayMotion.appear)
+                if !SayStart.goesBackToBand(chosen: choice, bandShown: bandIsShown) { recents.transition(SayMotion.appear) }
+            } else {
+                fieldCard
+                underField
+            }
         case .band:
             if let band = model.band {
                 // A173 (Ke99 §6): what is to be played, or waits for its time, with "Lägg till fler".
@@ -1177,7 +1212,7 @@ struct SayInAirPodsField: View {
                                 Image(systemName: "circle.fill")
                                     .font(.system(size: 6))
                                     .foregroundStyle(SayText.accent)
-                                Text(verbatim: SayText.name(kept.text))
+                                Text(verbatim: SayText.title(kept.text))
                             }
                             .font(.footnote)
                             .lineLimit(1)
@@ -1204,7 +1239,7 @@ struct SayInAirPodsField: View {
                         } label: {
                             // Kelly (review of A136): the text is cut first; what tells two sounds apart stays.
                             HStack(spacing: 4) {
-                                Text(verbatim: SayText.name(drill.saidText))
+                                Text(verbatim: SayText.title(drill.saidText))
                                 if let mark = SayText.soundMark(drill, voices: model.sayVoices, defaultName: model.sayDefaultVoice) {
                                     Text(verbatim: "· \(mark)").foregroundStyle(LumenColor.secondaryText)
                                 }
@@ -1412,6 +1447,29 @@ struct SayInAirPodsField: View {
         .padding(16)
         .background(SayText.field, in: RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
         .clipShape(RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
+    }
+
+    /// Kelly §19.8: the field as one row while something plays and nothing is in it.
+    private var foldsField: Bool {
+        SayStart.foldsField(plays: playing != nil, isEmpty: isEmpty, opened: fieldOpenedWhilePlaying, writing: focused,
+                            saysSomething: replacedByShare != nil || serverReads != nil || isReadingMaterial || materialNote != nil)
+    }
+
+    private var foldedField: some View {
+        Button {
+            withAnimation(SayMotion.change(reduceMotion)) { fieldOpenedWhilePlaying = true }
+        } label: {
+            Label(SayStartText.putInNew, systemImage: "plus")
+                .font(.body)
+                .foregroundStyle(SayText.ink)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 4)
+                .background(SayText.field, in: RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
+        }
+        .buttonStyle(.pressFeedback)
+        .accessibilityIdentifier("say.field.folded")
     }
 
     /// The field itself. Ke111 §3: the app's usual type (it was monospaced), at most six rows and then "…" while it

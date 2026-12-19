@@ -6521,11 +6521,6 @@
 {
 "comment": "",
 "file": "PracticeSummaryViews",
-"key": "och %lld till"
-},
-{
-"comment": "",
-"file": "PracticeSummaryViews",
 "key": "Öva den igen"
 },
 {
@@ -8697,11 +8692,6 @@
 "comment": "",
 "file": "SayStart",
 "key": "Mer om klippet"
-},
-{
-"comment": "",
-"file": "SayStart",
-"key": "Lägg till fler"
 },
 {
 "comment": "",
@@ -11436,11 +11426,6 @@
 {
 "comment": "",
 "file": "SayStart",
-"key": "Fil eller länk"
-},
-{
-"comment": "",
-"file": "SayStart",
 "key": "Pdf, Word, bilder eller en webbsida."
 },
 {
@@ -11487,6 +11472,31 @@
 "comment": "",
 "file": "SayViews",
 "key": "Lägger texten i fältet"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Lägg till en text till"
+},
+{
+"comment": "",
+"file": "PracticeSummaryViews",
+"key": "+%lld till"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Lägg in något nytt"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Fler sätt"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Fil, länk, inspelning eller video."
 }
 ]
 },
