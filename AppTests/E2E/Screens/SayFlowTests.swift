@@ -415,7 +415,21 @@ final class SayFlowTests: XCTestCase {
     @discardableResult
     private func openMoreInPlayback(until target: XCUIElement) -> Bool {
         let more = app.descendants(matching: .any).matching(identifier: "say.more").firstMatch
-        let found = more.waitForExistence(timeout: 5)
+        var found = more.waitForExistence(timeout: 3)
+        // Run 50483853663: the sheet is a Form (a List), which builds only the rows on screen; Mer is at the bottom.
+        let sheet = app.descendants(matching: .any).matching(identifier: "say.playback").firstMatch
+        for _ in 0..<4 where !found {
+            if sheet.exists { sheet.swipeUp(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
+            pause(0.7)
+            found = more.exists
+        }
+        if !found {
+            let ids = app.debugDescription.components(separatedBy: "\n").compactMap { line -> String? in
+                guard let r = line.range(of: "identifier: '") else { return nil }
+                return String(line[r.upperBound...].prefix { $0 != "'" })
+            }
+            log.append("T36 Uppspelning has: \(ids.filter { $0.hasPrefix("say.") }.joined(separator: ", "))")
+        }
         log.append("T36 say.more in Uppspelning: \(found ? "\(more.elementType.rawValue) '\(more.label)', hittable \(more.isHittable)" : "none")")
         for n in 1...2 where found && !target.exists {
             if !more.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
