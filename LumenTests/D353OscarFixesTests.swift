@@ -69,6 +69,19 @@ struct D353OscarFixesTests {
         #expect(!exists(fresh) && model.sharedWaits == nil)
     }
 
+    /// Toby's T80: the log says what the app saw, so a test can tell the reading from the field's taking.
+    @Test func theLookCountsFinishedHalfAndUnreadableShares() throws {
+        let box = try inbox("d353d")
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        _ = try leave(SharedMaterial(date: now, text: "Ny."), in: box, made: now)
+        _ = try leave(nil, in: box, made: now)
+        let broken = try leave(nil, in: box, made: now)
+        try Data("inte json".utf8).write(to: broken.appendingPathComponent(ShareInbox.itemName))
+        let look = box.look(now: now)
+        #expect(look.folders == 3 && look.finished == 1 && look.unreadable.count == 1 && look.tooOld == 0)
+        #expect(box.look(now: now + 25 * 3600).tooOld == 1)
+    }
+
     // MARK: Finding 2: the share sheet does not open the app
 
     @Test func theShareSheetDoesNotBringTheAppUpByItself() {
