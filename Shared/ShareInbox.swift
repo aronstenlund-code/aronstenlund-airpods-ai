@@ -105,9 +105,13 @@ struct ShareInbox: Sendable {
         return folder
     }
 
-    /// The share is complete: its words are written last, so the app never takes half a share.
+    /// The share is complete: its words are written last, so the app never takes half a share. The share takes its
+    /// folder's id: the app finds a share by the two being the same (Toby's T80, 2026-12-19: the extension's reader
+    /// gave the material an id of its own, and the app never took a real share).
     @discardableResult
     func commit(_ material: SharedMaterial, in folder: URL) -> Bool {
+        var material = material
+        if let id = UUID(uuidString: folder.lastPathComponent) { material.id = id }
         guard !material.isEmpty, let data = try? JSONEncoder().encode(material) else { return false }
         return (try? data.write(to: folder.appendingPathComponent(Self.itemName), options: .atomic)) != nil
     }
