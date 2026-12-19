@@ -772,8 +772,8 @@ final class SayFlowTests: XCTestCase {
         screen("langsamt", "Slow sound: after the wait")
         // Since T64 (Angela Fable, SayViews "Say: the wait counts from now") the 8 s and 25 s count from the server's
         // answer, not from the press; the server takes about 4,5–5 s with the slow header (run 47509616068: 13,9 s and
-        // 30,3 s from the press). So from the press: 8–17 s and 25–36 s.
-        if let a = slowAt { if a < 6 || a > 17 { ok = miss(String(format: "'Det tar längre tid än vanligt.' came after %.1f s from the press (A144: 8 s after the server's answer)", a)) } }
+        // 30,3 s from the press). So from the press: 8–17 s and 25–36 s (19 s since run 50478284521: 17,1 s on a slow runner).
+        if let a = slowAt { if a < 6 || a > 19 { ok = miss(String(format: "'Det tar längre tid än vanligt.' came after %.1f s from the press (A144: 8 s after the server's answer)", a)) } }
         else { ok = miss("no 'Det tar längre tid än vanligt.' in 45 s") }
         if let b = failAt { if b < 22 || b > 36 { ok = miss(String(format: "'Ljudet kunde inte hämtas.' came after %.1f s from the press (A144: 25 s after the server's answer)", b)) } }
         else if let p = phoneAt {
@@ -799,8 +799,25 @@ final class SayFlowTests: XCTestCase {
         // Ke111 §4 (1.1): the style and the tempo are in the sheet Uppspelning (Ändra) – the tempo as a row, the
         // style under its Mer. The sheet is closed before Spela and opened again to put things back.
         let inSheet = openPlayback()
-        openMore()
         let styleField = app.textFields.matching(NSPredicate(format: "label ==[c] 'Hur ska det låta?'")).firstMatch
+        if inSheet {
+            // Run 50478284521: openMore() left no trace in Uppspelning and the style row never came. Open Mer here.
+            let more = app.descendants(matching: .any).matching(identifier: "say.more").firstMatch
+            let found = more.waitForExistence(timeout: 5)
+            log.append("T36 say.more in Uppspelning: \(found ? "\(more.elementType.rawValue) '\(more.label)' at \(more.frame), hittable \(more.isHittable)" : "none")")
+            for n in 1...2 where found && !styleField.exists {
+                if !more.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+                if n == 1 { more.tap() } else { more.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap() }
+                testTaps += 1; log.append("TEST TAP Mer in Uppspelning (try \(n))")
+                _ = styleField.waitForExistence(timeout: 3)
+            }
+            if !styleField.exists {
+                let lines = app.debugDescription.components(separatedBy: "\n").filter { $0.contains("say.") || $0.contains("Mer") }
+                log.append("T36 Uppspelning without the style row: " + lines.prefix(14).map { $0.trimmingCharacters(in: .whitespaces) }.joined(separator: " / "))
+            }
+        } else {
+            openMore()
+        }
         guard styleField.waitForExistence(timeout: 8) else { screen("utan-stil", "No style row"); return miss("no 'Hur ska det låta?' with text in the field") }
         let voice = find(["Röst, *"])
         log.append("T50 voice capsule: \(voice?.label ?? "none (no catalogue from /voices)")")
@@ -1598,11 +1615,17 @@ final class SayFlowTests: XCTestCase {
             // Run 50474951862: a tap in the middle of the row opened no menu (as with Hur länge?); tap on its right part
             // and once more if nothing came.
             items = ["Välj bilder", "Lägg till fil", "Klistra in länk"]
-            for n in 1...2 where find(["Klistra in länk"]) == nil {
+            if app.keyboards.count > 0 { hideKeyboard(); pause(1) } // run 50478284521: the keys may take the first tap
+            for n in 1...3 where find(["Klistra in länk"]) == nil {
                 if !material.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
-                material.coordinate(withNormalizedOffset: CGVector(dx: n == 1 ? 0.8 : 0.3, dy: 0.5)).tap()
+                log.append("T36 Fil eller länk: \(material.elementType.rawValue) at \(material.frame), hittable \(material.isHittable)")
+                if n == 2 { material.tap() } else { material.coordinate(withNormalizedOffset: CGVector(dx: n == 1 ? 0.8 : 0.3, dy: 0.5)).tap() }
                 testTaps += 1; log.append("TEST TAP Fil eller länk (say.choice.material, try \(n))")
-                _ = app.buttons["Klistra in länk"].waitForExistence(timeout: 3)
+                _ = app.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] 'Klistra in länk'")).firstMatch.waitForExistence(timeout: 3)
+            }
+            if find(["Klistra in länk"]) == nil {
+                let lines = app.debugDescription.components(separatedBy: "\n").filter { $0.contains("länk") || $0.contains("Välj bilder") || $0.contains("MenuItem") }
+                log.append("T36 after Fil eller länk: " + lines.prefix(10).map { $0.trimmingCharacters(in: .whitespaces) }.joined(separator: " / "))
             }
         } else {
             openWrite()
