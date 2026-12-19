@@ -1975,14 +1975,25 @@ struct SayInAirPodsField: View {
     /// and waits until then: nothing comes up in the middle of an exam or over a sheet. Looked at twice a second
     /// while it waits; nothing runs when nothing waits.
     private func takeShareWhenStartIsInFront() async {
+        // Toby (T80, fynd 1): the log says what the field waits for, once per reason, so a share that is never
+        // placed shows why ("Share: field waits …").
+        var said = ""
+        if let id = model.sharedWaits { Log.repetition.info("Share: field sees \(id.uuidString, privacy: .public)") }
         while model.sharedWaits != nil, !Task.isCancelled {
             let busy = isStarting || isReadingMaterial || isSummarizing || isCompressing
+            let over = SayShareScreen.somethingIsOver()
             if SayShare.takesNow(waits: true, startIsShown: isShown && stage?.startIsCovered != true,
-                                 somethingIsOver: SayShareScreen.somethingIsOver(), busy: busy) {
+                                 somethingIsOver: over, busy: busy) {
                 // Its own task: taking the share ends this one (nothing waits any more), and the link's page and
                 // the files must still be read to their end.
                 Task { await placeShare() }
                 return
+            }
+            let why = SayShare.waitReason(startIsShown: isShown, startIsCovered: stage?.startIsCovered == true,
+                                          somethingIsOver: over, busy: busy)
+            if why != said {
+                said = why
+                Log.repetition.info("Share: field waits (\(why, privacy: .public))")
             }
             try? await Task.sleep(for: .milliseconds(500))
         }
@@ -1992,7 +2003,11 @@ struct SayInAirPodsField: View {
     /// pdf or Word file as Lägg till fil, and pictures to Kolla texten. It replaces what stood in the field (the row
     /// under the field gives that back). Nothing is played: the pupil presses Spela.
     private func placeShare() async {
-        guard let shared = model.takeShared() else { return }
+        guard let shared = model.takeShared() else {
+            Log.repetition.info("Share: nothing to take")
+            return
+        }
+        Log.repetition.info("Share: placed (text \((shared.text?.isEmpty ?? true) ? 0 : 1), link \(shared.link == nil ? 0 : 1), pages \(shared.pages.count), files \(shared.files.count))")
         focused = false
         let new = SayShare.fieldText(shared)
         replacedByShare = keepEarlier(SayShare.replaced(earlier: text, by: new, recent: model.recentSaid.prefix(3).map(\.noteText)))

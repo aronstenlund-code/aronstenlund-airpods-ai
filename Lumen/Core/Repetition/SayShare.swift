@@ -7,6 +7,16 @@ import Foundation
 /// Nothing plays by itself: playing costs credits, so the pupil presses Spela. The shared text stands in the field
 /// with the one button under it.
 enum SayShare {
+    /// Toby (T80): why the field does not take the share yet, for the log. Plain words, not shown to anyone.
+    static func waitReason(startIsShown: Bool, startIsCovered: Bool, somethingIsOver: Bool, busy: Bool) -> String {
+        var why: [String] = []
+        if !startIsShown { why.append("field not shown") }
+        if startIsCovered { why.append("an exam or school over Start") }
+        if somethingIsOver { why.append("a sheet over the app, or the app not in front") }
+        if busy { why.append("busy") }
+        return why.isEmpty ? "nothing" : why.joined(separator: ", ")
+    }
+
     /// The field takes a share only when the pupil is on Start with nothing over it. Nothing comes up in the middle
     /// of an exam, over a sheet, or while the field is busy with something else; the share waits meanwhile.
     static func takesNow(waits: Bool, startIsShown: Bool, somethingIsOver: Bool, busy: Bool) -> Bool {

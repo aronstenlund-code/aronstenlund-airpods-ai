@@ -18,3 +18,12 @@ import Testing
         #expect(!SayShare.sameWords("Fotosyntes", "Fotosyntesen"))
     }
 }
+
+/// Toby (T80, fynd 1): the log line says why the field waits with a share.
+@Suite struct T80ShareWaitTests {
+    @Test func theLogSaysWhyTheFieldWaits() {
+        #expect(SayShare.waitReason(startIsShown: true, startIsCovered: false, somethingIsOver: false, busy: false) == "nothing")
+        #expect(SayShare.waitReason(startIsShown: false, startIsCovered: true, somethingIsOver: true, busy: true)
+                == "field not shown, an exam or school over Start, a sheet over the app, or the app not in front, busy")
+    }
+}
