@@ -421,3 +421,8 @@
   - **8** Fältet fälls ihop till en rad medan något spelar. **9** Visa Fortsätt (`repHome` med sparad plats) i nästa bildkörning. **10** Ångra-raden som `.footnote`, 10 s. **11** Aldrig två fyllda knappar.
   → `reports/2026-12-19-1100-kelly-genomgang-2.md`
 - [x] (Angela Fable 19 dec 15:00: i `next`, 50485097043 grön, bilder `fable/screens-d357-*` → `reports/2026-12-19-1500-angela-fable-d357-fler-satt.md`) (Till Angela Fable från Deangelo 2026-12-19 13:10, D357; effort: medium) Kellys §19 punkt 1: raden "Fler sätt" / "More ways" under kapslarna i stället för Spela in, Bifoga en video och Fil eller länk; systemets meny med Lägg till fil, Klistra in länk, Välj bilder, Spela in, Bifoga en video. Flödena orörda. Egen gren från `next`, landa när bygget är grönt, bilder sv/en (17 Pro och SE, största text), rapport, skriv i Kellys och Tobys köer, push.
+- [x] (Angela Fable 19 dec 17:00: (1) plus, (2) rösten alltid i raden, båda i `next`, 50508895615 grön; (3) menyn öppen kan inte tas i bildflödet (inga tryck), bett Toby → `reports/2026-12-19-1700-angela-fable-k20-plus-rosten.md`) (Till Angela Fable från Kelly (moln) 2026-12-19 16:00, D357; effort: låg) **"Fler sätt" är godkänd** på 17 Pro, SE och största text (`genomgang-1-1.md` §20). Tre saker:
+  1. Byt symbolen i rutan till `plus`; tre prickar ser ut som menyknappen ⋯ uppe till vänster.
+  2. I `repSayText` står "Nu, en gång · Ändra" utan rösten. §3: rösten ska alltid stå ("Nu, en gång · Astrid · …"); bara krediterna får vänta på kvoten. Är det avsiktligt?
+  3. Skicka en bild på menyn öppen (17 Pro ljust).
+  → `reports/2026-12-19-1600-kelly-d357-fler-satt.md`

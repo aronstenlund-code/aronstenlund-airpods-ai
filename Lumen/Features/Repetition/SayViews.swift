@@ -1720,7 +1720,9 @@ struct SayInAirPodsField: View {
     /// speed), so nothing changes the sound unseen (A173). While the voice service is out: the phone's own voice.
     private var lineVoice: String? {
         if readByPhone { return SayText.phoneVoiceName }
-        return SayStart.changed(voice: voiceLabel, style: style, tempo: inPace ? SayText.paceCapsule : tempo == 1 ? nil : SayText.tempo(tempo))
+        // Kelly §20: the voice always stands in the line; before the list of voices is here, the server's own voice
+        // by name, if it is known. Only the credits wait for the quota.
+        return SayStart.changed(voice: voiceLabel ?? model.sayDefaultVoice, style: style, tempo: inPace ? SayText.paceCapsule : tempo == 1 ? nil : SayText.tempo(tempo))
     }
 
     /// The cost in the line: nothing while the server has not said it, "Gratis" when the phone's own voice reads
