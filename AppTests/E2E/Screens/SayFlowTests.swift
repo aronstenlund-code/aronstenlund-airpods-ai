@@ -411,6 +411,24 @@ final class SayFlowTests: XCTestCase {
         return true
     }
 
+    /// Ke111 §4: the tempo row in Uppspelning (say.speed, a menu). The Form builds only the rows on screen, so after
+    /// the style row (at the bottom) scroll back up; tap the value at the right end (as with Hur länge?).
+    private func tapSpeed(_ what: String, counted: Bool = true) -> Bool {
+        let speed = app.descendants(matching: .any).matching(identifier: "say.speed").firstMatch
+        let sheet = app.descendants(matching: .any).matching(identifier: "say.playback").firstMatch
+        for _ in 0..<3 where !(speed.exists && speed.isHittable) {
+            if app.keyboards.count > 0 { app.swipeDown(velocity: .slow); pause(0.5); continue }
+            (sheet.exists ? sheet : app).swipeDown(velocity: .slow)
+            pause(0.7)
+        }
+        guard speed.exists, speed.isHittable else { log.append("T36 no hittable say.speed for \(what)"); return false }
+        speed.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap()
+        if counted { testTaps += 1 }
+        log.append("TEST TAP \(what): \(speed.label)")
+        pause(1)
+        return true
+    }
+
     /// Ke111 §4: opens Mer inside Uppspelning (say.more) until `until` is there.
     @discardableResult
     private func openMoreInPlayback(until target: XCUIElement) -> Bool {
@@ -877,13 +895,14 @@ final class SayFlowTests: XCTestCase {
         if costAfter == nil { note("no cost by Spela with a style") }
         // Skriv i takt, first in the tempo menu.
         keysDown() // run 47555779167: the style row's keys covered Tempo
-        guard tap(["Tempo*"], "Tempo") else { return false }
+        guard inSheet ? tapSpeed("Tempo (say.speed)") : tap(["Tempo*"], "Tempo") else { return inSheet ? miss("no Tempo (say.speed) in Uppspelning") : false }
         pause(1)
         let paceFirst = find(["Skriv i takt"]) != nil
         screen("tempo-meny", "The tempo menu with Skriv i takt")
         guard paceFirst, tap(["Skriv i takt"], "Skriv i takt") else { closeMenu(); return miss("no 'Skriv i takt' in the tempo menu") }
         pause(1)
-        let tempoLabel = find(["Tempo*"])?.label ?? "-"
+        let speed = app.descendants(matching: .any).matching(identifier: "say.speed").firstMatch
+        let tempoLabel = inSheet ? (speed.exists ? speed.label : "-") : (find(["Tempo*"])?.label ?? "-")
         log.append("T50 tempo after Skriv i takt: \(tempoLabel)")
         if tempoLabel != "Tempo, Skriv i takt" { ok = miss("the tempo capsule is '\(tempoLabel)', not 'Tempo, Skriv i takt'") }
         if inSheet { closePlayback() }
@@ -897,8 +916,9 @@ final class SayFlowTests: XCTestCase {
         mark("PACE-PLAY end")
         stopOnCard()
         // Back to 1,0× and no style, for the sections after this one.
-        if inSheet { _ = openPlayback(); openMore() }
-        if tap(["Tempo*"], "Tempo (back)", counted: false) { pause(1); tap(["1,0×"], "1,0×", counted: false, quiet: true); pause(1) }
+        if inSheet { _ = openPlayback() }
+        if inSheet ? tapSpeed("Tempo (back)", counted: false) : tap(["Tempo*"], "Tempo (back)", counted: false) { pause(1); tap(["1,0×"], "1,0×", counted: false, quiet: true); pause(1) }
+        if inSheet, !styleField.exists { openMoreInPlayback(until: styleField) }
         if styleField.exists, !((styleField.value as? String) ?? "").isEmpty, styleField.value as? String != "Hur ska det låta?" {
             tapElement(styleField, "Hur ska det låta? (clear)", counted: false)
             styleField.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12))
