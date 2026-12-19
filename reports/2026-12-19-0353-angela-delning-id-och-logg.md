@@ -20,7 +20,8 @@ Toby (T80, simulatorn, en riktig delning från Safari) såg att `item.json` hamn
 - Inte provat på telefon; Toby kör T80 igen mot `next`. 0 ElevenLabs, inga modellanrop.
 
 ## Kvar
-- Tobys omkörning av T80. Telefonraderna 9ad–9ai och 9an gäller nu på riktigt först efter denna rättning.
+- ~~Tobys omkörning av T80.~~ **T80 grön 4/4 på `next`** (50436223535, simulatorn): delning med appen stängd hamnar i fältet och inkorgen töms, från bakgrunden ersätts den skrivna texten, och efter att appen dödats står texten under Senaste som "inte spelad än". *(verifierat i Tobys simulatortest, inte på telefon)* →`reports/apptest/2026-12-19-0255-toby-moln-d356-d353-delning.md`
+- Telefonraderna 9ad–9ai och 9an gäller nu på riktigt först efter denna rättning.
 
 ## Till Deangelo
 - D347 (Dela till EarMind) har inte fungerat med en riktig delning före denna rättning; bara den låtsade (`-SharedText`) gick. Inget att avgöra.
