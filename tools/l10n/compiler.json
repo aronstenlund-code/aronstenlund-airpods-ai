@@ -11426,11 +11426,6 @@
 {
 "comment": "",
 "file": "SayStart",
-"key": "Fil eller länk"
-},
-{
-"comment": "",
-"file": "SayStart",
 "key": "Pdf, Word, bilder eller en webbsida."
 },
 {
@@ -11492,6 +11487,16 @@
 "comment": "",
 "file": "SayStart",
 "key": "Lägg in något nytt"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Fler sätt"
+},
+{
+"comment": "",
+"file": "SayStart",
+"key": "Fil, länk, inspelning eller video."
 }
 ]
 },

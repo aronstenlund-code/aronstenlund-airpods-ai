@@ -123,42 +123,37 @@ struct SayPasteButton: UIViewRepresentable {
     }
 }
 
-/// Ke111 §2: Spela in and Bifoga en video as two plain rows in one card under the field: the symbol in a square of
-/// the accent colour, the title and one line under it.
+/// D357 (Kelly §19.1): one row under the empty field, "Fler sätt", in a card of its own: the symbol in a square of
+/// the accent colour, the title and one line under it. A tap opens the system's menu with Lägg till fil, Klistra in
+/// länk, Välj bilder, Spela in and Bifoga en video. (Before: Spela in, Bifoga en video and Fil eller länk as three
+/// rows, Ke111 §2 and §16; six ways in on an empty Start.) The flows behind the choices are as they were.
 struct SayChoiceRows: View {
+    /// Spela in and Bifoga en video, when the phone can play clips (A174).
     let choices: [SayChoice]
-    /// Ke111 §16 (Kelly): "Fil eller länk" as the last row, with the system's menu. Nil: the row is not there.
+    /// Lägg till fil, Klistra in länk and Välj bilder. Nil: they are not in the menu.
     var onMaterial: ((SayAfterSheet) -> Void)?
     var onChoose: (SayChoice) -> Void
 
     var body: some View {
-        VStack(spacing: 0) {
-            ForEach(Array(choices.enumerated()), id: \.element) { index, kind in
-                if index > 0 { Divider().padding(.leading, 60) }
-                Button {
-                    onChoose(kind)
-                } label: {
-                    row(symbol: kind.symbol, title: SayStartText.title(kind), line: SayStartText.line(kind))
-                }
-                .buttonStyle(SayRowStyle())
-                .accessibilityIdentifier("say.choice.\(kind.rawValue)")
-            }
+        Menu {
             if let onMaterial {
-                if !choices.isEmpty { Divider().padding(.leading, 60) }
-                Menu {
-                    Button(String(localized: "Välj bilder"), systemImage: "photo") { onMaterial(.photos) }
-                    Button(SayStartText.addFile, systemImage: "doc") { onMaterial(.file) }
-                    Button(String(localized: "Klistra in länk"), systemImage: "link") { onMaterial(.link) }
-                } label: {
-                    row(symbol: "doc", title: SayStartText.fileOrLink, line: SayStartText.fileOrLinkLine, opensMenu: true)
-                }
-                .accessibilityIdentifier("say.choice.material")
+                Button(SayStartText.addFile, systemImage: "doc") { onMaterial(.file) }
+                Button(String(localized: "Klistra in länk"), systemImage: "link") { onMaterial(.link) }
+                Button(String(localized: "Välj bilder"), systemImage: "photo") { onMaterial(.photos) }
             }
+            ForEach(choices, id: \.self) { kind in
+                Button(SayStartText.title(kind), systemImage: kind.symbol) { onChoose(kind) }
+                    .accessibilityIdentifier("say.choice.\(kind.rawValue)")
+            }
+        } label: {
+            row(symbol: "ellipsis", title: SayStartText.moreWays, line: SayStartText.moreWaysLine(clips: !choices.isEmpty),
+                opensMenu: true)
         }
+        .accessibilityIdentifier("say.choice.material")
         .background(SayText.field, in: RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
         .clipShape(RoundedRectangle(cornerRadius: SayText.radius, style: .continuous))
-        // The largest text (seen in a picture 2026-12-17): the rows grew without end, one row filled the screen and
-        // the last was out of sight. They stop at AX2, as the rest of the card does.
+        // The largest text (seen in a picture 2026-12-17): the row grew without end. It stops at AX2, as the rest of
+        // the card does.
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
@@ -191,13 +186,6 @@ struct SayChoiceRows: View {
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
         .contentShape(Rectangle())
-    }
-}
-
-/// A row that darkens under the finger, as a row of a list does.
-private struct SayRowStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.background(configuration.isPressed ? Color(.systemFill) : Color.clear)
     }
 }
 

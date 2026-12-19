@@ -51,8 +51,7 @@ import Testing
         #expect(!SayStart.showsMaterialRow(isEmpty: false, plays: false, bandShown: false)) // then they are under Ändra
         #expect(!SayStart.showsMaterialRow(isEmpty: true, plays: true, bandShown: false))
         #expect(!SayStart.showsMaterialRow(isEmpty: true, plays: false, bandShown: true))
-        #expect(SayStartText.fileOrLink == "Fil eller länk")
-        #expect(SayStartText.fileOrLinkLine == "Pdf, Word, bilder eller en webbsida.")
+        #expect(SayStartText.fileOrLinkLine == "Pdf, Word, bilder eller en webbsida.") // D357: "Fler sätt" without clips
     }
 
     @Test func aTextThatWasReplacedIsKeptForUndo() {

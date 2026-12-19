@@ -494,7 +494,7 @@ struct SayInAirPodsField: View {
               canRetry: canRetry, isStarting: isStarting, isReading: isReadingMaterial, hasVoices: !model.sayVoices.isEmpty,
                  waitsForSound: playing.map { $0.reader.phase == .waitingForAudio && !$0.reader.hasSounded } ?? false,
                  canUndo: compression.canUndo || cleared != nil || replacedByShare != nil,
-                 rows: choiceRows.count + (showsMaterialRow ? 1 : 0))
+                 rows: choiceRows.isEmpty && !showsMaterialRow ? 0 : 1) // D357: one row, "Fler sätt"
     }
 
     /// A173: a recording and a video are clips, played by the band (A174, `model.band`). Without it (tests and
@@ -524,12 +524,12 @@ struct SayInAirPodsField: View {
     private var stand: SayStart.Stand {
         SayStart.stand(chosen: choice, plays: playing != nil, bandShown: bandIsShown, offered: offered)
     }
-    /// Ke111 §2: Spela in and Bifoga en video, as rows under the empty field.
+    /// Ke111 §2, D357: Spela in and Bifoga en video, in the menu "Fler sätt" under the empty field.
     private var choiceRows: [SayChoice] {
         SayStart.rows(isEmpty: isEmpty, plays: playing != nil, bandShown: bandIsShown, offered: offered)
     }
 
-    /// Ke111 §16: "Fil eller länk", the last of the rows under the empty field.
+    /// Ke111 §16, D357: the file, the link and the pictures in the menu "Fler sätt" under the empty field.
     private var showsMaterialRow: Bool {
         SayStart.showsMaterialRow(isEmpty: isEmpty, plays: playing != nil, bandShown: bandIsShown)
     }

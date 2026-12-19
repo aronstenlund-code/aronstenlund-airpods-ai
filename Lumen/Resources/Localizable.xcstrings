@@ -8774,19 +8774,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Fil eller länk": {
+    "Fil, länk, inspelning eller video.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "File or link"
+            "value": "File, link, recording or video."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fil eller länk"
+            "value": "Fil, länk, inspelning eller video."
           }
         }
       },
@@ -8913,6 +8913,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fler röster kunde inte hämtas just nu. iPhonens röst fungerar alltid."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Fler sätt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "More ways"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fler sätt"
           }
         }
       },

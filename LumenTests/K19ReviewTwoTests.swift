@@ -68,3 +68,22 @@ import Testing
         #expect(SayShare.rowSecondsInRecent == 10)
     }
 }
+
+/// D357 (Kelly §19.1): one row "Fler sätt" under the empty field instead of Spela in, Bifoga en video and Fil eller länk.
+@MainActor
+@Suite struct D357MoreWaysTests {
+    private func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
+
+    @Test func theRowAndItsLine() {
+        #expect(SayStartText.moreWays == "Fler sätt")
+        #expect(SayStartText.moreWaysLine(clips: true) == "Fil, länk, inspelning eller video.")
+        #expect(SayStartText.moreWaysLine(clips: false) == SayStartText.fileOrLinkLine)
+        #expect(en("Fler sätt") == "More ways")
+        #expect(en("Fil, länk, inspelning eller video.") == "File, link, recording or video.")
+    }
+
+    @Test func theMenuHasTheRecordingAndTheVideo() {
+        #expect(SayStart.rows(isEmpty: true, plays: false, bandShown: false, offered: SayStart.choices(clips: true)) == [.record, .video])
+        #expect(SayStart.showsMaterialRow(isEmpty: true, plays: false, bandShown: false))
+    }
+}
