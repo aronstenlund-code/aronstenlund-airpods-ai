@@ -1,0 +1,639 @@
+getpwuid_r did not find a match for uid 501
+Filtering the log data using "subsystem == "se.earmind.app" OR process == "LumenShare""
+Timestamp               Ty Process[PID:TID]
+2026-12-19 03:31:51.364 Df Lumen[29496:14999] [se.earmind.app:answer] Auth: at start the account on this phone is none
+2026-12-19 03:31:51.479 I  Lumen[29496:14999] [se.earmind.app:answer] Auth: signing in when the app opens (no account on this phone yet)
+2026-12-19 03:31:51.507 I  Lumen[29496:14999] [se.earmind.app:repetition] Share: nothing waits (0 folders, 0 finished, 0 too old, newest none, 0 swept)
+2026-12-19 03:31:53.057 I  Lumen[29496:14999] [se.earmind.app:app] Launch: first screen after 8631 ms
+2026-12-19 03:31:53.058 I  Lumen[29496:14999] [se.earmind.app:diagnostics] Launch: first screen after 8631 ms
+2026-12-19 03:31:53.070 I  Lumen[29496:14999] [se.earmind.app:repetition] Share: nothing waits (0 folders, 0 finished, 0 too old, newest none, 0 swept)
+2026-12-19 03:31:57.347 I  Lumen[29496:14999] [se.earmind.app:answer] Auth: sign-up took 4.54 s
+2026-12-19 03:31:57.348 Df Lumen[29496:14999] [se.earmind.app:answer] Auth: sign-up gave the account 7c6183e2
+2026-12-19 03:31:57.373 I  Lumen[29496:14999] [se.earmind.app:answer] Auth: a call waited 0.90 s for the token
+2026-12-19 03:31:57.374 I  Lumen[29496:14999] [se.earmind.app:answer] Auth: a call waited 0.92 s for the token
+2026-12-19 03:31:57.374 I  Lumen[29496:14999] [se.earmind.app:answer] Auth: a call waited 1.20 s for the token
+2026-12-19 03:31:57.681 I  Lumen[29496:14999] [se.earmind.app:answer] warm answer: HTTP 204
+2026-12-19 03:31:57.812 I  Lumen[29496:14999] [se.earmind.app:answer] warm tts: HTTP 204
+2026-12-19 03:32:10.904 Df Lumen[30721:1562a] [se.earmind.app:answer] Auth: at start the account on this phone is 7c6183e2
+2026-12-19 03:32:10.935 I  Lumen[30721:1562a] [se.earmind.app:repetition] Share: nothing waits (1 folders, 0 finished, 0 too old, newest none, 2 swept)
+2026-12-19 03:32:12.676 I  Lumen[30721:1562a] [se.earmind.app:app] Launch: first screen after 4925 ms
+2026-12-19 03:32:12.677 I  Lumen[30721:1562a] [se.earmind.app:diagnostics] Launch: first screen after 4925 ms
+2026-12-19 03:32:12.793 I  Lumen[30721:1562a] [se.earmind.app:repetition] Share: nothing waits (1 folders, 0 finished, 0 too old, newest none, 0 swept)
+2026-12-19 03:32:12.825 I  Lumen[30721:1562a] [se.earmind.app:answer] warm answer: HTTP 204
+2026-12-19 03:32:13.028 I  Lumen[30721:1562a] [se.earmind.app:answer] warm tts: HTTP 204
+2026-12-19 03:33:47.025 Df LumenShare[32837:16e12] [com.apple.extensionkit:default] Extension `/Users/runner/Library/Developer/CoreSimulator/Devices/8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F/data/Containers/Bundle/Application/98ACDB20-BC74-4A33-96FE-167A4A7D968C/Lumen.app/PlugIns/LumenShare.appex/LumenShare` of type: `` launched.
+2026-12-19 03:33:47.027 Df LumenShare[32837:16e12] [com.apple.PlugInKit:lifecycle] Hello, I'm launching as euid = 501, uid = 501, (persona not available)
+2026-12-19 03:33:47.031 I  LumenShare[32837:16e12] [com.apple.PlugInKit:lifecycle] setting extensionPointPlatform: 7
+2026-12-19 03:33:47.036 Df LumenShare[32837:16e12] [com.apple.xpc:connection] [0x102bb80d0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-19 03:33:47.039 I  LumenShare[32837:16e12] [com.apple.launchservices:db] LaunchServices database schema version: 20971544
+2026-12-19 03:33:47.043 Df LumenShare[32837:16e12] [com.apple.xpc:connection] [0x102bb3ba0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-19 03:33:47.046 I  LumenShare[32837:16e12] [com.apple.PlugInKit:subsystems] Bootstrapping; Preferred localizations: (
+    en
+)
+2026-12-19 03:33:47.046 Df LumenShare[32837:16e12] [com.apple.runningboard:connection] Initializing connection
+2026-12-19 03:33:47.046 Df LumenShare[32837:16e12] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-19 03:33:47.046 Df LumenShare[32837:16e14] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-19 03:33:47.046 Df LumenShare[32837:16e14] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-19 03:33:47.046 Df LumenShare[32837:16e14] [com.apple.xpc:connection] [0x102bbd180] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-19 03:33:47.048 Df LumenShare[32837:16e14] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-19 03:33:47.048 Df LumenShare[32837:16e14] [com.apple.runningboard:connection] Identity resolved as xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}
+2026-12-19 03:33:47.049 I  LumenShare[32837:16e12] [com.apple.PlugInKit:subsystems] Bootstrapping; external subsystem [NSViewService_PKSubsystem] not present, skipping
+2026-12-19 03:33:47.049 I  LumenShare[32837:16e12] [com.apple.PlugInKit:subsystems] Bootstrapping; external subsystem [UIKit_PKSubsystem] initializing
+2026-12-19 03:33:47.049 Df LumenShare[32837:16e12] [com.apple.PlugInKit:lifecycle] Bootstrapping; Bootstrap complete. Ready for handshake from host.
+2026-12-19 03:33:47.051 A  LumenShare[32837:16e15] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-19 03:33:47.051 Df LumenShare[32837:16e12] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-19 03:33:47.054 Df LumenShare[32837:16e16] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-19 03:33:47.056 Df LumenShare[32837:16e14] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-19 03:33:47.056 Df LumenShare[32837:16e16] [com.apple.xpc:connection] [0x103110500] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-19 03:33:47.056 Df LumenShare[32837:16e14] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-19 03:33:47.056 Df LumenShare[32837:16e14] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x102bc19f0>
+2026-12-19 03:33:47.057 I  LumenShare[32837:16e14] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "Shared Background Assertion 0 for se.earmind.app.share" ID:(null) target:32837>
+2026-12-19 03:33:47.057 Df LumenShare[32837:16e14] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x102bc19f0>
+2026-12-19 03:33:47.063 Df LumenShare[32837:16e14] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1030652c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1325 (elapsed = 0).
+2026-12-19 03:33:47.064 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-19 03:33:47.068 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-19 03:33:47.069 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-19 03:33:47.070 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-19 03:33:47.071 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-19 03:33:47.071 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-19 03:33:47.072 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-19 03:33:47.072 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-19 03:33:47.073 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-19 03:33:47.074 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-19 03:33:47.074 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-19 03:33:47.075 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-19 03:33:47.076 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-19 03:33:47.076 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-19 03:33:47.076 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-19 03:33:47.077 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-19 03:33:47.077 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-19 03:33:47.078 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-19 03:33:47.079 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-19 03:33:47.079 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-19 03:33:47.080 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-19 03:33:47.080 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-19 03:33:47.080 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-19 03:33:47.081 Df LumenShare[32837:16e14] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-19 03:33:47.087 Df LumenShare[32837:16e12] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-19 03:33:47.092 Df LumenShare[32837:16e12] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-19 03:33:47.092 Df LumenShare[32837:16e12] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-19 03:33:47.093 Df LumenShare[32837:16e12] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-19 03:33:47.094 Df LumenShare[32837:16e12] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x1030a53c0; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-19 03:33:47.095 Df LumenShare[32837:16e12] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x103098b40 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-19 03:33:47.095 Df LumenShare[32837:16e12] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x103098b40 com.apple.frontboard.systemappservices> sent handshake
+2026-12-19 03:33:47.095 Df LumenShare[32837:16e12] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x1030a5900>
+2026-12-19 03:33:47.102 Df LumenShare[32837:16e12] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x103110780> for initial
+2026-12-19 03:33:47.102 Df LumenShare[32837:16e12] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x103110780> for CADisplay KVO
+2026-12-19 03:33:47.104 Df LumenShare[32837:16e12] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-19 03:33:47.104 Df LumenShare[32837:16e12] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-19 03:33:48.011 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXCommon] AX Start server
+2026-12-19 03:33:48.012 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXCommon] AX Begin loading server
+2026-12-19 03:33:48.021 A  LumenShare[32837:16e14] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-19 03:33:48.035 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXAppAccessibility] Started AXRuntime server. SystemApp=0
+2026-12-19 03:33:48.036 Df LumenShare[32837:16e12] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-19 03:33:48.036 Df LumenShare[32837:16e12] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-19 03:33:48.036 Df LumenShare[32837:16e12] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-19 03:33:48.037 Df LumenShare[32837:16e12] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-19 03:33:48.038 Df LumenShare[32837:16e12] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 1024 -> 0; animating application lifecycle event: 0
+2026-12-19 03:33:48.040 Df LumenShare[32837:16e12] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-19 03:33:48.040 Df LumenShare[32837:16e12] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-19 03:33:48.041 Df LumenShare[32837:16e12] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-19 03:33:48.041 Df LumenShare[32837:16e12] [com.apple.xpc:connection] [0x103110000] activating connection: mach=false listener=true peer=false name=se.earmind.app.share
+2026-12-19 03:33:48.096 Df LumenShare[32837:16e17] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-19 03:33:48.192 Df LumenShare[32837:16e17] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x1030652c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1325 (elapsed = 1), _expireHandler: (null)
+2026-12-19 03:33:48.192 Df LumenShare[32837:16e17] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x102bc19f0> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x1030652c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1325 (elapsed = 1))
+2026-12-19 03:33:48.192 Df LumenShare[32837:16e17] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x102bc19f0> for task identifier: 1
+2026-12-19 03:33:48.338 Df LumenShare[32837:16e15] [com.apple.xpc:connection] [0x103258000] activating connection: mach=false listener=false peer=true name=se.earmind.app.share.peer[31247].0x103258000
+2026-12-19 03:33:48.338 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXAppAccessibility] Loading settings loader: (system: 0)
+2026-12-19 03:33:48.339 I  LumenShare[32837:16e15] [com.apple.PlugInKit:lifecycle] se.earmind.app.share: will be managed by runningboard
+2026-12-19 03:33:48.339 Df LumenShare[32837:16e15] [com.apple.PlugInKit:lifecycle] [u 68753484-DE3C-460C-AAAE-D88545C3BC42] [(null)((null))] Prepare received as euid = 501, uid = 501, (persona not available)
+2026-12-19 03:33:48.341 Df LumenShare[32837:16e15] [com.apple.PlugInKit:lifecycle] [u A15FB3EA-A85A-42DA-BB28-2B377DF76AD6] [se.earmind.app.share(1.0.0)] Set sole personality.
+2026-12-19 03:33:48.342 Df LumenShare[32837:16e15] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-19 03:33:48.344 Df LumenShare[32837:16e15] [com.apple.PlugInKit:lifecycle] [u A15FB3EA-A85A-42DA-BB28-2B377DF76AD6] [se.earmind.app.share(1.0.0)] Begin using received as euid = 501, uid = 501, (persona not available)
+2026-12-19 03:33:48.344 Df LumenShare[32837:16e16] [com.apple.xpc:connection] [0x103110b40] readying connection: mach=true listener=true peer=false name=se.earmind.app.share.viewservice
+2026-12-19 03:33:48.344 Df LumenShare[32837:16e16] [com.apple.UIKit:ViewServiceSessionManager] Starting connection listener with name se.earmind.app.share.viewservice
+2026-12-19 03:33:48.346 Df LumenShare[32837:16e16] [com.apple.FrontBoard:ProcessWorkspace] This process will acquire finish-task workspace self-assertions.
+2026-12-19 03:33:48.347 Df LumenShare[32837:16e15] [com.apple.FrontBoard:Common] no previous workspace connections state - initializing
+2026-12-19 03:33:48.347 Df LumenShare[32837:16e16] [com.apple.FrontBoard:ProcessWorkspace] Registering Source for 32837 : <FBWorkspaceEventDispatcherSource: 0x103027d80>
+2026-12-19 03:33:48.347 Df LumenShare[32837:16e16] [com.apple.FrontBoard:ProcessWorkspace] [xpcservice<se.earmind.app.share>:32837] Registering event dispatcher at init
+2026-12-19 03:33:48.347 Df LumenShare[32837:16e16] [com.apple.FrontBoard:ProcessWorkspace] Created <FBWorkspace: 0x1030990e0; <FBApplicationProcess: 0x103258180; xpcservice<se.earmind.app.share>:32837(v1020D)>>
+2026-12-19 03:33:48.348 Df LumenShare[32837:16e16] [com.apple.FrontBoard:Process] Bootstrapping xpcservice<se.earmind.app.share>
+2026-12-19 03:33:48.348 Df LumenShare[32837:16e16] [com.apple.FrontBoard:Process] [xpcservice<se.earmind.app.share>:32837] Bootstrap success!
+2026-12-19 03:33:48.350 Df LumenShare[32837:16e16] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2026-12-19 03:33:48.350 Df LumenShare[32837:16e16] [com.apple.xpc:connection] [0x1031112c0] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-19 03:33:48.352 Df LumenShare[32837:16e16] [com.apple.runningboard:process] Hit the server for a process handle 635f95500008045 that resolved to: [xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}:32837]
+2026-12-19 03:33:48.352 Df LumenShare[32837:16e16] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-19 03:33:48.353 Df LumenShare[32837:16e16] [com.apple.FrontBoard:ProcessWorkspace] [xpcservice<se.earmind.app.share>:32837] Skipping workspace endpoint injector.
+2026-12-19 03:33:48.353 Df LumenShare[32837:16e15] [com.apple.FrontBoard:Process] [xpcservice<se.earmind.app.share>:32837] Connection to remote process established!
+2026-12-19 03:33:48.353 Df LumenShare[32837:16e16] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}:32837]
+2026-12-19 03:33:48.353 I  LumenShare[32837:16e16] [com.apple.runningboard:process] Subscribing to death of process 32837
+2026-12-19 03:33:48.354 Df LumenShare[32837:16e16] [com.apple.runningboard:monitor] Updating configuration of monitor M32837-1
+2026-12-19 03:33:48.355 Df LumenShare[32837:16e16] [com.apple.BoardServices:Bootstrap] initializing view-service domain com.apple.uikit.viewservice
+2026-12-19 03:33:48.355 Df LumenShare[32837:16e16] [com.apple.xpc:connection] [0x103110b40] activating connection: mach=true listener=true peer=false name=se.earmind.app.share.viewservice
+2026-12-19 03:33:48.356 Df LumenShare[32837:16e16] [com.apple.extensionkit:NSExtension] Class EXGetExtensionContextVendorClass(void) returning EXConcreteExtensionContextVendor
+2026-12-19 03:33:48.356 Df LumenShare[32837:16e16] [com.apple.xpc:connection] [0x103111400] activating connection: mach=true listener=true peer=false name=se.earmind.app.share.apple-extension-service
+2026-12-19 03:33:48.357 Df LumenShare[32837:16e16] [com.apple.extensionkit:NSExtension] Scheduling launchd after initial event
+2026-12-19 03:33:48.360 Df LumenShare[32837:16e62] [com.apple.xpc:connection] [0x103258480] activating connection: mach=false listener=false peer=true name=se.earmind.app.share.apple-extension-service.peer[31247].0x103258480
+2026-12-19 03:33:48.363 A  LumenShare[32837:16e62] (ExtensionFoundation) beginning extension request
+2026-12-19 03:33:48.363 Df LumenShare[32837:16e62] [com.apple.extensionkit:NSExtension] Class EXGetExtensionContextInternalClass(void) returning EXExtensionContextImplementation
+2026-12-19 03:33:48.364 Df LumenShare[32837:16e62] [com.apple.extensionkit:NSExtension] in _willPerformHostCallback: block ( UUID: E01405CF-C1ED-46B1-A087-F041CAD1731D error: (null) )
+2026-12-19 03:33:48.398 A  LumenShare[32837:16e14] (RunningBoardServices) didChangeInheritances
+2026-12-19 03:33:48.398 Df LumenShare[32837:16e14] [com.apple.BoardServices:XPCErrors] [C:2] Alloc 31247:FBWorkspace-com.apple.mobilesafari
+2026-12-19 03:33:48.398 Df LumenShare[32837:16e14] [com.apple.xpc:connection] [0x103110f00] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-19 03:33:48.399 Df LumenShare[32837:16e14] [com.apple.FrontBoard:Common] FBSWorkspace registering source: 31247:FBWorkspace-com.apple.mobilesafari
+2026-12-19 03:33:48.399 Df LumenShare[32837:16e14] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x107098660; target: 31247:FBWorkspace-com.apple.mobilesafari; service: com.apple.frontboard.workspace-service>
+2026-12-19 03:33:48.399 Df LumenShare[32837:16e14] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x1030995e0 31247:FBWorkspace-com.apple.mobilesafari> attempting immediate handshake from activate
+2026-12-19 03:33:48.399 Df LumenShare[32837:16e14] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x1030995e0 31247:FBWorkspace-com.apple.mobilesafari> sent handshake
+2026-12-19 03:33:48.405 Df LumenShare[32837:16e16] (libxpc.dylib) Could not get attrs using bssendp for connection com.apple.xpc.anonymous.0x103110f00, pid -1: 135: Process is not managed
+2026-12-19 03:33:48.418 Df LumenShare[32837:16e12] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-19 03:33:48.526 Df LumenShare[32837:16e16] [com.apple.BoardServices:XPCErrors] [S:3] Alloc se.earmind.app.share.viewservice
+2026-12-19 03:33:48.526 Df LumenShare[32837:16e16] [com.apple.xpc:connection] [0x103258780] activating connection: mach=false listener=false peer=true name=se.earmind.app.share.viewservice.peer[31247].0x103258780
+2026-12-19 03:33:48.526 I  LumenShare[32837:16e16] [com.apple.FrontBoard:Common] FBWorkspaceDomain: Enqueuing new direct workspace connection 0x10334ddb0 with remoteToken=<BSAuditToken: 0x1033e9740; AUID: 501; EUID: 501; EGID: 20; RUID: 501; RGID: 20; PID: 31247; ASID: 100012; PIDVersion: 62902>
+2026-12-19 03:33:48.527 Df LumenShare[32837:16e16] [com.apple.FrontBoard:Common] FBSWorkspace registering source: 31247(0x10334ddb0)
+2026-12-19 03:33:48.527 Df LumenShare[32837:16e16] [com.apple.FrontBoard:Common] FBSWorkspace connected to peer : 31247(0x10334ddb0)
+2026-12-19 03:33:48.527 Df LumenShare[32837:16e16] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x1030997c0 31247(0x10334ddb0)> attempting immediate handshake from activate
+2026-12-19 03:33:48.527 Df LumenShare[32837:16e16] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x1030997c0 31247(0x10334ddb0)> sent handshake
+2026-12-19 03:33:48.528 Df LumenShare[32837:16e15] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIViewServiceSceneSettings> on FBSSceneSettings
+2026-12-19 03:33:48.528 Df LumenShare[32837:16e15] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIViewServiceClientSettings> on FBSSceneClientSettings
+2026-12-19 03:33:48.529 Df LumenShare[32837:16e15] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-19 03:33:48.550 Df LumenShare[32837:16e15] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-19 03:33:48.553 Df LumenShare[32837:16e15] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-19 03:33:48.557 I  LumenShare[32837:16e15] [com.apple.FrontBoard:Common] [FBSScene] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE] Created client agent: <UIApplicationSceneClientAgent: 0x1031a52b0>
+2026-12-19 03:33:48.574 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneScrollPocketSettings> on FBSSceneSettings
+2026-12-19 03:33:48.574 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneScrollPocketClientSettings> on FBSSceneClientSettings
+2026-12-19 03:33:48.575 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-19 03:33:48.575 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneExternalSettingsModifierSettingsExtension on FBSSceneSettings
+2026-12-19 03:33:48.576 I  LumenShare[32837:16e12] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "app_launch_measurement: pageins recording enabled" ID:(null) target:32837>
+2026-12-19 03:33:48.576 Df LumenShare[32837:16e12] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-19 03:33:48.582 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-19 03:33:48.584 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:48.587 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:48.588 Df LumenShare[32837:16e12] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x107117330>; with scene: <_UIHostedWindowScene: 0x107033700>
+2026-12-19 03:33:48.590 Df LumenShare[32837:16e12] [com.apple.BacklightServices:scenes] 0x103386160 setDelegate:<0x103385ec0 _UIBacklightEnvironment> hasDelegate:YES for environment:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:48.591 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:48.591 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDeferring] [0x107114150] Initialized with scene: <_UIHostedWindowScene: 0x107033700>; behavior: <_UIEventDeferringBehavior_iOS: 0x10718d6a0>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-19 03:33:48.592 Df LumenShare[32837:16e12] [com.apple.BoardServices:XPCErrors] [C:4] Alloc com.apple.backboard.hid-services.xpc
+2026-12-19 03:33:48.592 Df LumenShare[32837:16e12] [com.apple.xpc:connection] [0x103111540] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-19 03:33:48.595 Df LumenShare[32837:16e12] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x103044f60; process scope; status: none> was:none
+2026-12-19 03:33:48.595 Df LumenShare[32837:16e71] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-19 03:33:48.610 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-19 03:33:48.610 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:48.611 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:48.614 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:48.615 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] Configuring view service scene for 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE:
+2026-12-19 03:33:48.654 Df LumenShare[32837:16e16] [com.apple.xpc:connection] [0x103111e00] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-19 03:33:48.686 Df LumenShare[32837:16e12] [com.apple.UIKit:_UIVisualStyleRegistry] Warning: no visual style classes have been registered at all.
+2026-12-19 03:33:48.686 Df LumenShare[32837:16e12] [com.apple.UIKit:_UIVisualStyleRegistry] Warning: no visual style classes have been registered at all.
+2026-12-19 03:33:48.686 Df LumenShare[32837:16e12] [com.apple.UIKit:_UIVisualStyleRegistry] Note: no default visual style class registered as fallback for stylable class UIActivityIndicatorView
+2026-12-19 03:33:48.686 Df LumenShare[32837:16e12] [com.apple.UIKit:_UIVisualStyleRegistry] Note: no default visual style class registered as fallback for stylable class UIActivityIndicatorView
+2026-12-19 03:33:48.725 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] <_UIViewServiceRootViewController: 0x103114400>: Set materialized view controller: <LumenShare.ShareViewController: 0x10319c000>
+2026-12-19 03:33:48.732 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXAppAccessibility] Presentation controller doesn't modalize: <_UIRootPresentationController: 0x102bc8ef0>
+2026-12-19 03:33:48.760 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-19 03:33:48.762 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] _UIHostedWindowScene: 0x107033700: Window became key in scene: UIWindow: 0x103114800; contextId: 0xC68D3B5A: reason: _UIHostedWindowScene: 0x107033700: Window requested to become key in scene: 0x103114800
+2026-12-19 03:33:48.762 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x107033700; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x103114800; reason: _UIHostedWindowScene: 0x107033700: Window requested to become key in scene: 0x103114800
+2026-12-19 03:33:48.763 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x103114800; contextId: 0xC68D3B5A; scene identity: 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:48.763 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDeferring] [0x107114150] Begin local event deferring requested for token: 0x1030468e0; environments: 1; reason: _UIHostedWindowScene: 0x107033700: Begin event deferring in keyboardFocus for window: 0x103114800
+2026-12-19 03:33:48.764 Df LumenShare[32837:16e71] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-19 03:33:48.764 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] Skipping auxiliary connection for 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE: <LumenShare.ShareViewController: 0x10319c000>
+2026-12-19 03:33:48.767 A  LumenShare[32837:16e12] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-19 03:33:48.768 Df LumenShare[32837:16e12] [com.apple.containermanager:xpc] Requesting app group container lookup; identifier = group.se.earmind.app, euid = 501, uid = 501, platform = 7
+2026-12-19 03:33:48.786 Df LumenShare[32837:16e12] [com.apple.containermanager:sandbox] Consumed sandbox extension; path = [/Users/runner/Library/Developer/CoreSimulator/Devices/8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F/data/Containers/Shared/AppGroup/0364462C-BF18-4EB5-A59C-4FA5482F0CB2], handle = 0
+2026-12-19 03:33:48.796 Df LumenShare[32837:16e12] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-19 03:33:48.814 Df LumenShare[32837:16e12] [com.apple.UIKit:Orientation] <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE) Scene updated orientation preferences: none -> ( Pu Ll Lr )
+2026-12-19 03:33:48.826 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] <_UIViewServiceRootViewController: 0x103114400>: Installed materialized view controller in hierarchy: <LumenShare.ShareViewController: 0x10319c000>
+2026-12-19 03:33:48.828 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:48.829 Df LumenShare[32837:16e12] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 0 -> 4096; animating application lifecycle event: 0
+2026-12-19 03:33:48.830 Df LumenShare[32837:16e12] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 4096 -> 4096; animating application lifecycle event: 0
+2026-12-19 03:33:48.830 Df LumenShare[32837:16e12] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4096 -> 0; animating application lifecycle event: 0
+2026-12-19 03:33:48.830 Df LumenShare[32837:16e12] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-19 03:33:48.831 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:48.831 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:48.836 Df LumenShare[32837:16e12] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2026-12-19 03:33:48.983 Df LumenShare[32837:16e12] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-19 03:33:48.998 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (4002) <private>
+2026-12-19 03:33:49.044 Df LumenShare[32837:16e12] [com.apple.BackBoard:Display] [FBSDisplaySource 1-1] silently connecting raw configuration: <FBSDisplayConfiguration: 0x1030d0a00; Main; mode: "402x874@3x 60Hz p3 SDR">
+2026-12-19 03:33:49.045 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did post notification. notification:  (4002) error:0 data:<private>
+2026-12-19 03:33:49.088 Df LumenShare[32837:16e12] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-19 03:33:49.088 A  LumenShare[32837:16e62] (RunningBoardServices) didChangeInheritances
+2026-12-19 03:33:49.089 Df LumenShare[32837:16e12] [com.apple.xpc:connection] [0x107248280] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-19 03:33:49.090 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:49.091 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:49.091 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:49.103 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:49.104 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneClient] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE] Received action(s) for "_UIViewServiceSceneExtension": _UIViewServiceHostAppearanceAction
+2026-12-19 03:33:49.104 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] Appearance transition willAppearAnimated for 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:49.104 Df LumenShare[32837:16e12] [com.apple.FrontBoard:Common] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE] Component <_UIViewServiceClientSceneComponent: 0x103385b30> handled action(s): <_UIViewServiceHostAppearanceAction: 0x10718f7e0>
+2026-12-19 03:33:49.105 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneClient] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE] Received action(s): _UISceneHostingViewAppearanceActionHostToClient
+2026-12-19 03:33:49.105 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:49.106 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-19 03:33:49.108 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:49.108 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:49.108 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Scene did update interface style to 1, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:49.108 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Push traits update to screen for new style 1, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:49.115 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:49.116 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:33:49.118 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:49.119 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:49.119 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:49.119 Df LumenShare[32837:16e12] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-19 03:33:49.122 I  LumenShare[32837:16e62] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "systemAnimationFence" ID:(null) target:32837>
+2026-12-19 03:33:49.127 I  LumenShare[32837:16e62] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "systemAnimationFence" ID:(null) target:32837>
+2026-12-19 03:33:49.131 I  LumenShare[32837:16e62] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "systemAnimationFence" ID:(null) target:32837>
+2026-12-19 03:33:49.135 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-19 03:33:49.135 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-19 03:33:49.137 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-19 03:33:49.191 Df LumenShare[32837:16e12] [com.apple.network:activity] Unsetting the global parent activity (null)
+2026-12-19 03:33:49.230 Df LumenShare[32837:16e12] [com.apple.network:activity] Unset the global parent activity
+2026-12-19 03:33:49.230 Df LumenShare[32837:16e12] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-19 03:33:49.648 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneClient] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE] Received action(s) for "_UIViewServiceSceneExtension": _UIViewServiceHostAppearanceAction
+2026-12-19 03:33:49.657 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (4002) <private>
+2026-12-19 03:33:49.658 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] Appearance transition didAppear for 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:33:49.658 Df LumenShare[32837:16e12] [com.apple.FrontBoard:Common] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE] Component <_UIViewServiceClientSceneComponent: 0x103385b30> handled action(s): <_UIViewServiceHostAppearanceAction: 0x1073b4640>
+2026-12-19 03:33:49.658 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did post notification. notification:  (4002) error:0 data:<private>
+2026-12-19 03:33:49.660 A  LumenShare[32837:16e12] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-19 03:33:49.660 Df LumenShare[32837:16e12] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-19 03:33:49.667 A  LumenShare[32837:16e12] (libsystem_trace.dylib) Activity for state dumps
+2026-12-19 03:33:49.667 F  LumenShare[32837:16e12] [com.apple.extensionkit:default] -[_EXSinkLoadOperator loadItemForTypeIdentifier:completionHandler:expectedValueClass:options:] nil expectedValueClass allowing {(
+    NSURL,
+    UIImage,
+    NSValue,
+    NSData,
+    NSDictionary,
+    NSString,
+    NSMutableString,
+    NSArray,
+    NSNumber,
+    CKShare,
+    _EXItemProviderSandboxedResource,
+    NSDate,
+    NSMutableData,
+    DDRemoteActionContext,
+    NSUUID,
+    NSMutableArray,
+    NSError,
+    NSMutableDictionary
+)}
+2026-12-19 03:33:49.668 Df LumenShare[32837:16e12] [com.apple.xpc:connection] [0x10724b700] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-19 03:33:49.680 A  LumenShare[32837:16e12] (ExtensionFoundation) opening URL
+2026-12-19 03:33:49.680 A  LumenShare[32837:16e12] (ExtensionFoundation) opening URL completion
+2026-12-19 03:33:49.684 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (1000) <private>
+2026-12-19 03:33:49.704 Df LumenShare[32837:16e12] (Foundation) void * _Nullable NSMapGet(NSMapTable * _Nonnull, const void * _Nullable): map table argument is NULL
+2026-12-19 03:33:49.705 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did post notification. notification:  (1000) error:0 data:<private>
+2026-12-19 03:33:50.575 I  LumenShare[32837:16e17] [com.apple.Accessibility:AXLoading] Initial load did occur LumenShare
+2026-12-19 03:33:50.576 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXLoading] UIApp ax initialize
+2026-12-19 03:33:50.576 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXLoading] Load system app 0
+2026-12-19 03:33:50.576 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (3031) <private>
+2026-12-19 03:33:50.576 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did post notification. notification:  (3031) error:0 data:<private>
+2026-12-19 03:33:51.179 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXAppAccessibility] Presentation controller doesn't modalize: <_UIRootPresentationController: 0x102bc8ef0>
+2026-12-19 03:34:01.335 E  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeCommon] Unknown client: LumenShare
+2026-12-19 03:34:01.389 Df LumenShare[32837:16e12] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:34:01.390 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0c00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-19 03:34:01.390 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-19 03:34:01.390 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x103114800>; contextId: 0xC68D3B5A
+2026-12-19 03:34:01.395 A  LumenShare[32837:16e12] (UIKitCore) send control actions
+2026-12-19 03:34:01.413 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0c00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-19 03:34:01.428 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0c00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-19 03:34:01.446 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0c00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-19 03:34:01.468 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0c00; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-19 03:34:01.468 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-19 03:34:01.468 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x103114800>; contextId: 0xC68D3B5A
+2026-12-19 03:34:01.469 A  LumenShare[32837:16e12] (UIKitCore) send control actions
+2026-12-19 03:34:01.470 Df LumenShare[32837:16e12] [com.apple.extensionkit:NSExtension] preparing to call _completeRequestReturningItems:forExtensionContextWithUUID: UUID: E01405CF-C1ED-46B1-A087-F041CAD1731D
+2026-12-19 03:34:01.470 A  LumenShare[32837:16e12] (ExtensionFoundation) completing request
+2026-12-19 03:34:01.471 A  LumenShare[32837:16e12] (ExtensionFoundation) completing request - consume items
+2026-12-19 03:34:01.471 A  LumenShare[32837:16e12] (ExtensionFoundation) completing request - completion part 1
+2026-12-19 03:34:01.473 A  LumenShare[32837:16e12] (ExtensionFoundation) completing request - completion part 2
+2026-12-19 03:34:01.474 Df LumenShare[32837:16e12] [com.apple.extensionkit:NSExtension] call _completeRequestReturningItems:forExtensionContextWithUUID:
+2026-12-19 03:34:01.475 A  LumenShare[32837:16e12] (UIKitCore) send control actions
+2026-12-19 03:34:01.477 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (4002) <private>
+2026-12-19 03:34:01.488 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did post notification. notification:  (4002) error:0 data:<private>
+2026-12-19 03:34:01.497 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0c00; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-19 03:34:01.570 Df LumenShare[32837:16e62] [com.apple.extensionkit:NSExtension] calling out to _completeRequestReturningItemsSecondHalf
+2026-12-19 03:34:01.570 Df LumenShare[32837:16e62] [com.apple.extensionkit:NSExtension] in _NSExtensionCompleteRequestReturningItemsContinuation
+2026-12-19 03:34:01.571 A  LumenShare[32837:16e62] (ExtensionFoundation) tearing down extension context
+2026-12-19 03:34:01.571 Df LumenShare[32837:16e62] [com.apple.xpc:connection] [0x103258480] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-19 03:34:01.633 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:34:01.652 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:34:01.654 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:34:01.655 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:34:01.656 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:34:01.657 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:34:01.657 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneClient] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE] Received action(s) for "_UIViewServiceSceneExtension": _UIViewServiceHostAppearanceAction
+2026-12-19 03:34:01.659 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] Appearance transition willDisappearAnimated for 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:34:01.659 Df LumenShare[32837:16e12] [com.apple.FrontBoard:Common] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE] Component <_UIViewServiceClientSceneComponent: 0x103385b30> handled action(s): <_UIViewServiceHostAppearanceAction: 0x1073b58a0>
+2026-12-19 03:34:01.659 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneClient] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE] Received action(s): _UISceneHostingViewAppearanceActionHostToClient
+2026-12-19 03:34:01.659 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:34:01.660 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:34:01.660 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Should not send trait collection or coordinate space update, interface style 1 -> 1, <_UIHostedWindowScene: 0x107033700> (UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE)
+2026-12-19 03:34:01.660 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE  persistentID: UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:34:01.691 I  LumenShare[32837:16e16] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "systemAnimationFence" ID:(null) target:32837>
+2026-12-19 03:34:01.712 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDeferring] [0x107114150] End local event deferring requested for token: 0x1030468e0; environments: 1; reason: _UIHostedWindowScene: 0x107033700: end event deferring for scene invalidation
+2026-12-19 03:34:01.713 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDeferring] [0x107114150] Removing all event deferring rules for reason: _UIEventDeferringManager: 0x107114150: removing all deferring rules due to scene invalidation: 0x107033700
+2026-12-19 03:34:01.713 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] Scene will invalidate: _UIHostedWindowScene: 0x107033700; scene identity: 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-95949CA7-701E-4BA3-8EE0-64DB796F0FFE
+2026-12-19 03:34:01.716 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x107033700; evaluatedKeyWindowScene: 0x0; currentApplicationKeyWindow: 0x103114800; evaluatedApplicationKeyWindow: 0x0; reason: _UIHostedWindowScene: 0x107033700: Window scene was invalidated
+2026-12-19 03:34:01.717 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] Window did become application key: (nil): 0x0; contextId: 0x0; scene identity: (nil)
+2026-12-19 03:34:01.717 Df LumenShare[32837:16e12] [com.apple.UIKit:HomeAffordanceObservation] Resetting home affordance notifier: <_UIHomeAffordanceSceneNotifier: 0x107117330; observers.count: 0>; for invalidating scene: <_UIHostedWindowScene: 0x107033700>
+2026-12-19 03:34:01.717 Df LumenShare[32837:16e12] [com.apple.UIKit:EventEnvironment] Enqueuing clear events of window: <UIWindow: 0x103114800>; contextId: 0x0
+2026-12-19 03:34:01.722 Df LumenShare[32837:16e12] [com.apple.UIKit:EventEnvironment] Performing clear events of window: <UIWindow: 0x103114800>; contextId: 0x0
+2026-12-19 03:34:01.726 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: (null)  persistentID: (null)
+2026-12-19 03:34:01.727 Df LumenShare[32837:16e12] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 0 -> 4096; animating application lifecycle event: 0
+2026-12-19 03:34:01.730 Df LumenShare[32837:16e12] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 4096 -> 6144; animating application lifecycle event: 0
+2026-12-19 03:34:01.730 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: _UIRemoteKeyboard XPC disconnection, expirationHandler: (null)
+2026-12-19 03:34:01.730 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-19 03:34:01.730 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-19 03:34:01.730 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x1090a8140>
+2026-12-19 03:34:01.730 I  LumenShare[32837:16e12] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "Shared Background Assertion 1 for se.earmind.app.share" ID:(null) target:32837>
+2026-12-19 03:34:01.731 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1090a8140>
+2026-12-19 03:34:01.731 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1033ed680>: taskID = 2, taskName = _UIRemoteKeyboard XPC disconnection, creationTime = 1340 (elapsed = 0).
+2026-12-19 03:34:01.732 Df LumenShare[32837:16e12] [com.apple.KeyboardArbiter:Client] se.earmind.app.share(32837) invalidateConnection (appDidSuspend)
+2026-12-19 03:34:01.732 Df LumenShare[32837:16e12] [com.apple.xpc:connection] [0x107248280] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-19 03:34:01.735 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: com.apple.asset_manager.cache_resource_cleanup, expirationHandler: <__NSMallocBlock__: 0x10710c480>
+2026-12-19 03:34:01.735 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x1090a8140>
+2026-12-19 03:34:01.735 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1090a8140>
+2026-12-19 03:34:01.735 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 3, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0).
+2026-12-19 03:34:01.736 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 3
+2026-12-19 03:34:01.736 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 3 and description: <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 3, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0), _expireHandler: <__NSMallocBlock__: 0x10710c480>
+2026-12-19 03:34:01.736 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1090a8140> (used by background task with identifier 3: <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 3, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0))
+2026-12-19 03:34:01.736 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: com.apple.asset_manager.cache_resource_cleanup, expirationHandler: <__NSMallocBlock__: 0x10710c480>
+2026-12-19 03:34:01.736 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x1090a8140>
+2026-12-19 03:34:01.737 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1090a8140>
+2026-12-19 03:34:01.737 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 4, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0).
+2026-12-19 03:34:01.737 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 4
+2026-12-19 03:34:01.737 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 4 and description: <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 4, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0), _expireHandler: <__NSMallocBlock__: 0x10710c480>
+2026-12-19 03:34:01.737 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1090a8140> (used by background task with identifier 4: <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 4, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0))
+2026-12-19 03:34:01.738 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: com.apple.asset_manager.cache_resource_cleanup, expirationHandler: <__NSMallocBlock__: 0x10710c480>
+2026-12-19 03:34:01.738 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x1090a8140>
+2026-12-19 03:34:01.738 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1090a8140>
+2026-12-19 03:34:01.738 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 5, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0).
+2026-12-19 03:34:01.738 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 5
+2026-12-19 03:34:01.738 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 5 and description: <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 5, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0), _expireHandler: <__NSMallocBlock__: 0x10710c480>
+2026-12-19 03:34:01.738 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1090a8140> (used by background task with identifier 5: <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 5, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0))
+2026-12-19 03:34:01.738 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: com.apple.asset_manager.cache_resource_cleanup, expirationHandler: <__NSMallocBlock__: 0x10710eaf0>
+2026-12-19 03:34:01.739 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x1090a8140>
+2026-12-19 03:34:01.739 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1090a8140>
+2026-12-19 03:34:01.739 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 6, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0).
+2026-12-19 03:34:01.739 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 6
+2026-12-19 03:34:01.739 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 6 and description: <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 6, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0), _expireHandler: <__NSMallocBlock__: 0x10710eaf0>
+2026-12-19 03:34:01.739 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1090a8140> (used by background task with identifier 6: <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 6, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0))
+2026-12-19 03:34:01.739 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: com.apple.asset_manager.cache_resource_cleanup, expirationHandler: <__NSMallocBlock__: 0x10710eaf0>
+2026-12-19 03:34:01.739 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x1090a8140>
+2026-12-19 03:34:01.739 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1090a8140>
+2026-12-19 03:34:01.739 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 7, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0).
+2026-12-19 03:34:01.739 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 7
+2026-12-19 03:34:01.739 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 7 and description: <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 7, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0), _expireHandler: <__NSMallocBlock__: 0x10710eaf0>
+2026-12-19 03:34:01.740 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1090a8140> (used by background task with identifier 7: <_UIBackgroundTaskInfo: 0x1033ed840>: taskID = 7, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1340 (elapsed = 0))
+2026-12-19 03:34:01.740 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDeferring] [0x10710a990] Initialized with scene: <_UIHostedWindowScene: 0x107033700>; behavior: <_UIEventDeferringBehavior_iOS: 0x1073b7a80>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-19 03:34:01.742 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (1025) <private>
+2026-12-19 03:34:01.742 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (1025) <private>
+2026-12-19 03:34:01.742 Df LumenShare[32837:16e12] [com.apple.UIKit:UpdateScheduler] Target list changed:
+2026-12-19 03:34:01.743 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-19 03:34:01.743 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x1033ed680>: taskID = 2, taskName = _UIRemoteKeyboard XPC disconnection, creationTime = 1340 (elapsed = 0), _expireHandler: (null)
+2026-12-19 03:34:01.743 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1090a8140> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x1033ed680>: taskID = 2, taskName = _UIRemoteKeyboard XPC disconnection, creationTime = 1340 (elapsed = 0))
+2026-12-19 03:34:01.743 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x1090a8140> for task identifier: 2
+2026-12-19 03:34:01.743 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did not post. Not allowed. notification:  (1025) data:<private>
+2026-12-19 03:34:01.750 I  LumenShare[32837:16e16] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "systemAnimationFence" ID:(null) target:32837>
+2026-12-19 03:34:01.803 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (4002) <private>
+2026-12-19 03:34:01.815 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did not post. Not allowed. notification:  (4002) data:<private>
+2026-12-19 03:34:02.157 A  LumenShare[32837:16e16] (RunningBoardServices) didChangeInheritances
+2026-12-19 03:34:09.557 Df Lumen[33538:174dd] [se.earmind.app:answer] Auth: at start the account on this phone is 7c6183e2
+2026-12-19 03:34:09.754 I  Lumen[33538:174dd] [se.earmind.app:repetition] Share: waits B8AB5F6D-BAA3-440C-9FBD-DF550AC921A0 (1 folders, 0 swept)
+2026-12-19 03:34:12.540 I  Lumen[33538:174dd] [se.earmind.app:repetition] Share: field sees B8AB5F6D-BAA3-440C-9FBD-DF550AC921A0
+2026-12-19 03:34:12.544 I  Lumen[33538:174dd] [se.earmind.app:repetition] Share: field waits (a sheet over the app, or the app not in front)
+2026-12-19 03:34:14.074 I  Lumen[33538:174dd] [se.earmind.app:app] Launch: first screen after 10009 ms
+2026-12-19 03:34:14.078 I  Lumen[33538:174dd] [se.earmind.app:diagnostics] Launch: first screen after 10009 ms
+2026-12-19 03:34:14.326 I  Lumen[33538:174dd] [se.earmind.app:repetition] Share: waits B8AB5F6D-BAA3-440C-9FBD-DF550AC921A0 (1 folders, 0 swept)
+2026-12-19 03:34:14.780 I  Lumen[33538:174dd] [se.earmind.app:repetition] Share: taken by the field (text 0 characters, link true, 0 files, 0 pages)
+2026-12-19 03:34:14.781 I  Lumen[33538:174dd] [se.earmind.app:repetition] Share: placed (text 0, link 1, pages 0, files 0)
+2026-12-19 03:34:15.074 I  Lumen[33538:174dd] [se.earmind.app:answer] warm answer: HTTP 204
+2026-12-19 03:34:15.620 I  Lumen[33538:174dd] [se.earmind.app:answer] warm tts: HTTP 204
+2026-12-19 03:34:15.890 I  Lumen[33538:174dd] [se.earmind.app:repetition] fetch-url: 200, 156 characters
+2026-12-19 03:35:13.478 Df LumenShare[32837:18083] [com.apple.xpc:connection] [0x103258d80] activating connection: mach=false listener=false peer=true name=se.earmind.app.share.apple-extension-service.peer[31247].0x103258d80
+2026-12-19 03:35:13.483 A  LumenShare[32837:18b2f] (ExtensionFoundation) beginning extension request
+2026-12-19 03:35:13.484 Df LumenShare[32837:18b2f] [com.apple.extensionkit:NSExtension] in _willPerformHostCallback: block ( UUID: AAC1DA2F-73D4-4069-BA09-4C893AE4F87D error: (null) )
+2026-12-19 03:35:13.530 I  LumenShare[32837:18b2f] [com.apple.FrontBoard:Common] [FBSScene] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944] Created client agent: <UIApplicationSceneClientAgent: 0x1031a52b0>
+2026-12-19 03:35:13.533 I  LumenShare[32837:16e12] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "app_launch_measurement: pageins recording enabled" ID:(null) target:32837>
+2026-12-19 03:35:13.533 Df LumenShare[32837:16e12] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-19 03:35:13.537 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.538 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.538 Df LumenShare[32837:16e12] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x10710a1b0>; with scene: <_UIHostedWindowScene: 0x10721d680>
+2026-12-19 03:35:13.538 Df LumenShare[32837:16e12] [com.apple.BacklightServices:scenes] 0x109059cb0 setDelegate:<0x109059a10 _UIBacklightEnvironment> hasDelegate:YES for environment:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.540 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.540 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDeferring] [0x10710a530] Initialized with scene: <_UIHostedWindowScene: 0x10721d680>; behavior: <_UIEventDeferringBehavior_iOS: 0x1073b4360>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-19 03:35:13.540 Df LumenShare[32837:16e12] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x103388d80; process scope; status: none> was:none
+2026-12-19 03:35:13.540 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.541 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.541 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.542 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] Configuring view service scene for 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944:
+2026-12-19 03:35:13.547 Df LumenShare[32837:16e12] [com.apple.UIKit:_UIVisualStyleRegistry] Warning: no visual style classes have been registered at all.
+2026-12-19 03:35:13.547 Df LumenShare[32837:16e12] [com.apple.UIKit:_UIVisualStyleRegistry] Warning: no visual style classes have been registered at all.
+2026-12-19 03:35:13.547 Df LumenShare[32837:16e12] [com.apple.UIKit:_UIVisualStyleRegistry] Note: no default visual style class registered as fallback for stylable class UIActivityIndicatorView
+2026-12-19 03:35:13.547 Df LumenShare[32837:16e12] [com.apple.UIKit:_UIVisualStyleRegistry] Note: no default visual style class registered as fallback for stylable class UIActivityIndicatorView
+2026-12-19 03:35:13.579 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] <_UIViewServiceRootViewController: 0x103114800>: Set materialized view controller: <LumenShare.ShareViewController: 0x10319c000>
+2026-12-19 03:35:13.582 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXAppAccessibility] Presentation controller doesn't modalize: <_UIRootPresentationController: 0x1073cc300>
+2026-12-19 03:35:13.586 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] _UIHostedWindowScene: 0x10721d680: Window became key in scene: UIWindow: 0x103114400; contextId: 0xB0A9FC33: reason: _UIHostedWindowScene: 0x10721d680: Window requested to become key in scene: 0x103114400
+2026-12-19 03:35:13.586 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10721d680; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x103114400; reason: _UIHostedWindowScene: 0x10721d680: Window requested to become key in scene: 0x103114400
+2026-12-19 03:35:13.587 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x103114400; contextId: 0xB0A9FC33; scene identity: 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.587 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDeferring] [0x10710a530] Begin local event deferring requested for token: 0x103388840; environments: 1; reason: _UIHostedWindowScene: 0x10721d680: Begin event deferring in keyboardFocus for window: 0x103114400
+2026-12-19 03:35:13.587 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] Skipping auxiliary connection for 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944: <LumenShare.ShareViewController: 0x10319c000>
+2026-12-19 03:35:13.593 Df LumenShare[32837:16e12] [com.apple.UIKit:Orientation] <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944) Scene updated orientation preferences: none -> ( Pu Ll Lr )
+2026-12-19 03:35:13.594 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] <_UIViewServiceRootViewController: 0x103114800>: Installed materialized view controller in hierarchy: <LumenShare.ShareViewController: 0x10319c000>
+2026-12-19 03:35:13.594 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.594 Df LumenShare[32837:16e12] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 12; deactivation reasons: 6144
+2026-12-19 03:35:13.594 Df LumenShare[32837:16e12] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6144 -> 4096; animating application lifecycle event: 0
+2026-12-19 03:35:13.595 Df LumenShare[32837:16e12] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4096 -> 0; animating application lifecycle event: 0
+2026-12-19 03:35:13.595 Df LumenShare[32837:16e12] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-19 03:35:13.596 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.597 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.637 Df LumenShare[32837:16e12] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-19 03:35:13.639 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (4002) <private>
+2026-12-19 03:35:13.640 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did post notification. notification:  (4002) error:0 data:<private>
+2026-12-19 03:35:13.641 Df LumenShare[32837:16e12] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-19 03:35:13.641 Df LumenShare[32837:16e12] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-19 03:35:13.642 Df LumenShare[32837:16e12] [com.apple.xpc:connection] [0x1090c8280] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-19 03:35:13.650 Df LumenShare[32837:16e12] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-19 03:35:13.651 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-19 03:35:13.651 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-19 03:35:13.697 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.697 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.697 I  LumenShare[32837:18b2f] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "systemAnimationFence" ID:(null) target:32837>
+2026-12-19 03:35:13.704 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.715 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.715 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneClient] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944] Received action(s) for "_UIViewServiceSceneExtension": _UIViewServiceHostAppearanceAction
+2026-12-19 03:35:13.716 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] Appearance transition willAppearAnimated for 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.716 Df LumenShare[32837:16e12] [com.apple.FrontBoard:Common] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944] Component <_UIViewServiceClientSceneComponent: 0x109059ef0> handled action(s): <_UIViewServiceHostAppearanceAction: 0x1073b7fe0>
+2026-12-19 03:35:13.718 I  LumenShare[32837:18b2f] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "systemAnimationFence" ID:(null) target:32837>
+2026-12-19 03:35:13.718 I  LumenShare[32837:18b2f] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "systemAnimationFence" ID:(null) target:32837>
+2026-12-19 03:35:13.736 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneClient] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944] Received action(s): _UISceneHostingViewAppearanceActionHostToClient
+2026-12-19 03:35:13.736 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.737 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.743 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 0, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.747 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.747 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.747 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Scene did update interface style to 1, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.750 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Push traits update to screen for new style 1, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.752 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:13.754 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.755 I  LumenShare[32837:18b2f] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "systemAnimationFence" ID:(null) target:32837>
+2026-12-19 03:35:13.755 A  LumenShare[32837:18083] (RunningBoardServices) didChangeInheritances
+2026-12-19 03:35:13.779 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:13.779 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:14.309 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneClient] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944] Received action(s) for "_UIViewServiceSceneExtension": _UIViewServiceHostAppearanceAction
+2026-12-19 03:35:14.309 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (4002) <private>
+2026-12-19 03:35:14.309 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] Appearance transition didAppear for 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:14.310 Df LumenShare[32837:16e12] [com.apple.FrontBoard:Common] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944] Component <_UIViewServiceClientSceneComponent: 0x109059ef0> handled action(s): <_UIViewServiceHostAppearanceAction: 0x1073b7e40>
+2026-12-19 03:35:14.310 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did post notification. notification:  (4002) error:0 data:<private>
+2026-12-19 03:35:14.311 A  LumenShare[32837:16e12] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-19 03:35:14.311 Df LumenShare[32837:16e12] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-19 03:35:14.322 A  LumenShare[32837:16e12] (libsystem_trace.dylib) Activity for state dumps
+2026-12-19 03:35:14.322 F  LumenShare[32837:16e12] [com.apple.extensionkit:default] -[_EXSinkLoadOperator loadItemForTypeIdentifier:completionHandler:expectedValueClass:options:] nil expectedValueClass allowing {(
+    NSURL,
+    UIImage,
+    NSValue,
+    NSData,
+    NSDictionary,
+    NSString,
+    NSMutableString,
+    NSArray,
+    NSNumber,
+    CKShare,
+    _EXItemProviderSandboxedResource,
+    NSDate,
+    NSMutableData,
+    DDRemoteActionContext,
+    NSUUID,
+    NSMutableArray,
+    NSError,
+    NSMutableDictionary
+)}
+2026-12-19 03:35:14.323 Df LumenShare[32837:16e12] [com.apple.xpc:connection] [0x103112580] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-19 03:35:14.337 A  LumenShare[32837:16e12] (ExtensionFoundation) opening URL
+2026-12-19 03:35:14.337 A  LumenShare[32837:16e12] (ExtensionFoundation) opening URL completion
+2026-12-19 03:35:14.339 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (1000) <private>
+2026-12-19 03:35:14.345 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did post notification. notification:  (1000) error:0 data:<private>
+2026-12-19 03:35:29.768 Df LumenShare[32837:16e12] [com.apple.KeyboardArbiter:Client] TX focusApplication (peekAppEvent) stealKB:Y scene:31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:29.768 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0300; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-19 03:35:29.768 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-19 03:35:29.769 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x103114400>; contextId: 0xB0A9FC33
+2026-12-19 03:35:29.770 A  LumenShare[32837:16e12] (UIKitCore) send control actions
+2026-12-19 03:35:29.770 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0300; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-19 03:35:29.782 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0300; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-19 03:35:29.795 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0300; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-19 03:35:29.814 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0300; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-19 03:35:29.830 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0300; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-19 03:35:29.848 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0300; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-19 03:35:29.848 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-19 03:35:29.848 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x103114400>; contextId: 0xB0A9FC33
+2026-12-19 03:35:29.848 A  LumenShare[32837:16e12] (UIKitCore) send control actions
+2026-12-19 03:35:29.852 Df LumenShare[32837:16e12] [com.apple.extensionkit:NSExtension] preparing to call _completeRequestReturningItems:forExtensionContextWithUUID: UUID: AAC1DA2F-73D4-4069-BA09-4C893AE4F87D
+2026-12-19 03:35:29.853 A  LumenShare[32837:16e12] (ExtensionFoundation) completing request
+2026-12-19 03:35:29.853 A  LumenShare[32837:16e12] (ExtensionFoundation) completing request - consume items
+2026-12-19 03:35:29.853 A  LumenShare[32837:16e12] (ExtensionFoundation) completing request - completion part 1
+2026-12-19 03:35:29.853 A  LumenShare[32837:16e12] (ExtensionFoundation) completing request - completion part 2
+2026-12-19 03:35:29.853 Df LumenShare[32837:16e12] [com.apple.extensionkit:NSExtension] call _completeRequestReturningItems:forExtensionContextWithUUID:
+2026-12-19 03:35:29.854 A  LumenShare[32837:16e12] (UIKitCore) send control actions
+2026-12-19 03:35:29.854 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (4002) <private>
+2026-12-19 03:35:29.859 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did post notification. notification:  (4002) error:0 data:<private>
+2026-12-19 03:35:29.862 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x1030d0300; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-19 03:35:29.919 Df LumenShare[32837:18083] [com.apple.extensionkit:NSExtension] calling out to _completeRequestReturningItemsSecondHalf
+2026-12-19 03:35:29.919 Df LumenShare[32837:18083] [com.apple.extensionkit:NSExtension] in _NSExtensionCompleteRequestReturningItemsContinuation
+2026-12-19 03:35:29.919 A  LumenShare[32837:18b38] (ExtensionFoundation) tearing down extension context
+2026-12-19 03:35:29.919 Df LumenShare[32837:18b38] [com.apple.xpc:connection] [0x103258d80] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-19 03:35:29.991 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:29.992 I  LumenShare[32837:18b38] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "systemAnimationFence" ID:(null) target:32837>
+2026-12-19 03:35:29.999 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:30.004 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:30.008 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:30.009 I  LumenShare[32837:18083] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "systemAnimationFence" ID:(null) target:32837>
+2026-12-19 03:35:30.011 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:30.014 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:30.019 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneClient] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944] Received action(s) for "_UIViewServiceSceneExtension": _UIViewServiceHostAppearanceAction
+2026-12-19 03:35:30.019 Df LumenShare[32837:16e12] [com.apple.UIKit:ViewServices] Appearance transition willDisappearAnimated for 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:30.019 Df LumenShare[32837:16e12] [com.apple.FrontBoard:Common] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944] Component <_UIViewServiceClientSceneComponent: 0x109059ef0> handled action(s): <_UIViewServiceHostAppearanceAction: 0x1030a6ac0>
+2026-12-19 03:35:30.020 Df LumenShare[32837:16e12] [com.apple.FrontBoard:SceneClient] [UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944] Received action(s): _UISceneHostingViewAppearanceActionHostToClient
+2026-12-19 03:35:30.020 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:30.021 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:30.022 Df LumenShare[32837:16e12] [com.apple.UIKit:InterfaceStyle] Should not send trait collection or coordinate space update, interface style 1 -> 1, <_UIHostedWindowScene: 0x10721d680> (UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944)
+2026-12-19 03:35:30.023 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944  persistentID: UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:30.076 I  LumenShare[32837:18083] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "systemAnimationFence" ID:(null) target:32837>
+2026-12-19 03:35:30.112 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (1025) <private>
+2026-12-19 03:35:30.112 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (1025) <private>
+2026-12-19 03:35:30.113 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did post notification. notification:  (1025) error:0 data:<private>
+2026-12-19 03:35:30.136 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDeferring] [0x10710a530] End local event deferring requested for token: 0x103388840; environments: 1; reason: _UIHostedWindowScene: 0x10721d680: end event deferring for scene invalidation
+2026-12-19 03:35:30.138 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDeferring] [0x10710a530] Removing all event deferring rules for reason: _UIEventDeferringManager: 0x10710a530: removing all deferring rules due to scene invalidation: 0x10721d680
+2026-12-19 03:35:30.139 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] Scene will invalidate: _UIHostedWindowScene: 0x10721d680; scene identity: 31247->xpcservice<se.earmind.app.share([app<com.apple.mobilesafari((null))>:31247])>{vt hash: 0}{definition:se.earmind.app.share[extension][client]}/UISceneHosting-com.apple.mobilesafari:UIHostedScene-se.earmind.app.share-758F87D4-87BF-4DFD-9462-C5A03165A944
+2026-12-19 03:35:30.140 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x10721d680; evaluatedKeyWindowScene: 0x0; currentApplicationKeyWindow: 0x103114400; evaluatedApplicationKeyWindow: 0x0; reason: _UIHostedWindowScene: 0x10721d680: Window scene was invalidated
+2026-12-19 03:35:30.140 Df LumenShare[32837:16e12] [com.apple.UIKit:KeyWindow] Window did become application key: (nil): 0x0; contextId: 0x0; scene identity: (nil)
+2026-12-19 03:35:30.140 Df LumenShare[32837:16e12] [com.apple.UIKit:HomeAffordanceObservation] Resetting home affordance notifier: <_UIHomeAffordanceSceneNotifier: 0x10710a1b0; observers.count: 0>; for invalidating scene: <_UIHostedWindowScene: 0x10721d680>
+2026-12-19 03:35:30.142 Df LumenShare[32837:16e12] [com.apple.UIKit:EventEnvironment] Enqueuing clear events of window: <UIWindow: 0x103114400>; contextId: 0x0
+2026-12-19 03:35:30.142 Df LumenShare[32837:16e12] [com.apple.UIKit:EventEnvironment] Performing clear events of window: <UIWindow: 0x103114400>; contextId: 0x0
+2026-12-19 03:35:30.143 Df LumenShare[32837:16e12] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: (null)  persistentID: (null)
+2026-12-19 03:35:30.144 Df LumenShare[32837:16e12] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 0 -> 4096; animating application lifecycle event: 0
+2026-12-19 03:35:30.146 Df LumenShare[32837:16e12] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 4096 -> 6144; animating application lifecycle event: 0
+2026-12-19 03:35:30.146 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: _UIRemoteKeyboard XPC disconnection, expirationHandler: (null)
+2026-12-19 03:35:30.147 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-19 03:35:30.147 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-19 03:35:30.147 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x1090a8780>
+2026-12-19 03:35:30.147 I  LumenShare[32837:16e12] [com.apple.runningboard:assertion] Acquiring assertion: <RBSAssertionDescriptor| "Shared Background Assertion 2 for se.earmind.app.share" ID:(null) target:32837>
+2026-12-19 03:35:30.152 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1090a8780>
+2026-12-19 03:35:30.152 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1033e8d00>: taskID = 8, taskName = _UIRemoteKeyboard XPC disconnection, creationTime = 1428 (elapsed = 0).
+2026-12-19 03:35:30.153 Df LumenShare[32837:16e12] [com.apple.KeyboardArbiter:Client] se.earmind.app.share(32837) invalidateConnection (appDidSuspend)
+2026-12-19 03:35:30.153 Df LumenShare[32837:16e12] [com.apple.xpc:connection] [0x1090c8280] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-19 03:35:30.154 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: com.apple.asset_manager.cache_resource_cleanup, expirationHandler: <__NSMallocBlock__: 0x1070ab7b0>
+2026-12-19 03:35:30.154 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x1090a8780>
+2026-12-19 03:35:30.154 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1090a8780>
+2026-12-19 03:35:30.155 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 9, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0).
+2026-12-19 03:35:30.155 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 9
+2026-12-19 03:35:30.155 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 9 and description: <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 9, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0), _expireHandler: <__NSMallocBlock__: 0x1070ab7b0>
+2026-12-19 03:35:30.155 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1090a8780> (used by background task with identifier 9: <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 9, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0))
+2026-12-19 03:35:30.155 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: com.apple.asset_manager.cache_resource_cleanup, expirationHandler: <__NSMallocBlock__: 0x1070ab7b0>
+2026-12-19 03:35:30.155 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x1090a8780>
+2026-12-19 03:35:30.156 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1090a8780>
+2026-12-19 03:35:30.156 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 10, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0).
+2026-12-19 03:35:30.157 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 10
+2026-12-19 03:35:30.157 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 10 and description: <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 10, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0), _expireHandler: <__NSMallocBlock__: 0x1070ab7b0>
+2026-12-19 03:35:30.158 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1090a8780> (used by background task with identifier 10: <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 10, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0))
+2026-12-19 03:35:30.158 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: com.apple.asset_manager.cache_resource_cleanup, expirationHandler: <__NSMallocBlock__: 0x1070ab7b0>
+2026-12-19 03:35:30.158 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x1090a8780>
+2026-12-19 03:35:30.158 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1090a8780>
+2026-12-19 03:35:30.158 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 11, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0).
+2026-12-19 03:35:30.159 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 11
+2026-12-19 03:35:30.159 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 11 and description: <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 11, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0), _expireHandler: <__NSMallocBlock__: 0x1070ab7b0>
+2026-12-19 03:35:30.159 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1090a8780> (used by background task with identifier 11: <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 11, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0))
+2026-12-19 03:35:30.160 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: com.apple.asset_manager.cache_resource_cleanup, expirationHandler: <__NSMallocBlock__: 0x1070abab0>
+2026-12-19 03:35:30.160 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x1090a8780>
+2026-12-19 03:35:30.161 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1090a8780>
+2026-12-19 03:35:30.161 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 12, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0).
+2026-12-19 03:35:30.162 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 12
+2026-12-19 03:35:30.162 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 12 and description: <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 12, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0), _expireHandler: <__NSMallocBlock__: 0x1070abab0>
+2026-12-19 03:35:30.163 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1090a8780> (used by background task with identifier 12: <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 12, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0))
+2026-12-19 03:35:30.164 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: com.apple.asset_manager.cache_resource_cleanup, expirationHandler: <__NSMallocBlock__: 0x1070abab0>
+2026-12-19 03:35:30.164 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x1090a8780>
+2026-12-19 03:35:30.165 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1090a8780>
+2026-12-19 03:35:30.165 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 13, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0).
+2026-12-19 03:35:30.165 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 13
+2026-12-19 03:35:30.165 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 13 and description: <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 13, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0), _expireHandler: <__NSMallocBlock__: 0x1070abab0>
+2026-12-19 03:35:30.166 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1090a8780> (used by background task with identifier 13: <_UIBackgroundTaskInfo: 0x1033e8d80>: taskID = 13, taskName = com.apple.asset_manager.cache_resource_cleanup, creationTime = 1428 (elapsed = 0))
+2026-12-19 03:35:30.167 Df LumenShare[32837:16e12] [com.apple.UIKit:EventDeferring] [0x107109c70] Initialized with scene: <_UIHostedWindowScene: 0x10721d680>; behavior: <_UIEventDeferringBehavior_iOS: 0x1073b61a0>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-19 03:35:30.171 Df LumenShare[32837:16e12] [com.apple.UIKit:UpdateScheduler] Target list changed:
+2026-12-19 03:35:30.171 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 8
+2026-12-19 03:35:30.172 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Ending task with identifier 8 and description: <_UIBackgroundTaskInfo: 0x1033e8d00>: taskID = 8, taskName = _UIRemoteKeyboard XPC disconnection, creationTime = 1428 (elapsed = 0), _expireHandler: (null)
+2026-12-19 03:35:30.172 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1090a8780> (used by background task with identifier 8: <_UIBackgroundTaskInfo: 0x1033e8d00>: taskID = 8, taskName = _UIRemoteKeyboard XPC disconnection, creationTime = 1428 (elapsed = 0))
+2026-12-19 03:35:30.172 Df LumenShare[32837:16e12] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x1090a8780> for task identifier: 8
+2026-12-19 03:35:30.175 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Attempting to send notification:  (4002) <private>
+2026-12-19 03:35:30.184 I  LumenShare[32837:16e12] [com.apple.Accessibility:AXRuntimeNotifications] Did not post. Not allowed. notification:  (4002) data:<private>
+2026-12-19 03:35:30.293 A  LumenShare[32837:18f66] (RunningBoardServices) didChangeInheritances
+2026-12-19 03:35:31.952 I  Lumen[33538:174dd] [se.earmind.app:repetition] Share: waits F933BB75-B282-482B-A52D-E7682F5AB255 (1 folders, 0 swept)
+2026-12-19 03:35:32.037 I  Lumen[33538:174dd] [se.earmind.app:repetition] Share: field sees F933BB75-B282-482B-A52D-E7682F5AB255
+2026-12-19 03:35:32.156 I  Lumen[33538:174dd] [se.earmind.app:repetition] Share: taken by the field (text 0 characters, link true, 0 files, 0 pages)
+2026-12-19 03:35:32.157 I  Lumen[33538:174dd] [se.earmind.app:repetition] Share: placed (text 0, link 1, pages 0, files 0)
+2026-12-19 03:35:32.920 I  Lumen[33538:174dd] [se.earmind.app:answer] warm answer: HTTP 204
+2026-12-19 03:35:34.062 I  Lumen[33538:174dd] [se.earmind.app:answer] warm tts: HTTP 204
+2026-12-19 03:35:34.063 I  Lumen[33538:174dd] [se.earmind.app:repetition] fetch-url: 200, 156 characters
+2026-12-19 03:35:51.043 Df Lumen[36437:193a7] [se.earmind.app:answer] Auth: at start the account on this phone is 7c6183e2
+2026-12-19 03:35:51.118 I  Lumen[36437:193a7] [se.earmind.app:repetition] Share: nothing waits (0 folders, 0 finished, 0 too old, newest none, 0 swept)
+2026-12-19 03:35:54.420 I  Lumen[36437:193a7] [se.earmind.app:app] Launch: first screen after 7958 ms
+2026-12-19 03:35:54.421 I  Lumen[36437:193a7] [se.earmind.app:diagnostics] Launch: first screen after 7958 ms
+2026-12-19 03:35:54.596 I  Lumen[36437:193a7] [se.earmind.app:repetition] Share: nothing waits (0 folders, 0 finished, 0 too old, newest none, 0 swept)
+2026-12-19 03:35:54.691 I  Lumen[36437:193a7] [se.earmind.app:answer] warm answer: HTTP 204
+2026-12-19 03:35:54.866 I  Lumen[36437:193a7] [se.earmind.app:answer] warm tts: HTTP 204
+Child process terminated with signal 15: Terminated
