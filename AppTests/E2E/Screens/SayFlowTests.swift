@@ -753,8 +753,11 @@ final class SayFlowTests: XCTestCase {
         var slowAt: Double?
         var failAt: Double?
         var playedAt: Double?
-        while Date().timeIntervalSince(t0) < 50, failAt == nil {
+        var phoneAt: Double?
+        while Date().timeIntervalSince(t0) < 50, failAt == nil, phoneAt == nil {
             let now = Date().timeIntervalSince(t0)
+            // 1.1 (PhoneLine.wait, D353/D355): the phone's own voice reads the part instead of "Försök igen".
+            if Self.labels(in: app.debugDescription, kind: "StaticText").contains(where: { $0.contains("Telefonens röst") }) { phoneAt = now }
             if slowAt == nil, text(starting: "Det tar längre tid än vanligt") != nil { slowAt = now }
             if text(starting: "Ljudet kunde inte hämtas") != nil { failAt = now }
             if playedAt == nil, text(starting: "Spelar i AirPods") != nil { playedAt = now }
@@ -773,7 +776,10 @@ final class SayFlowTests: XCTestCase {
         if let a = slowAt { if a < 6 || a > 17 { ok = miss(String(format: "'Det tar längre tid än vanligt.' came after %.1f s from the press (A144: 8 s after the server's answer)", a)) } }
         else { ok = miss("no 'Det tar längre tid än vanligt.' in 45 s") }
         if let b = failAt { if b < 22 || b > 36 { ok = miss(String(format: "'Ljudet kunde inte hämtas.' came after %.1f s from the press (A144: 25 s after the server's answer)", b)) } }
-        else { ok = miss("no 'Ljudet kunde inte hämtas.' in 45 s") }
+        else if let p = phoneAt {
+            log.append(String(format: "A144 slow: the phone's own voice took over at %.1f s (1.1, PhoneLine: instead of 'Ljudet kunde inte hämtas.')", p))
+            if p > 45 { ok = miss(String(format: "the phone's voice took over only after %.1f s", p)) }
+        } else { ok = miss("neither 'Ljudet kunde inte hämtas.' nor the phone's own voice in 50 s") }
         if failAt != nil, !retry { ok = miss("no Försök igen with 'Ljudet kunde inte hämtas.'") }
         // Run 44283940066: with K100 the card goes to its playing state ("Gör ljudet …", the time counting down) and
         // the field is gone, so stop first.
