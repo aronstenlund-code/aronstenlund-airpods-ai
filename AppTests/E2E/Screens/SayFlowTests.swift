@@ -111,8 +111,9 @@ final class SayFlowTests: XCTestCase {
     /// Run 47549492015: the keys stayed up (and covered Hur länge?, Tempo and Nytt prov) although hideKeyboard saw
     /// none. The field's own "Klar" above the keys puts them down; then the old way.
     private func keysDown() {
+        // Run 50474951862: in Uppspelning its own Klar (say.playback.done) closed the sheet; only with keys up.
         let done = app.buttons.matching(NSPredicate(format: "label ==[c] 'Klar'")).firstMatch
-        if done.exists, done.isHittable { done.tap(); testTaps += 1; log.append("TEST TAP Klar (the keyboard down)"); pause(1) }
+        if app.keyboards.count > 0, done.exists, done.isHittable { done.tap(); testTaps += 1; log.append("TEST TAP Klar (the keyboard down)"); pause(1) }
         hideKeyboard()
     }
 
@@ -644,7 +645,11 @@ final class SayFlowTests: XCTestCase {
         log.append("T46 field before the capsule: \(fieldText?.prefix(40) ?? "-")")
         // A168 (Angela Fable 2026-11-27 04:57): one tap on a capsule plays the text again at once (its sound is on the
         // phone); "Lägg i fältet" is in the long press.
-        guard tap([capsules[0]], "the capsule in Senaste (plays, A168)") else { return false }
+        // Run 50474951862: after clearField the capsule was out of reach (6 swipes); the offline section, which closes
+        // the write card and looks again, reached it. Do the same.
+        closeWrite()
+        let target = recentCapsules().first ?? capsules[0]
+        guard tap([target], "the capsule in Senaste (plays, A168)") else { return false }
         var plays = false
         let end = Date().addingTimeInterval(10)
         repeat { plays = text(starting: "Spelar i AirPods") != nil || timeLeft() != nil; if !plays { pause(0.5) } } while !plays && Date() < end
@@ -1584,8 +1589,15 @@ final class SayFlowTests: XCTestCase {
         let material = app.descendants(matching: .any).matching(identifier: "say.choice.material").firstMatch
         var items = ["Fota sidor", "Välj bilder", "Lägg till fil", "Klistra in länk"]
         if material.waitForExistence(timeout: 4) {
-            tapElement(material, "Fil eller länk (say.choice.material)")
+            // Run 50474951862: a tap in the middle of the row opened no menu (as with Hur länge?); tap on its right part
+            // and once more if nothing came.
             items = ["Välj bilder", "Lägg till fil", "Klistra in länk"]
+            for n in 1...2 where find(["Klistra in länk"]) == nil {
+                if !material.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+                material.coordinate(withNormalizedOffset: CGVector(dx: n == 1 ? 0.8 : 0.3, dy: 0.5)).tap()
+                testTaps += 1; log.append("TEST TAP Fil eller länk (say.choice.material, try \(n))")
+                _ = app.buttons["Klistra in länk"].waitForExistence(timeout: 3)
+            }
         } else {
             openWrite()
             openMore()
