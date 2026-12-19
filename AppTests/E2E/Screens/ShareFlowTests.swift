@@ -95,6 +95,7 @@ final class ShareFlowTests: XCTestCase {
         while !(fieldText ?? "").localizedCaseInsensitiveContains("example"), Date() < end { pause(0.5) }
         let field = fieldText ?? ""
         log.append("T80 the field after opening: \(field.prefix(160))")
+        log.append("T80 inboxes after EarMind opened (stangd): \(runner("where-stangd-oppnad"))") // taken, or left waiting?
         screen("stangd-oppnad", "EarMind opened after the share")
         if !field.localizedCaseInsensitiveContains("example") { ok = miss("the field does not have the shared page after EarMind was opened") }
         return ok
@@ -123,6 +124,7 @@ final class ShareFlowTests: XCTestCase {
         while (fieldText ?? "").contains("Ospelad text T80"), Date() < end { pause(0.5) }
         let replaced = element("say.share.replaced").waitForExistence(timeout: 3)
         log.append("T80 the field after coming back: \((fieldText ?? "").prefix(160)); say.share.replaced \(replaced)")
+        log.append("T80 inboxes after EarMind came back (bakgrund): \(runner("where-bakgrund-tillbaka"))")
         screen("bakgrund-tillbaka", "EarMind back after the share, the written text replaced")
         if (fieldText ?? "").contains("Ospelad text T80") { ok = miss("the share did not take the field's place when EarMind came back") }
         app.terminate()
