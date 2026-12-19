@@ -24,4 +24,41 @@ extension ShareInbox {
         }
         return removed
     }
+
+    /// What the app sees in the inbox, for the log (Toby's T80, 2026-12-19: the share was in the folder and the field
+    /// did not take it): the folders, the finished shares, the ones whose `item.json` could not be read, and how
+    /// many were too old.
+    struct Look: Sendable {
+        var folders = 0
+        var finished = 0
+        var unreadable: [String] = []
+        var tooOld = 0
+        /// Seconds from the newest finished share's date (`item.json`) to the app's clock; negative if it is ahead.
+        var newestAge: TimeInterval?
+    }
+
+    func look(now: Date = Date()) -> Look {
+        let files = FileManager.default
+        var look = Look()
+        let folders = (try? files.contentsOfDirectory(at: root, includingPropertiesForKeys: nil)) ?? []
+        look.folders = folders.count
+        for folder in folders {
+            let item = folder.appendingPathComponent(Self.itemName)
+            guard files.fileExists(atPath: item.path) else { continue } // the extension has not finished it
+            do {
+                let material = try JSONDecoder().decode(SharedMaterial.self, from: Data(contentsOf: item))
+                guard material.id.uuidString == folder.lastPathComponent else {
+                    look.unreadable.append("id \(material.id.uuidString.prefix(8)) in folder \(folder.lastPathComponent.prefix(8))")
+                    continue
+                }
+                look.finished += 1
+                let age = now.timeIntervalSince(material.date)
+                if look.newestAge.map({ age < $0 }) ?? true { look.newestAge = age }
+                if now.timeIntervalSince(material.date) >= Self.keptFor { look.tooOld += 1 }
+            } catch {
+                look.unreadable.append(String(describing: error).prefix(160).description)
+            }
+        }
+        return look
+    }
 }

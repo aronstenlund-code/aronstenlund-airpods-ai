@@ -1711,9 +1711,22 @@ final class RepetitionModel {
     private(set) var sharedWaits: UUID?
 
     func lookForShared() {
-        guard let shareInbox else { return }
-        shareInbox.sweep(now: clock()) // D353: what nobody took goes after 24 h, a half share after an hour
+        guard let shareInbox else {
+            Log.repetition.info("Share: no inbox (the app group is not there)")
+            return
+        }
+        let swept = shareInbox.sweep(now: clock()) // D353: what nobody took goes after 24 h, a half share after an hour
         let waits = shareInbox.waiting(now: clock())?.id
+        // Toby's T80 (2026-12-19): one line each time, so a test can tell the reading from the field's taking.
+        let look = shareInbox.look(now: clock())
+        if let waits {
+            Log.repetition.info("Share: waits \(waits.uuidString, privacy: .public) (\(look.folders, privacy: .public) folders, \(swept, privacy: .public) swept)")
+        } else {
+            Log.repetition.info("Share: nothing waits (\(look.folders, privacy: .public) folders, \(look.finished, privacy: .public) finished, \(look.tooOld, privacy: .public) too old, newest \(look.newestAge.map { "\(Int($0)) s old" } ?? "none", privacy: .public), \(swept, privacy: .public) swept)")
+        }
+        for problem in look.unreadable {
+            Log.repetition.error("Share: item.json could not be read: \(problem, privacy: .public)")
+        }
         if waits != sharedWaits { sharedWaits = waits }
     }
 
@@ -1798,7 +1811,10 @@ final class RepetitionModel {
     /// inbox is empty afterwards, so the share is put in the field once.
     func takeShared() -> SharedToSay? {
         defer { sharedWaits = nil }
-        guard let taken = shareInbox?.take(now: clock()) else { return nil }
+        guard let taken = shareInbox?.take(now: clock()) else {
+            Log.repetition.info("Share: the field asked, nothing to take")
+            return nil
+        }
         Log.repetition.info("Share: taken by the field (text \(taken.text?.count ?? 0, privacy: .public) characters, link \(taken.link != nil, privacy: .public), \(taken.files.count, privacy: .public) files, \(taken.pages.count, privacy: .public) pages)")
         return taken
     }

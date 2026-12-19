@@ -69,6 +69,35 @@ struct D353OscarFixesTests {
         #expect(!exists(fresh) && model.sharedWaits == nil)
     }
 
+    /// Toby's T80: the log says what the app saw, so a test can tell the reading from the field's taking.
+    @Test func theLookCountsFinishedHalfAndUnreadableShares() throws {
+        let box = try inbox("d353d")
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        _ = try leave(SharedMaterial(date: now, text: "Ny."), in: box, made: now)
+        _ = try leave(nil, in: box, made: now)
+        let broken = try leave(nil, in: box, made: now)
+        try Data("inte json".utf8).write(to: broken.appendingPathComponent(ShareInbox.itemName))
+        let look = box.look(now: now)
+        #expect(look.folders == 3 && look.finished == 1 && look.unreadable.count == 1 && look.tooOld == 0)
+        #expect(look.newestAge == 0)
+        #expect(box.look(now: now + 25 * 3600).tooOld == 1)
+    }
+
+    /// Toby's T80: the extension opens a folder with `begin()` and its reader makes the material with an id of its
+    /// own. The share is still found and taken.
+    @Test func aShareWhoseMaterialHadItsOwnIdIsFoundAndTaken() throws {
+        let box = try inbox("d353e")
+        let folder = try box.begin()
+        let material = SharedMaterial(text: "Fotosyntesen gör socker av ljus.")
+        #expect(material.id.uuidString != folder.lastPathComponent)
+        #expect(box.commit(material, in: folder))
+        let (model, _) = try makeModel(inbox: box)
+        model.lookForShared()
+        #expect(model.sharedWaits?.uuidString == folder.lastPathComponent)
+        #expect(model.takeShared()?.text == "Fotosyntesen gör socker av ljus.")
+        #expect(((try? FileManager.default.contentsOfDirectory(atPath: box.root.path)) ?? []).isEmpty)
+    }
+
     // MARK: Finding 2: the share sheet does not open the app
 
     @Test func theShareSheetDoesNotBringTheAppUpByItself() {
