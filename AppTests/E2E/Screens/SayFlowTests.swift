@@ -5,7 +5,8 @@ import XCTest
 
 /// T36 (Toby (moln), Deangelo 2026-11-16 23:00), part 1: Angela Fable's A115 "Säg i AirPods" (D203). On Start: the
 /// field "Säg i AirPods", Hur länge (En gång / Upprepa 5, 10, 20 min), the tempo and Spela (grey without text), the line
-/// "Räknas som 1 fråga. Upprepningar kostar inget." Spela saves the text as a reading and opens the reading player:
+/// "Kostar N krediter" (D356; "Räknas som" is gone). 1.1 (Ke111 §4): the line under Spela is "Nu, en gång · <röst> ·
+/// Kostar N krediter · Ändra", and Hur länge? and the tempo are in "Uppspelning" behind Ändra. Spela saves the text as a reading and opens the reading player:
 /// "Spelar i AirPods", with repetition "Varv 1 · … kvar av 5 min". Pause and skip with the press hook. Fake audio only
 /// (LUMEN_TEST_HEADER, D180: 0 ElevenLabs). Material (PDF, picture, link) and the credit label (A116, A117) come when
 /// they are on main. One Simulator (`scripts/apptest/t36.sh`). Never a device test.
@@ -311,6 +312,11 @@ final class SayFlowTests: XCTestCase {
         // Run 47549492015: three taps on "I en kvart" while the keys were still up landed on the keyboard. The
         // field's own "Klar" (above the keys) puts it down; tap that first.
         keysDown()
+        // 1.1 (Ke111 §4/§12, run 50420044936): no row of answers on Start any more. The line under Spela says
+        // "Nu, en gång · Adam · Kostar N krediter · Ändra", and Ändra (`say.change`) opens "Uppspelning", where
+        // Hur länge? is a menu (`say.howLong`).
+        let change = app.descendants(matching: .any).matching(identifier: "say.change").firstMatch
+        if change.waitForExistence(timeout: 5) { return chooseInPlayback(answer, change) }
         for n in 1...3 {
             let button = app.buttons.matching(NSPredicate(format: "label ==[c] %@", answer)).firstMatch
             guard button.waitForExistence(timeout: 3) else { log.append("T36 no '\(answer)' button (try \(n))"); continue }
@@ -323,6 +329,43 @@ final class SayFlowTests: XCTestCase {
             if app.buttons.matching(NSPredicate(format: "label ==[c] %@", answer)).firstMatch.isSelected { log.append("T36 '\(answer)' is chosen"); return true }
         }
         return false
+    }
+
+    /// 1.1: Ändra › Uppspelning › Hur länge? (a menu) › the answer › Klar. True when the menu and the line under
+    /// Spela say the answer.
+    private func chooseInPlayback(_ answer: String, _ change: XCUIElement) -> Bool {
+        if !change.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+        change.tap(); testTaps += 1; log.append("TEST TAP Ändra (say.change)")
+        let sheet = app.descendants(matching: .any).matching(identifier: "say.playback").firstMatch
+        guard sheet.waitForExistence(timeout: 6) else { return miss("Ändra opened no Uppspelning (say.playback)") }
+        let menu = app.descendants(matching: .any).matching(identifier: "say.howLong").firstMatch
+        var chosen = false
+        for n in 1...3 {
+            guard menu.waitForExistence(timeout: 3) else { log.append("T36 no Hur länge? in Uppspelning (try \(n))"); continue }
+            if menu.label.hasSuffix(answer) { chosen = true; break }
+            menu.tap(); testTaps += 1
+            log.append("TEST TAP Hur länge? (\(menu.label), try \(n))")
+            pause(1)
+            let item = app.buttons.matching(NSPredicate(format: "label ==[c] %@", answer)).firstMatch
+            if item.waitForExistence(timeout: 3) {
+                item.tap(); testTaps += 1; log.append("TEST TAP \(answer)")
+            } else {
+                log.append("T36 the menu has no '\(answer)': " + Self.labels(in: app.debugDescription, kind: "Button").prefix(20).joined(separator: " | "))
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).tap() // the menu closes
+            }
+            pause(1)
+            if menu.label.hasSuffix(answer) { chosen = true; break }
+        }
+        log.append("T36 Uppspelning: \(menu.exists ? menu.label : "-")")
+        if answer != "En gång" { screen("uppspelning", "Uppspelning with Hur länge? \(answer)") }
+        let done = app.descendants(matching: .any).matching(identifier: "say.playback.done").firstMatch
+        if done.exists { done.tap(); testTaps += 1; log.append("TEST TAP Klar (say.playback.done)") } else { app.swipeDown(velocity: .fast) }
+        pause(1)
+        let line = app.descendants(matching: .any).matching(identifier: "say.line.when").firstMatch
+        let words = line.exists ? line.label : (text(starting: "Nu, ") ?? "-")
+        log.append("T36 the line under Spela: \(words)")
+        if chosen, !words.localizedCaseInsensitiveContains(answer) { note("the line under Spela says '\(words)', not '\(answer)'") }
+        return chosen
     }
 
     private func stopOnCard() {
@@ -503,6 +546,14 @@ final class SayFlowTests: XCTestCase {
     /// is taken away then.
     private func recentCapsules() -> [String] {
         var all = Self.labels(in: app.debugDescription, kind: "Button").filter { $0.hasPrefix("Klorofyllet") }
+        // 1.1: Senaste is lower on Start (under Nästa prov and Kom förberedd); a List builds only the rows on screen.
+        var swipes = 0
+        while all.isEmpty, swipes < 3, timeLeft() == nil, text(starting: "Spelar i AirPods") == nil {
+            keysDown()
+            app.swipeUp(velocity: .slow); swipes += 1; pause(1)
+            all = Self.labels(in: app.debugDescription, kind: "Button").filter { $0.hasPrefix("Klorofyllet") }
+        }
+        if swipes > 0 { log.append("T36 Senaste after \(swipes) swipes: \(all.count) capsules") }
         if timeLeft() != nil || text(starting: "Gör ljudet") != nil || text(starting: "Spelar i AirPods") != nil,
            let card = all.firstIndex(of: Self.text) { all.remove(at: card) }
         return all
@@ -1226,8 +1277,16 @@ final class SayFlowTests: XCTestCase {
         log.append("T53 field '\(fieldLabel)', cost '\(cost ?? "-")', tempo '\(tempo)', how long '\(howLong)', play '\(play)'")
         if fieldLabel != "Säg i AirPods" { ok = miss("the field reads '\(fieldLabel)' (Ke79 2: 'Säg i AirPods'; iOS adds 'textfält')") }
         if cost == nil { ok = miss("no cost read as 'Kostar N krediter' (Ke79 3)") }
-        if tempo != "Tempo, normal" { ok = miss("tempo reads '\(tempo)' (Ke79 8: 'Tempo, normal')") }
-        if !howLong.hasPrefix("Hur länge, ") { ok = miss("no 'Hur länge, …'") }
+        let sheetHolds = app.descendants(matching: .any).matching(identifier: "say.change").firstMatch.exists
+        if sheetHolds {
+            // 1.1 (Ke111 §4): tempo and Hur länge? are in Uppspelning behind Ändra; Start has the line "Nu, en gång · …".
+            let line = app.descendants(matching: .any).matching(identifier: "say.line.when").firstMatch
+            log.append("T53 1.1: the line under Spela '\(line.exists ? line.label : "-")'")
+            if !line.exists || !line.label.hasPrefix("Nu, en gång") { ok = miss("no 'Nu, en gång' under Spela (1.1)") }
+        } else {
+            if tempo != "Tempo, normal" { ok = miss("tempo reads '\(tempo)' (Ke79 8: 'Tempo, normal')") }
+            if !howLong.hasPrefix("Hur länge, ") { ok = miss("no 'Hur länge, …'") }
+        }
         // The "›" mark must not be read (Ke79 1): it is hidden, so it must not stand as a text of its own.
         if Self.labels(in: app.debugDescription, kind: "StaticText").contains("›") { note("'›' stands as a text in the tree (Ke79 1; Angela: hidden, the tree shows hidden elements)") }
         audit("start-text")
@@ -1798,7 +1857,9 @@ final class SayFlowTests: XCTestCase {
     }
 
     private func tapElement(_ element: XCUIElement, _ step: String, counted: Bool = true) {
-        element.tap()
+        // Run 50420044936: "Failed to not hittable: TextField 'Säg i AirPods'" stopped the whole test (the field moved
+        // between the check and the tap). Tap where it is instead of letting XCTest fail.
+        if element.isHittable { element.tap() } else { element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
         if counted { taps += 1 } else { testTaps += 1 }
         log.append(String(format: "%@ at %6.1f s: %@", counted ? "TAP \(taps)" : "TEST TAP", Date().timeIntervalSince(started), step))
     }
