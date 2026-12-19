@@ -13,8 +13,9 @@ struct PracticeSummarySheet: View {
     /// A169: the quiz is done; felt once as the sheet comes.
     @State private var shown = false
 
-    /// At most this many questions are listed; the rest are counted.
-    static let listed = 4
+    /// At most this many questions are listed; the rest are counted on the line under them (Kelly §19.7: the list
+    /// was long, two and "+1 till" is enough to remember which).
+    static let listed = 2
 
     var body: some View {
         ViewThatFits(in: .vertical) {
@@ -102,7 +103,7 @@ enum PracticeSummaryText {
         n == 1 ? String(localized: "Du bad om svaret på 1 fråga") : String(localized: "Du bad om svaret på \(n) frågor")
     }
     static var noneAsked: String { String(localized: "Du bad inte om något svar. Spela provet igen när du vill.") }
-    static func more(_ n: Int) -> String { String(localized: "och \(n) till") }
+    static func more(_ n: Int) -> String { String(localized: "+\(n) till") }
     static func practise(_ n: Int) -> String {
         n == 1 ? String(localized: "Öva den igen") : String(localized: "Öva de \(n) igen")
     }

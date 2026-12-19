@@ -188,6 +188,10 @@ enum SayStart {
     /// Set to true when A179 is green on main.
     static let showsOwnCommands = false
 
+    /// Kelly §19.6: "Mer" in the sheet Uppspelning is one folded row for the one who only wants to listen. A style
+    /// already written opens it, so a word that changes the sound is not folded away.
+    static func moreStartsOpen(style: String) -> Bool { !style.trimmingCharacters(in: .whitespaces).isEmpty }
+
     /// What "Mer" hides that is not as it usually is, so nothing changes the sound unseen: the chosen voice, the
     /// style's first word, another speed. Nil when all of it is as usual.
     static func changed(voice: String?, style: String, tempo: String?) -> String? {
@@ -240,6 +244,13 @@ enum SayStart {
         if canUndo { return .undo }
         guard hasWriter else { return nil }
         return offersSummary ? .summarize : .write
+    }
+
+    /// Kelly §19.8: while something plays, an empty field under its card looked as if something new had to be put
+    /// in. It is one row then ("Lägg in något nytt") and opens with a tap. Never while it is written in or says
+    /// something (a share, a page being read, a note), and never once it has been opened.
+    static func foldsField(plays: Bool, isEmpty: Bool, opened: Bool, writing: Bool, saysSomething: Bool) -> Bool {
+        plays && isEmpty && !opened && !writing && !saysSomething
     }
 
     /// Kelly Ke104 (3): the screen's one question is its big heading while the open field stands under it. It is
@@ -416,7 +427,9 @@ enum SayStartText {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         return name.isEmpty ? action : "\(action), \(name)"
     }
-    static var addMore: String { String(localized: "Lägg till fler") }
+    /// Kelly §19.8: the folded field while something plays.
+    static var putInNew: String { String(localized: "Lägg in något nytt") }
+    static var addMore: String { String(localized: "Lägg till en text till") } // Kelly §19.2
     static var addToBand: String { String(localized: "Lägg till") }
     static var moveUp: String { String(localized: "Flytta upp") }
     static var moveDown: String { String(localized: "Flytta ned") }

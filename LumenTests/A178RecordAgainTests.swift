@@ -71,10 +71,10 @@ import Testing
 
     @Test func theChoicesOnTheBandHaveOneWordEach() {
         #expect(SayChoice.allCases.map { SayStartText.short($0) } == ["Skriv", "Spela in", "Video"])
-        #expect(SayStartText.addMore == "Lägg till fler")
+        #expect(SayStartText.addMore == "Lägg till en text till") // Kelly §19.2
         func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
         #expect(en("Skriv") == "Write" && en("Spela in") == "Record" && en("Video") == "Video")
-        #expect(en("Lägg till fler") == "Add more")
+        #expect(en("Lägg till en text till") == "Add another text")
     }
 
     /// D313 (the VoiceOver pass): every clip on the band has the same two buttons, and they all said the same

@@ -64,10 +64,11 @@ enum SayShare {
         return earlier
     }
 
-    /// How long the row about the earlier text stands. Six seconds when the text is under Senaste (Kelly). When it
-    /// is not (it was written but never played), Ångra is the only way back to it: the row then stands until the
-    /// pupil writes in the field or plays.
-    static func rowSeconds(_ replaced: Replaced) -> Double? { replaced.isInRecent ? 6 : nil }
+    /// How long the row about the earlier text stands. Ten seconds when the text is under Senaste (Kelly §19.10: it
+    /// is the only Ångra, and six was short). When it is not (it was written but never played), Ångra is the only
+    /// way back to it: the row then stands until the pupil writes in the field or plays.
+    static let rowSecondsInRecent = 10.0
+    static func rowSeconds(_ replaced: Replaced) -> Double? { replaced.isInRecent ? rowSecondsInRecent : nil }
 
     /// D353: two texts with the same words.
     static func sameWords(_ a: String, _ b: String) -> Bool { words(a) == words(b) }
