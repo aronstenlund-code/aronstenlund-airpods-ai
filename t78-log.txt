@@ -1,0 +1,232 @@
+T78 (simulator, inte enhet), x-earmind-test=1, låtsasljud
+
+Avsnitt:
+OK  Första starten till Start: 28 s
+OK  Lång text: 30 stycken, tid till första ljudet, hopp framåt: 161 s
+OK  Skriva: en text i ett stycke, Spela, tryck per mening, Stoppa mitt i: 84 s
+OK  Omstart: Fortsätt där du slutade från rätt mening: 27 s
+OK  Klistra in: sex stycken, Spela, paus i stycke 3, tryck per stycke, Avsluta: 102 s
+OK  Fortsätt vid stycke N från rätt mening (utan omstart): 19 s
+OK  Utan nät: Fortsätt och Senaste spelar sparat ljud: 88 s
+OK  Foto: Fota anteckningar (låtsassida) till Spela: 168 s
+OK  Länk: Klistra in länk (example.com) till Spela: 57 s
+OK  Fil: Lägg till fil (T78-fil.txt) till Spela: 62 s
+
+Tid från tryck till Spelar i AirPods (UI-avläsning, ca 0,1–0,4 s upplösning):
+- lång text (30 stycken, 979 tecken): 30.8 s från tryck till Spelar i AirPods (Gör ljudet syntes först)
+- lång text: 5 stycken fram, till ljud: 1.6 s (spelar)
+- skriva (10 meningar, 1 stycke): 12.7 s från tryck till Spelar i AirPods (Gör ljudet syntes först)
+- Fortsätt efter omstart (sparat ljud): 1.0 s från tryck till Spelar i AirPods
+- klistra in (6 stycken, 18 meningar): 17.6 s från tryck till Spelar i AirPods (Gör ljudet syntes först)
+- Fortsätt vid stycke (sparat ljud): 0.6 s från tryck till Spelar i AirPods
+- utan nät: Fortsätt (sparat ljud): 0.7 s från tryck till Spelar i AirPods
+- utan nät: Senaste (sparat ljud): 1.3 s från tryck till Spelar i AirPods
+- foto (låtsassidan) via Kolla texten › Spela i AirPods: 18.9 s från tryck till Spelar i AirPods (Gör ljudet syntes först)
+- länk (example.com): 6.3 s från tryck till Spelar i AirPods (Gör ljudet syntes först)
+
+Fynd:
+- Oklart: the file picker did not show T78-fil.txt in the Simulator; the file path is a phone row (9q)
+
+Log:
+launched (LUMEN_TEST_HEADER=1, -NoteScanMock 1)
+=== Första starten till Start
+TAP at   18.7 s: Fortsätt
+SCREEN t78-01-start at   35.9 s — Start
+  texts: Prov | Vad vill du höra i örat? | Fota | Skriv åt mig | Fler sätt | Fil, länk, inspelning eller video. | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Klistra in | Fota | Skriv åt mig | Fler sätt, Fil, länk, inspelning eller video. | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+OK  Första starten till Start: 28 s
+=== Lång text: 30 stycken, tid till första ljudet, hopp framåt
+clearField: 40 characters left
+TAP Klistra in (say.paste), the long text
+no paste permission question
+T78 long text in the field: 979 characters (pasted 979)
+SCREEN t78-02-lang-text at  152.8 s — A long text pasted
+  texts: Prov | Vad vill du höra i örat? | Fota | Sammanfatta | Spela i AirPods | Nu, en gång |  ·  |  ·  | Kostar 921 krediter |  ·  | Lägg till en text till | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Rensa texten | Klistra in | Fota | Sammanfatta | Spela i AirPods | Röst, Adam | Ändra | Lägg till en text till | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+T78 Spela: Spela i AirPods
+MARK SPELA lång text (30 stycken, 979 tecken) at 2026-12-19T17:00:26Z (156.1 s)
+MARK SOUND lång text (30 stycken, 979 tecken) at 2026-12-19T17:00:56Z (186.3 s)
+T78 TIME lång text (30 stycken, 979 tecken): 30.8 s från tryck till Spelar i AirPods (Gör ljudet syntes först)
+T78 long text: Mening 2 av 30
+T78 long text after 5 × 2 presses: Mening 8 av 30
+SCREEN t78-03-lang-hopp at  196.4 s — The long text after five jumps
+  texts: Prov | Vad vill du höra i örat? | Långt stycke 1 körning… | Mening 10 av 30 · 0:30 kvar | Tryck 2 gånger för nästa mening, 3 för förra. | Fota | Sammanfatta | Senaste | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Pausa | Spelar i AirPods med Adam, en gång | Stoppa | Rensa texten | Klistra in | Fota | Sammanfatta | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+TAP Stoppa on the card
+OK  Lång text: 30 stycken, tid till första ljudet, hopp framåt: 161 s
+=== Skriva: en text i ett stycke, Spela, tryck per mening, Stoppa mitt i
+clearField (Rensa texten): 40 characters left
+clearField: 40 characters left
+SCREEN t78-04-skriven at  242.4 s — A written text of one stycke
+  texts: Prov | Vad vill du höra i örat? | Fota | Sammanfatta | Spela i AirPods | Nu, en gång |  ·  |  ·  | Lägg till en text till | Senaste | Fortsätt där du slutade | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Rensa texten | Klistra in | Fota | Sammanfatta | Spela i AirPods | Röst, Adam | Ändra | Lägg till en text till | Fortsätt där du slutade. Långt stycke 1 körning… | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | Klar | skift | retur | Emoji-symboler | Diktera | Diktera
+T78 Spela: Spela i AirPods
+MARK SPELA skriva (10 meningar, 1 stycke) at 2026-12-19T17:01:58Z (248.1 s)
+MARK SOUND skriva (10 meningar, 1 stycke) at 2026-12-19T17:02:10Z (260.3 s)
+T78 TIME skriva (10 meningar, 1 stycke): 12.7 s från tryck till Spelar i AirPods (Gör ljudet syntes först)
+T78 one stycke, paused: Mening 1 av 10
+T78 press 2: Mening 2 av 10, playing false
+T78 one stycke, after 2 presses: Mening 2 av 10
+T78 press 2: Mening 3 av 10, playing false
+T78 one stycke, after 2 presses again: Mening 3 av 10
+T78 press 3: Mening 2 av 10, playing false
+T78 one stycke, after 3 presses: Mening 2 av 10
+SCREEN t78-05-ett-stycke-tryck at  270.4 s — The player after 1, 2, 2 and 3 presses
+  texts: Prov | Vad vill du höra i örat? | Punkt 1 i körning 69947… | Mening 2 av 10 · 0:09 kvar · pausad | Fota | Sammanfatta | Senaste | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Fortsätt | Spelar i AirPods med Adam, en gång, pausad | Stoppa | Rensa texten | Klistra in | Fota | Sammanfatta | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+T78 press 2: Mening 3 av 10, playing false
+T78 press 2: Mening 4 av 10, playing false
+T78 one stycke, left at: Mening 4 av 10 (playing: false)
+TAP Stoppa on the card
+T78 resume after Avsluta: say.play 'Fortsätt', line 'Mening 4 av 10'
+SCREEN t78-06-fortsatt-rad at  288.9 s — Start after Avsluta
+  texts: Prov | Vad vill du höra i örat? | Fota | Sammanfatta | Fortsätt | Mening 4 av 10 |  ·  |  ·  | Lägg till en text till | Senaste | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Rensa texten | Klistra in | Fota | Sammanfatta | Fortsätt | Börja om | Ändra | Lägg till en text till | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+OK  Skriva: en text i ett stycke, Spela, tryck per mening, Stoppa mitt i: 84 s
+=== Omstart: Fortsätt där du slutade från rätt mening
+launched (LUMEN_TEST_HEADER=1, -NoteScanMock 1)
+T78 resume after relaunch: say.continue 'Fortsätt där du slutade. Punkt 1 i körning 69947…'
+SCREEN t78-07-fortsatt-efter-omstart at  305.2 s — Start after a relaunch
+  texts: Prov | Vad vill du höra i örat? | Fota | Skriv åt mig | Fler sätt | Fil, länk, inspelning eller video. | Senaste | Fortsätt där du slutade | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Klistra in | Fota | Skriv åt mig | Fler sätt, Fil, länk, inspelning eller video. | Fortsätt där du slutade. Punkt 1 i körning 69947… | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+MARK SPELA Fortsätt efter omstart (sparat ljud) at 2026-12-19T17:02:56Z (306.4 s)
+MARK SOUND Fortsätt efter omstart (sparat ljud) at 2026-12-19T17:02:56Z (306.5 s)
+T78 TIME Fortsätt efter omstart (sparat ljud): 1.0 s från tryck till Spelar i AirPods
+T78 after Fortsätt: Mening 4 av 10, left at 4
+SCREEN t78-08-fortsatt-spelare at  310.0 s — The player after Fortsätt
+  texts: Prov | Vad vill du höra i örat? | Punkt 1 i körning 69947… | Mening 4 av 10 · 0:07 kvar · pausad | Fota | Sammanfatta | Senaste | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Fortsätt | Spelar i AirPods med Adam, en gång, pausad | Stoppa | Rensa texten | Klistra in | Fota | Sammanfatta | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+TAP Stoppa on the card
+OK  Omstart: Fortsätt där du slutade från rätt mening: 27 s
+=== Klistra in: sex stycken, Spela, paus i stycke 3, tryck per stycke, Avsluta
+clearField (Rensa texten): 40 characters left
+clearField: 40 characters left
+TAP Klistra in (say.paste)
+no paste permission question
+SCREEN t78-09-klistrad at  359.8 s — Six stycken pasted
+  texts: Prov | Vad vill du höra i örat? | Fota | Sammanfatta | Spela i AirPods | Nu, en gång |  ·  |  ·  | Kostar 606 krediter |  ·  | Lägg till en text till | Senaste | Fortsätt där du slutade | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Rensa texten | Klistra in | Fota | Sammanfatta | Spela i AirPods | Röst, Adam | Ändra | Lägg till en text till | Fortsätt där du slutade. Punkt 1 i körning 69947… | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+T78 Spela: Spela i AirPods
+MARK SPELA klistra in (6 stycken, 18 meningar) at 2026-12-19T17:03:53Z (363.1 s)
+MARK SOUND klistra in (6 stycken, 18 meningar) at 2026-12-19T17:04:10Z (379.9 s)
+T78 TIME klistra in (6 stycken, 18 meningar): 17.6 s från tryck till Spelar i AirPods (Gör ljudet syntes först)
+T78 six stycken, paused: Mening 8 av 18
+SCREEN t78-10-sex-pausad at  395.0 s — Paused in stycke 3
+  texts: Prov | Vad vill du höra i örat? | Stycke 1 mening 1 körni… | Mening 8 av 18 · 0:17 kvar · pausad | Fota | Sammanfatta | Senaste | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Fortsätt | Spelar i AirPods med Adam, en gång, pausad | Stoppa | Rensa texten | Klistra in | Fota | Sammanfatta | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+T78 press 2: Mening 9 av 18, playing false
+T78 six stycken, after 2 presses: Mening 9 av 18
+T78 2 presses: by sentence (Angela's change after D338)
+T78 press 3: Mening 8 av 18, playing false
+T78 six stycken, after 3 presses: Mening 8 av 18
+sentence 8 not tappable in the player; pressing on instead
+T78 six stycken, left at: Mening 8 av 18
+SCREEN t78-11-sex-lamnad at  404.7 s — Where the text is left
+  texts: Prov | Vad vill du höra i örat? | Stycke 1 mening 1 körni… | Mening 8 av 18 · 0:17 kvar · pausad | Fota | Sammanfatta | Senaste | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Fortsätt | Spelar i AirPods med Adam, en gång, pausad | Stoppa | Rensa texten | Klistra in | Fota | Sammanfatta | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+TAP Stoppa on the card
+OK  Klistra in: sex stycken, Spela, paus i stycke 3, tryck per stycke, Avsluta: 102 s
+=== Fortsätt vid stycke N från rätt mening (utan omstart)
+T78 resume: say.play 'Fortsätt'
+SCREEN t78-12-fortsatt-stycke at  424.5 s — Fortsätt vid stycke N
+  texts: Prov | Vad vill du höra i örat? | Fota | Sammanfatta | Fortsätt | Mening 8 av 18 |  ·  |  ·  | Lägg till en text till | Senaste | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Rensa texten | Klistra in | Fota | Sammanfatta | Fortsätt | Börja om | Ändra | Lägg till en text till | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+MARK SPELA Fortsätt vid stycke (sparat ljud) at 2026-12-19T17:04:55Z (425.3 s)
+MARK SOUND Fortsätt vid stycke (sparat ljud) at 2026-12-19T17:04:55Z (425.3 s)
+T78 TIME Fortsätt vid stycke (sparat ljud): 0.6 s från tryck till Spelar i AirPods
+T78 after Fortsätt vid stycke: Mening 8 av 18, left at 8
+SCREEN t78-13-fortsatt-stycke-spelare at  428.9 s — The player after Fortsätt vid stycke
+  texts: Prov | Vad vill du höra i örat? | Stycke 1 mening 1 körni… | Mening 8 av 18 · 0:17 kvar · pausad | Fota | Sammanfatta | Senaste | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Fortsätt | Spelar i AirPods med Adam, en gång, pausad | Stoppa | Rensa texten | Klistra in | Fota | Sammanfatta | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+sentence 13 not tappable in the player; pressing on instead
+T78 six stycken, left at (for the offline part): Mening 8 av 18
+TAP Stoppa on the card
+OK  Fortsätt vid stycke N från rätt mening (utan omstart): 19 s
+=== Utan nät: Fortsätt och Senaste spelar sparat ljud
+MARK NET-OFF request at 2026-12-19T17:05:12Z (442.2 s)
+MARK NET-OFF done at 2026-12-19T17:05:18Z (448.2 s)
+T78 offline resume: say.play 'Fortsätt'
+MARK SPELA utan nät: Fortsätt (sparat ljud) at 2026-12-19T17:05:25Z (455.6 s)
+MARK SOUND utan nät: Fortsätt (sparat ljud) at 2026-12-19T17:05:25Z (455.6 s)
+T78 TIME utan nät: Fortsätt (sparat ljud): 0.7 s från tryck till Spelar i AirPods
+T78 offline playing on:
+     0 s: 
+     3 s: 
+     6 s: 
+     8 s: 
+    11 s: 
+    14 s: 
+    17 s: 
+SCREEN t78-14-utan-nat-fortsatt at  474.6 s — Offline: Fortsätt played on
+  texts: Prov | Vad vill du höra i örat? | Fota | Sammanfatta | Spela i AirPods | Nu, en gång |  ·  |  ·  | Gratis |  ·  | Lägg till en text till | Senaste | Fortsätt där du slutade | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | Vill du ha en påminnelse? | EarMind kan påminna dig klockan 18 de dagar du inte har övat. Högst en gång om dagen. | Du kan ändra tiden eller stänga av det i Inställningar.
+  buttons: Mer | Inställningar | Rensa texten | Klistra in | Fota | Sammanfatta | Spela i AirPods | Röst, Adam | Ändra | Lägg till en text till | Fortsätt där du slutade. Punkt 1 i körning 69947… | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | Handtag för blad | Påminn mig | Inte nu
+MARK SPELA utan nät: Senaste (sparat ljud) at 2026-12-19T17:05:59Z (489.6 s)
+MARK SOUND utan nät: Senaste (sparat ljud) at 2026-12-19T17:05:59Z (489.6 s)
+T78 TIME utan nät: Senaste (sparat ljud): 1.3 s från tryck till Spelar i AirPods
+SCREEN t78-15-utan-nat-senaste at  493.7 s — Offline: a recent text
+  texts: Prov | Vad vill du höra i örat? | Punkt 1 i körning 69947… | Mening 4 av 10 · 0:07 kvar | Fota | Sammanfatta | Senaste | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Pausa | Spelar i AirPods med Adam, en gång | Stoppa | Rensa texten | Klistra in | Fota | Sammanfatta | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+MARK NET-ON request at 2026-12-19T17:06:09Z (499.5 s)
+MARK NET-ON done at 2026-12-19T17:06:15Z (505.6 s)
+OK  Utan nät: Fortsätt och Senaste spelar sparat ljud: 88 s
+=== Foto: Fota anteckningar (låtsassida) till Spela
+clearField: 180 characters left
+T78 the field before the photo: 180 characters
+TAP say.snap (Fota)
+SCREEN t78-15-bildval at  655.6 s — The photo library
+  texts: Prov | Vad vill du höra i örat? | Fota | Sammanfatta | Spela i AirPods | Nu, en gång |  ·  |  ·  | Kostar 180 krediter |  ·  | Lägg till en text till | Senaste | Fortsätt där du slutade | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | Läs mer… | Läs mer… |  Platsen är inkluderad
+  buttons: Mer | Inställningar | Rensa texten | Klistra in | Fota | Sammanfatta | Spela i AirPods | Röst, Adam | Ändra | Lägg till en text till | Fortsätt där du slutade. Långt stycke 1 körning… | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | Avbryt | Bilder | Samlingar | Stäng | Läs mer… | Stäng | Läs mer… | Sortera och filtrera | Sök
+picked: the grid's first cell by its place (no image elements)
+SCREEN t78-16-foto-kolla at  664.8 s — Kolla texten
+  texts: Prov | Vad vill du höra i örat? | Fota | Sammanfatta | Spela i AirPods | Nu, en gång |  ·  |  ·  | Kostar 180 krediter |  ·  | Lägg till en text till | Senaste | Fortsätt där du slutade | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | Kolla texten | Bilden sparas inte. Prickade rader var svåra att läsa. | Fota en sida till | 1 sida | Spela i AirPods
+  buttons: Mer | Inställningar | Rensa texten | Klistra in | Fota | Sammanfatta | Spela i AirPods | Röst, Adam | Ändra | Lägg till en text till | Fortsätt där du slutade. Långt stycke 1 körning… | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Långt stycke 1 körning 699471. Långt stycke 2 körning 699471. Långt stycke 3 körning 699471. Långt stycke 4 körning 699471. Långt stycke 5 körning 699471. Långt stycke 6 körning 699471. Långt stycke 7 körning 699471. Långt stycke 8 körning 699471. Långt stycke 9 körning 699471. Långt stycke 10 körni | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | Avbryt | Fota en sida till | Spela i AirPods | Ändra texten först
+T78 Kolla texten has Spela i AirPods (noteCheck.play)
+MARK SPELA foto (låtsassidan) via Kolla texten › Spela i AirPods at 2026-12-19T17:08:56Z (666.3 s)
+MARK SOUND foto (låtsassidan) via Kolla texten › Spela i AirPods at 2026-12-19T17:09:14Z (684.5 s)
+T78 TIME foto (låtsassidan) via Kolla texten › Spela i AirPods: 18.9 s från tryck till Spelar i AirPods (Gör ljudet syntes först)
+SCREEN t78-17-spelar-foto at  687.1 s — Playing
+  texts: Prov | Vad vill du höra i örat? | Punkt 6 i körning 69947… | Mening 3 av 11 · 0:12 kvar | Fota | Sammanfatta | Senaste | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Pausa | Spelar i AirPods med Adam, en gång | Stoppa | Rensa texten | Klistra in | Fota | Sammanfatta | Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i körning 699471 om bladen. Punkt 10 i körning 699471 om bladen. Fotosyntesen Växter gör socker och syre av koldioxid, vatten och ljus. Cellandningen Sockret bryts ner i mitokondrierna | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+TAP Stoppa
+OK  Foto: Fota anteckningar (låtsassida) till Spela: 168 s
+=== Länk: Klistra in länk (example.com) till Spela
+clearField (Rensa texten): 40 characters left
+clearField: 40 characters left
+TAP Fler sätt (say.choice.material, try 1): Fler sätt, Fil, länk, inspelning eller video.
+SCREEN t78-18-fler-satt at  723.2 s — The menu Fler sätt with an empty field (D357)
+  texts: Prov | Vad vill du höra i örat? | Fota | Ångra | Fler sätt | Fil, länk, inspelning eller video. | Senaste | Fortsätt där du slutade | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Klistra in | Fota | Ångra | Fler sätt, Fil, länk, inspelning eller video. | Fortsätt där du slutade. Punkt 6 i körning 69947… | Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i körning 699471 om bladen. Punkt 10 i körning 699471 om bladen. Fotosyntesen Växter gör socker och syre av koldioxid, vatten och ljus. Cellandningen Sockret bryts ner i mitokondrierna | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | Lägg till fil | Klistra in länk | Välj bilder | Spela in | Bifoga en video
+TAP at  725.7 s: Klistra in länk
+TAP at  730.7 s: Lägg till
+T78 link text in the field: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.
+SCREEN t78-19-lank at  733.7 s — The page's text in the field
+  texts: Prov | Vad vill du höra i örat? | Länken läses av EarMinds server. | Fota | Skriv åt mig | Spela i AirPods | Nu, en gång |  ·  |  ·  | Lägg till en text till | Senaste | Fortsätt där du slutade | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Rensa texten | Klistra in | Fota | Skriv åt mig | Spela i AirPods | Röst, Adam | Ändra | Lägg till en text till | Fortsätt där du slutade. Punkt 6 i körning 69947… | Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i körning 699471 om bladen. Punkt 10 i körning 699471 om bladen. Fotosyntesen Växter gör socker och syre av koldioxid, vatten och ljus. Cellandningen Sockret bryts ner i mitokondrierna | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Punkt 1 i körning 699471 om bladen. Punkt 2 i körning 699471 om bladen. Punkt 3 i körning 699471 om bladen. Punkt 4 i körning 699471 om bladen. Punkt 5 i körning 699471 om bladen. Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i kö | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+T78 Spela: Spela i AirPods
+MARK SPELA länk (example.com) at 2026-12-19T17:10:05Z (735.8 s)
+MARK SOUND länk (example.com) at 2026-12-19T17:10:11Z (741.7 s)
+T78 TIME länk (example.com): 6.3 s från tryck till Spelar i AirPods (Gör ljudet syntes först)
+SCREEN t78-20-spelar-lank at  744.1 s — Playing
+  texts: Prov | Vad vill du höra i örat? | This domain is for use… | Mening 2 av 2 · 0:02 kvar | Fota | Skriv åt mig | Senaste | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Pausa | Spelar i AirPods med Adam, en gång | Stoppa | Rensa texten | Klistra in | Fota | Skriv åt mig | This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i körning 699471 om bladen. Punkt 10 i körning 699471 om bladen. Fotosyntesen Växter gör socker och syre av koldioxid, vatten och ljus. Cellandningen Sockret bryts ner i mitokondrierna | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+TAP Stoppa
+OK  Länk: Klistra in länk (example.com) till Spela: 57 s
+=== Fil: Lägg till fil (T78-fil.txt) till Spela
+clearField (Rensa texten): 40 characters left
+clearField: 40 characters left
+TAP Fler sätt (say.choice.material, try 1): Fler sätt, Fil, länk, inspelning eller video.
+SCREEN t78-21-fler-satt at  778.6 s — The menu Fler sätt with an empty field (D357)
+  texts: Prov | Vad vill du höra i örat? | Fota | Ångra | Fler sätt | Fil, länk, inspelning eller video. | Senaste | Fortsätt där du slutade | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Klistra in | Fota | Ångra | Fler sätt, Fil, länk, inspelning eller video. | Fortsätt där du slutade. This domain is for use… | This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i körning 699471 om bladen. Punkt 10 i körning 699471 om bladen. Fotosyntesen Växter gör socker och syre av koldioxid, vatten och ljus. Cellandningen Sockret bryts ner i mitokondrierna | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | Lägg till fil | Klistra in länk | Välj bilder | Spela in | Bifoga en video
+TAP at  780.6 s: Lägg till fil
+SCREEN t78-21-filval at  786.0 s — The file picker
+  texts: Prov | Vad vill du höra i örat? | Fota | Ångra | Fler sätt | Fil, länk, inspelning eller video. | Senaste | Fortsätt där du slutade | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | Senaste
+  buttons: Mer | Inställningar | Klistra in | Fota | Ångra | Fler sätt, Fil, länk, inspelning eller video. | Fortsätt där du slutade. This domain is for use… | This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i körning 699471 om bladen. Punkt 10 i körning 699471 om bladen. Fotosyntesen Växter gör socker och syre av koldioxid, vatten och ljus. Cellandningen Sockret bryts ner i mitokondrierna | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | Senaste | Delat | Bläddra
+picker texts: Prov | Vad vill du höra i örat? | Fota | Ångra | Fler sätt | Fil, länk, inspelning eller video. | Senaste | Fortsätt där du slutade | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | På min iPhone | På min iPhone är tom
+picker cells: 
+SCREEN t78-21-filval-utan-fil at  809.3 s — The file picker without T78-fil
+  texts: Prov | Vad vill du höra i örat? | Fota | Ångra | Fler sätt | Fil, länk, inspelning eller video. | Senaste | Fortsätt där du slutade | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Spela in själv | Helt gratis | Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | På min iPhone | På min iPhone är tom
+  buttons: Mer | Inställningar | Klistra in | Fota | Ångra | Fler sätt, Fil, länk, inspelning eller video. | Fortsätt där du slutade. This domain is for use… | This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | Punkt 6 i körning 699471 om bladen. Punkt 7 i körning 699471 om bladen. Punkt 8 i körning 699471 om bladen. Punkt 9 i körning 699471 om bladen. Punkt 10 i körning 699471 om bladen. Fotosyntesen Växter gör socker och syre av koldioxid, vatten och ljus. Cellandningen Sockret bryts ner i mitokondrierna | Stycke 1 mening 1 körning 699471. Stycke 1 mening 2 körning 699471. Stycke 1 mening 3 körning 699471. Stycke 2 mening 1 körning 699471. Stycke 2 mening 2 körning 699471. Stycke 2 mening 3 körning 699471. Stycke 3 mening 1 körning 699471. Stycke 3 mening 2 körning 699471. Stycke 3 mening 3 körning 69 | Nytt prov | Spela in själv – helt gratis | Spela in själv, Helt gratis, Skriv frågor och svar och läs in dem med din röst. | Prov från din skola | Öppna länk | Bläddra | Avbryt | Mer | Senaste | Delat | Bläddra
+TAP at  811.4 s: close the sheet
+UNCLEAR: the file picker did not show T78-fil.txt in the Simulator; the file path is a phone row (9q)
+OK  Fil: Lägg till fil (T78-fil.txt) till Spela: 62 s

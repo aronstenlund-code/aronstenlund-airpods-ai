@@ -1,0 +1,5 @@
+17:05:12 network off
+17:06:10 network on
+scripts/apptest/t78.sh: line 22: 36301 Terminated: 15          ( sleep 300; echo "$(date -u +%H:%M:%S) watchdog: network on" >> "$OUT/logs/net.log"; net_on )
+curl: (6) Could not resolve host: api.github.com
+curl: (6) Could not resolve host: api.github.com
