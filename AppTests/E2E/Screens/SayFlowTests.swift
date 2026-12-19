@@ -317,7 +317,8 @@ final class SayFlowTests: XCTestCase {
         Self.labels(in: app.debugDescription, kind: "StaticText").first { label in
             if label.contains(" minuter kvar") || label.contains(" minut kvar") || label.contains("sekunder kvar") { return true }
             guard let range = label.range(of: " kvar") else { return false }
-            let clock = label[..<range.lowerBound]
+            // 1.1 (run 50473186856): the card says "Mening 2 av 3 · Varv 3 · 14:54 kvar"; the clock is the last part.
+            let clock = label[..<range.lowerBound].components(separatedBy: " · ").last ?? ""
             return clock.contains(":") && clock.allSatisfy { $0.isNumber || $0 == ":" }
         }
     }
@@ -654,7 +655,9 @@ final class SayFlowTests: XCTestCase {
         clearField()
         closeWrite()
         guard let again = recentCapsules().first, let capsule = find([again]) else { return miss("no capsule after Stoppa") }
-        capsule.press(forDuration: 1.2)
+        // Run 50473186856: the capsule was not hittable (under the card); press where it is.
+        if !capsule.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+        if capsule.isHittable { capsule.press(forDuration: 1.2) } else { capsule.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 1.2) }
         pause(1)
         guard tap(["Lägg i fältet", "Put in the field*"], "long press → Lägg i fältet (A168)") else { return false }
         pause(1.5)
