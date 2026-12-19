@@ -453,8 +453,14 @@ final class SayFlowTests: XCTestCase {
             if !more.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
             if n == 1 { more.tap() } else { more.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap() }
             testTaps += 1; log.append("TEST TAP Mer in Uppspelning (try \(n))")
-            _ = target.waitForExistence(timeout: 3)
-            if !target.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+            _ = target.waitForExistence(timeout: 2)
+            // Run 50497967212: Mer opened, but its rows were below the screen (a Form builds only what is shown), so
+            // the second tap closed it again. Scroll down first and look before tapping again.
+            for _ in 0..<3 where !(target.exists && target.isHittable) {
+                if sheet.exists { sheet.swipeUp(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
+                pause(0.7)
+            }
+            log.append("T36 after Mer (try \(n)): the row \(target.exists ? "is there" : "is not there")")
         }
         return target.exists
     }
