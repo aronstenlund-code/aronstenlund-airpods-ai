@@ -1,6 +1,6 @@
 # Angela Fable: Kellys genomgång 2 av 1.1, punkt 2–11 (`genomgang-1-1.md` §19)
 
-**Gren:** `fable/next-genomgang2` från `next`. **Landat i `next`:** BYGGSTATUS.
+**Gren:** `fable/next-genomgang2` från `next`. **Landat i `next`:** ja, efter grön iOS build 50466455693 (208690e).
 **Effort:** medel. Inga nya funktioner (D313): allt tar bort, flyttar eller byter ord. Ljudlogiken är orörd (D335).
 Punkt 1 (Fler sätt) är inte gjord; den väntar på Deangelos beslut.
 
@@ -22,7 +22,7 @@ Punkt 1 (Fler sätt) är inte gjord; den väntar på Deangelos beslut.
 ## Tester
 - Nytt: `LumenTests/K19ReviewTwoTests.swift` (titeln, Mer, två frågor, fältet hopfällt, Varv, 10 s, engelska).
 - Ändrat: `A178RecordAgainTests` och `A173SayStartTests` (nya ordet; A173 föll i första bygget 50464502168), `Ke111PlayerTests` (pausraden borttagen), `D340ShareViewTests` (10 s).
-- iOS build: BYGGRESULTAT. *(verifierat i CI)*
+- iOS build 50466455693 (208690e): grön, enhetsbygge och LumenTests. *(verifierat i CI)*
 
 ## Bilder
 Gren `fable/screens-g2-17pro` (iPhone 17 Pro, standardtext, ljust och mörkt, sv och en; körning 50464879724). *(verifierat i bild, simulator)*
@@ -43,6 +43,9 @@ Gren `fable/screens-g2-17pro` (iPhone 17 Pro, standardtext, ljust och mörkt, sv
 
 ## Till Deangelo
 - Punkt 1 (Fler sätt) väntar på ditt beslut.
+
+## Farhågor
+- Inga.
 
 ## Nästa session
 - Kelly granskar bilderna. Punkt 1 när Deangelo har svarat.
