@@ -130,7 +130,9 @@ final class SayFlowTests: XCTestCase {
         guard more.waitForExistence(timeout: 5) else { log.append("no say.more"); return }
         if app.textFields.matching(NSPredicate(format: "label ==[c] 'Hur ska det låta?'")).firstMatch.exists { return }
         // Run 47555779167: with Mer open its button says "Mindre", and a tap closed it again.
-        if more.label.caseInsensitiveCompare("Mindre") == .orderedSame || find(["Lägg till material", "Tempo*"]) != nil {
+        // 1.1 (Ke111 §4): in Uppspelning the tempo is always a row, so only the style row says Mer is open.
+        let inPlayback = app.descendants(matching: .any).matching(identifier: "say.playback").firstMatch.exists
+        if more.label.caseInsensitiveCompare("Mindre") == .orderedSame || (!inPlayback && find(["Lägg till material", "Tempo*"]) != nil) {
             log.append("Mer is open already (\(more.label))"); return
         }
         if !more.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
@@ -145,9 +147,22 @@ final class SayFlowTests: XCTestCase {
         hideKeyboard()
         // Run 47543870116: after a tap on "I en kvart" the text played once and ended in a few seconds (fake audio),
         // so the card was gone before it was looked at. The answer must be chosen (`isSelected`) before Spela.
-        guard chooseHowLong("I en kvart") else { return miss("'I en kvart' under Hur länge? could not be chosen") }
+        // Deangelo 19 Dec (1.1-Säg): the rest of the test must not hang on the old row. If "I en kvart" cannot be
+        // chosen, it is a miss here, but the text is still played "Nu, en gång" so Senaste and the later parts get it.
+        let quarter = chooseHowLong("I en kvart")
+        if !quarter { ok = miss("'I en kvart' under Hur länge? could not be chosen; plays 'Nu, en gång' instead") }
         log.append("T36 the main button: \(find(Self.playLabels)?.label ?? "-")")
         guard playFromCard() else { return false }
+        if !quarter {
+            let by = Date().addingTimeInterval(20)
+            while text(starting: "Gör ljudet") != nil, Date() < by { pause(1) }
+            screen("spelar-en-gang", "Played 'Nu, en gång' (I en kvart could not be chosen)")
+            log.append("T36 once: \(text(starting: "Spelar i AirPods") ?? "the card has played")")
+            if find(["Stoppa"]) != nil { stopOnCard() }
+            pause(2)
+            answerReminder()
+            return ok
+        }
         // "Gör ljudet …" stands while the sound is made; wait for "Spelar i AirPods" (up to 20 s).
         let soundBy = Date().addingTimeInterval(20)
         while text(starting: "Spelar i AirPods") == nil, timeLeft() == nil, text(starting: "Gör ljudet") != nil, Date() < soundBy { pause(1) }
@@ -344,7 +359,10 @@ final class SayFlowTests: XCTestCase {
             guard menu.waitForExistence(timeout: 3) else { log.append("T36 no Hur länge? in Uppspelning (try \(n))"); continue }
             if menu.label.hasSuffix(answer) { chosen = true; break }
             guard menu.isHittable else { log.append("T36 Hur länge? not hittable (try \(n))"); app.swipeUp(velocity: .slow); continue }
-            menu.tap(); testTaps += 1
+            // Run 50469509268: a tap in the middle of the row (on the words "Hur länge?") opened no menu three times.
+            // Tap the chosen value at the right end of the row, where the menu's label is.
+            if n == 1 { menu.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap() } else { menu.tap() }
+            testTaps += 1
             log.append("TEST TAP Hur länge? (\(menu.label), try \(n))")
             pause(1)
             // Run 50463143058: the menu's choices are not buttons in app.buttons (a picker in a menu); take any element.
@@ -372,6 +390,24 @@ final class SayFlowTests: XCTestCase {
         log.append("T36 the line under Spela: \(words)")
         if chosen, !words.localizedCaseInsensitiveContains(answer) { note("the line under Spela says '\(words)', not '\(answer)'") }
         return chosen
+    }
+
+    /// Ke111 §4 (1.1): opens Uppspelning with Ändra (say.change). False when there is no Ändra (the 1.0 screen).
+    private func openPlayback() -> Bool {
+        keysDown()
+        let change = app.descendants(matching: .any).matching(identifier: "say.change").firstMatch
+        guard change.waitForExistence(timeout: 3) else { return false }
+        tapElement(change, "Ändra (say.change)")
+        let sheet = app.descendants(matching: .any).matching(identifier: "say.playback").firstMatch
+        if !sheet.waitForExistence(timeout: 6) { log.append("T36 Ändra opened no Uppspelning") }
+        return true
+    }
+
+    private func closePlayback() {
+        if app.keyboards.count > 0 { app.swipeDown(velocity: .slow); pause(0.5) }
+        let done = app.descendants(matching: .any).matching(identifier: "say.playback.done").firstMatch
+        if done.exists { tapElement(done, "Klar (say.playback.done)") } else { app.swipeDown(velocity: .fast) }
+        pause(1)
     }
 
     private func stopOnCard() {
@@ -746,6 +782,9 @@ final class SayFlowTests: XCTestCase {
         goToStart()
         var ok = true
         if !(fieldText ?? "").contains("Klorofyllet") { clearField(); retype() }
+        // Ke111 §4 (1.1): the style and the tempo are in the sheet Uppspelning (Ändra) – the tempo as a row, the
+        // style under its Mer. The sheet is closed before Spela and opened again to put things back.
+        let inSheet = openPlayback()
         openMore()
         let styleField = app.textFields.matching(NSPredicate(format: "label ==[c] 'Hur ska det låta?'")).firstMatch
         guard styleField.waitForExistence(timeout: 8) else { screen("utan-stil", "No style row"); return miss("no 'Hur ska det låta?' with text in the field") }
@@ -777,6 +816,7 @@ final class SayFlowTests: XCTestCase {
         let tempoLabel = find(["Tempo*"])?.label ?? "-"
         log.append("T50 tempo after Skriv i takt: \(tempoLabel)")
         if tempoLabel != "Tempo, Skriv i takt" { ok = miss("the tempo capsule is '\(tempoLabel)', not 'Tempo, Skriv i takt'") }
+        if inSheet { closePlayback() }
         mark("PACE-PLAY start")
         guard playFromCard() else { return false }
         answerReminder()
@@ -787,12 +827,14 @@ final class SayFlowTests: XCTestCase {
         mark("PACE-PLAY end")
         stopOnCard()
         // Back to 1,0× and no style, for the sections after this one.
+        if inSheet { _ = openPlayback(); openMore() }
         if tap(["Tempo*"], "Tempo (back)", counted: false) { pause(1); tap(["1,0×"], "1,0×", counted: false, quiet: true); pause(1) }
         if styleField.exists, !((styleField.value as? String) ?? "").isEmpty, styleField.value as? String != "Hur ska det låta?" {
             tapElement(styleField, "Hur ska det låta? (clear)", counted: false)
             styleField.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 12))
             if app.keyboards.count > 0 { app.swipeDown(velocity: .slow) }
         }
+        if inSheet { closePlayback() }
         log.append("T50 Senaste after a text with a style: \(Self.labels(in: app.debugDescription, kind: "Button").filter { $0.hasPrefix("Klorofyllet") })")
         return ok
     }
@@ -805,8 +847,7 @@ final class SayFlowTests: XCTestCase {
         goToStart()
         pause(2)
         let before = creditsLeft()
-        let capsule = Self.labels(in: app.debugDescription, kind: "Button").first { $0.contains("krediter kvar") || $0.contains("kredit kvar") }
-        guard let capsule, tap([capsule], "the credit capsule") else { return miss("no credit capsule on Start") }
+        guard openCredits("the credit capsule") else { return miss("no credit capsule on Start (nor under ⋯, start.more)") }
         return shopSheetOpen(before: before)
     }
 
@@ -1039,8 +1080,7 @@ final class SayFlowTests: XCTestCase {
     private func exactCredits(_ when: String) -> Int? {
         goToStart()
         pause(2)
-        let capsule = Self.labels(in: app.debugDescription, kind: "Button").first { $0.contains("krediter kvar") || $0.contains("kredit kvar") }
-        guard let capsule, tap([capsule], "the credit capsule (\(when))", counted: false) else { creditTrail.append((when, nil)); return nil }
+        guard openCredits("the credit capsule (\(when))", counted: false) else { creditTrail.append((when, nil)); return nil }
         pause(3)
         let line = Self.labels(in: app.debugDescription, kind: "StaticText").first { $0.hasSuffix("krediter kvar") && $0.first?.isNumber == true }
         let n = line.flatMap { Self.creditNumber($0) }
@@ -1203,8 +1243,7 @@ final class SayFlowTests: XCTestCase {
 
     private func reviewCredits() -> Bool {
         goToStart()
-        let capsule = Self.labels(in: app.debugDescription, kind: "Button").first { $0.contains("krediter kvar") || $0.contains("kredit kvar") }
-        guard let capsule, tap([capsule], "the credit capsule (reviewer)") else { return miss("no credit capsule") }
+        guard openCredits("the credit capsule (reviewer)") else { return miss("no credit capsule") }
         let end = Date().addingTimeInterval(15)
         repeat { if app.debugDescription.contains("Paketen kunde inte hämtas") || app.debugDescription.contains("label: 'Köp ") { break }; pause(1) } while Date() < end
         screen("granskare-krediter", "Krediter as a reviewer sees it")
@@ -1354,8 +1393,7 @@ final class SayFlowTests: XCTestCase {
     /// Ke79: Bäst värde in the buy button, 44 points for Villkor, Integritet, Återställ köp; audit of the sheet.
     private func a11yCredits() -> Bool {
         goToStart()
-        let capsule = Self.labels(in: app.debugDescription, kind: "Button").first { $0.contains("krediter kvar") || $0.contains("kredit kvar") }
-        guard let capsule, tap([capsule], "the credit capsule (AX5)") else { return miss("no credit capsule") }
+        guard openCredits("the credit capsule (AX5)") else { return miss("no credit capsule") }
         let end = Date().addingTimeInterval(15)
         repeat { if app.debugDescription.contains("Paketen kunde inte hämtas") || app.debugDescription.contains("label: 'Köp ") { break }; pause(1) } while Date() < end
         var ok = true
@@ -1478,8 +1516,40 @@ final class SayFlowTests: XCTestCase {
         let all = Self.labels(in: tree, kind: "Button") + Self.labels(in: tree, kind: "StaticText")
         // A131 (D213): with a server that counts characters the capsule says "1 236 krediter kvar" (U+00A0 between thousands).
         let ends = ["frågor kvar", "fråga kvar", "krediter kvar", "kredit kvar"]
-        guard let line = all.first(where: { label in ends.contains { label.hasSuffix($0) } }) else { return nil }
-        return Self.creditNumber(line)
+        if let line = all.first(where: { label in ends.contains { label.hasSuffix($0) } }) { return Self.creditNumber(line) }
+        // Ke111 §2 (1.1): the credits are not on Start; they are a choice in the ⋯ menu (start.more). Read it there.
+        guard let menu = startMore() else { return nil }
+        menu.tap()
+        pause(1)
+        let inMenu = Self.labels(in: app.debugDescription, kind: "Button").first { label in ends.contains { label.hasSuffix($0) } }
+        closeMenu()
+        log.append("T36 credits under ⋯: \(inMenu ?? "-")")
+        return inMenu.flatMap { Self.creditNumber($0) }
+    }
+
+    /// Ke111 §2 (1.1): the ⋯ menu at the top left of Start (Öppna länk and the credits).
+    private func startMore() -> XCUIElement? {
+        let menu = app.descendants(matching: .any).matching(identifier: "start.more").firstMatch
+        return menu.waitForExistence(timeout: 2) && menu.isHittable ? menu : nil
+    }
+
+    /// Opens Krediter: the capsule on Start (1.0), or the credits under ⋯ (1.1, Ke111 §2).
+    @discardableResult
+    private func openCredits(_ what: String, counted: Bool = true) -> Bool {
+        let isCredits: (String) -> Bool = { $0.contains("krediter kvar") || $0.contains("kredit kvar") }
+        if let capsule = Self.labels(in: app.debugDescription, kind: "Button").first(where: isCredits) {
+            return tap([capsule], what, counted: counted)
+        }
+        guard let menu = startMore() else { return false }
+        menu.tap(); if counted { testTaps += 1 }
+        log.append("TEST TAP ⋯ (start.more) for \(what)")
+        pause(1)
+        guard let item = Self.labels(in: app.debugDescription, kind: "Button").first(where: isCredits) else {
+            log.append("T36 ⋯ has: \(Self.labels(in: app.debugDescription, kind: "Button").suffix(6).joined(separator: " | "))")
+            closeMenu()
+            return false
+        }
+        return tap([item], "\(what) under ⋯", counted: counted)
     }
 
     /// "1 236 krediter kvar" → 1236; A139 (Angela Fable 20:58): "5,3k krediter kvar" → 5300 (rounded by the app, so a
@@ -1505,11 +1575,20 @@ final class SayFlowTests: XCTestCase {
         let before = creditsLeft()
         log.append("T36 credits before: \(before.map(String.init) ?? "no capsule")")
         if before == nil { note("no 'N frågor kvar' capsule on Start (A117; Testläge is off in the test)") }
-        openWrite()
-        openMore()
-        guard tap(["Lägg till material"], "+ (Lägg till material)") else { return false }
+        // Ke111 §16 (1.1): no + in the field; "Fil eller länk" (say.choice.material) under the empty field has Välj
+        // bilder, Lägg till fil and Klistra in länk (Fota is a tool of its own by the field).
+        clearField()
+        let material = app.descendants(matching: .any).matching(identifier: "say.choice.material").firstMatch
+        var items = ["Fota sidor", "Välj bilder", "Lägg till fil", "Klistra in länk"]
+        if material.waitForExistence(timeout: 4) {
+            tapElement(material, "Fil eller länk (say.choice.material)")
+            items = ["Välj bilder", "Lägg till fil", "Klistra in länk"]
+        } else {
+            openWrite()
+            openMore()
+            guard tap(["Lägg till material"], "+ (Lägg till material)") else { return false }
+        }
         pause(1)
-        let items = ["Fota sidor", "Välj bilder", "Lägg till fil", "Klistra in länk"]
         let missing = items.filter { find([$0]) == nil }
         log.append("T36 + menu: missing \(missing.isEmpty ? "none" : missing.joined(separator: ", "))")
         screen("plus-meny", "The + menu (A116)")
