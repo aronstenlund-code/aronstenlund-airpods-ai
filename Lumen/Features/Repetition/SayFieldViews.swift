@@ -123,8 +123,8 @@ struct SayPasteButton: UIViewRepresentable {
     }
 }
 
-/// D357 (Kelly §19.1): one row under the empty field, "Fler sätt", in a card of its own: the symbol in a square of
-/// the accent colour, the title and one line under it. A tap opens the system's menu with Lägg till fil, Klistra in
+/// D357 (Kelly §19.1): one row under the empty field, "Fler sätt", in a card of its own: a plus (Kelly §20: three dots
+/// looked like the ⋯ button) in a square of the accent colour, the title and one line under it. A tap opens the system's menu with Lägg till fil, Klistra in
 /// länk, Välj bilder, Spela in and Bifoga en video. (Before: Spela in, Bifoga en video and Fil eller länk as three
 /// rows, Ke111 §2 and §16; six ways in on an empty Start.) The flows behind the choices are as they were.
 struct SayChoiceRows: View {
@@ -146,7 +146,7 @@ struct SayChoiceRows: View {
                     .accessibilityIdentifier("say.choice.\(kind.rawValue)")
             }
         } label: {
-            row(symbol: "ellipsis", title: SayStartText.moreWays, line: SayStartText.moreWaysLine(clips: !choices.isEmpty),
+            row(symbol: "plus", title: SayStartText.moreWays, line: SayStartText.moreWaysLine(clips: !choices.isEmpty),
                 opensMenu: true)
         }
         .accessibilityIdentifier("say.choice.material")
