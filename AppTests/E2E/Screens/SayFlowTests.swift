@@ -432,35 +432,36 @@ final class SayFlowTests: XCTestCase {
     /// Ke111 §4: opens Mer inside Uppspelning (say.more) until `until` is there.
     @discardableResult
     private func openMoreInPlayback(until target: XCUIElement) -> Bool {
+        // Runs 50483853663–50501810430: the sheet is a Form (a List) and builds only the rows on screen; Mer
+        // (say.more) is a DisclosureGroup near the bottom, and it may already be open (its state is kept). A blind second
+        // tap closed it again. So: scroll to the bottom and look; only then tap Mer once, scroll, look; once more.
         let more = app.descendants(matching: .any).matching(identifier: "say.more").firstMatch
-        var found = more.waitForExistence(timeout: 3)
-        // Run 50483853663: the sheet is a Form (a List), which builds only the rows on screen; Mer is at the bottom.
         let sheet = app.descendants(matching: .any).matching(identifier: "say.playback").firstMatch
-        for _ in 0..<4 where !found {
-            if sheet.exists { sheet.swipeUp(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
-            pause(0.7)
-            found = more.exists
-        }
-        if !found {
-            let ids = app.debugDescription.components(separatedBy: "\n").compactMap { line -> String? in
-                guard let r = line.range(of: "identifier: '") else { return nil }
-                return String(line[r.upperBound...].prefix { $0 != "'" })
-            }
-            log.append("T36 Uppspelning has: \(ids.filter { $0.hasPrefix("say.") }.joined(separator: ", "))")
-        }
-        log.append("T36 say.more in Uppspelning: \(found ? "\(more.elementType.rawValue) '\(more.label)', hittable \(more.isHittable)" : "none")")
-        for n in 1...2 where found && !target.exists {
-            if !more.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
-            if n == 1 { more.tap() } else { more.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap() }
-            testTaps += 1; log.append("TEST TAP Mer in Uppspelning (try \(n))")
-            _ = target.waitForExistence(timeout: 2)
-            // Run 50497967212: Mer opened, but its rows were below the screen (a Form builds only what is shown), so
-            // the second tap closed it again. Scroll down first and look before tapping again.
-            for _ in 0..<3 where !(target.exists && target.isHittable) {
+        func toBottom() {
+            for _ in 0..<3 {
+                if target.exists && target.isHittable { return }
                 if sheet.exists { sheet.swipeUp(velocity: .slow) } else { app.swipeUp(velocity: .slow) }
                 pause(0.7)
             }
+        }
+        toBottom()
+        if target.exists { log.append("T36 Mer in Uppspelning was open already"); return true }
+        for n in 1...2 {
+            guard more.waitForExistence(timeout: 3) else {
+                let ids = app.debugDescription.components(separatedBy: "\n").compactMap { line -> String? in
+                    guard let r = line.range(of: "identifier: '") else { return nil }
+                    return String(line[r.upperBound...].prefix { $0 != "'" })
+                }
+                log.append("T36 no say.more in Uppspelning; it has: \(ids.filter { $0.hasPrefix("say.") }.joined(separator: ", "))")
+                return false
+            }
+            log.append("T36 say.more: '\(more.label)', value '\((more.value as? String) ?? "-")', hittable \(more.isHittable)")
+            if more.isHittable { more.tap() } else { more.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap() }
+            testTaps += 1; log.append("TEST TAP Mer in Uppspelning (try \(n))")
+            pause(1)
+            toBottom()
             log.append("T36 after Mer (try \(n)): the row \(target.exists ? "is there" : "is not there")")
+            if target.exists { return true }
         }
         return target.exists
     }
