@@ -320,8 +320,8 @@ final class ListeningModel: TranscriptSink, AnswerSink {
     /// Kelly B2: the page with the listening modes ("Fler lägen") is open on Start. Here and not in the view, so
     /// Avsluta on Lyssnar comes back to the page with Starta EarMind, where the listening was started.
     var showsMoreModes = false
-    /// Toby T72 (D313): the first start listens on Start's own screen; the page is opened when that session ends
-    /// (`firstStartConsentGiven`), not pushed under Lyssnar while it listens.
+    /// Toby T72 (D313): a session started on Start's own screen opens the page when it ends, not pushed under
+    /// Lyssnar while it listens. (The first start's own consent button that set it is gone, D358.)
     @ObservationIgnored private var returnsToMoreModes = false
     /// Toby T72 (D313): where Lyssnar is drawn. On the page Fler lägen while that page is open, else as Start's own
     /// screen. The page is Start's (`HomeView`), so Start must stay under it: before, Start was replaced by Lyssnar
@@ -509,6 +509,8 @@ final class ListeningModel: TranscriptSink, AnswerSink {
         searchTone.host = self
         pagePhoto.host = self
         flipCards.host = self
+        // D358: the night's microphone asks the consent record itself, right before it starts.
+        sleep.mayListen = { [weak self] in self?.consent.isGranted == true }
     }
 
     // MARK: - User actions
@@ -543,18 +545,6 @@ final class ListeningModel: TranscriptSink, AnswerSink {
 
     /// A166: the sharing question may be shown: nothing holds it, and nothing listens or is about to.
     var sharingQuestionIsFree: Bool { !holdsSharingQuestion && !isActiveSession && !isStarting }
-
-    /// A166 (D266): "Jag förstår, starta EarMind" in the first start: the consent, and Standardläget listens at once
-    /// (iOS asks about the microphone). One press from the consent to the first question.
-    func firstStartConsentGiven() async {
-        holdsSharingQuestion = true
-        consent.grant()
-        beginFreshPass()
-        await startMode(.standard)
-        // The flow: after Avsluta (or without the microphone), the page where EarMind starts again. While it listens
-        // Lyssnar is Start's own screen (T72): the page opens when the session ends (`sessionStateChanged`).
-        if isActiveSession { returnsToMoreModes = true } else { showsMoreModes = true }
-    }
 
     /// "Jag förstår, starta EarMind" on the consent sheet: the consent, then the start that asked for it.
     func listeningConsentGiven() {
@@ -713,6 +703,11 @@ final class ListeningModel: TranscriptSink, AnswerSink {
     }
 
     func resume() async {
+        // D358 (Oscar's finding 3): the rule is here, not only in the callers: no microphone without the consent.
+        guard consent.isGranted else {
+            controller.log("Resume refused: no consent")
+            return
+        }
         await controller.resume()
         updateDebugAudio() // A76
     }
@@ -2618,7 +2613,14 @@ final class ListeningModel: TranscriptSink, AnswerSink {
     #endif
 
     /// A49: "Sov": Lumen's own listening ends first (one microphone user at a time), then the night starts.
+    /// D358 (Oscar's finding 1): Sov listens all night, so it needs the listening consent like every listening mode.
+    /// Without it the consent sheet is shown and the night starts only after "Jag förstår".
     func startSleep() async {
+        guard consent.isGranted else {
+            controller.log("Sleep refused: no consent")
+            askForListeningConsent { await self.startSleep() }
+            return
+        }
         if isListening || study.isActive { await endSession() }
         sleep.start()
         controller.log("Sleep mode started (A49)")

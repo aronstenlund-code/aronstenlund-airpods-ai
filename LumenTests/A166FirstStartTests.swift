@@ -22,21 +22,7 @@ import Testing
         #expect(FirstStartPath.step(after: .welcome, returning: false, listeningConsented: true) == nil)
     }
 
-    // MARK: "Jag förstår, starta EarMind" in the first start
-
-    @Test func theConsentButtonStartsStandardlagetAtOnce() async {
-        let h = ControllerHarness()
-        let consent = FakeConsentStore(granted: false)
-        let model = model(h, consent: consent)
-        model.selectedMode = .prov // left by an earlier account on the phone: the first answer is Standardläget's
-        await model.firstStartConsentGiven()
-        #expect(consent.isGranted)
-        #expect(await waitUntil { model.isActiveSession }, "one press: the consent, and EarMind listens")
-        #expect(model.selectedMode == .standard)
-        #expect(model.showsListeningScreen, "Lyssnar, where the indicator and the answer are")
-        #expect(!model.asksForListeningConsent, "the consent was just given; it is not asked twice")
-        await model.stopListening()
-    }
+    // MARK: No listening without the consent (D358: the first start's own consent button is gone)
 
     @Test func nothingListensWithoutTheConsent() async {
         let h = ControllerHarness()
@@ -50,18 +36,6 @@ import Testing
     }
 
     // MARK: The question about sharing waits
-
-    @Test func theSharingQuestionWaitsUntilTheFirstListeningIsOver() async {
-        let h = ControllerHarness()
-        let consent = FakeConsentStore(granted: false)
-        let model = model(h, consent: consent)
-        #expect(model.sharingQuestionIsFree, "nothing holds it before the consent (and without the consent it is never asked)")
-        await model.firstStartConsentGiven()
-        #expect(await waitUntil { model.isActiveSession })
-        #expect(!model.sharingQuestionIsFree, "not on top of Lyssnar before the first answer")
-        await model.stopListening()
-        #expect(model.sharingQuestionIsFree, "the listening is over: now it may be asked")
-    }
 
     @Test func theSharingQuestionAlsoWaitsAfterTheConsentSheet() async {
         let h = ControllerHarness()

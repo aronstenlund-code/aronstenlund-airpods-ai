@@ -15,6 +15,9 @@ final class SleepController {
     var report: SleepNight?
     @ObservationIgnored private var recorder: SleepRecorder?
     @ObservationIgnored private var startBattery: Double?
+    /// D358 (Oscar's finding 1): asked right before the microphone starts, so that no way to `start()` can pass the
+    /// listening consent. No by default: the owner (`ListeningModel`) says yes from the consent record.
+    @ObservationIgnored var mayListen: @MainActor () -> Bool = { false }
 
     var isSleeping: Bool { night != nil }
 
@@ -26,6 +29,10 @@ final class SleepController {
 
     func start() {
         guard night == nil else { return }
+        guard mayListen() else {
+            Log.app.info("Sleep: not started, no listening consent (D358)")
+            return
+        }
         let new = SleepNight(start: Date())
         let folder = store.folder(for: new)
         let recorder = SleepRecorder(folder: folder) { [weak self] event in
