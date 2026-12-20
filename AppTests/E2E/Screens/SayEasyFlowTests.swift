@@ -349,8 +349,9 @@ final class SayEasyFlowTests: XCTestCase {
             log.append("TEXTS: \(texts())")
             return miss("no consent sheet the second time")
         }
+        let words = yes.label // run 50648081290: read before the tap; the sheet is gone after it
         yes.tap()
-        log.append("TAP \(yes.label)")
+        log.append("TAP \(words)")
         pause(2)
         systemAlerts()
         let started = sleepScreen.waitForExistence(timeout: 15)
