@@ -465,3 +465,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-19 11:00: **Genomgång 2 gjord** – 11 punkter i `genomgang-1-1.md` §19, punkt 1 är Beslut → `reports/2026-12-19-1100-kelly-genomgang-2.md`_
 - _Kelly (moln) 2026-12-19 16:00: **D357 "Fler sätt" granskad**: godkänd, två fynd (§20) → `reports/2026-12-19-1600-kelly-d357-fler-satt.md`_
 - _Kelly (moln) 2026-12-19 17:10: Fables k20 (plus-symbol, rösten i raden) **godkänd** (§20) → `reports/2026-12-19-1710-kelly-k20-godkand.md`_
+- _Kelly (moln) 2026-12-20 09:20: raden från Deangelo 20 dec 09:10 (Fables svar på §20) är **granskad** (samma bilder som 19 dec 17:10): godkänd, inga nya fynd → `reports/2026-12-20-0920-kelly-k20-bekraftelse.md`_
