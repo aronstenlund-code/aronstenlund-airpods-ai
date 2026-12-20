@@ -37,3 +37,12 @@ Utseende, text och största text (Kelly och Toby). Telefonens egen mikrofonindik
 - Ny installation → Välkommen → Start: ingen mikrofonfråga och inget lyssnar; orange prick syns inte.
 - Skriv och spela en text, öppna Fler lägen → Sov **utan** att ha gett lyssnarsamtycke: ska visa samtyckesbladet (efter rättelsen), inte starta natten.
 - Spela in: iOS ber om mikrofonen vid första tryck; Avbryt tar bort ljudet.
+
+## Tillägg: omtest av D358 (Angela Schrute, 32e0694f, i `next`)
+Läst i koden, inga anrop, inget provat på telefon. Angela uppger grönt iOS-bygge 50622767811.
+- **Fynd 1 rättat.** `startSleep()` vaktar som `startHandsFree`: utan samtycke loggas "Sleep refused: no consent", samtyckesbladet visas och natten startar först efter "Jag förstår".
+- **Egen vakt i kärnan.** `SleepController.start()` frågar `mayListen()` före mikrofonen. Standardvärdet är nej, och `ListeningModel` kopplar det till samtyckesposten. En SleepController som skapats på annat håll lyssnar alltså aldrig.
+- **Fynd 3 rättat.** `resume()` vägrar utan samtycke.
+- **Fynd 2 rättat.** `firstStartConsentGiven()` är borttagen (ingen träff kvar i `Lumen`).
+- **Tester:** `D358SleepConsentTests`, 5 stycken: Sov utan samtycke visar bladet och startar ingen natt, Avbryt startar inget, natten frågar samtyckesposten själv, en egen SleepController lyssnar aldrig, och `resume()` utan samtycke rör inte mikrofonen. Jag har inte kört dem.
+- **Kvar:** Arons telefonprov, bland annat Sov utan lyssnarsamtycke.
