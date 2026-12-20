@@ -250,6 +250,115 @@ final class SayEasyFlowTests: XCTestCase {
         section("Avsluta igen → Fler lägen", { endLands(on: "fler-lagen-igen") })
     }
 
+    /// T81 (D358, Deangelo 2026-12-20): Sov needs the listening consent like every listening mode. A user who has read
+    /// a text but never said yes to listening: Start › Fler lägen › Byt › Sov shows the consent sheet and no night
+    /// starts; Avbryt leaves it so. Again Sov › "Jag förstår" starts the night ("Sov gott"). Silent WAV files, the test
+    /// header on (D180: 0 ElevenLabs; nothing is said, so no model call). Simulator only, not a device test.
+    func testSleepNeedsConsent() throws {
+        continueAfterFailure = true
+        let env = ProcessInfo.processInfo.environment
+        guard let folder = env["LUMEN_T81_OUT"], let silence = env["LUMEN_T81_AUDIO"] else {
+            throw XCTSkip("T81 runs from scripts/apptest/t81.sh")
+        }
+        out = URL(fileURLWithPath: folder)
+        logName = "t81-log.txt"
+        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+        springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        addTeardownBlock { @MainActor [weak self] in self?.writeLog(); self?.allSectionsRan() }
+        app = XCUIApplication()
+        expectedSections = 4
+        app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE", "-repetition.textControlsChecked", "YES"]
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        app.launchEnvironment["LUMEN_AUDIO_FILES"] = silence
+        app.launchEnvironment["LUMEN_AUDIO_LOOP"] = "1"
+        app.launch()
+
+        guard section("Start › Fler lägen › Byt: Sov finns", { sleepRowFromMoreModes() }) else { return }
+        guard section("Sov utan lyssnarsamtycke: bladet, ingen natt (D358)", { sleepAsksConsent() }) else { return }
+        guard section("Avbryt: ingen natt startar (D358)", { sleepCancelled() }) else { return }
+        section("Sov igen › Jag förstår: natten startar (D358)", { sleepAfterYes() })
+    }
+
+    private var sleepScreen: XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] 'Sov gott'")).firstMatch
+    }
+
+    /// Welcome (Fortsätt) → Start › Fler lägen › Byt; the sheet with the modes has the row Sov.
+    private func openSleepRow() -> XCUIElement? {
+        if wait(["Välkommen till EarMind"], 8) != nil { tap(["Fortsätt"]) }
+        if find(["Byt"]) == nil {
+            guard wait(["Fler lägen", "Fler lägen · Beta"], 20) != nil else { log.append("TEXTS: \(texts())"); return nil }
+            if find(["Fler lägen", "Fler lägen · Beta"])?.isHittable != true { app.swipeUp(); pause(1) }
+            tap(["Fler lägen", "Fler lägen · Beta"])
+            log.append("TAP Fler lägen")
+        }
+        guard let swap = wait(["Byt"], 15) else { log.append("TEXTS: \(texts())"); return nil }
+        if !swap.isHittable { app.swipeUp(); pause(1) }
+        swap.tap()
+        log.append("TAP Byt")
+        let sleep = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Sov'")).firstMatch
+        guard sleep.waitForExistence(timeout: 10) else { log.append("TEXTS: \(texts())"); return nil }
+        if !sleep.isHittable { app.swipeUp(); pause(1) }
+        return sleep
+    }
+
+    private func sleepRowFromMoreModes() -> Bool {
+        guard let sleep = openSleepRow() else { shoot("t81-ingen-sov"); return miss("no Sov under Start › Fler lägen › Byt") }
+        log.append("Sov row: '\(sleep.label)'")
+        shoot("t81-byt-sov")
+        return true
+    }
+
+    private func sleepAsksConsent() -> Bool {
+        let sleep = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Sov'")).firstMatch
+        guard sleep.exists else { return miss("Sov is gone") }
+        sleep.tap()
+        log.append("TAP Sov (no listening consent yet)")
+        pause(2)
+        systemAlerts()
+        let yes = wait(["Jag förstår, starta EarMind", "Jag förstår*"], 10)
+        shoot("t81-samtycke")
+        var ok = true
+        if sleepScreen.exists { ok = miss("the night started without the listening consent ('Sov gott' shown, D358)") }
+        guard yes != nil else { log.append("TEXTS: \(texts())"); return miss("no consent sheet ('Jag förstår …') after Sov without consent (D358)") }
+        log.append("consent sheet: \(yes?.label ?? "-"); Avbryt \(find(["Avbryt"]) != nil)")
+        if find(["Avbryt"]) == nil { ok = miss("the consent sheet has no Avbryt") }
+        return ok
+    }
+
+    private func sleepCancelled() -> Bool {
+        guard let cancel = wait(["Avbryt"], 5) else { return miss("no Avbryt to tap") }
+        cancel.tap()
+        log.append("TAP Avbryt")
+        pause(3)
+        shoot("t81-efter-avbryt")
+        if sleepScreen.exists { return miss("the night started after Avbryt (D358)") }
+        if wait(["Jag förstår, starta EarMind", "Jag förstår*"], 1) != nil { return miss("the consent sheet is still there after Avbryt") }
+        log.append("after Avbryt: \(texts().prefix(200))")
+        return true
+    }
+
+    private func sleepAfterYes() -> Bool {
+        // The modes sheet closed when Sov was tapped; open it again if needed.
+        var sleep = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Sov'")).firstMatch
+        if !sleep.exists { guard let again = openSleepRow() else { return miss("no Sov the second time") }; sleep = again }
+        sleep.tap()
+        log.append("TAP Sov (again)")
+        pause(2)
+        guard let yes = wait(["Jag förstår, starta EarMind", "Jag förstår*"], 10) else {
+            log.append("TEXTS: \(texts())")
+            return miss("no consent sheet the second time")
+        }
+        yes.tap()
+        log.append("TAP \(yes.label)")
+        pause(2)
+        systemAlerts()
+        let started = sleepScreen.waitForExistence(timeout: 15)
+        shoot("t81-sov-gott")
+        log.append("night screen: \(started); texts: \(texts().prefix(300))")
+        return started || miss("no 'Sov gott' after Jag förstår (the night did not start)")
+    }
+
     /// Welcome → Fortsätt → "Innan du börjar" → "Jag förstår, starta EarMind" (A166, D266); iOS may ask about the
     /// microphone (the WAV files are used, but the app still asks).
     private func noMoreModesForNewUser() -> Bool {
