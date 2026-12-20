@@ -225,6 +225,7 @@ med sekunder. Skriv antalet sekunder där det står.
 | 9al | Klistra in en lång text (första stycket minst 6–7 meningar) i Säg, slå på flygplansläge direkt efter **Spela** och vänta. (D353) | Efter cirka 20 s säger telefonens röst "Det tar lite längre tid." en gång. Pausar du före dess sägs inget. |
 | 9am | Skriv en text i Säg utan att spela den. Dela en annan text till EarMind, öppna appen och stäng den sedan helt. Öppna igen. (D353, när Fables markering finns) | Den skrivna texten står i Senaste med en prick (inte spelad än) och går att lägga tillbaka. |
 | 9an | Dela en text till EarMind och öppna inte appen på mer än ett dygn. Öppna sedan. (D353) | Inget läggs i fältet, och delningen är borta (den ligger inte kvar och tar plats). |
+| 9ao | Ny installation (eller ta tillbaka lyssnarsamtycket i Inställningar). Skriv och spela en text, öppna **Fler lägen** och tryck **Sov**. (D358) | Samtyckesbladet visas; ingen orange prick. **Avbryt**: inget startar. **Jag förstår**: natten startar och iOS mikrofonindikator syns. |
 
 ---
 
