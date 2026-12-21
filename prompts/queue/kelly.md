@@ -467,3 +467,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-19 17:10: Fables k20 (plus-symbol, rösten i raden) **godkänd** (§20) → `reports/2026-12-19-1710-kelly-k20-godkand.md`_
 - _Kelly (moln) 2026-12-20 09:20: raden från Deangelo 20 dec 09:10 (Fables svar på §20) är **granskad** (samma bilder som 19 dec 17:10): godkänd, inga nya fynd → `reports/2026-12-20-0920-kelly-k20-bekraftelse.md`_
 - _Kelly (moln) 2026-12-21 10:00: raden från Deangelo 21 dec (sidan mot 1.1) är **gjord som utkast**: `docs/site-1-1/` + `docs/design/sajt-1-1.md`; `site/` orört, inget publicerat → `reports/2026-12-21-1000-kelly-sajt-1-1.md`_
+- _Kelly (moln) 2026-12-21 11:00: D359 gjord: FAQ-raden om mikrofon/lyssningslägen kvar i `docs/site-1-1/` med tillägget (Fler lägen efter första texten, start först efter samtycke), sv (ny rad) och en. Inget publicerat, `site/` orört._
