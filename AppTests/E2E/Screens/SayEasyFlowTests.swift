@@ -851,19 +851,32 @@ final class SayEasyFlowTests: XCTestCase {
 
     private func writeAndPlay() -> Bool {
         userTaps = 0
+        // 1.1 (Ke111 §2): the field stands open on Start, so there is no Skriv to tap first; the line under the button
+        // says "Nu, en gång · …" instead of the När?/Hur länge? rows.
         let write = element("say.choice.write")
-        guard write.exists else { return miss("no say.choice.write") }
-        write.tap(); userTaps += 1; log.append("TAP Skriv (1)")
-        pause(1)
+        let open11 = !write.exists && textField() != nil
+        if !open11 {
+            guard write.exists else { return miss("no say.choice.write and no open field") }
+            write.tap(); userTaps += 1; log.append("TAP Skriv (1)")
+            pause(1)
+        }
         guard let field = textField() else { log.append("labels: \(texts())"); return miss("no text field under Skriv") }
-        field.tap(); userTaps += 1; log.append("TAP the field (2)")
+        field.tap(); userTaps += 1; log.append("TAP the field (\(userTaps))")
         field.typeText(Self.text)
         pause(1)
         var ok = true
-        let now = selected(in: "say.when"), once = selected(in: "say.howLong")
-        log.append("chosen: När '\(now ?? "-")', Hur länge '\(once ?? "-")'")
-        if now != "Nu" { ok = miss("När? is '\(now ?? "-")', not Nu") }
-        if once != "En gång" { ok = miss("Hur länge? is '\(once ?? "-")', not En gång") }
+        if open11 {
+            keyboardDown()
+            let line = element("say.line.when")
+            let words = line.waitForExistence(timeout: 5) ? line.label : "-"
+            log.append("say.line.when: '\(words)'")
+            if !words.hasPrefix("Nu, en gång") { ok = miss("the line under the button is '\(words)', not 'Nu, en gång' (Ke111)") }
+        } else {
+            let now = selected(in: "say.when"), once = selected(in: "say.howLong")
+            log.append("chosen: När '\(now ?? "-")', Hur länge '\(once ?? "-")'")
+            if now != "Nu" { ok = miss("När? is '\(now ?? "-")', not Nu") }
+            if once != "En gång" { ok = miss("Hur länge? is '\(once ?? "-")', not En gång") }
+        }
         // A153: while the keyboard is up the card's say.play is hidden, and a "Spela nu" stands above the keyboard
         // (no id). That is the one a user taps (46615524660: "no say.play").
         var play = element("say.play")
@@ -873,7 +886,7 @@ final class SayEasyFlowTests: XCTestCase {
         }
         guard play.exists else { screenState("no Spela"); return miss("no say.play and no 'Spela nu'") }
         log.append("say.play: '\(play.label)'")
-        if !play.label.hasPrefix("Spela nu") { ok = miss("the button says '\(play.label)', not 'Spela nu'") }
+        if !(play.label.hasPrefix("Spela nu") || play.label.hasPrefix("Spela i AirPods")) { ok = miss("the button says '\(play.label)', not 'Spela nu' or 'Spela i AirPods'") }
         if let cost = label(containing: "Kostar") ?? label(containing: "Gratis") { log.append("cost line: \(cost)") }
         shoot("skriv-spela-nu")
         play.tap(); userTaps += 1; log.append("TAP Spela nu (3)")
@@ -883,7 +896,15 @@ final class SayEasyFlowTests: XCTestCase {
             for _ in 1...3 { if let skip = wait(["Hoppa över"], 10), skip.isHittable { skip.tap(); extra += 1 } }
             if let go = find(["Starta ändå", "Spela"]), go.isHittable { go.tap(); extra += 1 }
         }
-        guard let playing = waitLabel(containing: "Spelar i AirPods", 60) else {
+        // 1.1: the card says "Mening 1 av 2 · …" with Stoppa, not always "Spelar i AirPods".
+        var playing: String?
+        let playBy = Date().addingTimeInterval(60)
+        repeat {
+            playing = label(containing: "Spelar i AirPods") ?? label(containing: "Mening ")
+            if playing == nil, find(["Stoppa"]) != nil { playing = "Stoppa on the card" }
+            if playing == nil { pause(0.5) }
+        } while playing == nil && Date() < playBy
+        guard let playing else {
             log.append("labels: \(texts())")
             return miss("not playing within 60 s after Spela nu")
         }
@@ -947,12 +968,70 @@ final class SayEasyFlowTests: XCTestCase {
         return count == 3 || miss("\(count) clips on the band, expected 3")
     }
 
+    /// Ke111 §12 (1.1): När? and Hur länge? are in the band's sheet Uppspelning (Ändra, `say.change`).
+    private func openPlayback() -> Bool {
+        keyboardDown()
+        let sheet = element("say.playback")
+        let change = element("say.change")
+        guard change.waitForExistence(timeout: 5) else { return false }
+        for n in 1...3 where !sheet.exists {
+            if !change.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+            if change.isHittable { change.tap() } else { change.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+            log.append("TAP Ändra (say.change, try \(n))")
+            if sheet.waitForExistence(timeout: 4) { break }
+        }
+        return sheet.exists
+    }
+
+    private func closePlayback() {
+        guard element("say.playback").exists else { return }
+        if let done = button("say.playback.done") { done.tap(); log.append("TAP Klar (say.playback.done)") } else { app.swipeDown(velocity: .fast) }
+        pause(1)
+    }
+
+    /// "Hur länge?" in Uppspelning is a menu (`say.howLong`, label "Hur länge? <value>"). A tap in the middle of the row
+    /// opened nothing in T36 (run 50469509268); the value at the right end does.
+    private func chooseInPlayback(_ answer: String) -> Bool {
+        let menu = element("say.howLong")
+        guard menu.waitForExistence(timeout: 5) else { log.append("no say.howLong in Uppspelning"); return false }
+        for n in 1...3 {
+            if menu.label.hasSuffix(answer) { return true }
+            if n == 1 { menu.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap() } else { menu.tap() }
+            log.append("TAP Hur länge? (\(menu.label), try \(n))")
+            pause(1)
+            let named = NSPredicate(format: "label ==[c] %@", answer)
+            if let item = [app.buttons.matching(named).firstMatch, app.descendants(matching: .any).matching(named).firstMatch].first(where: { $0.waitForExistence(timeout: 2) }) {
+                if item.isHittable { item.tap() } else { item.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+                log.append("TAP \(answer)")
+                pause(1)
+            }
+        }
+        return menu.exists && menu.label.hasSuffix(answer)
+    }
+
     private func bandRepeats() -> Bool {
-        guard choose("I en kvart", in: "say.howLong") else { return miss("no 'I en kvart' under Hur länge?") }
+        var inSheet = false
+        if element("say.change").exists, !element("say.howLong").exists {
+            guard openPlayback() else { return miss("Ändra opened no Uppspelning on the band (Ke111 §12)") }
+            inSheet = true
+            let chosen = chooseInPlayback("I en kvart")
+            shoot("bandet-uppspelning")
+            closePlayback()
+            guard chosen else { return miss("no 'I en kvart' under Hur länge? in Uppspelning") }
+        } else {
+            guard choose("I en kvart", in: "say.howLong") else { return miss("no 'I en kvart' under Hur länge?") }
+        }
         let play = element("say.play")
         guard play.waitForExistence(timeout: 5) else { return miss("no say.play on the band") }
         log.append("say.play: '\(play.label)'")
-        var ok = play.label.hasPrefix("Spela i en kvart") || miss("the button says '\(play.label)', not 'Spela i en kvart'")
+        var ok = true
+        if inSheet {
+            let line = element("say.line").exists ? element("say.line").label : "-"
+            log.append("say.line on the band: '\(line)'")
+            if !line.localizedCaseInsensitiveContains("i en kvart") { ok = miss("the band's line says '\(line)', not 'i en kvart'") }
+        } else {
+            ok = play.label.hasPrefix("Spela i en kvart") || miss("the button says '\(play.label)', not 'Spela i en kvart'")
+        }
         play.tap()
         if wait(["Styr med dina AirPods"], 4) != nil {
             for _ in 1...3 { if let skip = wait(["Hoppa över"], 10), skip.isHittable { skip.tap() } }
@@ -985,15 +1064,34 @@ final class SayEasyFlowTests: XCTestCase {
     }
 
     private func inTwoMinutes() -> Bool {
-        _ = choose("En gång", in: "say.howLong")
-        let when = element("say.when")
-        guard when.waitForExistence(timeout: 5) else { return miss("no say.when on the band") }
-        when.press(forDuration: 1.5)
-        guard let two = wait(["Om 2 minuter (test)"], 5) else {
-            log.append("labels after the long press: \(texts())")
-            return miss("no 'Om 2 minuter (test)' after a long press on När? (test mode on)")
+        if element("say.change").exists, !element("say.when").exists {
+            // Ke111 §12 (1.1): "Om 2 minuter (test)" is a row of its own in the band's Uppspelning (test mode only).
+            guard openPlayback() else { return miss("Ändra opened no Uppspelning on the band") }
+            if !chooseInPlayback("En gång") { note("could not choose 'En gång' back under Hur länge?") }
+            var two = find(["Om 2 minuter (test)"])
+            for _ in 0..<3 where two == nil || two?.isHittable != true {
+                element("say.playback").swipeUp(velocity: .slow); pause(0.7)
+                two = find(["Om 2 minuter (test)"])
+            }
+            guard let two else {
+                log.append("Uppspelning: \(texts())")
+                closePlayback()
+                return miss("no 'Om 2 minuter (test)' in the band's Uppspelning (test mode on)")
+            }
+            shoot("bandet-om-2-minuter")
+            two.tap()
+            log.append("TAP Om 2 minuter (test)")
+        } else {
+            _ = choose("En gång", in: "say.howLong")
+            let when = element("say.when")
+            guard when.waitForExistence(timeout: 5) else { return miss("no say.when on the band") }
+            when.press(forDuration: 1.5)
+            guard let two = wait(["Om 2 minuter (test)"], 5) else {
+                log.append("labels after the long press: \(texts())")
+                return miss("no 'Om 2 minuter (test)' after a long press on När? (test mode on)")
+            }
+            two.tap()
         }
-        two.tap()
         guard element("say.waiting").waitForExistence(timeout: 15) else { log.append("labels: \(texts())"); return miss("no waiting card (say.waiting)") }
         let later = labels(of: "say.later")
         log.append("say.later: '\(later)'; waiting texts: \(texts())")
