@@ -995,6 +995,10 @@ struct SayInAirPodsField: View {
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("say.question")
             .id(big)
+            // The pictures of the band (2026-12-19 and 22 Dec, iPhone and iPad) still showed the "V" cut with one view
+            // for each size: the new size fading in along the card's animation. The heading changes size at once,
+            // with no animation of its own; the cards under it still move as before.
+            .transaction { $0.animation = nil }
     }
 
     private var partsList: some View {
