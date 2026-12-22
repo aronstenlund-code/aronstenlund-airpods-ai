@@ -85,7 +85,8 @@ final class IPadWidthTests: XCTestCase {
         guard write.waitForExistence(timeout: 2), write.isHittable else { log.append("\(name): OKLART: no say.band.add.write to tap"); return }
         write.tap()
         pause(1)
-        let field = app.textViews.firstMatch
+        // The open field is a SwiftUI TextField, which XCTest may see as a text field or a text view.
+        let field = app.textFields.firstMatch.waitForExistence(timeout: 3) ? app.textFields.firstMatch : app.textViews.firstMatch
         guard field.waitForExistence(timeout: 3) else { log.append("\(name): OKLART: no text field after Skriv"); return }
         field.tap()
         pause(1)
