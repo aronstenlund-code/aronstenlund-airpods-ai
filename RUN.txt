@@ -1,0 +1,5 @@
+run: 51107872473
+commit: eeef6d7b25cd659670546549b254382a8ac0fceb
+device: iPad Air 13-inch (M3)
+text_size: default
+languages: sv en
