@@ -1668,6 +1668,7 @@ struct SayInAirPodsField: View {
         .controlSize(.large)
         .foregroundStyle(LumenColor.onBlue)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .mainButtonWidth() // Kelly 10f (D360): at most 440 points on a wide screen
         .accessibilityIdentifier("say.band.addText")
     }
 
@@ -2000,6 +2001,7 @@ struct SayInAirPodsField: View {
         .foregroundStyle(isStarting || tooMany ? SayText.ink.opacity(0.85) : LumenColor.onBlue)
         .disabled(isStarting || tooMany)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .mainButtonWidth() // Kelly 10f (D360): at most 440 points on a wide screen
         // A153: while Spela stands above the keyboard this one is behind the keyboard, wholly or half. It
         // steps aside (it keeps its place), so there is one Spela to see and one for VoiceOver to find.
         .opacity(playStandsAboveKeyboard ? 0 : 1)

@@ -534,6 +534,7 @@ struct RepetitionHomeSection: View {
             // A150 (D231): the filled button changes places with Spela by fading, not by jumping.
             .animation(SayMotion.change(reduceMotion), value: model.sayHoldsTheStage)
             .controlSize(.large)
+            .mainButtonWidth() // Kelly 10f (D360): at most 440 points on a wide screen
             .disabled(!model.canStart(drill) && !model.isReadingAloudOff(drill)) // A112b: the text can be opened
             .accessibilityHint(drill.isText ? String(localized: "Läser upp texten i dina AirPods. EarMind använder inte mikrofonen.")
                                    : String(localized: "Spelar frågorna i dina AirPods. EarMind använder inte mikrofonen."))
