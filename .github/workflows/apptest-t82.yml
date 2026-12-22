@@ -4,6 +4,11 @@ name: Apptest T82 (iPad-bredden)
 # narrow window. Pictures and logs go to toby/ipad82-shots. Demo scenes, 0 ElevenLabs. Manual only, Simulator only.
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Scenes to run, e.g. repSayBand (empty: all)"
+        required: false
+        default: ""
 
 concurrency:
   group: apptest-t82
@@ -33,6 +38,8 @@ jobs:
       - name: T82
         id: run
         continue-on-error: true
+        env:
+          T82_SCENES: ${{ inputs.only }}
         run: |
           bash scripts/apptest/t82.sh
           STATUS=$?
