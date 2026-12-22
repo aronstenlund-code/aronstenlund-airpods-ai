@@ -15,6 +15,7 @@ final class IPadWidthTests: XCTestCase {
     private var log: [String] = []
     private var faults: [String] = []
     private var folder: URL!
+    private var device = "iPad"
 
     private let scenes: [(scene: String, title: String)] = [
         ("repHome", "Start med prov"),
@@ -31,7 +32,7 @@ final class IPadWidthTests: XCTestCase {
         let env = ProcessInfo.processInfo.environment
         guard let out = env["LUMEN_IPAD_OUT"] else { throw XCTSkip("T82 runs from scripts/apptest/t82.sh") }
         folder = URL(fileURLWithPath: out)
-        let device = env["LUMEN_IPAD_DEVICE"] ?? "iPad"
+        device = env["LUMEN_IPAD_DEVICE"] ?? "iPad"
         continueAfterFailure = true
         defer {
             XCUIDevice.shared.orientation = .portrait
@@ -84,7 +85,11 @@ final class IPadWidthTests: XCTestCase {
         guard write.waitForExistence(timeout: 2), write.isHittable else { log.append("\(name): OKLART: no say.band.add.write to tap"); return }
         write.tap()
         pause(1)
-        app.typeText("Hund betyder dog.")
+        let field = app.textViews.firstMatch
+        guard field.waitForExistence(timeout: 3) else { log.append("\(name): OKLART: no text field after Skriv"); return }
+        field.tap()
+        pause(1)
+        field.typeText("Hund betyder dog.")
         pause(2)
         let add = app.descendants(matching: .any).matching(identifier: "say.band.addText").firstMatch
         if !add.exists { log.append("\(name): OKLART: say.band.addText did not show") }
@@ -147,6 +152,8 @@ final class IPadWidthTests: XCTestCase {
         shot.name = name
         shot.lifetime = .keepAlways
         add(shot)
+        // Written after every check, so a failed tap later does not lose it.
+        try? log.joined(separator: "\n").write(to: folder.appending(path: "t82-\(device).txt"), atomically: true, encoding: .utf8)
     }
 
     private func pause(_ seconds: TimeInterval) {
