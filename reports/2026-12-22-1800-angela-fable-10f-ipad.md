@@ -37,12 +37,11 @@ På iPhone är skärmen smalare än 440, så inget ändras där.
   knapparna 440 och centrerade, sammanfattningen som systemets formulärblad. *(verifierat i bild, simulator)*
 - `fable/screens-ipad13-ax` (13", största text): `repHome`, `repSayText`, `repTextPlay`. Spalten växer med texten och
   fyller nästan skärmen; knapparna stannar på 440; tryckraden står i tre rader. *(verifierat i bild, simulator)*
-- IPAD11
+- `fable/screens-ipad11` (iPad Air 11", samma scener, sv/en, ljust/mörkt; körning 51121849259, tredje försöket fick en runner): samma spalt och knappar. *(verifierat i bild, simulator)*
 
 ## Fynd
-- I `repSayBand` (13") ser rubrikens första bokstav kapad ut ("Vad" → "ʋad") i den mindre storleken. Koden har redan en
-  rättning för att rubriken byter storlek (`.id(big)`); bilden kan vara tagen under övergången. Inte rättat. *(verifierat i
-  bild, orsak untested assumption)*
+- I `repSayBand` är rubrikens "V" kapat i vänsterkanten, på 11", 13" **och iPhone 17 Pro** (fanns före 10f). Rättas
+  separat på `fable/next-rubrik`: rubriken byter storlek utan animation. *(verifierat i bild; orsaken untested assumption)*
 
 ## Farhågor
 - Inga.
