@@ -102,13 +102,13 @@ final class IPadWidthTests: XCTestCase {
             // In the band the button shares a row with Avbryt, so only its width is checked there.
             if abs(off) > 3 && id != "say.band.addText" { faults.append("\(name): \(id) is \(Int(off)) points off the middle") }
         }
-        // The column: everything below the top bar, within the window.
+        // The column: everything between the system's top and bottom bars (they follow the window, D361).
         var minX = CGFloat.greatestFiniteMagnitude, maxX = -CGFloat.greatestFiniteMagnitude
         var outside: [String] = []
         for query in [app.staticTexts, app.buttons, app.textViews, app.textFields] {
             for element in query.allElementsBoundByIndex.prefix(60) where element.exists {
                 let frame = element.frame
-                if frame.isEmpty || frame.minY < window.minY + 90 || frame.maxY > window.maxY - 20 { continue }
+                if frame.isEmpty || frame.minY < window.minY + 90 || frame.maxY > window.maxY - 90 { continue }
                 if !window.insetBy(dx: -1, dy: -1).contains(frame) {
                     outside.append("\(element.label.isEmpty ? element.identifier : element.label) \(Int(frame.minX))…\(Int(frame.maxX))")
                     continue
