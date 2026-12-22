@@ -34,7 +34,7 @@ for size in 11 13; do
   xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 || true
   run_test() {
     rm -rf "$OUT/logs/t82-$size.xcresult"
-    TEST_RUNNER_LUMEN_IPAD_OUT="$OUT" TEST_RUNNER_LUMEN_IPAD_DEVICE="ipad$size" \
+    TEST_RUNNER_LUMEN_IPAD_OUT="$OUT" TEST_RUNNER_LUMEN_IPAD_DEVICE="ipad$size" TEST_RUNNER_LUMEN_IPAD_SCENES="${T82_SCENES:-}" \
     xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreenTour \
       -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$DD" -resultBundlePath "$OUT/logs/t82-$size.xcresult" \
       -only-testing:"LumenScreenTour/IPadWidthTests" CODE_SIGNING_ALLOWED=NO > "$OUT/logs/t82-$size-test.log" 2>&1

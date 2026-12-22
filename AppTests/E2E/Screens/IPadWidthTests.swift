@@ -38,18 +38,27 @@ final class IPadWidthTests: XCTestCase {
             try? log.joined(separator: "\n").write(to: folder.appending(path: "t82-\(device).txt"), atomically: true, encoding: .utf8)
         }
         log.append("T82 iPad width, \(device) (simulator, not a device)")
-        for item in scenes {
+        let only = env["LUMEN_IPAD_SCENES"] ?? ""
+        let chosen = only.isEmpty ? scenes : scenes.filter { only.contains($0.scene) }
+        for item in chosen {
             XCUIDevice.shared.orientation = .portrait
             start(item.scene)
             check("\(item.scene)-staende", item.title + " (stående)")
             XCUIDevice.shared.orientation = .landscapeLeft
             pause(3)
             check("\(item.scene)-liggande", item.title + " (liggande)")
+            if item.scene == "repSayBand" {
+                addText("\(item.scene)-till-liggande", item.title + " (liggande)")
+                app.terminate()
+                XCUIDevice.shared.orientation = .portrait
+                start(item.scene)
+                addText("\(item.scene)-till-staende", item.title + " (stående)")
+            }
             app.terminate()
         }
         // The narrow window (split screen, small window).
         XCUIDevice.shared.orientation = .landscapeLeft
-        for item in scenes {
+        for item in chosen {
             start(item.scene)
             narrow(item.scene)
             check("\(item.scene)-smalt", item.title + " (smalt fönster)", narrowPass: true)
@@ -67,11 +76,19 @@ final class IPadWidthTests: XCTestCase {
         app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
         app.launch()
         pause(3)
-        if scene == "repSayBand" {
-            // The band's own "Lägg till" button shows only while a text is being added.
-            let add = app.descendants(matching: .any).matching(identifier: "say.band.add.write").firstMatch
-            if add.waitForExistence(timeout: 2), add.isHittable { add.tap(); pause(1) }
-        }
+    }
+
+    /// The band's "Lägg till" button shows only while a text is being added: Skriv, then a few words.
+    private func addText(_ name: String, _ title: String) {
+        let write = app.descendants(matching: .any).matching(identifier: "say.band.add.write").firstMatch
+        guard write.waitForExistence(timeout: 2), write.isHittable else { log.append("\(name): OKLART: no say.band.add.write to tap"); return }
+        write.tap()
+        pause(1)
+        app.typeText("Hund betyder dog.")
+        pause(2)
+        let add = app.descendants(matching: .any).matching(identifier: "say.band.addText").firstMatch
+        if !add.exists { log.append("\(name): OKLART: say.band.addText did not show") }
+        check(name, title + ", lägger till text")
     }
 
     private func narrow(_ scene: String) {
