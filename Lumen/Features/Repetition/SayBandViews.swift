@@ -531,6 +531,7 @@ struct SayBandCard: View {
         .controlSize(.large)
         .foregroundStyle(isStarting ? SayText.ink.opacity(0.85) : LumenColor.onBlue)
         .disabled(isStarting || band.isRecording || band.videoProgress != nil)
+        .mainButtonWidth() // Kelly 10f (D360): at most 440 points on a wide screen
         .accessibilityIdentifier("say.play")
     }
 

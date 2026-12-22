@@ -653,7 +653,7 @@ struct ReadingPlayerView: View {
             .buttonStyle(.borderedProminent)
             .buttonBorderShape(.capsule)
             .controlSize(.large)
-            .frame(maxWidth: 440) // Ke110: a main button is not wider than this on a wide screen
+            .mainButtonWidth() // Ke110, Kelly 10f: at most 440 points on a wide screen, from the one place
             .accessibilityIdentifier("reading.restart")
             Button("Klar") { model.end() }
                 .frame(minHeight: 44)

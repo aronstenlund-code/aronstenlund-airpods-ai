@@ -76,6 +76,7 @@ struct PracticeSummarySheet: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
+                .mainButtonWidth() // Kelly 10f (D360): at most 440 points on a wide screen
                 .accessibilityIdentifier("practiceSummary.practise")
             }
             Button(action: onDone) {
