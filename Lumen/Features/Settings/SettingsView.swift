@@ -211,7 +211,7 @@ struct SettingsView: View {
                 }
                 .foregroundStyle(LumenColor.ink)
                 .accessibilityIdentifier("settings.readingVoice")
-                Picker(SayText.speedTitle, selection: $repetitionTempo) {
+                Picker(SayStartText.speedTitle, selection: $repetitionTempo) {
                     ForEach(RepetitionModel.tempos, id: \.self) { Text(RepetitionModel.tempoLabel($0)).tag($0) }
                 }
                 .font(.body) // A87: the repetition's settings in the system's text style, as its screens
