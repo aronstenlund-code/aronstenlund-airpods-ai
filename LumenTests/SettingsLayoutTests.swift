@@ -6,7 +6,11 @@ import Testing
 /// row with one sentence about what it does, nothing a student does not understand.
 @Suite struct SettingsLayoutTests {
     @Test func theMostImportantComeFirstInThisOrder() {
-        #expect(SettingsRow.top == [.language, .activationWords, .voice, .credits])
+        // D360 (Kelly 10a): the reading first (its voice and speed rows follow the language), then credits and
+        // reminders; the listening modes' rows last under "Fler lägen (beta)".
+        #expect(SettingsRow.top == [.language, .credits, .reminders])
+        #expect(SettingsRow.moreModes == [.activationWords, .voice])
+        #expect(!SettingsRow.advanced.contains(.reminders), "reminders are no longer folded away")
     }
 
     @Test func whatMustBeFoundIsNotUnderAdvanced() {
@@ -17,7 +21,7 @@ import Testing
     }
 
     @Test func everyRowIsInOnePlace() {
-        let all = SettingsRow.top + SettingsRow.always + SettingsRow.advanced
+        let all = SettingsRow.top + SettingsRow.always + SettingsRow.advanced + SettingsRow.moreModes
         #expect(Set(all).count == all.count, "no row twice")
         #expect(Set(all) == Set(SettingsRow.allCases), "no row forgotten")
     }

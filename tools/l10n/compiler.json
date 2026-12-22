@@ -9646,7 +9646,7 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Påminnelser, svarslängd, röstkommandon, minne, utseende, mikrofon och taligenkänning."
+"key": "Svarslängd, röstkommandon, minne, utseende, mikrofon och taligenkänning."
 },
 {
 "comment": "",
@@ -11497,6 +11497,16 @@
 "comment": "",
 "file": "SayStart",
 "key": "Fil, länk, inspelning eller video."
+},
+{
+"comment": "",
+"file": "SettingsView",
+"key": "Fler lägen (beta)"
+},
+{
+"comment": "",
+"file": "SettingsView",
+"key": "Röst för svaren"
 }
 ]
 },

@@ -21,6 +21,10 @@ struct SettingsView: View {
     @AppStorage(LumenNotifications.enabledKey) private var studyReminders = true
     /// A38: the reminder's time, minutes after midnight.
     @AppStorage(LumenNotifications.timeKey) private var reminderMinutes = LumenNotifications.planHour * 60
+    /// D360 (Kelly 10a): the reading voice, the same choice as the Säg field's "Röst" (one stored value).
+    @AppStorage(SayText.voiceKey) private var readingVoice = ""
+    @AppStorage(SayText.mixKey) private var readingMixVoices = false
+    @State private var showsReadingVoices = false
 
     /// A13.1: what a student changes first, at the top; the technical parts folded under "Avancerat"; licences and
     /// technical explanations in "Om appen". Nothing is removed.
@@ -41,12 +45,13 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            // Deangelo 2026-11-27: the most important first – language, activation words, voice, credits – then what
-            // must always be found, and the rest under Avancerat. Every row says what it does (`SettingsRow`).
+            // D360 (Kelly's genomgang-1-1.md 10a): the reading first – its voice and speed – then credits, reminders,
+            // history and what must always be found; the listening modes' rows (activation words, "Läs upp svaren",
+            // the answers' voice) under "Fler lägen (beta)" at the very end. Nothing removed, nothing behaves anew.
             appLanguageSection // D253: first, so it is found whatever language the app is showing
-            activationWordsSection
-            voiceSection
+            readingSection
             creditsSection
+            remindersSection
             Section {
                 NavigationLink { HistoryView(store: model.history, listening: model) } label: { SettingsRowLabel(row: .history) }
                     .accessibilityIdentifier("settings.history") // T3 (Toby): a row is found by this, whatever the language
@@ -86,25 +91,9 @@ struct SettingsView: View {
                 }
                 .accessibilityIdentifier("settings.advanced")
             } footer: {
-                Text("Påminnelser, svarslängd, röstkommandon, minne, utseende, mikrofon och taligenkänning.")
+                Text("Svarslängd, röstkommandon, minne, utseende, mikrofon och taligenkänning.")
             }
             if showsAdvanced {
-                // A110 (D198): one section "Påminnelser": the repetition flow's reminder (A109, D194, Angela Fable) and
-                // the study plan's older one after it. Nothing is removed.
-                if let repetition = model.repetition {
-                    PracticeReminderSection(model: repetition,
-                                            mergedFooter: String(localized: "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat.")) {
-                        studyReminderRows(merged: true)
-                    }
-                } else {
-                    Section {
-                        studyReminderRows(merged: false)
-                    } header: {
-                        Text("Påminnelser")
-                    } footer: {
-                        Text("En gång om dagen: dagar kvar till provet och 5 snabba frågor. Ingen påminnelse de dagar du redan har övat.")
-                    }
-                }
                 answerSection
                 Section {
                     NavigationLink {
@@ -148,16 +137,6 @@ struct SettingsView: View {
                 spotifySection // Ke91: a pilot for testers (A59); not in the App Store build
                 #endif
                 if model.repetition != nil {
-                    Section { // A84
-                        Picker("Tempo", selection: $repetitionTempo) {
-                            ForEach(RepetitionModel.tempos, id: \.self) { Text(RepetitionModel.tempoLabel($0)).tag($0) }
-                        }
-                        .font(.body) // A87: the repetition's settings in the system's text style, as its screens
-                    } header: { Text("Tempo i proven") } footer: { // Kelly 2026-12-09: "Starta prov" read as a button
-                        Text(repetitionTempo < RepetitionPlayer.lowestVoiceRate
-                             ? "Rösten läser så långsamt den kan, och resten blir pauser."
-                             : "Hur fort frågor och svar läses upp. Gäller nästa gång du startar ett prov.")
-                    }
                     Section { // A89 (D162)
                         Picker("Längd på långa svar", selection: $longAnswerLength) {
                             ForEach(DrillSettings.Length.allCases, id: \.self) { Text($0.label).tag($0.rawValue) }
@@ -189,6 +168,7 @@ struct SettingsView: View {
                 }
                 #endif
             }
+            moreModesSections // D360: the listening modes' rows, at the very end
             #if DEBUG
             Section("Debug") {
                 Toggle("Mock answers (debug, no network)", isOn: $model.useMockAnswers)
@@ -216,12 +196,73 @@ struct SettingsView: View {
         .task { await model.spotifyConnection?.refresh() } // A59: is Spotify available, is it connected
     }
 
-    /// Deangelo 2026-11-27: the activation words at the top (A162, Kelly Ke93's layout), with what they do.
+    /// D360 (Kelly 10a): the reading's voice and speed first. The voice opens the Säg field's own voice sheet (the
+    /// same stored choice); the speed is the picker that stood under Avancerat as "Tempo i proven" (the same value
+    /// as the field's "Hastighet", A84).
+    @ViewBuilder
+    private var readingSection: some View {
+        if let repetition = model.repetition {
+            Section {
+                Button {
+                    showsReadingVoices = true
+                } label: {
+                    LabeledContent(String(localized: "Röst för uppläsning"),
+                                   value: repetition.sayVoiceName(readingVoice) ?? repetition.sayDefaultVoice ?? "")
+                }
+                .foregroundStyle(LumenColor.ink)
+                .accessibilityIdentifier("settings.readingVoice")
+                Picker(SayText.speedTitle, selection: $repetitionTempo) {
+                    ForEach(RepetitionModel.tempos, id: \.self) { Text(RepetitionModel.tempoLabel($0)).tag($0) }
+                }
+                .font(.body) // A87: the repetition's settings in the system's text style, as its screens
+                .accessibilityIdentifier("settings.readingSpeed")
+            } footer: { // Kelly 2026-12-09: "Starta prov" read as a button
+                Text(repetitionTempo < RepetitionPlayer.lowestVoiceRate
+                     ? "Rösten läser så långsamt den kan, och resten blir pauser."
+                     : "Hur fort frågor och svar läses upp. Gäller nästa gång du startar ett prov.")
+            }
+            .sheet(isPresented: $showsReadingVoices) { SayVoicesSheet(model: repetition, chosen: $readingVoice, mix: $readingMixVoices) }
+            .task { await repetition.loadSayVoices() }
+        }
+    }
+
+    /// A110 (D198): one section "Påminnelser": the repetition flow's reminder (A109, D194, Angela Fable) and the study
+    /// plan's older one after it. D360: out from under Avancerat, after the credits.
+    @ViewBuilder
+    private var remindersSection: some View {
+        if let repetition = model.repetition {
+            PracticeReminderSection(model: repetition,
+                                    mergedFooter: String(localized: "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat.")) {
+                studyReminderRows(merged: true)
+            }
+        } else {
+            Section {
+                studyReminderRows(merged: false)
+            } header: {
+                Text("Påminnelser")
+            } footer: {
+                Text("En gång om dagen: dagar kvar till provet och 5 snabba frågor. Ingen påminnelse de dagar du redan har övat.")
+            }
+        }
+    }
+
+    /// D360 (Kelly 10a): what only the listening modes use, at the end under one heading.
+    @ViewBuilder
+    private var moreModesSections: some View {
+        activationWordsSection
+        voiceSection
+    }
+
+    /// Deangelo 2026-11-27 (A162, Kelly Ke93's layout): the activation words, with what they do. D360: the first
+    /// section under "Fler lägen (beta)", which is its heading.
     private var activationWordsSection: some View {
         Section {
+            Text(verbatim: SettingsRow.activationWords.title)
+                .font(.subheadline.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
             ActivationWordsField(settings: model.activation.settings)
         } header: {
-            Text(verbatim: SettingsRow.activationWords.title)
+            Text("Fler lägen (beta)")
         } footer: {
             Text(verbatim: SettingsRow.activationWords.detail + " " + String(localized: "Ett tomt fält stänger av det."))
         }
@@ -685,7 +726,7 @@ struct SettingsView: View {
                 Text(notice).font(.footnote).foregroundStyle(.orange)
             }
         } header: {
-            Text(verbatim: SettingsRow.voice.title)
+            Text("Röst för svaren") // D360: the answers' voice, under Fler lägen (beta); the reading's has its own row
         } footer: {
             Text(verbatim: SettingsRow.voice.detail)
         }
