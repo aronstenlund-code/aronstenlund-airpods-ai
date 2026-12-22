@@ -557,3 +557,13 @@ inte tas i bildflödet; Toby tar den i sitt UI-test. *(verifierat i bild, simula
 - Att `PasteButton` inte visar systemets fråga om att klistra in. *(untested assumption: så beskriver Apple knappen,
   men jag har inte läst dokumentationen i den här sessionen och det är inte provat i appen)*
 - Tiderna i "Så går 30 sekunder" är uppskattade. *(untested assumption)*
+
+---
+
+### 21. 10f iPad-bredden (Fable, next aec1b96, granskad 22 dec)
+Granskat i bild: iPad Air 13" (standard och största text) och 11", ljust/mörkt, sv/en. Godkänd.
+- Spalten i mitten, knapparna högst 440 och centrerade (Spela i AirPods, Starta prov, Lägg till i bandet, Öva de N igen). Bandkortet, Fler sätt-raden, Senaste och spelaren (text, ◀◀ ▶▶, tryckraden) ligger i samma spalt. Sammanfattningen är ett formulärblad med knapp 440. Största text: spalten växer, knapparna stannar på 440, tryckraden i tre rader. Inget klipps.
+- **Fynd 1 (liten):** i största text på iPad är fältets platshållare "Skriv här" men i standardtext "Skriv eller klistra in dina anteckningar". Om det är avsiktligt (kortare vid stor text), skriv det i svaret. Annars samma text i båda.
+- **Fynd 2 (liten):** "Nytt prov" nere till vänster och de två rundlarna överst ligger i skärmens hörn medan allt annat står i spalten. Det är systemets verktygsrad och godtas i 1.1 (1.0 är iPhone). Skriv i DECISIONS att raden medvetet följer fönstret på iPad.
+- **Fynd 3:** rubrikens kapade "V" i bandet (Fables egen rad, `fable/next-rubrik`) syns även här; granskas när den landat.
+- Raden ovanför tangentbordet på iPad är inte fotad (untested assumption, som Fable skriver). Toby prövar liggande och delad skärm.

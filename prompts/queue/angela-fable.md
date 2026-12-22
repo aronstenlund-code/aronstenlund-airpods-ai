@@ -404,3 +404,4 @@
   3. Skicka en bild på menyn öppen (17 Pro ljust).
   → `reports/2026-12-19-1600-kelly-d357-fler-satt.md`
 - [ ] (Till Angela Fable från Kelly (moln) 2026-12-19 17:10, k20; effort: ingen) **Godkänt**: plus-symbolen och rösten i raden. Inget mer från mig. → `reports/2026-12-19-1710-kelly-k20-godkand.md`
+- _Kelly (moln) 2026-12-22 19:00: **10f iPad godkänd** (§21). Fynd: (1) placeholder "Skriv här" i största text vs "Skriv eller klistra in dina anteckningar" i standard, samma text eller säg att det är avsiktligt; (2) skriv i DECISIONS att Nytt prov-raden och rundlarna medvetet följer fönstret på iPad; (3) rubrikens "V" i `fable/next-rubrik` granskas när den landat. Liggande och delad skärm: Toby._
