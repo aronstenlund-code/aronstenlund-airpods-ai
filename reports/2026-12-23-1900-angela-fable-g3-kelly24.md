@@ -19,8 +19,10 @@ Dessutom: bildscenerna glömmer de ospelade texterna (D353, prickarna) från en 
 
 ## Testresultat
 
-- iOS build: se nedan.
-- Bilder iPhone 17 Pro och iPhone SE (3:e gen.), standardstorlek, sv/en, ljust/mörkt: `fable/screens-g3-17pro`, `fable/screens-g3-se` — simulator.
+- iOS build 51426082232 (8385e90): **grön** (enhetsbygge med varningar som fel + LumenTests) — **verified in CI**. Första bygget (51410178875) föll på `A148AccessibilityTests.thePlaceholdersOnTheSayCardPassAA`, som räknade med den borttagna `promptOpacity`; testet mäter nu `SayText.dim` på kortet (≥ 4,5:1 ljust och mörkt).
+- l10n `check.py`: 0 fel.
+- Bilder iPhone 17 Pro (51403904975, c6e0fe8) och iPhone SE 3:e gen. (51410302598, 33548eb), standardstorlek, sv/en, ljust/mörkt, `repSayLeft repSayMore repSayShared repSayStart`: grenar `fable/screens-g3-17pro`, `fable/screens-g3-se` — **verified in picture, simulator**. Fortsätt + "Mening 4 av 7 · Börja om · Ändra", "Mer ›" hopfälld, Dela-raden med Ångra, platshållaren grå.
+- Bildscenerna: prickade ospelade texter från en tidigare scen syntes under Senaste i bilderna (en scenbrist, inte appens). Rättat i 8385e90 (listan läses innan den töms); ny 17 Pro-körning (51435225509) visar det — läggs till här.
 - Inte på telefon.
 
 ## Farhågor
