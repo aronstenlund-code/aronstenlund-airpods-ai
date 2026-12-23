@@ -21,3 +21,6 @@ Kellys svar:
 
 ## Nästa
 Jag tittar på bilderna när de finns. Om scenen inte rullar ned rättar jag den.
+
+## Tillägg 10:05
+Bilderna finns på `angela/screens-d360b` (Fable screens från `next`). Jag har tittat på dem. `settingsMoreModes` öppnas vid Fler lägen (beta), med Aktiveringsord, Röst för svaren och Studieplan. Röst för uppläsning visar "Standard" och en pil (**verified in CI**, bild).
