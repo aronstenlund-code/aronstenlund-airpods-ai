@@ -26,6 +26,39 @@ struct FlipDeck: Equatable, Sendable {
         self.init(cards: mine.sorted { ($0.wrong - $0.right, $1.createdAt) > ($1.wrong - $1.right, $0.createdAt) })
     }
 
+    /// N6 (D334): a round as it is kept between openings: the cards' order, how far it got and what was answered.
+    /// Only the cards' ids; their texts stay in the study cards.
+    struct Saved: Codable, Equatable, Sendable {
+        var order: [UUID]
+        var index: Int
+        var known: [UUID]
+        var missed: [UUID]
+        var savedAt: Date
+    }
+
+    func saved(at date: Date = Date()) -> Saved {
+        Saved(order: cards.map(\.id), index: index,
+              known: cards.map(\.id).filter { knew[$0] == true }, missed: cards.map(\.id).filter { knew[$0] == false },
+              savedAt: date)
+    }
+
+    /// N6 (D334): the round goes on where it stopped, in the order it had, with the cards as they are now. A card
+    /// that has been removed since is left out. Nil when no card is left to answer: the next round is a new one.
+    init?(resuming saved: Saved, from cards: [StudyCard]) {
+        let byID = Dictionary(cards.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let done = max(0, min(saved.index, saved.order.count))
+        let answered = saved.order.prefix(done).compactMap { byID[$0] }
+        let left = saved.order.dropFirst(done).compactMap { byID[$0] }
+        guard !left.isEmpty else { return nil }
+        self.cards = Array((answered + left).prefix(Self.maxCards))
+        self.index = min(answered.count, self.cards.count)
+        let known = Set(saved.known)
+        let missed = Set(saved.missed)
+        for card in answered {
+            if known.contains(card.id) { knew[card.id] = true } else if missed.contains(card.id) { knew[card.id] = false }
+        }
+    }
+
     var current: StudyCard? { index < cards.count ? cards[index] : nil }
     var isFinished: Bool { index >= cards.count }
     var knewCount: Int { knew.values.filter { $0 }.count }

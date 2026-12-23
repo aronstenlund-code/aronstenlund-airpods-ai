@@ -752,6 +752,9 @@ final class DrillStore {
         write()
     }
 
+    /// N6 (D334): where the flashcards of these exams stand, in a file beside them.
+    var flashcardsURL: URL { url.deletingPathExtension().appendingPathExtension("flashcards.json") }
+
     func delete(_ id: UUID) {
         drills.removeAll { $0.id == id }
         write()

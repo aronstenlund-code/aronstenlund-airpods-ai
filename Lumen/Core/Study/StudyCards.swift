@@ -53,10 +53,13 @@ final class StudyCardStore {
     private(set) var cards: [StudyCard] = []
     private let file: LocalJSONFile
     static let maxCards = 300
+    /// N6 (D334): the flip-card rounds half done, beside the cards they are about.
+    let flipRounds: FlipRoundStore
 
     init(directory: URL = NotesStore.defaultDirectory) {
         file = LocalJSONFile(url: directory.appendingPathComponent("study-cards.json"))
         cards = (try? file.load([StudyCard].self)) ?? []
+        flipRounds = FlipRoundStore(directory: directory)
     }
 
     /// The cards still worth practising (exam not passed), newest first.
@@ -118,6 +121,7 @@ final class StudyCardStore {
 
     func deleteAll() {
         cards = []
+        flipRounds.deleteAll()
         save()
     }
 
