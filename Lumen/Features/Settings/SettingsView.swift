@@ -43,7 +43,20 @@ struct SettingsView: View {
     @Environment(AppLanguageSettings.self) private var appLanguage: AppLanguageSettings?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
+    /// Kelly §22 (3): the screenshot scene settingsMoreModes opens Inställningar at "Fler lägen (beta)".
+    static let moreModesAnchor = "settings.moreModes"
+    static let startsAtMoreModesKey = "settings.startsAtMoreModes"
+
     var body: some View {
+        ScrollViewReader { proxy in
+            form.onAppear {
+                guard UserDefaults.standard.bool(forKey: Self.startsAtMoreModesKey) else { return }
+                Task { @MainActor in proxy.scrollTo(Self.moreModesAnchor, anchor: .top) }
+            }
+        }
+    }
+
+    private var form: some View {
         Form {
             // D360 (Kelly's genomgang-1-1.md 10a): the reading first – its voice and speed – then credits, reminders,
             // history and what must always be found; the listening modes' rows (activation words, "Läs upp svaren",
@@ -206,8 +219,18 @@ struct SettingsView: View {
                 Button {
                     showsReadingVoices = true
                 } label: {
-                    LabeledContent(String(localized: "Röst för uppläsning"),
-                                   value: repetition.sayVoiceName(readingVoice) ?? repetition.sayDefaultVoice ?? "")
+                    // Kelly §22 (1): the value and the arrow, as the other rows that open something.
+                    HStack {
+                        Text(String(localized: "Röst för uppläsning"))
+                        Spacer()
+                        Text(verbatim: repetition.sayVoiceName(readingVoice) ?? repetition.sayDefaultVoice
+                             ?? String(localized: "Standard"))
+                            .foregroundStyle(.secondary)
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                            .accessibilityHidden(true)
+                    }
                 }
                 .foregroundStyle(LumenColor.ink)
                 .accessibilityIdentifier("settings.readingVoice")
@@ -219,7 +242,7 @@ struct SettingsView: View {
             } footer: { // Kelly 2026-12-09: "Starta prov" read as a button
                 Text(repetitionTempo < RepetitionPlayer.lowestVoiceRate
                      ? "Rösten läser så långsamt den kan, och resten blir pauser."
-                     : "Hur fort frågor och svar läses upp. Gäller nästa gång du startar ett prov.")
+                     : "Hur fort EarMind läser upp. Gäller nästa uppspelning.") // Kelly §22: what plays next reads it
             }
             .sheet(isPresented: $showsReadingVoices) { SayVoicesSheet(model: repetition, chosen: $readingVoice, mix: $readingMixVoices) }
             .task { await repetition.loadSayVoices() }
@@ -231,10 +254,8 @@ struct SettingsView: View {
     @ViewBuilder
     private var remindersSection: some View {
         if let repetition = model.repetition {
-            PracticeReminderSection(model: repetition,
-                                    mergedFooter: String(localized: "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat.")) {
-                studyReminderRows(merged: true)
-            }
+            // Kelly §22 (2): the study plan's reminder belongs to the listening modes, so it is under "Fler lägen (beta)".
+            PracticeReminderSection(model: repetition)
         } else {
             Section {
                 studyReminderRows(merged: false)
@@ -251,6 +272,15 @@ struct SettingsView: View {
     private var moreModesSections: some View {
         activationWordsSection
         voiceSection
+        if model.repetition != nil { // without the repetition flow it is still in Påminnelser
+            Section {
+                studyReminderRows(merged: false)
+            } header: {
+                Text("Studieplan")
+            } footer: {
+                Text("En gång om dagen: dagar kvar till provet och 5 snabba frågor. Ingen påminnelse de dagar du redan har övat.")
+            }
+        }
     }
 
     /// Deangelo 2026-11-27 (A162, Kelly Ke93's layout): the activation words, with what they do. D360: the first
@@ -258,6 +288,7 @@ struct SettingsView: View {
     private var activationWordsSection: some View {
         Section {
             Text(verbatim: SettingsRow.activationWords.title)
+                .id(Self.moreModesAnchor)
                 .font(.subheadline.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             ActivationWordsField(settings: model.activation.settings)

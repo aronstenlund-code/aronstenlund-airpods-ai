@@ -9626,11 +9626,6 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat."
-},
-{
-"comment": "",
-"file": "SettingsView",
 "key": "Diagnostik"
 },
 {
@@ -9696,7 +9691,7 @@
 {
 "comment": "",
 "file": "SettingsView",
-"key": "Hur fort frågor och svar läses upp. Gäller nästa gång du startar ett prov."
+"key": "Hur fort EarMind läser upp. Gäller nästa uppspelning."
 },
 {
 "comment": "",
@@ -11507,6 +11502,11 @@
 "comment": "",
 "file": "SettingsView",
 "key": "Röst för svaren"
+},
+{
+"comment": "",
+"file": "SettingsView",
+"key": "Studieplan"
 }
 ]
 },
