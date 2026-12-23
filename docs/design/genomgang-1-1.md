@@ -577,3 +577,6 @@ Granskat i bild (`angela/screens-d360`, 17 Pro, sv/en, ljust/mörkt): ordningen 
 - **Fynd 2:** **Studieplan i Fler lägen** ligger under Påminnelser och syns för alla, fast Fler lägen visas först efter första texten (D355). Flytta raden (och dess Tid) in under **Fler lägen (beta)** längst ned.
 - **Fynd 3:** sektionen **Fler lägen (beta)** syns inte i någon bild. Lägg en scen `settingsMoreModes` (rullad ned) i sv/en så den kan granskas, och samma för Toby.
 - Ej provat på telefon (rad 9ap).
+
+### 22b. Schrutes rättningar av §22 (bilder `angela/screens-d360b`, granskade 23 dec)
+Godkänd i bild (sv/en, ljust/mörkt): Röst för uppläsning har värde ("Standard") och pil; Hastighets fotnot "Hur fort EarMind läser upp. Gäller nästa uppspelning."; Fler lägen (beta) längst ned med Aktiveringsord, Läs upp svaren, Röst för svaren och Studieplan; Felsökning sist. Inga nya fynd. Ej provat på telefon (rad 9ap).
