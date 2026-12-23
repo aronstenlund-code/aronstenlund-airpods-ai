@@ -11507,6 +11507,61 @@
 "comment": "",
 "file": "SettingsView",
 "key": "Studieplan"
+},
+{
+"comment": "",
+"file": "FlashcardViews",
+"key": "Lägg till frågor i provet, så blir de vändkort."
+},
+{
+"comment": "",
+"file": "FlashcardViews",
+"key": "Visa svar"
+},
+{
+"comment": "",
+"file": "FlashcardViews",
+"key": "Kan"
+},
+{
+"comment": "",
+"file": "FlashcardViews",
+"key": "Inte än"
+},
+{
+"comment": "",
+"file": "FlashcardViews",
+"key": "Fråga"
+},
+{
+"comment": "",
+"file": "FlashcardViews",
+"key": "Tryck på kortet för att vända det"
+},
+{
+"comment": "",
+"file": "FlashcardViews",
+"key": "Svar"
+},
+{
+"comment": "",
+"file": "FlashcardViews",
+"key": "Inget svar än."
+},
+{
+"comment": "",
+"file": "FlashcardViews",
+"key": "Skriv svaret i frågelistan."
+},
+{
+"comment": "",
+"file": "FlashcardViews",
+"key": "Tryck på kortet för att se frågan"
+},
+{
+"comment": "",
+"file": "FlashcardViews",
+"key": "Klar"
 }
 ]
 },

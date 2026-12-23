@@ -25,6 +25,8 @@ struct DrillView: View {
     @State private var editMode: EditMode = .inactive
     /// Ke110 §2 (D335): on a wide screen the list lies in the column, and so does the title, as the list's first row.
     @State private var hasColumn = false
+    /// N6 (D362, Kelly vandkort-ipad.md §1.2): the cards open as a full-screen cover.
+    @State private var showsFlashcards = false
     @AppStorage("repetition.controlsChecked") private var controlsChecked = false
     /// A106 (Ke63 §4.1): a text's presses mean other things, so the check is shown the first time a text is started.
     @AppStorage("repetition.textControlsChecked") private var textControlsChecked = false
@@ -56,6 +58,10 @@ struct DrillView: View {
         .navigationBarTitleDisplayMode(titleIsInList ? .inline : .large)
         .toolbar {
             if let drill { barItems(drill) }
+        }
+        .fullScreenCover(isPresented: $showsFlashcards) {
+            // N6: the order and what is kept come from Angela Schrute's core; until then the quiz's own order.
+            FlashcardsView(title: drill?.title ?? "", cards: (drill?.items ?? []).map(FlashcardFace.init))
         }
         .sheet(item: $editing) { target in
             if let drill {
@@ -186,6 +192,12 @@ struct DrillView: View {
                     if model.canPublish {
                         NavigationLink("Hämta andras prov") { SchoolExamsView(model: model) }
                     }
+                }
+            }
+
+            if !drill.items.isEmpty { // N6 (Kelly §1.2): the first row above the questions, also when the sound is not ready
+                Section {
+                    FlashcardsRow(notYet: 0) { showsFlashcards = true }
                 }
             }
 

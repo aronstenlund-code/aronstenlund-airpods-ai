@@ -71,6 +71,9 @@ enum RepetitionDemo {
                                       // A136 (what a capsule in Senaste says), T48 (no products from the App Store)
                                       "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks", "repShopEmpty", "repSayWaiting",
                                       "repShopRefused", "repSayOnCardWaiting",
+                                      // N6 (D362, Kelly vandkort-ipad.md): Vändkort on the quiz's screen, the front, the
+                                      // back, the end with some not known and with all known, and the empty cover
+                                      "repFlashRow", "repFlashFront", "repFlashBack", "repFlashDone", "repFlashDoneAll", "repFlashEmpty",
                                       // A150 (D231): the card going through its states, recorded; the same with Reduce Motion
                                       "repMotion", "repMotionReduced",
                                       // A150 (Kelly Ke83): the player of a said text pulled down by a finger, recorded
@@ -1007,6 +1010,13 @@ enum RepetitionDemo {
             case "repSoundMaking": NavigationStack { DrillView(model: model, drillID: chemistry.id) }
             case "repQuotaExam": NavigationStack { DrillView(model: model, drillID: history.id) }
             case "repExamOffline": NavigationStack { DrillView(model: model, drillID: drill.id) }
+            case "repFlashRow": NavigationStack { DrillView(model: model, drillID: drill.id) }
+            case "repFlashFront", "repFlashBack", "repFlashDone", "repFlashDoneAll", "repFlashEmpty":
+                let cards = name == "repFlashEmpty" ? [] : drill.items.map(FlashcardFace.init)
+                FlashcardsView(title: drill.title, cards: cards, start: name == "repFlashFront" ? 2 : 0,
+                               stagedFlipped: name == "repFlashBack",
+                               stagedKnown: name == "repFlashDone" ? Set(cards.prefix(3).map(\.id))
+                                   : name == "repFlashDoneAll" ? Set(cards.map(\.id)) : nil)
             case "repHelpTryUsedUp": // the pushed stack showed an empty page in the pictures (43707813309)
                 NavigationStack { HelpTryView(model: model) {} }
             case "repLength": NavigationStack { DrillView(model: model, drillID: drill.id) }
