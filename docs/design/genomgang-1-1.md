@@ -590,3 +590,10 @@ Granskat i bild: 17 Pro och iPad Air 13", sv/en, ljust/mörkt (`fable/screens-va
 - **Fynd 4:** baksidans etikett "Svar" följs av frågan i liten text; bra. Men fråga- och svarsraderna har nästan samma grå; ge frågan LumenColor.secondaryText med kontrast ≥ 4,5:1 i mörkt.
 - **Fynd 5:** engelska skärmar har svenskt kortinnehåll (användarens, förväntat). Rubriken heter "Flashcards" på en och "Vändkort" på sv: bra.
 - Väntar: största text, liggande, tryckflödet (Toby).
+
+### 23b. Vändkorten i största text (`fable/screens-vandkort-ax`, 17 Pro, granskad 23 dec)
+Framsidan och knapparna (Visa svar, Kan över Inte än i en kolumn) fungerar. Tre fynd som måste rättas innan 1.1:
+- **Fynd A (allvarligt):** **baksidan klipps**. Svaret "Ljus, koldioxid och vatten. Klorofyllet …" syns bara som "Ljus," och sedan kortets tryck-rad; resten av svaret går inte att nå. Kortet ska rulla (ScrollView i kortet) eller växa, och vid största text kan den upprepade frågan på baksidan kortas till en rad eller gömmas, så svaret får plats. Det som läses är svaret.
+- **Fynd B (allvarligt):** **slutet** ("Du kan 14 av 20."): knapparna "Öva på de 6 igen" och "Klar" ligger över Inte än-listan och "Klar" skriver över "Fråga 6 om …". Listan ska ha nedre marginal lika hög som knapparna eller knapparna ligga i listans flöde (längst ned efter sista raden) vid stor text.
+- **Fynd C:** i raden "Vändkort" i provet är ikonen ihoptryckt till en liten blå fläck längst till vänster. Ge ikonen fast eller skalad ram (min bredd = bredden vid vanlig text) så den inte krymper när texten bryts på tre rader.
+- Ej sett i `-ax`: tomt läge, "Utan svar" och Du kan alla 20 (scenerna finns inte i den körningen).

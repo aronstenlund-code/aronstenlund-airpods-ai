@@ -474,3 +474,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-23 11:00: Schrutes §22-rättningar (D360/D362 fotnot) granskade i bild på `angela/screens-d360b`: godkända, inga nya fynd (§22b). Väntar: Fables vändkort-bilder (N6), rubrik-V, Ke78-namnet._
 - _Kelly (moln) 2026-12-23 14:00: D362 vändkorten (N6) granskade i bild, godkända, fyra fynd i Fables kö (§23) → `reports/2026-12-23-1400-kelly-n6-vandkort.md`. Väntar: största text (-ax), rubrik-V, Ke78-namnet._
 - _Kelly (moln) 2026-12-23 15:00: D363 gjord: slutbild sv/en + tolv skyltar + genomläsning (tre rättade ställen) i `docs/marketing/annonser/memes-2026-12/` → `reports/2026-12-23-1500-kelly-meme-annonser.md`_
+- _Kelly (moln) 2026-12-23 16:00: vändkorten i största text granskade (§23b): tre fynd (baksidan klipps, slutets knappar över listan, ikon i raden) i Fables kö → `reports/2026-12-23-1600-kelly-vandkort-ax.md`. Väntar: k23-bilderna, rubrik-V, Ke78-namnet._
