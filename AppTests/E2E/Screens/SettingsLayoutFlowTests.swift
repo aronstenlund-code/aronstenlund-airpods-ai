@@ -137,7 +137,14 @@ final class SettingsLayoutFlowTests: XCTestCase {
         let open = app.buttons["Inställningar"]
         XCTAssertTrue(open.waitForExistence(timeout: 15), "the Inställningar button on Start")
         open.tap()
-        XCTAssertTrue(app.buttons["Klar"].waitForExistence(timeout: 10), "the settings sheet")
+        // Run 51271125785: on the just-erased Simulator one tap did not open the sheet.
+        if !app.buttons["Klar"].waitForExistence(timeout: 10) {
+            note("no settings sheet after the first tap; on the screen: \(app.staticTexts.allElementsBoundByIndex.prefix(12).map { $0.label }), "
+                 + "alerts \(XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.count)")
+            shoot("inte-oppnad")
+            if open.exists && open.isHittable { open.tap() }
+        }
+        XCTAssertTrue(app.buttons["Klar"].waitForExistence(timeout: 20), "the settings sheet")
         pause(1.5)
         shoot("installningar-overst")
     }
