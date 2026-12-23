@@ -79,6 +79,9 @@ final class SettingsLayoutFlowTests: XCTestCase {
             // The heading of the answers' voice section stands above its switch "Läs upp svaren".
             ("röst för svaren", labelled("Röst för svaren")),
             ("läs upp svaren", labelled("Läs upp svaren")),
+            // Kelly §22 (c38e9ca2): the study plan's daily reminder has its own section, the last one.
+            ("studieplan", labelled("Studieplan")),
+            ("påminn mig varje dag", labelled("Påminn mig varje dag")),
         ]
         var seen: [String] = []
         for step in 0..<30 {
