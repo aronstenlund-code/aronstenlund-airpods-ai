@@ -21,3 +21,10 @@ Simulator, iPhone 17 Pro, iOS 26. **Inte enhet.** 0 ElevenLabs, inga modellanrop
 - Flera körningar fick ingen macOS-runner (GitHubs kapacitetsgräns).
 - Två fel i mitt test rättade under vägen: ordningen "Röst för svaren"/"Läs upp svaren", och en rullning som frågade
   efter en rad i taget och tog slut på tid (51262810373).
+
+## Tillägg 08:50
+- **Ordningen efter Kellys §22 stämmer** (51271125785, `testSettingsLayout` grön): som ovan, och sist sektionen
+  "Studieplan" med "Påminn mig varje dag". Raderna under Avancerat finns och fälls in igen. *Verifierat i CI, simulator.*
+- Röstbladet: fortfarande inte provat. Testet kom inte fram (Inställningar öppnades inte efter ett tryck på nyinstallerad
+  simulator), och nästa körning (51274367265) fick ingen macOS-runner.
+
