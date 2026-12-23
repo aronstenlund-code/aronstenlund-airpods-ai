@@ -46,7 +46,7 @@ En genomläsning av koden för alla 1.1-skärmar (Välkommen, Start, Säg, spela
 
 ## Bildgranskning
 
-(se nedan, fylls i efter körningen)
+Båda bildkörningarna (51351889095 största text, 51355140020 standard) har tappat runnern flera gånger; de körs om i tur och ordning. Koden landades i `next` på grönt bygge (D334) innan bilderna kom. Granskningen läggs till här när bilderna finns.
 
 ## Farhågor
 
