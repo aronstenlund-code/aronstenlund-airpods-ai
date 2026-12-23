@@ -43,9 +43,6 @@ enum SayText {
             : UIColor(red: 0xB0 / 255, green: 0x4E / 255, blue: 0x0A / 255, alpha: 1)
     }
     static let warn = Color(warnUI)
-    /// A148: the fields' placeholders. 0.45 was 3.8:1 on the card ("Contrast failed" in the audit); 0.6 is 6:1 and
-    /// still clearly lighter than a written text.
-    static let promptOpacity = 0.6
 
     /// A124 (D210, Aron 2026-11-17): how long the text goes round: 10 min to 1 hour in steps of 5. It replaces
     /// "En gång" and 5/10/20. Spela plays at once; nothing starts later.
@@ -1486,7 +1483,7 @@ struct SayInAirPodsField: View {
         HStack(alignment: .top, spacing: 4) {
             TextField("", text: $text,
                       prompt: Text(verbatim: typeSize.isAccessibilitySize ? String(localized: "Skriv här") : SayStartText.notesPrompt)
-                          .foregroundStyle(SayText.ink.opacity(SayText.promptOpacity)),
+                          .foregroundStyle(SayText.dim), // Kelly §24.3: the same grey as the other help texts (secondaryText)
                       axis: .vertical)
                 // A132 (D215.4): while it is written in, at most 5 rows and then it scrolls inside.
                 .lineLimit(focused ? (typeSize.isAccessibilitySize ? 2...5 : 3...5) : 1...restingRows)
