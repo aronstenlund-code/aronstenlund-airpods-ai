@@ -10,9 +10,9 @@ Körning 51335383667, iPhone 17 Pro och iPad Pro 13" (M5), iOS 26.5: **grön på
 - Nästa gång kommer Inte än-kortet först.
 - iPad stående och liggande: kortet 560 och knapparna 440 brett, centrerade. Telefon: 362 brett. Bilder: `toby/t83-shots`.
 
-**Inte klart: krysset sparar platsen efter omstart.** Första försöket kom inte in i provet efter omstarten (testfel:
-vägen är "Frågor och svar"). Testet är rättat; körningarna efter rättningen har inte gett resultat än (brist på
-macOS-runners).
+**Omstarten: grön** (20:15, körning 51410081525, iPhone 17 Pro och iPad Pro 13"). Appen stängdes halvvägs och
+startades i vanligt läge; provet öppnades via "Frågor och svar", raden sa "1 kort att öva mer på" och samma kort
+(3 av 5) kom. *Verifierat i CI, simulator.* (Det första försöket föll på testets väg in i provet.)
 
 ## VoiceOver (T84, `D364VoiceOverTests.swift`)
 Körning 51383635452, iPhone 17 Pro. UI-test kan inte slå på VoiceOver, så bara det trädet visar är prövat.
@@ -21,6 +21,3 @@ Körning 51383635452, iPhone 17 Pro. UI-test kan inte slå på VoiceOver, så ba
 - En rad i bandet: testet ser fortfarande längden ("ca 15 s") som en egen text efter namnet, fast koden gömmer den
   (`SayBandViews.row`). Testet räknar det som fel. **Om VoiceOver stannar två gånger är inte prövat** → telefonrad 9ar.
 - Dubbeltryck i spelaren och uppläsningarna "Spelar i AirPods"/"Spelar inte"/"Tillagt": kräver telefon → 9aq, 9as.
-
-## Nästa
-Omstartssteget i T83; sedan kryssas rad 383.
