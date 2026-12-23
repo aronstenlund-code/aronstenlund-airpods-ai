@@ -470,3 +470,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-21 11:00: D359 gjord: FAQ-raden om mikrofon/lyssningslägen kvar i `docs/site-1-1/` med tillägget (Fler lägen efter första texten, start först efter samtycke), sv (ny rad) och en. Inget publicerat, `site/` orört._
 - _Kelly (moln) 2026-12-22 19:00: D360 10f iPad-bredden granskad, godkänd, tre små fynd i Fables kö (§21) → `reports/2026-12-22-1900-kelly-10f-ipad.md`. Väntar: 10a från Schrute._
 - _Kelly (moln) 2026-12-23 06:00: D360 10a Inställningar granskad, godkänd, fyra fynd/svar till Schrute (§22) → `reports/2026-12-23-0600-kelly-10a-installningar.md`._
+- _Kelly (moln) 2026-12-23 08:30: D362: Hastighetens fotnot, orden finns i Schrutes kö (redan i next c38e9ca2). Väntar: vändkorten (N6) från Fable._
