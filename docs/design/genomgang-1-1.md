@@ -580,3 +580,13 @@ Granskat i bild (`angela/screens-d360`, 17 Pro, sv/en, ljust/mörkt): ordningen 
 
 ### 22b. Schrutes rättningar av §22 (bilder `angela/screens-d360b`, granskade 23 dec)
 Godkänd i bild (sv/en, ljust/mörkt): Röst för uppläsning har värde ("Standard") och pil; Hastighets fotnot "Hur fort EarMind läser upp. Gäller nästa uppspelning."; Fler lägen (beta) längst ned med Aktiveringsord, Läs upp svaren, Röst för svaren och Studieplan; Felsökning sist. Inga nya fynd. Ej provat på telefon (rad 9ap).
+
+### 23. Vändkorten (N6, D362; Fable, next 67ebd4c, granskad 23 dec)
+Granskat i bild: 17 Pro och iPad Air 13", sv/en, ljust/mörkt (`fable/screens-vandkort-17pro`, `-ipad13`): raden i provet, framsida, baksida, utan svar, slutet med och utan Inte än, tomt läge. Största text väntar (`-ax`). **Godkänd** med fem små fynd.
+- Bra: raden "Vändkort · Öva utan ljud, ett kort i taget." före Frågor; första meningen halvfet på baksidan; "Du kan 14 av 20." med Inte än-listan och "Öva på de 6 igen"; kortet och knapparna smala och centrerade på iPad.
+- **Fynd 1:** provet har "5 frågor" men korten säger "1 av 20". Kontrollera att räknaren i riktiga flödet följer provets antal (om 20 bara är demodata, skriv det i rapporten och använd samma tal i scenen).
+- **Fynd 2:** **Inte än** är ljusblå på ljusblå (ljust) och mörkt på mörkt, så den ser avstängd ut bredvid **Kan**. Gör den till en tydlig, läsbar andraknapp (kontur eller grå fyllning med full textfärg), samma höjd.
+- **Fynd 3:** tomt läge har en liten knapp "Stäng"; övriga slut har "Klar". Använd "Klar" i samma stil.
+- **Fynd 4:** baksidans etikett "Svar" följs av frågan i liten text; bra. Men fråga- och svarsraderna har nästan samma grå; ge frågan LumenColor.secondaryText med kontrast ≥ 4,5:1 i mörkt.
+- **Fynd 5:** engelska skärmar har svenskt kortinnehåll (användarens, förväntat). Rubriken heter "Flashcards" på en och "Vändkort" på sv: bra.
+- Väntar: största text, liggande, tryckflödet (Toby).
