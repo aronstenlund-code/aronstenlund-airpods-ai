@@ -119,7 +119,11 @@ final class FlashcardsFlowTests: XCTestCase {
             }
         }
         XCTAssertTrue(exam.exists, "no Biologiprovet after the restart: \(texts())")
-        exam.tap()
+        // The exam's screen is behind "Frågor och svar" under Nästa prov (the card itself starts the quiz).
+        let open = app.buttons["Frågor och svar"].firstMatch
+        for _ in 0..<3 where !(open.exists && open.isHittable) { app.swipeUp() }
+        XCTAssertTrue(open.waitForExistence(timeout: 5), "no 'Frågor och svar' row: \(texts())")
+        open.tap()
         if !row.waitForExistence(timeout: 8) {
             shoot("efter-omstart-provet")
             XCTFail("no Vändkort row after opening the exam: \(texts())")
