@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Deangelo 2026-11-27 04:10: Inställningar short and plain – the most important first (language, activation words,
-/// voice, credits), what must always be found next (history, privacy, the account, help), the rest under Avancerat.
+/// Deangelo 2026-11-27 04:10, D360 (Kelly 10a): Inställningar short and plain – language, the reading's voice and
+/// speed, credits and reminders first; what must always be found next (history, privacy, the account, help); the rest
+/// under Avancerat; the listening modes' rows last under "Fler lägen (beta)".
 /// Every row says in one sentence what it does. The order and the sentences live here so they are tested.
 enum SettingsRow: String, CaseIterable, Sendable {
     case language, activationWords, voice, credits
@@ -9,13 +10,16 @@ enum SettingsRow: String, CaseIterable, Sendable {
     case reminders, answerLength, voiceCommands, memory, appearance, spokenLanguage, notes, studyCards, preparations,
          customCommands, practiceQuestions
 
-    /// At the top, in this order.
-    static let top: [SettingsRow] = [.language, .activationWords, .voice, .credits]
+    /// At the top, in this order. D360 (Kelly 10a): after the language come the reading's voice and speed (rows of
+    /// their own, `SettingsView.readingSection`), then credits and reminders.
+    static let top: [SettingsRow] = [.language, .credits, .reminders]
     /// Always visible after the top: what must be found without opening Avancerat.
     static let always: [SettingsRow] = [.history, .privacy, .account, .help, .feedback, .about]
     /// Under Avancerat (with the technical sections: microphone, speech recognition, pauses, the voice profile, …).
-    static let advanced: [SettingsRow] = [.reminders, .answerLength, .voiceCommands, .memory, .appearance, .spokenLanguage,
+    static let advanced: [SettingsRow] = [.answerLength, .voiceCommands, .memory, .appearance, .spokenLanguage,
                                           .notes, .studyCards, .preparations, .customCommands, .practiceQuestions]
+    /// D360 (Kelly 10a): what only the listening modes use, last, under "Fler lägen (beta)".
+    static let moreModes: [SettingsRow] = [.activationWords, .voice]
 
     var title: String {
         switch self {
