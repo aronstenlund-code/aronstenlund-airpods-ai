@@ -71,9 +71,9 @@ enum RepetitionDemo {
                                       // A136 (what a capsule in Senaste says), T48 (no products from the App Store)
                                       "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks", "repShopEmpty", "repSayWaiting",
                                       "repShopRefused", "repSayOnCardWaiting",
-                                      // N6 (D362, Kelly vandkort-ipad.md): Vändkort on the quiz's screen, the front, the
-                                      // back, the end with some not known and with all known, and the empty cover
-                                      "repFlashRow", "repFlashFront", "repFlashBack", "repFlashDone", "repFlashDoneAll", "repFlashEmpty",
+                                      // N6 (D362, Kelly vandkort-ipad.md §1.2): Vändkort on the quiz's screen, new and
+                                      // with cards left to practise (the cards themselves are ScreenshotStage's flash*)
+                                      "repFlashRow", "repFlashRowLeft",
                                       // A150 (D231): the card going through its states, recorded; the same with Reduce Motion
                                       "repMotion", "repMotionReduced",
                                       // A150 (Kelly Ke83): the player of a said text pulled down by a finger, recorded
@@ -392,6 +392,16 @@ enum RepetitionDemo {
         } else if name != "repHomeStarted", name != "repHomeSoundProblem",
                   RepetitionProgress.load()?.drillID == history.id {
             RepetitionProgress.clear()
+        }
+        // N6: the row "Vändkort" new, or with two cards that got "Inte än" (kept on the phone only)
+        model.flashcards.forget(drill.id)
+        if name == "repFlashRowLeft" {
+            var deck = model.flashcards.deck(for: drill)
+            for known in [false, true, false] {
+                deck.turn()
+                deck.mark(known: known)
+            }
+            model.flashcards.keep(deck, for: drill.id)
         }
         if name == "repSummary" || name == "repSummaryNone" {
             let asked = name == "repSummary" ? [1, 3, 4] : []
@@ -1010,13 +1020,7 @@ enum RepetitionDemo {
             case "repSoundMaking": NavigationStack { DrillView(model: model, drillID: chemistry.id) }
             case "repQuotaExam": NavigationStack { DrillView(model: model, drillID: history.id) }
             case "repExamOffline": NavigationStack { DrillView(model: model, drillID: drill.id) }
-            case "repFlashRow": NavigationStack { DrillView(model: model, drillID: drill.id) }
-            case "repFlashFront", "repFlashBack", "repFlashDone", "repFlashDoneAll", "repFlashEmpty":
-                let cards = name == "repFlashEmpty" ? [] : drill.items.map(FlashcardFace.init)
-                FlashcardsView(title: drill.title, cards: cards, start: name == "repFlashFront" ? 2 : 0,
-                               stagedFlipped: name == "repFlashBack",
-                               stagedKnown: name == "repFlashDone" ? Set(cards.prefix(3).map(\.id))
-                                   : name == "repFlashDoneAll" ? Set(cards.map(\.id)) : nil)
+            case "repFlashRow", "repFlashRowLeft": NavigationStack { DrillView(model: model, drillID: drill.id) }
             case "repHelpTryUsedUp": // the pushed stack showed an empty page in the pictures (43707813309)
                 NavigationStack { HelpTryView(model: model) {} }
             case "repLength": NavigationStack { DrillView(model: model, drillID: drill.id) }

@@ -528,3 +528,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-22 19:00: D360 10f iPad-bredden granskad, godkänd, tre små fynd i Fables kö (§21) → `reports/2026-12-22-1900-kelly-10f-ipad.md`. Väntar: 10a från Schrute._
 - _Kelly (moln) 2026-12-23 06:00: D360 10a Inställningar granskad, godkänd, fyra fynd/svar till Schrute (§22) → `reports/2026-12-23-0600-kelly-10a-installningar.md`._
 - [ ] (Till Kelly från Deangelo 2026-12-23 09:15, D362; effort: low, Sonnet) Hastighetens fotnot i Inställningar säger "Gäller nästa gång du startar ett prov": skriv de rätta orden (sv/en) i Angela Schrutes kö. Granska sedan vändkorten i bild när Fable landat.
+- _Kelly (moln) 2026-12-23 08:30: D362: Hastighetens fotnot, orden finns i Schrutes kö (redan i next c38e9ca2). Väntar: vändkorten (N6) från Fable._

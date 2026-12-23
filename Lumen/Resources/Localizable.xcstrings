@@ -480,24 +480,6 @@
         }
       }
     },
-    "%@ kort att öva mer på": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "%@ cards to practise more"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ kort att öva mer på"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "%@ krediter": {
       "extractionState": "manual",
       "localizations": {
@@ -1300,6 +1282,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld frågor."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "%lld kort att öva mer på": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%lld cards to practise more"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kort att öva mer på"
           }
         }
       },
@@ -4920,24 +4920,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Den du inte kan än kommer först nästa gång.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "The one you don't know yet comes first next time."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Den du inte kan än kommer först nästa gång."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Den gröna formen": {
       "extractionState": "manual",
       "localizations": {
@@ -5113,6 +5095,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det du höll på med sist, ett tryck bort."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Det du inte kan än kommer först nästa gång.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The one you don't know yet comes first next time."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det du inte kan än kommer först nästa gång."
           }
         }
       },
@@ -6735,19 +6735,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Du kan %@ av %lld.": {
+    "Du kan %lld av %lld.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "You know %@ of %lld."
+            "value": "You know %lld of %lld."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Du kan %@ av %lld."
+            "value": "Du kan %lld av %lld."
           }
         }
       },
@@ -6766,6 +6766,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Du kan alla %lld."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Du kan kortet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "You know the card."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kan kortet."
           }
         }
       },
@@ -26452,42 +26470,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Svar: %@ %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Answer: %@ %@"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Svar: %@ %@"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Svar: Inget svar än.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Answer: No answer yet."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Svar: Inget svar än."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Svara som jag brukar": {
       "extractionState": "manual",
       "localizations": {
@@ -31252,7 +31234,7 @@
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Flip cards from your questions."
+            "value": "Flashcards from your questions."
           }
         },
         "sv": {
@@ -33263,7 +33245,7 @@
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Practice with %lld flip cards"
+            "value": "Practice with %lld flashcards"
           }
         },
         "sv": {

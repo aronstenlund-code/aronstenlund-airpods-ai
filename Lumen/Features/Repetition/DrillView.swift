@@ -60,8 +60,8 @@ struct DrillView: View {
             if let drill { barItems(drill) }
         }
         .fullScreenCover(isPresented: $showsFlashcards) {
-            // N6: the order and what is kept come from Angela Schrute's core; until then the quiz's own order.
-            FlashcardsView(title: drill?.title ?? "", cards: (drill?.items ?? []).map(FlashcardFace.init))
+            // N6: the round under way or a new one with the "Inte än" cards first, kept on the phone after each card.
+            if let drill { FlashcardsView(drill: drill, store: model.flashcards) { showsFlashcards = false } }
         }
         .sheet(item: $editing) { target in
             if let drill {
@@ -195,9 +195,10 @@ struct DrillView: View {
                 }
             }
 
-            if !drill.items.isEmpty { // N6 (Kelly §1.2): the first row above the questions, also when the sound is not ready
+            // N6 (Kelly §1.2): the first row above the questions, also when the sound is not ready; none without questions
+            if let entry = model.flashcards.entry(for: drill) {
                 Section {
-                    FlashcardsRow(notYet: 0) { showsFlashcards = true }
+                    FlashcardsRow(entry: entry) { showsFlashcards = true }
                 }
             }
 
