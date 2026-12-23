@@ -52,7 +52,7 @@ En genomläsning av koden för alla 1.1-skärmar (Välkommen, Start, Säg, spela
 - Start, Säg, tangentbordet, Fler sätt, Spela in, delat, rösterna och bandet: radbryts eller rullar; kapslarna under Senaste rullar i sidled.
 - **Fel hittat:** engelska slutrubriken "End of the te…" kapades. Rättat i 5057273 (rubriken radbryts); iOS build 51377082109 grön (verified in CI), i `next`. Ny bild (run 51390457272, commit 73b870e, gren `fable/screens-a11y-end`): "End of / the text" på två rader, sv och en, ljust och mörkt — **verified in picture, simulator**.
 
-**Standardstorlek** (`fable/screens-a11y-std`): körningen väntar på runner.
+**Standardstorlek** (run 51355140020, commit 05d51be, iPhone 17 Pro, sv/en, ljust/mörkt; gren `fable/screens-a11y-std`) — **verified in picture, simulator**: vändkortens bak, slut och tomt läge (Klar i botten, grå Inte än), Start, bandet (namn och längd på en rad) och rösterna (bock vid vald) ser ut som förut; inget nytt fel. Kvar sedan 22 dec: rubrikens kapade "V" på Start, väntar på Xcode.
 
 ## Farhågor
 
