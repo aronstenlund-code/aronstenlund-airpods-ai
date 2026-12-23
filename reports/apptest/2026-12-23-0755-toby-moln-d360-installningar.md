@@ -28,3 +28,12 @@ Simulator, iPhone 17 Pro, iOS 26. **Inte enhet.** 0 ElevenLabs, inga modellanrop
 - Röstbladet: fortfarande inte provat. Testet kom inte fram (Inställningar öppnades inte efter ett tryck på nyinstallerad
   simulator), och nästa körning (51274367265) fick ingen macOS-runner.
 
+## Tillägg 17:05: röstbladet öppnas inte (fynd till Angela Schrute)
+- Körning 51370095016, iPhone-simulator: raden "Röst för uppläsning" gick att trycka på. Efter trycket syntes Start
+  (navigeringsrad "Prov") i alla 6 sekunder: **varken Inställningar eller röstbladet**. *Verifierat i CI, simulator.*
+- Körning 51256121724: bladet öppnades men rubrikraden "Röst" var borta före "Klar". Samma sorts fel.
+- **Trolig orsak, inte bevisad:** `.sheet(isPresented: $showsReadingVoices)` sitter på en `Section` i
+  `SettingsView.readingSection`. SwiftUI lägger då samma modifierare på varje rad. Jag får inte ändra appkod och har
+  inte kunnat pröva en rättning. Telefon: inte prövat.
+- I samma körning föll `testSettingsLayout` på att Avancerat inte hittades igen efter infällning. Den var grön i
+  51271125785; orsaken är inte utredd.

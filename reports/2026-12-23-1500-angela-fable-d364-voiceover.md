@@ -46,7 +46,13 @@ En genomläsning av koden för alla 1.1-skärmar (Välkommen, Start, Säg, spela
 
 ## Bildgranskning
 
-Båda bildkörningarna (51351889095 största text, 51355140020 standard) har tappat runnern flera gånger; de körs om i tur och ordning. Koden landades i `next` på grönt bygge (D334) innan bilderna kom. Granskningen läggs till här när bilderna finns.
+**Största text** (run 51351889095, commit 05d51be, iPhone 17 Pro, `accessibility-extra-extra-extra-large`, sv/en, ljust/mörkt, 19 scener; gren `fable/screens-a11y-ax`) — **verified in picture, simulator**:
+- Spelaren: platsraden radbryts ("Mening 2 av 2 · Varv 3 / 7:04 kvar"), inget klipps; titeln kortas med … före Stoppa (avsiktligt).
+- Vändkorten: sammanfattningens knappar ligger på egen bakgrund under listan, kortknapparna har tak, raden Vändkort utan ikonruta. Svaret som går under kortets kant rullar (kortet är en ScrollView).
+- Start, Säg, tangentbordet, Fler sätt, Spela in, delat, rösterna och bandet: radbryts eller rullar; kapslarna under Senaste rullar i sidled.
+- **Fel hittat:** engelska slutrubriken "End of the te…" kapades. Rättat i 5057273 (rubriken radbryts); iOS build 51377082109 grön (verified in CI), i `next`. Ny bild (run 51390457272, commit 73b870e, gren `fable/screens-a11y-end`): "End of / the text" på två rader, sv och en, ljust och mörkt — **verified in picture, simulator**.
+
+**Standardstorlek** (run 51355140020, commit 05d51be, iPhone 17 Pro, sv/en, ljust/mörkt; gren `fable/screens-a11y-std`) — **verified in picture, simulator**: vändkortens bak, slut och tomt läge (Klar i botten, grå Inte än), Start, bandet (namn och längd på en rad) och rösterna (bock vid vald) ser ut som förut; inget nytt fel. Kvar sedan 22 dec: rubrikens kapade "V" på Start, väntar på Xcode.
 
 ## Farhågor
 

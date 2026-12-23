@@ -227,6 +227,9 @@ med sekunder. Skriv antalet sekunder där det står.
 | 9an | Dela en text till EarMind och öppna inte appen på mer än ett dygn. Öppna sedan. (D353) | Inget läggs i fältet, och delningen är borta (den ligger inte kvar och tar plats). |
 | 9ao | Ny installation (eller ta tillbaka lyssnarsamtycket i Inställningar). Skriv och spela en text, öppna **Fler lägen** och tryck **Sov**. (D358) | Samtyckesbladet visas; ingen orange prick. **Avbryt**: inget startar. **Jag förstår**: natten startar och iOS mikrofonindikator syns. |
 | 9ap | Öppna **Inställningar**. (D360) | Ordningen: Språk, Röst för uppläsning, Hastighet, Krediter, Påminnelser, Historik …; längst ned **Fler lägen (beta)** med Aktiveringsord, Läs upp svaren, Röst för svaren och Studieplan. Röst för uppläsning visar rösten och en pil. Röst för uppläsning öppnar röstbladet och valet syns i provet; Hastighet ändrar tempot i nästa prov. |
+| 9aq | Slå på **VoiceOver**. Spela en text, sätt markören på texten i spelaren och dubbeltryck. Svep sedan upp och ned. (D364) | Dubbeltrycket gör ingenting (ingen läsning startar). Svep upp/ned går till nästa/förra mening. |
+| 9ar | VoiceOver: lägg två texter i bandet och svep dig igenom en rad. (D364) | Namn och längd läses i ett stopp; längden kommer inte en gång till. |
+| 9as | VoiceOver: spela en text på Säg-kortet tills den är slut; lägg sedan till en inspelning. (D364) | "Spelar i AirPods" när den börjar, "Spelar inte" när den slutar, "Tillagt" efter inspelningen. |
 
 ---
 
