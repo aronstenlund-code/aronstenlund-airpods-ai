@@ -1,10 +1,10 @@
-# Lagring (K59), 2026-12-20
+# Lagring (K59), 2026-12-22
 
-- **Totalt i Storage:** 168.1 MB av 1 GB (16.8%). Varning vid 70 %.
-- **drill_audio:** 168.1 MB i 2419 filer.
-- **Databasen:** 56.4 MB av 500 MB (11.3%).
+- **Totalt i Storage:** 168.2 MB av 1 GB (16.8%). Varning vid 70 %.
+- **drill_audio:** 168.2 MB i 2421 filer.
+- **Databasen:** 56.2 MB av 500 MB (11.2%).
 - **ElevenLabs-krediter (K62):** 17 553 av 90 000 kvar (20%)  senast sett 2026-12-01 08:31 UTC
-- **Snitt per dag (senaste 14 dagarna med ljud):** 0.6 MB, 70 % nås om cirka 866 dagar i den takten.
+- **Snitt per dag (senaste 14 dagarna med ljud):** 0.6 MB, 70 % nås om cirka 871 dagar i den takten.
 
 | Dag | Filer | MB |
 |---|---|---|
@@ -40,3 +40,4 @@
 | 2026-12-12 | 6 | 0.2 |
 | 2026-12-17 | 47 | 2.0 |
 | 2026-12-19 | 65 | 2.3 |
+| 2026-12-21 | 2 | 0.1 |

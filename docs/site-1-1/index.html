@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+  const APP_NAME = "EarMind"; // pages.yml kontrollerar att namnet står här (Ke28).
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EarMind: listen to your notes in your AirPods</title>
+<meta name="description" content="Listen to your notes in your AirPods. Type, paste or snap your notes and hear them again and again. Or snap your textbook for quiz questions with answers. Try the beta in your browser.">
+<link rel="canonical" href="https://earmind.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://earmind.vercel.app/">
+<link rel="alternate" hreflang="sv" href="https://earmind.vercel.app/sv">
+<link rel="alternate" hreflang="x-default" href="https://earmind.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:site_name" content="EarMind">
+<meta property="og:url" content="https://earmind.vercel.app/">
+<meta property="og:title" content="Listen to your notes in your AirPods.">
+<meta property="og:description" content="Type, paste or snap your notes and hear them in your AirPods, again and again. Try the beta in your browser.">
+<meta property="og:image" content="https://earmind.vercel.app/og-earmind-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1218">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  /* Ke67 (D160): samma typsnitt som appen, systemets (SF Pro på iPhone och Mac). Inget webbtypsnitt laddas. */
+
+  /* Ke13: tokens från SYSTEM.md. En accent, rött bara vid fel. Ljust och mörkt följer systemet. */
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F4F6FA;
+    --raised: #FFFFFF;
+    --soft: #EAF0FF;
+    --ink: #141A2E;
+    --mut: #5E6779;
+    --line: #E4E8EF;
+    --chip: #F4F6FA;
+    --seg-on: #FFFFFF;
+    --shadow: 0 1px 2px rgba(16,24,40,.06), 0 6px 20px rgba(16,24,40,.07);
+    --blue: #2346C8;
+    --on-blue: #FFFFFF;
+    --red: #D9342B;
+    --on-red: #FFFFFF;
+    --bad: #B8261E;          /* röd text på papper: mörkare än knappen för läsbarhet */
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --gut: 20px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F1218;
+      --surface: #181C26;
+      --raised: #1D2230;
+      --soft: #1E2A4F;
+      --ink: #EEF1F7;
+      --mut: #9AA3B5;
+      --line: #272D3B;
+      --chip: #181C26;
+      --seg-on: #2B3245;
+      --shadow: none;
+      --blue: #7F9BFF;
+      --on-blue: #0E1630;
+      --red: #FF6F61;
+      --on-red: #2A0B07;
+      --bad: #FF8A7E;
+      color-scheme: dark;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    background: var(--bg);
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  a { color: inherit; text-underline-offset: .18em; }
+  button, input { font: inherit; color: inherit; }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .sr {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  /* Ke13: frågor i vanlig text (halvfet), kort i stället för rutpapper. Klassnamnen finns kvar. */
+  .hand { font-weight: 600; }
+  .paper {
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+  }
+  @media (prefers-color-scheme: dark) { .paper { border-color: transparent; } }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gut); }
+
+  /* ---------- Huvud ---------- */
+  .top { padding-top: calc(14px + env(safe-area-inset-top)); }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 700;
+    font-size: 1.375rem;
+    letter-spacing: -.02em;
+    text-decoration: none;
+  }
+  .name img { width: 32px; height: 32px; border-radius: 7px; flex: none; }
+
+  /* ---------- Första skärmen ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 10px;
+    padding-bottom: 56px;
+  }
+  h1 {
+    font-weight: 700;
+    font-size: clamp(2.5rem, 11.4vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .pitch {
+    margin-top: 10px;
+    color: var(--mut);
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+  .pitch-sub { margin-top: 8px; color: var(--mut); font-size: 1rem; line-height: 1.45; max-width: 34em; }
+
+
+  .photo {
+    min-height: 240px;
+    background: var(--chip);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 8px;
+    padding: 24px;
+    text-align: center;
+    color: var(--mut);
+    font-size: .9375rem;
+    line-height: 1.4;
+  }
+  .photo svg { width: 28px; height: 28px; }
+  .photo span { max-width: 30ch; }
+
+  /* Ke8: Elias i ett kort med rutpapper runt. Kortet är alltid ljust som ett foto, också i mörkt läge. */
+  .elias-wrap { margin: 0 auto; width: min(100%, 360px); }
+  .elias { position: relative; width: 100%; aspect-ratio: 480 / 600; overflow: hidden; border-radius: 24px; background: #FEFEFE; box-shadow: 0 14px 34px rgba(24,33,58,.20), 0 2px 6px rgba(24,33,58,.10); }
+  .stage { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 480 / 700; transform-origin: 50% 25%; will-change: transform; }
+  .stage img, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .elias canvas { visibility: hidden; }
+  .elias.live canvas { visibility: visible; } .elias.live img { visibility: hidden; }
+  .rings { position: absolute; left: var(--ex); top: calc(var(--ey) * 600 / 700); width: 0; height: 0; pointer-events: none; }
+  .rings i { position: absolute; left: -50px; top: -50px; width: 100px; height: 100px; border-radius: 50%; border: 3px solid #2346C8; opacity: 0; transform: scale(.15); }
+  .elias.pulse .rings i { animation: ering 2.4s cubic-bezier(.23,1,.32,1) both; }
+  .elias.pulse .rings i:nth-child(2) { animation-delay: .25s; } .elias.pulse .rings i:nth-child(3) { animation-delay: .5s; }
+  @keyframes ering { 0% { opacity: 0; transform: scale(.15); } 15% { opacity: .9; } 70%, 100% { opacity: 0; transform: scale(1.8); } }
+  @media (prefers-reduced-motion: reduce) { .elias.pulse .rings i { animation: none; opacity: .5; transform: scale(.7); } .elias.pulse .rings i:nth-child(2) { transform: scale(1.1); opacity: .3; } .elias.pulse .rings i:nth-child(3) { display: none; } }
+
+
+  /* ---------- Demorutan ---------- */
+  .demo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px 18px 20px;
+    min-width: 0;
+  }
+  .demo-label {
+    font-size: .9375rem;
+    font-weight: 600;
+    color: var(--mut);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .demo-label svg { width: 18px; height: 18px; color: var(--blue); }
+
+  /* Ke19 (D97): lägesväljare som iOS segmentkontroll. Vald del ligger upphöjd på en surface-ränna. */
+  .seg { display: flex; gap: 4px; padding: 4px; background: var(--surface); border-radius: 14px; }
+  .seg-b {
+    flex: 1 1 auto; min-height: 44px; padding: 4px 12px; border: 0; border-radius: 10px;
+    background: transparent; color: var(--mut); font-size: 1rem; font-weight: 600; line-height: 1.2;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  .seg-b[aria-pressed="true"] { background: var(--seg-on); color: var(--ink); box-shadow: 0 1px 2px rgba(16,24,40,.08), 0 2px 8px rgba(16,24,40,.06); }
+  @media (max-width: 359px) { .seg-b { font-size: .9375rem; padding: 4px 8px; } }
+  .seg-line { margin-top: -8px; color: var(--mut); font-size: .9375rem; line-height: 1.4; }
+  .quiz { display: grid; gap: 10px; min-width: 0; }
+  .quiz-q { font-size: 1.375rem; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; max-width: 30ch; }
+  .quiz-q:focus { outline: none; }
+  .quiz-hint { color: var(--mut); line-height: 1.4; }
+  .quiz .pill svg { width: 16px; height: 16px; }
+  .quiz .mini-fine a { font-weight: 600; }
+  body[data-mode="quiz"] .controls, body[data-mode="quiz"] .convo { display: none; }
+  .convo { display: flex; flex-direction: column; min-width: 0; }
+  .q {
+    color: var(--ink);
+    font-size: 1.375rem;
+    line-height: 1.3;
+    min-height: 1.3em;
+  }
+  body[data-view="listening"] .q {
+    font-size: clamp(1.75rem, 7.6vw, 2.5rem);
+    line-height: 1.2;
+  }
+  /* Ke13 (SYSTEM.md): när svaret visas står frågan liten och grå ovanför, svaret bär skärmen. */
+  body[data-view="answer"] .q { font-size: .9375rem; line-height: 1.35; color: var(--mut); min-height: 0; }
+  .a {
+    margin-top: 8px;
+    font-size: clamp(1.375rem, 5.8vw, 1.875rem);
+    line-height: 1.32;
+    font-weight: 500;
+    letter-spacing: -.012em;
+    max-width: 34ch;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .a span { animation: word 260ms var(--ease-out) both; }
+  @keyframes word {
+    from { opacity: 0; filter: blur(3px); }
+    to { opacity: 1; filter: blur(0); }
+  }
+  .a:focus { outline: none; }
+  .a:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; border-radius: 4px; }
+  .a.err { font-size: 1.25rem; color: var(--bad); font-weight: 600; }
+  .thinking { display: inline-flex; gap: 7px; padding: 14px 0; }
+  .thinking i {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--blue);
+    animation: dot 900ms ease-in-out infinite;
+  }
+  .thinking i:nth-child(2) { animation-delay: 120ms; }
+  .thinking i:nth-child(3) { animation-delay: 240ms; }
+  @keyframes dot {
+    0%, 70%, 100% { opacity: .25; transform: translateY(0); }
+    35% { opacity: 1; transform: translateY(-5px); }
+  }
+  /* Väntelistan direkt efter svaret: en rad, ett fält. */
+  .nudge { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+  .nudge-h { font-weight: 600; line-height: 1.35; max-width: 36ch; }
+  .mini-row { display: flex; gap: 8px; }
+  .mini-row input {
+    flex: 1; min-width: 0; min-height: 50px; padding: 0 14px;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px; font-size: 1.0625rem;
+  }
+  .mini-row input::placeholder { color: var(--mut); opacity: 1; }
+  .mini-row .pill { flex: none; padding: 0 16px; }
+  .mini-row .pill[disabled] { opacity: .6; cursor: progress; }
+  .mini-fine { color: var(--mut); font-size: .875rem; line-height: 1.4; }
+  .mini-fine a { color: var(--blue); }
+  .note { margin-top: 14px; max-width: 40ch; color: var(--mut); font-size: 1rem; line-height: 1.4; }
+
+  .dock {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .pill {
+    min-height: 50px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--blue);
+    color: var(--on-blue);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 140ms var(--ease-out);
+  }
+  .pill:active { transform: scale(.97); }
+  /* Ke12: som appens sekundära knapp (LumenButtonStyle .secondary: chip-färg, bläck). Rött bara för fel. Tunn kant så att den syns på rutpappret. */
+  .pill.stop, .pill.quiet { background: var(--surface); color: var(--ink); }   /* SYSTEM.md: sekundär knapp */
+  .bars { display: inline-flex; align-items: center; gap: 3px; height: 16px; }
+  .bars i {
+    width: 3px; height: 100%; border-radius: 2px; background: currentColor;
+    transform-origin: center;
+    animation: bar 800ms ease-in-out infinite alternate;
+  }
+  .bars i:nth-child(2) { animation-delay: -300ms; }
+  .bars i:nth-child(3) { animation-delay: -550ms; }
+  @keyframes bar { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+  .left { color: var(--mut); font-size: .9375rem; }
+  .left:empty { display: none; }
+
+  /* ---------- Kontroller ---------- */
+  .controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+  body[data-view="answer"] .controls { display: none; }
+  .try { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    min-height: 44px;
+    padding: 2px 14px 0;
+    background: var(--surface);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: left;
+    transition: transform 140ms var(--ease-out), border-color 140ms ease;
+  }
+  .chip:active { transform: scale(.97); border-color: var(--blue); }
+  body[data-view="listening"] .try { visibility: hidden; }
+
+  .pad { display: grid; justify-items: center; }
+  .disc-wrap {
+    --d: clamp(136px, min(42vw, 22svh), 200px);
+    position: relative;
+    width: var(--d);
+    height: var(--d);
+    margin: 6px 0 2px;
+  }
+  .halo, .ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    pointer-events: none;
+    background: var(--blue);
+    opacity: 0;
+  }
+  .halo { transition: transform 130ms linear, opacity 160ms ease; }
+  body[data-view="listening"] .halo { opacity: .14; }
+  .ring { border: 2px solid var(--blue); background: none; }
+  body[data-view="listening"] .ring { animation: ring 1500ms var(--ease-out) infinite; }
+  body[data-view="listening"] .ring + .ring { animation-delay: 500ms; }
+  @keyframes ring {
+    from { opacity: .55; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.24); }
+  }
+  .disc {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--on-blue);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 18px;
+    font-size: clamp(1.0625rem, 4.6vw, 1.3125rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    touch-action: none;
+    transition: transform 160ms var(--ease-out);
+    animation: arrive 520ms var(--ease-out) backwards;
+  }
+  .disc svg { width: 26px; height: 26px; flex: none; }
+  .disc:active, .disc.held { transform: scale(1.05); }
+  @keyframes arrive { from { opacity: 0; transform: scale(.92); } }
+
+  .ask { display: flex; gap: 8px; width: 100%; }
+  .ask input {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    padding: 0 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 1.0625rem;
+  }
+  .ask input::placeholder { color: var(--mut); opacity: 1; }
+  .send {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--blue);
+    color: var(--on-blue);
+    display: grid;
+    place-items: center;
+    transition: transform 140ms var(--ease-out);
+  }
+  .send:active { transform: scale(.94); }
+  .send svg { width: 22px; height: 22px; }
+  .hint {
+    min-height: 1.4em;
+    text-align: center;
+    color: var(--mut);
+    font-size: .9375rem;
+    line-height: 1.4;
+    margin-top: 8px;
+  }
+  .hint.err { color: var(--bad); font-weight: 600; }
+
+  /* ---------- Exempel från Provläget ---------- */
+  .ex-meta { font-size: .875rem; font-weight: 600; color: var(--mut); }
+  .ex-a { font-size: 1.0625rem; line-height: 1.5; }
+  .ex-a.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+  .ex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 4px; }
+  .ex-more { border: 0; background: none; padding: 0; min-height: 44px; color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
+
+  /* ---------- Sektioner under vecket ---------- */
+  h2 {
+    font-weight: 700;
+    font-size: clamp(2rem, 8.6vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+  }
+
+  .join { border-top: 1px solid var(--line); }
+  .join .wrap { padding-top: 56px; padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
+  .join h2 { max-width: 16em; font-size: clamp(1.75rem, 7.4vw, 3rem); line-height: 1.06; }
+  .join .lead { margin-top: 12px; max-width: 44ch; color: var(--mut); }
+  form.wait { margin-top: 24px; max-width: 520px; display: grid; gap: 14px; padding: 20px; }
+  .wait label.field { display: grid; gap: 6px; font-weight: 600; }
+  .wait input[type=email] {
+    min-height: 52px;
+    padding: 0 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 1.0625rem;
+    font-weight: 400;
+    width: 100%;
+  }
+  .consent { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding-top: 2px; cursor: pointer; }
+  /* Rutan ritas 22 px men träffytan är 44×44 (Oscar, Ke2). Negativ marginal håller raden lika hög som förut. */
+  .consent input {
+    -webkit-appearance: none; appearance: none;
+    width: 44px; height: 44px; margin: -10px -8px -10px -10px;
+    flex: none; display: grid; place-items: center;
+    background: none; border: 0; border-radius: 10px; cursor: pointer;
+  }
+  .consent input::before, .consent input::after { content: ""; grid-area: 1 / 1; }
+  .consent input::before {
+    width: 22px; height: 22px; box-sizing: border-box;
+    border: 2px solid var(--mut); border-radius: 5px; background: var(--bg);
+  }
+  .consent input:checked::before { background: var(--blue); border-color: var(--blue); }
+  .consent input:checked::after {
+    width: 6px; height: 11px; margin-top: -3px;
+    border: solid var(--on-blue); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+  }
+  .consent input:focus-visible { outline: 3px solid var(--blue); outline-offset: -6px; }
+  .wait .pill { width: 100%; min-height: 54px; font-size: 1.125rem; }   /* appen: 18 pt semibold, 54 pt på Start */
+  .wait .pill[disabled] { opacity: .6; cursor: progress; }
+  .hp { position: absolute; left: -9999px; }
+  .fieldmsg { color: var(--bad); font-weight: 600; font-size: .9375rem; min-height: 0; }
+  .fieldmsg:empty { display: none; }
+  .formmsg { font-weight: 600; }
+  .formmsg:empty { display: none; }
+  .formmsg.err { color: var(--bad); }
+  .fine { color: var(--mut); font-size: .9375rem; line-height: 1.45; max-width: 60ch; margin-top: 28px; }
+  .fine + .fine { margin-top: 10px; }
+  .fine a { color: var(--blue); }
+  /* Länkar i löptext: 44 px hög träffyta utan att raderna glider isär. */
+  .fine a, .mini-fine a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+
+  /* Endast ett musstyrt hovertillstånd, så att det inte fastnar på touch. */
+  @media (hover: hover) and (pointer: fine) {
+    .chip:hover { border-color: var(--blue); }
+    .pill:hover, .send:hover { transform: scale(1.03); }
+    .pill:active, .send:active { transform: scale(.97); }
+  }
+
+  /* Korta telefoner: skivan och textrutan ska rymmas tidigt. */
+  @media (max-height: 720px) and (max-width: 959px) {
+    h1 { font-size: clamp(2.25rem, 10.4vw, 3rem); }
+    .pitch { font-size: 1.125rem; margin-top: 6px; }
+    .pitch-sub { display: none; } /* Ke26: textrutan ska synas utan att rulla på SE; budskapet står i .pitch */
+    .hero { gap: 16px; }
+    .demo { gap: 12px; padding: 14px 14px 16px; }
+    .chip { font-size: 1rem; padding: 2px 12px 0; }
+    .disc-wrap { --d: clamp(118px, 20svh, 150px); margin: 0; }
+    .disc { font-size: 1rem; gap: 3px; }
+    .disc svg { width: 22px; height: 22px; }
+    .hint { margin-top: 4px; font-size: .875rem; }
+    .ask input, .send { min-height: 48px; height: 48px; }
+    .send { width: 48px; }
+  }
+
+  /* Mobil: exempelfrågorna på en rad som går att svepa, så att knappen och textrutan syns direkt. */
+  @media (max-width: 719px) {
+    .try {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      margin: 0 -18px;
+      padding: 0 18px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent);
+      mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent);
+    }
+    .try::-webkit-scrollbar { display: none; }
+    .chip { flex: none; white-space: nowrap; scroll-snap-align: start; scroll-margin-left: 18px; }
+  }
+
+  @media (min-width: 720px) {
+    .ex-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 960px) {
+    :root { --gut: 48px; }
+    .top { padding-top: 24px; }
+    .hero {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 64px;
+      row-gap: 32px;
+      padding-top: 32px;
+      padding-bottom: 88px;
+    }
+    .intro { grid-column: 1; grid-row: 1; }
+    .elias-wrap { grid-column: 1; grid-row: 2; margin: 0; width: min(100%, 400px); }
+    .demo { grid-column: 2; grid-row: 1 / span 2; align-self: start; position: sticky; top: 24px; padding: 26px 26px 28px; gap: 20px; }
+    h1 { font-size: clamp(3.75rem, 6.2vw, 5.5rem); }
+    .pitch { font-size: 1.5rem; margin-top: 16px; }
+    .pitch-sub { font-size: 1.125rem; margin-top: 12px; }
+    body[data-view="answer"] .controls { display: grid; }
+    .a { font-size: 1.75rem; }
+    .again-only { display: none; }
+    .join .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); column-gap: 64px; padding-top: 88px; padding-bottom: 72px; }
+    .join .side { grid-column: 2; grid-row: 1 / span 2; }
+    form.wait { margin-top: 0; }
+    .first-note { grid-column: 1; }
+  }
+
+
+  /* Ke9: Så kommer du igång (tre steg) och Mer när du vill (hopfällt). */
+  /* Ke29 (D125): Vad kan Lumen? En lugn lista, inga knappar. */
+  .can { padding-top: 8px; padding-bottom: 48px; }
+  .can .lead { margin-top: 12px; max-width: 52ch; color: var(--mut); }
+  .can-list { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 10px; }
+  .can-list li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; background: var(--surface); border-radius: 16px; }
+  .can-list svg { width: 22px; height: 22px; flex: none; color: var(--blue); margin-top: 2px; }
+  .can-list h3 { font-size: 1.0625rem; line-height: 1.3; }
+  .can-list p { margin-top: 2px; color: var(--mut); line-height: 1.35; }
+  .can-list .soon { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--blue); font-size: .75rem; font-weight: 600; vertical-align: 2px; }
+  @media (min-width: 720px) { .can-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .can-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } .can { padding-bottom: 72px; } }
+  .start { padding-top: 8px; padding-bottom: 56px; }
+  .start .lead { margin-top: 12px; max-width: 52ch; color: var(--mut); }
+  .steps .hand { color: var(--ink); }
+  .start .shot { max-width: 180px; }
+  .more { padding-top: 48px; padding-bottom: calc(56px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  .more h2 { font-size: clamp(1.5rem, 6vw, 2.25rem); }
+  .acc { margin-top: 16px; max-width: 980px; }
+  .acc details { border-bottom: 1px solid var(--line); }
+  .acc summary { list-style: none; cursor: pointer; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 1.125rem; }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px; border: solid var(--mut); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform 200ms var(--ease-out); }
+  .acc details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .acc details > p, .acc details > ul { padding-bottom: 18px; color: var(--mut); max-width: 60ch; }
+  .acc .ex-list { margin-top: 0; max-width: none; color: var(--ink); }
+  .modes-list li { padding: 6px 0; }
+  .modes-list b { color: var(--ink); }
+  .faq { padding-bottom: 18px; max-width: 60ch; }
+  .faq dt { font-weight: 600; color: var(--ink); margin-top: 12px; }
+  .faq dt:first-child { margin-top: 0; }
+  .faq dd { margin: 4px 0 0; color: var(--mut); }
+  .steps { display: grid; gap: 14px; margin-top: 24px; counter-reset: st; }
+  .steps li { counter-increment: st; padding: 18px 18px 18px 64px; position: relative; }
+  .steps li::before { content: counter(st); position: absolute; left: 18px; top: 16px; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: var(--on-blue); display: grid; place-items: center; font-weight: 700; }
+  .steps h3 { font-size: 1.125rem; line-height: 1.3; }
+  .steps p { margin-top: 4px; color: var(--mut); }
+  .shot { display: block; width: 100%; max-width: 220px; height: auto; margin: 14px auto 0; border-radius: 18px; border: 1px solid var(--line); }
+  .shot-note { margin-top: 10px; font-size: .875rem; color: var(--mut); }
+  .shot-note a, .fine a[href="/start"], .fine a[href="/sv/start"] { color: var(--blue); }
+  /* Ke82: krediter */
+  .price { padding-top: 8px; padding-bottom: 40px; }
+  .price .lead { margin-top: 8px; max-width: 62ch; color: var(--mut); }
+  .price-grid { display: grid; gap: 18px; margin-top: 20px; align-items: start; }
+  .price-card { padding: 20px; }
+  .price-card p + p { margin-top: 10px; }
+  .price-card h3 { font-size: 1.125rem; }
+  .price-h3 { margin-top: 20px; }
+  .price-list { list-style: none; margin: 10px 0 0; padding: 0; }
+  .price-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .price-list li:first-child { border-top: 0; }
+  .price-list b { white-space: nowrap; }
+  .price .tag { font-style: normal; font-size: .75rem; font-weight: 700; color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, transparent); border-radius: 6px; padding: 2px 6px; margin-left: 6px; white-space: nowrap; }
+  .price .fine { margin-top: 10px; }
+  .price .shot { margin-top: 0; max-width: 220px; }
+  @media (min-width: 720px) { .price-grid { grid-template-columns: minmax(0, 1fr) 220px; } }
+  @media (min-width: 900px) {
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .start { padding-bottom: 88px; }
+    .more { padding-top: 72px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .disc, .thinking i, .bars i { animation: none; }
+    .a span { animation: fade 160ms ease both; }
+    @keyframes fade { from { opacity: 0; } }
+    body[data-view="listening"] .ring { animation: none; opacity: .4; transform: scale(1.1); }
+    .halo { transition: opacity 160ms ease; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+  /* Ke67: BETA-märket som i appen (repetition.md §4.4): grå kontur, versaler, ingen färg. */
+  .beta { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid var(--mut); border-radius: 6px; color: var(--mut); font-size: .6875rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: .2em; }
+  h2 .beta { font-size: .75rem; }
+  @media (min-width: 1180px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .pitch-cta { margin: 18px 0 0; }
+  .pitch-cta .pill { text-decoration: none; display: inline-flex; }
+
+  /* Ke86 (D249, D251): English page – beta card instead of the live demo, language link */
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .langsw { display: inline-flex; border-radius: 999px; background: var(--line, rgba(127,127,127,.18)); padding: 3px; gap: 2px; }
+  .langsw a { padding: 5px 12px; border-radius: 999px; font-size: .875rem; color: inherit; text-decoration: none; }
+  .langsw a[aria-current="true"] { background: Canvas; color: CanvasText; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+
+  .betacard { padding: 22px; display: grid; gap: 12px; align-content: start; }
+  .betacard .pill { justify-self: start; }
+  .betacard .note { color: var(--mut); font-size: .9375rem; }
+  .elias-still { width: 100%; height: auto; border-radius: 28px; display: block; }
+  @media (min-width: 960px) { .betacard { grid-column: 2; grid-row: 1 / span 2; align-self: start; padding: 28px; } }
+  /* Ke88 (D259): launch offer – hidden unless the server says the week is on (K119) */
+  .launch { display: none; margin: 12px auto 0; max-width: 1100px; padding: 0 var(--gut, 16px); }
+  .launch.on { display: block; }
+  .launch div { background: #2346c8; color: #fff; border-radius: 16px; padding: 12px 16px; font-weight: 600; text-align: center; }
+  .launch small { display: block; font-weight: 400; opacity: .9; margin-top: 2px; }
+  .activate { margin-top: 14px; font-size: 1.0625rem; }
+  /* Ke100 (D280/D281): en fråga och tre val, som i appen (sag-enkelt.md). */
+  .saysec .lead { max-width: 44em; }
+  .choices { display: grid; gap: 12px; margin-top: 20px; }
+  .choice { display: flex; gap: 14px; align-items: flex-start; padding: 18px; }
+  .choice svg { flex: none; width: 28px; height: 28px; color: var(--blue); margin-top: 2px; }
+  .choice h3 { font-size: 1.125rem; line-height: 1.3; }
+  .choice p { margin-top: 4px; color: var(--mut); }
+  .saysec .then { margin-top: 18px; color: var(--mut); max-width: 44em; }
+  .saysec .then b { color: var(--ink); }
+  @media (min-width: 720px) { .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <a class="name" href="/"><img src="img/ikon-64.webp" width="32" height="32" alt=""> <span>EarMind</span></a>
+  <nav class="langsw" aria-label="Language"><a href="/" hreflang="en" lang="en" data-lang="en" aria-label="English" aria-current="true">EN</a><a href="/sv" hreflang="sv" lang="sv" data-lang="sv" aria-label="Svenska" >SV</a></nav>
+</header>
+<main>
+<div class="launch" id="launch" role="status"><div>65% off everything – launch week<small></small></div></div>
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <div class="intro">
+      <h1 id="hero-h">Listen to your notes.</h1>
+      <p class="pitch">Type it, record it yourself or attach a video. EarMind plays it in your AirPods.</p>
+      <p class="pitch-sub">Or snap your textbook and get quiz questions with answers. You control it by pressing your AirPods, no microphone.</p>
+      <p class="pitch-cta"><a class="pill" href="/beta">Try the beta</a></p>
+    </div>
+    <div class="betacard paper" role="region" aria-labelledby="beta-h">
+      <h2 id="beta-h" style="font-size:1.375rem">Try it in your browser</h2>
+      <p>The beta works on your phone and computer: Say in AirPods, voices, quizzes from text and the listening modes. No download.</p>
+      <p class="note"><b>Keep the screen on in the beta.</b> Your phone can be up to about 10&nbsp;m (33&nbsp;ft) from your AirPods, so you can put it down.</p>
+      <a class="pill" href="/beta">Open the beta</a>
+      <p class="note">1,500 free credits every month. Purchases come with the iPhone app.</p>
+    </div>
+    <figure class="elias-wrap"><img class="elias-still" src="img/elias-seq/001.webp" width="480" height="700" alt="Elias, 17, with a white wireless earbud. AI-generated figure, not a real person."></figure>
+  </section>
+
+  <!-- Ke100 (D280/D281): Säg i AirPods som i appen – en fråga och tre val (docs/design/sag-enkelt.md). -->
+  <section class="start saysec wrap" id="say" aria-labelledby="say-h">
+    <h2 id="say-h">What do you want to hear in your ear?</h2>
+    <p class="lead">You can record what you want to say here, or attach a video, and we'll take out the sound and play it in your AirPods.</p>
+    <ul class="choices"><li class="choice paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><div><h3>Type or paste</h3><p>Your notes, or anything else. Or tap <b>Write it for me</b> or <b>Summarize</b>, and EarMind writes it.</p></div></li><li class="choice paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><div><h3>Record it yourself</h3><p>Your own voice, played just as it is. Free, and the sound stays on your phone.</p></div></li><li class="choice paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><div><h3>Attach a video</h3><p>We take out the sound and play it in your AirPods. The video stays on your phone.</p></div></li></ul>
+    <p class="then">Then tap <b>Play in AirPods</b>. It plays now, once. Want it later or longer? Tap <b>Change</b> and choose <b>In an hour</b>, <b>For 15 minutes</b> or <b>For an hour</b>. <b>Add another text</b> makes a playlist. A file, a link, a recording or a video? Tap <b>More ways</b>.</p>
+  </section>
+
+  <section class="start wrap" id="how" aria-labelledby="start-h">
+    <h2 id="start-h">Or study for a quiz</h2>
+    <p class="lead">Snap your textbook and EarMind makes quiz questions with answers, read in your AirPods.</p>
+    <ol class="steps">
+      <li class="paper"><h3>Or snap your textbook</h3><p>Tap <b>New quiz</b> and add photos, a document, a link or text. EarMind makes questions and answers.</p><img class="shot" src="img/11/en-repMaterial.webp" width="300" height="652" loading="lazy" alt="The New quiz screen with Take photos, Choose photos, Type text, Add document and Paste link."></li>
+      <li class="paper"><h3>Start quiz</h3><p>Questions are read in your AirPods. Press once for the long answer, twice for the short one, three times to pause.</p><img class="shot" src="img/en/app-prov.webp" width="300" height="652" loading="lazy" alt="The quiz screen: the question, the answer and the three taps."></li>
+    </ol>
+    <p class="shot-note">Screens from a test version of the app. Step by step: <a href="/start">Get started</a>.</p>
+  </section>
+
+  <!-- Ke90 (D263): Spela in själv ligger på Start i appen (A165), inte bland lägena som lyssnar. -->
+  <section class="start wrap" id="record" aria-labelledby="record-h">
+    <h2 id="record-h">Record it yourself – completely free</h2>
+    <div class="price-grid">
+      <div class="paper price-card">
+        <p>Write your own questions and answers, record them in your own voice and practice them in your AirPods, just like a quiz.</p>
+        <p>No credits, and the sound stays on your phone. Anything you haven't recorded is read by the phone's own voice.</p>
+      </div>
+      <img class="shot" src="img/en/app-egen.webp" width="300" height="652" loading="lazy" alt="Record it yourself in the app: a name, questions and answers with Record and Record again, and the Practice button.">
+    </div>
+  </section>
+
+  <section class="start wrap" id="modes" aria-labelledby="modes-h">
+    <h2 id="modes-h">More modes (beta)</h2>
+    <p class="lead">Modes that listen and answer in your ear, like a spoken quiz or interview practice. They ask first and always show that they're listening.</p>
+    <p class="activate"><b>Question you're not prepared for?</b> Say [your words] so our AI activates.</p>
+  </section>
+
+  <section class="price wrap" id="credits" aria-labelledby="price-h">
+    <h2 id="price-h">Free to start</h2>
+    <p class="lead"><b>1,500 credits</b> are included every month. 1 credit is 1 character of new audio. Repeats and audio that already exists are free. One quiz is about 6,000 credits.</p>
+    <div class="price-grid">
+      <div class="paper price-card">
+        <h3>More when you need it</h3>
+        <p>Credit packs and a weekly pass come with the iPhone app. The weekly pass renews every week until you cancel.</p>
+        <h3 class="price-h3">Invite a friend</h3>
+        <p>You get <b>2,000 credits</b> when your friend plays their first text.</p>
+      </div>
+      <img class="shot" src="img/en/app-krediter.webp" width="300" height="652" loading="lazy" alt="The credits sheet in the app.">
+    </div>
+  </section>
+
+  <section class="join" id="waitlist" aria-labelledby="join-h">
+    <div class="wrap">
+      <div>
+        <h2 id="join-h">Want the iPhone app?</h2>
+        <p class="lead">It isn't out yet. Leave your email and we'll let you know when it is.</p>
+      </div>
+      <div class="side">
+        <form class="wait paper" id="wait" novalidate>
+          <label class="field">Email
+            <input id="email" type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="done" required aria-describedby="emailmsg">
+          </label>
+          <p class="fieldmsg" id="emailmsg"></p>
+          <label class="consent">
+            <input id="consent" type="checkbox" required aria-describedby="consentmsg">
+            <span>Yes, email me when the app is out. I've read the privacy note below.</span>
+          </label>
+          <p class="fieldmsg" id="consentmsg"></p>
+          <div class="hp" aria-hidden="true"><label>Website <input id="website" type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="pill" id="waitbtn" type="submit">Email me when it's out</button>
+          <p class="formmsg" id="waitmsg" role="status"></p>
+        </form>
+      </div>
+      <div class="first-note" id="privacy">
+        <p class="fine first">Waitlist: we use your email only to tell you when the app is out. We store the address, when you gave consent and which link you came from (for example a channel like tiktok). To be removed, or with questions about your data, write to us through the <a href="/support#contact">contact form</a>.</p>
+        <p class="fine">AI answers can be wrong, so check them against your textbook.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="more wrap" aria-labelledby="more-h">
+    <h2 id="more-h">More</h2>
+    <div class="acc">
+      <details>
+        <summary>Frequently asked questions</summary>
+        <dl class="faq">
+          <dt>Can I try it without downloading anything?</dt><dd>Yes. Open the beta at <a href="/beta">earmind.vercel.app/beta</a> on your phone. Keep the screen on while it plays.</dd>
+          <dt>Does it use the microphone?</dt><dd>Start quiz never uses the microphone. Say in AirPods uses it only when you tap Record. More modes (beta) ask first and always show that they're listening. The listening modes are under <b>More modes</b> after your first text, and they start only after you have agreed.</dd>
+          <dt>What does it cost?</dt><dd>It's free to start: 1,500 credits every month. Repeats are free. Packs and a weekly pass come with the iPhone app.</dd>
+          <dt>Can I choose the voice?</dt><dd>Yes. Describe how it should sound and EarMind picks a voice, or choose one yourself. Previews are free; a new voice means new audio.</dd>
+        </dl>
+      </details>
+    </div>
+    <p class="fine"><a href="/start">Get started</a> · <a href="/support">Help and support</a></p>
+  </section>
+</main>
+<script>
+"use strict";
+// Ke86: the waitlist only (same endpoint as /sv). Public on purpose: the key gives nothing without a user JWT.
+const SB = "https://xjczbzfkmbjdebwlccki.supabase.co";
+const CONSENT_VERSION = "2026-11-21-en";
+const $ = (id) => document.getElementById(id);
+function waitSource() {
+  const ok = v => (typeof v === "string" && /^[a-z0-9_-]{1,32}$/.test(v)) ? v : null;
+  let v = null;
+  try {
+    const q = new URLSearchParams(location.search);
+    v = ok((q.get("utm_source") || q.get("ref") || "").toLowerCase().trim());
+    if (v) sessionStorage.setItem("lumen_src", v); else v = ok(sessionStorage.getItem("lumen_src"));
+  } catch (e) {}
+  return v || "direct";
+}
+const okEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+function waitMsg(text, isErr) { $("waitmsg").textContent = text; $("waitmsg").classList.toggle("err", !!isErr); }
+$("email").addEventListener("input", () => { $("emailmsg").textContent = ""; });
+$("consent").addEventListener("change", () => { $("consentmsg").textContent = ""; });
+$("wait").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim();
+  const valid = okEmail(email);
+  $("emailmsg").textContent = valid ? "" : "Enter a full email address, like name@example.com.";
+  $("consentmsg").textContent = $("consent").checked ? "" : "Tick the box so we may email you.";
+  waitMsg("");
+  if (!valid) { $("email").focus(); return; }
+  if (!$("consent").checked) { $("consent").focus(); return; }
+  const btn = $("waitbtn"), label = btn.textContent;
+  btn.disabled = true; btn.textContent = "Sending";
+  try {
+    const r = await fetch(SB + "/functions/v1/waitlist", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email, consent: true, consent_version: CONSENT_VERSION, source: waitSource(), website: $("website").value }) });
+    if (r.ok) { $("wait").reset(); waitMsg("Done. We'll email you when the app is out."); }
+    else if (r.status === 429) waitMsg("Too many tries right now. Wait a moment and try again.", true);
+    else if (r.status === 400) waitMsg("The address couldn't be saved. Check it and try again.", true);
+    else waitMsg("The address couldn't be saved right now. Try again in a moment.", true);
+  } catch (err) {
+    waitMsg(navigator.onLine === false ? "No connection. Your address isn't saved." : "The address couldn't be saved right now. Try again in a moment.", true);
+  }
+  btn.disabled = false; btn.textContent = label;
+});
+</script>
+<script>
+// Ke87 (D253): English first; the choice is saved with the same key as the beta, so it carries over.
+(function(){var k="earmind.beta.lang";try{document.querySelectorAll(".langsw a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem(k,a.dataset.lang)}catch(e){}})});
+if(location.pathname==="/"&&localStorage.getItem(k)==="sv")location.replace("/sv");}catch(e){}})();
+</script>
+<script>
+// Ke88 (D259): the launch offer shows only while Kevin's launch_offer (K119) is on. Not wired yet: K119's endpoint and
+// field names are not decided. When they are, set LAUNCH_URL and map the answer in readOffer().
+(function(){
+  var LAUNCH_URL = "https://xjczbzfkmbjdebwlccki.supabase.co/functions/v1/purchase"; // K119: {"launch_offer": null | {starts_at, ends_at, percent, product_suffix}}
+  function readOffer(j){ var o = j && j.launch_offer; return o && o.ends_at && new Date(o.ends_at) > Date.now() ? { end: new Date(o.ends_at) } : null; }
+  function show(o){
+    var el = document.getElementById("launch"); if (!el || !o) return;
+    function tick(){ var ms = o.end - Date.now(); if (ms <= 0) { el.classList.remove("on"); return; }
+      var d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4);
+      el.querySelector("small").textContent = "Ends in " + (d ? d + " d " : "") + h + " h " + m + " min";
+      el.classList.add("on"); }
+    tick(); setInterval(tick, 30000);
+  }
+  if (LAUNCH_URL) fetch(LAUNCH_URL).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ show(readOffer(j)); }).catch(function(){});
+})();
+</script>
+</body>
+</html>
