@@ -619,3 +619,7 @@ Framsidan och knapparna (Visa svar, Kan över Inte än i en kolumn) fungerar. Tr
 
 **Prioritet:** 1 (Beslut), sedan 2, 3 och 4, sist 5–8 (bildkörning).
 Punkt 6 är en notering utan åtgärd. Punkt 1 går till Deangelo; 2–5 och 7–8 till Fables kö.
+
+### 24b. Fables nya bilder (a11y-std, a11y-ax, g3-17pro; granskade 23 dec 22:00)
+**Vändkorten (§23/§23b): godkända.** Standard: Inte än är nu en vit knapp med full textfärg bredvid blå Kan (mörkt: mörk grå mot ljusblå, läsbar); tomt läge har blå "Klar" nederst. Största text: baksidans svar ryms och rullar i kortet (tryck-raden dölj), slutets knappar har grund under sig och listan rullar bakom, ikonen är borta i raden så orden bär den. Scenerna "Utan svar", "Du kan alla 20" och tomt är nu med i ax-körningen. Kvar att se: att svaret rullar (bild kan inte rulla).
+**§24:** punkt 4 (Uppspelning: "Mer" hopfälld med pil) och punkt 5 (Fortsätt: enda fyllda knappen, "Mening 4 av 7 · Börja om · Ändra" under) är **gjorda i bild**. Punkt 7: Dela-raden "Din förra text ligger i Senaste · Ångra" är fortfarande liten; kontrollera storlek och 10 s i koden. Punkt 2, 3 och 8 syns inte i bilderna än. Slutrubriken i spelaren ("Slut på texten") radbryts nu och är hel vid största text.
