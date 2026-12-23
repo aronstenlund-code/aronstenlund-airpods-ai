@@ -174,17 +174,21 @@ struct SayVoicesSheet: View {
                             Text(verbatim: voice.name).foregroundStyle(.primary)
                             Spacer(minLength: 8)
                             if chosen == voice.voice_id, !mix {
-                                Image(systemName: "checkmark").font(.body.weight(.semibold)).foregroundStyle(.tint).transition(SayMotion.mark(reduceMotion)).accessibilityLabel("Vald")
+                                Image(systemName: "checkmark").font(.body.weight(.semibold)).foregroundStyle(.tint).transition(SayMotion.mark(reduceMotion)).accessibilityHidden(true)
                             }
                         }
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.pressFeedback)
                     .disabled(!voice.canBeChosen)
+                    // D364: the line under the row is read with the name, as in the wide row
+                    .accessibilityLabel(Text(verbatim: line.isEmpty ? voice.name : voice.name + ", " + line))
+                    .accessibilityAddTraits(chosen == voice.voice_id && !mix ? .isSelected : [])
                 }
                 if !line.isEmpty {
                     Text(verbatim: line).font(.footnote).foregroundStyle(LumenColor.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityHidden(true)
                 }
             }
         } else {
@@ -238,13 +242,14 @@ struct SayVoicesSheet: View {
                     Spacer(minLength: 8)
                     if chosen == voice.voice_id, !mix {
                         Image(systemName: "checkmark").font(.body.weight(.semibold)).foregroundStyle(.tint).transition(SayMotion.mark(reduceMotion))
-                            .accessibilityLabel("Vald")
+                            .accessibilityHidden(true)
                     }
                 }
                 .contentShape(Rectangle())
             }
             .buttonStyle(.pressFeedback)
             .disabled(!voice.canBeChosen)
+            .accessibilityAddTraits(chosen == voice.voice_id && !mix ? .isSelected : []) // D364: not "Vald" as a word
         }
     }
 }
