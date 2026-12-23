@@ -351,7 +351,6 @@ enum SayStartText {
     static var speedTitle: String { String(localized: "Hastighet") }
     static var time: String { String(localized: "Tid") }
     static var repeatsAreFree: String { String(localized: "Upprepningar kostar inget. En ny röst blir nytt ljud.") }
-    static var openLink: String { String(localized: "Öppna länk") }
     /// What VoiceOver says "Ändra" leads to.
     static var changeHint: String { String(localized: "När, hur länge, röst och hastighet") }
     /// The band's Ändra: its sheet has when and for how long.
