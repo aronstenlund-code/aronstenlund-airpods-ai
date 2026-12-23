@@ -2,13 +2,13 @@
 #if LUMEN_SCREEN_TOUR
 import XCTest
 
-/// T63 (Toby (moln), Deangelo 2026-11-27 05:19): Angela Schrute's short Inställningar. From a new installation:
-/// (1) the most important at the top, on the first screen without scrolling: the app's language (`settings.appLanguage`),
-/// the activation words, the voice and the credits (`settings.credits`); (2) what must always be found, with Avancerat
-/// folded in: Historik, Integritet och samtycke, the account (Radera konto), Hjälp/Feedback, Om appen; (3) the rest only
-/// after Avancerat (`settings.advanced`) is folded out: Röstkommandon, Minne, Anteckningar, Studiekort, Förberedelser,
-/// Egna kommandon, Diagnostik, and folded in again with one more tap. Simulator only. `scripts/apptest/t62.sh` with
-/// TEST=SettingsLayoutFlowTests.
+/// T63 (Toby (moln), Deangelo 2026-11-27 05:19), rewritten for D360 (Kelly 10a, Angela Schrute 2026-12-23): the order in
+/// Inställningar from a new installation. (1) On the first screen without scrolling: the language (`settings.appLanguage`,
+/// D253), the reading's voice (`settings.readingVoice`) and speed (`settings.readingSpeed`) and the credits. (2) The whole
+/// list top to bottom with Avancerat folded in: …, Påminnelser (no longer under Avancerat), Historik, Integritet, the
+/// account, Feedback, Om appen, Avancerat, and last "Fler lägen (beta)" with the activation words, "Läs upp svaren" and
+/// the answers' voice. (3) The reading voice opens its sheet. (4) Avancerat folds out with its rows, and in again.
+/// Simulator only. `scripts/apptest/t62.sh` with TEST=SettingsLayoutFlowTests.
 @MainActor
 final class SettingsLayoutFlowTests: XCTestCase {
     private var app: XCUIApplication!
@@ -43,27 +43,67 @@ final class SettingsLayoutFlowTests: XCTestCase {
         shoot("installningar-overst")
 
         // (1) The top, without scrolling.
-        let top: [(String, XCUIElement)] = [
-            ("language", element("settings.appLanguage")),
-            ("activation words", any(["activation.words"], labels: ["Aktiveringsord*", "Eget aktiveringsord*"])),
-            ("voice", any([], labels: ["Röst*", "Rösten*", "Röster*"])),
-            ("credits", element("settings.credits")),
-        ]
-        for (name, item) in top {
+        for id in ["settings.appLanguage", "settings.readingVoice", "settings.readingSpeed", "settings.credits"] {
+            let item = element(id)
             let seen = item.exists && item.isHittable
-            log.append("top \(name): exists \(item.exists), on the first screen \(seen)\(item.exists ? " (\(item.label.prefix(60)))" : "")")
-            XCTAssertTrue(seen, "\(name) is not on the first screen of Inställningar")
+            log.append("top \(id): on the first screen \(seen)\(item.exists ? " (\(item.label.prefix(60)))" : "")")
+            XCTAssertTrue(seen, "\(id) is not on the first screen of Inställningar")
         }
-        // (2) Always found with Avancerat folded in.
-        let advancedRow = element("settings.voiceCommands")
-        XCTAssertFalse(advancedRow.exists, "Röstkommandon shows before Avancerat is folded out")
-        for (name, id) in [("Historik", "settings.history"), ("Integritet och samtycke", "settings.privacy"),
-                           ("Radera konto", "settings.deleteAccount"), ("Feedback", "settings.feedback"), ("Om appen", "settings.about")] {
-            let found = scroll(to: element(id))
-            log.append("always \(name): \(found)")
-            XCTAssertTrue(found, "\(name) is not found with Avancerat folded in")
+        // (2) The whole order, top to bottom. A Form only has the rows near the screen, so the order is the order in
+        // which they first appear while scrolling (each screen sorted by its place).
+        XCTAssertFalse(element("settings.voiceCommands").exists, "Röstkommandon shows before Avancerat is folded out")
+        let expected: [(String, XCUIElement)] = [
+            ("språk", element("settings.appLanguage")),
+            ("röst för uppläsning", element("settings.readingVoice")),
+            ("hastighet", element("settings.readingSpeed")),
+            ("krediter", element("settings.credits")),
+            ("påminnelser", labelled("Påminn mig att plugga")),
+            ("historik", element("settings.history")),
+            ("integritet", element("settings.privacy")),
+            ("radera konto", element("settings.deleteAccount")),
+            ("feedback", element("settings.feedback")),
+            ("om appen", element("settings.about")),
+            ("avancerat", element("settings.advanced")),
+            ("fler lägen (beta)", labelled("Fler lägen (beta)")),
+            ("aktiveringsord", element("activation.words")),
+            ("läs upp svaren", labelled("Läs upp svaren")),
+            ("röst för svaren", labelled("Röst för svaren")),
+        ]
+        var seen: [String] = []
+        for step in 0..<30 {
+            let window = app.windows.firstMatch.frame
+            let now = expected.filter { name, item in
+                !seen.contains(name) && item.exists && !item.frame.isEmpty && item.frame.midY > window.minY + 90
+                    && item.frame.midY < window.maxY - 30
+            }.map { ($0.0, $0.1.frame.minY) }.sorted { $0.1 < $1.1 }
+            seen += now.map { $0.0 }
+            if step % 2 == 0 { shoot("ordning-\(step)") }
+            if seen.count == expected.count || !drag(up: false) { break }
         }
-        shoot("installningar-alltid")
+        log.append("order: " + seen.joined(separator: ", "))
+        let wanted = expected.map { $0.0 }
+        XCTAssertEqual(seen.filter { wanted.contains($0) }, wanted, "the order in Inställningar is not D360's")
+        for _ in 0..<12 where !(element("settings.appLanguage").exists && element("settings.appLanguage").isHittable) { _ = drag(up: true) }
+        // (3) The reading voice opens its own sheet; nothing is played or chosen.
+        let voice = element("settings.readingVoice")
+        if voice.exists, voice.isHittable {
+            let before = app.navigationBars.count
+            voice.tap()
+            pause(2)
+            shoot("rostbladet")
+            let texts = app.staticTexts.allElementsBoundByIndex.prefix(12).map { $0.label }
+            log.append("voice sheet: navigation bars \(before) → \(app.navigationBars.count), texts \(texts)")
+            XCTAssertFalse(voice.isHittable, "the reading voice row did not open a sheet")
+            // Swipe the sheet away.
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)))
+            for name in ["Klar", "Stäng"] where !voice.isHittable && app.buttons[name].firstMatch.isHittable {
+                app.buttons[name].firstMatch.tap()
+                pause(1)
+            }
+            pause(1)
+            if !voice.isHittable { log.append("note: the voice sheet did not close") }
+        }
         // (3) Avancerat folds out, and in again.
         let advanced = element("settings.advanced")
         XCTAssertTrue(scroll(to: advanced), "no Avancerat row")
@@ -88,15 +128,19 @@ final class SettingsLayoutFlowTests: XCTestCase {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
 
-    private func any(_ ids: [String], labels: [String]) -> XCUIElement {
-        for id in ids where element(id).exists { return element(id) }
-        for label in labels {
-            let predicate = label.hasSuffix("*") ? NSPredicate(format: "label BEGINSWITH[c] %@", String(label.dropLast()))
-                : NSPredicate(format: "label ==[c] %@", label)
-            let found = app.descendants(matching: .any).matching(predicate).firstMatch
-            if found.exists { return found }
-        }
-        return element(ids.first ?? "-")
+    /// A row or a heading without an identifier, by how its words begin (whatever the letter case).
+    private func labelled(_ start: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] %@", start)).firstMatch
+    }
+
+    /// One held drag; `up` goes back towards the top. False when the sheet is gone.
+    private func drag(up: Bool) -> Bool {
+        let (from, to) = up ? (0.35, 0.8) : (0.75, 0.4)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: from))
+            .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: to)),
+                   withVelocity: .default, thenHoldForDuration: 0.3)
+        pause(0.4)
+        return app.buttons["Klar"].exists
     }
 
     /// Held drags (no flick, as the screen tour), up to 20, until the element is hittable.
