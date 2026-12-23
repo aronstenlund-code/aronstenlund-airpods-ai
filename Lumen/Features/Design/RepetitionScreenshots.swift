@@ -329,6 +329,7 @@ enum RepetitionDemo {
         UserDefaults.standard.removeObject(forKey: SayHowLong.key) // a chosen length is staged only in its own scene
         UserDefaults.standard.removeObject(forKey: RepetitionModel.tempoKey) // another speed is staged only in its own scene
         for old in model.store.drills { model.store.delete(old.id) } // left by an earlier screen
+        for kept in model.unplayedTexts { model.forgetUnplayed(kept.id) } // D353: the dotted texts of an earlier screen too
         // A136: the voice, the style and "Skriv i takt" are staged only in their own scenes.
         UserDefaults.standard.removeObject(forKey: SayText.voiceKey)
         UserDefaults.standard.removeObject(forKey: SayText.inPaceKey)
