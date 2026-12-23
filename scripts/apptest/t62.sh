@@ -45,5 +45,5 @@ if [ $STATUS -ne 0 ] && grep -qE "Timed out while launching application|Timed ou
 fi
 grep -E "T62 |error:|passed|failed" "$OUT/logs/t62-$LABEL.log" | tail -n 10
 echo "::endgroup::"
-cat "$OUT/launch-$LABEL.json" "$OUT/t63-log.txt" 2>/dev/null
+cat "$OUT/launch-$LABEL.json" "$OUT/t63-log.txt" "$OUT/t63-voice-log.txt" 2>/dev/null
 exit $STATUS
