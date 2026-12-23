@@ -1,0 +1,23 @@
+# Toby (moln): ordningen i Inställningar efter 10a (D360, rad 377)
+
+Simulator, iPhone 17 Pro, iOS 26. **Inte enhet.** 0 ElevenLabs, inga modellanrop.
+
+## Verifierat i CI
+- **Ordningen i 10a stämmer** (körning 51256121724, appen före Kellys §22): Språk, Röst för uppläsning, Hastighet,
+  Krediter, Påminnelser, Historik, Integritet, Radera konto, Feedback, Om appen, Avancerat, Fler lägen (beta),
+  Aktiveringsord, Röst för svaren, Läs upp svaren. Språk, rösten, hastigheten och krediterna syns utan att rulla.
+  Körningen blev ändå röd, på steget efter (röstbladet, nedan).
+- **T30 (dagar i rad och påminnelse) grön 5/5** (51250534770): "Påminn mig att plugga" nås på sin nya plats, är på
+  och har raden Tid.
+
+## Inte klart
+- **Röstbladet från "Röst för uppläsning":** bladet öppnades, men dess rubrikrad fanns inte längre när testet skulle
+  trycka "Klar" en sekund senare (51256121724). Om appen stänger bladet själv eller om testet läser fel vet jag inte.
+  Inget fynd till Angela förrän det är visat.
+- Ordningen **efter Kellys §22** (sektionen "Studieplan" sist) och raderna under Avancerat i sin nya plats.
+- Körning 51268359775 med omskrivet test (en skärmbild per steg, röstbladet som eget test) pågår; tillägg nedan.
+
+## Övrigt
+- Flera körningar fick ingen macOS-runner (GitHubs kapacitetsgräns).
+- Två fel i mitt test rättade under vägen: ordningen "Röst för svaren"/"Läs upp svaren", och en rullning som frågade
+  efter en rad i taget och tog slut på tid (51262810373).
