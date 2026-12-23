@@ -30,3 +30,11 @@ Inga om användningen. Kortens text i demon är svensk även på engelska bilder
 
 ## Nästa session
 Svara på Kellys och Tobys fynd.
+
+## Tillägg 23 dec 15:00 (Kellys §23 och §23b)
+
+Landat i `next` tillsammans med D364 (`reports/2026-12-23-1500-angela-fable-d364-voiceover.md`):
+- 598308d: tomma lägets lilla "Stäng" blev en fylld **Klar** i botten (id `flashcards.done`); "Inte än" är `.borderedProminent` med grå ton och primär text.
+- 0e801a2 (största text): sammanfattningens knappar i botten får egen bakgrund och tak vid `accessibility1` så de inte ligger över listan; kortknapparna får samma tak; tipset "Tryck på kortet …" döljs vid tillgänglighetsstorlekar; raden Vändkort döljer ikonrutan vid tillgänglighetsstorlekar.
+- Kellys punkt 1 ("1 av 20" är Schrutes demodata) och punkt 4 (frågan har redan `secondaryText`, ca 7:1) kräver ingen ändring.
+- Bygge 51340868436 grönt (**verified in CI**); bilder vid största text på `fable/screens-a11y-ax`.
