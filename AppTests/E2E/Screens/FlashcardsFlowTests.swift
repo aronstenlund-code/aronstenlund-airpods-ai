@@ -46,8 +46,12 @@ final class FlashcardsFlowTests: XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout: 5), "the cross did not close the cards")
         note("row after closing half way: \(row.label)")
         XCTAssertTrue(row.label.contains("1 kort att öva mer på"), "the row does not say 1 card left")
+        // The place survives a restart: the normal app (no scene, so nothing is seeded again), the same stored exam.
+        restart()
+        XCTAssertTrue(row.label.contains("1 kort att öva mer på"), "after a restart the row says: \(row.label)")
+        shoot("efter-omstart")
         row.tap()
-        XCTAssertEqual(front(3, 5), third, "not the same card after closing half way")
+        XCTAssertEqual(front(3, 5), third, "not the same card after a restart")
 
         // (2) The rest: one more "Inte än" → 3 of 5, and a round with only the two.
         turn(); tap("flashcards.notYet")
@@ -96,6 +100,32 @@ final class FlashcardsFlowTests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    private func restart() {
+        app.terminate()
+        app = XCUIApplication()
+        app.launchArguments = ["-RepetitionMock", "YES", "-consent.ai.answer", "yes", "-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
+        app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
+        app.launch()
+        let row = element("drill.flashcards")
+        let exam = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Biologiprovet'")).firstMatch
+        // A welcome page may come first on this launch without a scene.
+        for _ in 0..<6 {
+            if exam.waitForExistence(timeout: 5) { break }
+            for label in ["Kom igång", "Fortsätt", "Hoppa över", "Inte nu", "Klar", "Stäng"] where app.buttons[label].exists {
+                note("after restart: tapped \(label)")
+                app.buttons[label].firstMatch.tap()
+                break
+            }
+        }
+        XCTAssertTrue(exam.exists, "no Biologiprovet after the restart: \(texts())")
+        exam.tap()
+        if !row.waitForExistence(timeout: 8) {
+            shoot("efter-omstart-provet")
+            XCTFail("no Vändkort row after opening the exam: \(texts())")
+        }
+        note("restarted: \(row.label)")
+    }
 
     /// The front of card `number` of `total`; returns what it asks.
     private func front(_ number: Int, _ total: Int) -> String {
