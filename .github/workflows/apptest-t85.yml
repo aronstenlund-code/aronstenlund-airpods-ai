@@ -1,0 +1,79 @@
+name: Apptest T85 (Fler sätt-menyn)
+
+# T85 (Toby (moln) 2026-12-23): the menu "Fler sätt" as a picture for Kelly. Pictures go
+# to toby/t85-shots. Demo scenes, 0 ElevenLabs. Manual only, Simulator only.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: apptest-t85
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  ipad:
+    name: T85 menu (Simulator)
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode 26
+        run: |
+          set -euo pipefail
+          XCODE_APP="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE_APP"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: T85
+        id: run
+        continue-on-error: true
+        run: |
+          bash scripts/apptest/t85.sh
+          STATUS=$?
+          cat apptest-out/t85/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $STATUS
+
+      - name: Push the pictures to toby/t85-shots
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          brew install pngquant || true
+          mkdir -p pics
+          cp apptest-out/t85/shots/*.png pics/ 2>/dev/null || true
+          cp apptest-out/t85/t85-*.txt apptest-out/t85/summary.md pics/ 2>/dev/null || true
+          cd pics
+          for f in *.png; do
+            [ -e "$f" ] || continue
+            sips -Z 1400 "$f" >/dev/null
+            pngquant --force --ext .png --quality 60-90 "$f" || true
+          done
+          printf 'run: %s\ncommit: %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > RUN.txt
+          git init -q -b pictures
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "T85 iPad ${GITHUB_RUN_ID} (${GITHUB_SHA:0:7}) [skip ci]"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "pictures:refs/heads/toby/t85-shots"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: apptest-t85
+          path: |
+            apptest-out/t85
+            !apptest-out/t85/logs/*.xcresult
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Result
+        if: steps.run.outcome == 'failure'
+        run: exit 1
