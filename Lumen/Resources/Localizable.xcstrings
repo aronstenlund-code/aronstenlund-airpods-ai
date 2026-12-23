@@ -11769,19 +11769,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Hur fort frågor och svar läses upp. Gäller nästa gång du startar ett prov.": {
+    "Hur fort EarMind läser upp. Gäller nästa uppspelning.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "How fast questions and answers are read aloud. Applies the next time you start a quiz."
+            "value": "How fast EarMind reads aloud. Applies to the next playback."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hur fort frågor och svar läses upp. Gäller nästa gång du startar ett prov."
+            "value": "Hur fort EarMind läser upp. Gäller nästa uppspelning."
           }
         }
       },
@@ -25181,6 +25181,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Standard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Default"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Standardläge": {
       "extractionState": "manual",
       "localizations": {
@@ -25831,6 +25849,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Studiekort"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Studieplan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Study plan"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studieplan"
           }
         }
       },
@@ -29898,24 +29934,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Varje fråga får ett kort och ett långt svar."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Each reminder comes at most once a day, and not on days you have already practiced."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Varje påminnelse kommer högst en gång om dagen, och inte de dagar du redan har övat."
           }
         }
       },
