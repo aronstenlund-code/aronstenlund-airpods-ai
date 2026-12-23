@@ -119,7 +119,9 @@ struct FlashcardsView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
+            // At the largest text the buttons stop growing at the first accessibility size, so the card keeps room.
             buttons.padding(.horizontal, 20).padding(.bottom, 12)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
     }
 
@@ -140,11 +142,13 @@ struct FlashcardsView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .scrollBounceBehavior(.basedOnSize)
-            Text(verbatim: deck.isTurned ? String(localized: "Tryck på kortet för att se frågan")
-                                         : String(localized: "Tryck på kortet för att vända det"))
-                .font(.footnote)
-                .foregroundStyle(LumenColor.secondaryText)
-                .frame(maxWidth: .infinity, alignment: .center)
+            if !typeSize.isAccessibilitySize { // the largest text: the answer needs the room (CI 51313814451)
+                Text(verbatim: deck.isTurned ? String(localized: "Tryck på kortet för att se frågan")
+                                             : String(localized: "Tryck på kortet för att vända det"))
+                    .font(.footnote)
+                    .foregroundStyle(LumenColor.secondaryText)
+                    .frame(maxWidth: .infinity, alignment: .center)
+            }
         }
         .padding(24)
         .frame(maxWidth: 560, maxHeight: 640, alignment: .topLeading)
@@ -269,7 +273,12 @@ struct FlashcardsView: View {
             .frame(maxWidth: .infinity)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            summaryButtons.padding(.horizontal, 20).padding(.bottom, 12)
+            // CI 51313814451 (largest text): the list showed through behind the buttons. Like `MainActionBar`, the
+            // bar stops growing at the first accessibility size and has the screen's ground under it.
+            summaryButtons
+                .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 12)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .background(Color(uiColor: .systemGroupedBackground))
         }
     }
 
