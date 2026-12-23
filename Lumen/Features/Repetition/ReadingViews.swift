@@ -583,6 +583,10 @@ struct ReadingPlayerView: View {
         ContentUnavailableView {
             Label {
                 Text(verbatim: PlayerLook.endTitle).font(.title2.bold())
+                    // D364: "End of the te…" was cut at the largest text; the heading wraps instead.
+                    .lineLimit(nil)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             } icon: {
                 Image(systemName: "text.alignleft")
             }
