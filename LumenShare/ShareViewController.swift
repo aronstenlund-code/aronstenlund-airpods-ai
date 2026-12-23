@@ -49,6 +49,8 @@ enum ShareOpen {
 }
 
 final class ShareViewController: UIViewController {
+    /// Fable D364: at the largest text the card can be taller than a small iPhone, so it scrolls (centred when it fits).
+    private let scroll = UIScrollView()
     private let card = UIView()
     private let line = UILabel()
     private let spinner = UIActivityIndicatorView(style: .medium)
@@ -76,6 +78,7 @@ final class ShareViewController: UIViewController {
             guard let self, self.button.isHidden else { return }
             self.line.isHidden = false
             self.spinner.startAnimating()
+            UIAccessibility.post(notification: .layoutChanged, argument: self.line) // Fable D364: VoiceOver hears it
         }
         let stack = UIStackView(arrangedSubviews: [spinner, line, button])
         stack.axis = .vertical
@@ -83,14 +86,28 @@ final class ShareViewController: UIViewController {
         stack.spacing = 16
         stack.translatesAutoresizingMaskIntoConstraints = false
         card.translatesAutoresizingMaskIntoConstraints = false
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        scroll.alwaysBounceVertical = false
         card.addSubview(stack)
-        view.addSubview(card)
+        scroll.addSubview(card)
+        view.addSubview(scroll)
+        let content = scroll.contentLayoutGuide, frame = scroll.frameLayoutGuide
+        let fills = content.heightAnchor.constraint(equalTo: frame.heightAnchor)
+        fills.priority = .defaultLow // taller than the screen only when the card is
         NSLayoutConstraint.activate([
-            card.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            card.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            scroll.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            scroll.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            scroll.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            content.widthAnchor.constraint(equalTo: frame.widthAnchor),
+            content.heightAnchor.constraint(greaterThanOrEqualTo: frame.heightAnchor),
+            fills,
+            card.centerXAnchor.constraint(equalTo: content.centerXAnchor),
+            card.centerYAnchor.constraint(equalTo: content.centerYAnchor),
             card.widthAnchor.constraint(lessThanOrEqualToConstant: 320),
-            card.leadingAnchor.constraint(greaterThanOrEqualTo: view.leadingAnchor, constant: 24),
-            card.topAnchor.constraint(greaterThanOrEqualTo: view.safeAreaLayoutGuide.topAnchor, constant: 24),
+            card.leadingAnchor.constraint(greaterThanOrEqualTo: content.leadingAnchor, constant: 24),
+            card.topAnchor.constraint(greaterThanOrEqualTo: content.topAnchor, constant: 24),
+            content.bottomAnchor.constraint(greaterThanOrEqualTo: card.bottomAnchor, constant: 24),
             stack.topAnchor.constraint(equalTo: card.topAnchor, constant: 24),
             stack.bottomAnchor.constraint(equalTo: card.bottomAnchor, constant: -24),
             stack.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 24),
