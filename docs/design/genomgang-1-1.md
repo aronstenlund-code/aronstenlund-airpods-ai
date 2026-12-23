@@ -597,3 +597,25 @@ Framsidan och knapparna (Visa svar, Kan över Inte än i en kolumn) fungerar. Tr
 - **Fynd B (allvarligt):** **slutet** ("Du kan 14 av 20."): knapparna "Öva på de 6 igen" och "Klar" ligger över Inte än-listan och "Klar" skriver över "Fråga 6 om …". Listan ska ha nedre marginal lika hög som knapparna eller knapparna ligga i listans flöde (längst ned efter sista raden) vid stor text.
 - **Fynd C:** i raden "Vändkort" i provet är ikonen ihoptryckt till en liten blå fläck längst till vänster. Ge ikonen fast eller skalad ram (min bredd = bredden vid vanlig text) så den inte krymper när texten bryts på tre rader.
 - Ej sett i `-ax`: tomt läge, "Utan svar" och Du kan alla 20 (scenerna finns inte i den körningen).
+
+---
+
+### 24. Genomgång 3 av hela 1.1 (23 dec 17:00, D364)
+**Underlag:** `next` efter D362–D364 (cc51569e). Bilder jag har sett: Välkommen (`d354`), Start/Säg/Uppspelning/spelaren (`k20`, `17-band`), Fler sätt (`d357`), iPad (`ipad13`), Inställningar (`d360b`) och vändkorten (`vandkort-17pro/-ax`). Fortsätt-raden och de nya standardbilderna (`a11y-std`, `vandkort-k23`) har jag inte sett. Simulatorbilder, ingen telefon. Inga nya funktioner (D313).
+
+**Vad som är rätt nu:** §19 punkt 1 (Fler sätt), 2 (Lägg till en text till), 3 (Senaste visar titel), 4 (pausförklaringen med prickar), 7 (sammanfattningen visar två frågor + "+1 till") och 8 (fältet fälls ihop till "Lägg in något nytt" när något spelar) syns i bild. Välkommen, en fylld knapp, Säg med en rad under, AI-bladet och spelaren är en rak väg: **fyra tryck från Välkommen till första ljudet**. Inställningarna följer elevens ordning.
+
+**Den nya eleven (Välkommen → Start → första ljudet)**
+1. **Beslut: "Spela in" betyder tre olika saker.** (a) Fler sätt → "Spela in" (egen röst som text), (b) raden **Spela in själv · Helt gratis** på Start ("Skriv frågor och svar och läs in dem med din röst") och (c) "Spela in" bland Skriv/Spela in/Video på bandkortet. En elev som vill höra sina anteckningar ser alltså "Spela in själv" mitt på Start och tror att det är vägen. Förslag: **ta bort raden "Spela in själv" från Start** (ändrar D263/A165 så att den ligger kvar i Nytt prov, där frågor och svar hör hemma) och döp bandkortets och Fler sätts ingång lika: **"Spela in"**. Stöder 1.1-fokuset (läsa upp, D335) och gör Start en rad kortare.
+2. **"Läs mer" på Välkommen** är liten (cirka 12 pt) och ligger under en lång mening. Gör den `.footnote` med tryckyta minst 44 pt. Den är vägen till integritetstexten och ska gå att träffa.
+3. **Platshållaren** "Skriv eller klistra in dina anteckningar" är mellangrå på vitt, kring 3:1. Använd samma gråton som övriga hjälptexter (`LumenColor.secondaryText`, ≥ 4,5:1) och kontrollera i mörkt. *(untested assumption: värdet mäts inte i bild)*
+4. **Uppspelning-bladet:** "Mer" med "Hur ska det låta?" ska vara hopfälld (§19 punkt 6). I bilden jag har står "Mer" öppet med innehåll under; visa en ny bild av bladet så jag ser att det är hopfällt. 
+
+**Den återkommande eleven (Fortsätt, Senaste, Dela, Vändkort)**
+5. **Fortsätt** (§19 punkt 9) har jag inte sett i bild ännu. Lägg `repHome` med sparad plats i nästa körning (17 Pro, sv/en, ljust/mörkt, SE).
+6. **Vändkort finns bara inne i provet** ("Vändkort" före Frågor). Det är rätt (D313, ingen ny ingång), men Start säger inget om det. Låt provkortets underrad på Start vara oförändrad; lägg **inte** till en ingång. Notera att eleven hittar dem via Nästa prov → Frågor och svar.
+7. **Dela:** ångra-raden ska vara `.footnote` och stå 10 sekunder (§19 punkt 10). Kontrollera i koden att det är gjort och lägg en bild (`repSayShared`).
+8. **Inställningar, ny elev:** Fler lägen (beta) syns först när en text har startats (D355). Kontrollera att även Studieplan ligger under den raden för en ny elev, och att en ny elev inte ser "Studieplan" någonstans före dess.
+
+**Prioritet:** 1 (Beslut), sedan 2, 3 och 4, sist 5–8 (bildkörning).
+Punkt 6 är en notering utan åtgärd. Punkt 1 går till Deangelo; 2–5 och 7–8 till Fables kö.
