@@ -128,10 +128,13 @@ final class IPadWidthTests: XCTestCase {
         // The column: everything between the system's top and bottom bars (they follow the window, D361).
         var minX = CGFloat.greatestFiniteMagnitude, maxX = -CGFloat.greatestFiniteMagnitude
         var outside: [String] = []
+        // With the keyboard up its keys (and the row above them) are the system's and follow the window (D361).
+        let keyboard = app.keyboards.firstMatch
+        let floor = keyboard.exists ? keyboard.frame.minY - 70 : window.maxY - 90
         for query in [app.staticTexts, app.buttons, app.textViews, app.textFields] {
             for element in query.allElementsBoundByIndex.prefix(60) where element.exists {
                 let frame = element.frame
-                if frame.isEmpty || frame.minY < window.minY + 90 || frame.maxY > window.maxY - 90 { continue }
+                if frame.isEmpty || frame.minY < window.minY + 90 || frame.maxY > floor { continue }
                 if !window.insetBy(dx: -1, dy: -1).contains(frame) {
                     outside.append("\(element.label.isEmpty ? element.identifier : element.label) \(Int(frame.minX))…\(Int(frame.maxX))")
                     continue
