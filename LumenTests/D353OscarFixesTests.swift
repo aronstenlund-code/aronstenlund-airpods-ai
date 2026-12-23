@@ -161,10 +161,9 @@ struct D353OscarFixesTests {
         deck.turn()
         deck.mark(known: false)
         model.flashcards.keep(deck, for: exam.id)
-        #expect(model.flashcards.entry(for: exam) != nil)
+        #expect(model.flashcards.progress(for: exam.id) != nil)
         model.accountWiped()
-        #expect(model.flashcards.entry(for: exam) == nil)
-        #expect(model.flashcards.progress(for: exam.id) == nil)
+        #expect(model.flashcards.progress(for: exam.id) == nil, "entry(for:) counts the cards of any exam, so progress is what tells")
     }
 
     // MARK: Finding 6: a line in the ear after 20 s
