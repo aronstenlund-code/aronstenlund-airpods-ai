@@ -1699,6 +1699,7 @@ struct SayInAirPodsField: View {
             putOnBand(band)
         } label: {
             Label(SayStartText.addToBand, systemImage: "plus")
+                .labelStyle(.titleAndIcon) // a toolbar shows a Label as its symbol alone (seen in the picture)
                 .font(.subheadline.weight(.semibold))
                 .fixedSize()
                 .foregroundStyle(LumenColor.onBlue)
