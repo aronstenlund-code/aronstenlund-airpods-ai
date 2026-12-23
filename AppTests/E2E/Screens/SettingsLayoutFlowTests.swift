@@ -13,12 +13,24 @@ import XCTest
 final class SettingsLayoutFlowTests: XCTestCase {
     private var app: XCUIApplication!
     private var log: [String] = []
+    private var logFile: URL?
+
+    /// Written at once, so a failed tap later does not lose it.
+    private func note(_ line: String) {
+        log.append(line)
+        save()
+    }
+
+    private func save() {
+        if let logFile { try? log.joined(separator: "\n").write(to: logFile, atomically: true, encoding: .utf8) }
+    }
 
     func testSettingsLayout() throws {
         let env = ProcessInfo.processInfo.environment
         guard let folder = env["LUMEN_T62_OUT"] else { throw XCTSkip("T63 runs from scripts/apptest/t62.sh") }
         continueAfterFailure = true
         app = XCUIApplication()
+        logFile = URL(fileURLWithPath: folder).appending(path: "t63-log.txt")
         // 46208873230: "-settings.showsAdvanced NO" as a launch argument sits in the argument domain, above what
         // @AppStorage writes, so the tap on Avancerat could never fold it out. A new installation has it folded in.
         app.launchArguments += ["-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
@@ -26,9 +38,7 @@ final class SettingsLayoutFlowTests: XCTestCase {
         // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
         if !app.launchArguments.contains("-consent.ai.answer") { app.launchArguments += ["-consent.ai.answer", "yes"] }
         app.launch()
-        defer {
-            try? log.joined(separator: "\n").write(to: URL(fileURLWithPath: folder).appending(path: "t63-log.txt"), atomically: true, encoding: .utf8)
-        }
+        defer { save() }
         XCTAssertTrue(app.staticTexts["Välkommen till EarMind"].waitForExistence(timeout: 30), "Välkommen")
         for label in ["Fortsätt", "Senare"] {
             let button = app.buttons[label]
@@ -81,7 +91,7 @@ final class SettingsLayoutFlowTests: XCTestCase {
             if step % 2 == 0 { shoot("ordning-\(step)") }
             if seen.count == expected.count || !drag(up: false) { break }
         }
-        log.append("order: " + seen.joined(separator: ", "))
+        note("order: " + seen.joined(separator: ", "))
         let wanted = expected.map { $0.0 }
         XCTAssertEqual(seen.filter { wanted.contains($0) }, wanted, "the order in Inställningar is not D360's")
         for _ in 0..<12 where !(element("settings.appLanguage").exists && element("settings.appLanguage").isHittable) { _ = drag(up: true) }
@@ -91,11 +101,26 @@ final class SettingsLayoutFlowTests: XCTestCase {
             voice.tap()
             let bar = app.navigationBars["Röst"]
             XCTAssertTrue(bar.waitForExistence(timeout: 8), "the reading voice row did not open the voice sheet")
-            pause(1)
-            shoot("rostbladet")
-            log.append("voice sheet: \(bar.exists)")
-            bar.buttons["Klar"].tap()
-            pause(1.5)
+            // Run 51256121724: the bar was there, and gone a moment later at the tap on its Klar. What is on the screen,
+            // second by second, so it can be told whether the sheet closes by itself.
+            var open: [Bool] = []
+            for second in 1...6 {
+                pause(1)
+                let bars = app.navigationBars.allElementsBoundByIndex.map { $0.identifier }
+                let done = app.buttons.matching(identifier: "Klar").allElementsBoundByIndex.map { $0.isHittable }
+                open.append(bar.exists)
+                note("voice sheet after \(second) s: Röst bar \(bar.exists), bars \(bars), Klar hittable \(done), "
+                     + "search field \(app.searchFields.firstMatch.exists), reading voice row hittable \(voice.exists && voice.isHittable)")
+                if second == 1 || second == 6 { shoot("rostbladet-\(second)") }
+            }
+            note("voice sheet texts: \(app.staticTexts.allElementsBoundByIndex.prefix(16).map { $0.label })")
+            XCTAssertTrue(open.allSatisfy { $0 }, "the voice sheet's bar did not stay: \(open)")
+            // Its Klar: the hittable one (the sheet lies over the settings' own Klar).
+            if let done = app.buttons.matching(identifier: "Klar").allElementsBoundByIndex.last(where: { $0.isHittable }) {
+                done.tap()
+                pause(1.5)
+            }
+            note("after Klar: Röst bar \(bar.exists), settings' Klar \(app.buttons["Klar"].firstMatch.exists)")
             XCTAssertFalse(bar.exists, "the voice sheet did not close with Klar")
         }
         // (3) Avancerat folds out, and in again.
