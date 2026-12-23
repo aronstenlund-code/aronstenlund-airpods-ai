@@ -8,6 +8,8 @@ struct FlipCardsView: View {
     let plan: ExamPlan
     /// Called for each answered card (the model records it like a quiz answer).
     let onMark: (StudyCard, Bool) -> Void
+    /// N6 (D334): the round as it stands after each card, so it can go on where it stopped.
+    let onKeep: (FlipDeck) -> Void
     let onClose: () -> Void
 
     @State private var deck: FlipDeck
@@ -16,9 +18,11 @@ struct FlipCardsView: View {
     @State private var isTurning = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    init(plan: ExamPlan, deck: FlipDeck, onMark: @escaping (StudyCard, Bool) -> Void, onClose: @escaping () -> Void) {
+    init(plan: ExamPlan, deck: FlipDeck, onMark: @escaping (StudyCard, Bool) -> Void, onClose: @escaping () -> Void,
+         onKeep: @escaping (FlipDeck) -> Void = { _ in }) {
         self.plan = plan
         self.onMark = onMark
+        self.onKeep = onKeep
         self.onClose = onClose
         _deck = State(initialValue: deck)
     }
@@ -145,6 +149,7 @@ struct FlipCardsView: View {
         VStack(spacing: 10) {
             if let again = deck.againWithMissed() {
                 Button("Öva på \(again.cards.count == 1 ? String(localized: "det") : String(localized: "de \(again.cards.count)")) igen") {
+                    onKeep(again) // N6: the round with the missed ones is the one to go on with
                     withAnimation(.easeOut(duration: 0.2)) { deck = again }
                 }
                 .buttonStyle(SystemButton())
@@ -187,6 +192,7 @@ struct FlipCardsView: View {
         var next = deck
         guard let card = next.mark(knew: knew) else { return }
         onMark(card, knew)
+        onKeep(next)
         withAnimation(reduceMotion ? nil : .easeOut(duration: 0.22)) { deck = next }
     }
 }
