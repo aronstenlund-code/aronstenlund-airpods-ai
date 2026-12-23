@@ -66,8 +66,9 @@ final class SettingsLayoutFlowTests: XCTestCase {
             ("avancerat", element("settings.advanced")),
             ("fler lägen (beta)", labelled("Fler lägen (beta)")),
             ("aktiveringsord", element("activation.words")),
-            ("läs upp svaren", labelled("Läs upp svaren")),
+            // The heading of the answers' voice section stands above its switch "Läs upp svaren".
             ("röst för svaren", labelled("Röst för svaren")),
+            ("läs upp svaren", labelled("Läs upp svaren")),
         ]
         var seen: [String] = []
         for step in 0..<30 {
@@ -87,22 +88,15 @@ final class SettingsLayoutFlowTests: XCTestCase {
         // (3) The reading voice opens its own sheet; nothing is played or chosen.
         let voice = element("settings.readingVoice")
         if voice.exists, voice.isHittable {
-            let before = app.navigationBars.count
             voice.tap()
-            pause(2)
-            shoot("rostbladet")
-            let texts = app.staticTexts.allElementsBoundByIndex.prefix(12).map { $0.label }
-            log.append("voice sheet: navigation bars \(before) → \(app.navigationBars.count), texts \(texts)")
-            XCTAssertFalse(voice.isHittable, "the reading voice row did not open a sheet")
-            // Swipe the sheet away.
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12))
-                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)))
-            for name in ["Klar", "Stäng"] where !voice.isHittable && app.buttons[name].firstMatch.isHittable {
-                app.buttons[name].firstMatch.tap()
-                pause(1)
-            }
+            let bar = app.navigationBars["Röst"]
+            XCTAssertTrue(bar.waitForExistence(timeout: 8), "the reading voice row did not open the voice sheet")
             pause(1)
-            if !voice.isHittable { log.append("note: the voice sheet did not close") }
+            shoot("rostbladet")
+            log.append("voice sheet: \(bar.exists)")
+            bar.buttons["Klar"].tap()
+            pause(1.5)
+            XCTAssertFalse(bar.exists, "the voice sheet did not close with Klar")
         }
         // (3) Avancerat folds out, and in again.
         let advanced = element("settings.advanced")
