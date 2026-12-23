@@ -93,8 +93,14 @@ struct FlashcardsView: View {
             Label("Inga frågor än", systemImage: "rectangle.on.rectangle")
         } description: {
             Text("Lägg till frågor i provet, så blir de vändkort.")
-        } actions: {
-            Button("Stäng", action: onClose).buttonStyle(.bordered)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            // Kelly §23 (3): "Klar" like the other ends, not a small "Stäng".
+            filled(String(localized: "Klar"), action: onClose)
+                .accessibilityIdentifier("flashcards.done")
+                .frame(maxWidth: 440)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 20).padding(.bottom, 12)
         }
     }
 
@@ -210,9 +216,12 @@ struct FlashcardsView: View {
 
     private var notYet: some View {
         Button { mark(false) } label: {
-            Text("Inte än").font(.headline).frame(maxWidth: .infinity)
+            // Kelly §23 (2): a clear second button, the card's ground with the full text colour, so it does not
+            // look turned off beside "Kan". Same shape and height as "Kan".
+            Text("Inte än").font(.headline).foregroundStyle(Color.primary).frame(maxWidth: .infinity)
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(.borderedProminent)
+        .tint(Color(uiColor: .secondarySystemGroupedBackground))
         .controlSize(.large)
         .accessibilityIdentifier("flashcards.notYet")
     }
