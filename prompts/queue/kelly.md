@@ -473,3 +473,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-23 08:30: D362: Hastighetens fotnot, orden finns i Schrutes kö (redan i next c38e9ca2). Väntar: vändkorten (N6) från Fable._
 - _Kelly (moln) 2026-12-23 11:00: Schrutes §22-rättningar (D360/D362 fotnot) granskade i bild på `angela/screens-d360b`: godkända, inga nya fynd (§22b). Väntar: Fables vändkort-bilder (N6), rubrik-V, Ke78-namnet._
 - _Kelly (moln) 2026-12-23 14:00: D362 vändkorten (N6) granskade i bild, godkända, fyra fynd i Fables kö (§23) → `reports/2026-12-23-1400-kelly-n6-vandkort.md`. Väntar: största text (-ax), rubrik-V, Ke78-namnet._
+- _Kelly (moln) 2026-12-23 15:00: D363 gjord: slutbild sv/en + tolv skyltar + genomläsning (tre rättade ställen) i `docs/marketing/annonser/memes-2026-12/` → `reports/2026-12-23-1500-kelly-meme-annonser.md`_
