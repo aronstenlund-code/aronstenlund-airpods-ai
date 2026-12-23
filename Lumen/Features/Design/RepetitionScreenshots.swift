@@ -114,6 +114,8 @@ enum RepetitionDemo {
                                       "repSayShared",
                                       // Kelly §24.5 (§19.9): a text left in the middle: Fortsätt and "Mening 7 av 12 · Börja om"
                                       "repSayLeft",
+                                      // Toby T82: a text on its way into the band, with the keyboard up ("Lägg till")
+                                      "repSayBandAdd",
                                       // … Spela in and Bifoga en video opened, and a band of two texts
                                       "repSayRecord", "repSayVideo", "repSayBand",
                                       // … the band while it waits for its time (D281), and "Mer" folded with a
@@ -601,6 +603,15 @@ enum RepetitionDemo {
         SayText.stagedMore = name == "repSayMore" // Ke111 §4: the sheet Uppspelning is up
         SayText.stagedAI = name == "repAISheet" || name == "repAIOverNew" || name == "repAIOverPlayer" ? "sheet" : nil // A184
         SayText.stagedTopic = name == "repSayWriteForMe" ? demo("fotosyntesen för åk 8", "photosynthesis for grade 8") : nil
+        if name == "repSayBandAdd" { // Toby T82: the band has two texts; a third is written, the keyboard is up
+            model.store.save(history)
+            model.store.save(drill)
+            model.band?.addText(notes)
+            model.band?.addText(demo("Glosor vecka 12: hund – dog, katt – cat.", "Vocabulary week 12: hund – dog, katt – cat."))
+            SayText.stagedForScreenshots = demo("Mitokondrien är cellens kraftverk. Där bryts sockret ner med syre.", "The mitochondrion is the cell's power plant. There the sugar is broken down with oxygen.")
+            SayText.stagedKeyboard = "text"
+            return
+        }
         if name == "repSayRecord" || name == "repSayVideo" || name == "repSayBand" || name == "repSayLater" || name == "repSayReminder" { // A173: the clips (A174's band)
             model.store.save(history)
             model.store.save(drill)
@@ -975,7 +986,7 @@ enum RepetitionDemo {
                  "repOwnHome", "repOwnHomeFirst", "repOwnHomeEmpty", "repOwnOffer", "repOwnOfferDown",
                  "repSummary", "repSummaryNone", "repHomeLastPlayed", "repNotes", "repNotesPhone",
                  "repSayStart", "repSaySimple", "repSayMore", "repSayWriteForMe", "repSayRecord", "repSayVideo", "repSayBand",
-                 "repSayShared", "repSayLeft", "repSayLater", "repSayChanged", "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
+                 "repSayShared", "repSayLeft", "repSayBandAdd", "repSayLater", "repSayChanged", "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
                  "repAISheet", "repAINotNow", "repSayReminder",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",

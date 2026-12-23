@@ -701,7 +701,10 @@ struct SayInAirPodsField: View {
                 // keyboard down. "Klar" does, where the system has it; and Spela stands beside it when the
                 // card's own Spela is behind the keyboard (the largest text, a small screen).
                 ToolbarItemGroup(placement: .keyboard) {
-                    if playStandsAboveKeyboard { keyboardPlay(compact: false) }
+                    if playStandsAboveKeyboard {
+                        // Toby T82: a text that goes into the band has "Lägg till" for its button, so the row says it too.
+                        if let band = model.band, bandHasClips { keyboardAdd(band) } else { keyboardPlay(compact: false) }
+                    }
                     Spacer()
                     Button("Klar") { focused = false }.fontWeight(.semibold)
                 }
@@ -1674,7 +1677,36 @@ struct SayInAirPodsField: View {
         .foregroundStyle(LumenColor.onBlue)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .mainButtonWidth() // Kelly 10f (D360): at most 440 points on a wide screen
+        // Toby T82 (iPad on its side): the keyboard can stand in front of it as of Spela, so it is measured the same way
+        // and steps aside while "Lägg till" stands above the keyboard.
+        .opacity(playStandsAboveKeyboard ? 0 : 1)
+        .accessibilityHidden(playStandsAboveKeyboard)
+        .animation(SayMotion.change(reduceMotion), value: playStandsAboveKeyboard)
+        .onGeometryChange(for: ClosedRange<CGFloat>.self) { proxy in
+            let frame = proxy.frame(in: .global)
+            return min(frame.minY, frame.maxY)...max(frame.minY, frame.maxY)
+        } action: { span in
+            keyboard.button = span
+            lookAtPlay()
+        }
         .accessibilityIdentifier("say.band.addText")
+    }
+
+    /// Toby T82: "Lägg till" in the row above the keyboard, when the card's own is behind the keyboard.
+    private func keyboardAdd(_ band: SayBandModel) -> some View {
+        Button {
+            focused = false
+            putOnBand(band)
+        } label: {
+            Label(SayStartText.addToBand, systemImage: "plus")
+                .font(.subheadline.weight(.semibold))
+                .fixedSize()
+                .foregroundStyle(LumenColor.onBlue)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.capsule)
+        .tint(SayText.accent)
+        .accessibilityIdentifier("say.band.addText.keyboard")
     }
 
     /// A173 (K126): the text made shorter with what matters most, in the field; Ångra gives the original back.
