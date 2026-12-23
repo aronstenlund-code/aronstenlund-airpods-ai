@@ -265,6 +265,10 @@ final class RoundMarkLayoutManager: NSLayoutManager {
 final class FollowingTextView: UITextView {
     var onLayout: (() -> Void)?
 
+    /// D364: VoiceOver's double tap would send a touch to the middle of the text and start reading from whichever
+    /// sentence stands there. The text is read as one element; its actions move the place.
+    override func accessibilityActivate() -> Bool { true }
+
     override func layoutSubviews() {
         super.layoutSubviews()
         onLayout?()
@@ -480,6 +484,7 @@ struct ReadingPlayerView: View {
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(PlayerLook.hide)
+            .accessibilityShowsLargeContentViewer() // D364: the symbol does not grow past its size
             .accessibilityHint("Texten spelas vidare.")
             .accessibilityIdentifier("reading.hide")
         }
@@ -518,6 +523,7 @@ struct ReadingPlayerView: View {
                         Spacer(minLength: 8)
                         if let left { Text(verbatim: left).fixedSize().accessibilityIdentifier("reading.left") }
                     }
+                    .lineLimit(1)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: place).accessibilityIdentifier("reading.place")
                         if let left { Text(verbatim: left).accessibilityIdentifier("reading.left") }
@@ -526,7 +532,7 @@ struct ReadingPlayerView: View {
                 }
                 .font(.footnote)
                 .monospacedDigit()
-                .lineLimit(1)
+                .fixedSize(horizontal: false, vertical: true) // D364: the stacked rows wrap rather than cut
                 .foregroundStyle(LumenColor.secondaryText)
             }
             .accessibilityElement(children: .combine)
@@ -542,6 +548,10 @@ struct ReadingPlayerView: View {
             follows = true
             session.read(from: sentence)
         }
+        // D364: the label and the actions on the text itself, not on the "Till meningen" button over it.
+        .accessibilityLabel(reader.currentSentence ?? "")
+        .accessibilityAction(named: "Nästa mening") { session.press(.short) }
+        .accessibilityAction(named: "Förra meningen") { session.press(.pauseToggle) }
         .padding(.horizontal, 20) // 24 with the room the text keeps for its mark
         // Kelly Ke64 L6: the row above the sentence fades out under the progress line instead of being cut off.
         .mask {
@@ -566,9 +576,6 @@ struct ReadingPlayerView: View {
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             }
         }
-        .accessibilityLabel(reader.currentSentence ?? "")
-        .accessibilityAction(named: "Nästa mening") { session.press(.short) }
-        .accessibilityAction(named: "Förra meningen") { session.press(.pauseToggle) }
     }
 
     /// Ke111 §5.7 (`slut.png`): the text does not start over by itself. Börja om and Klar are at the bottom.
@@ -670,6 +677,9 @@ struct ReadingPlayerView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
+        .accessibilityShowsLargeContentViewer { // D364: the symbols have fixed sizes; a long press shows them large
+            Label(label, systemImage: symbol)
+        }
     }
 }
 
