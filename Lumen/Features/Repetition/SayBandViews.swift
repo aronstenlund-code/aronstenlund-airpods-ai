@@ -35,6 +35,7 @@ struct SayOpenHeader: View {
             Text(verbatim: SayStartText.title(choice))
                 .font(.subheadline.weight(.semibold))
                 .fixedSize(horizontal: false, vertical: true) // at the largest text it wraps; it is never cut
+                .accessibilityAddTraits(.isHeader) // D364
             Spacer(minLength: 8)
             Button(action: onClose) {
                 Image(systemName: "xmark")
@@ -407,6 +408,7 @@ struct SayBandCard: View {
         // At the largest text sizes the length stands under the name, so the name has the row's width.
         let stacks = typeSize.isAccessibilitySize
         let length = Text(verbatim: NoteText.about(clip.seconds)).font(.footnote).foregroundStyle(SayText.dim).monospacedDigit()
+            .accessibilityHidden(true) // D364: read with the name, one stop instead of two
         return HStack(spacing: 10) {
             Image(systemName: symbol(clip.kind))
                 .foregroundStyle(SayText.accent)
@@ -417,6 +419,7 @@ struct SayBandCard: View {
                 Text(verbatim: name)
                     .font(.body)
                     .lineLimit(stacks ? 2 : 1)
+                    .accessibilityLabel(Text(verbatim: clip.kind == .text ? name + ", " + NoteText.about(clip.seconds) : name))
                 if stacks, clip.kind == .text { length }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -517,7 +520,7 @@ struct SayBandCard: View {
             play()
         } label: {
             HStack(spacing: 8) {
-                if isStarting { ProgressView().controlSize(.small) } else { Image(systemName: when == .now ? "play.fill" : "clock").accessibilityHidden(true) }
+                if isStarting { ProgressView().controlSize(.small).accessibilityHidden(true) } else { Image(systemName: when == .now ? "play.fill" : "clock").accessibilityHidden(true) }
                 Text(verbatim: SayStartText.playNow(when))
                     .lineLimit(2)
                     .multilineTextAlignment(.center)

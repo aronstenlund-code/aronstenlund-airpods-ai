@@ -605,6 +605,11 @@ struct SayInAirPodsField: View {
 
     var body: some View { watchingShares(wholeField) }
 
+    /// D364: the card for a recording or a video closes when its clip is on the band; VoiceOver hears that it was added.
+    static func announceAdded() {
+        AccessibilityNotification.Announcement(String(localized: "Tillagt")).post()
+    }
+
     /// D340: what was shared to EarMind is taken when Start is in front, and waits until then. (On its own, not in
     /// the field's long row of modifiers: with these the compiler could not type-check that row in reasonable time.)
     private func watchingShares(_ field: some View) -> some View {
@@ -738,6 +743,8 @@ struct SayInAirPodsField: View {
         .onChange(of: tooMany) { setStage() }
         .onChange(of: model.isSayingOnCard) { _, plays in
             setStage()
+            // D364: the button VoiceOver stood on goes away when the card comes (and back when it stops); say so.
+            AccessibilityNotification.Announcement(plays ? String(localized: "Spelar i AirPods") : String(localized: "Spelar inte")).post()
             // What was counted while it played shows in the capsule when it has stopped.
             if !plays { Task { await model.refreshQuota() } }
             if !plays, tapsWereShown { seenTaps = true } // A172: the line has been there for one text
@@ -924,10 +931,10 @@ struct SayInAirPodsField: View {
         case .open(let kind):
             if let band = model.band {
                 if kind == .record {
-                    SayRecordCard(band: band, onDone: { choice = nil }, onClose: { choice = nil })
+                    SayRecordCard(band: band, onDone: { choice = nil; Self.announceAdded() }, onClose: { choice = nil })
                         .transition(SayMotion.appear)
                 } else {
-                    SayVideoCard(band: band, onDone: { choice = nil }, onClose: { choice = nil })
+                    SayVideoCard(band: band, onDone: { choice = nil; Self.announceAdded() }, onClose: { choice = nil })
                         .transition(SayMotion.appear)
                 }
             }
@@ -1189,6 +1196,7 @@ struct SayInAirPodsField: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     Text("Senaste").font(.footnote).foregroundStyle(LumenColor.secondaryText)
+                        .accessibilityAddTraits(.isHeader) // D364
                     // A172 (Ke98 §7): the text listened to last goes on from the part it was left in.
                     // (Not for the text that is in the field: its own button goes on, Ke111 §3.)
                     if let resumable = model.lastResumable, resumable.drill.id != leftAt?.drill.id {
@@ -1980,7 +1988,7 @@ struct SayInAirPodsField: View {
         } label: {
             HStack(spacing: 8) {
                 // Kelly: Försök igen must not look as if it plays at once.
-                if isStarting { ProgressView().controlSize(.small) } else { Image(systemName: canRetry ? "arrow.clockwise" : "play.fill").contentTransition(.symbolEffect(.replace)).accessibilityHidden(true) }
+                if isStarting { ProgressView().controlSize(.small).accessibilityHidden(true) } else { Image(systemName: canRetry ? "arrow.clockwise" : "play.fill").contentTransition(.symbolEffect(.replace)).accessibilityHidden(true) }
                 // The three dots keep to the word before them: on two rows they never stand alone ("Making audio"
                 // and then "…" on a row of its own, seen at the largest text on an iPhone SE).
                 Text(verbatim: playTitle.replacingOccurrences(of: " …", with: "\u{00A0}…"))

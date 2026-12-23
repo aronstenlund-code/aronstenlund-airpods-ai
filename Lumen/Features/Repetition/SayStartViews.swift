@@ -39,7 +39,8 @@ struct SayRecentCapsuleStyle: ButtonStyle {
             .frame(minHeight: 34)
             .background(Color(.secondarySystemGroupedBackground), in: Capsule())
             .overlay { Capsule().strokeBorder(Color(.systemGray4), lineWidth: 1) }
-            .contentShape(Capsule())
+            .frame(minHeight: 44) // D364: the look stays 34 points; the touch is 44, as for `SayToolStyle`
+            .contentShape(Rectangle())
             .opacity(configuration.isPressed || !isEnabled ? 0.6 : 1)
             .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
     }

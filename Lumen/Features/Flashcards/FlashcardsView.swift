@@ -93,8 +93,14 @@ struct FlashcardsView: View {
             Label("Inga frågor än", systemImage: "rectangle.on.rectangle")
         } description: {
             Text("Lägg till frågor i provet, så blir de vändkort.")
-        } actions: {
-            Button("Stäng", action: onClose).buttonStyle(.bordered)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            // Kelly §23 (3): "Klar" like the other ends, not a small "Stäng".
+            filled(String(localized: "Klar"), action: onClose)
+                .accessibilityIdentifier("flashcards.done")
+                .frame(maxWidth: 440)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 20).padding(.bottom, 12)
         }
     }
 
@@ -113,7 +119,9 @@ struct FlashcardsView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
+            // At the largest text the buttons stop growing at the first accessibility size, so the card keeps room.
             buttons.padding(.horizontal, 20).padding(.bottom, 12)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
     }
 
@@ -134,11 +142,13 @@ struct FlashcardsView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .scrollBounceBehavior(.basedOnSize)
-            Text(verbatim: deck.isTurned ? String(localized: "Tryck på kortet för att se frågan")
-                                         : String(localized: "Tryck på kortet för att vända det"))
-                .font(.footnote)
-                .foregroundStyle(LumenColor.secondaryText)
-                .frame(maxWidth: .infinity, alignment: .center)
+            if !typeSize.isAccessibilitySize { // the largest text: the answer needs the room (CI 51313814451)
+                Text(verbatim: deck.isTurned ? String(localized: "Tryck på kortet för att se frågan")
+                                             : String(localized: "Tryck på kortet för att vända det"))
+                    .font(.footnote)
+                    .foregroundStyle(LumenColor.secondaryText)
+                    .frame(maxWidth: .infinity, alignment: .center)
+            }
         }
         .padding(24)
         .frame(maxWidth: 560, maxHeight: 640, alignment: .topLeading)
@@ -210,9 +220,12 @@ struct FlashcardsView: View {
 
     private var notYet: some View {
         Button { mark(false) } label: {
-            Text("Inte än").font(.headline).frame(maxWidth: .infinity)
+            // Kelly §23 (2): a clear second button, the card's ground with the full text colour, so it does not
+            // look turned off beside "Kan". Same shape and height as "Kan".
+            Text("Inte än").font(.headline).foregroundStyle(Color.primary).frame(maxWidth: .infinity)
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(.borderedProminent)
+        .tint(Color(uiColor: .secondarySystemGroupedBackground))
         .controlSize(.large)
         .accessibilityIdentifier("flashcards.notYet")
     }
@@ -260,7 +273,12 @@ struct FlashcardsView: View {
             .frame(maxWidth: .infinity)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            summaryButtons.padding(.horizontal, 20).padding(.bottom, 12)
+            // CI 51313814451 (largest text): the list showed through behind the buttons. Like `MainActionBar`, the
+            // bar stops growing at the first accessibility size and has the screen's ground under it.
+            summaryButtons
+                .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 12)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .background(Color(uiColor: .systemGroupedBackground))
         }
     }
 
