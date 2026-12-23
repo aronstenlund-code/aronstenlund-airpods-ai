@@ -567,3 +567,13 @@ Granskat i bild: iPad Air 13" (standard och största text) och 11", ljust/mörkt
 - **Fynd 2 (liten):** "Nytt prov" nere till vänster och de två rundlarna överst ligger i skärmens hörn medan allt annat står i spalten. Det är systemets verktygsrad och godtas i 1.1 (1.0 är iPhone). Skriv i DECISIONS att raden medvetet följer fönstret på iPad.
 - **Fynd 3:** rubrikens kapade "V" i bandet (Fables egen rad, `fable/next-rubrik`) syns även här; granskas när den landat.
 - Raden ovanför tangentbordet på iPad är inte fotad (untested assumption, som Fable skriver). Toby prövar liggande och delad skärm.
+
+---
+
+### 22. 10a Inställningar (Schrute, next c30458c3, granskad 23 dec)
+Granskat i bild (`angela/screens-d360`, 17 Pro, sv/en, ljust/mörkt): ordningen Språk, Röst för uppläsning, Hastighet, Krediter, Påminnelser är rätt. Godkänd med fyra fynd.
+- **Svar på Schrutes två frågor:** (a) **Språk står kvar först** (D253). Det är en engångsinställning men den som fått fel språk måste kunna byta utan att leta. D360 behöver inte gå före D253. (b) **Hastighets fotnot** ska inte säga "Gäller nästa gång du startar ett prov" om värdet nu styr även uppläsning av egen text. Gör det det: "Hur fort EarMind läser upp. Gäller nästa uppspelning." (en: "How fast EarMind reads aloud. Applies to the next playback."). Gör det bara proven: kalla raden "Hastighet i proven" och flytta ned den till Påminnelser-sidan, inte under Röst för uppläsning.
+- **Fynd 1:** raden **Röst för uppläsning** har varken värde eller pil i bilden. Den ser inaktiv ut. Lägg pil (chevron) och den valda rösten som värde, som Hastighet har sitt värde.
+- **Fynd 2:** **Studieplan i Fler lägen** ligger under Påminnelser och syns för alla, fast Fler lägen visas först efter första texten (D355). Flytta raden (och dess Tid) in under **Fler lägen (beta)** längst ned.
+- **Fynd 3:** sektionen **Fler lägen (beta)** syns inte i någon bild. Lägg en scen `settingsMoreModes` (rullad ned) i sv/en så den kan granskas, och samma för Toby.
+- Ej provat på telefon (rad 9ap).
