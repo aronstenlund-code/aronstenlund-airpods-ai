@@ -6,16 +6,20 @@ import SwiftUI
 struct FlashcardsRow: View {
     let entry: FlashcardEntry
     let open: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button(action: open) {
             HStack(spacing: 12) {
-                Image(systemName: "rectangle.on.rectangle")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 30, height: 30)
-                    .background(Color.accentColor, in: .rect(cornerRadius: 7, style: .continuous))
-                    .accessibilityHidden(true)
+                // The largest text: the box squeezed the symbol to a blue square (CI 51313814451); the words carry it.
+                if !typeSize.isAccessibilitySize {
+                    Image(systemName: "rectangle.on.rectangle")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 30, height: 30)
+                        .background(Color.accentColor, in: .rect(cornerRadius: 7, style: .continuous))
+                        .accessibilityHidden(true)
+                }
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Vändkort").foregroundStyle(.primary)
                     Text(verbatim: entry.subtitle)
