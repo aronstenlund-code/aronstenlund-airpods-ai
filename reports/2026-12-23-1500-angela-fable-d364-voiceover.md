@@ -50,7 +50,7 @@ En genomläsning av koden för alla 1.1-skärmar (Välkommen, Start, Säg, spela
 - Spelaren: platsraden radbryts ("Mening 2 av 2 · Varv 3 / 7:04 kvar"), inget klipps; titeln kortas med … före Stoppa (avsiktligt).
 - Vändkorten: sammanfattningens knappar ligger på egen bakgrund under listan, kortknapparna har tak, raden Vändkort utan ikonruta. Svaret som går under kortets kant rullar (kortet är en ScrollView).
 - Start, Säg, tangentbordet, Fler sätt, Spela in, delat, rösterna och bandet: radbryts eller rullar; kapslarna under Senaste rullar i sidled.
-- **Fel hittat:** engelska slutrubriken "End of the te…" kapades. Rättat i 5057273 på `fable/next-a11y-2` (rubriken radbryts). Nytt bygge och ny bild av `repTextEnd` följer.
+- **Fel hittat:** engelska slutrubriken "End of the te…" kapades. Rättat i 5057273 (rubriken radbryts); iOS build 51377082109 grön (verified in CI), i `next`. Ny bild av `repTextEnd` följer.
 
 **Standardstorlek** (`fable/screens-a11y-std`): körningen väntar på runner.
 
