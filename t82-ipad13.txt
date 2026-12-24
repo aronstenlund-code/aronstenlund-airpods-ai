@@ -1,0 +1,43 @@
+T82 iPad width, ipad13 (simulator, not a device)
+
+repSayBand-staende: Bandet (stående)
+  window 1032×1376 at (0, 0)
+  say.play 440 wide, centre off 0
+  content 180…852, 672 wide (air left 180, right 180)
+
+repSayBand-liggande: Bandet (liggande)
+  window 1376×1032 at (0, 0)
+  say.play 440 wide, centre off 0
+  content 352…1024, 672 wide (air left 352, right 352)
+
+repSayBand-till-liggande: Bandet (liggande), lägger till text
+  window 1376×1032 at (0, 0)
+  say.band.addText 440 wide, centre off 0
+  content 356…1018, 662 wide (air left 356, right 358)
+  Lägg till: card true, above the keyboard false
+  after the tap: the text is on the band true, keyboard up false
+
+repSayBand-till-liggande-tillagd: Bandet (liggande), tillagd
+  window 1376×1032 at (0, 0)
+  say.play 440 wide, centre off 0
+  content 352…1024, 672 wide (air left 352, right 352)
+
+repSayBand-till-staende: Bandet (stående), lägger till text
+  window 1032×1376 at (0, 0)
+  say.band.addText 440 wide, centre off 0
+  content 180…852, 672 wide (air left 180, right 180)
+  Lägg till: card true, above the keyboard false
+  after the tap: the text is on the band true, keyboard up false
+
+repSayBand-till-staende-tillagd: Bandet (stående), tillagd
+  window 1032×1376 at (0, 0)
+  say.play 440 wide, centre off 0
+  content 180…852, 672 wide (air left 180, right 180)
+repSayBand: resize drag, window 1376 → 687
+
+repSayBand-smalt: Bandet (smalt fönster)
+  window 687×916 at (345, 0)
+  say.play 293 wide, centre off 0
+  content 465…912, 447 wide (air left 120, right 120)
+
+FYND: 0
