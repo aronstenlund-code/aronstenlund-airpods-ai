@@ -1615,12 +1615,12 @@ final class SayFlowTests: XCTestCase {
         return false
     }
 
-    /// A117: the capsule "N frågor kvar" (Testläge off), as a number.
+    /// A117: the credits (Testläge off), as a number. D365: never "frågor kvar", only credits.
     private func creditsLeft() -> Int? {
         let tree = app.debugDescription
         let all = Self.labels(in: tree, kind: "Button") + Self.labels(in: tree, kind: "StaticText")
         // A131 (D213): with a server that counts characters the capsule says "1 236 krediter kvar" (U+00A0 between thousands).
-        let ends = ["frågor kvar", "fråga kvar", "krediter kvar", "kredit kvar"]
+        let ends = ["krediter kvar", "kredit kvar"]
         if let line = all.first(where: { label in ends.contains { label.hasSuffix($0) } }) { return Self.creditNumber(line) }
         // Ke111 §2 (1.1): the credits are not on Start; they are a choice in the ⋯ menu (start.more). Read it there.
         guard let menu = startMore() else { return nil }
@@ -1679,7 +1679,7 @@ final class SayFlowTests: XCTestCase {
         pause(3)
         let before = creditsLeft()
         log.append("T36 credits before: \(before.map(String.init) ?? "no capsule")")
-        if before == nil { note("no 'N frågor kvar' capsule on Start (A117; Testläge is off in the test)") }
+        if before == nil { note("no 'krediter kvar' on Start or under ⋯ (A117; Testläge is off in the test)") }
         // Ke111 §16 (1.1): no + in the field; "Fil eller länk" (say.choice.material) under the empty field has Välj
         // bilder, Lägg till fil and Klistra in länk (Fota is a tool of its own by the field).
         clearField()

@@ -37,17 +37,11 @@ final class NewUserRepetitionTests: XCTestCase {
     private var secondSuggestion: Int?
     private var secondQuotaLine: String?
 
-    /// "x av 15 frågor kvar den här månaden" (A99), or the used-up line, if it is on the screen.
+    /// D365: the app counts only in credits: "1,2k av 1,5k krediter kvar den här månaden" or the used-up line, if it is
+    /// on the screen. Credits are not questions, so it is logged and not compared with the suggested number (D175).
     private func quotaLine() -> String? {
         let all = Self.labels(in: app.debugDescription, kind: "StaticText")
-        return all.first { $0.contains("frågor kvar") }
-    }
-
-    /// The x in "x av 15 frågor kvar …"; 0 for "inga frågor kvar".
-    nonisolated static func left(in line: String?) -> Int? {
-        guard let line else { return nil }
-        if line.contains("inga frågor kvar") { return 0 }
-        return line.split(separator: " ").first.flatMap { Int($0) }
+        return all.first { $0.contains("krediter kvar") }
     }
     private var screensBeforeCamera: Int?
 
@@ -216,9 +210,6 @@ final class NewUserRepetitionTests: XCTestCase {
                 secondQuotaLine = quotaLine()
                 screen("nytt-prov-igen", "Nytt prov a second time (D175)", counts: false)
                 log.append("T23: second Nytt prov suggests \(secondSuggestion.map(String.init) ?? "?"), line '\(secondQuotaLine ?? "none")'")
-                if let left = Self.left(in: secondQuotaLine), let suggested = secondSuggestion {
-                    XCTAssertLessThanOrEqual(suggested, min(left, 20), "D175: suggests more than is left")
-                }
                 tap(["Avbryt", "Senare"], "leave Nytt prov", counted: false, quiet: true)
             } else {
                 fail("T23: the second Nytt prov did not open")
@@ -355,13 +346,10 @@ final class NewUserRepetitionTests: XCTestCase {
         let decrement = app.buttons["Decrement"]
         guard decrement.waitForExistence(timeout: 3) else { note("Antal frågor: no stepper"); return }
         let first = "\(decrement.value ?? "?")"
-        // T23 (2), D175: what a new account is offered, against "x av 15 frågor kvar den här månaden".
+        // T23 (2), D175: what a new account is offered, and the credit line beside it (D365).
         firstSuggestion = Int(first)
         firstQuotaLine = quotaLine()
         log.append("T23: first Nytt prov suggests \(first), line '\(firstQuotaLine ?? "none")'")
-        if let left = Self.left(in: firstQuotaLine), let suggested = firstSuggestion {
-            XCTAssertLessThanOrEqual(suggested, min(left, 20), "D175: suggests more than is left")
-        }
         for _ in 0..<60 {
             if "\(decrement.value ?? "")" == "3" { break }
             guard decrement.isEnabled else { break }
