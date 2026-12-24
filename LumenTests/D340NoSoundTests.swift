@@ -198,7 +198,7 @@ import Testing
         let (drill, reader) = try await stage.standingAtTheSecondPart()
         stage.pass(21)
         await wait { !stage.spoken.said.isEmpty }
-        #expect(stage.spoken.said == [String(localized: "Ljudet gick inte att göra. Öppna EarMind.")])
+        #expect(stage.spoken.said == [String(localized: "Ljudet kunde inte göras. Öppna EarMind.")])
         #expect(reader.isPaused && reader.sentenceIndex == 1, "paused with the place kept; nothing plays silence without end")
         #expect(stage.model.soundCouldNotBeMade == drill.id)
         stage.pass(60)

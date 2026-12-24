@@ -114,7 +114,7 @@ import UIKit
 
     // MARK: No sound could be made (D340)
 
-    /// The ear was told "Ljudet gick inte att göra. Öppna EarMind." and the text is paused. The screen that is
+    /// The ear was told "Ljudet kunde inte göras. Öppna EarMind." and the text is paused. The screen that is
     /// opened says why it stands still and what to do, and so does the card on Start.
     @Test func whenNoSoundCouldBeMadeTheScreenSaysSoAndHowToTryAgain() {
         #expect(PlayerLook.pausedLine(noSound: false) == "Fortsätter från början av meningen.")
