@@ -294,6 +294,11 @@ final class ReadingPlayer {
     private(set) var isPaused = false
     /// Why it paused: a press, or iOS (a call, Siri, an AirPod out). Only iOS's own pause comes back by itself.
     private(set) var pausedBySystem = false
+    /// D366 (Fable): paused because the sound's way out went (iOS's `oldDeviceUnavailable`: AirPods gone, and
+    /// possibly an AirPod out of the ear; untested on device which). Only for a pause iOS made for that reason; any
+    /// other pause, Fortsätt, a jump or Avsluta makes it false. The sound itself does nothing new.
+    var pausedForLostOutput: Bool { isPaused && pausedBySystem && lostOutput }
+    private var lostOutput = false
     /// The sentence being read, or to start from, counted through the whole text (0-based): "Mening 5 av 9".
     private(set) var sentenceIndex: Int
 
@@ -604,11 +609,21 @@ final class ReadingPlayer {
     // MARK: iOS
 
     /// A call, Siri, an alarm, an AirPod out of the ear or AirPods gone: pause, never end.
-    func systemPaused(_ why: String) {
+    func systemPaused(_ why: String, lostOutput: Bool = false) {
         guard isRunning, !isPaused, phase != .atEnd else { return }
         step("system pause: \(why)")
         pause(bySystem: true)
+        self.lostOutput = lostOutput
     }
+
+    #if DEBUG
+    /// D366: the picture scene "AirPods kopplades ifrån" (Debug only).
+    func stagePausedForLostOutput() {
+        isPaused = true
+        pausedBySystem = true
+        lostOutput = true
+    }
+    #endif
 
     /// D340 (1): the sound that is waited for cannot be made at all (said in the ear by the phone's voice). Paused
     /// with the place kept, so nothing plays silence without end; the next 1 press looks for the sound again.
@@ -808,6 +823,7 @@ final class ReadingPlayer {
     private func pause(bySystem: Bool) {
         isPaused = true
         pausedBySystem = bySystem
+        lostOutput = false
         timer.cancel()
         current?.pause()
         step(bySystem ? "paused by iOS" : "paused")

@@ -11462,6 +11462,11 @@
 "comment": "",
 "file": "FlashcardViews",
 "key": "Vändkort"
+},
+{
+"comment": "",
+"file": "SayShare",
+"key": "Det du delade gick inte att läsa. Dela det igen, eller klistra in texten."
 }
 ]
 },

@@ -5064,6 +5064,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Det du delade gick inte att läsa. Dela det igen, eller klistra in texten.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "What you shared could not be read. Share it again, or paste the text."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det du delade gick inte att läsa. Dela det igen, eller klistra in texten."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Det du höll på med sist, ett tryck bort.": {
       "extractionState": "manual",
       "localizations": {
