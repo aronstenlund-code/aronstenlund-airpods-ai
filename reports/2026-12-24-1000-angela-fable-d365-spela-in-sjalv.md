@@ -11,7 +11,7 @@ Gren `fable/next-d365` från `next` 72c444f. Deangelos D365 (ja till Kellys geno
 
 ## Testresultat
 
-- iOS build 51551440226: se nedan.
+- iOS build 51551440226 (4f91e9a): **grön** (enhetsbygge med varningar som fel + LumenTests; fem försök utan runner först) — **verified in CI**.
 - Bilder iPhone 17 Pro, sv/en, ljust/mörkt, `repSayStart repHome repHomeEmpty repNewFits` (run 51556845911, 4f91e9a, gren `fable/screens-d365-3`): Start utan raden (tomma Start börjar med Prov från din skola), Nytt prov med Spela in själv · Helt gratis — **verified in picture, simulator**.
 - Inte på telefon.
 
