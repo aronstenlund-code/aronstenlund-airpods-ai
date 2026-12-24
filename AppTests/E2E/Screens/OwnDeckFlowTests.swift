@@ -4,8 +4,8 @@ import UIKit
 import XCTest
 
 /// T58 part 2 (Toby (moln), Deangelo 2026-11-26 22:41, D263): "Spela in själv – helt gratis" through Angela Fable's
-/// views (A165) on Angela Schrute's core (A164). From a new installation: Start → "Spela in själv – helt gratis"
-/// (`home.ownDecks`) → the deck's screen (`ownDeck.name`, `ownCard.question`/`.answer`) → Spela in and Stoppa for the
+/// views (A165) on Angela Schrute's core (A164). From a new installation: Start → Nytt prov → "Spela in själv – helt gratis" (D365)
+/// (`newDrill.ownDecks`) → the deck's screen (`ownDeck.name`, `ownCard.question`/`.answer`) → Spela in and Stoppa for the
 /// question and the answer (`-FakeOwnRecorder 1`: two seconds of silence, the Simulator in CI has no microphone) →
 /// Lägg till fråga, a second card with text only (the phone's own voice reads it) → Öva (`ownDeck.practise`) → the
 /// exam player ("Fråga 1 av 2") → Avsluta → the deck's row on Start (`home.ownDeck`). The network is turned off on
@@ -65,9 +65,16 @@ final class OwnDeckFlowTests: XCTestCase {
     }
 
     private func openEntry() -> Bool {
-        let entry = app.buttons["home.ownDecks"]
+        // D365: the row is no longer on Start, only in Nytt prov.
+        let entry = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", ["newDrill.ownDecks", "home.ownDecks"])).firstMatch
+        for _ in 0..<3 { app.swipeUp(); pause(0.3) }
+        if entry.exists { XCTFail("D365: 'Spela in själv' still stands on Start") }
+        for _ in 0..<3 { app.swipeDown(); pause(0.3) }
+        guard let new = wait(["Nytt prov"], 8) else { return miss("no Nytt prov on Start") }
+        new.tap()
+        pause(1.5)
         for _ in 0..<6 where !(entry.exists && entry.isHittable) { app.swipeUp(); pause(0.5) }
-        guard entry.exists else { return miss("no home.ownDecks on Start") }
+        guard entry.exists else { return miss("Nytt prov has no Spela in själv") }
         log.append("entry: \(entry.label)")
         if !entry.label.contains("gratis") { note("the entry does not say it is free: \(entry.label)") }
         entry.tap()

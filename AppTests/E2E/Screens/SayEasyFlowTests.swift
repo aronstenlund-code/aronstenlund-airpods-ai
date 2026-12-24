@@ -776,7 +776,7 @@ final class SayEasyFlowTests: XCTestCase {
 
     private func newExamOwnDeck() -> Bool {
         guard let open = wait(["Nytt prov"], 8) else { return miss("no Nytt prov") }
-        // 46759101059: the row in Nytt prov is Start's own row (OwnDeckEntryRow), whose inner id home.ownDecks is the one
+        // 46759101059: the row in Nytt prov is OwnDeckEntryRow (on Start before D365), whose inner id home.ownDecks is the one
         // in the tree, not A178's newDrill.ownDecks. So: one more home.ownDecks with the sheet open, then tap it and the
         // screen of a new deck of one's own opens (A165).
         let rows = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", ["newDrill.ownDecks", "home.ownDecks"]))
