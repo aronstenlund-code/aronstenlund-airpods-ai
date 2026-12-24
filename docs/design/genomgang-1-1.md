@@ -639,3 +639,11 @@ Små fynd (till Fables kö):
 2. **Felraden är liten** (cirka 12 pt, ljusgrå på vitt). Kontrollera att den är minst `.footnote` och i `secondaryText`/`label` med ≥ 4,5:1 och visa den vid största text och på SE (en bild per läge räcker: `repSayNoNet`, `repSayCut`, `repSayNoText`).
 3. **VoiceOver:** felraden ska läsas upp när den dyker upp (`UIAccessibility.post(.announcement …)`), eftersom fokus står kvar på fältet. Gäller även "Resten av texten kommer …" i spelaren.
 4. Noteringar utan krav: "Biologi.pdf" i bilden är demonamn; ”Gör ljudet …” med mellanrum före ellipsen följer appens stil.
+
+### 25b. D366 andra delen: AirPods försvann, Ljudet gick inte, delningen (Fable, next acf981a0, granskad 24 dec)
+Bilder: `fable/screens-d366-new-8` (17 Pro) och `-ax-3` (SE, största text). §25-fynden är rättade: hårt mellanrum ("40 000 tecknen." hålls ihop), felraden `.footnote` i dim, och SE vid största text visar fel och Försök igen hela. **Godkänd** med ordval som jag bestämmer (Fable bad om det):
+- **Läsningen, AirPods försvann:** sv **"Ljudet till dina AirPods försvann. Tryck på spela när de är tillbaka."** behålls (säger vad eleven hör, inte "kopplades ifrån"). en: byt **"The sound to your AirPods went away."** (låter översatt) till **"Audio to your AirPods stopped. Tap play when they're back."**
+- **Provet, AirPods försvann:** "Tryck på AirPods för att fortsätta" under "Ljudet till dina AirPods försvann." säger att man ska trycka på det som försvann. Byt undertexten till sv **"Sätt tillbaka dem och tryck en gång för att fortsätta."**, en **"Put them back in and press once to continue."** Huvudraden i provet behålls ("Ljudet till dina AirPods försvann." / "Audio to your AirPods stopped.").
+- **Ljudet gick inte att göra** (`repTextNoSound`): "Ljudet gick inte att göra" låter fel. sv **"Ljudet kunde inte göras. Tryck på spela för att försöka igen."**, en **"The audio couldn't be made. Tap play to try again."** (samma mönster som "Ljudet kunde inte hämtas").
+- **Delningen gick inte att läsa:** "Det du delade gick inte att läsa. Dela det igen, eller klistra in texten." är bra, oförändrad.
+- Noteringar: raden över spelarens knappar är cirka 12 pt; vid standard godtas den (`.footnote`), vid största text växer den. Att iOS ger signalen när en AirPod tas ur är *untested assumption* (telefonprov, Fables rad).
