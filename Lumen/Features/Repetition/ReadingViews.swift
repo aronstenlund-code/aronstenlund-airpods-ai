@@ -650,7 +650,14 @@ struct ReadingPlayerView: View {
         .readableWidth() // Ke110 §2.3 (D335): in the column, like the text above it
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .background(Color(.systemBackground))
+        // Kelly §25.3 (D366): the network going mid-text is read out, as the line comes; the focus is elsewhere.
+        .onChange(of: waitsOffline) { _, offline in
+            if offline, let statusLine { AccessibilityNotification.Announcement(statusLine).post() }
+        }
     }
+
+    /// D366: the text waits for sound that cannot come until the network is back.
+    private var waitsOffline: Bool { !reader.isAtEnd && reader.phase == .waitingForAudio && model.isOffline }
 
     /// Ke111 §5.7: the filled Börja om and, under it, Klar, which closes the player.
     private var endButtons: some View {

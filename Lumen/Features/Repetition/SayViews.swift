@@ -701,6 +701,10 @@ struct SayInAirPodsField: View {
         .task { if SayText.stagedMotion { await runMotionDemo() } }
         #endif
         .onChange(of: sound) { refused = nil; canRetry = false }
+        // Kelly §25.3 (D366): the focus stays on the field, so the line under it is read out when it comes.
+        .onChange(of: materialNote) { _, note in
+            if let note { AccessibilityNotification.Announcement(note).post() }
+        }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { cardWidth = $0 }
         // The row above the keyboard. It is set here, outside the card: inside it the row took the card's own
         // look (always dark, light ink, monospaced), and its words could not be read on the row's glass when the
@@ -819,8 +823,7 @@ struct SayInAirPodsField: View {
                     text = String((before.isEmpty ? written : before + "\n\n" + written).prefix(SaidText.maxChars))
                     // A175 (D286): when the phone's own model wrote (the server's was down), the line says so.
                     let line = writer.note ?? SayStartText.written
-                    materialNote = line
-                    AccessibilityNotification.Announcement(line).post()
+                    materialNote = line // read out by the onChange below (D366)
                 }
             }
         }
@@ -2345,7 +2348,6 @@ struct SayInAirPodsField: View {
         if joined.count > SaidText.maxChars {
             materialNote = SayText.cutLine
             materialStep = nil
-            AccessibilityNotification.Announcement(SayText.cutLine).post()
         }
     }
 
