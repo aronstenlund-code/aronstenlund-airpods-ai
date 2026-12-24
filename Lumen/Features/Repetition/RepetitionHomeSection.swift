@@ -371,12 +371,7 @@ struct RepetitionHomeSection: View {
     @ViewBuilder
     private var emptyRows: some View {
         VStack(spacing: 0) {
-            if model.ownDecks != nil { // A165 (D263): the free way first
-                OwnDeckEntryRow { newOwnDeck() }
-                    .padding(.vertical, 11)
-                    .padding(.horizontal, 16)
-                Divider().padding(.leading, 16)
-            }
+            // D365 (Kelly §24.1): "Spela in själv" is no longer on Start; it is in Nytt prov, where questions belong.
             if model.canPublish { // A83 (Ke52 "Hem")
                 navigationRow(String(localized: "Prov från din skola"), detail: nil) { showsSchool = true }
                     .padding(.vertical, 11)
@@ -441,11 +436,10 @@ struct RepetitionHomeSection: View {
 
             otherExams
 
-            if model.ownDecks != nil || model.canPublish || lastNight != nil || showsMoreModes {
+            // D365 (Kelly §24.1): "Spela in själv · Helt gratis" is no longer here; it is in Nytt prov. "Spela in"
+            // on Start is the one in Fler sätt and on the band card.
+            if model.canPublish || lastNight != nil || showsMoreModes {
                 Section {
-                    if model.ownDecks != nil { // A165 (D263, Ke89 §1): "Spela in själv" with the capsule "Helt gratis"
-                        OwnDeckEntryRow { newOwnDeck() }
-                    }
                     if model.canPublish { // A83 (Ke52 "Hem")
                         navigationRow(String(localized: "Prov från din skola"), detail: nil) { showsSchool = true }
                     }
