@@ -87,10 +87,22 @@ final class IPadWidthTests: XCTestCase {
         pause(1)
         // The open field is a SwiftUI TextField, which XCTest may see as a text field or a text view.
         let field = app.textFields.firstMatch.waitForExistence(timeout: 3) ? app.textFields.firstMatch : app.textViews.firstMatch
-        guard field.waitForExistence(timeout: 3) else { log.append("\(name): OKLART: no text field after Skriv"); return }
-        field.tap()
+        if !field.waitForExistence(timeout: 3) {
+            // Run 51478390633, 11" lying: one tap on Skriv opened nothing. Tap again and wait longer.
+            log.append("\(name): no field after the first tap on Skriv, tapping again")
+            if write.exists && write.isHittable { write.tap() }
+            if !app.textFields.firstMatch.waitForExistence(timeout: 8) && !app.textViews.firstMatch.exists {
+                let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                shot.name = name + "-inget-falt"
+                shot.lifetime = .keepAlways
+                add(shot)
+                log.append("\(name): OKLART: no text field after Skriv"); return
+            }
+        }
+        let open = app.textFields.firstMatch.exists ? app.textFields.firstMatch : app.textViews.firstMatch
+        open.tap()
         pause(1)
-        field.typeText("Hund betyder dog.")
+        open.typeText("Hund betyder dog.")
         pause(2)
         // Fable 2026-12-24: with the keyboard up one "Lägg till" must be reachable: the card's button, or the one in the
         // row above the keyboard (`say.band.addText.keyboard`) when the card's is behind it.
