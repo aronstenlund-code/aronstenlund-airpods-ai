@@ -629,3 +629,13 @@ Punkt 2, 4, 7, 8 fanns redan i koden (A95, `moreStartsOpen`, `rowSecondsInRecent
 
 ### 24d. D365 "Spela in själv" bort från Start (Fable, next 8f719da2, granskad 24 dec)
 Granskat i bild (`fable/screens-d365-3`, 17 Pro, ljust/mörkt, sv/en): Start har nu Fler sätt direkt under fältet och inget mer som säger "Spela in"; raden "Spela in själv · Helt gratis" ligger kvar i Nytt prov med förklaringen. Tomma Start (Kom förberedd till provet) är ren. **Godkänd.** Små noteringar utan krav: (a) på tomma Start står "Nytt prov" både som knapp i mitten och som verktygsrad nere till vänster, två ingångar till samma sak; låt den vara tills D313 släpper. (b) Tobys E2E ska gå via Nytt prov (`newDrill.ownDecks`), Fable har lagt raden i hans kö.
+
+---
+
+### 25. D366 fellägena (Fable, `fable/screens-d366-3`, 17 Pro, sv/en, granskad 24 dec)
+Sju fellägen i bild: inget nät vid Spela (`repSayNoNet`), PDF utan text (`repSayNoText`), kameran nekad (`repSayCamera`), för lång text (`repSayCut`), länk utan nät (`repSayLinkOffline`), servern säger nej (`repSayServerNo`) och nätet försvinner mitt i uppläsningen (`repTextOffline`). **Godkänd.** Det som är rätt: varje fel säger vad som hände och vad man gör (Försök igen, Fota sidorna, Öppna Inställningar), texten ligger kvar i fältet, huvudknappen byts till **Försök igen** när det går att försöka, och mitt i uppläsningen står en lugn rad ovanför knapparna ("Resten av texten kommer när du är uppkopplad"). Två olika fel har olika ord ("Kolla nätet" mot "Försök igen om en stund"). Engelskan följer.
+Små fynd (till Fables kö):
+1. **40 000 bryts mitt i talet** ("…de första 40 / 000 tecknen.", sv; "40,000 / characters" en). Använd hårt mellanrum: `40\u{00A0}000` (sv) och håll "40,000 characters" ihop.
+2. **Felraden är liten** (cirka 12 pt, ljusgrå på vitt). Kontrollera att den är minst `.footnote` och i `secondaryText`/`label` med ≥ 4,5:1 och visa den vid största text och på SE (en bild per läge räcker: `repSayNoNet`, `repSayCut`, `repSayNoText`).
+3. **VoiceOver:** felraden ska läsas upp när den dyker upp (`UIAccessibility.post(.announcement …)`), eftersom fokus står kvar på fältet. Gäller även "Resten av texten kommer …" i spelaren.
+4. Noteringar utan krav: "Biologi.pdf" i bilden är demonamn; ”Gör ljudet …” med mellanrum före ellipsen följer appens stil.

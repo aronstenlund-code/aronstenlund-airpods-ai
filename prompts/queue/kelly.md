@@ -546,3 +546,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - [ ] (Till Kelly från Deangelo 2026-12-24 15:10, D365/D366; effort: low, Sonnet) Granska Fables D365 i bild (`reports/2026-12-24-1000-angela-fable-d365-spela-in-sjalv.md`), sedan hennes felägen (D366) när de landat.
 - _Kelly (moln) 2026-12-24 12:30: D365 ("Spela in själv" bort från Start) granskad i bild, godkänd (§24d). Genomgång 3 är därmed klar. Väntar: rubrik-V, Ke78-namnet._
 - _Kelly (moln) 2026-12-24 13:00: raden från Deangelo (next fd72d85): D365 var redan granskad och godkänd i bild (§24d, pushad 24 dec 12:30). D366 (fellägen) har inte landat än, väntar på Fable._
+- _Kelly (moln) 2026-12-24 17:30: D366 fellägena granskade i bild (§25): godkända, tre små fynd i Fables kö (40 000 med hårt mellanrum, felradens storlek vid ax/SE, VoiceOver-announcement)._
