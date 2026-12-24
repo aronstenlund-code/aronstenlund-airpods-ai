@@ -152,6 +152,20 @@ struct D353OscarFixesTests {
         #expect(defaults.data(forKey: RepetitionModel.unplayedKey) == nil)
     }
 
+    /// D364: deleting the account also forgets where the flashcards stand (N6), in memory and in the file.
+    @Test func deletingTheAccountForgetsTheFlashcards() throws {
+        let (model, _) = try makeModel()
+        let exam = Drill(title: "Biologi", summary: DrillSummary(subject: "Biologi", grade: "åk 8", covers: "Celler"),
+                         items: (1...3).map { DrillItem(question: "Fråga \($0)?", short: "Kort \($0).", long: "Kort \($0).") })
+        var deck = model.flashcards.deck(for: exam)
+        deck.turn()
+        deck.mark(known: false)
+        model.flashcards.keep(deck, for: exam.id)
+        #expect(model.flashcards.progress(for: exam.id) != nil)
+        model.accountWiped()
+        #expect(model.flashcards.progress(for: exam.id) == nil, "entry(for:) counts the cards of any exam, so progress is what tells")
+    }
+
     // MARK: Finding 6: a line in the ear after 20 s
 
     @Test func theSlowLineIsOnlySaidWhenTheTakeOverIsNotNear() {
