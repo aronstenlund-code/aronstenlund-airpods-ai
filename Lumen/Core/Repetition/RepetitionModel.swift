@@ -473,8 +473,7 @@ final class RepetitionModel {
 
     func delete(_ drill: Drill) {
         if session.drill?.id == drill.id { end() }
-        store.delete(drill.id)
-        flashcards.forget(drill.id) // N6
+        removeLocally(drill.id)
         if let cloud, let id = drill.serverID {
             Task { try? await cloud.delete(id: id) }
         }
@@ -541,7 +540,7 @@ final class RepetitionModel {
                     case .stamp(let id):
                         if var drill = store.drill(id) { drill.ownerID = account; store.save(drill) }
                     case .delete(let id):
-                        store.delete(id) // deleted on another phone of the same account
+                        removeLocally(id) // deleted on another phone of the same account
                     case .keepOtherAccount(let id):
                         Log.repetition.error("Drill \(id.uuidString, privacy: .public) is not in this account's list: another or a new account (T24); kept on the phone")
                     }
@@ -1213,7 +1212,7 @@ final class RepetitionModel {
         // A131 (D212 point 3, K90): the credits did not cover it, so the server saved nothing. The phone keeps nothing
         // either: no card on Start for a text that was refused. The text is still in the field, and why is said there.
         if !showsPlayer, !isSayingOnCard, quotaExceeded(drill), let refused = store.drill(drill.id), refused.serverID == nil {
-            store.delete(refused.id)
+            removeLocally(refused.id)
             lastSaid = nil
             return refused
         }
@@ -1320,7 +1319,7 @@ final class RepetitionModel {
                 guard ok, !isReadingAloudOff(latest) else {
                     let line = audio.problem(for: latest) ?? SayBandText.soundFailed
                     // A131 (D212 point 3): the credits did not cover it and the server saved nothing; nor does the phone.
-                    if quotaExceeded(latest), latest.serverID == nil { store.delete(latest.id) }
+                    if quotaExceeded(latest), latest.serverID == nil { removeLocally(latest.id) }
                     return (texts, .refused(line))
                 }
             }
@@ -1736,6 +1735,13 @@ final class RepetitionModel {
 
     /// D353 (Oscar's finding 5): Radera konto. The inbox's folder is emptied by the wipe; the model forgets what it
     /// knew in the same step, and the texts kept as unplayed.
+    /// Oscar N6 (1): an exam goes from the phone with its flashcards, whichever way it goes (deleted here, deleted on
+    /// another phone, refused by the server, over the quota).
+    func removeLocally(_ id: UUID) {
+        store.delete(id)
+        flashcards.forget(id)
+    }
+
     func accountWiped() {
         flashcards.deleteAll() // N6: the files go with the wipe; the copy in memory goes now
         sharedWaits = nil

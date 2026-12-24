@@ -166,6 +166,23 @@ struct D353OscarFixesTests {
         #expect(model.flashcards.progress(for: exam.id) == nil, "entry(for:) counts the cards of any exam, so progress is what tells")
     }
 
+    /// Oscar N6 (1): an exam that leaves the phone another way (another phone, the server, the quota) takes its
+    /// flashcards with it, as Radera prov does.
+    @Test func anExamRemovedLocallyForgetsItsFlashcards() throws {
+        let (model, _) = try makeModel()
+        let exam = Drill(title: "Kemi", summary: DrillSummary(subject: "Kemi", grade: "åk 9", covers: "Syror"),
+                         items: (1...2).map { DrillItem(question: "Fråga \($0)?", short: "Kort \($0).", long: "Kort \($0).") })
+        model.store.save(exam)
+        var deck = model.flashcards.deck(for: exam)
+        deck.turn()
+        deck.mark(known: true)
+        model.flashcards.keep(deck, for: exam.id)
+        #expect(model.flashcards.progress(for: exam.id) != nil)
+        model.removeLocally(exam.id)
+        #expect(model.store.drill(exam.id) == nil)
+        #expect(model.flashcards.progress(for: exam.id) == nil)
+    }
+
     // MARK: Finding 6: a line in the ear after 20 s
 
     @Test func theSlowLineIsOnlySaidWhenTheTakeOverIsNotNear() {
