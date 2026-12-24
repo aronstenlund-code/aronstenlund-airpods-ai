@@ -647,3 +647,7 @@ Bilder: `fable/screens-d366-new-8` (17 Pro) och `-ax-3` (SE, största text). §2
 - **Ljudet gick inte att göra** (`repTextNoSound`): "Ljudet gick inte att göra" låter fel. sv **"Ljudet kunde inte göras. Tryck på spela för att försöka igen."**, en **"The audio couldn't be made. Tap play to try again."** (samma mönster som "Ljudet kunde inte hämtas").
 - **Delningen gick inte att läsa:** "Det du delade gick inte att läsa. Dela det igen, eller klistra in texten." är bra, oförändrad.
 - Noteringar: raden över spelarens knappar är cirka 12 pt; vid standard godtas den (`.footnote`), vid största text växer den. Att iOS ger signalen när en AirPod tas ur är *untested assumption* (telefonprov, Fables rad).
+
+### 25c. §25b-orden i bild (Fable, next 74ea2d2a, `fable/screens-d366-k-1`, granskad 24 dec)
+**Godkänd** i bild (17 Pro, sv/en): läsningen "Audio to your AirPods stopped. Tap play when they're back.", provets "Ljudet till dina AirPods försvann. / Sätt tillbaka dem och tryck en gång för att fortsätta." (en: "Put them back in and press once to continue.") och "Ljudet kunde inte göras. Tryck på spela för att försöka igen." / "The audio couldn't be made. Tap play to try again."
+**Örats egen rad (Schrute):** "Ljudet gick inte att göra. Öppna EarMind." har samma sneda ord. Förslag: sv **"Ljudet kunde inte göras. Öppna EarMind."**, en **"The audio couldn't be made. Open EarMind."** (kort, talat, samma ord som på skärmen).
