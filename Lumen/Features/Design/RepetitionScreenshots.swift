@@ -790,10 +790,9 @@ enum RepetitionDemo {
             SayText.stagedForScreenshots = name == "repSayText" || name == "repSayRefused" ? said : nil
             // Kelly §20: the line says who reads, as in the app once the voices are here.
             if name == "repSayText" { model.stageSayVoices([SayVoice(voice_id: "astrid0000000001", name: "Astrid")], defaultName: "Astrid") }
-            // A130 (D212): the server refused Spela (402); its words and when the month is filled up.
+            // A130 (D212): the server refused Spela (402), in its own words (D365: in credits).
             SayText.stagedRefusal = name == "repSayRefused"
-                ? SaidText.refusalLine(problem: "Du har gjort 15 av 15 frågor med ljud den här månaden.", quotaExceeded: true,
-                                       refill: RepetitionModel.refillLine("2026-12-01"))
+                ? SaidText.refusalLine(problem: "Det här kostar 764 krediter. Du har 0 kvar. Nya krediter 1 december.", quotaExceeded: true)
                 : nil
             if name == "repSayRefused" {
                 model.quota = stagedCredits(0)

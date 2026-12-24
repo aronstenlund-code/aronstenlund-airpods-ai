@@ -22,7 +22,7 @@ import Testing
         #expect(!model.quotaUsedUp)
         model.quota = DrillQuota(used: 12, limit: 15, serverLeft: 3, suggest: 3)
         #expect(model.newDrillSettings.questions == 3)
-        #expect(model.newDrillQuestionRange == 1...3, "the server never makes more than is left")
+        #expect(model.newDrillQuestionRange == DrillSettings.questionRange, "D365: no count of the month's questions")
         model.quota = DrillQuota(used: 15, limit: 15, serverLeft: 0, suggest: 0)
         #expect(model.quotaUsedUp, "said before Skapa frågor, not as a 402 afterwards")
     }
