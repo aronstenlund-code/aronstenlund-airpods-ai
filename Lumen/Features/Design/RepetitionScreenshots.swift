@@ -71,6 +71,7 @@ enum RepetitionDemo {
                                       // A136 (what a capsule in Senaste says), T48 (no products from the App Store)
                                       "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks", "repShopEmpty", "repSayWaiting",
                                       "repSayServerNo", "repSayLinkOffline", "repSayNoText", "repSayCut", "repSayCamera", "repTextOffline",
+                                      "repSayShareFailed", "repTextLostOutput", "repTextNoSound", "repPausedLostOutput",
                                       "repShopRefused", "repSayOnCardWaiting",
                                       // N6 (D362, Kelly vandkort-ipad.md §1.2): Vändkort on the quiz's screen, new and
                                       // with cards left to practise (the cards themselves are ScreenshotStage's flash*)
@@ -532,7 +533,7 @@ enum RepetitionDemo {
             return
         }
         // D366: the ways Säg fails, each with its line and its next step.
-        if ["repSayServerNo", "repSayLinkOffline", "repSayNoText", "repSayCut", "repSayCamera"].contains(name) {
+        if ["repSayServerNo", "repSayLinkOffline", "repSayNoText", "repSayCut", "repSayCamera", "repSayShareFailed"].contains(name) {
             model.store.save(history)
             model.store.save(drill)
             var credits = DrillQuota(used: 264, limit: 1500, per: "month", resets: "2026-12-01")
@@ -552,6 +553,9 @@ enum RepetitionDemo {
                 SayText.stagedForScreenshots = nil
                 let name = "Biologi.pdf"
                 SayText.stagedMaterial = (String(localized: "\(name) har ingen text som går att läsa. Fota sidorna i stället."), .photo)
+            case "repSayShareFailed": // Schrute's `shareFailed`: what was shared could not be read
+                SayText.stagedForScreenshots = nil
+                model.stageShareFailed()
             case "repSayCut": // more than the server reads
                 SayText.stagedForScreenshots = said
                 SayText.stagedMaterial = (SayText.cutLine, nil)
@@ -894,6 +898,12 @@ enum RepetitionDemo {
             case "repTextPaused": reader.stageForScreenshot(.reading, sentence: 5, paused: true)
             case "repTextEnd": reader.stageForScreenshot(.atEnd, sentence: 10)
             case "repTextWaiting": reader.stageForScreenshot(.waitingForAudio, sentence: 7)
+            case "repTextLostOutput": // D366: the AirPods' sound went
+                reader.stageForScreenshot(.reading, sentence: 5, paused: true)
+                reader.stagePausedForLostOutput()
+            case "repTextNoSound": // D340/D366: the sound could not be made
+                reader.stageForScreenshot(.reading, sentence: 5, paused: true)
+                model.stageSoundCouldNotBeMade(reading.id)
             case "repTextOffline": // D366: the network went mid-text
                 reader.stageForScreenshot(.waitingForAudio, sentence: 7)
                 model.stageOffline(true)
@@ -911,6 +921,9 @@ enum RepetitionDemo {
             player.stageForScreenshot(.thinking(0), index: 0)
         case "repPlayAnswer", "repAIOverPlayer": player.stageForScreenshot(.answer(1, .long), index: 1, lap: 1)
         case "repPaused": player.stageForScreenshot(.answer(1, .long), index: 1, lap: 1, paused: true)
+        case "repPausedLostOutput": // D366: the AirPods' sound went mid-quiz
+            player.stageForScreenshot(.answer(1, .long), index: 1, lap: 1, paused: true)
+            player.stagePausedForLostOutput()
         case "repWaiting": player.stageForScreenshot(.waitingForAudio(3), index: 3)
         case "repWaitingProblem":
             // A100: the sound stopped coming mid-exam (the voice service is out): the line instead of "Gör ljud …".
@@ -1023,7 +1036,7 @@ enum RepetitionDemo {
                  "repSayShared", "repSayLeft", "repSayBandAdd", "repSayLater", "repSayChanged", "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
                  "repAISheet", "repAINotNow", "repSayReminder",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
-                 "repSayServerNo", "repSayLinkOffline", "repSayNoText", "repSayCut", "repSayCamera",
+                 "repSayServerNo", "repSayLinkOffline", "repSayNoText", "repSayCut", "repSayCamera", "repSayShareFailed",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",
                  "repSayKeyboard", "repSayKeyboardStyle", "repSayKeyboardShort", "repSayKeyboardNumbers", "repShopShortKeyboard",
                  "repShopShortKeyboardStyle":
@@ -1066,7 +1079,7 @@ enum RepetitionDemo {
                 NavigationStack { HomeView(model: listening) }.modifier(RepetitionOverlay(model: model))
             // A106 (Kelly Ke63): a text made as an exam before D354, played in the common player
             case "repText", "repTextMaking": NavigationStack { DrillView(model: model, drillID: reading.id) }
-            case "repTextPlay", "repTextPaused", "repTextEnd", "repTextWaiting", "repTextOffline": RepetitionPlayerView(model: model)
+            case "repTextPlay", "repTextPaused", "repTextEnd", "repTextWaiting", "repTextOffline", "repTextLostOutput", "repTextNoSound": RepetitionPlayerView(model: model)
             case "repTextControls":
                 ControlCheckView(hub: RemoteCommandHub(), sound: nil, waitSeconds: 3600, forText: true, onStart: {}, onLater: {})
             case "repSoundProblem": NavigationStack { DrillView(model: model, drillID: history.id) }
@@ -1125,7 +1138,7 @@ enum RepetitionDemo {
             case "repControls":
                 ControlCheckView(hub: RemoteCommandHub(), sound: nil, waitSeconds: 3600, onStart: {}, onLater: {})
             case "repControlsDone", "repControlsMissing": ControlCheckView(staged: stagedCheck(allWork: name == "repControlsDone"))
-            case "repPlayThink", "repPlayFirst", "repPlayAnswer", "repPaused", "repWaiting", "repWaitingProblem":
+            case "repPlayThink", "repPlayFirst", "repPlayAnswer", "repPaused", "repPausedLostOutput", "repWaiting", "repWaitingProblem":
                 RepetitionPlayerView(model: model)
             case "moreModes": ModeSwitchSheet(model: listening, current: .standard, onPick: { _ in }, onSleep: {})
             default: Text(verbatim: String(localized: "Okänd skärm: \(name)"))

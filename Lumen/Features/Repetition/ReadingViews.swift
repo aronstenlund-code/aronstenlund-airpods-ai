@@ -602,7 +602,7 @@ struct ReadingPlayerView: View {
     /// What the screen says above the buttons: where it goes on from, why the sound waits, or nothing.
     private var statusLine: String? {
         if reader.isAtEnd { return nil }
-        if reader.isPaused, !readsByHand { return PlayerLook.pausedLine(noSound: model.soundCouldNotBeMade == drill.id) }
+        if reader.isPaused, !readsByHand { return PlayerLook.pausedLine(noSound: model.soundCouldNotBeMade == drill.id, lostOutput: reader.pausedForLostOutput) }
         if reader.phase == .waitingForAudio {
             if let problem = model.audio.problem(for: drill) { return problem }
             // "Gör ljudet …" stands under the title; only what is not as usual is said here.
@@ -653,6 +653,9 @@ struct ReadingPlayerView: View {
         // Kelly §25.3 (D366): the network going mid-text is read out, as the line comes; the focus is elsewhere.
         .onChange(of: waitsOffline) { _, offline in
             if offline, let statusLine { AccessibilityNotification.Announcement(statusLine).post() }
+        }
+        .onChange(of: reader.pausedForLostOutput) { _, lost in // D366: said as it happens
+            if lost { AccessibilityNotification.Announcement(PlayerLook.lostOutputLine).post() }
         }
     }
 

@@ -279,7 +279,14 @@ struct RepetitionPlayerView: View {
             VStack(spacing: 8) {
                 Image(systemName: "pause.circle.fill").font(.system(size: 56)).foregroundStyle(LumenColor.secondaryText)
                     .accessibilityHidden(true) // A95: "Pausad" is the next line
-                Text("Pausad").font(.subheadline.weight(.semibold)).foregroundStyle(LumenColor.secondaryText)
+                // D366: when iOS paused because the AirPods' sound went, the line says so (Schrute's core).
+                Text(verbatim: player.pausedForLostOutput ? PlayerLook.lostOutputTitle : String(localized: "Pausad"))
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(LumenColor.secondaryText)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .onChange(of: player.pausedForLostOutput, initial: true) { _, lost in
+                        if lost { AccessibilityNotification.Announcement(PlayerLook.lostOutputTitle).post() }
+                    }
                 Text("Tryck på AirPods för att fortsätta")
                     .font(.title3.bold())
                     .multilineTextAlignment(.center)

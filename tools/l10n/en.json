@@ -842,6 +842,8 @@
  "Ljudet sparas i 14 dagar och raderas sedan.": "The audio is saved for 14 days and then deleted.",
  "Ljudet spelas i dina AirPods.": "The sound plays in your AirPods.",
  "Ljudet stannar på din telefon. Det är gratis.": "The sound stays on your phone. It's free.",
+ "Ljudet till dina AirPods försvann.": "The sound to your AirPods went away.",
+ "Ljudet till dina AirPods försvann. Tryck på spela när de är tillbaka.": "The sound to your AirPods went away. Tap play when they're back.",
  "Ljust": "Light",
  "Ljust, mörkt eller som iPhonen.": "Light, dark or like your iPhone.",
  "Logga \\(choice.rawValue), \\(choice.name)": "Logo \\(choice.rawValue), \\(choice.name)",

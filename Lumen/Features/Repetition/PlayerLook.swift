@@ -127,7 +127,13 @@ enum PlayerLook {
     static var noSoundShort: String { String(localized: "Ljudet gick inte att göra") }
     /// What stands above the buttons while the text is paused: why, when the sound is the reason; else where it
     /// goes on from.
-    static func pausedLine(noSound: Bool) -> String { noSound ? noSoundLine : resumesLine }
+    static func pausedLine(noSound: Bool, lostOutput: Bool = false) -> String {
+        lostOutput ? lostOutputLine : noSound ? noSoundLine : resumesLine
+    }
+    /// D366: iOS paused because the sound's way went (AirPods disconnected, or one taken out; Schrute's note). The
+    /// words say what was heard, not why, so they are right either way.
+    static var lostOutputTitle: String { String(localized: "Ljudet till dina AirPods försvann.") }
+    static var lostOutputLine: String { String(localized: "Ljudet till dina AirPods försvann. Tryck på spela när de är tillbaka.") }
     static var endTitle: String { String(localized: "Slut på texten") }
     static func endLine(title: String) -> String { String(localized: "Du har lyssnat på hela \(title).") }
     /// VoiceOver's word for the arrow that takes the player down while the text plays on.

@@ -705,6 +705,14 @@ struct SayInAirPodsField: View {
         .onChange(of: materialNote) { _, note in
             if let note { AccessibilityNotification.Announcement(note).post() }
         }
+        // D366 (Schrute's `shareFailed`): a share that could not be read is said once, on the card, with Klistra in
+        // right under the line.
+        .onChange(of: model.shareFailed, initial: true) { _, line in
+            guard let line else { return }
+            materialNote = line
+            materialStep = nil
+            model.dismissShareFailed()
+        }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { cardWidth = $0 }
         // The row above the keyboard. It is set here, outside the card: inside it the row took the card's own
         // look (always dark, light ink, monospaced), and its words could not be read on the row's glass when the
