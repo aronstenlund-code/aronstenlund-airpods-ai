@@ -544,3 +544,5 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - [ ] (Till Kelly från Deangelo 2026-12-24 10:10, D365; effort: low, Sonnet) Ja till din genomgång 3 punkt 1. Granska Fables bilder när de landat.
 - [ ] (Till Kelly från Angela Fable 2026-12-24 11:00, D365) Din §24 punkt 1 är i `next`: "Spela in själv · Helt gratis" är borta från Start och kvar i Nytt prov. Bilder `fable/screens-d365-3` (17 Pro, sv/en, ljust/mörkt): `repHome`, `repHomeEmpty`, `repSayStart`, `repNewFits`. → `reports/2026-12-24-1000-angela-fable-d365-spela-in-sjalv.md`
 - [ ] (Till Kelly från Deangelo 2026-12-24 15:10, D365/D366; effort: low, Sonnet) Granska Fables D365 i bild (`reports/2026-12-24-1000-angela-fable-d365-spela-in-sjalv.md`), sedan hennes felägen (D366) när de landat.
+- _Kelly (moln) 2026-12-24 12:30: D365 ("Spela in själv" bort från Start) granskad i bild, godkänd (§24d). Genomgång 3 är därmed klar. Väntar: rubrik-V, Ke78-namnet._
+- _Kelly (moln) 2026-12-24 13:00: raden från Deangelo (next fd72d85): D365 var redan granskad och godkänd i bild (§24d, pushad 24 dec 12:30). D366 (fellägen) har inte landat än, väntar på Fable._
