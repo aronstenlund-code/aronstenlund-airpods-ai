@@ -28425,7 +28425,7 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Texten var för lång. EarMind tar med de första 40 000 tecknen.": {
+    "Texten var för lång. EarMind tar med de första 40 000 tecknen.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -28437,7 +28437,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Texten var för lång. EarMind tar med de första 40 000 tecknen."
+            "value": "Texten var för lång. EarMind tar med de första 40 000 tecknen."
           }
         }
       },

@@ -148,7 +148,7 @@ enum SayText {
     nonisolated static var failedLine: String { String(localized: "Ljudet kunde inte hämtas.") } // the network is up: it is not blamed
     static func slowLine(online: Bool) -> String { online ? failedLine : slowLine }
     /// D366: a text longer than the server reads is cut, and the line says so.
-    static var cutLine: String { String(localized: "Texten var för lång. EarMind tar med de första 40 000 tecknen.") }
+    static var cutLine: String { String(localized: "Texten var för lång. EarMind tar med de första 40 000 tecknen.") }
 
     enum Wait: Equatable { case quiet, slow, gaveUp }
 
