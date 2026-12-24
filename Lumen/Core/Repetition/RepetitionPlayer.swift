@@ -37,6 +37,11 @@ final class RepetitionPlayer {
     private(set) var askedAnswers: Set<Int> = []
     /// Why it paused: a press, or iOS (call, Siri, an AirPod out). Only iOS's own pause comes back by itself.
     private(set) var pausedBySystem = false
+    /// D366 (Fable): paused because the sound's way out went (iOS's `oldDeviceUnavailable`: AirPods gone, and
+    /// possibly an AirPod out of the ear; untested on device which). Only for a pause iOS made for that reason; any
+    /// other pause, Fortsätt, a jump or Avsluta makes it false. The sound itself does nothing new.
+    var pausedForLostOutput: Bool { isPaused && pausedBySystem && lostOutput }
+    private var lostOutput = false
     /// When the thinking time began (the screen's ring counts down from it).
     private(set) var thinkingStarted: Date?
 
@@ -163,11 +168,21 @@ final class RepetitionPlayer {
     // MARK: iOS
 
     /// A call, Siri, an alarm, an AirPod out of the ear or AirPods gone: pause, never end.
-    func systemPaused(_ why: String) {
+    func systemPaused(_ why: String, lostOutput: Bool = false) {
         guard isRunning, !isPaused else { return }
         step("system pause: \(why)")
         pause(bySystem: true)
+        self.lostOutput = lostOutput
     }
+
+    #if DEBUG
+    /// D366: the picture scene "AirPods kopplades ifrån" (Debug only).
+    func stagePausedForLostOutput() {
+        isPaused = true
+        pausedBySystem = true
+        lostOutput = true
+    }
+    #endif
 
     /// An interruption ended with `shouldResume`: only a pause iOS made comes back by itself.
     func systemResumed(_ why: String) {
@@ -292,6 +307,7 @@ final class RepetitionPlayer {
     private func pause(bySystem: Bool) {
         isPaused = true
         pausedBySystem = bySystem
+        lostOutput = false
         timer.cancel()
         current?.pause()
         step(bySystem ? "paused by iOS" : "paused")

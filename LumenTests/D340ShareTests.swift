@@ -217,11 +217,49 @@ struct D340ShareTests {
         #expect(model.takeShared()?.link == "https://example.com/artikel")
     }
 
+    /// D366 (Fable): a share that cannot be read is said once on the Säg card, not only in the log.
+    @Test func aShareThatCannotBeReadIsSaidOnce() throws {
+        let inbox = try makeInbox("d366s")
+        let model = try makeModel(inbox)
+        model.lookForShared()
+        #expect(model.shareFailed == nil, "an empty inbox is not a failure")
+        let folder = try inbox.begin()
+        try Data("{ not json".utf8).write(to: folder.appendingPathComponent(ShareInbox.itemName))
+        model.lookForShared()
+        #expect(model.shareFailed == ShareFailText.line)
+        #expect(!FileManager.default.fileExists(atPath: folder.path), "the broken share goes, so it is said once")
+        model.dismissShareFailed()
+        model.appBecameActive()
+        #expect(model.shareFailed == nil, "not said again the next time the app opens")
+        // A good share afterwards: taken, and nothing is said.
+        var material = SharedMaterial()
+        material.text = "Fotosyntesen."
+        try leave(material, in: inbox)
+        model.lookForShared()
+        #expect(model.takeShared()?.text == "Fotosyntesen." && model.shareFailed == nil)
+    }
+
+    /// D366: the field asks for the share that waited, and it is gone (removed between the look and the take).
+    @Test func aShareThatWaitedButCannotBeTakenIsSaid() throws {
+        let inbox = try makeInbox("d366t")
+        let model = try makeModel(inbox)
+        var material = SharedMaterial()
+        material.text = "Cellen."
+        try leave(material, in: inbox)
+        model.lookForShared()
+        #expect(model.sharedWaits == material.id)
+        inbox.clear()
+        #expect(model.takeShared() == nil)
+        #expect(model.shareFailed == ShareFailText.line)
+        #expect(model.takeShared() == nil && model.shareFailed == ShareFailText.line, "nothing waited the second time; the line stays until closed")
+    }
+
     @Test func withoutAnInboxNothingWaits() throws {
         let model = try makeModel(nil)
         model.appBecameActive()
         #expect(model.sharedWaits == nil)
         #expect(model.takeShared() == nil)
+        #expect(model.shareFailed == nil, "D366: no app group is a build fault, only in the log")
     }
 
     @Test func theInboxIsInTheAppGroupTheWidgetUses() {

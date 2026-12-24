@@ -6,6 +6,11 @@ import Foundation
 ///
 /// Nothing plays by itself: playing costs credits, so the pupil presses Spela. The shared text stands in the field
 /// with the one button under it.
+/// D366 (Fable's words): the line on the Säg card when a share could not be read.
+enum ShareFailText {
+    static var line: String { String(localized: "Det du delade gick inte att läsa. Dela det igen, eller klistra in texten.") }
+}
+
 enum SayShare {
     /// Toby (T80): why the field does not take the share yet, for the log. Plain words, not shown to anyone.
     static func waitReason(startIsShown: Bool, startIsCovered: Bool, somethingIsOver: Bool, busy: Bool) -> String {

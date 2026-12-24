@@ -688,8 +688,8 @@ final class RepetitionSession {
     func routeChanged(reasonRaw: UInt) {
         // An AirPod out of the ear and AirPods gone both arrive as oldDeviceUnavailable (untested on device which).
         if AVAudioSession.RouteChangeReason(rawValue: reasonRaw) == .oldDeviceUnavailable {
-            player?.systemPaused("output gone")
-            reader?.systemPaused("output gone")
+            player?.systemPaused("output gone", lostOutput: true) // D366: the screen says why
+            reader?.systemPaused("output gone", lostOutput: true)
             updateNowPlaying()
         }
     }
