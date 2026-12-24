@@ -51,8 +51,9 @@ final class RepetitionStatesTests: XCTestCase {
         check("repSayCut", "(5) a text that was too long", has: ["Texten var för lång*"], hasNot: [])
         check("repTextLostOutput", "(5) lost AirPods in the reading player",
               has: ["Ljudet till dina AirPods försvann. Tryck på spela när de är tillbaka."], hasNot: [])
-        check("repPausedLostOutput", "(5) lost AirPods in the quiz player", has: ["Ljudet till dina AirPods försvann."],
-              hasNot: ["Pausad"])
+        check("repPausedLostOutput", "(5) lost AirPods in the quiz player",
+              has: ["Ljudet till dina AirPods försvann.", "Sätt tillbaka dem och tryck en gång för att fortsätta."],
+              hasNot: ["Pausad", "Tryck på AirPods för att fortsätta"])
         let summary = XCTAttachment(string: (["T23 states (Debug scenes, simulator, not a device)", ""] + lines).joined(separator: "\n") + "\n")
         summary.name = "t23-states-log"
         summary.lifetime = .keepAlways
