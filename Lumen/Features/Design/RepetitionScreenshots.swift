@@ -70,6 +70,7 @@ enum RepetitionDemo {
                                       // Review pictures: A135 (the two lines after ten seconds), A139 (short numbers),
                                       // A136 (what a capsule in Senaste says), T48 (no products from the App Store)
                                       "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks", "repShopEmpty", "repSayWaiting",
+                                      "repSayServerNo", "repSayLinkOffline", "repSayNoText", "repSayCut", "repSayCamera", "repTextOffline",
                                       "repShopRefused", "repSayOnCardWaiting",
                                       // N6 (D362, Kelly vandkort-ipad.md §1.2): Vändkort on the quiz's screen, new and
                                       // with cards left to practise (the cards themselves are ScreenshotStage's flash*)
@@ -466,6 +467,7 @@ enum RepetitionDemo {
             Task { await shop.load() }
         }
         SayText.stagedRetry = false
+        SayText.stagedMaterial = nil
         SayText.stagedStarting = false
         SayText.stagedMotion = false
         SayText.stagedFold = false
@@ -527,6 +529,36 @@ enum RepetitionDemo {
             SayText.stagedCost = big ? 1251 : 120
             SayText.stagedRefusal = big ? nil : name == "repSaySlow" ? SayText.failedLine : SayText.slowLine
             SayText.stagedRetry = !big
+            return
+        }
+        // D366: the ways Säg fails, each with its line and its next step.
+        if ["repSayServerNo", "repSayLinkOffline", "repSayNoText", "repSayCut", "repSayCamera"].contains(name) {
+            model.store.save(history)
+            model.store.save(drill)
+            var credits = DrillQuota(used: 264, limit: 1500, per: "month", resets: "2026-12-01")
+            credits.unit = "chars"
+            credits.remaining = 1236
+            model.quota = credits
+            SayText.stagedCost = 120
+            switch name {
+            case "repSayServerNo": // the server said no, not about credits: Försök igen
+                SayText.stagedForScreenshots = said
+                SayText.stagedRefusal = SaidText.refusalLine(problem: nil, quotaExceeded: false, refill: nil)
+                SayText.stagedRetry = true
+            case "repSayLinkOffline": // a link without a network
+                SayText.stagedForScreenshots = nil
+                SayText.stagedMaterial = (NetworkStatus.noNetworkLine, .retry)
+            case "repSayNoText": // a scanned PDF without text
+                SayText.stagedForScreenshots = nil
+                let name = "Biologi.pdf"
+                SayText.stagedMaterial = (String(localized: "\(name) har ingen text som går att läsa. Fota sidorna i stället."), .photo)
+            case "repSayCut": // more than the server reads
+                SayText.stagedForScreenshots = said
+                SayText.stagedMaterial = (SayText.cutLine, nil)
+            default: // the camera refused
+                SayText.stagedForScreenshots = nil
+                SayText.stagedMaterial = (String(localized: "EarMind får inte använda kameran. Tillåt den i Inställningar, eller välj bilder ur bildbiblioteket."), .settings)
+            }
             return
         }
         if name == "repHomeSaidMarks" { // A136 (Kelly's review): the style's first word, else the voice's name
@@ -863,6 +895,9 @@ enum RepetitionDemo {
             case "repTextPaused": reader.stageForScreenshot(.reading, sentence: 5, paused: true)
             case "repTextEnd": reader.stageForScreenshot(.atEnd, sentence: 10)
             case "repTextWaiting": reader.stageForScreenshot(.waitingForAudio, sentence: 7)
+            case "repTextOffline": // D366: the network went mid-text
+                reader.stageForScreenshot(.waitingForAudio, sentence: 7)
+                model.stageOffline(true)
             default: return
             }
             model.session.stageForScreenshot(reading, reader: reader)
@@ -989,6 +1024,7 @@ enum RepetitionDemo {
                  "repSayShared", "repSayLeft", "repSayBandAdd", "repSayLater", "repSayChanged", "repSayTime", "repSayNoEnd", "repSayTimeWheel", "repSayLengthWheel",
                  "repAISheet", "repAINotNow", "repSayReminder",
                  "repShopShort", "repShopWeeklyHome", "repShopLaunchOffer", "repSayCompress", "repSayCompressed", "repSayPicked", "repSaySlow", "repSayNoNet", "repSayBig", "repHomeSaidMarks",
+                 "repSayServerNo", "repSayLinkOffline", "repSayNoText", "repSayCut", "repSayCamera",
                  "repSayWaiting", "repShopRefused", "repSayOnCardWaiting", "repMotion", "repMotionReduced",
                  "repSayKeyboard", "repSayKeyboardStyle", "repSayKeyboardShort", "repSayKeyboardNumbers", "repShopShortKeyboard",
                  "repShopShortKeyboardStyle":
@@ -1031,7 +1067,7 @@ enum RepetitionDemo {
                 NavigationStack { HomeView(model: listening) }.modifier(RepetitionOverlay(model: model))
             // A106 (Kelly Ke63): a text made as an exam before D354, played in the common player
             case "repText", "repTextMaking": NavigationStack { DrillView(model: model, drillID: reading.id) }
-            case "repTextPlay", "repTextPaused", "repTextEnd", "repTextWaiting": RepetitionPlayerView(model: model)
+            case "repTextPlay", "repTextPaused", "repTextEnd", "repTextWaiting", "repTextOffline": RepetitionPlayerView(model: model)
             case "repTextControls":
                 ControlCheckView(hub: RemoteCommandHub(), sound: nil, waitSeconds: 3600, forText: true, onStart: {}, onLater: {})
             case "repSoundProblem": NavigationStack { DrillView(model: model, drillID: history.id) }

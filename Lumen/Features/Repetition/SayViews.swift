@@ -58,6 +58,8 @@ enum SayText {
     static var stagedCompressed: String?
     /// A130: the line after a refused Spela, for the screenshots.
     static var stagedRefusal: String?
+    /// D366: a reading of material that failed (its line and its next step), for the screenshots.
+    static var stagedMaterial: (line: String, step: SayMaterialStep?)?
     /// A132: the server's cost, for the screenshots (no server there).
     static var stagedCost: Int?
     /// A136: a style already written, and the voice sheet open, for the screenshots.
@@ -145,6 +147,8 @@ enum SayText {
     nonisolated static var slowLine: String { String(localized: "Ljudet kunde inte hämtas. Kolla nätet.") } // Kelly: the button says the rest
     nonisolated static var failedLine: String { String(localized: "Ljudet kunde inte hämtas.") } // the network is up: it is not blamed
     static func slowLine(online: Bool) -> String { online ? failedLine : slowLine }
+    /// D366: a text longer than the server reads is cut, and the line says so.
+    static var cutLine: String { String(localized: "Texten var för lång. EarMind tar med de första 40 000 tecknen.") }
 
     enum Wait: Equatable { case quiet, slow, gaveUp }
 
@@ -443,6 +447,12 @@ struct SayInAirPodsField: View {
     @State private var link = ""
     @State private var isReadingMaterial = false
     @State private var materialNote: String?
+    /// D366: the next step under `materialNote` when a reading failed (Fota, Försök igen, Inställningar).
+    @State private var materialStep: SayMaterialStep?
+    /// D366: the reading that failed for want of a network, to run again from Försök igen.
+    @State private var retryReading: (@MainActor () async -> Void)?
+    /// D366: the server's no was the month's questions used up (Fyll på, not Försök igen).
+    @State private var refusedUsedUp = false
     /// A163 (D259): Komprimera: the original for Ångra, the line under the field, and the wait.
     @State private var compression = SayCompression()
     @State private var isCompressing = false
@@ -868,6 +878,10 @@ struct SayInAirPodsField: View {
         if let staged = SayText.stagedForScreenshots, text.isEmpty { text = staged }
         if let shorter = SayText.stagedCompressed, !compression.canUndo { // A163
             text = compression.took(.shortened(shorter, by: .server), for: text)
+        }
+        if let staged = SayText.stagedMaterial { // D366
+            materialNote = staged.line
+            materialStep = staged.step
         }
         if let line = SayText.stagedRefusal { // after the text's own onChange
             Task {
@@ -1439,6 +1453,7 @@ struct SayInAirPodsField: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .accessibilityElement(children: .combine)
+                if !isReadingMaterial, materialNote != nil, let materialStep { materialStepButton(materialStep) }
             }
             toolRow
             if let note = compression.note, !isCompressing {
@@ -1789,7 +1804,7 @@ struct SayInAirPodsField: View {
                 .accessibilityAddTraits(.updatesFrequently)
             if refused == SayBandText.needsReminders { SayNotificationsButton().frame(maxWidth: .infinity) } // D298 (Ke107 §4)
             // A134 (D218): the server said the credits do not cover it; the packs are one tap away.
-            if model.shop != nil, tooMany || SayText.isAboutCredits(refused) {
+            if model.shop != nil, tooMany || refusedUsedUp || SayText.isAboutCredits(refused) {
                 // D313: the 44 points are in the label, so the whole height takes the tap.
                 Button { showsCredits = true } label: {
                     Text(verbatim: ShopText.refill).frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
@@ -2191,8 +2206,10 @@ struct SayInAirPodsField: View {
         let status = AVCaptureDevice.authorizationStatus(for: .video)
         if status == .denied || status == .restricted {
             materialNote = String(localized: "EarMind får inte använda kameran. Tillåt den i Inställningar, eller välj bilder ur bildbiblioteket.")
+            materialStep = .settings // D366
         } else {
             materialNote = nil
+            materialStep = nil
             isTakingPhotos = true
         }
     }
@@ -2225,7 +2242,11 @@ struct SayInAirPodsField: View {
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         let name = url.lastPathComponent
         if url.pathExtension.lowercased() == "docx" {
-            guard let data = try? Data(contentsOf: url) else { materialNote = String(localized: "\(name) gick inte att öppna."); return }
+            guard let data = try? Data(contentsOf: url) else {
+                materialNote = String(localized: "\(name) gick inte att öppna.")
+                materialStep = .photo // D366: the pages can always be photographed
+                return
+            }
             await reading { try await model.maker.documentText(docx: data) } // iOS cannot read Word; the server does
             if materialNote == nil { serverReads = SayShareText.documentIsReadByServer } // D353 (Kelly §5)
             return
@@ -2234,9 +2255,13 @@ struct SayInAirPodsField: View {
             add(text)
         } else if url.pathExtension.lowercased() == "pdf" {
             let scanned = await ExamMaterials.pages(from: url) // a scanned PDF has no text: its pages go as photos
-            if scanned.isEmpty { materialNote = String(localized: "\(name) har ingen text som går att läsa. Fota sidorna i stället.") } else { await readPages(scanned) }
+            if scanned.isEmpty {
+                materialNote = String(localized: "\(name) har ingen text som går att läsa. Fota sidorna i stället.")
+                materialStep = .photo // D366
+            } else { await readPages(scanned) }
         } else {
             materialNote = String(localized: "\(name) har ingen text som går att läsa. Fota sidorna i stället.")
+            materialStep = .photo // D366
         }
     }
 
@@ -2244,6 +2269,7 @@ struct SayInAirPodsField: View {
     private func addLink(_ pasted: String) async {
         guard let address = FetchedPage.address(pasted) else {
             materialNote = String(localized: "Det ser inte ut som en länk.")
+            materialStep = nil // D366: Klistra in stands right under the line
             return
         }
         await reading { try await model.maker.fetchPage(address).text }
@@ -2251,9 +2277,32 @@ struct SayInAirPodsField: View {
     }
 
     /// Runs one reading with "Läser materialet …", then puts the text in the field or says why not.
-    private func reading(_ work: () async throws -> String) async {
+    /// D366: the next step under a reading that failed, a button in the style of Fyll på.
+    private func materialStepButton(_ step: SayMaterialStep) -> some View {
+        Button {
+            switch step {
+            case .photo: focused = false; takePhotos()
+            case .retry: if let retryReading { Task { await retryReading() } }
+            case .settings: if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            }
+        } label: {
+            Label(step.title, systemImage: step.symbol)
+                .frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .font(.footnote.weight(.semibold))
+        .buttonStyle(.pressFeedback)
+        .foregroundStyle(SayText.accent)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .accessibilityIdentifier("say.material.\(step)")
+    }
+
+    /// D366: every way it fails says what happened and the next step: without a network Försök igen (the same
+    /// reading again); a page that could not be read points at Klistra in, the control right under the line.
+    private func reading(_ work: @escaping @MainActor () async throws -> String) async {
         isReadingMaterial = true
         materialNote = nil
+        materialStep = nil
+        retryReading = nil
         do {
             let read = try await work()
             if read.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { materialNote = FetchedPage.unreadableLine } else { add(read) }
@@ -2261,6 +2310,8 @@ struct SayInAirPodsField: View {
             materialNote = message // the server's own Swedish words (a blocked address, too big, not text …)
         } catch DrillMakingError.offline {
             materialNote = NetworkStatus.noNetworkLine
+            materialStep = .retry
+            retryReading = { await reading(work) }
         } catch {
             materialNote = FetchedPage.unreadableLine
         }
@@ -2290,6 +2341,12 @@ struct SayInAirPodsField: View {
     private func add(_ more: String) {
         let joined = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? more : text + "\n" + more
         text = String(joined.prefix(SaidText.maxChars))
+        // D366: a text cut at the most the server reads says so, instead of losing its end without a word.
+        if joined.count > SaidText.maxChars {
+            materialNote = SayText.cutLine
+            materialStep = nil
+            AccessibilityNotification.Announcement(SayText.cutLine).post()
+        }
     }
 
     /// "Spela om en timme": the text becomes the band's clip, and the band waits for its time. It is shown where
@@ -2338,6 +2395,7 @@ struct SayInAirPodsField: View {
         let picked = self.picked // A140: the voice the server chose, as it was shown
         refused = nil
         canRetry = false
+        refusedUsedUp = false
         attempt += 1
         let mine = attempt
         // Toby (T36, 2026-11-18 18:00: without a network a new text said nothing at all): what Spela did is in the
@@ -2353,7 +2411,12 @@ struct SayInAirPodsField: View {
             }
             if let drill {
                 refused = model.sayRefusal(drill)
-                if let refused { AccessibilityNotification.Announcement(refused).post() }
+                if let refused {
+                    // D366: a no that is not about credits or the month's questions can be tried again.
+                    refusedUsedUp = model.quotaExceeded(model.store.drill(drill.id) ?? drill)
+                    canRetry = !refusedUsedUp && !SayText.isAboutCredits(refused) && refused != SayBandText.needsReminders
+                    AccessibilityNotification.Announcement(refused).post()
+                }
             }
             // Never silent: a Spela that neither plays nor has a line says the plain one.
             if refused == nil, !model.isSayingOnCard, !model.showsPlayer {
@@ -2426,6 +2489,32 @@ struct SayInAirPodsField: View {
                     return
                 }
             }
+        }
+    }
+}
+
+/// D366: what the line under a reading that failed offers next, in the app's words.
+enum SayMaterialStep: Sendable {
+    /// The file or page had no text: the camera reads the pages instead.
+    case photo
+    /// No network: the same reading again.
+    case retry
+    /// The camera was refused: Inställningar, where it is allowed.
+    case settings
+
+    var title: String {
+        switch self {
+        case .photo: String(localized: "Fota sidorna")
+        case .retry: String(localized: "Försök igen")
+        case .settings: String(localized: "Öppna Inställningar")
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .photo: "camera"
+        case .retry: "arrow.clockwise"
+        case .settings: "gear"
         }
     }
 }

@@ -9368,6 +9368,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Fota sidorna": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Photograph the pages"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fota sidorna"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.": {
       "extractionState": "manual",
       "localizations": {
@@ -28402,6 +28420,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Texten spelas vidare."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Texten var för lång. EarMind tar med de första 40 000 tecknen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The text was too long. EarMind keeps the first 40,000 characters."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texten var för lång. EarMind tar med de första 40 000 tecknen."
           }
         }
       },
