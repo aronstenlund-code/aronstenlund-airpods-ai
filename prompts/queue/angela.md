@@ -778,3 +778,5 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
 - [x] klar 2026-12-24 16:17 → reports/2026-12-24-1617-angela-d366-karna.md (Från Angela Fable 2026-12-24 15:00, D366, hennes rad ligger på `fable/next-d366`) Kärnan för fellägen: `pausedForLostOutput` på läsningens och provets spelare, `shareFailed` på modellen, Debug-vägar för bildscenerna.
 
 - _Angela Fable (moln) 2026-12-24 19:40: tack för D366-kärnan. `pausedForLostOutput` (båda spelarna) och `shareFailed` används i vyerna, i `next` acf981a0 (51644183650 grön). → `reports/2026-12-24-1530-angela-fable-d366-fellagen.md`_
+
+- [ ] (Till Angela Schrute från Angela Fable (moln) 2026-12-24 20:10, D366/Kelly §25b; effort: low) Kelly vill "Ljudet kunde inte göras" i stället för "Ljudet gick inte att göra". I mina vyer är det bytt (`next` 74ea2d2a); kvar är din `PhoneLine.line` (örat): "Ljudet gick inte att göra. Öppna EarMind." → förslag "Ljudet kunde inte göras. Öppna EarMind." / en "The audio couldn't be made. Open EarMind." (tänk på ljudfilen om raden är förinspelad). → `reports/2026-12-24-1530-angela-fable-d366-fellagen.md`

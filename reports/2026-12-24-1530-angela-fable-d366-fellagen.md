@@ -44,6 +44,14 @@ Knapparna under en misslyckad läsning har id `say.material.photo`, `say.materia
 - **Två byggfel på vägen, mina:** ett gammalt `refill:`-argument i scenen `repSayServerNo` (bygge 51613353016), och Säg-kortets modifierarkedja som kompilatorn inte hann typkolla (51623906480). Rättat: ark, väljare och felraderna ligger i `withSheets(_:)` och `noticingMaterial(_:)`; samma beteende.
 - Mellan 15:30 och 18:20 UTC fick inga macOS-jobb i repot någon runner (avbrutna efter ~15 min i kön), inte koden.
 
+## Tillägg 2026-12-24 20:10: Kellys ord (§25b), i `next` 74ea2d2a
+
+- Läsningen en: "Audio to your AirPods stopped. Tap play when they're back." (sv oförändrad). Provets huvudrad en: "Audio to your AirPods stopped."
+- Provets undertext när AirPods försvann: "Sätt tillbaka dem och tryck en gång för att fortsätta." / "Put them back in and press once to continue." (annars som förut "Tryck på AirPods för att fortsätta"), även i den kompakta raden.
+- "Ljudet kunde inte göras. Tryck på spela för att försöka igen." / "The audio couldn't be made. Tap play to try again."; kortraden "Ljudet kunde inte göras". `Ke111PlayerTests` följer med.
+- Kvar i kärnan (Schrute): `PhoneLine.line` i örat säger "Ljudet gick inte att göra. Öppna EarMind." — rad i hennes kö.
+- iOS build 51652329194 grön (**verified in CI**); bilder 17 Pro sv/en, `fable/screens-d366-k-1` (run 51652446416) — **verified in picture, simulator**.
+
 ## Testresultat
 
 - iOS build 51601728305 (före merge och hårt mellanslag): **grön** — **verified in CI**.
