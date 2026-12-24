@@ -610,7 +610,7 @@ struct SayInAirPodsField: View {
         var sound: SaySound
     }
 
-    var body: some View { watchingShares(wholeField) }
+    var body: some View { watchingShares(withSheets(noticingMaterial(wholeField))) }
 
     /// D364: the card for a recording or a video closes when its clip is on the band; VoiceOver hears that it was added.
     static func announceAdded() {
@@ -701,18 +701,6 @@ struct SayInAirPodsField: View {
         .task { if SayText.stagedMotion { await runMotionDemo() } }
         #endif
         .onChange(of: sound) { refused = nil; canRetry = false }
-        // Kelly §25.3 (D366): the focus stays on the field, so the line under it is read out when it comes.
-        .onChange(of: materialNote) { _, note in
-            if let note { AccessibilityNotification.Announcement(note).post() }
-        }
-        // D366 (Schrute's `shareFailed`): a share that could not be read is said once, on the card, with Klistra in
-        // right under the line.
-        .onChange(of: model.shareFailed, initial: true) { _, line in
-            guard let line else { return }
-            materialNote = line
-            materialStep = nil
-            model.dismissShareFailed()
-        }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { cardWidth = $0 }
         // The row above the keyboard. It is set here, outside the card: inside it the row took the card's own
         // look (always dark, light ink, monospaced), and its words could not be read on the row's glass when the
@@ -790,6 +778,28 @@ struct SayInAirPodsField: View {
             model.writer?.clearNote() // A175: the line about who wrote it belongs to the text as it was written
             if !new.isEmpty { cleared = nil } // Ke111 §3: Ångra gives back what ✕ took, until something else is written
         }
+    }
+
+    /// D366: split out of `wholeField`, so the compiler can type-check the chain in reasonable time.
+    private func noticingMaterial(_ view: some View) -> some View {
+        view
+        // Kelly §25.3 (D366): the focus stays on the field, so the line under it is read out when it comes.
+        .onChange(of: materialNote) { _, note in
+            if let note { AccessibilityNotification.Announcement(note).post() }
+        }
+        // D366 (Schrute's `shareFailed`): a share that could not be read is said once, on the card, with Klistra in
+        // right under the line.
+        .onChange(of: model.shareFailed, initial: true) { _, line in
+            guard let line else { return }
+            materialNote = line
+            materialStep = nil
+            model.dismissShareFailed()
+        }
+    }
+
+    /// The sheets, pickers and the link alert of the card (split out of `wholeField`, D366).
+    private func withSheets(_ view: some View) -> some View {
+        view
         // A116: the camera for notes, and A171: the text of the photos, read on the phone, to correct before it
         // goes into the field.
         .sheet(isPresented: $isTakingPhotos, onDismiss: checkTakenPages) { camera.ignoresSafeArea() }
