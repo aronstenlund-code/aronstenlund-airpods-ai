@@ -164,6 +164,8 @@ struct D353OscarFixesTests {
         #expect(model.flashcards.progress(for: exam.id) != nil)
         model.accountWiped()
         #expect(model.flashcards.progress(for: exam.id) == nil, "entry(for:) counts the cards of any exam, so progress is what tells")
+        let reopened = FlashcardStore(file: model.store.flashcardsURL) // Oscar D364: the file too, not only memory
+        #expect(reopened.progress(for: exam.id) == nil)
     }
 
     /// Oscar N6 (1): an exam that leaves the phone another way (another phone, the server, the quota) takes its
@@ -181,6 +183,7 @@ struct D353OscarFixesTests {
         model.removeLocally(exam.id)
         #expect(model.store.drill(exam.id) == nil)
         #expect(model.flashcards.progress(for: exam.id) == nil)
+        #expect(FlashcardStore(file: model.store.flashcardsURL).progress(for: exam.id) == nil)
     }
 
     // MARK: Finding 6: a line in the ear after 20 s
