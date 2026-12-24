@@ -92,9 +92,21 @@ final class IPadWidthTests: XCTestCase {
         pause(1)
         field.typeText("Hund betyder dog.")
         pause(2)
-        let add = app.descendants(matching: .any).matching(identifier: "say.band.addText").firstMatch
-        if !add.exists { log.append("\(name): OKLART: say.band.addText did not show") }
+        // Fable 2026-12-24: with the keyboard up one "Lägg till" must be reachable: the card's button, or the one in the
+        // row above the keyboard (`say.band.addText.keyboard`) when the card's is behind it.
+        let card = app.descendants(matching: .any).matching(identifier: "say.band.addText").firstMatch
+        let above = app.descendants(matching: .any).matching(identifier: "say.band.addText.keyboard").firstMatch
         check(name, title + ", lägger till text")
+        let cardUsable = card.exists && card.isHittable, aboveUsable = above.exists && above.isHittable
+        log.append("  Lägg till: card \(cardUsable), above the keyboard \(aboveUsable)"
+                   + (aboveUsable ? " ('\(above.label)')" : ""))
+        if !cardUsable && !aboveUsable { faults.append("\(name): no 'Lägg till' can be tapped with the keyboard up"); return }
+        (aboveUsable ? above : card).tap()
+        pause(2)
+        let added = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Hund betyder dog'")).firstMatch
+        log.append("  after the tap: the text is on the band \(added.exists), keyboard up \(app.keyboards.firstMatch.exists)")
+        if !added.exists { faults.append("\(name): the text did not reach the band") }
+        check(name + "-tillagd", title + ", tillagd")
     }
 
     private func narrow(_ scene: String) {
