@@ -123,8 +123,8 @@ enum PlayerLook {
     /// D340 (Angela Schrute's D346): no sound could be made, not even by the phone's own voice. The ear was told
     /// "Ljudet gick inte att göra. Öppna EarMind." and the text is paused; the screen says what to do now (one
     /// press, or the play button, tries again). The card on Start has room for the first half only.
-    static var noSoundLine: String { String(localized: "Ljudet gick inte att göra. Tryck på spela för att försöka igen.") }
-    static var noSoundShort: String { String(localized: "Ljudet gick inte att göra") }
+    static var noSoundLine: String { String(localized: "Ljudet kunde inte göras. Tryck på spela för att försöka igen.") }
+    static var noSoundShort: String { String(localized: "Ljudet kunde inte göras") }
     /// What stands above the buttons while the text is paused: why, when the sound is the reason; else where it
     /// goes on from.
     static func pausedLine(noSound: Bool, lostOutput: Bool = false) -> String {
@@ -133,6 +133,8 @@ enum PlayerLook {
     /// D366: iOS paused because the sound's way went (AirPods disconnected, or one taken out; Schrute's note). The
     /// words say what was heard, not why, so they are right either way.
     static var lostOutputTitle: String { String(localized: "Ljudet till dina AirPods försvann.") }
+    /// Kelly §25b: under the exam player's line, what to do (not "press the AirPods", which are what went).
+    static var lostOutputNext: String { String(localized: "Sätt tillbaka dem och tryck en gång för att fortsätta.") }
     static var lostOutputLine: String { String(localized: "Ljudet till dina AirPods försvann. Tryck på spela när de är tillbaka.") }
     static var endTitle: String { String(localized: "Slut på texten") }
     static func endLine(title: String) -> String { String(localized: "Du har lyssnat på hela \(title).") }

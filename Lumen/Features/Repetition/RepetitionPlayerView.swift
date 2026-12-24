@@ -57,7 +57,8 @@ struct RepetitionPlayerView: View {
     private func compactLine(_ player: RepetitionPlayer) -> some View {
         Group {
             if player.isPaused {
-                Text("Tryck på AirPods för att fortsätta")
+                if player.pausedForLostOutput { Text(verbatim: PlayerLook.lostOutputNext) } // Kelly §25b
+                else { Text("Tryck på AirPods för att fortsätta") }
             } else {
                 switch player.phase {
                 case .thinking:
@@ -287,7 +288,8 @@ struct RepetitionPlayerView: View {
                     .onChange(of: player.pausedForLostOutput, initial: true) { _, lost in
                         if lost { AccessibilityNotification.Announcement(PlayerLook.lostOutputTitle).post() }
                     }
-                Text("Tryck på AirPods för att fortsätta")
+                // Kelly §25b: the AirPods that went cannot be pressed; the line says to put them back first.
+                Text(verbatim: player.pausedForLostOutput ? PlayerLook.lostOutputNext : String(localized: "Tryck på AirPods för att fortsätta"))
                     .font(.title3.bold())
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
