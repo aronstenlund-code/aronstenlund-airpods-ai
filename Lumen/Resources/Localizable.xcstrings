@@ -1060,24 +1060,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "%lld av %lld frågor kvar den här månaden": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "%lld of %lld questions left this month"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld av %lld frågor kvar den här månaden"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "%lld av %lld klara": {
       "extractionState": "manual",
       "localizations": {
@@ -6591,42 +6573,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Du har inga frågor kvar den här månaden.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "You have no questions left this month."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du har inga frågor kvar den här månaden."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 %@.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "You have no questions left this month. You can make new questions from %@ 1."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 %@."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Du har inga krediter kvar. Nya krediter kommer den 1 %@.": {
       "extractionState": "manual",
       "localizations": {
@@ -10196,24 +10142,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Fylls på den %lld %@.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Refills on %2$@ %1$lld."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fylls på den %lld %@."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Färdiga svar på intervjufrågor": {
       "extractionState": "manual",
       "localizations": {
@@ -12650,24 +12578,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inga fel sedan appen startade."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Inga frågor kvar den här månaden.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "No questions left this month."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inga frågor kvar den här månaden."
           }
         }
       },

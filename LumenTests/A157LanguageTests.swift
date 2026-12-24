@@ -109,10 +109,7 @@ import Testing
     @Test func valuesStandInTheEnglishTextToo() throws {
         let fits = try #require(text("Krediterna räcker till %@.", in: "en"))
         #expect(String(format: fits, "5 questions") == "Your credits cover 5 questions.")
-        let refill = try #require(text("Fylls på den %lld %@.", in: "en"))
-        #expect(String(format: refill, 1, "December") == "Refills on December 1.")
         #expect(CreditText.examFits(5) == "Krediterna räcker till 5 frågor.") // Swedish as before
-        #expect(RepetitionModel.refillLine("2026-12-01") == "Fylls på den 1 december.")
     }
 
     @Test func numbersAndDaysFollowTheLanguage() throws {
@@ -152,6 +149,6 @@ import Testing
         #expect(HelpPlace.guess(question: "Hur fungerar trycken?", answer: "") == .controls)
         #expect(HelpPlace.guess(question: "How do I share a quiz?", answer: "") == .share)
         let said = "Not enough credits. New credits on December 1."
-        #expect(SaidText.refusalLine(problem: said, quotaExceeded: true, refill: "Fylls på den 1 december.") == said)
+        #expect(SaidText.refusalLine(problem: said, quotaExceeded: true) == said)
     }
 }

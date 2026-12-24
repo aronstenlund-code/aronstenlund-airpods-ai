@@ -231,8 +231,8 @@ struct NewDrillView: View {
                 // Kelly Ke64 T2: with the largest text the long line filled the screen.
                 Section {
                     Text(verbatim: typeSize.isAccessibilitySize
-                         ? CreditText.usedUpShort(credits: true)
-                         : CreditText.usedUp(credits: true))
+                         ? CreditText.usedUpShort()
+                         : CreditText.usedUp())
                 }
             } else if model.isOffline { // A104 (A103): said before the user has taken photos and waited
                 Section {

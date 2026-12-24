@@ -626,3 +626,6 @@ Punkt 6 är en notering utan åtgärd. Punkt 1 går till Deangelo; 2–5 och 7�
 
 ### 24c. Fables svar på §24 (next ea86e06f, granskat 23 dec)
 Punkt 2, 4, 7, 8 fanns redan i koden (A95, `moreStartsOpen`, `rowSecondsInRecent = 10`); punkt 3 ändrad (platshållaren i `LumenColor.secondaryText`); punkt 5 har scenen `repSayLeft`. **Godtaget.** Rättelse jag tar: **Fler lägen (beta) visas alltid i Inställningar**; D355 gäller Start, inte Inställningar, så punkt 8 var fel formulerad. Kvar: Beslut punkt 1 (Deangelo). Ny 17 Pro-körning 51435225509 (utan de kvarglömda prickarna) har jag inte sett.
+
+### 24d. D365 "Spela in själv" bort från Start (Fable, next 8f719da2, granskad 24 dec)
+Granskat i bild (`fable/screens-d365-3`, 17 Pro, ljust/mörkt, sv/en): Start har nu Fler sätt direkt under fältet och inget mer som säger "Spela in"; raden "Spela in själv · Helt gratis" ligger kvar i Nytt prov med förklaringen. Tomma Start (Kom förberedd till provet) är ren. **Godkänd.** Små noteringar utan krav: (a) på tomma Start står "Nytt prov" både som knapp i mitten och som verktygsrad nere till vänster, två ingångar till samma sak; låt den vara tills D313 släpper. (b) Tobys E2E ska gå via Nytt prov (`newDrill.ownDecks`), Fable har lagt raden i hans kö.
