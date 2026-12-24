@@ -163,17 +163,13 @@ import Testing
 
     // MARK: A130 (D212): Aron's phone 13:48, Spela did nothing when the server said 402
 
-    @Test func aRefusedSpelaSaysTheServersWordsAndWhenItIsFilledUp() {
-        let k64 = "Du har gjort 14 av 15 frågor med ljud den här månaden."
-        #expect(SaidText.refusalLine(problem: k64, quotaExceeded: true, refill: "Fylls på den 1 december.")
-                == "Du har gjort 14 av 15 frågor med ljud den här månaden. Fylls på den 1 december.")
-        #expect(SaidText.refusalLine(problem: k64 + " Fylls på den 1 december.", quotaExceeded: true, refill: "Fylls på den 1 december.")
-                == k64 + " Fylls på den 1 december.", "not said twice")
-        #expect(SaidText.refusalLine(problem: nil, quotaExceeded: true, refill: nil) == "Du har inga frågor kvar den här månaden.")
-        #expect(SaidText.refusalLine(problem: nil, quotaExceeded: false, refill: "Fylls på den 1 december.")
+    @Test func aRefusedSpelaSaysTheServersWords() {
+        // D365 (D351): the server's line is said as it is; without one, credits (never the month's questions).
+        let server = "Det här kostar 764 krediter. Du har 312 kvar. Nya krediter 1 december."
+        #expect(SaidText.refusalLine(problem: server, quotaExceeded: true) == server)
+        #expect(SaidText.refusalLine(problem: nil, quotaExceeded: true) == "Inga krediter kvar.")
+        #expect(SaidText.refusalLine(problem: nil, quotaExceeded: false)
                 == "Det gick inte att spela just nu. Försök igen om en stund.", "never silent")
-        #expect(RepetitionModel.refillLine("2026-12-01") == "Fylls på den 1 december.")
-        #expect(RepetitionModel.refillLine(nil) == nil)
     }
 
     @Test func theTextIsCountedWithTheServersNumber() {
@@ -199,7 +195,7 @@ import Testing
 
         let first = try #require(await model.say("1918: Vapenstillestånd den 11 november.", repeatMinutes: 10))
         #expect(!model.showsPlayer, "nothing plays")
-        #expect(model.sayRefusal(first)?.hasPrefix("Du har inga frågor kvar den här månaden.") == true, "the server's words (K64)")
+        #expect(model.sayRefusal(first)?.hasPrefix("Du har inga frågor kvar den här månaden.") == true, "the server's words (K64), as they are")
         let second = try #require(await model.say("1918: Vapenstillestånd den 11 november.", repeatMinutes: 10))
         _ = await model.say("1918: Vapenstillestånd den 11 november.", repeatMinutes: 10)
         for _ in 0..<50 where audio.preparing.contains(first.id) { try? await Task.sleep(for: .milliseconds(2)) }
@@ -231,7 +227,8 @@ import Testing
         let odd = try JSONDecoder().decode(DrillQuota.self, from: Data(#"{"unit":"chars","limit":1500,"used":0,"remaining":1500,"prices":{"unit":"chars"}}"#.utf8))
         #expect(odd.left == 1500 && odd.prices == nil, "a price table this app cannot read does not take the number with it")
         let old = try JSONDecoder().decode(DrillQuota.self, from: Data(#"{"used":3,"limit":15,"left":12}"#.utf8))
-        #expect(!old.isCredits && old.left == 12 && old.line == "12 av 15 frågor kvar den här månaden", "a server that counts questions")
+        #expect(!old.isCredits && old.left == 12 && old.line == "12 av 15 krediter kvar den här månaden",
+                "D365: a server that still counts questions is said in credits; the questions' words are gone")
     }
 
     @Test func theWordsAreKellysAndTheNumbersTheServers() {
@@ -246,7 +243,7 @@ import Testing
                 == "En text på 764 tecken kostar 764 krediter. Du får 1\u{00A0}500 krediter varje månad. Nya krediter den 1 december. Oanvända krediter sparas inte.")
         // The server's own line at 402 is said as it is; nothing is added to it.
         let server = "Det här kostar 764 krediter. Du har 312 kvar. Nya krediter 1 december."
-        #expect(SaidText.refusalLine(problem: server, quotaExceeded: true, refill: "Fylls på den 1 december.") == server)
+        #expect(SaidText.refusalLine(problem: server, quotaExceeded: true) == server)
     }
 
     @Test func theExamKeepsWhatTheServerSaysStartingCosts() throws {

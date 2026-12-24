@@ -41,7 +41,7 @@ import Testing
 
     @Test func theMonthsLimitLine() {
         let quota = DrillQuota(used: 12, limit: 15, per: "month", resets: "2026-12-01")
-        #expect(quota.line == "3 av 15 frågor kvar den här månaden")
+        #expect(quota.line == "3 av 15 krediter kvar den här månaden", "D365: always in credits")
         #expect(DrillQuota(used: 20, limit: 15, per: nil, resets: nil).left == 0)
     }
 

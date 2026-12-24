@@ -203,6 +203,14 @@ struct SettingsView: View {
             }
         }
         .lumenForm() // D86: the new look, no capitals over headings
+        // Toby D360 (51370095016): on the Section, a section with two rows, the sheet was given to each row and the
+        // two fought (Inställningar closed, or the sheet came and went). On the list it is one sheet.
+        .sheet(isPresented: $showsReadingVoices) {
+            if let repetition = model.repetition {
+                SayVoicesSheet(model: repetition, chosen: $readingVoice, mix: $readingMixVoices)
+            }
+        }
+        .task { await model.repetition?.loadSayVoices() }
         .navigationTitle("Inställningar")
         .navigationBarTitleDisplayMode(.inline)
         .task { await model.voices.refreshIfNeeded() }
@@ -244,8 +252,6 @@ struct SettingsView: View {
                      ? "Rösten läser så långsamt den kan, och resten blir pauser."
                      : "Hur fort EarMind läser upp. Gäller nästa uppspelning.") // Kelly §22: what plays next reads it
             }
-            .sheet(isPresented: $showsReadingVoices) { SayVoicesSheet(model: repetition, chosen: $readingVoice, mix: $readingMixVoices) }
-            .task { await repetition.loadSayVoices() }
         }
     }
 

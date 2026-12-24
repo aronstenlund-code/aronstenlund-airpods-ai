@@ -35,9 +35,7 @@ import Testing
 @MainActor
 @Suite struct Ke91RepetitionCreditTests {
     @Test func runningOutSaysCreditsOnACreditAccount() {
-        #expect(CreditText.usedUpShort(credits: true) == "Inga krediter kvar.")
-        #expect(CreditText.usedUpShort(credits: false) == "Inga frågor kvar den här månaden.")
-        #expect(CreditText.usedUp(credits: true).hasPrefix("Du har inga krediter kvar. Nya krediter kommer den 1 "))
-        #expect(CreditText.usedUp(credits: false).hasPrefix("Du har inga frågor kvar den här månaden."))
+        #expect(CreditText.usedUpShort() == "Inga krediter kvar.")
+        #expect(CreditText.usedUp().hasPrefix("Du har inga krediter kvar. Nya krediter kommer den 1 "))
     }
 }

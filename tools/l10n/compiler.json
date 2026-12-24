@@ -1596,11 +1596,6 @@
 {
 "comment": "",
 "file": "CreditsViews",
-"key": "Fylls på den %lld %@."
-},
-{
-"comment": "",
-"file": "CreditsViews",
 "key": "Visar vad som kostar vad"
 },
 {
@@ -2051,11 +2046,6 @@
 {
 "comment": "",
 "file": "Drill",
-"key": "Du har inga frågor kvar den här månaden."
-},
-{
-"comment": "",
-"file": "Drill",
 "key": "Det gick inte att spela just nu. Försök igen om en stund."
 },
 {
@@ -2066,17 +2056,7 @@
 {
 "comment": "",
 "file": "Drill",
-"key": "Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 %@."
-},
-{
-"comment": "",
-"file": "Drill",
 "key": "Inga krediter kvar."
-},
-{
-"comment": "",
-"file": "Drill",
-"key": "Inga frågor kvar den här månaden."
 },
 {
 "comment": "",
@@ -2207,11 +2187,6 @@
 "comment": "",
 "file": "DrillCloud",
 "key": "%@ av %@ krediter kvar den här månaden"
-},
-{
-"comment": "",
-"file": "DrillCloud",
-"key": "%lld av %lld frågor kvar den här månaden"
 },
 {
 "comment": "",
@@ -2682,11 +2657,6 @@
 "comment": "",
 "file": "DrillView",
 "key": "Spelas i dina AirPods. Mikrofonen används inte."
-},
-{
-"comment": "",
-"file": "DrillView",
-"key": "Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 %@."
 },
 {
 "comment": "",
@@ -8162,11 +8132,6 @@
 "comment": "",
 "file": "RepetitionModel",
 "key": "Delning går inte just nu."
-},
-{
-"comment": "",
-"file": "RepetitionModel",
-"key": "Fylls på den %lld %@."
 },
 {
 "comment": "",

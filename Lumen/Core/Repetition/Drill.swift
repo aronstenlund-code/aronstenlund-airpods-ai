@@ -541,13 +541,12 @@ enum SaidText {
     }
 
     /// A130 (D212): what stands under the field when Spela did not start anything.
-    static func refusalLine(problem: String?, quotaExceeded: Bool, refill: String?) -> String {
+    /// D365 (D351): in credits only; the server's own line already says when they come ("Nya krediter 1 december.").
+    static func refusalLine(problem: String?, quotaExceeded: Bool) -> String {
         let said = (problem ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        let base = said.isEmpty ? (quotaExceeded ? String(localized: "Du har inga frågor kvar den här månaden.") : String(localized: "Det gick inte att spela just nu. Försök igen om en stund.")) : said
-        // A131 (K90): in credits the server's own line already says when ("Nya krediter 1 december.").
-        guard quotaExceeded, let refill, !base.contains(refill), !base.contains("Nya krediter"),
-              !base.contains("New credits") else { return base } // A157 (K114): the server's line in either language
-        return "\(base) \(refill)"
+        guard said.isEmpty else { return said }
+        return quotaExceeded ? String(localized: "Inga krediter kvar.")
+            : String(localized: "Det gick inte att spela just nu. Försök igen om en stund.")
     }
 
     static func title(_ text: String) -> String {
@@ -562,15 +561,12 @@ enum SaidText {
 /// A131 (D213, Aron 2026-11-17; Kelly Ke71): the month in credits. 1 credit = 1 character of new sound, repeating and
 /// sound that already exists cost nothing. Every number comes from the server; these are only the words.
 enum CreditText {
-    /// Ke91 (Kelly): an account that counts credits hears about credits, never about "questions this month".
-    @MainActor static func usedUp(credits: Bool) -> String {
-        credits ? String(localized: "Du har inga krediter kvar. Nya krediter kommer den 1 \(ChatGPTImportView.nextMonth()).")
-            : String(localized: "Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 \(ChatGPTImportView.nextMonth()).")
+    /// Ke91 (Kelly): running out is said in credits, never as "questions this month" (D365: the only way now).
+    @MainActor static func usedUp() -> String {
+        String(localized: "Du har inga krediter kvar. Nya krediter kommer den 1 \(ChatGPTImportView.nextMonth()).")
     }
 
-    @MainActor static func usedUpShort(credits: Bool) -> String {
-        credits ? String(localized: "Inga krediter kvar.") : String(localized: "Inga frågor kvar den här månaden.")
-    }
+    @MainActor static func usedUpShort() -> String { String(localized: "Inga krediter kvar.") }
 
     /// "1 236": thousands with a space that does not break the line.
     static func number(_ n: Int) -> String {

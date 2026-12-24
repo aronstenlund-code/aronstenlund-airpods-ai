@@ -271,7 +271,7 @@ struct ChatGPTImportView: View {
 
     private func save(_ found: ChatGPTImport) {
         guard let saved = model.saveImport(found, title: title, grade: grade, voice: voice, into: drill) else {
-            note = CreditText.usedUp(credits: model.quota?.isCredits == true) // D155, Ke91
+            note = CreditText.usedUp() // D155, Ke91
             return
         }
         onSaved(saved)

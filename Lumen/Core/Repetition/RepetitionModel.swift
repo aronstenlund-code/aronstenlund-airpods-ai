@@ -1063,22 +1063,13 @@ final class RepetitionModel {
     #endif
 
     /// A130 (D212): a Spela that did not open the player is never silent. The server's own words when it refused
-    /// (the month's questions, K64), with when they are filled up; else the sound's problem, else a plain line.
+    /// (K64, its line says when new credits come); else the sound's problem, else a plain line (D365: in credits).
     func sayRefusal(_ drill: Drill) -> String? {
         guard !showsPlayer, !isSayingOnCard else { return nil }
         let latest = store.drill(drill.id) ?? drill
-        return SaidText.refusalLine(problem: audio.problem(for: latest), quotaExceeded: quotaExceeded(latest),
-                                    refill: quota?.isCredits == true ? nil : Self.refillLine(quota?.resets))
+        return SaidText.refusalLine(problem: audio.problem(for: latest), quotaExceeded: quotaExceeded(latest))
     }
 
-    /// "Fylls på den 1 december." from the server's "2026-12-01".
-    nonisolated static func refillLine(_ resets: String?) -> String? {
-        let parts = (resets ?? "").split(separator: "-").compactMap { Int($0) }
-        guard parts.count == 3, (1...12).contains(parts[1]), (1...31).contains(parts[2]) else { return nil }
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.locale = AppLanguage.current.locale // A157: the month in the app's language
-        return String(localized: "Fylls på den \(parts[2]) \(calendar.monthSymbols[parts[1] - 1]).")
-    }
 
     /// A135 (D219.1): the same line of text has the same sound on the server (the same voice), so a part whose exact
     /// text another exam on this phone already has the sound for is given that file. When every part has one, Spela
@@ -1471,12 +1462,10 @@ final class RepetitionModel {
     /// D175: Antal frågor goes up to what is left this month (the server never makes more).
     var newDrillQuestionRange: ClosedRange<Int> {
         guard let quota, !quota.isUsedUp else { return DrillSettings.questionRange }
-        if quota.isCredits {
-            // A154: the credits are not questions. The stepper stops at what they cover, when the server has said it.
-            guard let fits = newDrillFits, let room = knownExamRoom, fits >= room.minQuestions else { return DrillSettings.questionRange }
-            return DrillSettings.questionRange.lowerBound...max(DrillSettings.questionRange.lowerBound, fits)
-        }
-        return 1...max(1, min(DrillSettings.questionRange.upperBound, quota.left))
+        // A154: the credits are not questions. The stepper stops at what they cover, when the server has said it.
+        // D365 (D351): there is no count of the month's questions any more.
+        guard let fits = newDrillFits, let room = knownExamRoom, fits >= room.minQuestions else { return DrillSettings.questionRange }
+        return DrillSettings.questionRange.lowerBound...max(DrillSettings.questionRange.lowerBound, fits)
     }
 
     /// D175: nothing left this month, shown in Nytt prov before Skapa frågor (the server's words, K61).
