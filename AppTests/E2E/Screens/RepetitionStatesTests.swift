@@ -10,6 +10,7 @@ import XCTest
 ///   `repHelpTryUsedUp` says "Inga krediter kvar." and `repCredits` shows 1 236 credits, no "Frågor kvar".
 /// - (3) D176: `repLength` shows "Lite längre än vanligt" and "Mycket lång" on the question rows, `repLengthEdit` the
 ///   note in the editor. Generated questions are nearly always normal (Oscar O60: 57/58), so a real one is rare.
+/// - (5) D366: the fault lines and their buttons (`say.material.*`), and lost AirPods in both players.
 /// - (4) K62/A100: `repSoundProblem` and `repHomeSoundProblem` show "Uppläsningen är tillfälligt avstängd" (A112, D200; before: "Ljudet kan inte göras just nu") and no frozen
 ///   "Ljud: x av y klara". Test accounts get fake audio (K62b), so the real error cannot be caused from a test.
 /// These are staged states: they show what the views do with the value, not that the server sends it.
@@ -36,6 +37,22 @@ final class RepetitionStatesTests: XCTestCase {
         check("repLengthEdit", "(3) editor of a very long question", has: ["Frågan och svaret är mycket långa*"], hasNot: [])
         check("repSoundProblem", "(4) question list when the sound cannot be made", has: ["*Uppläsningen är tillfälligt avstängd*"], hasNot: ["Ljud: * av * klara", "*Ljudet kan inte göras just nu*"])
         check("repHomeSoundProblem", "(4) Start when the sound cannot be made", has: ["*Uppläsningen är tillfälligt avstängd*"], hasNot: ["Ljud: * av * klara", "*Ljudet kan inte göras just nu*"])
+        // D366 (Angela Fable, acf981a0): the fault lines on the Säg card, each with its button, and the lost AirPods in
+        // both players. Staged scenes: the line and the button are shown; what the button then does is not tried here.
+        check("repSayServerNo", "(5) the server said no: Försök igen (D366)", has: ["Försök igen"], hasNot: [],
+              ids: ["say.material.retry"])
+        check("repSayLinkOffline", "(5) a link without a network: Försök igen", has: ["Försök igen"], hasNot: [],
+              ids: ["say.material.retry"])
+        check("repSayNoText", "(5) a PDF without text: Fota sidorna", has: ["*Fota sidorna i stället*"], hasNot: [],
+              ids: ["say.material.photo"])
+        check("repSayCamera", "(5) the camera refused: Öppna Inställningar", has: ["*får inte använda kameran*"], hasNot: [],
+              ids: ["say.material.settings"])
+        check("repSayShareFailed", "(5) what was shared could not be read", has: ["Det du delade gick inte att läsa*"], hasNot: [])
+        check("repSayCut", "(5) a text that was too long", has: ["Texten var för lång*"], hasNot: [])
+        check("repTextLostOutput", "(5) lost AirPods in the reading player",
+              has: ["Ljudet till dina AirPods försvann. Tryck på spela när de är tillbaka."], hasNot: [])
+        check("repPausedLostOutput", "(5) lost AirPods in the quiz player", has: ["Ljudet till dina AirPods försvann."],
+              hasNot: ["Pausad"])
         let summary = XCTAttachment(string: (["T23 states (Debug scenes, simulator, not a device)", ""] + lines).joined(separator: "\n") + "\n")
         summary.name = "t23-states-log"
         summary.lifetime = .keepAlways
@@ -103,7 +120,8 @@ final class RepetitionStatesTests: XCTestCase {
     }
 
     /// Launches a scene and looks for texts. A pattern with * matches any text (as in a shell glob).
-    private func check(_ scene: String, _ what: String, has: [String], hasNot: [String], hasAny: [String] = []) {
+    private func check(_ scene: String, _ what: String, has: [String], hasNot: [String], hasAny: [String] = [],
+                       ids: [String] = []) {
         let app = XCUIApplication()
         app.launchArguments = ["-LumenScreenshot", scene, "-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE"]
         // A184 (D299/D303): a saved yes to third-party AI, so no sheet here (T70 tests the sheet).
@@ -112,6 +130,7 @@ final class RepetitionStatesTests: XCTestCase {
         RunLoop.current.run(until: Date().addingTimeInterval(2.5))
         let tree = app.debugDescription
         var texts = Self.labels(in: tree)
+        let shown = ids.filter { app.descendants(matching: .any).matching(identifier: $0).firstMatch.waitForExistence(timeout: 3) }
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "t23-\(scene)"
         shot.lifetime = .keepAlways
@@ -124,6 +143,9 @@ final class RepetitionStatesTests: XCTestCase {
             texts += Self.labels(in: app.debugDescription).filter { !texts.contains($0) }
         }
         var problems: [String] = []
+        for id in ids where !shown.contains(id) {
+            problems.append("no element \(id)")
+        }
         for pattern in has where !texts.contains(where: { Self.matches($0, pattern) }) { problems.append("missing '\(pattern)'") }
         for pattern in hasNot {
             if let found = texts.first(where: { Self.matches($0, pattern) }) { problems.append("has '\(found)'") }
