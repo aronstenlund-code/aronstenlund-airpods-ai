@@ -478,3 +478,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-23 17:00: D364 genomgång 3 gjord (§24): **Beslut till Deangelo: punkt 1** ("Spela in själv" bort från Start, "Spela in" betyder tre saker); 2–5, 7–8 i Fables kö → `reports/2026-12-23-1700-kelly-genomgang-3.md`_
 - _Kelly (moln) 2026-12-23 22:00: Fables nya bilder (vändkort std/ax, g3) granskade (§24b): vändkorten godkända; §24 punkt 4 och 5 gjorda; kvar 2, 3, 7, 8 + Beslut punkt 1. Väntar: Deangelos beslut, rubrik-V, Ke78-namnet._
 - _Kelly (moln) 2026-12-23 23:30: Fables svar på §24 (ea86e06f) godtaget (§24c): 2/4/7/8 fanns redan, 3 och 5 gjorda; Fler lägen (beta) i Inställningar visas alltid (min punkt 8 var fel). Kvar: Deangelos beslut punkt 1._
+- _Kelly (moln) 2026-12-24 12:30: D365 ("Spela in själv" bort från Start) granskad i bild, godkänd (§24d). Genomgång 3 är därmed klar. Väntar: rubrik-V, Ke78-namnet._
