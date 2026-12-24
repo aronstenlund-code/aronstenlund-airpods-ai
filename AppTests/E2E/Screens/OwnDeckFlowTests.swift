@@ -205,6 +205,8 @@ final class OwnDeckFlowTests: XCTestCase {
                 log.append("typed '\(text)' into \(field.identifier)\(attempt > 1 ? " (attempt \(attempt))" : "")")
                 return true
             }
+            // 51580873922: the second card's Svar got no focus with the question's keyboard up. Put it down and tap again.
+            keyboardDown()
         }
         log.append("MISS: \(field.identifier) never got the keyboard")
         return false
@@ -227,8 +229,17 @@ final class OwnDeckFlowTests: XCTestCase {
     }
 
     private func credits() -> String? {
-        let capsule = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'krediter kvar' OR label CONTAINS[c] 'kredit kvar'")).firstMatch
-        return capsule.waitForExistence(timeout: 20) ? capsule.label : nil
+        let words = NSPredicate(format: "label CONTAINS[c] 'krediter kvar' OR label CONTAINS[c] 'kredit kvar'")
+        let capsule = app.buttons.matching(words).firstMatch
+        if capsule.waitForExistence(timeout: 5) { return capsule.label }
+        // Ke111 §2 (1.1): not on Start any more; a choice in the ⋯ menu (start.more). Closed again by a tap beside it.
+        let menu = app.descendants(matching: .any).matching(identifier: "start.more").firstMatch
+        guard menu.waitForExistence(timeout: 10), menu.isHittable else { return nil }
+        menu.tap()
+        let line = capsule.waitForExistence(timeout: 20) ? capsule.label : nil
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.75)).tap()
+        pause(1)
+        return line
     }
 
     /// The runner's network, through the script's request files (as T36).
