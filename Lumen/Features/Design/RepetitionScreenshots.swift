@@ -544,7 +544,7 @@ enum RepetitionDemo {
             switch name {
             case "repSayServerNo": // the server said no, not about credits: Försök igen
                 SayText.stagedForScreenshots = said
-                SayText.stagedRefusal = SaidText.refusalLine(problem: nil, quotaExceeded: false, refill: nil)
+                SayText.stagedRefusal = SaidText.refusalLine(problem: nil, quotaExceeded: false)
                 SayText.stagedRetry = true
             case "repSayLinkOffline": // a link without a network
                 SayText.stagedForScreenshots = nil
