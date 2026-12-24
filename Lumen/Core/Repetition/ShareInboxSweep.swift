@@ -32,6 +32,8 @@ extension ShareInbox {
         var folders = 0
         var finished = 0
         var unreadable: [String] = []
+        /// D366: the folders behind `unreadable`, so the app can remove them once it has said so.
+        var unreadableFolders: [URL] = []
         var tooOld = 0
         /// Seconds from the newest finished share's date (`item.json`) to the app's clock; negative if it is ahead.
         var newestAge: TimeInterval?
@@ -49,6 +51,7 @@ extension ShareInbox {
                 let material = try JSONDecoder().decode(SharedMaterial.self, from: Data(contentsOf: item))
                 guard material.id.uuidString == folder.lastPathComponent else {
                     look.unreadable.append("id \(material.id.uuidString.prefix(8)) in folder \(folder.lastPathComponent.prefix(8))")
+                    look.unreadableFolders.append(folder)
                     continue
                 }
                 look.finished += 1
@@ -57,8 +60,17 @@ extension ShareInbox {
                 if now.timeIntervalSince(material.date) >= Self.keptFor { look.tooOld += 1 }
             } catch {
                 look.unreadable.append(String(describing: error).prefix(160).description)
+                look.unreadableFolders.append(folder)
             }
         }
         return look
+    }
+
+    /// D366: the folders `look` could not read, removed (only those inside this inbox).
+    func remove(_ folders: [URL]) {
+        let inside = root.resolvingSymlinksInPath().standardizedFileURL.path + "/"
+        for folder in folders where folder.resolvingSymlinksInPath().standardizedFileURL.path.hasPrefix(inside) {
+            try? FileManager.default.removeItem(at: folder)
+        }
     }
 }

@@ -298,10 +298,15 @@ import Testing
         let (session, reader) = try start(source)
         session.routeChanged(reasonRaw: AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue)
         #expect(reader.isPaused && reader.pausedBySystem)
+        #expect(reader.pausedForLostOutput, "D366: the screen can say the AirPods went")
         session.routeChanged(reasonRaw: AVAudioSession.RouteChangeReason.newDeviceAvailable.rawValue)
         #expect(reader.isPaused, "AirPods back in do not start it by themselves (as music does not)")
+        #expect(reader.pausedForLostOutput, "still said until Fortsätt")
         session.press(.long)
         #expect(!reader.isPaused && session.reactivations == 1)
+        #expect(!reader.pausedForLostOutput, "D366: gone again at Fortsätt")
+        session.interruption(typeRaw: began, optionsRaw: 0)
+        #expect(reader.isPaused && !reader.pausedForLostOutput, "a call is not lost AirPods")
     }
 
     // MARK: Going on where one stopped (Ke98 §7)

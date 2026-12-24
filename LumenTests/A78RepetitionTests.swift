@@ -330,9 +330,13 @@ import Testing
         session.start(drill, tracks: Self.tracks(1))
         session.routeChanged(reasonRaw: 2) // oldDeviceUnavailable
         #expect(session.player?.isPaused == true)
+        #expect(session.player?.pausedForLostOutput == true, "D366: the screen can say the AirPods went")
         #expect(session.isActive, "paused, never ended")
         session.interruption(typeRaw: 0, optionsRaw: 1) // ended + shouldResume: only iOS's own pause comes back
         #expect(session.player?.isPaused == false)
+        #expect(session.player?.pausedForLostOutput == false, "D366: gone again when it goes on")
+        session.interruption(typeRaw: 1, optionsRaw: 0) // began: a call
+        #expect(session.player?.isPaused == true && session.player?.pausedForLostOutput == false, "a call is not lost AirPods")
     }
 
     // MARK: Angela: sound that arrives while the list plays (K46), AirPods 1/2

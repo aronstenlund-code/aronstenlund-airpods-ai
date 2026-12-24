@@ -1702,6 +1702,19 @@ final class RepetitionModel {
     /// comes back, and when the share sheet opens the app.
     private(set) var sharedWaits: UUID?
 
+    /// D366 (Fable): a share that came and could not be read (its `item.json` is broken, or the field asked for a
+    /// share that waited and got nothing). Said on the Säg card with Klistra in; nil when it is closed or a share is
+    /// taken. A missing inbox (no app group) is a build fault, not the pupil's, and only goes to the log.
+    private(set) var shareFailed: String?
+
+    func dismissShareFailed() { shareFailed = nil }
+
+    #if DEBUG
+    /// D366: picture scenes (Debug only).
+    func stageShareFailed() { shareFailed = ShareFailText.line }
+    func stageSoundCouldNotBeMade(_ id: UUID?) { soundCouldNotBeMade = id }
+    #endif
+
     func lookForShared() {
         guard let shareInbox else {
             Log.repetition.info("Share: no inbox (the app group is not there)")
@@ -1719,6 +1732,12 @@ final class RepetitionModel {
         for problem in look.unreadable {
             Log.repetition.error("Share: item.json could not be read: \(problem, privacy: .public)")
         }
+        // D366: said once. The broken folder goes, so the line does not come back each time the app opens (the
+        // extension writes item.json atomically, so a folder whose item.json cannot be read never will be).
+        if !look.unreadableFolders.isEmpty {
+            shareInbox.remove(look.unreadableFolders)
+            shareFailed = ShareFailText.line
+        }
         if waits != sharedWaits { sharedWaits = waits }
     }
 
@@ -1734,6 +1753,7 @@ final class RepetitionModel {
     func accountWiped() {
         flashcards.deleteAll() // N6: the files go with the wipe; the copy in memory goes now
         sharedWaits = nil
+        shareFailed = nil
         unplayedLoaded = true
         unplayedTexts = []
         saveUnplayed()
@@ -1810,11 +1830,14 @@ final class RepetitionModel {
     /// The Säg field takes what was shared: a text, a link, files or pages, the same things its "+" gives it. The
     /// inbox is empty afterwards, so the share is put in the field once.
     func takeShared() -> SharedToSay? {
+        let waited = sharedWaits != nil
         defer { sharedWaits = nil }
         guard let taken = shareInbox?.take(now: clock()) else {
             Log.repetition.info("Share: the field asked, nothing to take")
+            if waited { shareFailed = ShareFailText.line } // D366: it waited a moment ago and could not be taken
             return nil
         }
+        shareFailed = nil
         Log.repetition.info("Share: taken by the field (text \(taken.text?.count ?? 0, privacy: .public) characters, link \(taken.link != nil, privacy: .public), \(taken.files.count, privacy: .public) files, \(taken.pages.count, privacy: .public) pages)")
         return taken
     }
