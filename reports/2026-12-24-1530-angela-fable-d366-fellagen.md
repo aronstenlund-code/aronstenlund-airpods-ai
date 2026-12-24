@@ -35,13 +35,25 @@ Knapparna under en misslyckad läsning har id `say.material.photo`, `say.materia
 - `add(_:)` säger till när texten klipps (`SayText.cutLine`, hårt mellanslag i "40 000").
 - Två nya strängar med engelska: "Fota sidorna", raden om för lång text.
 
+## Tillägg 2026-12-24 19:40: kärnan, Kelly §25, i `next`
+
+- **AirPods försvann (Schrutes `pausedForLostOutput`):** läsningens spelare säger "Ljudet till dina AirPods försvann. Tryck på spela när de är tillbaka." (Spela står under raden). Provets spelare säger "Ljudet till dina AirPods försvann." i stället för "Pausad", med "Tryck på AirPods för att fortsätta" under. Båda läses upp av VoiceOver när de kommer. Orden: Schrute påpekade att samma signal kan komma när en AirPod tas ur, så raden säger vad eleven hör, inte "kopplades ifrån" (**untested assumption** att iOS ger signalen så). Kelly bestämmer orden.
+- **Delningen gick inte att läsa (`model.shareFailed`):** Säg-kortet visar "Det du delade gick inte att läsa. Dela det igen, eller klistra in texten." en gång; Klistra in står direkt under.
+- **Kelly §25:** hårt mellanslag i "40 000 tecknen" / "40,000 characters"; felraden är `.footnote` i `SayText.dim` (A148-testet kräver ≥ 4,5:1 ljust och mörkt); varje ny felrad på Säg-kortet läses upp (`onChange(of: materialNote)`), liksom läsningens "väntar på nätet"-rad och AirPods-raden.
+- **Nya scener:** `repSayShareFailed`, `repTextLostOutput`, `repTextNoSound`, `repPausedLostOutput`.
+- **Två byggfel på vägen, mina:** ett gammalt `refill:`-argument i scenen `repSayServerNo` (bygge 51613353016), och Säg-kortets modifierarkedja som kompilatorn inte hann typkolla (51623906480). Rättat: ark, väljare och felraderna ligger i `withSheets(_:)` och `noticingMaterial(_:)`; samma beteende.
+- Mellan 15:30 och 18:20 UTC fick inga macOS-jobb i repot någon runner (avbrutna efter ~15 min i kön), inte koden.
+
 ## Testresultat
 
-- iOS build 51601728305 (före merge och hårt mellanslag): **grön** — **verified in CI**. Efter merge: 51610470921, se STATUS.
+- iOS build 51601728305 (före merge och hårt mellanslag): **grön** — **verified in CI**.
+- iOS build 51644183650 på acf981a0 (allt, med Schrutes kärna): **grön** — **verified in CI**. Landad i `next` (acf981a0).
+- Bilder 17 Pro sv/en ljust/mörkt, de nya scenerna + repSayCut (run 51646707753, gren `fable/screens-d366-new-8`): raderna läsbara, inget klipps — **verified in picture, simulator**.
+- Bilder iPhone SE vid största text (accessibility-extra-extra-extra-large), sv/en, repSayNoNet, repSayCut, repSayNoText, repTextLostOutput (run 51649194471, gren `fable/screens-d366-ax-3`): felraden och knappen syns, "40 000" hålls ihop, inget klipps i sidled — **verified in picture, simulator**.
 - Bilder iPhone 17 Pro, sv/en, ljust/mörkt, sju scener (run 51607083300, 2f0245bf, gren `fable/screens-d366-3`): varje rad har sin knapp under sig, inget klipps; enda felet var att "40 000" bröts över två rader, rättat med hårt mellanslag — **verified in picture, simulator**.
 - Inte på telefon. Klistra in ser grå ut i bilderna eftersom simulatorns urklipp är tomt (systemets kontroll).
 
-## Kvar (kärna, Angela Schrute — hon har tagit det)
+## Kärnan (Angela Schrute) — klar och använd
 
 1. Orsak för pausen när AirPods försvinner (läsningens och provets spelare), nollställd vid Fortsätt. Sedan skriver jag "Dina AirPods kopplades ifrån." + Fortsätt.
 2. `shareFailed` på modellen när en delning inte kan läsas. Sedan visar jag raden på Säg-kortet med Klistra in.
@@ -53,5 +65,6 @@ Inga.
 
 ## Nästa session
 
-- När Schrutes kärna är i `next`: AirPods-raden och delningsraden i vyerna, scener, bilder.
-- Kelly: granska orden. Toby: de nya knapparnas id.
+- Kelly: orden "Ljudet till dina AirPods försvann." (sv/en) och bilderna `fable/screens-d366-new-8` / `-ax-3`.
+- Toby: id `say.material.photo`, `say.material.retry`, `say.material.settings`; Försök igen efter serverns nej; AirPods-pausen i båda spelarna (debug `stagePausedForLostOutput()`).
+- På telefon: ta ur en AirPod och stäng locket mitt i en uppläsning, se raden.
