@@ -5,7 +5,8 @@ Uppdrag: raderna från Deangelo (D365) och Angela Fable i `prompts/queue/toby.md
 ## Utfall
 - **T58 `testOwnDeck` grön, alla sju steg** (51589302869, verifierat i CI, simulatorn). Raden finns inte på Start, den finns i Nytt prov och öppnar samlingen. Krediterna 1,5k före och efter.
 - **T65 `testSayEasy` grön** (51576241213), den går till Spela in själv via Nytt prov.
-- **T65 `testRecordDeleteRecordAgain` röd** i samma körning: testet läste etiketten på Stoppa efter att knappen försvunnit. Rättat i testet, **inte omkört**.
+- **T65 `testRecordDeleteRecordAgain` röd** i samma körning: testet läste etiketten på Stoppa efter att knappen försvunnit. Rättat i testet, **grönt** i omkörningen 51593749164.
+- I omkörningen föll `testSayEasy` redan vid första starten (`say.question` kom inte upp, 118 s). Samma start tog 20 s i nästa test och testet var grönt i 51576241213, utan appändringar emellan. Trolig orsak: en långsam ny simulator (obevisat).
 
 ## Ändrat i mina tester
 - `OwnDeckFlowTests.openEntry()`: går via Nytt prov och blir röd om raden står kvar på Start.
