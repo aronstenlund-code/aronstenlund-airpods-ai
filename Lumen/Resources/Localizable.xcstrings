@@ -6609,24 +6609,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Du har inga frågor kvar den här månaden. Andras prov är gratis.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "You have no questions left this month. Others' quizzes are free."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du har inga frågor kvar den här månaden. Andras prov är gratis."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Du har inga frågor kvar den här månaden. Nya frågor går att göra från den 1 %@.": {
       "extractionState": "manual",
       "localizations": {

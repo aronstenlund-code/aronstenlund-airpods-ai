@@ -577,3 +577,52 @@ Granskat i bild (`angela/screens-d360`, 17 Pro, sv/en, ljust/mörkt): ordningen 
 - **Fynd 2:** **Studieplan i Fler lägen** ligger under Påminnelser och syns för alla, fast Fler lägen visas först efter första texten (D355). Flytta raden (och dess Tid) in under **Fler lägen (beta)** längst ned.
 - **Fynd 3:** sektionen **Fler lägen (beta)** syns inte i någon bild. Lägg en scen `settingsMoreModes` (rullad ned) i sv/en så den kan granskas, och samma för Toby.
 - Ej provat på telefon (rad 9ap).
+
+### 22b. Schrutes rättningar av §22 (bilder `angela/screens-d360b`, granskade 23 dec)
+Godkänd i bild (sv/en, ljust/mörkt): Röst för uppläsning har värde ("Standard") och pil; Hastighets fotnot "Hur fort EarMind läser upp. Gäller nästa uppspelning."; Fler lägen (beta) längst ned med Aktiveringsord, Läs upp svaren, Röst för svaren och Studieplan; Felsökning sist. Inga nya fynd. Ej provat på telefon (rad 9ap).
+
+### 23. Vändkorten (N6, D362; Fable, next 67ebd4c, granskad 23 dec)
+Granskat i bild: 17 Pro och iPad Air 13", sv/en, ljust/mörkt (`fable/screens-vandkort-17pro`, `-ipad13`): raden i provet, framsida, baksida, utan svar, slutet med och utan Inte än, tomt läge. Största text väntar (`-ax`). **Godkänd** med fem små fynd.
+- Bra: raden "Vändkort · Öva utan ljud, ett kort i taget." före Frågor; första meningen halvfet på baksidan; "Du kan 14 av 20." med Inte än-listan och "Öva på de 6 igen"; kortet och knapparna smala och centrerade på iPad.
+- **Fynd 1:** provet har "5 frågor" men korten säger "1 av 20". Kontrollera att räknaren i riktiga flödet följer provets antal (om 20 bara är demodata, skriv det i rapporten och använd samma tal i scenen).
+- **Fynd 2:** **Inte än** är ljusblå på ljusblå (ljust) och mörkt på mörkt, så den ser avstängd ut bredvid **Kan**. Gör den till en tydlig, läsbar andraknapp (kontur eller grå fyllning med full textfärg), samma höjd.
+- **Fynd 3:** tomt läge har en liten knapp "Stäng"; övriga slut har "Klar". Använd "Klar" i samma stil.
+- **Fynd 4:** baksidans etikett "Svar" följs av frågan i liten text; bra. Men fråga- och svarsraderna har nästan samma grå; ge frågan LumenColor.secondaryText med kontrast ≥ 4,5:1 i mörkt.
+- **Fynd 5:** engelska skärmar har svenskt kortinnehåll (användarens, förväntat). Rubriken heter "Flashcards" på en och "Vändkort" på sv: bra.
+- Väntar: största text, liggande, tryckflödet (Toby).
+
+### 23b. Vändkorten i största text (`fable/screens-vandkort-ax`, 17 Pro, granskad 23 dec)
+Framsidan och knapparna (Visa svar, Kan över Inte än i en kolumn) fungerar. Tre fynd som måste rättas innan 1.1:
+- **Fynd A (allvarligt):** **baksidan klipps**. Svaret "Ljus, koldioxid och vatten. Klorofyllet …" syns bara som "Ljus," och sedan kortets tryck-rad; resten av svaret går inte att nå. Kortet ska rulla (ScrollView i kortet) eller växa, och vid största text kan den upprepade frågan på baksidan kortas till en rad eller gömmas, så svaret får plats. Det som läses är svaret.
+- **Fynd B (allvarligt):** **slutet** ("Du kan 14 av 20."): knapparna "Öva på de 6 igen" och "Klar" ligger över Inte än-listan och "Klar" skriver över "Fråga 6 om …". Listan ska ha nedre marginal lika hög som knapparna eller knapparna ligga i listans flöde (längst ned efter sista raden) vid stor text.
+- **Fynd C:** i raden "Vändkort" i provet är ikonen ihoptryckt till en liten blå fläck längst till vänster. Ge ikonen fast eller skalad ram (min bredd = bredden vid vanlig text) så den inte krymper när texten bryts på tre rader.
+- Ej sett i `-ax`: tomt läge, "Utan svar" och Du kan alla 20 (scenerna finns inte i den körningen).
+
+---
+
+### 24. Genomgång 3 av hela 1.1 (23 dec 17:00, D364)
+**Underlag:** `next` efter D362–D364 (cc51569e). Bilder jag har sett: Välkommen (`d354`), Start/Säg/Uppspelning/spelaren (`k20`, `17-band`), Fler sätt (`d357`), iPad (`ipad13`), Inställningar (`d360b`) och vändkorten (`vandkort-17pro/-ax`). Fortsätt-raden och de nya standardbilderna (`a11y-std`, `vandkort-k23`) har jag inte sett. Simulatorbilder, ingen telefon. Inga nya funktioner (D313).
+
+**Vad som är rätt nu:** §19 punkt 1 (Fler sätt), 2 (Lägg till en text till), 3 (Senaste visar titel), 4 (pausförklaringen med prickar), 7 (sammanfattningen visar två frågor + "+1 till") och 8 (fältet fälls ihop till "Lägg in något nytt" när något spelar) syns i bild. Välkommen, en fylld knapp, Säg med en rad under, AI-bladet och spelaren är en rak väg: **fyra tryck från Välkommen till första ljudet**. Inställningarna följer elevens ordning.
+
+**Den nya eleven (Välkommen → Start → första ljudet)**
+1. **Beslut: "Spela in" betyder tre olika saker.** (a) Fler sätt → "Spela in" (egen röst som text), (b) raden **Spela in själv · Helt gratis** på Start ("Skriv frågor och svar och läs in dem med din röst") och (c) "Spela in" bland Skriv/Spela in/Video på bandkortet. En elev som vill höra sina anteckningar ser alltså "Spela in själv" mitt på Start och tror att det är vägen. Förslag: **ta bort raden "Spela in själv" från Start** (ändrar D263/A165 så att den ligger kvar i Nytt prov, där frågor och svar hör hemma) och döp bandkortets och Fler sätts ingång lika: **"Spela in"**. Stöder 1.1-fokuset (läsa upp, D335) och gör Start en rad kortare.
+2. **"Läs mer" på Välkommen** är liten (cirka 12 pt) och ligger under en lång mening. Gör den `.footnote` med tryckyta minst 44 pt. Den är vägen till integritetstexten och ska gå att träffa.
+3. **Platshållaren** "Skriv eller klistra in dina anteckningar" är mellangrå på vitt, kring 3:1. Använd samma gråton som övriga hjälptexter (`LumenColor.secondaryText`, ≥ 4,5:1) och kontrollera i mörkt. *(untested assumption: värdet mäts inte i bild)*
+4. **Uppspelning-bladet:** "Mer" med "Hur ska det låta?" ska vara hopfälld (§19 punkt 6). I bilden jag har står "Mer" öppet med innehåll under; visa en ny bild av bladet så jag ser att det är hopfällt. 
+
+**Den återkommande eleven (Fortsätt, Senaste, Dela, Vändkort)**
+5. **Fortsätt** (§19 punkt 9) har jag inte sett i bild ännu. Lägg `repHome` med sparad plats i nästa körning (17 Pro, sv/en, ljust/mörkt, SE).
+6. **Vändkort finns bara inne i provet** ("Vändkort" före Frågor). Det är rätt (D313, ingen ny ingång), men Start säger inget om det. Låt provkortets underrad på Start vara oförändrad; lägg **inte** till en ingång. Notera att eleven hittar dem via Nästa prov → Frågor och svar.
+7. **Dela:** ångra-raden ska vara `.footnote` och stå 10 sekunder (§19 punkt 10). Kontrollera i koden att det är gjort och lägg en bild (`repSayShared`).
+8. **Inställningar, ny elev:** Fler lägen (beta) syns först när en text har startats (D355). Kontrollera att även Studieplan ligger under den raden för en ny elev, och att en ny elev inte ser "Studieplan" någonstans före dess.
+
+**Prioritet:** 1 (Beslut), sedan 2, 3 och 4, sist 5–8 (bildkörning).
+Punkt 6 är en notering utan åtgärd. Punkt 1 går till Deangelo; 2–5 och 7–8 till Fables kö.
+
+### 24b. Fables nya bilder (a11y-std, a11y-ax, g3-17pro; granskade 23 dec 22:00)
+**Vändkorten (§23/§23b): godkända.** Standard: Inte än är nu en vit knapp med full textfärg bredvid blå Kan (mörkt: mörk grå mot ljusblå, läsbar); tomt läge har blå "Klar" nederst. Största text: baksidans svar ryms och rullar i kortet (tryck-raden dölj), slutets knappar har grund under sig och listan rullar bakom, ikonen är borta i raden så orden bär den. Scenerna "Utan svar", "Du kan alla 20" och tomt är nu med i ax-körningen. Kvar att se: att svaret rullar (bild kan inte rulla).
+**§24:** punkt 4 (Uppspelning: "Mer" hopfälld med pil) och punkt 5 (Fortsätt: enda fyllda knappen, "Mening 4 av 7 · Börja om · Ändra" under) är **gjorda i bild**. Punkt 7: Dela-raden "Din förra text ligger i Senaste · Ångra" är fortfarande liten; kontrollera storlek och 10 s i koden. Punkt 2, 3 och 8 syns inte i bilderna än. Slutrubriken i spelaren ("Slut på texten") radbryts nu och är hel vid största text.
+
+### 24c. Fables svar på §24 (next ea86e06f, granskat 23 dec)
+Punkt 2, 4, 7, 8 fanns redan i koden (A95, `moreStartsOpen`, `rowSecondsInRecent = 10`); punkt 3 ändrad (platshållaren i `LumenColor.secondaryText`); punkt 5 har scenen `repSayLeft`. **Godtaget.** Rättelse jag tar: **Fler lägen (beta) visas alltid i Inställningar**; D355 gäller Start, inte Inställningar, så punkt 8 var fel formulerad. Kvar: Beslut punkt 1 (Deangelo). Ny 17 Pro-körning 51435225509 (utan de kvarglömda prickarna) har jag inte sett.
