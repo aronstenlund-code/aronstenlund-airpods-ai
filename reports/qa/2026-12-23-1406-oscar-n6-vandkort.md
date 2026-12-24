@@ -22,3 +22,9 @@ Utseende, största text och VoiceOver (Fable, Kelly, Toby: D364 punkt 2–3). At
 - Öppna ett prov, tryck igenom några vändkort i flygplansläge: allt ska fungera, inget ljud.
 - Stäng halvvägs, öppna igen: samma kort, "Inte än"-korten först nästa runda.
 - Radera konto, skapa nytt: inga rundor eller "Inte än" kvar.
+
+## Tillägg 2026-12-24: omtest av notis 1 och 2 (Angela Schrute, aa48deb7, i `next`)
+Läst i koden, inga anrop, testerna ej körda av mig (Angela uppger grönt bygge 51473150803).
+- **Notis 1 rättad.** Alla fyra vägar där ett prov lämnar telefonen går nu via `RepetitionModel.removeLocally`, som tar bort provet och kör `flashcards.forget`: eleven tar bort det (rad 476), borttaget på en annan telefon (543), vägrat av servern (1215) och över kvoten (1322). Ingen annan `store.delete` av prov finns kvar i `Lumen` utanför sömn, egna kort och bandet.
+- **Notis 2 rättad.** `deletingTheAccountForgetsTheFlashcards` och det nya `anExamRemovedLocallyForgetsItsFlashcards` finns, och Angela uppger att de läser tillbaka filen (min D364-notis).
+- **Kvar:** inget i N6. Arons telefonprov gäller som förut.
