@@ -505,6 +505,20 @@ struct SaySound: Equatable, Hashable, Sendable {
 }
 
 enum SaidText {
+    /// D367 (point 8): two capsules under Senaste could read the same ("Fotosyntesen · Fotosyntesen"): two texts
+    /// whose first sentence is the same get the same title. In the row's order (newest first), the first keeps its
+    /// title and the later, older ones are numbered ("Fotosyntesen 2", "Fotosyntesen 3"). Capsules that a sound mark
+    /// already tells apart (`mark`, the voice or style) are not numbered.
+    static func numberedTitles(_ capsules: [(title: String, mark: String?)]) -> [String] {
+        var seen: [String: Int] = [:]
+        return capsules.map { capsule in
+            let key = "\(capsule.title)\u{1F}\(capsule.mark ?? "")"
+            let count = (seen[key] ?? 0) + 1
+            seen[key] = count
+            return count == 1 ? capsule.title : "\(capsule.title) \(count)"
+        }
+    }
+
     /// The server reads at most this much (K70).
     static let maxChars = 40_000
     /// A136 (K95): the server takes a style of at most this many characters.

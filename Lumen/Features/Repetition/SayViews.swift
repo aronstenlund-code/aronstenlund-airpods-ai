@@ -1227,6 +1227,12 @@ struct SayInAirPodsField: View {
         // D353 (Kelly §7): the unplayed texts first, with a dot, since they are the only ones that would be lost.
         let unplayed = Array(model.unplayedTexts.prefix(3))
         let said = Array(model.recentSaid.prefix(3 - unplayed.count)) // A135 (D219.4): every text once
+        // D367 (point 8): two texts with the same first sentence read "Fotosyntesen" and "Fotosyntesen 2".
+        let marks = said.map { SayText.soundMark($0, voices: model.sayVoices, defaultName: model.sayDefaultVoice) }
+        let unplayedCapsules: [(title: String, mark: String?)] = unplayed.map { (title: SayText.title($0.text), mark: nil) }
+        let saidCapsules: [(title: String, mark: String?)] = zip(said, marks).map { (title: SayText.title($0.0.saidText), mark: $0.1) }
+        let titles = SaidText.numberedTitles(unplayedCapsules + saidCapsules)
+        let titleOf = Dictionary(zip(unplayed.map(\.id) + said.map(\.id), titles), uniquingKeysWith: { first, _ in first })
         if !said.isEmpty || !unplayed.isEmpty {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
@@ -1255,7 +1261,7 @@ struct SayInAirPodsField: View {
                                 Image(systemName: "circle.fill")
                                     .font(.system(size: 6))
                                     .foregroundStyle(SayText.accent)
-                                Text(verbatim: SayText.title(kept.text))
+                                Text(verbatim: titleOf[kept.id] ?? SayText.title(kept.text))
                             }
                             .font(.footnote)
                             .lineLimit(1)
@@ -1282,7 +1288,7 @@ struct SayInAirPodsField: View {
                         } label: {
                             // Kelly (review of A136): the text is cut first; what tells two sounds apart stays.
                             HStack(spacing: 4) {
-                                Text(verbatim: SayText.title(drill.saidText))
+                                Text(verbatim: titleOf[drill.id] ?? SayText.title(drill.saidText))
                                 if let mark = SayText.soundMark(drill, voices: model.sayVoices, defaultName: model.sayDefaultVoice) {
                                     Text(verbatim: "· \(mark)").foregroundStyle(LumenColor.secondaryText)
                                 }

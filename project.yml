@@ -136,6 +136,7 @@ targets:
         excludes:
           - "Info.plist"
       - path: Shared/ShareInbox.swift
+      - path: Shared/ShareReading.swift # D367: the reading rules, tested in the app
       - path: Shared/AppLanguage.swift # the lines follow the language chosen in the app (D253)
     settings:
       base:
