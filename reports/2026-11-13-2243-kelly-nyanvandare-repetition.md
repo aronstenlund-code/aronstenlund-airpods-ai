@@ -31,7 +31,7 @@ Jag läste skärmarna i ordning, som någon som just laddat ner appen och aldrig
 | N6 | Fortsätt där du var? (`repResume`) | "fråga 7 av 5" | B1 (rättad i 270b0a0). Bekräftas på nästa bild. | (B1) |
 | N7 | Hem (`repHome`, `repHomeEmpty`) | Flamman "3" uppe till höger förklaras inte. Den nya användaren har inte pluggat i 3 dagar. | Visa den först efter första passet. VoiceOver: "3 dagar i rad". | Låg |
 | N8 | Frågelistan (`repList`) | Ingen väg tillbaka (inget "‹ Hem" uppe till vänster) i scenen, och ingen Dela-rad i bild. | Kontrollera att listan ligger i navigationsstacken med Hem. B5: scen med Dela. | Låg |
-| N9 | Hem, Earmind kan allt | Appen heter Earmind, men man säger "Lumen". | Känt och väntar på Aron (väckningsordet, HANDOVER-KELLY). Ingen ändring nu. | Låg |
+| N9 | Hem, Earmind kan allt | Appen heter Earmind, men man säger "Lumen". | Känt och väntar på Aron (väckningsordet, HANDOVER-kelly). Ingen ändring nu. | Låg |
 
 **Det som är tydligt** (behåll): materialets fyra rutor och fotnoten om att material inte sparas, "Ljud klart" med
 bock, raden om att Starta prov inte använder mikrofonen, redigeringen (det korta svaret som första meningen, med
