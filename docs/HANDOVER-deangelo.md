@@ -8,7 +8,7 @@
 | Oscar | QA | session_01Pb1HGAikaPW9kahAtUno92 |
 | Angela Schrute | app-kärnan (Fable 5.2) | session_01Pb1HG96CMs4eKkLFfbQi18 |
 | Angela Fable | Säg-/repetitionsvyerna, design (Fable 5.2) | session_01Pb1HG8SxzyEzY1x6xLpPTt |
-| Kelly | site/, docs/design, docs/appstore | session_01Pb1HG91PQFHjhJ97bHuAkn |
+| Kelly | site/, docs/design, docs/appstore | session_01Pb1HG9H1VgzTFiY29PHXJE (ny 25 dec; gamla session_01Pb1HG91PQFHjhJ97bHuAkn överlämnad) |
 | Toby | app-E2E | session_01Pb1HGAj7AXADZnr89bTdwb |
 
 **Prompta:** navigera till sessionen, vänta ~10 s; vid "limit reached/has reset" klicka "Try again"; skriv i `[contenteditable]` med `document.execCommand('insertText')` och skicka Enter (köas om sessionen kör). Börja aldrig med "Du är"; ange effort; använd en Superpowers-skill före varje prompt (sessionerna själva använder inte Superpowers). Klicka aldrig Allow, "Keep working", "Get more usage" eller köp.
