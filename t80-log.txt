@@ -1,0 +1,106 @@
+T80 (simulator, inte enhet), delning till EarMind (D353), x-earmind-test=1
+
+Avsnitt:
+OK  Första starten till Start: 22 s
+OK  Gammal delning (över 24 h) och halv delning (över 1 h) tas bort när appen tittar: 26 s
+OK  Delning från Safari med appen stängd: appen öppnas inte, fältet har sidan sedan: 104 s
+OK  Skriven ospelad text, delning i bakgrunden, döda appen: texten under Senaste: 204 s
+OK  Två texter med samma första mening: "Fotosyntesen" och "Fotosyntesen 2" under Senaste (D367): 194 s
+
+Fynd:
+(inga)
+
+Log:
+=== Första starten till Start
+TAP Fortsätt
+OK  Första starten till Start: 22 s
+=== Gammal delning (över 24 h) och halv delning (över 1 h) tas bort när appen tittar
+T80 plant: ok /Users/runner/Library/Developer/CoreSimulator/Devices/8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F/data/Containers/Shared/AppGroup/FB1532B7-822B-4E51-AC4B-F7787CCB3A51/ShareInbox
+T80 the inbox after the app looked: left: new-half
+SCREEN t80-01-gammal-delning at   78.1 s — Start after the old shares
+  texts: Prov | Vad vill du höra i örat? | Fota | Skriv åt mig | Fler sätt | Fil, länk, inspelning eller video. | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Klistra in | Fota | Skriv åt mig | Fler sätt, Fil, länk, inspelning eller video. | Nytt prov | Prov från din skola | Öppna länk
+OK  Gammal delning (över 24 h) och halv delning (över 1 h) tas bort när appen tittar: 26 s
+=== Delning från Safari med appen stängd: appen öppnas inte, fältet har sidan sedan
+SCREEN t80-02-safari-stangd at   97.8 s — Safari with https://example.com
+  texts: Start Page | Customize your wallpaper and sections that appear when creating new tabs. | Customize Start Page | Privacy Report | In the last seven days, Safari has prevented 0 trackers from profiling you. | Edit | ‎example.com
+  buttons: Customize Start Page | close | Edit | Back | Close | More
+Safari's bar is folded; tapping the bottom edge
+TAP Safari More
+TAP Safari More › Share
+SCREEN t80-03-delningsblad-stangd at  136.1 s — The share sheet
+  texts: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة. | 该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。 | L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter. | Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга. | Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos. | Learn more | Options  | News | Apple Inc | Reminders | Apple Inc | EarMind | Apple Inc | More | Apple Inc | Copy | Apple Inc | Add to Bookmarks | Apple Inc | Add to Reading List | Apple Inc | View More | Apple Inc
+  buttons: Back | Page Menu | refresh | More | Options 
+TAP EarMind
+SCREEN t80-04-tillagg-stangd at  146.0 s — The extension
+  texts: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة. | 该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。 | L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter. | Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга. | Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos. | Learn more | Options  | News | Apple Inc | Reminders | Apple Inc | EarMind | Apple Inc | More | Apple Inc | Copy | Apple Inc | Add to Bookmarks | Apple Inc | Add to Reading List | Apple Inc | View More | Apple Inc | It's in EarMind. Open the app and tap Play in AirPods. | OK
+  buttons: Back | Page Menu | refresh | More | Options  | OK
+T80 the extension says: It's in EarMind. Open the app and tap Play in AirPods.
+T80 inboxes after the share (stangd): 1 inboxes; Shared/AppGroup/FB1532B7-822B-4E51-AC4B-F7787CCB3A51/ShareInbox: 1 folders, 1 item.json;
+T80 EarMind's state after the share (app closed): 1
+T80 the field after opening: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.
+T80 inboxes after EarMind opened (stangd): 1 inboxes; Shared/AppGroup/FB1532B7-822B-4E51-AC4B-F7787CCB3A51/ShareInbox: 0 folders, 0 item.json;
+SCREEN t80-05-stangd-oppnad at  182.8 s — EarMind opened after the share
+  texts: Prov | Vad vill du höra i örat? | Länken läses av EarMinds server. | Fota | Skriv åt mig | Spela i AirPods | Nu, en gång |  ·  |  ·  | Gratis |  ·  | Lägg till en text till | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Rensa texten | Klistra in | Fota | Skriv åt mig | Spela i AirPods | Röst, Adam | Ändra | Lägg till en text till | Nytt prov | Prov från din skola | Öppna länk
+OK  Delning från Safari med appen stängd: appen öppnas inte, fältet har sidan sedan: 104 s
+=== Skriven ospelad text, delning i bakgrunden, döda appen: texten under Senaste
+SCREEN t80-06-safari-bakgrund at  212.6 s — Safari with https://example.org
+  texts: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة. | 该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。 | L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter. | Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга. | Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos. | Learn more
+  buttons: Back | Page Menu | refresh | More
+TAP Safari More
+TAP Safari More › Share
+SCREEN t80-07-delningsblad-bakgrund at  235.1 s — The share sheet
+  texts: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة. | 该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。 | L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter. | Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга. | Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos. | Learn more | Options  | News | Apple Inc | Reminders | Apple Inc | EarMind | Apple Inc | More | Apple Inc | Copy | Apple Inc | Add to Bookmarks | Apple Inc | Add to Reading List | Apple Inc | View More | Apple Inc
+  buttons: Back | Page Menu | refresh | More | Options 
+TAP EarMind
+SCREEN t80-08-tillagg-bakgrund at  239.7 s — The extension
+  texts: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة. | 该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。 | L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter. | Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга. | Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos. | Learn more | Options  | News | Apple Inc | Reminders | Apple Inc | EarMind | Apple Inc | More | Apple Inc | Copy | Apple Inc | Add to Bookmarks | Apple Inc | Add to Reading List | Apple Inc | View More | Apple Inc | It's in EarMind. Open the app and tap Play in AirPods. | OK
+  buttons: Back | Page Menu | refresh | More | Options  | OK
+T80 the extension says: It's in EarMind. Open the app and tap Play in AirPods.
+T80 inboxes after the share (bakgrund): 1 inboxes; Shared/AppGroup/FB1532B7-822B-4E51-AC4B-F7787CCB3A51/ShareInbox: 1 folders, 1 item.json;
+T80 EarMind's state after the share (in the background): 3
+T80 the field after coming back: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.; say.share.replaced true
+T80 inboxes after EarMind came back (bakgrund): 1 inboxes; Shared/AppGroup/FB1532B7-822B-4E51-AC4B-F7787CCB3A51/ShareInbox: 0 folders, 0 item.json;
+SCREEN t80-09-bakgrund-tillbaka at  328.6 s — EarMind back after the share, the written text replaced
+  texts: Prov | Vad vill du höra i örat? | Fota | Skriv åt mig | Spela i AirPods | Nu, en gång |  ·  |  ·  | Gratis |  ·  | Lägg till en text till | Senaste | Ospelad text T80… | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Rensa texten | Klistra in | Fota | Skriv åt mig | Spela i AirPods | Röst, Adam | Ändra | Lägg till en text till | Ospelad text T80 220070…, inte spelad än | Nytt prov | Prov från din skola | Öppna länk
+T80 after the kill, under Senaste: Ospelad text T80 220070…, inte spelad än
+SCREEN t80-10-efter-dodad at  387.2 s — EarMind after it was killed: Senaste
+  texts: Prov | Vad vill du höra i örat? | Fota | Skriv åt mig | Fler sätt | Fil, länk, inspelning eller video. | Senaste | Ospelad text T80… | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Klistra in | Fota | Skriv åt mig | Fler sätt, Fil, länk, inspelning eller video. | Ospelad text T80 220070…, inte spelad än | Nytt prov | Prov från din skola | Öppna länk
+OK  Skriven ospelad text, delning i bakgrunden, döda appen: texten under Senaste: 204 s
+=== Två texter med samma första mening: "Fotosyntesen" och "Fotosyntesen 2" under Senaste (D367)
+SCREEN t80-11-safari-lika-1 at  415.6 s — Safari with https://example.com/?lika-1
+  texts: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة. | 该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。 | L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter. | Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга. | Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos. | Learn more
+  buttons: Back | Page Menu | refresh | More
+TAP Safari More
+TAP Safari More › Share
+SCREEN t80-12-delningsblad-lika-1 at  442.9 s — The share sheet
+  texts: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة. | 该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。 | L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter. | Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга. | Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos. | Learn more | Options  | News | Apple Inc | Reminders | Apple Inc | EarMind | Apple Inc | More | Apple Inc | Copy | Apple Inc | Add to Bookmarks | Apple Inc | Add to Reading List | Apple Inc | View More | Apple Inc
+  buttons: Back | Page Menu | refresh | More | Options 
+TAP EarMind
+SCREEN t80-13-tillagg-lika-1 at  449.0 s — The extension
+  texts: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة. | 该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。 | L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter. | Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга. | Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos. | Learn more | Options  | News | Apple Inc | Reminders | Apple Inc | EarMind | Apple Inc | More | Apple Inc | Copy | Apple Inc | Add to Bookmarks | Apple Inc | Add to Reading List | Apple Inc | View More | Apple Inc | It's in EarMind. Open the app and tap Play in AirPods. | OK
+  buttons: Back | Page Menu | refresh | More | Options  | OK
+T80 the extension says: It's in EarMind. Open the app and tap Play in AirPods.
+T80 inboxes after the share (lika-1): 1 inboxes; Shared/AppGroup/FB1532B7-822B-4E51-AC4B-F7787CCB3A51/ShareInbox: 1 folders, 1 item.json;
+SCREEN t80-14-safari-lika-2 at  516.9 s — Safari with https://example.com/?lika-2
+  texts: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة. | 该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。 | L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter. | Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга. | Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos. | Learn more
+  buttons: Back | Page Menu | refresh | More
+TAP Safari More
+TAP Safari More › Share
+SCREEN t80-15-delningsblad-lika-2 at  538.2 s — The share sheet
+  texts: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة. | 该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。 | L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter. | Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга. | Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos. | Learn more | Options  | News | Apple Inc | Reminders | Apple Inc | EarMind | Apple Inc | More | Apple Inc | Copy | Apple Inc | Add to Bookmarks | Apple Inc | Add to Reading List | Apple Inc | View More | Apple Inc
+  buttons: Back | Page Menu | refresh | More | Options 
+TAP It's in EarMind. Open the app and tap Play in AirPods.
+SCREEN t80-16-tillagg-lika-2 at  543.1 s — The extension
+  texts: This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes. | هذا النطاق مُخصص للاستخدام في أمثلة التوثيق دون الحاجة إلى إذن. هذه ليست خدمة، يُرجى تجنب الاعتماد عليها لأغراض الاختبار والمراقبة. | 该域名仅用于文档示例，无需获得许可。这并非一项服务，请勿将其用于测试和监控目的。 | L’usage de ce domaine est réservé à des exemples de documentation, sans autorisation préalable. Il ne s’agit pas d’un service ; son utilisation à des fins de test ou de surveillance est à éviter. | Данный домен предназначен для использования в примерах документации без необходимости получения предварительного разрешения. Это не сервис; не рекомендуется его использование для тестирования и мониторинга. | Este dominio está destinado al uso en ejemplos de documentación sin necesidad de permiso. Esto no es un servicio; evitar utilizarlo para realizar pruebas o monitoreos. | Learn more | Options  | News | Apple Inc | Reminders | Apple Inc | EarMind | Apple Inc | More | Apple Inc | Copy | Apple Inc | Add to Bookmarks | Apple Inc | Add to Reading List | Apple Inc | View More | Apple Inc | It's in EarMind. Open the app and tap Play in AirPods. | OK
+  buttons: Back | Page Menu | refresh | More | Options  | OK
+T80 the extension says: It's in EarMind. Open the app and tap Play in AirPods.
+T80 inboxes after the share (lika-2): 1 inboxes; Shared/AppGroup/FB1532B7-822B-4E51-AC4B-F7787CCB3A51/ShareInbox: 1 folders, 1 item.json;
+T80 labels with Fotosyntesen under Senaste: Fotosyntesen || Fotosyntesen 2 || Fotosyntesen. Syre blir…, inte spelad än || Fotosyntesen. Växter gö…, inte spelad än
+SCREEN t80-17-lika-rubriker at  581.4 s — Senaste with two texts that begin alike
+  texts: Prov | Vad vill du höra i örat? | Fota | Skriv åt mig | Fler sätt | Fil, länk, inspelning eller video. | Senaste | Fotosyntesen | Fotosyntesen 2 | Ospelad text T80… | Kom förberedd till provet | Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods. | Prov från din skola | Öppna länk
+  buttons: Mer | Inställningar | Klistra in | Fota | Skriv åt mig | Fler sätt, Fil, länk, inspelning eller video. | Fotosyntesen. Växter gö…, inte spelad än | Fotosyntesen. Syre blir…, inte spelad än | Ospelad text T80 220070…, inte spelad än | Nytt prov | Prov från din skola | Öppna länk
+OK  Två texter med samma första mening: "Fotosyntesen" och "Fotosyntesen 2" under Senaste (D367): 194 s

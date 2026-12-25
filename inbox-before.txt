@@ -1,0 +1,6 @@
+total 0
+drwxr-xr-x  5 runner  staff  160 Dec 25 17:32 .
+drwxr-xr-x@ 5 runner  staff  160 Dec 25 17:32 ..
+drwxr-xr-x  2 runner  staff   64 Dec 25 15:32 162093C4-6C59-4122-BBAB-4BA8F98308A9
+drwxr-xr-x  3 runner  staff   96 Dec 25 17:32 5364B510-E102-4ADC-90FC-5B7F2ED3C72E
+drwxr-xr-x  2 runner  staff   64 Dec 25 17:32 E7370F3D-742A-4222-9E4F-D3BC255FA161
