@@ -22,8 +22,8 @@ final class SystemPhoneLine: PhoneLineSpeaking {
 }
 
 enum NoSoundText {
-    /// Kelly Ke111 §11, approved in D340.
-    static var line: String { String(localized: "Ljudet gick inte att göra. Öppna EarMind.") }
+    /// Kelly Ke111 §11, approved in D340; §25b (D366): "kunde inte göras".
+    static var line: String { String(localized: "Ljudet kunde inte göras. Öppna EarMind.") }
 
     /// The voice for the line: the language the app is shown in.
     static var language: String { Bundle.main.preferredLocalizations.first?.hasPrefix("sv") == true ? "sv-SE" : "en-US" }

@@ -16052,24 +16052,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Ljudet gick inte att göra. Öppna EarMind.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "The sound couldn't be made. Open EarMind."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ljudet gick inte att göra. Öppna EarMind."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Ljudet gick inte att hämta.": {
       "extractionState": "manual",
       "localizations": {
@@ -16227,6 +16209,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ljudet kunde inte göras. Tryck på spela för att försöka igen."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Ljudet kunde inte göras. Öppna EarMind.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The audio couldn't be made. Open EarMind."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ljudet kunde inte göras. Öppna EarMind."
           }
         }
       },

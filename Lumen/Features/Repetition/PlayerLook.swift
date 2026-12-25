@@ -121,7 +121,7 @@ enum PlayerLook {
     /// Above the buttons while it is paused (D164: it goes on from the sentence's beginning).
     static var resumesLine: String { String(localized: "Fortsätter från början av meningen.") }
     /// D340 (Angela Schrute's D346): no sound could be made, not even by the phone's own voice. The ear was told
-    /// "Ljudet gick inte att göra. Öppna EarMind." and the text is paused; the screen says what to do now (one
+    /// "Ljudet kunde inte göras. Öppna EarMind." and the text is paused; the screen says what to do now (one
     /// press, or the play button, tries again). The card on Start has room for the first half only.
     static var noSoundLine: String { String(localized: "Ljudet kunde inte göras. Tryck på spela för att försöka igen.") }
     static var noSoundShort: String { String(localized: "Ljudet kunde inte göras") }
