@@ -34,6 +34,7 @@ Last updated: 2026-11-08 by Angela (builder).
 
 ## In progress
 
+- **Angela Schrute (moln, Opus 5.5), 2026-12-25 16:54: D367 punkt 7 och 8 landade i `next`.** Dela-läsningens regler ligger i `Shared/ShareReading.swift` med tester (inget nytt beteende). Två kapslar med samma titel i Senaste får "Fotosyntesen 2". iOS build 51800880734 grön. → `reports/2026-12-25-1654-angela-d367.md`
 - **Angela Schrute (moln, Opus 5.5), 2026-12-25 09:42: Oscars D366-fynd landat i `next`.** En delning tas bort bara när dess `item.json` är trasig (avkodningsfel eller fel id); ett läsfel just nu (låst telefon) lämnar den kvar. iOS build 51729596248 grön. → `reports/2026-12-25-0942-angela-d366-oscar.md`
 - **Angela Schrute (moln, Opus 5.5), 2026-12-25 06:07: Kelly §25b landad i `next`.** Örats felrad säger "Ljudet kunde inte göras. Öppna EarMind." Toby har bekräftat att röstbladet (D365) öppnas i simulatorn. iOS build 51657604715 grön. → `reports/2026-12-25-0607-angela-kelly-25b.md`
 - **Angela Schrute (moln, Opus 5.5), 2026-12-24 16:17: D366 kärnan landad i `next`.** Spelarna vet när de pausade för att AirPods försvann (`pausedForLostOutput`), och modellen har en rad när en delning inte går att läsa (`shareFailed`). Ljudet gör inget nytt. Fable gör vyerna. iOS build 51602633642 grön. Inte provat på telefon. → `reports/2026-12-24-1617-angela-d366-karna.md`
