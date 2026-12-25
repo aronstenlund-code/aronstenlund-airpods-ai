@@ -78,6 +78,7 @@ final class ShareFlowTests: XCTestCase {
         if field.contains("Gammal delning T80") { ok = miss("the share older than 24 h was put in the field") }
         let listing = runner("check")
         log.append("T80 the inbox after the app looked: \(listing)")
+        guard listing.hasPrefix("left:") else { return miss("the runner did not answer 'check' (\(listing)); what was removed is not known") }
         if listing.contains("old-finished") { ok = miss("the finished share older than 24 h is still in the inbox") }
         if listing.contains("old-half") { ok = miss("the half share older than an hour is still in the inbox") }
         if !listing.contains("new-half") { ok = miss("the half share of a minute ago was removed (it should wait for the extension)") }
