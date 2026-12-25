@@ -239,6 +239,20 @@ struct D340ShareTests {
         #expect(model.takeShared()?.text == "Fotosyntesen." && model.shareFailed == nil)
     }
 
+    /// Oscar (D366): only a broken item.json goes; a file that cannot be read just now (here: a folder where the
+    /// file should be, which no read can open) stays, and nothing is said.
+    @Test func aShareThatCannotBeReadJustNowIsKept() throws {
+        let inbox = try makeInbox("d366k")
+        let model = try makeModel(inbox)
+        let folder = try inbox.begin()
+        try FileManager.default.createDirectory(at: folder.appendingPathComponent(ShareInbox.itemName), withIntermediateDirectories: true)
+        let look = inbox.look()
+        #expect(look.unreadable.count == 1 && look.unreadableFolders.isEmpty)
+        model.lookForShared()
+        #expect(model.shareFailed == nil)
+        #expect(FileManager.default.fileExists(atPath: folder.path), "kept, read again next time")
+    }
+
     /// D366: the field asks for the share that waited, and it is gone (removed between the look and the take).
     @Test func aShareThatWaitedButCannotBeTakenIsSaid() throws {
         let inbox = try makeInbox("d366t")

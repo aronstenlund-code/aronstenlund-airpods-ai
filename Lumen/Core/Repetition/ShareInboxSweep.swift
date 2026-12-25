@@ -32,7 +32,9 @@ extension ShareInbox {
         var folders = 0
         var finished = 0
         var unreadable: [String] = []
-        /// D366: the folders behind `unreadable`, so the app can remove them once it has said so.
+        /// D366: the folders behind `unreadable` whose `item.json` is broken for good (not JSON, or another id), so
+        /// the app can remove them once it has said so. Oscar (D366): a read that failed for now (the phone locked,
+        /// data protection, I/O) is in `unreadable` only; the folder stays and is read again next time.
         var unreadableFolders: [URL] = []
         var tooOld = 0
         /// Seconds from the newest finished share's date (`item.json`) to the app's clock; negative if it is ahead.
@@ -47,8 +49,15 @@ extension ShareInbox {
         for folder in folders {
             let item = folder.appendingPathComponent(Self.itemName)
             guard files.fileExists(atPath: item.path) else { continue } // the extension has not finished it
+            let data: Data
             do {
-                let material = try JSONDecoder().decode(SharedMaterial.self, from: Data(contentsOf: item))
+                data = try Data(contentsOf: item)
+            } catch {
+                look.unreadable.append("not read now: " + String(describing: error).prefix(140).description) // kept
+                continue
+            }
+            do {
+                let material = try JSONDecoder().decode(SharedMaterial.self, from: data)
                 guard material.id.uuidString == folder.lastPathComponent else {
                     look.unreadable.append("id \(material.id.uuidString.prefix(8)) in folder \(folder.lastPathComponent.prefix(8))")
                     look.unreadableFolders.append(folder)
