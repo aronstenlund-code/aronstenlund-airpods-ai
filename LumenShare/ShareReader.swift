@@ -5,37 +5,36 @@ import UniformTypeIdentifiers
 /// and Word files copied, pictures shrunk to pages. Everything else is left where it was.
 @MainActor
 enum ShareReader {
-    static let word = UTType("org.openxmlformats.wordprocessingml.document") ?? .data
-
+    /// D367 (point 7): the rules are `ShareReading` in Shared/, tested in the app's tests; here only the loading.
     static func read(_ providers: [NSItemProvider], into folder: URL) async -> SharedMaterial {
-        var texts: [String] = []
-        var links: [String] = []
-        var material = SharedMaterial()
+        var gathered = ShareReading.Gathered()
         for provider in providers {
-            if has(provider, .image) {
-                guard material.pages.count < ShareInbox.maxPages else { continue }
-                let name = "page-\(material.pages.count + 1).jpg"
-                if await writtenPage(of: provider, to: folder.appendingPathComponent(name)) { material.pages.append(name) }
-            } else if let type = [UTType.pdf, word].first(where: { has(provider, $0) }) {
-                guard material.files.count < ShareInbox.maxFiles else { continue }
-                if let name = await copiedFile(of: provider, as: type, into: folder, number: material.files.count + 1) { material.files.append(name) }
-            } else if has(provider, .plainText) {
-                if let text = await loadedString(of: provider) { texts.append(text) }
-            } else if has(provider, .url), let shared = await loadedURL(of: provider) {
-                if !shared.isFileURL {
-                    links.append(shared.absoluteString)
-                } else if ["pdf", "docx"].contains(shared.pathExtension.lowercased()) {
-                    guard material.files.count < ShareInbox.maxFiles else { continue }
-                    if let name = ShareInbox.copyFile(at: shared, into: folder, number: material.files.count + 1) { material.files.append(name) }
-                } else if let text = try? String(contentsOf: shared, encoding: .utf8) {
-                    texts.append(text)
+            switch ShareReading.step(conformsTo: { has(provider, $0) }) {
+            case .page?:
+                guard gathered.takesPage else { continue }
+                let name = gathered.nextPageName
+                if await writtenPage(of: provider, to: folder.appendingPathComponent(name)) { gathered.addPage(name) }
+            case .file(let type)?:
+                guard gathered.takesFile else { continue }
+                if let name = await copiedFile(of: provider, as: type, into: folder, number: gathered.nextFileNumber) { gathered.addFile(name) }
+            case .text?:
+                if let text = await loadedString(of: provider) { gathered.addText(text) }
+            case .address?:
+                guard let shared = await loadedURL(of: provider) else { continue }
+                switch ShareReading.step(for: shared) {
+                case .link(let link):
+                    gathered.addLink(link)
+                case .file:
+                    guard gathered.takesFile else { continue }
+                    if let name = ShareInbox.copyFile(at: shared, into: folder, number: gathered.nextFileNumber) { gathered.addFile(name) }
+                case .textFile:
+                    if let text = try? String(contentsOf: shared, encoding: .utf8) { gathered.addText(text) }
                 }
+            case nil:
+                continue
             }
         }
-        let chosen = SharedMaterial.chosen(texts: texts, links: links)
-        material.text = chosen.text
-        material.link = chosen.link
-        return material
+        return gathered.material
     }
 
     private static func has(_ provider: NSItemProvider, _ type: UTType) -> Bool {
