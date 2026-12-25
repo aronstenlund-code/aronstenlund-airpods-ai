@@ -18,6 +18,8 @@ När din kö är tom: ta översta punkten med ditt namn, skriv ditt namn och dat
 | 8 | ~~**Schrute**~~ klar 25 dec (Angela Schrute) → `reports/2026-12-25-1654-angela-d367.md` | ~~**Två lika kapslar i Senaste** går inte att skilja åt ("Fotosyntesen · Fotosyntesen"). Kontrollera först om det kan hända på riktigt eller bara i bildscenen. Kan det hända: låt den äldre heta "Fotosyntesen 2".~~ | Test med två texter med samma första rad. Gäller det bara scenen rättas scenen, och punkten stryks. |
 | 9 | **Beslut: nej (D368)** | ~~**Ska 1.1 finnas för iPad?**~~ 1.1 släpps bara för iPhone; punkt 6 stryks. (D361). Iphone-bara betyder att punkt 6 kan strykas och att inga iPad-bilder behövs till App Store. | Rad i `docs/DECISIONS.md`. |
 | 10 | ~~**Fable (Beslut: ja, D368)**~~ klar 25 dec (Angela Fable) → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md` | ~~**Tomma Start har två "Nytt prov"** (knappen i mitten och raden nere till vänster, §24d). Förslag: ta bort raden nere när det inte finns något prov.~~ Fanns redan i koden: nedre raden visar Nytt prov bara när det finns prov (bild `repHomeEmpty`). | Bild `repHomeEmpty`: en väg till Nytt prov. |
+| 11 | **Schrute** | **Röstbeskrivningarna är svenska i det engelska gränssnittet** ("Lugn, rikssvenska" under Astrid). Serverns katalog har bara svenska ord. När appens språk inte är svenska: visa ingen beskrivningsrad (namnet räcker). Ingen serverändring. | Test av raden för sv och en. Bild `repSayVoices` en: inga svenska ord under namnen. |
+| 12 | **Fable** | **Tomma Start vid största text:** den stora bokikonen tar en tredjedel av skärmen innan rubriken syns. Dölj ikonen vid tillgänglighetsstorlekar. | Bild `repHomeEmpty`, största text: rubriken syns högre upp. Standardtext oförändrad. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -675,3 +677,12 @@ Bilder: `fable/screens-d366-new-8` (17 Pro) och `-ax-3` (SE, största text). §2
 ### 25c. §25b-orden i bild (Fable, next 74ea2d2a, `fable/screens-d366-k-1`, granskad 24 dec)
 **Godkänd** i bild (17 Pro, sv/en): läsningen "Audio to your AirPods stopped. Tap play when they're back.", provets "Ljudet till dina AirPods försvann. / Sätt tillbaka dem och tryck en gång för att fortsätta." (en: "Put them back in and press once to continue.") och "Ljudet kunde inte göras. Tryck på spela för att försöka igen." / "The audio couldn't be made. Tap play to try again."
 **Örats egen rad (Schrute):** "Ljudet gick inte att göra. Öppna EarMind." har samma sneda ord. Förslag: sv **"Ljudet kunde inte göras. Öppna EarMind."**, en **"The audio couldn't be made. Open EarMind."** (kort, talat, samma ord som på skärmen).
+
+---
+
+### 26. "1.1 nästa" punkt 1–5 och 10 i bild (Fable, `next` c532283c; granskad 25 dec)
+Bilder: `fable/screens-d367-3` (standard), `-ax-4` och `-ax-5` (största text), 17 Pro, simulator, ingen telefon.
+**Godkända:** tomma Starts nya text (sv/en) med en väg till Nytt prov, röstbladet utan "stycke", Uppspelning i full höjd
+med Röst och Hastighet synliga, toningen på vändkortens baksida och Inte än-listan. `settingsMoreModes`: rubriken som
+rullat upp under statusraden är systemets egen och **godtas**. Att svaret går att rulla syns inte i bild (Tobys prov).
+Nya fynd står i listan som punkt 11 och 12.
