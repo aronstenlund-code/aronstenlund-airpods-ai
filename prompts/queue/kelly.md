@@ -483,3 +483,4 @@ Tillägg i "Hur appen får användas": "Är du under 18 år ska din vårdnadshav
 - _Kelly (moln) 2026-12-24 17:30: D366 fellägena granskade i bild (§25): godkända, tre små fynd i Fables kö (40 000 med hårt mellanrum, felradens storlek vid ax/SE, VoiceOver-announcement)._
 - _Kelly (moln) 2026-12-24 21:00: D366 andra delen granskad (§25b): godkänd; ordval: AirPods försvann (en: "Audio to your AirPods stopped. Tap play when they're back."), provets undertext "Sätt tillbaka dem och tryck en gång för att fortsätta.", "Ljudet kunde inte göras."_
 - _Kelly (moln) 2026-12-24 22:00: Fables §25b-orden i bild godkända (§25c). Örats egen rad (Schrute): förslag "Ljudet kunde inte göras. Öppna EarMind." / "The audio couldn't be made. Open EarMind." i hennes kö._
+- _Kelly (moln) 2026-12-25 09:15: överlämnad. Överlämning överst i docs/HANDOVER-kelly.md; nästa session tar D367 ("1.1 nästa")._

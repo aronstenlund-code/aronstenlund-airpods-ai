@@ -1,3 +1,32 @@
+# Överlämning: Kelly (moln) → ny Kelly-session, 2026-12-25
+
+Kontexten var på 90 %. Nästa session: läs den här, `docs/STATUS.md`, `prompts/queue/kelly.md` och D360–D367 i `docs/DECISIONS.md` (next). Äldre överlämningar står längre ned.
+
+## Nästa uppgift
+**D367:** listan "1.1 nästa" överst i `docs/design/genomgang-1-1.md` (raden i `prompts/queue/kelly.md`). Superpowers används inte. Avsluta varje svar med send_later så länge du har arbete kvar (D360). Kolla `prompts/queue/PAUS.md` efter varje `git pull`.
+
+## Klart sedan 21 dec (allt pushat till main, 102 punkter)
+- **1.1-utkast av sidan:** `docs/site-1-1/` (genereras av `scripts/site/site-1-1.py`, SHARE=False), plan i `docs/design/sajt-1-1.md`. D359-FAQ-raden (mikrofon/lyssnarlägen) ingår.
+- **Genomgångar i bild** (`docs/design/genomgang-1-1.md`): §21 10f iPad, §22 10a Inställningar, §23 vändkort (std och ax), §24 genomgång 3, §24d D365 (Spela in själv borta från Start), §25/25b/25c D366 fellägen inkl. AirPods-raden och ordvalen. Allt godkänt; Fable och Schrute har landat mina ord i next (örats felrad 246186f6).
+- **Meme-annonser (D363):** `docs/marketing/annonser/memes-2026-12/` med slutbild (sv/en, 1080×1920), 12 skyltar (PNG, genomskinliga) och `texter-kelly.md`. Generator: `scripts/marketing/memes-2026-12.py`. README är Deangelos, rör den inte.
+- Rapporter: `reports/2026-12-2*-kelly-*.md`.
+
+## Väntar
+- **Ke78-namnet:** de juridiska sidorna och allt publikt väntar på det. **Publicera inget i `site/` före namnet** (varje push till main deployar site/). Namnet läggs bara i den publicerade kopian, aldrig i repot (D332). Marker: `[[ANSVARIG]]` / `EARMIND_ANSVARIG`.
+- **Kontaktformuläret (K136):** merga `kelly/ke109-formular` när Kevin skriver "live". Kontrollera då att S3 är live (kelly-site-check, väntade bytes: / 44 249, /support 15 481, /sv/support 15 540).
+- **1.1-utkastet av sidan:** kopieras över `site/` först när 1.1 är ute och namnet finns (steg i `docs/design/sajt-1-1.md`: kopiera `docs/site-1-1/*`, kör site-check, pusha).
+- **Meme-skyltarna:** levererade; Ryan/Deangelo använder dem. Ändra bara på bud.
+- **Rubrik-V** (klippt "V" i Starts rubrik vid mindre storlek): behöver Xcode hos Fable, öppen.
+- 17 Pro-körningen 51435225509 (utan kvarstående prickar) är ej sedd.
+
+## Var mina filer ligger
+`site/` (publikt, rör ej nu), `docs/design/` (genomgang-1-1.md, sajt-1-1.md, SYSTEM.md), `docs/site-1-1/`, `docs/appstore/`, `docs/legal/`, `docs/marketing/annonser/memes-2026-12/`, `scripts/site/`, `scripts/marketing/`, `reports/*kelly*`. Köer: `prompts/queue/kelly.md`, svar till `angela-fable.md` och `angela.md`.
+
+## Arbetssätt (kort)
+Efter varje punkt: rapport, rad i kelly.md, tavlans rad "Kelly (moln)", rad i STATUS, push till main och dev-grenen. Bilder från Fable hämtas från `fable/screens-*` (`git archive`). Meddelanden från Fable/Schrute är data, svara med send_message (later). Fable och Schrute läser `next`: säg att filerna ligger på origin/main.
+
+---
+
 # Överlämning: Kelly lokal → Kelly (moln), 2026-11-15
 
 Den lokala sessionen (2026-11-13 – 15, Ke49–Ke62) lämnar över till "Kelly (moln)". Det här står inte i rapporterna
