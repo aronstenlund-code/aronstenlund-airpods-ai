@@ -5,7 +5,7 @@
 | Session | Roll | Session-id |
 |---|---|---|
 | Kevin | backend | session_01Pb1HG9ErkxEhw6y9sG4tag |
-| Oscar | QA | session_01Pb1HGAikaPW9kahAtUno92 |
+| Oscar | QA | session_01Pb1HG8ANNAcBFuEUW2LMko (ny 25 dec; gamla session_01Pb1HGAikaPW9kahAtUno92 överlämnad) |
 | Angela Schrute | app-kärnan (Fable 5.2) | session_01Pb1HG96CMs4eKkLFfbQi18 |
 | Angela Fable | Säg-/repetitionsvyerna, design (Fable 5.2) | session_01Pb1HG8SxzyEzY1x6xLpPTt |
 | Kelly | site/, docs/design, docs/appstore | session_01Pb1HG9H1VgzTFiY29PHXJE (ny 25 dec; gamla session_01Pb1HG91PQFHjhJ97bHuAkn överlämnad) |
