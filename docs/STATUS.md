@@ -7,6 +7,7 @@ Last updated: 2026-11-08 by Angela (builder).
 - Phase 0: initial analysis, architecture, roadmap, MVP definition, first coding assignment. → `reports/2026-11-03-1600-architect-initial-analysis.md`
 - EU restriction on AirPods high-quality recording verified in Apple docs; Phase 1 plan updated. → `reports/2026-11-03-1615-architect-eu-hq-restriction.md`
 - Open-source code audit: reusable components and licences. → `reports/open-source-code-audit.md`; assignments for Angela in `prompts/2026-11-03-oss-integration.md`
+- **Toby (moln), 2026-12-25: D367 delning av länk och två lika rubriker ("Fotosyntesen 2") gröna (51820713032), simulatorn.** → `reports/apptest/2026-12-25-1845-toby-moln-d367-delning.md`
 - **Toby (moln), 2026-12-25: D365 bladet Röst för uppläsning öppnas igen, grönt (51711092344), simulatorn.** → `reports/apptest/2026-12-25-0403-toby-moln-d365-rostblad.md`
 - **Toby (moln), 2026-12-25: D366 fellägen: 8 scener visar rätt rad och knapp, också tappade AirPods (51687107018), simulatorn; knapptryck inte provade.** → `reports/apptest/2026-12-25-0108-toby-moln-d366-fellagen.md`
 - **Toby (moln), 2026-12-24 14:25: D365 i mina tester klar: "Spela in själv" nås via Nytt prov, T58 grön (51589302869), simulatorn.** → `reports/apptest/2026-12-24-1425-toby-moln-d365-spela-in-sjalv.md`
