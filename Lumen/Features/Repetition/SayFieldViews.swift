@@ -407,6 +407,7 @@ struct SayPlaybackSheet<Parts: View>: View {
     /// changes the sound is never folded away unseen.
     @State private var showsMore: Bool?
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var howLong: SayHowLong { SayHowLong.chosen(stored: storedHowLong) }
     private static var paceTag: Double { -1 }
@@ -439,7 +440,9 @@ struct SayPlaybackSheet<Parts: View>: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        // D367 (Kelly 1.1 nästa, punkt 3): at the accessibility sizes half a screen held only När? and Hur länge?,
+        // and Röst and Hastighet lay hidden under; the sheet then opens at full height. Otherwise as before.
+        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
         // Ke111 §12 (Kelly): a solid ground. Through the system's glass at half height the blue button showed
         // behind the title and the exam's heading behind Hastighet.
         .presentationBackground(Color(.systemGroupedBackground))

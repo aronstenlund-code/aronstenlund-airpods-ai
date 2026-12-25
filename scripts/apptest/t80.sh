@@ -94,12 +94,14 @@ rm -f "$OUT"/t80-*.request "$OUT"/t80-*.done
         touch -t "$(date -v-2H +%Y%m%d%H%M)" "$INBOX/$HALF"
         printf 'old-finished %s\nold-half %s\nnew-half %s\n' "$OLD" "$HALF" "$NEW" > "$OUT/t80-names.txt"
         ls -la "$INBOX" > "$OUT/logs/inbox-before.txt"
+        echo "$G" > "$OUT/t80-group.txt"
         echo "ok $INBOX" > "$OUT/t80-plant.done"
       fi
     fi
     if [ -f "$OUT/t80-check.request" ]; then
       rm -f "$OUT/t80-check.request"
-      G="$(group_dir)"; LEFT=""
+      # Run 51816422661: looking the folder up again took over 60 s; use the one found at 'plant'.
+      G="$(cat "$OUT/t80-group.txt" 2>/dev/null)"; [ -d "$G" ] || G="$(group_dir)"; LEFT=""
       for name in $(ls "$G/ShareInbox" 2>/dev/null); do
         LEFT="$LEFT $(awk -v id="$name" '$2 == id {print $1}' "$OUT/t80-names.txt" 2>/dev/null || true)"
       done

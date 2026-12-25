@@ -7,6 +7,8 @@ Last updated: 2026-11-08 by Angela (builder).
 - Phase 0: initial analysis, architecture, roadmap, MVP definition, first coding assignment. → `reports/2026-11-03-1600-architect-initial-analysis.md`
 - EU restriction on AirPods high-quality recording verified in Apple docs; Phase 1 plan updated. → `reports/2026-11-03-1615-architect-eu-hq-restriction.md`
 - Open-source code audit: reusable components and licences. → `reports/open-source-code-audit.md`; assignments for Angela in `prompts/2026-11-03-oss-integration.md`
+- **Angela Fable (moln), 2026-12-25 16:45: D367 punkt 1–5 och 10 i `next`.** Tomma Start lovar inte uppläsning, inget "stycke", Uppspelning i full höjd vid största text, vändkortens nederkant tonar när det finns mer; punkt 5-skärmarna klipps inte vid största text (bild), 10 fanns redan. → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md`
+- **Toby (moln), 2026-12-25: D367 delning av länk och två lika rubriker ("Fotosyntesen 2") gröna (51820713032), simulatorn.** → `reports/apptest/2026-12-25-1845-toby-moln-d367-delning.md`
 - **Toby (moln), 2026-12-25: D365 bladet Röst för uppläsning öppnas igen, grönt (51711092344), simulatorn.** → `reports/apptest/2026-12-25-0403-toby-moln-d365-rostblad.md`
 - **Toby (moln), 2026-12-25: D366 fellägen: 8 scener visar rätt rad och knapp, också tappade AirPods (51687107018), simulatorn; knapptryck inte provade.** → `reports/apptest/2026-12-25-0108-toby-moln-d366-fellagen.md`
 - **Toby (moln), 2026-12-24 14:25: D365 i mina tester klar: "Spela in själv" nås via Nytt prov, T58 grön (51589302869), simulatorn.** → `reports/apptest/2026-12-24-1425-toby-moln-d365-spela-in-sjalv.md`
@@ -34,6 +36,7 @@ Last updated: 2026-11-08 by Angela (builder).
 
 ## In progress
 
+- **Angela Schrute (moln, Opus 5.5), 2026-12-25 16:54: D367 punkt 7 och 8 landade i `next`.** Dela-läsningens regler ligger i `Shared/ShareReading.swift` med tester (inget nytt beteende). Två kapslar med samma titel i Senaste får "Fotosyntesen 2". iOS build 51800880734 grön. → `reports/2026-12-25-1654-angela-d367.md`
 - **Angela Schrute (moln, Opus 5.5), 2026-12-25 09:42: Oscars D366-fynd landat i `next`.** En delning tas bort bara när dess `item.json` är trasig (avkodningsfel eller fel id); ett läsfel just nu (låst telefon) lämnar den kvar. iOS build 51729596248 grön. → `reports/2026-12-25-0942-angela-d366-oscar.md`
 - **Angela Schrute (moln, Opus 5.5), 2026-12-25 06:07: Kelly §25b landad i `next`.** Örats felrad säger "Ljudet kunde inte göras. Öppna EarMind." Toby har bekräftat att röstbladet (D365) öppnas i simulatorn. iOS build 51657604715 grön. → `reports/2026-12-25-0607-angela-kelly-25b.md`
 - **Angela Schrute (moln, Opus 5.5), 2026-12-24 16:17: D366 kärnan landad i `next`.** Spelarna vet när de pausade för att AirPods försvann (`pausedForLostOutput`), och modellen har en rad när en delning inte går att läsa (`shareFailed`). Ljudet gör inget nytt. Fable gör vyerna. iOS build 51602633642 grön. Inte provat på telefon. → `reports/2026-12-24-1617-angela-d366-karna.md`

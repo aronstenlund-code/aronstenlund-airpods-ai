@@ -2646,7 +2646,7 @@
 {
 "comment": "",
 "file": "DrillView",
-"key": "Ljudet görs. Du kan starta när första stycket är klart."
+"key": "Ljudet görs. Du kan starta när början är klar."
 },
 {
 "comment": "",
@@ -7866,7 +7866,7 @@
 {
 "comment": "",
 "file": "RepetitionHomeSection",
-"key": "Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods."
+"key": "Fota ditt material. EarMind gör frågor och svar och förhör dig i dina AirPods."
 },
 {
 "comment": "",
@@ -9286,7 +9286,7 @@
 {
 "comment": "",
 "file": "SayVoiceViews",
-"key": "Varje stycke får en egen röst, samma varje gång."
+"key": "Varje del får en egen röst, samma varje gång."
 },
 {
 "comment": "",

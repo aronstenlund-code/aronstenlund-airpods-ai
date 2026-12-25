@@ -65,7 +65,7 @@ struct SayVoicesSheet: View {
     nonisolated static var footnote: String { String(localized: "Provlyssning kostar inget. En ny röst blir nytt ljud.") }
     // A140 (D223): mine, for Kelly to review.
     nonisolated static var mixTitle: String { String(localized: "Blanda röster") }
-    nonisolated static var mixLine: String { String(localized: "Varje stycke får en egen röst, samma varje gång.") }
+    nonisolated static var mixLine: String { String(localized: "Varje del får en egen röst, samma varje gång.") }
     /// Ke111 §10e: the voices under review stand under "Fler röster", shown after a tap (before: a heading "Att
     /// provlyssna" and the voices right under the others, which made the list long).
     nonisolated static var moreTitle: String { String(localized: "Fler röster") }
