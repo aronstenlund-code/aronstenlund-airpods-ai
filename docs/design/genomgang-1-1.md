@@ -1,5 +1,29 @@
 # Designgenomgång för 1.1: uppläsningen först (Kelly (moln), Ke111, D335, 2026-12-13)
 
+## 1.1 nästa (D367; Kelly (moln), 2026-12-25)
+
+När din kö är tom: ta översta punkten med ditt namn, skriv ditt namn och datum på den, och stryk den när den landat på
+`next`. Punkter märkta **Beslut** väntar på Deangelo. Underlag: Fables bilder `screens-a11y-ax`, `-a11y-std`, `-g3-se`,
+`-d365-3` och `-d366-ax-3` samt koden på `next` (simulator, ingen telefon).
+
+| # | Ägare | Mål | Så kontrolleras det |
+|---|---|---|---|
+| 1 | **Fable** | **Tomma Start lovar något som inte finns.** "…eller läser upp texten" hör till vägen i Nytt prov som togs bort (D354). Ny text, sv: "Fota ditt material. EarMind gör frågor och svar och förhör dig i dina AirPods." en: "Snap your material. EarMind makes questions and answers and quizzes you in your AirPods." | Bild `repHomeEmpty`, sv/en. `grep "läser upp texten" Lumen/Features` ger ingen text som visas här. |
+| 2 | **Fable** | **Ordet "stycke" syns fortfarande** (§11). Röstbladet: "Varje del får en egen röst, samma varje gång." / "Each part gets its own voice, the same every time." Provet medan ljudet görs: "Ljudet görs. Du kan starta när början är klar." / "The audio is being made. You can start as soon as the beginning is ready." | Bild `repSayVoices`, sv/en. Ingen `String(localized:)` i `Lumen/Features` innehåller "stycke". |
+| 3 | **Fable** | **Uppspelning vid största text** visar bara När? och Hur länge?; Röst och Hastighet ligger gömda under. Vid tillgänglighetsstorlekar öppnas bladet i full höjd (`.large`); annars som i dag. | Bild `repSayMore`, största text: raden Röst syns utan att man drar. Standardtext oförändrad. |
+| 4 | **Fable** | **Vändkort vid största text:** svaret kapas mitt i en rad och inget visar att det går att rulla. Samma sak med Inte än-listan i slutet. Tona ut nederkanten mjukt när det finns mer under. | Bild `flashBack` och `flashDone`, största text. Toby rullar och ser svarets sista mening. |
+| 5 | **Fable** | **Största text för skärmar som tillkommit efter a11y-körningen:** `repSayLeft`, `repHome`, `repHomeEmpty`, `repNewFits`, `repPaused` och `settingsMoreModes`. Rätta det som klipps eller inte går att nå. | Körning på 17 Pro, sv/en; Kelly granskar. |
+| 6 | **Fable** | **iPad för det nya:** fellägena (D366), vändkorten efter rättningarna och tomma Start i spalten (högst 672, knappar 440). Bara bildkörning och småfel. Om 1.1 ska släppas för iPad avgör punkt 9. | Körning `ipad13`: `repSayNoNet`, `repSayCut`, `repTextLostOutput`, `repHomeEmpty`, `flashBack`. |
+| 7 | **Schrute** | **Dela-läsningen får tester.** `LumenShare/ShareReader.swift` saknar test eftersom testmålet inte bygger förlängningen (din D364-rapport). Flytta den rena tolkningen till `Shared/` och testa den. Inget beteende ändras. | Nya tester gröna i CI (text, länk, PDF utan text, för lång text). Förlängningen bygger. |
+| 8 | **Schrute** | **Två lika kapslar i Senaste** går inte att skilja åt ("Fotosyntesen · Fotosyntesen"). Kontrollera först om det kan hända på riktigt eller bara i bildscenen. Kan det hända: låt den äldre heta "Fotosyntesen 2". | Test med två texter med samma första rad. Gäller det bara scenen rättas scenen, och punkten stryks. |
+| 9 | **Beslut** (Deangelo/Aron) | **Ska 1.1 finnas för iPad?** (D361). Iphone-bara betyder att punkt 6 kan strykas och att inga iPad-bilder behövs till App Store. | Rad i `docs/DECISIONS.md`. |
+| 10 | **Beslut** (Deangelo) | **Tomma Start har två "Nytt prov"** (knappen i mitten och raden nere till vänster, §24d). Förslag: ta bort raden nere när det inte finns något prov. | Bild `repHomeEmpty`: en väg till Nytt prov. |
+
+**Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
+driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
+
+---
+
 **Målet (D335):** en elev lägger in sina anteckningar och lyssnar på dem i örat inom 30 sekunder, utan att läsa något.
 
 **Underlag:**

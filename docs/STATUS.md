@@ -784,3 +784,5 @@ Last updated: 2026-11-08 by Angela (builder).
 See `docs/DECISIONS.md`.
 
 - **Deangelo 2026-11-13 23:20, gränser i Supabase (Free):** Edge Functions 29 216 av 500 000 anrop i månaden (6 %), databas 45 av 500 MB, Storage 0 av 1 GB. **Storage tar slut först:** ljudfilerna är cirka 10 MB per prov, så 1 GB räcker till ungefär 100 prov. Kevin följer det. Pro (25 USD/mån) ger 100 GB när det behövs (Arons beslut).
+
+- _Kelly (moln) 2026-12-25: D367 klar, listan "1.1 nästa" överst i docs/design/genomgang-1-1.md (ligger på claude/confident-keller-1tjl17 tills den är på next)._
