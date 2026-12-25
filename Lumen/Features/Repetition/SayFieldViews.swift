@@ -338,7 +338,6 @@ struct SayBandPlaybackSheet: View {
     @State private var askingTime = false
     @State private var askingLength = false
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var howLong: SayHowLong { SayHowLong.chosen(stored: storedHowLong) }
 
@@ -408,6 +407,7 @@ struct SayPlaybackSheet<Parts: View>: View {
     /// changes the sound is never folded away unseen.
     @State private var showsMore: Bool?
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var howLong: SayHowLong { SayHowLong.chosen(stored: storedHowLong) }
     private static var paceTag: Double { -1 }
