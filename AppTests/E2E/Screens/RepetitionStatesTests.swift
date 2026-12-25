@@ -39,8 +39,7 @@ final class RepetitionStatesTests: XCTestCase {
         check("repHomeSoundProblem", "(4) Start when the sound cannot be made", has: ["*Uppläsningen är tillfälligt avstängd*"], hasNot: ["Ljud: * av * klara", "*Ljudet kan inte göras just nu*"])
         // D366 (Angela Fable, acf981a0): the fault lines on the Säg card, each with its button, and the lost AirPods in
         // both players. Staged scenes: the line and the button are shown; what the button then does is not tried here.
-        check("repSayServerNo", "(5) the server said no: Försök igen (D366)", has: ["Försök igen"], hasNot: [],
-              ids: ["say.material.retry"])
+        check("repSayServerNo", "(5) the server said no: Försök igen (D366)", has: ["Försök igen"], hasNot: []) // the main button, no id of its own
         check("repSayLinkOffline", "(5) a link without a network: Försök igen", has: ["Försök igen"], hasNot: [],
               ids: ["say.material.retry"])
         check("repSayNoText", "(5) a PDF without text: Fota sidorna", has: ["*Fota sidorna i stället*"], hasNot: [],
@@ -51,8 +50,9 @@ final class RepetitionStatesTests: XCTestCase {
         check("repSayCut", "(5) a text that was too long", has: ["Texten var för lång*"], hasNot: [])
         check("repTextLostOutput", "(5) lost AirPods in the reading player",
               has: ["Ljudet till dina AirPods försvann. Tryck på spela när de är tillbaka."], hasNot: [])
-        check("repPausedLostOutput", "(5) lost AirPods in the quiz player", has: ["Ljudet till dina AirPods försvann."],
-              hasNot: ["Pausad"])
+        check("repPausedLostOutput", "(5) lost AirPods in the quiz player",
+              has: ["Ljudet till dina AirPods försvann.", "Sätt tillbaka dem och tryck en gång för att fortsätta."],
+              hasNot: ["Pausad", "Tryck på AirPods för att fortsätta"])
         let summary = XCTAttachment(string: (["T23 states (Debug scenes, simulator, not a device)", ""] + lines).joined(separator: "\n") + "\n")
         summary.name = "t23-states-log"
         summary.lifetime = .keepAlways
