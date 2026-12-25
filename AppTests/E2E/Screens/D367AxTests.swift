@@ -12,17 +12,20 @@ final class D367AxTests: XCTestCase {
     private var app: XCUIApplication!
     private var lines: [String] = []
 
-    override func setUp() { continueAfterFailure = true }
-
-    override func tearDown() {
-        let summary = XCTAttachment(string: (["D367 (simulator, not a device)", ""] + lines).joined(separator: "\n"))
-        summary.name = "d367-log"
-        summary.lifetime = .keepAlways
-        add(summary)
-        print(lines.map { "D367 " + $0 }.joined(separator: "\n"))
+    private func summarise() {
+        addTeardownBlock { @MainActor [weak self] in
+            guard let self else { return }
+            let summary = XCTAttachment(string: (["D367 (simulator, not a device)", ""] + self.lines).joined(separator: "\n"))
+            summary.name = "d367-log"
+            summary.lifetime = .keepAlways
+            self.add(summary)
+            print(self.lines.map { "D367 " + $0 }.joined(separator: "\n"))
+        }
     }
 
     func testLargestTextFlashcards() {
+        continueAfterFailure = true
+        summarise()
         launch("flashBack", large: true)
         shot("flashBack-before")
         let answer = text("*klyvöppningarna.")
@@ -48,6 +51,8 @@ final class D367AxTests: XCTestCase {
     }
 
     func testPlaybackSheetAtTheLargestText() {
+        continueAfterFailure = true
+        summarise()
         launch("repSayMore", large: true)
         pause(1.5)
         shot("sheet-largest")
@@ -60,6 +65,8 @@ final class D367AxTests: XCTestCase {
     }
 
     func testNewStrings() {
+        continueAfterFailure = true
+        summarise()
         for (scene, line) in [("repHomeEmpty", "Fota ditt material. EarMind gör frågor och svar och förhör dig i dina AirPods."),
                               ("repSayVoices", "Varje del får en egen röst, samma varje gång."),
                               ("repSoundMaking", "*Ljudet görs. Du kan starta när början är klar.*")] {
