@@ -7,6 +7,7 @@ Last updated: 2026-11-08 by Angela (builder).
 - Phase 0: initial analysis, architecture, roadmap, MVP definition, first coding assignment. → `reports/2026-11-03-1600-architect-initial-analysis.md`
 - EU restriction on AirPods high-quality recording verified in Apple docs; Phase 1 plan updated. → `reports/2026-11-03-1615-architect-eu-hq-restriction.md`
 - Open-source code audit: reusable components and licences. → `reports/open-source-code-audit.md`; assignments for Angela in `prompts/2026-11-03-oss-integration.md`
+- **Toby (moln), 2026-12-25: D366 fellägen: 8 scener visar rätt rad och knapp, också tappade AirPods (51687107018), simulatorn; knapptryck inte provade.** → `reports/apptest/2026-12-25-0108-toby-moln-d366-fellagen.md`
 - **Toby (moln), 2026-12-24 14:25: D365 i mina tester klar: "Spela in själv" nås via Nytt prov, T58 grön (51589302869), simulatorn.** → `reports/apptest/2026-12-24-1425-toby-moln-d365-spela-in-sjalv.md`
 - **Toby (moln), 2026-12-24 03:10: Fables "Lägg till" med tangentbordet uppe grön på iPad 11" och 13", liggande och stående (51483543267), simulatorn.** → `reports/apptest/2026-12-24-0310-toby-moln-t82-lagg-till.md`
 - **Toby (moln), 2026-12-23 21:10: bilden på menyn "Fler sätt" (Kelly §20) klar, fem val i rätt ordning, simulatorn.** → `reports/apptest/2026-12-23-2110-toby-moln-t85-fler-satt-meny.md`
