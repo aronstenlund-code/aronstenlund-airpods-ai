@@ -11,6 +11,7 @@ import XCTest
 /// - A share older than 24 h, and a half share older than an hour, are removed when the app looks (`sweep`); a new
 ///   half share is kept. The old ones are put in the app group's folder by the runner, with dates in the past.
 /// The runner does what the test cannot (`scripts/apptest/t80.sh`): `t80-plant.request` and `t80-check.request`.
+/// D367 (point 8): two unplayed texts with the same first sentence read "Fotosyntesen" and "Fotosyntesen 2".
 /// Shared pages are example.com/example.org (the server's fetch-url, no model). Fake audio, nothing is played:
 /// 0 ElevenLabs (D180), no model call (D323). Simulator only, never a device test.
 @MainActor
@@ -46,6 +47,7 @@ final class ShareFlowTests: XCTestCase {
         section("Gammal delning (över 24 h) och halv delning (över 1 h) tas bort när appen tittar", { oldShares() })
         section("Delning från Safari med appen stängd: appen öppnas inte, fältet har sidan sedan", { shareClosed() })
         section("Skriven ospelad text, delning i bakgrunden, döda appen: texten under Senaste", { unplayedAfterKill() })
+        section("Två texter med samma första mening: \"Fotosyntesen\" och \"Fotosyntesen 2\" under Senaste (D367)", { sameTitle() })
     }
 
     // MARK: Sections
@@ -138,6 +140,42 @@ final class ShareFlowTests: XCTestCase {
         log.append("T80 after the kill, under Senaste: \(kept ?? "(not there)")")
         screen("efter-dodad", "EarMind after it was killed: Senaste")
         if kept == nil { ok = miss("the written, unplayed text is not under Senaste after the app was killed (D353 (4))") }
+        return ok
+    }
+
+    /// D367 (point 8): two written, unplayed texts that begin alike, each replaced by a share, then the app killed.
+    private func sameTitle() -> Bool {
+        guard hasGroup else { note("no app group folder: the two alike titles are not reached this way"); return true }
+        for (words, tag) in [("Fotosyntesen. Syre blir över.", "lika-1"), ("Fotosyntesen. Växter gör socker av ljus.", "lika-2")] {
+            if app.state != .runningForeground { app.activate() }
+            _ = wait(["Inställningar"], 15)
+            stopOnCard()
+            clearField()
+            guard focusField() else { return miss("the field got no keyboard (\(tag))") }
+            field.typeText(words)
+            pause(1)
+            keysDown()
+            guard (fieldText ?? "").contains("Fotosyntesen") else { return miss("the written text is not in the field (\(tag))") }
+            XCUIDevice.shared.press(.home)
+            pause(2)
+            guard shareFromSafari("https://example.com/?\(tag)", tag) else { return false }
+            app.activate()
+            let end = Date().addingTimeInterval(40)
+            while (fieldText ?? "").contains("Fotosyntesen"), Date() < end { pause(0.5) }
+            if (fieldText ?? "").contains("Fotosyntesen") { return miss("the share did not take the field's place (\(tag))") }
+        }
+        app.terminate()
+        app.launch()
+        _ = wait(["Inställningar"], 20)
+        pause(2)
+        var seen = Self.labels(in: app.debugDescription)
+        for _ in 0..<2 { app.swipeUp(); pause(0.8); seen += Self.labels(in: app.debugDescription) }
+        let titles = Set(seen.filter { $0.contains("Fotosyntesen") })
+        log.append("T80 labels with Fotosyntesen under Senaste: \(titles.sorted().joined(separator: " || "))")
+        screen("lika-rubriker", "Senaste with two texts that begin alike")
+        var ok = true
+        if !titles.contains(where: { $0.contains("Fotosyntesen 2") }) { ok = miss("no capsule says 'Fotosyntesen 2' (D367 point 8)") }
+        if !titles.contains(where: { !$0.contains("Fotosyntesen 2") }) { ok = miss("no capsule says 'Fotosyntesen' without the number") }
         return ok
     }
 
