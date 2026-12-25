@@ -15,6 +15,8 @@ struct FlashcardsView: View {
     /// The card's turn in degrees, 0 flat; the face changes at 90.
     @State private var turn: Double = 0
     @State private var isTurning = false
+    /// D367 punkt 4: the Inte än list goes on under the buttons.
+    @State private var summaryMoreBelow = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @AccessibilityFocusState private var cardFocused: Bool
@@ -142,6 +144,7 @@ struct FlashcardsView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .fadesWhenMoreBelow(on: Color(uiColor: .secondarySystemGroupedBackground)) // D367 punkt 4
             if !typeSize.isAccessibilitySize { // the largest text: the answer needs the room (CI 51313814451)
                 Text(verbatim: deck.isTurned ? String(localized: "Tryck på kortet för att se frågan")
                                              : String(localized: "Tryck på kortet för att vända det"))
@@ -272,6 +275,7 @@ struct FlashcardsView: View {
             .frame(maxWidth: 560, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .onScrollGeometryChange(for: Bool.self, of: { MoreBelow.isMore($0) }) { _, more in summaryMoreBelow = more }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             // CI 51313814451 (largest text): the list showed through behind the buttons. Like `MainActionBar`, the
             // bar stops growing at the first accessibility size and has the screen's ground under it.
@@ -279,6 +283,13 @@ struct FlashcardsView: View {
                 .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 12)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .background(Color(uiColor: .systemGroupedBackground))
+                // D367 punkt 4: the Inte än list was cut off with nothing to show it scrolls; the list fades out
+                // just above the buttons while there is more under.
+                .overlay(alignment: .top) {
+                    MoreBelow.fade(Color(uiColor: .systemGroupedBackground))
+                        .offset(y: -MoreBelow.height)
+                        .opacity(summaryMoreBelow ? 1 : 0)
+                }
         }
     }
 
@@ -365,4 +376,38 @@ extension FlashcardEntry {
         let count = notYet
         return String(localized: "\(count) kort att öva mer på")
     }
+}
+
+/// D367 (Kelly 1.1 nästa, punkt 4): at the largest text the answer was cut in the middle of a line and nothing
+/// showed that it scrolls. While there is more under, the lower edge fades softly into the ground; at the end it
+/// is sharp. Nothing moves, so Reduce Motion has nothing to change.
+enum MoreBelow {
+    static let height: CGFloat = 36
+
+    static func isMore(_ geometry: ScrollGeometry) -> Bool {
+        geometry.contentSize.height + geometry.contentInsets.bottom - geometry.visibleRect.maxY > 4
+    }
+
+    static func fade(_ ground: Color) -> some View {
+        LinearGradient(colors: [ground.opacity(0), ground], startPoint: .top, endPoint: .bottom)
+            .frame(height: height)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+}
+
+private struct FadesWhenMoreBelow: ViewModifier {
+    let ground: Color
+    @State private var more = false
+
+    func body(content: Content) -> some View {
+        content
+            .onScrollGeometryChange(for: Bool.self, of: { MoreBelow.isMore($0) }) { _, isMore in more = isMore }
+            .overlay(alignment: .bottom) { MoreBelow.fade(ground).opacity(more ? 1 : 0) }
+    }
+}
+
+extension View {
+    /// A scroll view whose lower edge fades into `ground` while there is more to scroll to.
+    func fadesWhenMoreBelow(on ground: Color) -> some View { modifier(FadesWhenMoreBelow(ground: ground)) }
 }

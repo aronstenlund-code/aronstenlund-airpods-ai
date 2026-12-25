@@ -361,7 +361,7 @@ struct DrillView: View {
             MainActionBar(title: canStart ? (saved == nil ? String(localized: "Starta prov") : String(localized: "Fortsätt"))
                               : (soundProblem == nil ? String(localized: "Gör ljudet …") : String(localized: "Starta prov")),
                           systemImage: "play.fill",
-                          note: soundProblem ?? (canStart ? nil : String(localized: "Ljudet görs. Du kan starta när första stycket är klart.") as String?)
+                          note: soundProblem ?? (canStart ? nil : String(localized: "Ljudet görs. Du kan starta när början är klar.") as String?)
                               ?? startCost(drill)?.line
                               ?? saved.map { String(localized: "Du var på mening \($0 + 1) av \(drill.sentenceCount).") }
                               ?? String(localized: "Spelas i dina AirPods. Mikrofonen används inte."),

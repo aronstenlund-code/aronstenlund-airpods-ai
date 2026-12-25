@@ -352,7 +352,7 @@ struct RepetitionHomeSection: View {
                 Label("Kom förberedd till provet", systemImage: "book.closed") // A86 (Aron 22:19)
             } description: {
                 // Kelly Ke67: the reading mode is named too, in the same words as the demo page.
-                Text("Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods.")
+                Text("Fota ditt material. EarMind gör frågor och svar och förhör dig i dina AirPods.")
             } actions: {
                 Button {
                     isCreating = true

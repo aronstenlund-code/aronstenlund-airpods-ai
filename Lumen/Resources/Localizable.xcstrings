@@ -9242,19 +9242,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods.": {
+    "Fota ditt material. EarMind gör frågor och svar och förhör dig i dina AirPods.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Snap your textbook. EarMind creates questions and answers, or reads the text aloud, in your AirPods."
+            "value": "Snap your material. EarMind makes questions and answers and quizzes you in your AirPods."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fota ditt material. EarMind gör frågor och svar, eller läser upp texten, i dina AirPods."
+            "value": "Fota ditt material. EarMind gör frågor och svar och förhör dig i dina AirPods."
           }
         }
       },
@@ -16124,6 +16124,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Ljudet görs. Du kan starta när början är klar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The audio is being made. You can start as soon as the beginning is ready."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ljudet görs. Du kan starta när början är klar."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Ljudet görs. Du kan starta när första frågan är klar.": {
       "extractionState": "manual",
       "localizations": {
@@ -16137,24 +16155,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ljudet görs. Du kan starta när första frågan är klar."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Ljudet görs. Du kan starta när första stycket är klart.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Creating audio. You can start when the first paragraph is ready."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ljudet görs. Du kan starta när första stycket är klart."
           }
         }
       },
@@ -30209,6 +30209,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Varje del får en egen röst, samma varje gång.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Each part gets its own voice, the same every time."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varje del får en egen röst, samma varje gång."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Varje fråga får ett kort och ett långt svar.": {
       "extractionState": "manual",
       "localizations": {
@@ -30222,24 +30240,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Varje fråga får ett kort och ett långt svar."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Varje stycke får en egen röst, samma varje gång.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Each paragraph gets its own voice, the same every time."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Varje stycke får en egen röst, samma varje gång."
           }
         }
       },
