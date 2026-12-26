@@ -24,6 +24,10 @@ on:
         description: "A157: languages to take the pictures in, separated by spaces ('sv', 'en' or 'sv en'); English files are named en-…"
         required: false
         default: "sv"
+      appearances:
+        description: "Appearances to take, separated by spaces ('light dark' or 'light'; 1.1 nästa punkt 15: light only for a run of every scene)"
+        required: false
+        default: "light dark"
       record:
         description: "A150: screens to record as video (light only), separated by spaces; frames are pushed as one picture"
         required: false
@@ -151,7 +155,7 @@ jobs:
           LANGUAGES="${{ inputs.languages || 'sv' }}"
           for language in $LANGUAGES; do
             if [ "$language" = "sv" ]; then REGION="sv_SE"; PREFIX=""; else REGION="en_US"; PREFIX="${language}-"; fi
-            for appearance in light dark; do
+            for appearance in ${{ inputs.appearances || 'light dark' }}; do
               xcrun simctl ui "$UDID" appearance "$appearance"
               for screen in $SCREENS; do
                 xcrun simctl launch --terminate-running-process "$UDID" se.earmind.app -LumenScreenshot "$screen" -AppleLanguages "($language)" -AppleLocale "$REGION"
