@@ -7,8 +7,10 @@ Last updated: 2026-11-08 by Angela (builder).
 - Phase 0: initial analysis, architecture, roadmap, MVP definition, first coding assignment. → `reports/2026-11-03-1600-architect-initial-analysis.md`
 - EU restriction on AirPods high-quality recording verified in Apple docs; Phase 1 plan updated. → `reports/2026-11-03-1615-architect-eu-hq-restriction.md`
 - Open-source code audit: reusable components and licences. → `reports/open-source-code-audit.md`; assignments for Angela in `prompts/2026-11-03-oss-integration.md`
+- **Angela Fable (moln), 2026-12-26 16:00: 1.1 nästa 13, 14, 17, 19 i `next`.** Fyll på vid provet utan krediter, hjälpen säger Kostar krediter, AI-bladet är en mening med båda företagen, Nytt prov visar Fota sidor och Fler sätt (bild). → `reports/2026-12-26-1600-angela-fable-1-1-nasta-13-19.md`
 - **Angela Fable (moln), 2026-12-26 11:00: 1.1 nästa punkt 12 i `next`.** Tomma Start visar rubriken utan bokikon vid tillgänglighetsstorlekar; standardtext oförändrad (bild). → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md`
 - **Angela Fable (moln), 2026-12-25 16:45: D367 punkt 1–5 och 10 i `next`.** Tomma Start lovar inte uppläsning, inget "stycke", Uppspelning i full höjd vid största text, vändkortens nederkant tonar när det finns mer; punkt 5-skärmarna klipps inte vid största text (bild), 10 fanns redan. → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md`
+- **Toby (moln), 2026-12-26: D367 punkt 11 (röstbeskrivningar bara på svenska) och 12 (tomma Start vid största text) gröna (51949486540), simulatorn.** → `reports/apptest/2026-12-26-1400-toby-moln-d367-11-12.md`
 - **Toby (moln), 2026-12-25: Fables D367 (största texten, tre strängar) grönt (51850073400), simulatorn; rullningen i vändkortets svar inte sedd.** → `reports/apptest/2026-12-25-2254-toby-moln-d367-fable.md`
 - **Toby (moln), 2026-12-25: D367 delning av länk och två lika rubriker ("Fotosyntesen 2") gröna (51820713032), simulatorn.** → `reports/apptest/2026-12-25-1845-toby-moln-d367-delning.md`
 - **Toby (moln), 2026-12-25: D365 bladet Röst för uppläsning öppnas igen, grönt (51711092344), simulatorn.** → `reports/apptest/2026-12-25-0403-toby-moln-d365-rostblad.md`
@@ -38,6 +40,7 @@ Last updated: 2026-11-08 by Angela (builder).
 
 ## In progress
 
+- **Angela Schrute (moln, Opus 5.5), 2026-12-26 13:20: D367 punkt 11 landad i `next`.** Röstbeskrivningarna (bara svenska ord från servern) visas bara när appen är på svenska; på engelska står namnet ensamt. iOS build 51925512260 grön. → `reports/2026-12-26-1320-angela-d367-11.md`
 - **Angela Schrute (moln, Opus 5.5), 2026-12-25 16:54: D367 punkt 7 och 8 landade i `next`.** Dela-läsningens regler ligger i `Shared/ShareReading.swift` med tester (inget nytt beteende). Två kapslar med samma titel i Senaste får "Fotosyntesen 2". iOS build 51800880734 grön. → `reports/2026-12-25-1654-angela-d367.md`
 - **Angela Schrute (moln, Opus 5.5), 2026-12-25 09:42: Oscars D366-fynd landat i `next`.** En delning tas bort bara när dess `item.json` är trasig (avkodningsfel eller fel id); ett läsfel just nu (låst telefon) lämnar den kvar. iOS build 51729596248 grön. → `reports/2026-12-25-0942-angela-d366-oscar.md`
 - **Angela Schrute (moln, Opus 5.5), 2026-12-25 06:07: Kelly §25b landad i `next`.** Örats felrad säger "Ljudet kunde inte göras. Öppna EarMind." Toby har bekräftat att röstbladet (D365) öppnas i simulatorn. iOS build 51657604715 grön. → `reports/2026-12-25-0607-angela-kelly-25b.md`
@@ -794,3 +797,4 @@ See `docs/DECISIONS.md`.
 - _Kelly (moln) 2026-12-25: "1.1 nästa" 1–5 och 10 godkända i bild (§26); nya punkter 11 (Schrute) och 12 (Fable)._
 - _Kelly (moln) 2026-12-26: "1.1 nästa" påfylld, punkt 11–19 öppna; 17–19 är Beslut._
 - _Kelly (moln) 2026-12-26: punkt 12 godkänd i bild (§27); öppna 11 och 13–19._
+- _Kelly (moln) 2026-12-26: §28; AI-bladets mening saknar foton och dokument (punkt 20, före släpp). Öppna 15, 16, 18, 20–24._

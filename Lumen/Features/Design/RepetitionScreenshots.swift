@@ -461,7 +461,7 @@ enum RepetitionDemo {
             return
         }
         model.shop = nil
-        if name == "repNewNoRoom" || name == "repNewFits" { // A154: "Fyll på" is offered only when there is a shop
+        if ["repNewNoRoom", "repNewFits", "repUnstartedTooMany"].contains(name) { // + punkt 13 // A154: "Fyll på" is offered only when there is a shop
             let shop = CreditShop(front: StagedStoreFront(), server: StagedPurchaseServer(),
                                   defaults: UserDefaults(suiteName: "screenshot-shop") ?? .standard)
             model.shop = shop

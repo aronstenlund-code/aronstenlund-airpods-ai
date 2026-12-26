@@ -409,7 +409,12 @@ struct SayVoice: Decodable, Sendable, Equatable, Identifiable {
     var canBeChosen: Bool { selectable ?? true }
     var previewURL: URL? { preview_url.flatMap(URL.init(string:)).flatMap { $0.scheme == "https" ? $0 : nil } }
     /// The line under the name: the server's description, else what it knows ("Skånska").
-    var line: String {
+    var line: String { line(in: AppLanguage.current) }
+
+    /// D367 (point 11, Kelly): the server's catalog has Swedish words only ("Lugn, rikssvenska"), so in another
+    /// language there is no line under the name; the name is enough. No server change.
+    func line(in language: AppLanguage) -> String {
+        guard language == .sv else { return "" }
         let said = (description ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         if !said.isEmpty { return said }
         return (accent ?? "").trimmingCharacters(in: .whitespacesAndNewlines).capitalized

@@ -3556,7 +3556,7 @@
 {
 "comment": "",
 "file": "HelpChatView",
-"key": "EarMind gör 3 frågor med svar. Räknas mot dina frågor."
+"key": "EarMind gör 3 frågor med svar. Kostar krediter."
 },
 {
 "comment": "",
@@ -5702,11 +5702,6 @@
 "comment": "",
 "file": "NewDrillView",
 "key": "Gör med ChatGPT"
-},
-{
-"comment": "",
-"file": "NewDrillView",
-"key": "Låt ChatGPT göra frågorna av dina filer"
 },
 {
 "comment": "",

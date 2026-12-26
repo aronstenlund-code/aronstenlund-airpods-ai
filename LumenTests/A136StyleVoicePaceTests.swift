@@ -134,9 +134,11 @@ import Testing
         let json = #"{"voices":[{"name":"A","id":"a"}],"default_id":"a","catalog":[{"voice_id":"astrid0000000001","name":"Astrid","gender":"female","age":"young","accent":"standard","language":"sv","preview_url":"https://storage.example.com/astrid.mp3","description":"Lugn, rikssvenska"},{"voice_id":"nils000000000004","name":"Nils","accent":"scanian","preview_url":"http://insecure.example.com/n.mp3","description":null}]}"#
         let listing = try JSONDecoder().decode(SayVoice.Listing.self, from: Data(json.utf8))
         let catalog = try #require(listing.catalog)
-        #expect(catalog.map(\.name) == ["Astrid", "Nils"] && catalog[0].canBeChosen && catalog[0].line == "Lugn, rikssvenska")
+        #expect(catalog.map(\.name) == ["Astrid", "Nils"] && catalog[0].canBeChosen && catalog[0].line(in: .sv) == "Lugn, rikssvenska")
         #expect(catalog[0].previewURL?.host == "storage.example.com")
-        #expect(catalog[1].previewURL == nil && catalog[1].line == "Scanian", "only https is fetched; without a description the accent")
+        // D367 (point 11, Kelly): the catalog's words are Swedish, so in English there is no line, only the name.
+        #expect(catalog[0].line(in: .en) == "" && catalog[1].line(in: .en) == "")
+        #expect(catalog[1].previewURL == nil && catalog[1].line(in: .sv) == "Scanian", "only https is fetched; without a description the accent")
         let empty = try JSONDecoder().decode(SayVoice.Listing.self, from: Data(#"{"voices":[],"catalog":[]}"#.utf8))
         #expect(empty.catalog == [])
         let library = try JSONDecoder().decode(SayVoice.Listing.self, from: Data(#"{"library":[{"voice_id":"erik000000000009","name":"Erik"}],"selectable":false}"#.utf8))

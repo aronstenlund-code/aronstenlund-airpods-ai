@@ -30,7 +30,10 @@ struct AIDisclosureSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("ai.title")
-                Text(AIDisclosureText.attributed(AIDisclosureText.body))
+                // Kelly 1.1 nästa, punkt 17 (D369): one sentence before the first sound instead of the long text; both
+                // companies and what is sent still stand here, and the yes below (5.1.1). The long text is in
+                // Inställningar.
+                Text(AIDisclosureText.attributed(AIDisclosureText.sheetLine))
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("ai.body")
@@ -195,5 +198,12 @@ struct AIDisclosureSettings: View {
                 if on { consent.grant() } else { consent.revoke() }
             }
         }
+    }
+}
+
+extension AIDisclosureText {
+    /// Kelly 1.1 nästa, punkt 17 (D369): the sheet's one sentence. Who gets the text, for what, and only for that.
+    static var sheetLine: String {
+        String(localized: "Din text skickas till **ElevenLabs** (rösten) och **Claude från Anthropic** (texten) bara för att göra det.")
     }
 }
