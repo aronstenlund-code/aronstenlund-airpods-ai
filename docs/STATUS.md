@@ -38,6 +38,7 @@ Last updated: 2026-11-08 by Angela (builder).
 
 ## In progress
 
+- **Angela Schrute (moln, Opus 5.5), 2026-12-26 13:20: D367 punkt 11 landad i `next`.** Röstbeskrivningarna (bara svenska ord från servern) visas bara när appen är på svenska; på engelska står namnet ensamt. iOS build 51925512260 grön. → `reports/2026-12-26-1320-angela-d367-11.md`
 - **Angela Schrute (moln, Opus 5.5), 2026-12-25 16:54: D367 punkt 7 och 8 landade i `next`.** Dela-läsningens regler ligger i `Shared/ShareReading.swift` med tester (inget nytt beteende). Två kapslar med samma titel i Senaste får "Fotosyntesen 2". iOS build 51800880734 grön. → `reports/2026-12-25-1654-angela-d367.md`
 - **Angela Schrute (moln, Opus 5.5), 2026-12-25 09:42: Oscars D366-fynd landat i `next`.** En delning tas bort bara när dess `item.json` är trasig (avkodningsfel eller fel id); ett läsfel just nu (låst telefon) lämnar den kvar. iOS build 51729596248 grön. → `reports/2026-12-25-0942-angela-d366-oscar.md`
 - **Angela Schrute (moln, Opus 5.5), 2026-12-25 06:07: Kelly §25b landad i `next`.** Örats felrad säger "Ljudet kunde inte göras. Öppna EarMind." Toby har bekräftat att röstbladet (D365) öppnas i simulatorn. iOS build 51657604715 grön. → `reports/2026-12-25-0607-angela-kelly-25b.md`
