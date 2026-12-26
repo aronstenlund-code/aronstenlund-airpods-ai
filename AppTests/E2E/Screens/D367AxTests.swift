@@ -89,6 +89,8 @@ final class D367AxTests: XCTestCase {
             lines.append("    images, \(size): \(images.joined(separator: ", "))")
             let book = images.contains { $0.localizedCaseInsensitiveContains("book") || $0.localizedCaseInsensitiveContains("bok") }
             if large { check(!book, "empty Start, largest: no book picture") }
+            // Without this the check above passes even if the book is never seen by the test.
+            else { check(book, "empty Start, standard: the book picture is seen (images: \(images.joined(separator: ", ")))") }
             shot("home-empty-\(size)")
             app.terminate()
         }
