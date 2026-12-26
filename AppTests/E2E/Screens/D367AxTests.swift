@@ -85,12 +85,16 @@ final class D367AxTests: XCTestCase {
             let size = large ? "largest" : "standard"
             let heading = text("Kom förberedd till provet")
             check(heading.waitForExistence(timeout: 8), "empty Start, \(size): the heading is there")
-            let images = app.images.allElementsBoundByIndex.map { "\($0.identifier)/\($0.label)" }
-            lines.append("    images, \(size): \(images.joined(separator: ", "))")
-            let book = images.contains { $0.localizedCaseInsensitiveContains("book") || $0.localizedCaseInsensitiveContains("bok") }
-            if large { check(!book, "empty Start, largest: no book picture") }
-            // Without this the check above passes even if the book is never seen by the test.
-            else { check(book, "empty Start, standard: the book picture is seen (images: \(images.joined(separator: ", ")))") }
+            // Run 51942866904: the book is decorative and not in the accessibility tree, at any size. So the gap
+            // between "Fler sätt" and the heading is measured: a book at the largest size took a third of the screen.
+            let more = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Fler sätt'")).firstMatch
+            if more.waitForExistence(timeout: 5), heading.exists {
+                let gap = Int(heading.frame.minY - more.frame.maxY)
+                lines.append("    gap under Fler sätt, \(size): \(gap) pt")
+                if large { check(gap < 80, "empty Start, largest: the heading stands right under Fler sätt (gap \(gap) pt)") }
+            } else {
+                check(false, "empty Start, \(size): Fler sätt and the heading found")
+            }
             shot("home-empty-\(size)")
             app.terminate()
         }
