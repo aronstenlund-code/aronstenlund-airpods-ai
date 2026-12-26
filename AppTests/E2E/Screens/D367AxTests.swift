@@ -131,10 +131,15 @@ final class D367AxTests: XCTestCase {
         shot("p13")
         app.terminate()
 
-        // 14: the help says the try costs credits.
-        launch("repHelpTry", large: false)
-        check(text("EarMind gör 3 frågor med svar. Kostar krediter.").waitForExistence(timeout: 8), "14: 'Kostar krediter.' in the help")
-        check(!app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Räknas mot'")).firstMatch.exists, "14: no 'Räknas mot'")
+        // 14: the help's try row says it costs credits (the row is in the help itself, scene repHelp).
+        launch("repHelp", large: false)
+        let cost = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS 'EarMind gör 3 frågor med svar. Kostar krediter.'")).firstMatch
+        var swipes = 0
+        while !cost.waitForExistence(timeout: 3), swipes < 4 { app.swipeUp(); swipes += 1 }
+        check(cost.exists, "14: 'Kostar krediter.' in the help")
+        check(!app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Räknas mot'")).firstMatch.exists,
+              "14: no 'Räknas mot'")
         shot("p14")
         app.terminate()
 
@@ -144,7 +149,10 @@ final class D367AxTests: XCTestCase {
         check(body.waitForExistence(timeout: 10), "17: the AI sheet is up")
         let said = app.debugDescription
         check(said.contains("Din text skickas till ElevenLabs (rösten) och Claude från Anthropic (texten)"), "17: the sentence names both companies")
-        check(element("ai.yes").exists && element("ai.notNow").exists, "17: Jag förstår and Inte nu")
+        let yes = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Jag förstår'")).firstMatch
+        let no = app.buttons.matching(NSPredicate(format: "label == 'Inte nu'")).firstMatch
+        check(yes.exists && no.exists, "17: Jag förstår and Inte nu")
+        for button in app.buttons.allElementsBoundByIndex { lines.append("    button id=\(button.identifier) label=\(button.label)") }
         shot("p17")
         app.terminate()
 
