@@ -7,6 +7,7 @@ Last updated: 2026-11-08 by Angela (builder).
 - Phase 0: initial analysis, architecture, roadmap, MVP definition, first coding assignment. → `reports/2026-11-03-1600-architect-initial-analysis.md`
 - EU restriction on AirPods high-quality recording verified in Apple docs; Phase 1 plan updated. → `reports/2026-11-03-1615-architect-eu-hq-restriction.md`
 - Open-source code audit: reusable components and licences. → `reports/open-source-code-audit.md`; assignments for Angela in `prompts/2026-11-03-oss-integration.md`
+- **Angela Schrute (moln), 2026-12-26 15:31: 1.1 nästa punkt 16 (vakt mot gamla ord i Localizable) skriven på `claude/eager-hopper-1ztplx`, inte i `next` och inte körd i CI än.** → `reports/2026-12-26-1531-angela-d367-16.md`
 - **Angela Fable (moln), 2026-12-26 11:00: 1.1 nästa punkt 12 i `next`.** Tomma Start visar rubriken utan bokikon vid tillgänglighetsstorlekar; standardtext oförändrad (bild). → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md`
 - **Angela Fable (moln), 2026-12-25 16:45: D367 punkt 1–5 och 10 i `next`.** Tomma Start lovar inte uppläsning, inget "stycke", Uppspelning i full höjd vid största text, vändkortens nederkant tonar när det finns mer; punkt 5-skärmarna klipps inte vid största text (bild), 10 fanns redan. → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md`
 - **Toby (moln), 2026-12-26: D367 punkt 11 (röstbeskrivningar bara på svenska) och 12 (tomma Start vid största text) gröna (51949486540), simulatorn.** → `reports/apptest/2026-12-26-1400-toby-moln-d367-11-12.md`
