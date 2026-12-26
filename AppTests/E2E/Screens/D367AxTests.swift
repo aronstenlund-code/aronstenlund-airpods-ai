@@ -100,11 +100,28 @@ final class D367AxTests: XCTestCase {
         }
     }
 
+    /// Point 11 (Angela Schrute): the voice sheet shows the server's Swedish descriptions only in Swedish.
+    func testVoiceDescriptions() {
+        continueAfterFailure = true
+        summarise()
+        for english in [false, true] {
+            launch("repSayVoices", large: false, english: english)
+            let name = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Astrid'")).firstMatch
+            check(name.waitForExistence(timeout: 8), "voice sheet, \(english ? "en" : "sv"): Astrid is listed")
+            let described = app.descendants(matching: .any)
+                .matching(NSPredicate(format: "label CONTAINS 'Lugn, rikssvenska'")).firstMatch.exists
+            check(described != english, "voice sheet, \(english ? "en: no" : "sv:") 'Lugn, rikssvenska' (seen: \(described))")
+            shot("voices-\(english ? "en" : "sv")")
+            app.terminate()
+        }
+    }
+
     // MARK: Helpers
 
-    private func launch(_ scene: String, large: Bool) {
+    private func launch(_ scene: String, large: Bool, english: Bool = false) {
         app = XCUIApplication()
-        app.launchArguments = ["-LumenScreenshot", scene, "-AppleLanguages", "(sv)", "-AppleLocale", "sv_SE",
+        app.launchArguments = ["-LumenScreenshot", scene, "-AppleLanguages", english ? "(en)" : "(sv)",
+                               "-AppleLocale", english ? "en_US" : "sv_SE",
                                "-consent.ai.answer", "yes"]
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] }
         app.launch()
