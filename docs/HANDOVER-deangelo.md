@@ -6,7 +6,7 @@
 |---|---|---|
 | Kevin | backend | session_01Pb1HG9ErkxEhw6y9sG4tag |
 | Oscar | QA | session_01Pb1HG8ANNAcBFuEUW2LMko (ny 25 dec; gamla session_01Pb1HGAikaPW9kahAtUno92 överlämnad) |
-| Angela Schrute | app-kärnan (Fable 5.2) | session_01Pb1HG96CMs4eKkLFfbQi18 |
+| Angela Schrute | app-kärnan (Opus 5.6 Medium) | session_01Pb1HG8odDSutPXeBwRowmi (ny 26 dec; gamla session_01Pb1HG96CMs4eKkLFfbQi18 överlämnad) |
 | Angela Fable | Säg-/repetitionsvyerna, design (Fable 5.2) | session_01Pb1HG8SxzyEzY1x6xLpPTt |
 | Kelly | site/, docs/design, docs/appstore | session_01Pb1HG9H1VgzTFiY29PHXJE (ny 25 dec; gamla session_01Pb1HG91PQFHjhJ97bHuAkn överlämnad) |
 | Toby | app-E2E | session_01Pb1HGAj7AXADZnr89bTdwb |

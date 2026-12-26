@@ -596,7 +596,17 @@ final class OfflineFlowTests: XCTestCase {
     }
 
     @discardableResult
+    /// D369 (Angela Fable's punkt 19): Nytt prov keeps these in the menu "Fler sätt" (`newDrill.moreWays`). Before
+    /// that lands the menu is not there and nothing happens.
+    private func openMoreWays(_ labels: [String]) {
+        let inMenu = ["Gör med ChatGPT", "Välj bilder", "Skriv text", "Lägg till dokument", "Klistra in länk"]
+        guard inMenu.contains(where: { labels[0].hasPrefix($0) }), wait(labels, 1.5) == nil else { return }
+        let more = app.descendants(matching: .any).matching(identifier: "newDrill.moreWays").firstMatch
+        if more.waitForExistence(timeout: 2) { more.tap(); pause(1) }
+    }
+
     private func tap(_ labels: [String], _ step: String, counted: Bool = true, quiet: Bool = false) -> Bool {
+        if !quiet { openMoreWays(labels) }
         guard var element = wait(labels, quiet ? 1.5 : 6) else {
             if !quiet { log.append("MISS: \(step): '\(labels[0])' not found") }
             return false
