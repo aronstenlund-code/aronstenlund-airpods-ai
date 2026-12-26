@@ -20,7 +20,7 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 9 | **Beslut: nej (D368)** | ~~**Ska 1.1 finnas för iPad?**~~ 1.1 släpps bara för iPhone; punkt 6 stryks. (D361). Iphone-bara betyder att punkt 6 kan strykas och att inga iPad-bilder behövs till App Store. | Rad i `docs/DECISIONS.md`. |
 | 10 | ~~**Fable (Beslut: ja, D368)**~~ klar 25 dec (Angela Fable) → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md` | ~~**Tomma Start har två "Nytt prov"** (knappen i mitten och raden nere till vänster, §24d). Förslag: ta bort raden nere när det inte finns något prov.~~ Fanns redan i koden: nedre raden visar Nytt prov bara när det finns prov (bild `repHomeEmpty`). | Bild `repHomeEmpty`: en väg till Nytt prov. |
 | 11 | **Schrute** | **Röstbeskrivningarna är svenska i det engelska gränssnittet** ("Lugn, rikssvenska" under Astrid). Serverns katalog har bara svenska ord. När appens språk inte är svenska: visa ingen beskrivningsrad (namnet räcker). Ingen serverändring. | Test av raden för sv och en. Bild `repSayVoices` en: inga svenska ord under namnen. |
-| 12 | **Fable** | **Tomma Start vid största text:** den stora bokikonen tar en tredjedel av skärmen innan rubriken syns. Dölj ikonen vid tillgänglighetsstorlekar. | Bild `repHomeEmpty`, största text: rubriken syns högre upp. Standardtext oförändrad. |
+| 12 | ~~**Fable**~~ klar 26 dec (Angela Fable) → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md` | ~~**Tomma Start vid största text:** den stora bokikonen tar en tredjedel av skärmen innan rubriken syns. Dölj ikonen vid tillgänglighetsstorlekar.~~ | Bild `repHomeEmpty`, största text: rubriken syns högre upp. Standardtext oförändrad. |
 | 13 | **Fable** | **Prov utan krediter har ingen väg vidare:** på provets skärm är Starta prov grå med raden "Det här kostar … Du har … kvar", men ingen knapp (D366: varje stopp ger ett nästa steg). Lägg **Fyll på** vid raden, samma väg som under Spela på Start. | Bild `repUnstartedTooMany`: Fyll på syns och öppnar krediterna. Räcker krediterna är skärmen oförändrad. |
 | 14 | **Fable** | **Hjälpen räknar fortfarande i frågor:** "Prova på en kort text … Räknas mot dina frågor." (kvoten togs bort i D351). Ta bort den meningen. Drar försöket krediter, skriv "Kostar krediter." / "Uses credits." i stället. | Bild `repHelp`, sv/en. `grep "Räknas mot dina" Lumen` ger inget. |
 | 15 | **Fable** | **Ny bildkörning av alla `rep`-scener** på dagens `next`. Hjälpen, Prov från din skola, Publicera, påminnelsen, Gör med ChatGPT, butiken, kontrollerna och provets skärm har inte fotats sedan 13–18 dec. | Körning 17 Pro, sv/en, ljust; Kelly granskar och lägger fynd i listan. |
@@ -694,3 +694,9 @@ Bilder: `fable/screens-d367-3` (standard), `-ax-4` och `-ax-5` (största text), 
 med Röst och Hastighet synliga, toningen på vändkortens baksida och Inte än-listan. `settingsMoreModes`: rubriken som
 rullat upp under statusraden är systemets egen och **godtas**. Att svaret går att rulla syns inte i bild (Tobys prov).
 Nya fynd står i listan som punkt 11 och 12.
+
+---
+
+### 27. Punkt 12 i bild (Fable, `next` df25bcaa; granskad 26 dec)
+**Godkänd** (`fable/screens-p12-ax-3` och `-p12-1`, 17 Pro, simulator): vid största text är bokikonen borta och rubriken
+står kvar i fetstil, sv/en och mörkt; i standardtext är skärmen oförändrad. Inga nya fynd.

@@ -46,6 +46,7 @@ struct RepetitionHomeSection: View {
     @AppStorage("repetition.controlsChecked") private var controlsChecked = false
     @AppStorage("repetition.textControlsChecked") private var textControlsChecked = false // A106 (Ke63 §4.1)
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     private var reduceMotion: Bool { SayMotion.reduces(systemReduceMotion) }
 
     /// A100 (Deangelo 2026-11-14, Toby T21 finding 2): "Fler lägen · Beta · använder mikrofonen" is shown only once
@@ -349,7 +350,13 @@ struct RepetitionHomeSection: View {
     private var emptyContent: some View {
         VStack(spacing: 8) {
             ContentUnavailableView {
-                Label("Kom förberedd till provet", systemImage: "book.closed") // A86 (Aron 22:19)
+                // Kelly 1.1 nästa, punkt 12: at the accessibility sizes the book took a third of the screen
+                // before the heading; there the heading stands alone. Otherwise as before.
+                if typeSize.isAccessibilitySize {
+                    Text("Kom förberedd till provet").font(.title2.bold()) // as the Label's title, which a bare Text loses
+                } else {
+                    Label("Kom förberedd till provet", systemImage: "book.closed") // A86 (Aron 22:19)
+                }
             } description: {
                 // Kelly Ke67: the reading mode is named too, in the same words as the demo page.
                 Text("Fota ditt material. EarMind gör frågor och svar och förhör dig i dina AirPods.")

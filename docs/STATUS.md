@@ -7,6 +7,7 @@ Last updated: 2026-11-08 by Angela (builder).
 - Phase 0: initial analysis, architecture, roadmap, MVP definition, first coding assignment. → `reports/2026-11-03-1600-architect-initial-analysis.md`
 - EU restriction on AirPods high-quality recording verified in Apple docs; Phase 1 plan updated. → `reports/2026-11-03-1615-architect-eu-hq-restriction.md`
 - Open-source code audit: reusable components and licences. → `reports/open-source-code-audit.md`; assignments for Angela in `prompts/2026-11-03-oss-integration.md`
+- **Angela Fable (moln), 2026-12-26 11:00: 1.1 nästa punkt 12 i `next`.** Tomma Start visar rubriken utan bokikon vid tillgänglighetsstorlekar; standardtext oförändrad (bild). → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md`
 - **Angela Fable (moln), 2026-12-25 16:45: D367 punkt 1–5 och 10 i `next`.** Tomma Start lovar inte uppläsning, inget "stycke", Uppspelning i full höjd vid största text, vändkortens nederkant tonar när det finns mer; punkt 5-skärmarna klipps inte vid största text (bild), 10 fanns redan. → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md`
 - **Toby (moln), 2026-12-25: Fables D367 (största texten, tre strängar) grönt (51850073400), simulatorn; rullningen i vändkortets svar inte sedd.** → `reports/apptest/2026-12-25-2254-toby-moln-d367-fable.md`
 - **Toby (moln), 2026-12-25: D367 delning av länk och två lika rubriker ("Fotosyntesen 2") gröna (51820713032), simulatorn.** → `reports/apptest/2026-12-25-1845-toby-moln-d367-delning.md`
@@ -792,3 +793,4 @@ See `docs/DECISIONS.md`.
 - _Kelly (moln) 2026-12-25: D367 klar, listan "1.1 nästa" överst i docs/design/genomgang-1-1.md (ligger på claude/confident-keller-1tjl17 tills den är på next)._
 - _Kelly (moln) 2026-12-25: "1.1 nästa" 1–5 och 10 godkända i bild (§26); nya punkter 11 (Schrute) och 12 (Fable)._
 - _Kelly (moln) 2026-12-26: "1.1 nästa" påfylld, punkt 11–19 öppna; 17–19 är Beslut._
+- _Kelly (moln) 2026-12-26: punkt 12 godkänd i bild (§27); öppna 11 och 13–19._
