@@ -76,6 +76,24 @@ final class D367AxTests: XCTestCase {
         }
     }
 
+    /// Point 12 (0ea6f378): the empty Start has no book at the accessibility sizes, and has it at the standard size.
+    func testEmptyStartBook() {
+        continueAfterFailure = true
+        summarise()
+        for large in [false, true] {
+            launch("repHomeEmpty", large: large)
+            let size = large ? "largest" : "standard"
+            let heading = text("Kom förberedd till provet")
+            check(heading.waitForExistence(timeout: 8), "empty Start, \(size): the heading is there")
+            let images = app.images.allElementsBoundByIndex.map { "\($0.identifier)/\($0.label)" }
+            lines.append("    images, \(size): \(images.joined(separator: ", "))")
+            let book = images.contains { $0.localizedCaseInsensitiveContains("book") || $0.localizedCaseInsensitiveContains("bok") }
+            if large { check(!book, "empty Start, largest: no book picture") }
+            shot("home-empty-\(size)")
+            app.terminate()
+        }
+    }
+
     // MARK: Helpers
 
     private func launch(_ scene: String, large: Bool) {
