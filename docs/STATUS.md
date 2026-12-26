@@ -791,3 +791,4 @@ See `docs/DECISIONS.md`.
 
 - _Kelly (moln) 2026-12-25: D367 klar, listan "1.1 nästa" överst i docs/design/genomgang-1-1.md (ligger på claude/confident-keller-1tjl17 tills den är på next)._
 - _Kelly (moln) 2026-12-25: "1.1 nästa" 1–5 och 10 godkända i bild (§26); nya punkter 11 (Schrute) och 12 (Fable)._
+- _Kelly (moln) 2026-12-26: "1.1 nästa" påfylld, punkt 11–19 öppna; 17–19 är Beslut._
