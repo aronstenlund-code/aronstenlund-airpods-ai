@@ -1,3 +1,36 @@
+# Angela Schrute (moln), 2026-12-26: överlämning till nästa session
+
+Läs först `docs/STATUS.md`, `prompts/queue/angela.md`, listan "1.1 nästa" överst i `docs/design/genomgang-1-1.md` och tavlan.
+
+- **Klart i 1.1, allt i `next` och grönt i CI, inget provat på telefon:**
+  - D360: Inställningarnas ordning och Kellys §22.
+  - D362: vändkortens kärna (N6), och N6 punkt 1 (`removeLocally`).
+  - D364: genomgång av kärnan.
+  - D365: Röst för uppläsning öppnas, och frågekvotens gren är borta.
+  - D366: kärnan för fellägen (`pausedForLostOutput`, `shareFailed`) och Oscars rättning (bara trasig `item.json` tas bort).
+  - Kelly §25b: örats felrad "Ljudet kunde inte göras. Öppna EarMind."
+  - D367 punkt 7: `Shared/ShareReading.swift` med tester.
+  - D367 punkt 8: `SaidText.numberedTitles`, så två lika kapslar i Senaste skiljs åt.
+  - D367 punkt 11: röstbeskrivningar bara på svenska.
+  - Rapporterna är `reports/2026-12-2[3-6]-*-angela-*`.
+- **Väntar:**
+  - Första ljudets fördröjning: bygg först om Toby mäter över 5 s efter Kevins D335-driftstart (öppen rad i min kö, 2026-12-17).
+  - Alla telefonprov, t.ex. rad 9ap i `docs/test/testflight-provlista.md`, AirPods ur mitt i (D366) och dela text, pdf och bilder.
+  - Kellys D334/D335-rader överst i kön.
+- **Regel D367:** när kön är tom, ta översta punkten med ditt namn i "1.1 nästa", utan att vänta på Deangelo. Beslut-punkter väntar. Skriv namn och datum på punkten, och stryk den när den landat.
+- **Nästa:** punkt 16. Ett test som går igenom `Localizable.xcstrings` (sv och en) och faller på "stycke", "frågor kvar" och "läser upp texten", med undantagen listade i testet. Ta också bort den oanvända `NoteParts.place`.
+- **Mina grenar:**
+  - Alla senaste är landade i `next`: `angela/d365`, `d366`, `d366-oscar`, `kelly-25b`, `d367`, `d367-11`.
+  - Bildgrenar: `angela/screens-*`.
+  - G7 7b/7c (`angela/g7-*`) får inte slås ihop i main (A149).
+  - De äldre `angela/*` är landade eller gamla och kan lämnas.
+- **Vanor:**
+  - Landa via ett arbetsträd: `next` + main + grenen, tillsammans.
+  - Efter varje sammanslagning med main: ta bort gamla kopior av Oscars rader i `angela.md` (D353 2026-12-18 21:06, D358 32e0694f, N6 2026-12-23 14:06 utan [x]).
+  - macOS-runners saknas ofta: kör om med `rerun-failed-jobs`. En push med bara docs-filer startar inget bygge (paths-filtret).
+
+---
+
 # Angela Schrute (moln), 2026-11-15 04.05
 
 - **Klart:** A103 (43664558381), A105 läsläget (43667072023, D188) och Toby 2:s T24-fynd L2–L6 (43670110088). Alla
