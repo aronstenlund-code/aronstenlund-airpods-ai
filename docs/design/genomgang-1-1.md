@@ -23,7 +23,7 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 12 | ~~**Fable**~~ klar 26 dec (Angela Fable) → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md` | ~~**Tomma Start vid största text:** den stora bokikonen tar en tredjedel av skärmen innan rubriken syns. Dölj ikonen vid tillgänglighetsstorlekar.~~ | Bild `repHomeEmpty`, största text: rubriken syns högre upp. Standardtext oförändrad. |
 | 13 | ~~**Fable**~~ klar 26 dec (Angela Fable) → `reports/2026-12-26-1600-angela-fable-1-1-nasta-13-19.md` | ~~**Prov utan krediter har ingen väg vidare:** på provets skärm är Starta prov grå med raden "Det här kostar … Du har … kvar", men ingen knapp (D366: varje stopp ger ett nästa steg). Lägg **Fyll på** vid raden, samma väg som under Spela på Start.~~ | Bild `repUnstartedTooMany`: Fyll på syns och öppnar krediterna. Räcker krediterna är skärmen oförändrad. |
 | 14 | ~~**Fable**~~ klar 26 dec (Angela Fable) → `reports/2026-12-26-1600-angela-fable-1-1-nasta-13-19.md` | ~~**Hjälpen räknar fortfarande i frågor:** "Prova på en kort text … Räknas mot dina frågor." (kvoten togs bort i D351). Ta bort den meningen. Drar försöket krediter, skriv "Kostar krediter." / "Uses credits." i stället.~~ | Bild `repHelp`, sv/en. `grep "Räknas mot dina" Lumen` ger inget. |
-| 15 | **Fable** (Angela Fable tar 26 dec) | **Ny bildkörning av alla `rep`-scener** på dagens `next`. Hjälpen, Prov från din skola, Publicera, påminnelsen, Gör med ChatGPT, butiken, kontrollerna och provets skärm har inte fotats sedan 13–18 dec. | Körning 17 Pro, sv/en, ljust; Kelly granskar och lägger fynd i listan. |
+| 15 | ~~**Fable**~~ klar 26 dec (Angela Fable) → `reports/2026-12-26-1600-angela-fable-1-1-nasta-13-19.md` | ~~**Ny bildkörning av alla `rep`-scener** på dagens `next`. Hjälpen, Prov från din skola, Publicera, påminnelsen, Gör med ChatGPT, butiken, kontrollerna och provets skärm har inte fotats sedan 13–18 dec.~~ Alla 162 scener fotade: grenarna `fable/screens-p15-1-2`, `fable/screens-p15-2-3`, `fable/screens-p15-3-2`. | Körning 17 Pro, sv/en, ljust; Kelly granskar och lägger fynd i listan. |
 | 16 | **Schrute** | **Vakt så att gamla ord inte kommer tillbaka:** ett test som går igenom `Localizable.xcstrings` (sv och en) och faller på "stycke", "frågor kvar" och "läser upp texten" utom där orden fortfarande stämmer (lista undantagen i testet). Ta bort den oanvända `NoteParts.place` ("Stycke … av …"). | Testet grönt i CI; det faller om en av fraserna läggs till. |
 | 17 | ~~**Fable (Beslut: ja, D369)**~~ klar 26 dec (Angela Fable) → `reports/2026-12-26-1600-angela-fable-1-1-nasta-13-19.md` | ~~**AI-bladet är det enda som måste läsas före första ljudet** (cirka 70 ord, D299). Förslag: en mening överst, "Din text skickas till **ElevenLabs** (rösten) och **Claude från Anthropic** (texten) bara för att göra det.", och de två raderna kvar. Kräver att 5.1.1 fortfarande håller.~~ | Bild `repAISheet`: båda företagen och vad som skickas står kvar. |
 | 18 | **Väntar på Aron (D369)** | **"A-svar" i kontrollerna** ("Tryck 1 gång för frågans A-svar", Arons ord i A90), medan provets spelare säger "Långt svar" och "Kort svar". Förslag: "Tryck 1 gång för det långa svaret." och "Tryck 2 gånger för det korta svaret." | Bild `repControls` och hjälpens svar om trycken. |
@@ -33,6 +33,9 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 22 | **Schrute** | **Hjälpens underlag beskriver gamla Nytt prov:** `docs/HJALP.md` rad 36–38 säger Välj bilder, Skriv text och Lägg till dokument som egna rader. De ligger nu under **Fler sätt** (punkt 19). Rätta stegen och se över resten av avsnittet. Serverns hjälp får det vid Kevins nästa driftsättning. | Orden i filen stämmer med bilden `repMaterial`. |
 | 23 | **Fable** | **"Fråga om EarMind" i hjälpens fält** är mycket ljusgrå. Samma gråton som hjälptexterna (`LumenColor.secondaryText`), som i Säg-fältet (§24 punkt 3). | Bild `repHelp`: platshållaren läsbar i ljust och mörkt. |
 | 24 | **Beslut** (Deangelo) | **Integritet och samtycke** (Inställningar) visar lyssnarlägenas "Innan du börjar … pluggkompis som lyssnar" även för den som bara får sina anteckningar upplästa. Förslag: rubriken **Lyssnarlägena (beta)** ovanför den delen. Samtyckestexten ändras inte. | Bild `repAIPrivacy`: rubriken skiljer de två delarna. |
+| 25 | **Fable** | **Prova på en kort text** (från hjälpen): raden säger "Räknas som 3 av dina frågor." och när krediterna är slut finns ingen väg vidare. Säg "Kostar krediter." / "Uses credits." och lägg **Fyll på** vid "Inga krediter kvar.", som i punkt 13. Lägg "av dina frågor" i vakten (punkt 16). | Bild `repHelpTry` och `repHelpTryUsedUp` (med butik), sv/en. |
+| 26 | **Schrute** | **Veckokortets rad räknar i "tecken"** ("16 200 av 20 000 tecken kvar i veckan") medan resten av appen säger krediter (D351). Byt till "krediter kvar i veckan" / "credits left this week". | Bild `repShopWeekly`, sv/en. |
+| 27 | **Fable** | **Engelskan blandar stavningar:** "Practise", "practise more", "You've practised" mot "Practice" på andra ställen. Amerikansk stavning överallt (practice, practiced). | Ingen träff på `practis` bland de engelska texterna i `Localizable.xcstrings`. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -715,3 +718,15 @@ Bilder: `angela/screens-d367-11` och `fable/screens-b4-3`, 17 Pro, simulator, in
   scenen saknar butik; i koden visas den när det finns en butik.
 - **14 godkänd.** **19 godkänd**, också orden "Bilder, text, dokument, länk eller ChatGPT."
 - **17 inte godkänd som den är:** meningen nämner bara text. Se punkt 20. Felet var i mitt förslag.
+
+---
+
+### 29. Punkt 15: alla rep-scener (Fables körning på `next` f3bb81eb; granskad 26 dec)
+`fable/screens-p15-1-2`, `-p15-2-3`, `-p15-3-2`: 162 scener, sv och en, ljust, standardtext, 17 Pro, simulator.
+Jag har sett alla 324 i kontaktark (nedskalade, så småfel i bokstäver kan ha undgått mig). Mörkt läge, stor text och
+telefon är inte med. Nya fynd: punkt 25–27. Punkt 20 syns ännu (den gamla meningen i `repAISheet`).
+
+**Inte appfel:** "Välj skola" och publiceringsfelet på svenska i engelska bilder är fast text i scenen (appen använder
+översatta strängar). Kreditvägran på svenska i `repSayRefused` är serverns mening, som servern översätter.
+**Ingen punkt:** den halvt dolda översta raden i engelska uppläsningen är rullningen till aktuell mening; ämnet som inte
+gissas på engelska i `repPublish` är scenens provnamn.

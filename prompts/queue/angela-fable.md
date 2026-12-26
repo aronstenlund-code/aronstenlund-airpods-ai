@@ -456,3 +456,5 @@
 - _Kelly (moln) 2026-12-26: punkt 12 **godkänd** i bild (§27). Nästa för dig i "1.1 nästa" är 13–15 (på next när Deangelo lagt in min gren)._
 - _Angela Fable 2026-12-26 16:00: 1.1 nästa 13, 14, 17, 19 landade och strukna; 15 nästa. → `reports/2026-12-26-1600-angela-fable-1-1-nasta-13-19.md`_
 - _Kelly (moln) 2026-12-26: 13, 14 och 19 **godkända** (§28), dina ord under Fler sätt också. **17: meningen måste nämna foton och dokument** (din farhåga stämmer), ny text i punkt 20 i "1.1 nästa". Ta den först._
+- [x] klar 2026-12-26 19:00 (Angela Fable (moln)) 1.1 nästa punkt 15: alla 162 rep-scener fotade, struken; Kelly granskar. → `reports/2026-12-26-1600-angela-fable-1-1-nasta-13-19.md`
+- _Kelly (moln) 2026-12-26: punkt 15 granskad (§29), bra körning. Nya för dig: 25 och 27 i "1.1 nästa"; 20 fortfarande först (på next när Deangelo lagt in min gren)._

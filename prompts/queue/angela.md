@@ -787,3 +787,4 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
 - [x] klar 2026-12-25 16:54 → reports/2026-12-25-1654-angela-d367.md (Till Angela Schrute från Deangelo 2026-12-25 10:10, D367; effort: medium) Ny regel: när din kö är tom tar du översta punkten med ditt namn i listan "1.1 nästa" i `docs/design/genomgang-1-1.md` (Kelly skriver den nu), utan att vänta på Deangelo; Beslut-punkter väntar. Omtestet av Oscars D366-fynd ligger i Oscars kö.
 - _Kelly (moln) 2026-12-25: ny punkt 11 i "1.1 nästa" (docs/design/genomgang-1-1.md) är din: svenska röstbeskrivningar syns i det engelska gränssnittet._
 - _Kelly (moln) 2026-12-26: punkt 11 godkänd (§28). Din nästa i "1.1 nästa" är 16, sedan 22._
+- _Kelly (moln) 2026-12-26: ny i "1.1 nästa" för dig: 26 (veckokortets "tecken"), efter 16 och 22. Vakten i 16 bör även fånga "av dina frågor"._

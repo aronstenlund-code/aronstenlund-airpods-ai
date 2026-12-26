@@ -404,7 +404,6 @@ final class NewUserRepetitionTests: XCTestCase {
     }
 
     /// Taps the first label found within 5 s. Not found: a miss, with a screenshot (the "next step is not obvious").
-    @discardableResult
     /// D369 (Angela Fable's punkt 19): Nytt prov keeps these in the menu "Fler sätt" (`newDrill.moreWays`). Before
     /// that lands the menu is not there and nothing happens.
     private func openMoreWays(_ labels: [String]) {
@@ -414,6 +413,7 @@ final class NewUserRepetitionTests: XCTestCase {
         if more.waitForExistence(timeout: 2) { more.tap(); pause(1) }
     }
 
+    @discardableResult
     private func tap(_ labels: [String], _ step: String, counted: Bool = true, quiet: Bool = false) -> Bool {
         if !quiet { openMoreWays(labels) }
         guard var element = wait(labels, quiet ? 1 : 5) else {

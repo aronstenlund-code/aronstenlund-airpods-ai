@@ -595,7 +595,6 @@ final class OfflineFlowTests: XCTestCase {
         return out.joined(separator: " | ")
     }
 
-    @discardableResult
     /// D369 (Angela Fable's punkt 19): Nytt prov keeps these in the menu "Fler sätt" (`newDrill.moreWays`). Before
     /// that lands the menu is not there and nothing happens.
     private func openMoreWays(_ labels: [String]) {
@@ -605,6 +604,7 @@ final class OfflineFlowTests: XCTestCase {
         if more.waitForExistence(timeout: 2) { more.tap(); pause(1) }
     }
 
+    @discardableResult
     private func tap(_ labels: [String], _ step: String, counted: Bool = true, quiet: Bool = false) -> Bool {
         if !quiet { openMoreWays(labels) }
         guard var element = wait(labels, quiet ? 1.5 : 6) else {
