@@ -58,6 +58,7 @@ struct NewDrillView: View {
     @State private var voice = "A"
     @State private var photoItems: [PhotosPickerItem] = []
     @State private var isTakingPhotos = false
+    @State private var isPickingPhotos = false // punkt 19: Välj bilder is a choice in Fler sätt
     @State private var isImporting = false
     @State private var isAddingText = false
     @State private var draft: DrillDraft?
@@ -200,6 +201,10 @@ struct NewDrillView: View {
     // MARK: Material
 
     private var materialForm: some View {
+        materialRows.photosPicker(isPresented: $isPickingPhotos, selection: $photoItems, maxSelectionCount: 20, matching: .images)
+    }
+
+    private var materialRows: some View {
         Form {
             if let problem { // first, so it is seen without scrolling
                 Section {
@@ -275,38 +280,9 @@ struct NewDrillView: View {
                 let strong: Bool? = isFirstStart ? true : nil
                 let plain: Bool? = isFirstStart ? false : nil
                 Button { takePhotos() } label: { Self.materialRow(String(localized: "Fota sidor"), "camera.fill", Color.blue, strong) }
-                PhotosPicker(selection: $photoItems, maxSelectionCount: 20, matching: .images) {
-                    Self.materialRow(String(localized: "Välj bilder"), "photo.fill", Color.green, plain)
-                }
-                Button { isAddingText = true } label: { Self.materialRow(String(localized: "Skriv text"), "text.alignleft", Color.orange, plain) }
-                Button { isImporting = true } label: { Self.materialRow(String(localized: "Lägg till dokument"), "doc.fill", Color.gray, plain) }
-                if !isFirstStart { // A116 (D204, K81): a web page's text, read by the server
-                    Button {
-                        link = ""
-                        askingLink = true
-                    } label: {
-                        Self.materialRow(String(localized: "Klistra in länk"), "link", Color.teal, plain)
-                    }
-                    .disabled(readingDocument)
-                }
-                if !isFirstStart { // A93 (Kelly Ke58): last, after the app's own ways; not in the first start (A94)
-                    Button { chatGPT = ChatGPTStart(stage: .steps) } label: {
-                        HStack(spacing: 12) {
-                            Self.materialIcon("doc.on.clipboard", Color.indigo)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Gör med ChatGPT")
-                                Text("Låt ChatGPT göra frågorna av dina filer")
-                                    .font(.subheadline)
-                                        .foregroundStyle(LumenColor.secondaryText)
-                            }
-                            Spacer(minLength: 8)
-                            Image(systemName: "chevron.right")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(Color(.tertiaryLabel))
-                                .accessibilityHidden(true)
-                        }
-                    }
-                }
+                // Kelly 1.1 nästa, punkt 19 (D369): Fota sidor and one row "Fler sätt" with the rest, as on Start
+                // (D357), instead of six rows. The flows behind the choices are as they were.
+                moreWays(plain)
                 if !pages.isEmpty { thumbnails }
                 if !pasted.isEmpty {
                     added(String(localized: "Text"), String(localized: "\(pasted.split(whereSeparator: \.isWhitespace).count) ord")) { pasted = "" }
@@ -481,6 +457,43 @@ struct NewDrillView: View {
 
     /// A row of the material list: the symbol on a coloured square, as in Inställningar (SYSTEM §0.4).
     /// nonisolated: PhotosPicker builds its label outside the main actor (CI 43493961075).
+    /// Kelly 1.1 nästa, punkt 19 (D369): the other ways in, in the system's menu, as "Fler sätt" on Start.
+    private func moreWays(_ plain: Bool?) -> some View {
+        Menu {
+            Button(String(localized: "Välj bilder"), systemImage: "photo") { isPickingPhotos = true }
+            Button(String(localized: "Skriv text"), systemImage: "text.alignleft") { isAddingText = true }
+            Button(String(localized: "Lägg till dokument"), systemImage: "doc") { isImporting = true }
+            if !isFirstStart { // A116 (D204, K81): a web page's text, read by the server
+                Button(String(localized: "Klistra in länk"), systemImage: "link") {
+                    link = ""
+                    askingLink = true
+                }
+                .disabled(readingDocument)
+                // A93 (Kelly Ke58): last, after the app's own ways; not in the first start (A94)
+                Button(String(localized: "Gör med ChatGPT"), systemImage: "doc.on.clipboard") { chatGPT = ChatGPTStart(stage: .steps) }
+            }
+        } label: {
+            HStack(spacing: 12) {
+                Self.materialIcon("plus", Color.accentColor)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(SayStartText.moreWays).foregroundStyle(plain == false ? Color.primary : Color.accentColor)
+                    Text(isFirstStart ? String(localized: "Bilder, text eller dokument.")
+                                      : String(localized: "Bilder, text, dokument, länk eller ChatGPT."))
+                        .font(.subheadline)
+                        .foregroundStyle(LumenColor.secondaryText)
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color(.tertiaryLabel))
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
+        .accessibilityIdentifier("newDrill.moreWays")
+    }
+
     /// `strong`: nil = as the system's button rows (accent colour); true = bold in the accent colour; false = in the
     /// text colour (A94: in the first start only Fota sidor stands out).
     nonisolated private static func materialRow(_ title: String, _ symbol: String, _ color: Color,

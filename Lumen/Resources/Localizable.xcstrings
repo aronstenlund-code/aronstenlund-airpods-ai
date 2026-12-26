@@ -3661,6 +3661,42 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Bilder, text eller dokument.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Photos, text or documents."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder, text eller dokument."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Bilder, text, dokument, länk eller ChatGPT.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Photos, text, documents, link or ChatGPT."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder, text, dokument, länk eller ChatGPT."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Biologi": {
       "extractionState": "manual",
       "localizations": {
@@ -6083,6 +6119,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Din text skickas till **ElevenLabs** (rösten) och **Claude från Anthropic** (texten) bara för att göra det.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Your text is sent to **ElevenLabs** (the voice) and **Claude from Anthropic** (the text) only to do this."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din text skickas till **ElevenLabs** (rösten) och **Claude från Anthropic** (texten) bara för att göra det."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Dina AirPods har dubbeltryck per lur": {
       "extractionState": "manual",
       "localizations": {
@@ -7304,19 +7358,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "EarMind gör 3 frågor med svar. Räknas mot dina frågor.": {
+    "EarMind gör 3 frågor med svar. Kostar krediter.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "EarMind makes 3 questions with answers. Counts against your questions."
+            "value": "EarMind makes 3 questions with answers. Uses credits."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "EarMind gör 3 frågor med svar. Räknas mot dina frågor."
+            "value": "EarMind gör 3 frågor med svar. Kostar krediter."
           }
         }
       },
@@ -17606,24 +17660,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Långt svar"
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
-    "Låt ChatGPT göra frågorna av dina filer": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Let ChatGPT make the questions from your files"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Låt ChatGPT göra frågorna av dina filer"
           }
         }
       },

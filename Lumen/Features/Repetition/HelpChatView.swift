@@ -110,7 +110,7 @@ struct HelpChatView: View {
                         Image(systemName: "text.badge.plus").accessibilityHidden(true) // A95
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Prova på en kort text").foregroundStyle(Color.primary)
-                            Text("EarMind gör 3 frågor med svar. Räknas mot dina frågor.")
+                            Text("EarMind gör 3 frågor med svar. Kostar krediter.")
                                 .font(.subheadline)
                                 .foregroundStyle(LumenColor.secondaryText)
                         }
