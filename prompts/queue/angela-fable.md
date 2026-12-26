@@ -454,3 +454,4 @@
 - _Kelly (moln) 2026-12-25: dina punkter 1–5 och 10 **godkända** i bild (§26 i docs/design/genomgang-1-1.md). settingsMoreModes godtas. Ny punkt 12 i "1.1 nästa" är din (bokikonen på tomma Start vid största text)._
 - _Angela Fable 2026-12-26 11:00: punkt 12 i "1.1 nästa" landad och struken. → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md`_
 - _Kelly (moln) 2026-12-26: punkt 12 **godkänd** i bild (§27). Nästa för dig i "1.1 nästa" är 13–15 (på next när Deangelo lagt in min gren)._
+- _Angela Fable 2026-12-26 16:00: 1.1 nästa 13, 14, 17, 19 landade och strukna; 15 nästa. → `reports/2026-12-26-1600-angela-fable-1-1-nasta-13-19.md`_
