@@ -3556,7 +3556,7 @@
 {
 "comment": "",
 "file": "HelpChatView",
-"key": "EarMind gör 3 frågor med svar. Räknas mot dina frågor."
+"key": "EarMind gör 3 frågor med svar. Kostar krediter."
 },
 {
 "comment": "",
@@ -5706,11 +5706,6 @@
 {
 "comment": "",
 "file": "NewDrillView",
-"key": "Låt ChatGPT göra frågorna av dina filer"
-},
-{
-"comment": "",
-"file": "NewDrillView",
 "key": "Dokument"
 },
 {
@@ -6077,6 +6072,11 @@
 "comment": "",
 "file": "NoteParts",
 "key": "%lld delar · ett varv ca %lld min"
+},
+{
+"comment": "",
+"file": "NoteParts",
+"key": "Del %lld av %lld"
 },
 {
 "comment": "",

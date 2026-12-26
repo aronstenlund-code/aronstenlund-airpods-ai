@@ -206,12 +206,14 @@ import Testing
         #expect(NoteText.about(41) == "ca 40 s" && NoteText.about(3) == "ca 5 s" && NoteText.about(130) == "ca 2 min")
         #expect(NoteText.round(parts: 6, seconds: 236) == "6 delar · ett varv ca 4 min")
         #expect(NoteText.round(parts: 1, seconds: 20) == "1 del · ett varv ca 1 min")
+        #expect(NoteText.place(2, of: 6) == "Del 2 av 6") // D367 point 16: "del", not "stycke"
         #expect(NoteParts.seconds(chars: 560) == 40 && NoteParts.seconds(chars: 560, tempo: 2) == 20)
         func en(_ key: String) -> String { AppLanguage.en.bundle.localizedString(forKey: key, value: "(missing)", table: nil) }
         #expect(en("Fota anteckningar") == "Snap your notes")
         #expect(en("Kolla texten") == "Check the text")
         #expect(en("Bilden sparas inte.") == "The photo isn't saved.") // Ke111 §8
         #expect(String(format: en("Delar · %lld"), 6) == "Parts · 6")
+        #expect(String(format: en("Del %lld av %lld"), 2, 6) == "Part 2 of 6")
         #expect(en("Skriv, klistra in eller fota dina anteckningar") == "Type, paste or snap your notes")
         #expect(NoteText.uncertainHint == "Prickade rader var svåra att läsa.") // Kelly: the dots mark lines
         // A172 (Ke98 §8): the words of what the player does with the parts

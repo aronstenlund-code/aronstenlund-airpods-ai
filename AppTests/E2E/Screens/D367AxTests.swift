@@ -116,6 +116,56 @@ final class D367AxTests: XCTestCase {
         }
     }
 
+    /// Points 13, 14, 17 and 19 (Angela Fable, cb5c00db), through Debug scenes; nothing is made or played.
+    func testPoints13to19() {
+        continueAfterFailure = true
+        summarise()
+        // 13: not enough credits for the exam: "Fyll på" under the cost line opens the credits.
+        launch("repUnstartedTooMany", large: false)
+        let refill = app.buttons.matching(NSPredicate(format: "label == 'Fyll på'")).firstMatch
+        if refill.waitForExistence(timeout: 8) {
+            check(true, "13: 'Fyll på' under the cost line")
+            refill.tap(); pause(1.5)
+            check(app.navigationBars["Krediter"].waitForExistence(timeout: 5), "13: 'Fyll på' opens Krediter")
+        } else { check(false, "13: 'Fyll på' under the cost line") }
+        shot("p13")
+        app.terminate()
+
+        // 14: the help says the try costs credits.
+        launch("repHelpTry", large: false)
+        check(text("EarMind gör 3 frågor med svar. Kostar krediter.").waitForExistence(timeout: 8), "14: 'Kostar krediter.' in the help")
+        check(!app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Räknas mot'")).firstMatch.exists, "14: no 'Räknas mot'")
+        shot("p14")
+        app.terminate()
+
+        // 17: the sheet about third-party AI, one sentence that names both companies.
+        launch("repAISheet", large: false)
+        let body = element("ai.body")
+        check(body.waitForExistence(timeout: 10), "17: the AI sheet is up")
+        let said = app.debugDescription
+        check(said.contains("Din text skickas till ElevenLabs (rösten) och Claude från Anthropic (texten)"), "17: the sentence names both companies")
+        check(element("ai.yes").exists && element("ai.notNow").exists, "17: Jag förstår and Inte nu")
+        shot("p17")
+        app.terminate()
+
+        // 19: Nytt prov has Fota sidor and Fler sätt; the menu holds the five other ways.
+        launch("repMaterial", large: false)
+        let photo = app.buttons.matching(NSPredicate(format: "label == 'Fota sidor'")).firstMatch
+        let more = element("newDrill.moreWays")
+        check(photo.waitForExistence(timeout: 8), "19: Fota sidor")
+        check(more.waitForExistence(timeout: 3), "19: Fler sätt")
+        check(!app.buttons["Välj bilder"].exists, "19: Välj bilder is not a row of its own")
+        if more.exists {
+            more.tap(); pause(1.5)
+            for way in ["Välj bilder", "Skriv text", "Lägg till dokument", "Klistra in länk", "Gör med ChatGPT*"] {
+                let item = app.buttons.matching(NSPredicate(format: "label LIKE %@", way)).firstMatch
+                check(item.waitForExistence(timeout: 3), "19: '\(way)' in the menu")
+            }
+            shot("p19-menu")
+        }
+        app.terminate()
+    }
+
     // MARK: Helpers
 
     private func launch(_ scene: String, large: Bool, english: Bool = false) {

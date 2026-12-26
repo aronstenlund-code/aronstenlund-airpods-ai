@@ -193,7 +193,7 @@ enum SayText {
     /// still shown: it is why it sounds different (Toby's T64).
     static func shownVoice(_ name: String?, phoneReads: Bool) -> String? { phoneReads ? name : nil }
 
-    /// A171 (Ke98 §5): with the part that is being read, "Spelar i AirPods · Stycke 2 av 6".
+    /// A171 (Ke98 §5): with the part that is being read, "Spelar i AirPods · Del 2 av 6".
     static func playingLine(voice: String?, part: (part: Int, of: Int)?) -> String {
         guard let part else { return playingLine(voice: voice) }
         return playingLine(voice: voice) + " · " + NoteText.place(part.part, of: part.of)

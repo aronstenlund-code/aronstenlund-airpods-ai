@@ -294,7 +294,11 @@ struct DrillView: View {
                           // A112b (Kelly U1): blue for questions and for a text while reading aloud is off; the player
                           // then shows the text and is stepped by hand.
                           isDisabled: !model.isReadingAloudOff(drill)
-                              && (!canStart || model.isStartingAudio(drill) || startCost(drill)?.tooMany == true)) {
+                              && (!canStart || model.isStartingAudio(drill) || startCost(drill)?.tooMany == true),
+                          // Kelly 1.1 nästa, punkt 13: the grey button with "Det här kostar … Du har … kvar" gets its
+                          // next step, the same packs as under Spela on Start.
+                          noteLink: soundProblem == nil && startCost(drill)?.tooMany == true && model.shop != nil
+                              ? (ShopText.refill, { showsCredits = true }) : nil) {
                 begin(drill, at: saved ?? 0)
             }
         }
@@ -572,6 +576,9 @@ struct MainActionBar: View {
     var note: String?
     var isBusy = false
     var isDisabled = false
+    /// Kelly 1.1 nästa, punkt 13: the next step under the note when the note is a stop ("Fyll på" when the credits
+    /// do not cover the exam, D366). Nil: the bar as before.
+    var noteLink: (title: String, action: () -> Void)?
     let action: () -> Void
 
     var body: some View {
@@ -609,6 +616,11 @@ struct MainActionBar: View {
                     .foregroundStyle(Color.primary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+            if let noteLink {
+                Button(noteLink.title, action: noteLink.action)
+                    .font(.footnote.weight(.semibold))
+                    .frame(minHeight: 44) // a whole target, as the system's
             }
         }
         .padding(.horizontal, 20)
