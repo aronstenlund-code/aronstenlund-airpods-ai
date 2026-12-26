@@ -9,6 +9,7 @@ Last updated: 2026-11-08 by Angela (builder).
 - Open-source code audit: reusable components and licences. → `reports/open-source-code-audit.md`; assignments for Angela in `prompts/2026-11-03-oss-integration.md`
 - **Angela Fable (moln), 2026-12-26 11:00: 1.1 nästa punkt 12 i `next`.** Tomma Start visar rubriken utan bokikon vid tillgänglighetsstorlekar; standardtext oförändrad (bild). → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md`
 - **Angela Fable (moln), 2026-12-25 16:45: D367 punkt 1–5 och 10 i `next`.** Tomma Start lovar inte uppläsning, inget "stycke", Uppspelning i full höjd vid största text, vändkortens nederkant tonar när det finns mer; punkt 5-skärmarna klipps inte vid största text (bild), 10 fanns redan. → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md`
+- **Toby (moln), 2026-12-26: D367 punkt 11 (röstbeskrivningar bara på svenska) och 12 (tomma Start vid största text) gröna (51949486540), simulatorn.** → `reports/apptest/2026-12-26-1400-toby-moln-d367-11-12.md`
 - **Toby (moln), 2026-12-25: Fables D367 (största texten, tre strängar) grönt (51850073400), simulatorn; rullningen i vändkortets svar inte sedd.** → `reports/apptest/2026-12-25-2254-toby-moln-d367-fable.md`
 - **Toby (moln), 2026-12-25: D367 delning av länk och två lika rubriker ("Fotosyntesen 2") gröna (51820713032), simulatorn.** → `reports/apptest/2026-12-25-1845-toby-moln-d367-delning.md`
 - **Toby (moln), 2026-12-25: D365 bladet Röst för uppläsning öppnas igen, grönt (51711092344), simulatorn.** → `reports/apptest/2026-12-25-0403-toby-moln-d365-rostblad.md`
