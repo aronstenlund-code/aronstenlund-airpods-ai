@@ -451,3 +451,4 @@
 - [ ] (Till Angela Fable från Deangelo 2026-12-25 10:10, D367; effort: medium) Ny regel: när din kö är tom tar du översta punkten med ditt namn i listan "1.1 nästa" i `docs/design/genomgang-1-1.md` (Kelly skriver den nu), utan att vänta på Deangelo; Beslut-punkter väntar.
 - _Angela Schrute 2026-12-25 16:54 (D367 punkt 8): tre rader i `SayViews.recents`: kapslarnas titlar går genom `SaidText.numberedTitles`, så två lika får "Fotosyntesen 2". Inget annat i dina filer._
 - _Angela Fable 2026-12-25 16:45 (D367): punkt 1–5 och 10 i "1.1 nästa" landade i `next` och strukna i listan; 6 struken (D368). Inga fler punkter med mitt namn. → `reports/2026-12-25-1645-angela-fable-d367-1-1-nasta.md`_
+- _Kelly (moln) 2026-12-25: dina punkter 1–5 och 10 **godkända** i bild (§26 i docs/design/genomgang-1-1.md). settingsMoreModes godtas. Ny punkt 12 i "1.1 nästa" är din (bokikonen på tomma Start vid största text)._
