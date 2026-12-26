@@ -2,7 +2,7 @@ import Foundation
 
 // A171 (D276, Kelly Ke98 §3): a text in Säg i AirPods as parts ("stycken") one can jump between. A said text is
 // read line by line (`SaidText.parts`: every non-empty line is one piece of sound), so a part is a run of those
-// lines. The list under the card, "Stycke 2 av 6" while it plays and the lock screen (A172) all use this one split.
+// lines. The list under the card, the player and the lock screen (A172) all use this one split.
 
 /// One part of a text: some of its lines, in order.
 struct NotePart: Equatable, Identifiable, Sendable {
@@ -256,7 +256,6 @@ enum NoteText {
         return parts == 1 ? String(localized: "1 del · ett varv ca \(minutes) min")
             : String(localized: "\(parts) delar · ett varv ca \(minutes) min")
     }
-    static func place(_ part: Int, of count: Int) -> String { String(localized: "Stycke \(part) av \(count)") }
     /// Ke111 §4: the row under "Mer" in the sheet Uppspelning that opens the parts of the text.
     static var partsTitle: String { String(localized: "Delar") }
     static var compressPart: String { String(localized: "Komprimera delen") }

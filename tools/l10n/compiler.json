@@ -6081,11 +6081,6 @@
 {
 "comment": "",
 "file": "NoteParts",
-"key": "Stycke %lld av %lld"
-},
-{
-"comment": "",
-"file": "NoteParts",
 "key": "Komprimera delen"
 },
 {
