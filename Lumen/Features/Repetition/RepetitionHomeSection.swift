@@ -353,7 +353,7 @@ struct RepetitionHomeSection: View {
                 // Kelly 1.1 nästa, punkt 12: at the accessibility sizes the book took a third of the screen
                 // before the heading; there the heading stands alone. Otherwise as before.
                 if typeSize.isAccessibilitySize {
-                    Text("Kom förberedd till provet")
+                    Text("Kom förberedd till provet").font(.title2.bold()) // as the Label's title, which a bare Text loses
                 } else {
                     Label("Kom förberedd till provet", systemImage: "book.closed") // A86 (Aron 22:19)
                 }
