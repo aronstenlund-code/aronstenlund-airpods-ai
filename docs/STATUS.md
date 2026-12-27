@@ -807,3 +807,4 @@ See `docs/DECISIONS.md`.
 - _Kelly (moln) 2026-12-26: punkt 12 godkänd i bild (§27); öppna 11 och 13–19._
 - _Kelly (moln) 2026-12-26: §28; AI-bladets mening saknar foton och dokument (punkt 20, före släpp). Öppna 15, 16, 18, 20–24._
 - _Kelly (moln) 2026-12-26: §29, alla rep-scener granskade; nya punkter 25–27. Öppna 16, 18, 20–27._
+- _Kelly (moln) 2026-12-27: §30, punkt 16, 20, 21, 23–25, 27 godkända; öppna 18, 22, 26, 28, 29._
