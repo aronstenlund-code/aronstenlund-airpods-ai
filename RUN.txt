@@ -1,0 +1,5 @@
+run: 52085599617
+commit: 9a92cb0fce966e42de54d103630f56d00cb567af
+device: iPhone 17 Pro
+text_size: default
+languages: sv en
