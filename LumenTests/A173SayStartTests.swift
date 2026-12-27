@@ -185,13 +185,13 @@ import Testing
     /// Toby (T64, K124): while the voice service is out the card said the cloud voice's name. It says who reads.
     @Test func whileThePhoneReadsTheCardSaysThePhonesVoice() {
         #expect(SayText.phoneVoiceName == "Telefonens röst")
-        #expect(SayText.playingLine(voice: SayText.phoneVoiceName, part: (2, 3)) == "Spelar i AirPods · Telefonens röst · Stycke 2 av 3")
+        #expect(SayText.playingLine(voice: SayText.phoneVoiceName, part: (2, 3)) == "Spelar i AirPods · Telefonens röst · Del 2 av 3")
         // Kelly (2026-12-09): a voice's own name ("Astrid") says nothing to a new user and made the line three rows:
         // the card does not show it. That the phone's own voice reads is still said (it is why it sounds different).
         #expect(SayText.shownVoice("Astrid", phoneReads: false) == nil)
         #expect(SayText.shownVoice(SayText.phoneVoiceName, phoneReads: true) == "Telefonens röst")
         #expect(SayText.shownVoice(nil, phoneReads: false) == nil)
-        #expect(SayText.playingLine(voice: SayText.shownVoice("Astrid", phoneReads: false), part: (2, 2)) == "Spelar i AirPods · Stycke 2 av 2")
+        #expect(SayText.playingLine(voice: SayText.shownVoice("Astrid", phoneReads: false), part: (2, 2)) == "Spelar i AirPods · Del 2 av 2")
     }
 
     // MARK: The wait after Spela (Toby's T64 finding, 2026-12-01)
