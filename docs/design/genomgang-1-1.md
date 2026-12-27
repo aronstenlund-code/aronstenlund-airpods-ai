@@ -36,6 +36,8 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 25 | ~~**Fable**~~ klar 27 dec (Angela Fable) → `reports/2026-12-27-1030-angela-fable-1-1-nasta-20-27.md` | ~~**Prova på en kort text** (från hjälpen): raden säger "Räknas som 3 av dina frågor." och när krediterna är slut finns ingen väg vidare. Säg "Kostar krediter." / "Uses credits." och lägg **Fyll på** vid "Inga krediter kvar.", som i punkt 13. Lägg "av dina frågor" i vakten (punkt 16).~~ | Bild `repHelpTry` och `repHelpTryUsedUp` (med butik), sv/en. |
 | 26 | **Schrute** | **Veckokortets rad räknar i "tecken"** ("16 200 av 20 000 tecken kvar i veckan") medan resten av appen säger krediter (D351). Byt till "krediter kvar i veckan" / "credits left this week". | Bild `repShopWeekly`, sv/en. |
 | 27 | ~~**Fable**~~ klar 27 dec (Angela Fable) → `reports/2026-12-27-1030-angela-fable-1-1-nasta-20-27.md` | ~~**Engelskan blandar stavningar:** "Practise", "practise more", "You've practised" mot "Practice" på andra ställen. Amerikansk stavning överallt (practice, practiced).~~ | Ingen träff på `practis` bland de engelska texterna i `Localizable.xcstrings`. |
+| 28 | **Fable** | **Bildkörning av det som punkt 15 inte tog:** första starten, Inställningar, vändkort och widgetar, samt `rep`-scenerna i mörkt läge och största text. | 17 Pro, sv/en; Kelly granskar och lägger fynd i listan. |
+| 29 | **Fable** | **Engelskan säger både "year" och "grade" om årskurs:** exemplet i Skriv åt mig säger "for grade 8", väljaren säger "Which year?" och "Year 8". Säg "year 8" i exemplet ("grade" betyder betyg på andra ställen i appen). | Bild `repSayWriteForMe` och engelska texten i `Localizable.xcstrings`. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -730,3 +732,11 @@ telefon är inte med. Nya fynd: punkt 25–27. Punkt 20 syns ännu (den gamla me
 översatta strängar). Kreditvägran på svenska i `repSayRefused` är serverns mening, som servern översätter.
 **Ingen punkt:** den halvt dolda översta raden i engelska uppläsningen är rullningen till aktuell mening; ämnet som inte
 gissas på engelska i `repPublish` är scenens provnamn.
+
+---
+
+### 30. Punkt 16, 20, 21, 23, 24, 25 och 27 (granskad 27 dec)
+`fable/screens-p20-1`, 17 Pro, sv/en, ljust och valda mörka bilder, simulator, ingen telefon.
+**Godkända i bild:** 20 (båda företagen; foton och dokument nämns), 21, 23, 24 (rubriken, även "Listening modes (beta)"),
+25 (Kostar krediter, Fyll på), 27. **16** är ett test utan bild; grönt i CI enligt Schrutes rapport.
+Inga nya fel i de bilderna. 5.1.1-läsningen av 20 och 24 är Oscars.
