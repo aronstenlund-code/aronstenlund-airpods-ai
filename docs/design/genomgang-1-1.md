@@ -38,6 +38,11 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 27 | ~~**Fable**~~ klar 27 dec (Angela Fable) → `reports/2026-12-27-1030-angela-fable-1-1-nasta-20-27.md` | ~~**Engelskan blandar stavningar:** "Practise", "practise more", "You've practised" mot "Practice" på andra ställen. Amerikansk stavning överallt (practice, practiced).~~ | Ingen träff på `practis` bland de engelska texterna i `Localizable.xcstrings`. |
 | 28 | **Fable** | **Bildkörning av det som punkt 15 inte tog:** första starten, Inställningar, vändkort och widgetar, samt `rep`-scenerna i mörkt läge och största text. | 17 Pro, sv/en; Kelly granskar och lägger fynd i listan. |
 | 29 | **Fable** | **Engelskan säger både "year" och "grade" om årskurs:** exemplet i Skriv åt mig säger "for grade 8", väljaren säger "Which year?" och "Year 8". Säg "year 8" i exemplet ("grade" betyder betyg på andra ställen i appen). | Bild `repSayWriteForMe` och engelska texten i `Localizable.xcstrings`. |
+| 30 | **Schrute** (först) | **Hjälpen beskriver en gammal startsida** (`docs/HJALP.md`, "Säg i AirPods"): tre val, **Spela nu**, **Lägg till fler**, **Mer** och "stycke". Appen har fältet med **Klistra in / Fota / Skriv åt mig**, **Fler sätt**, **Spela i AirPods**, **Ändra** (bladet Uppspelning) och **Lägg till en text till**. Skriv om avsnittet; kopian `hjalp.ts` (Kevins område) följer med. | Varje knappnamn i avsnittet syns i `repSayStart`, `repSayText`, `repSayMore` och `repSayBand`. |
+| 31 | **Schrute** | **Hjälpen säger att påminnelser inte finns** ("Det här finns inte … Egna påminnelser om att plugga"), men appen har dem (Inställningar › Påminnelser). **Vändkort** nämns inte alls. Rätta raden och lägg till båda. | Fråga-texten mot `repReminderSettings` och `repFlashRow`. |
+| 32 | **Schrute** | **Hjälpens Krediter saknar välkomstkrediterna och Bjud in** (2 000 när en kompis spelat sin första text), som butiken visar. Ta siffrorna ur koden/servern, inga gissningar. | Texten mot `repShop` och `repShopWelcome`. |
+| 33 | **Schrute** | **Vakt för hjälpen:** ett test som faller när ett fetstilt knappnamn i `docs/HJALP.md`, eller det engelska inom parentes, inte finns i `Localizable.xcstrings` (rubriker och undantag listas i testet). | Testet faller på dagens "Spela nu"-avsnitt före punkt 30 och är grönt efter. |
+| 34 | **Schrute** | **"Ett prov ≈ 6 000 krediter" kan vara för lågt:** appen räknar 800 per fråga som utgångsläge och Nytt prov står på 12 frågor (9 600). Raden "cirka 3 prov" på veckokortet bygger på 6 000. Mät mot serverns riktiga kostnad (utan ElevenLabs) och rätta siffran eller säg hur många frågor den gäller. | Test som binder `creditsPerExam` till samma räkning; underlaget i rapporten. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -740,3 +745,9 @@ gissas på engelska i `repPublish` är scenens provnamn.
 **Godkända i bild:** 20 (båda företagen; foton och dokument nämns), 21, 23, 24 (rubriken, även "Listening modes (beta)"),
 25 (Kostar krediter, Fyll på), 27. **16** är ett test utan bild; grönt i CI enligt Schrutes rapport.
 Inga nya fel i de bilderna. 5.1.1-läsningen av 20 och 24 är Oscars.
+
+---
+
+### 31. Påfyllning 27 dec (30–34)
+Verifierat i koden och i `docs/HJALP.md` på `next` 5b6233dd; skärmarna ur punkt 15:s bilder. Inte verifierat: telefon,
+och vad ett prov kostar i verkligheten (34). 28–29 har inte landat.
