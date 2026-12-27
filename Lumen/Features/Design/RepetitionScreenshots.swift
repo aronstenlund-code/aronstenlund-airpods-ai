@@ -16,7 +16,7 @@ enum RepetitionDemo {
         model.session.stageSaying(text, reader: reader, minutes: 10, lap: 1, waiting: waiting)
     }
 
-    static let scenes: Set<String> = ["repHome", "repHomeEmpty", "repMaterial", "repList", "repEdit", "repControls",
+    static let scenes: Set<String> = ["repHome", "repHomeEmpty", "repMaterial", "repMaterialFirst", "repList", "repEdit", "repControls",
                                       "repControlsDone", "repControlsMissing", "repShareReady", "repMakeError", "repPlayFirst",
                                       "repPlayThink", "repPlayAnswer", "repPaused", "repWaiting",
                                       "repShare", "moreModes",
@@ -461,7 +461,7 @@ enum RepetitionDemo {
             return
         }
         model.shop = nil
-        if ["repNewNoRoom", "repNewFits", "repUnstartedTooMany"].contains(name) { // + punkt 13 // A154: "Fyll på" is offered only when there is a shop
+        if ["repNewNoRoom", "repNewFits", "repUnstartedTooMany", "repHelpTryUsedUp"].contains(name) { // + punkt 13, 25 // A154: "Fyll på" is offered only when there is a shop
             let shop = CreditShop(front: StagedStoreFront(), server: StagedPurchaseServer(),
                                   defaults: UserDefaults(suiteName: "screenshot-shop") ?? .standard)
             model.shop = shop
@@ -1102,6 +1102,8 @@ enum RepetitionDemo {
             case "repNumbers": NavigationStack { DrillView(model: model, drillID: maths.id) }
             case "repNumbersEdit": DrillItemEditor(model: model, drill: maths, itemID: maths.items[1].id)
             case "repMaterial": NewDrillView(model: model) { _ in }
+            // Kelly 1.1 nästa, punkt 21: the first start's Nytt prov (Senare, Fota sidor + Fler sätt).
+            case "repMaterialFirst": NewDrillView(model: model, onLater: {}) { _ in }
             case "fsWelcome": WelcomeView {}
             case "fsReadMore": DataPrivacySheet()
             case "fsNewDrill": NewDrillView(model: model, onLater: {}) { _ in }

@@ -11,6 +11,8 @@ import Testing
         "stycke", // Ke111 §11: "del"
         "frågor kvar", "questions left", // D351: credits, no longer a number of questions
         "läser upp texten", "reads the text aloud", // D354: Nytt prov makes questions, it does not read aloud
+        "av dina frågor", "of your questions", // Kelly 1.1 nästa, punkt 25: credits, not questions (D351)
+        "practis", // punkt 27: American spelling, practice and practiced
     ]
 
     /// Where the words still are true, by key. Both are VoiceOver hints for a saved quiz that is a text to listen to

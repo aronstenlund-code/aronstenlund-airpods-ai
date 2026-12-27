@@ -34,6 +34,17 @@ struct ConsentView: View {
                 // the page (Kelly 2026-12-02 11:13): it concerns more people than the listening modes do.
                 if case .review = mode { AIDisclosureSettings() }
                 VStack(alignment: .leading, spacing: 8) {
+                    // D370 (Kelly 1.1 nästa, punkt 24): in Integritet och samtycke the listening modes' part gets its
+                    // own heading, so whoever only has notes read aloud sees that it is about something else. The
+                    // consent text itself is unchanged (D358).
+                    if case .review = mode {
+                        Text("Lyssnarlägena (beta)")
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(LumenColor.muted)
+                            .padding(.top, 8)
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("consent.listeningHeading")
+                    }
                     Text("Innan du börjar")
                         .font(LumenFont.text(32, .bold, relativeTo: .largeTitle))
                         .accessibilityAddTraits(.isHeader)

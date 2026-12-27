@@ -20,6 +20,6 @@ import Testing
         #expect(en("Kan") == "I know it")
         #expect(en("Inte än") == "Not yet")
         #expect(en("Visa svar") == "Show answer")
-        #expect(en("Öva utan ljud, ett kort i taget.") == "Practise without sound, one card at a time.")
+        #expect(en("Öva utan ljud, ett kort i taget.") == "Practice without sound, one card at a time.")
     }
 }

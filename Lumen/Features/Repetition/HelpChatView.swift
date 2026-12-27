@@ -199,7 +199,9 @@ struct HelpChatView: View {
 
     private var inputBar: some View {
         HStack(alignment: .bottom, spacing: 8) {
-            TextField("Fråga om EarMind", text: $draft, axis: .vertical)
+            // Kelly 1.1 nästa, punkt 23: the placeholder in the help texts' grey, as in the Säg field (§24 punkt 3).
+            TextField("Fråga om EarMind", text: $draft,
+                      prompt: Text("Fråga om EarMind").foregroundStyle(LumenColor.secondaryText), axis: .vertical)
                 .lineLimit(1...4)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
@@ -286,6 +288,7 @@ struct HelpTryView: View {
     @State private var draft: DrillDraft?
     @State private var isMaking = false
     @State private var problem: String?
+    @State private var showsCredits = false // punkt 25: Fyll på, as on the quiz's screen (punkt 13)
 
     private var isEmpty: Bool { text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
@@ -296,7 +299,7 @@ struct HelpTryView: View {
                     .disabled(model.quotaUsedUp) // Kelly Ke64 T5: nobody writes for nothing
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Klistra in eller skriv några meningar. Räknas som 3 av dina frågor.")
+                    Text("Klistra in eller skriv några meningar. Kostar krediter.") // punkt 25 (D351)
                     if let line = model.quota?.line { Text(verbatim: line + ".") }
                 }
                 .foregroundStyle(LumenColor.secondaryText)
@@ -324,11 +327,14 @@ struct HelpTryView: View {
                 MainActionBar(title: String(localized: "Gör frågor"),
                               note: model.quotaUsedUp ? CreditText.usedUpShort() : nil,
                               isBusy: isMaking,
-                              isDisabled: isMaking || isEmpty || model.quotaUsedUp) { make() }
+                              isDisabled: isMaking || isEmpty || model.quotaUsedUp,
+                              noteLink: model.quotaUsedUp && model.shop != nil
+                                  ? (ShopText.refill, { showsCredits = true }) : nil) { make() }
             } else {
                 MainActionBar(title: String(localized: "Spara som prov"), isBusy: isMaking, isDisabled: isMaking) { save() }
             }
         }
+        .sheet(isPresented: $showsCredits) { CreditsSheet(model: model) }
         .navigationTitle("Prova på en kort text")
         .navigationBarTitleDisplayMode(.inline)
     }
