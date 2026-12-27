@@ -638,7 +638,7 @@ enum RepetitionDemo {
         SayText.stagedClips = name == "repSayStart"
         SayText.stagedMore = name == "repSayMore" // Ke111 §4: the sheet Uppspelning is up
         SayText.stagedAI = name == "repAISheet" || name == "repAIOverNew" || name == "repAIOverPlayer" ? "sheet" : nil // A184
-        SayText.stagedTopic = name == "repSayWriteForMe" ? demo("fotosyntesen för åk 8", "photosynthesis for grade 8") : nil
+        SayText.stagedTopic = name == "repSayWriteForMe" ? demo("fotosyntesen för åk 8", "photosynthesis for year 8") // punkt 29 : nil
         if name == "repSayBandAdd" { // Toby T82: the band has two texts; a third is written, the keyboard is up
             model.store.save(history)
             model.store.save(drill)
