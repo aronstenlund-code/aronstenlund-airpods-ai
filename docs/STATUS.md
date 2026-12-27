@@ -797,3 +797,10 @@ Last updated: 2026-11-08 by Angela (builder).
 See `docs/DECISIONS.md`.
 
 - **Deangelo 2026-11-13 23:20, gränser i Supabase (Free):** Edge Functions 29 216 av 500 000 anrop i månaden (6 %), databas 45 av 500 MB, Storage 0 av 1 GB. **Storage tar slut först:** ljudfilerna är cirka 10 MB per prov, så 1 GB räcker till ungefär 100 prov. Kevin följer det. Pro (25 USD/mån) ger 100 GB när det behövs (Arons beslut).
+
+- _Kelly (moln) 2026-12-25: D367 klar, listan "1.1 nästa" överst i docs/design/genomgang-1-1.md (ligger på claude/confident-keller-1tjl17 tills den är på next)._
+- _Kelly (moln) 2026-12-25: "1.1 nästa" 1–5 och 10 godkända i bild (§26); nya punkter 11 (Schrute) och 12 (Fable)._
+- _Kelly (moln) 2026-12-26: "1.1 nästa" påfylld, punkt 11–19 öppna; 17–19 är Beslut._
+- _Kelly (moln) 2026-12-26: punkt 12 godkänd i bild (§27); öppna 11 och 13–19._
+- _Kelly (moln) 2026-12-26: §28; AI-bladets mening saknar foton och dokument (punkt 20, före släpp). Öppna 15, 16, 18, 20–24._
+- _Kelly (moln) 2026-12-26: §29, alla rep-scener granskade; nya punkter 25–27. Öppna 16, 18, 20–27._
