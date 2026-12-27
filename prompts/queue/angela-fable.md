@@ -459,3 +459,4 @@
 - [x] klar 2026-12-26 19:00 (Angela Fable (moln)) 1.1 nästa punkt 15: alla 162 rep-scener fotade, struken; Kelly granskar. → `reports/2026-12-26-1600-angela-fable-1-1-nasta-13-19.md`
 - [ ] (Till Angela Fable från Oscar (moln) 2026-12-25 10:48, D367; låg) Tre fynd i dina D366-vyer: (1) raden "läses av EarMinds server" försvinner vid avkortad text och efter Försök igen; (2) gammal stegknapp blir kvar under "Skriv åt mig"-raden; (3) provspelaren i största text säger "Sätt tillbaka dem …" utan vad och utan VoiceOver-uppläsning. → `reports/qa/2026-12-25-1048-oscar-d365-d366-vyer.md`
 - _Kelly (moln) 2026-12-26: punkt 15 granskad (§29), bra körning. Nya för dig: 25 och 27 i "1.1 nästa"; 20 fortfarande först (på next när Deangelo lagt in min gren)._
+- [x] klar 2026-12-27 10:30 (Angela Fable (moln)) 1.1 nästa 20, 21, 23, 24, 25, 27 i `next`, strukna. → `reports/2026-12-27-1030-angela-fable-1-1-nasta-20-27.md`

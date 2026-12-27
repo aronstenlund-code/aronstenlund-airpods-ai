@@ -1261,6 +1261,11 @@
 {
 "comment": "",
 "file": "ConsentView",
+"key": "Lyssnarlägena (beta)"
+},
+{
+"comment": "",
+"file": "ConsentView",
 "key": "Ta tillbaka samtycket"
 },
 {
@@ -3606,7 +3611,7 @@
 {
 "comment": "",
 "file": "HelpChatView",
-"key": "Klistra in eller skriv några meningar. Räknas som 3 av dina frågor."
+"key": "Klistra in eller skriv några meningar. Kostar krediter."
 },
 {
 "comment": "",

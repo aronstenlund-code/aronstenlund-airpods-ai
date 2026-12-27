@@ -1275,7 +1275,7 @@
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "%lld cards to practise more"
+            "value": "%lld cards to practice more"
           }
         },
         "sv": {
@@ -1934,7 +1934,7 @@
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "1 card to practise more"
+            "value": "1 card to practice more"
           }
         },
         "sv": {
@@ -6137,19 +6137,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Din text skickas till **ElevenLabs** (rösten) och **Claude från Anthropic** (texten) bara för att göra det.": {
+    "Din text skickas till **ElevenLabs** för rösten. Text, foton och dokument skickas till **Claude från Anthropic**. Bara för att göra ljudet och texten.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Your text is sent to **ElevenLabs** (the voice) and **Claude from Anthropic** (the text) only to do this."
+            "value": "Your text is sent to **ElevenLabs** for the voice. Text, photos and documents are sent to **Claude from Anthropic**. Only to make the audio and the text."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din text skickas till **ElevenLabs** (rösten) och **Claude från Anthropic** (texten) bara för att göra det."
+            "value": "Din text skickas till **ElevenLabs** för rösten. Text, foton och dokument skickas till **Claude från Anthropic**. Bara för att göra ljudet och texten."
           }
         }
       },
@@ -6741,7 +6741,7 @@
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "You've practised %lld days in a row."
+            "value": "You've practiced %lld days in a row."
           }
         },
         "sv": {
@@ -14420,19 +14420,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Klistra in eller skriv några meningar. Räknas som 3 av dina frågor.": {
+    "Klistra in eller skriv några meningar. Kostar krediter.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Paste or type a few sentences. Counts as 3 of your questions."
+            "value": "Paste or type a few sentences. Uses credits."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klistra in eller skriv några meningar. Räknas som 3 av dina frågor."
+            "value": "Klistra in eller skriv några meningar. Kostar krediter."
           }
         }
       },
@@ -16778,6 +16778,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lyssnar, säg det nu"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Lyssnarlägena (beta)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Listening modes (beta)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyssnarlägena (beta)"
           }
         }
       },
@@ -33335,7 +33353,7 @@
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Practise those %lld again"
+            "value": "Practice those %lld again"
           }
         },
         "sv": {
@@ -33353,7 +33371,7 @@
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Practise it again"
+            "value": "Practice it again"
           }
         },
         "sv": {
@@ -33371,7 +33389,7 @@
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Practise without sound, one card at a time."
+            "value": "Practice without sound, one card at a time."
           }
         },
         "sv": {

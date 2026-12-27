@@ -202,8 +202,8 @@ struct AIDisclosureSettings: View {
 }
 
 extension AIDisclosureText {
-    /// Kelly 1.1 nästa, punkt 17 (D369): the sheet's one sentence. Who gets the text, for what, and only for that.
+    /// Kelly 1.1 nästa, punkt 17 och 20 (D369, D370): the sheet's sentences. Who gets the text, for what, and only for that.
     static var sheetLine: String {
-        String(localized: "Din text skickas till **ElevenLabs** (rösten) och **Claude från Anthropic** (texten) bara för att göra det.")
+        String(localized: "Din text skickas till **ElevenLabs** för rösten. Text, foton och dokument skickas till **Claude från Anthropic**. Bara för att göra ljudet och texten.")
     }
 }
