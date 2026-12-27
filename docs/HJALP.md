@@ -33,10 +33,14 @@ Tryck sedan **Spela nu** (Play now). Knappen säger vad som händer, till exempe
 1. Tryck **Nytt prov** (New quiz) på startsidan.
 2. Lägg till material:
    - **Fota sidor** (Take photos): flera i följd.
-   - **Välj bilder** (Choose photos): ur bildbiblioteket.
-   - **Skriv text** (Type text): eller klistra in.
-   - **Lägg till dokument** (Add document): PDF, Word eller text.
-3. Ge provet ett namn, välj **Antal frågor** och gärna **Vilken årskurs?**.
+   - **Fler sätt** (More ways) öppnar en meny med resten:
+     - **Välj bilder** (Choose photos): ur bildbiblioteket.
+     - **Skriv text** (Type text): eller klistra in.
+     - **Lägg till dokument** (Add document): PDF, Word eller text.
+     - **Klistra in länk** (Paste link): texten på en webbsida.
+     - **Gör med ChatGPT** (Create with ChatGPT): ChatGPT gör frågorna av dina filer, och du klistrar in svaret i EarMind. Appen visar stegen.
+   - Första gången du startar appen har menyn bara bilder, text och dokument.
+3. Välj **Antal frågor** (Number of questions) och gärna **Vilken årskurs?** (Which year?). Du kan också ge provet ett namn.
 4. Tryck **Skapa frågor** (Create questions). EarMind läser materialet, tar reda på ämne och årskurs, gör frågor och skriver svar. Du kan lämna appen under tiden.
 5. Under **Stämmer det här?** (Is this right?) ser du ämne, årskurs och vad provet handlar om. Är något fel skriver du det i rutan, till exempel ”Det är åk 8”, och trycker **Gör om med rättelsen** (Redo with the correction). Stämmer det trycker du **Ser rätt ut** (Looks right).
 

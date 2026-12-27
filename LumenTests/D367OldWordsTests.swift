@@ -10,6 +10,7 @@ import Testing
     static let oldWords = [
         "stycke", // Ke111 §11: "del"
         "frågor kvar", "questions left", // D351: credits, no longer a number of questions
+        "tecken kvar", "characters left", // point 26: the weekly pass counts credits too (D351)
         "läser upp texten", "reads the text aloud", // D354: Nytt prov makes questions, it does not read aloud
     ]
 
@@ -53,7 +54,7 @@ import Testing
 
     @Test(arguments: ["sv", "en"]) func noOldWordStandsInTheTexts(language: String) throws {
         let table = try table(language)
-        #expect(table.count > 1_000) // the whole table was read (1 933 texts when this was written)
+        #expect(table.count > 1_000) // the whole table was read (about 1 930 texts when this was written)
         #expect(Self.found(in: table) == [])
         // An exception whose text is gone is taken off the list.
         #expect(Self.exceptions.subtracting(table.keys) == [])
@@ -63,6 +64,7 @@ import Testing
     @Test func anOldWordThatComesBackIsFound() {
         #expect(Self.found(in: ["Stycke %lld av %lld": ["Part %lld of %lld"]]).count == 1)
         #expect(Self.found(in: ["Du har %lld frågor kvar.": ["You have %lld left."]]).count == 1)
+        #expect(Self.found(in: ["%@ av %@ tecken kvar i veckan": ["%@ of %@ left this week"]]).count == 1)
         #expect(Self.found(in: ["EarMind läser upp texten.": ["EarMind talks."]]).count == 1)
         #expect(Self.found(in: ["Kvar": ["5 Questions left"]]).count == 1)
         #expect(Self.found(in: ["Lyssna": ["Reads the text aloud"]]).count == 1)

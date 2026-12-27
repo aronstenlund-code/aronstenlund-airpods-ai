@@ -1679,7 +1679,7 @@
  "\\(CreditText.credits(cost)) · du har \\(CreditText.short(left, .down))": "\\(CreditText.credits(cost)) · you have \\(CreditText.short(left, .down))",
  "\\(CreditText.have(left)) kvar": "\\(CreditText.have(left)) left",
  "\\(CreditText.number(credits)) krediter": "\\(CreditText.number(credits)) credits",
- "\\(CreditText.number(left)) av \\(CreditText.number(limit)) tecken kvar i veckan": "\\(CreditText.number(left)) of \\(CreditText.number(limit)) characters left this week",
+ "\\(CreditText.number(left)) av \\(CreditText.number(limit)) krediter kvar i veckan": "\\(CreditText.number(left)) of \\(CreditText.number(limit)) credits left this week",
  "\\(CreditText.short(left, .down)) av \\(CreditText.short(limit, .down)) krediter kvar den här månaden": "\\(CreditText.short(left, .down)) of \\(CreditText.short(limit, .down)) credits left this month",
  "\\(CreditsText.refill(quota.resets)) Prov som andra har delat eller publicerat kostar inget.": "\\(CreditsText.refill(quota.resets)) Quizzes that others have shared or published are free.",
  "\\(DrillText.questions(draft.items.count)). Du kan ändra, ta bort och lägga till efteråt.": "\\(DrillText.questions(draft.items.count)). You can change, delete and add afterwards.",

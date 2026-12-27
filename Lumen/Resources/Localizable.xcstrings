@@ -325,23 +325,23 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "%@ av %@ tecken kvar i veckan": {
+    "%@ av %@ krediter kvar i veckan": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "%@ of %@ characters left this week"
+            "value": "%@ of %@ credits left this week"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ av %@ tecken kvar i veckan"
+            "value": "%@ av %@ krediter kvar i veckan"
           }
         }
       },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+      "comment": "1.1 nästa, point 26: credits, not characters (D351)."
     },
     "%@ den här månaden": {
       "extractionState": "manual",

@@ -797,13 +797,13 @@ enum ShopText {
         return formatter.string(from: date).replacingOccurrences(of: ".", with: "")
     }
 
-    /// "till 24 nov · 16 200 av 20 000 tecken kvar i veckan".
+    /// "till 24 nov · 16 200 av 20 000 krediter kvar i veckan".
     static func weekLine(_ subscription: DrillQuota.Subscription) -> String {
         var parts: [String] = []
         if let day = day(subscription.until) { parts.append(String(localized: "till \(day)")) }
         if let limit = subscription.week_limit {
             let left = max(0, limit - (subscription.week_used ?? 0))
-            parts.append(String(localized: "\(CreditText.number(left)) av \(CreditText.number(limit)) tecken kvar i veckan"))
+            parts.append(String(localized: "\(CreditText.number(left)) av \(CreditText.number(limit)) krediter kvar i veckan"))
         }
         return parts.joined(separator: " · ")
     }

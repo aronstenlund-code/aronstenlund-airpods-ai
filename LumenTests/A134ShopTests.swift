@@ -380,7 +380,9 @@ import Testing
         let quota = try JSONDecoder().decode(DrillQuota.self, from: Data(json.utf8))
         let card = try #require(quota.subscription)
         #expect(ShopText.day(card.until) == "24 nov" && ShopText.day("2026-11-24T10:00:00Z") == "24 nov" && ShopText.day("nonsense") == nil)
-        #expect(ShopText.weekLine(card) == "till 24 nov · 16\u{00A0}200 av 20\u{00A0}000 tecken kvar i veckan")
+        #expect(AppLanguage.en.bundle.localizedString(forKey: "%@ av %@ krediter kvar i veckan", value: nil, table: nil)
+                == "%@ of %@ credits left this week") // 1.1 nästa, point 26
+        #expect(ShopText.weekLine(card) == "till 24 nov · 16\u{00A0}200 av 20\u{00A0}000 krediter kvar i veckan")
         #expect(ShopText.renews(card, price: "79,00 kr") == "Förnyas automatiskt den 24 nov för 79,00 kr.")
 
         // By Spela: "Ingår" while the week covers it; the usual line when the week is out and other credits pay;
