@@ -117,6 +117,65 @@ final class D367AxTests: XCTestCase {
     }
 
     /// Points 13, 14, 17 and 19 (Angela Fable, cb5c00db), through Debug scenes; nothing is made or played.
+    /// Angela Fable 2026-12-27 10:30, points 21, 23, 24, 25 and 27 (20 is checked with 17 above).
+    func testPoints20to27() {
+        continueAfterFailure = true
+        summarise()
+        func any(_ words: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
+        }
+        // 21: the first start's Nytt prov.
+        launch("repMaterialFirst", large: false)
+        check(app.buttons["Fota sidor"].waitForExistence(timeout: 8), "21: Fota sidor")
+        check(app.buttons["Senare"].exists, "21: Senare")
+        check(element("newDrill.moreWays").exists, "21: Fler sätt")
+        check(any("Bilder, text eller dokument.").exists, "21: the line under Fler sätt")
+        shot("p21")
+        app.terminate()
+
+        // 23: the help's field keeps its label.
+        launch("repHelp", large: false)
+        let field = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "(label == 'Fråga om EarMind' OR placeholderValue == 'Fråga om EarMind') AND (elementType == %d OR elementType == %d)",
+                                  XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.textView.rawValue)).firstMatch
+        check(field.waitForExistence(timeout: 8), "23: field 'Fråga om EarMind'")
+        shot("p23")
+        app.terminate()
+
+        // 24: the heading over the listening consent in Inställningar.
+        launch("repAIPrivacy", large: false)
+        let heading = element("consent.listeningHeading")
+        var swipes = 0
+        while !heading.waitForExistence(timeout: 3), swipes < 4 { app.swipeUp(); swipes += 1 }
+        check(heading.exists && heading.label == "Lyssnarlägena (beta)", "24: 'Lyssnarlägena (beta)' (is '\(heading.exists ? heading.label : "-")')")
+        shot("p24")
+        app.terminate()
+
+        // 25: the try on a short text costs credits; used up, "Fyll på" opens Krediter.
+        launch("repHelpTry", large: false)
+        check(any("Klistra in eller skriv några meningar. Kostar krediter.").waitForExistence(timeout: 8), "25: 'Kostar krediter.'")
+        app.terminate()
+        launch("repHelpTryUsedUp", large: false)
+        check(any("Inga krediter kvar.").waitForExistence(timeout: 8), "25: 'Inga krediter kvar.'")
+        let refill = app.buttons["Fyll på"]
+        check(refill.waitForExistence(timeout: 5), "25: Fyll på")
+        shot("p25")
+        if refill.exists {
+            refill.tap(); pause(1.5)
+            check(app.navigationBars["Krediter"].waitForExistence(timeout: 5), "25: Fyll på opens Krediter")
+        }
+        app.terminate()
+
+        // 27: English says practice / practiced, never practis-.
+        for scene in ["repSummary", "repList", "repHomeStarted"] {
+            launch(scene, large: false, english: true)
+            pause(2)
+            check(!any("practis").exists && !any("Practis").exists, "27: no 'practis' in \(scene)")
+            shot("p27-\(scene)")
+            app.terminate()
+        }
+    }
+
     func testPoints13to19() {
         continueAfterFailure = true
         summarise()
@@ -148,7 +207,9 @@ final class D367AxTests: XCTestCase {
         let body = element("ai.body")
         check(body.waitForExistence(timeout: 10), "17: the AI sheet is up")
         let said = app.debugDescription
-        check(said.contains("Din text skickas till ElevenLabs (rösten) och Claude från Anthropic (texten)"), "17: the sentence names both companies")
+        // Punkt 20 (D369/D370) replaced the sentence.
+        check(said.contains("Din text skickas till ElevenLabs för rösten. Text, foton och dokument skickas till Claude från Anthropic."),
+              "17+20: the sentences name both companies and what is sent")
         let yes = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Jag förstår'")).firstMatch
         let no = app.buttons.matching(NSPredicate(format: "label == 'Inte nu'")).firstMatch
         check(yes.exists && no.exists, "17: Jag förstår and Inte nu")
