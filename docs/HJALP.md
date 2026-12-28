@@ -99,7 +99,7 @@ Tryck **Starta prov** (Start quiz). EarMind läser en fråga, väntar en stund s
 - **Gratis:** upprepningar, ljud som redan finns, prov som andra har delat eller publicerat, Komprimera, att provlyssna röster och **Spela in själv**.
 - **När krediterna inte räcker:** appen säger vad det kostar och hur många du har, och inget dras. Tryck **Fyll på** (Top up) för kreditpaket eller **Veckokort** (Weekly pass). Priserna står där. Du betalar med ditt Apple-konto.
 - **Lanseringsrabatt:** under lanseringsveckan är det 65 % rabatt på allt. Det syns i appen så länge veckan pågår.
-- **Välkomstkrediter:** med ett nytt konto får du 5 000 krediter att börja med, en gång per konto och telefon. De kommer när appen har kontrollerat telefonen, så det kan dröja en stund. I appen står de som ”välkomstkrediter”.
+- **Välkomstkrediter:** är du ny får du 5 000 krediter att börja med, en gång per telefon. Du behöver inte skapa något konto. De kommer när appen har kontrollerat telefonen, så det kan dröja en stund. I appen står de som ”välkomstkrediter”.
 - **Bjud in** (Invite): du får 2 000 krediter när en kompis har spelat sin första text eller sitt första prov. Kompisen måste vara ny i EarMind och ha en egen telefon. Du kan få det för högst 10 kompisar i månaden. Knappen finns där du fyller på krediter.
 - **Vad ett prov kostar:** ett prov med 12 frågor kostar ungefär 6 000 krediter. Kostnaden beror på hur långa svaren blir.
 
@@ -168,7 +168,8 @@ Frågar du om något som inte står här svarar hjälpen ”Det vet jag inte” 
 ## Integritet
 - Ditt material (foton, dokument, text) sparas inte efter att frågorna är gjorda.
 - Repetitionsläget använder aldrig mikrofonen.
-- Frågor, svar och ljud sparas på ditt konto, så att de finns kvar på en ny telefon.
+- Dina prov, med frågor, svar och ljud, sparas hos EarMind tills du tar bort dem. Texter du har spelat sparas också, med ljudet, så att du kan spela dem igen.
+- **Inget konto att skapa:** du behöver varken logga in eller lämna namn eller e-post. EarMind håller reda på dina prov och krediter åt dig. Vill du ta bort allt finns **Radera konto** (Delete account) i Inställningar.
 
 ## Om något inte fungerar
 - **Felmeddelande:** de flesta fel säger vad du kan göra, till exempel ”Fotografera rakt ovanifrån i bra ljus”.

@@ -94,6 +94,9 @@ enum PracticeWidgetText {
 /// wider than the small widget.
 enum WidgetTextSize {
     static let largest = DynamicTypeSize.xLarge
+
+    /// A name of one word has one line: it then shrinks to fit, where two lines would break it in the middle.
+    static func lines(_ title: String) -> Int { title.contains(" ") ? 2 : 1 }
 }
 
 /// The widget's face, small or medium. In `Shared/` so the app's pictures can show it too.
@@ -119,9 +122,10 @@ struct PracticeWidgetView: View {
                         .lineLimit(1)
                 }
                 Spacer(minLength: 0)
-                Text(verbatim: PracticeWidgetText.title(snapshot))
+                let title = PracticeWidgetText.title(snapshot)
+                Text(verbatim: title)
                     .font(.headline)
-                    .lineLimit(2)
+                    .lineLimit(WidgetTextSize.lines(title))
                     .minimumScaleFactor(0.75)
                 Text(verbatim: PracticeWidgetText.line(snapshot))
                     .font(.subheadline)

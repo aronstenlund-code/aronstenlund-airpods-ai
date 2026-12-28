@@ -1228,6 +1228,10 @@ struct WidgetPracticeStage: View {
                 }
                 face(quiz, medium: true)
                 face(said, medium: true)
+                HStack(spacing: 20) { // point 41: the smallest iPhone's small widget
+                    face(quiz, medium: false, side: 148)
+                    face(nil, medium: false, side: 148)
+                }
             }
             .padding(.vertical, 40)
             .frame(maxWidth: .infinity)
@@ -1235,10 +1239,10 @@ struct WidgetPracticeStage: View {
         .background(Color(.systemGroupedBackground))
     }
 
-    private func face(_ snapshot: PracticeWidgetSnapshot?, medium: Bool) -> some View {
+    private func face(_ snapshot: PracticeWidgetSnapshot?, medium: Bool, side: CGFloat = 170) -> some View {
         PracticeWidgetView(snapshot: snapshot, isMedium: medium)
             .padding(16)
-            .frame(width: medium ? 364 : 170, height: 170)
+            .frame(width: medium ? 364 : side, height: side)
             .background(LumenColor.background, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
     }

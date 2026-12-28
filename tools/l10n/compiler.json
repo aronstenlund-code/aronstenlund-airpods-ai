@@ -11176,6 +11176,21 @@
 {
 "comment": "",
 "file": "WelcomeView",
+"key": "Text du spelar med Säg i AirPods skickas till vår server och vår röstleverantör för att bli ljud."
+},
+{
+"comment": "",
+"file": "WelcomeView",
+"key": "Skriv åt mig, Sammanfatta och Komprimera skickar ämnet eller texten till vår AI-leverantör, som skriver eller kortar den."
+},
+{
+"comment": "",
+"file": "WelcomeView",
+"key": "Texter du har spelat sparas också, med ljudet, så att du kan spela dem igen."
+},
+{
+"comment": "",
+"file": "WelcomeView",
 "key": "Använder du Gör med ChatGPT skickar du filerna till ChatGPT själv."
 },
 {

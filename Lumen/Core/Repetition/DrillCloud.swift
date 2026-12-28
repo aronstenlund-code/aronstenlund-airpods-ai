@@ -202,6 +202,8 @@ struct DrillQuota: Decodable, Sendable, Equatable {
         var per_question: Int? = nil
         var min_questions: Int? = nil
         var long_words: Int? = nil
+        /// The answers are priced shorter than asked, so that the smallest exam fits (D239).
+        var fitted: Bool? = nil
     }
     var exam: Exam? = nil
     /// Ke77 §1b: everything that is left is welcome credits (the sheet then says "välkomstkrediter").

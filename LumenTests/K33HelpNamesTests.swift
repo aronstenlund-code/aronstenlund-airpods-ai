@@ -61,6 +61,11 @@ import Testing
         #expect(Self.notButtons.union(Self.otherBrackets.keys).subtracting(used) == [])
     }
 
+    /// Point 41: a name of one word is never broken in the widgets; it shrinks on its one line.
+    @Test func aOneWordNameHasOneLine() {
+        #expect(WidgetTextSize.lines("Biologiprovet") == 1 && WidgetTextSize.lines("The biology quiz") == 2)
+    }
+
     /// The guard itself, on the lines the help had before point 30.
     @Test func anOldNameIsFound() {
         let old = "- **Bandet:** med **Lägg till fler** (Add more) och **Nytt prov** (New exam), sedan **Fota sidor** (Take photos)."

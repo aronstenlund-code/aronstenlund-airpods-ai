@@ -77,8 +77,8 @@ struct ExamWidgetView: View {
             Spacer(minLength: 0)
             Text(verbatim: name)
                 .font(LumenFont.text(17, .bold))
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
+                .lineLimit(WidgetTextSize.lines(name))
+                .minimumScaleFactor(0.75)
             badge(left)
             quizButton
         }

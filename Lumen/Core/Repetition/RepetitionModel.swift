@@ -332,6 +332,21 @@ final class RepetitionModel {
         }
     }
 
+    /// D371: Skapa frågor. A number the user did not choose is never answered with a no: when the server says that
+    /// fewer fit (the credits were spent elsewhere, or were not known yet), the exam is made with that many at once. The
+    /// server's no comes before its model is asked, so nothing is paid twice. A chosen number gets the no, as before.
+    func makeWhatFits(_ material: DrillMaterial, settings: DrillSettings, isChosen: Bool, correction: String? = nil,
+                      subject: String? = nil, grade: String? = nil) async throws(DrillMakingError) -> DrillDraft {
+        do throws(DrillMakingError) {
+            return try await make(material, settings: settings, correction: correction, subject: subject, grade: grade)
+        } catch {
+            guard !isChosen, case .tooFewCredits(let no) = error, no.canMakeAnExam, no.fits < settings.questions else { throw error }
+            var fitting = settings
+            fitting.questions = no.fits
+            return try await make(material, settings: fitting, correction: correction, subject: subject, grade: grade)
+        }
+    }
+
     // MARK: A154 (D239, D241): what the credits cover for a new exam
 
     /// What a question of a new exam costs, as the server said it last: in its no to an exam (402 with `fits`) or in
@@ -390,8 +405,10 @@ final class RepetitionModel {
     func take(_ fresh: DrillQuota, askedLongWords: Int) {
         quota = fresh
         if let per = fresh.exam?.per_question, per > 0 {
+            // D371: with too few credits for the smallest exam at the asked length the server prices the shorter one it
+            // would make instead (`fitted`, D239). That is the price for what was asked.
             examRoom = ExamRoom(perQuestion: per, minQuestions: fresh.exam?.min_questions ?? 3,
-                                longWords: fresh.exam?.long_words ?? askedLongWords)
+                                longWords: fresh.exam?.fitted == true ? askedLongWords : fresh.exam?.long_words ?? askedLongWords)
         }
     }
 

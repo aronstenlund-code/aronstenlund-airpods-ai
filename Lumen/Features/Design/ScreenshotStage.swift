@@ -54,6 +54,7 @@ struct ScreenshotStage: View {
         if name == "settings" || name == "settingsAdvanced" || name == "settingsMoreModes" {
             UserDefaults.standard.set(name == "settingsAdvanced", forKey: "settings.showsAdvanced")
             UserDefaults.standard.set(name == "settingsMoreModes", forKey: SettingsView.startsAtMoreModesKey) // Kelly §22
+            UserDefaults.standard.set(name == "settingsAdvanced", forKey: SettingsView.startsAtAdvancedKey) // point 40
         }
         // Deangelo 2026-11-27: Lyssnar when something is not as it should be, one line each, and the AirPods card.
         if let condition = ConditionDemo.scenes[name] {
