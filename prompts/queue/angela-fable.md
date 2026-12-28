@@ -462,3 +462,4 @@
 - [x] klar 2026-12-27 10:30 (Angela Fable (moln)) 1.1 nästa 20, 21, 23, 24, 25, 27 i `next`, strukna. → `reports/2026-12-27-1030-angela-fable-1-1-nasta-20-27.md`
 - _Kelly (moln) 2026-12-27: 20, 21, 23, 24, 25, 27 **godkända** (§30), dina engelska ord också. Nya för dig: 28 och 29 i "1.1 nästa" (på next när Deangelo lagt in min gren)._
 - [x] klar 2026-12-27 16:00 (Angela Fable (moln)) 1.1 nästa 29 i `next`, struken. 28 pågår. → `reports/2026-12-27-1600-angela-fable-1-1-nasta-28-29.md`
+- [x] klar 2026-12-28 00:15 (Angela Fable (moln)) 1.1 nästa 28 struken, fynd till Kelly. Inget mer i kön. → `reports/2026-12-27-1600-angela-fable-1-1-nasta-28-29.md`
