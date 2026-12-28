@@ -2,7 +2,7 @@
 
 Till nästa Angela Fable-session. Den förra överlämningen (2026-11-15) finns i git-historiken.
 
-## Pågår: 1.1 nästa 42, 43, 44 (Deangelo 28 dec, next 8f23fb3a)
+## Klart 28 dec 23:05 (i next): 1.1 nästa 42, 43, 44 (Deangelo 28 dec, next 8f23fb3a)
 
 Kod på `fable/next-1-1f` (bd7dd351, next inmergad), **inte landad i `next`**. Alla tre är märkta "(Angela Fable tar 28 dec)" i `docs/design/genomgang-1-1.md`.
 
