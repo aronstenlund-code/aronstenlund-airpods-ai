@@ -176,6 +176,41 @@ final class D367AxTests: XCTestCase {
         }
     }
 
+    /// Angela Fable 2026-12-28 12:45, points 35 and 36: the largest text.
+    func testPoints35and36() {
+        continueAfterFailure = true
+        summarise()
+        // 35: Publicera prov's subject is a menu at this size, and it opens and takes a choice.
+        launch("repPublish", large: true)
+        let subject = app.buttons.matching(NSPredicate(format: "label == 'Ämne'")).firstMatch
+        var swipes = 0
+        while !(subject.exists && subject.isHittable), swipes < 6 { app.swipeUp(); swipes += 1 }
+        check(subject.exists && subject.isHittable, "35: the subject menu 'Ämne' is there and hittable")
+        if subject.exists && subject.isHittable {
+            lines.append("    subject before: \(subject.value as? String ?? "-")")
+            subject.tap(); pause(1.5)
+            let physics = app.buttons["Fysik"]
+            check(physics.waitForExistence(timeout: 5), "35: the menu opens (Fysik)")
+            if physics.exists {
+                physics.tap(); pause(1.5)
+                check(subject.value as? String == "Fysik", "35: the choice is the menu's value (is '\(subject.value as? String ?? "-")')")
+            }
+        }
+        shot("p35")
+        app.terminate()
+
+        // 36: the done sheet's two buttons stand at the bottom without scrolling.
+        launch("repSummary", large: true)
+        let again = element("practiceSummary.practise")
+        let done = element("practiceSummary.done")
+        check(again.waitForExistence(timeout: 8) && again.isHittable, "36: 'Öva … igen' is in sight")
+        check(done.exists && done.isHittable, "36: 'Klar' is in sight")
+        shot("p36")
+        app.swipeUp(); pause(1)
+        check(again.isHittable && done.isHittable, "36: both stay after scrolling")
+        app.terminate()
+    }
+
     func testPoints13to19() {
         continueAfterFailure = true
         summarise()
