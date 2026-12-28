@@ -43,6 +43,9 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 32 | **Schrute** | **Hjälpens Krediter saknar välkomstkrediterna och Bjud in** (2 000 när en kompis spelat sin första text), som butiken visar. Ta siffrorna ur koden/servern, inga gissningar. | Texten mot `repShop` och `repShopWelcome`. |
 | 33 | **Schrute** | **Vakt för hjälpen:** ett test som faller när ett fetstilt knappnamn i `docs/HJALP.md`, eller det engelska inom parentes, inte finns i `Localizable.xcstrings` (rubriker och undantag listas i testet). | Testet faller på dagens "Spela nu"-avsnitt före punkt 30 och är grönt efter. |
 | 34 | **Schrute** | **"Ett prov ≈ 6 000 krediter" kan vara för lågt:** appen räknar 800 per fråga som utgångsläge och Nytt prov står på 12 frågor (9 600). Raden "cirka 3 prov" på veckokortet bygger på 6 000. Mät mot serverns riktiga kostnad (utan ElevenLabs) och rätta siffran eller säg hur många frågor den gäller. | Test som binder `creditsPerExam` till samma räkning; underlaget i rapporten. |
+| 35 | **Fable** | **Största text: ord bryts mitt i** ("Provda-tum", "Chang e", "Lanseringsra-batt") och märket "Bäst värde" trycker ihop paketraden. Vid tillgänglighetsstorlekar: etikett över värde eller märke i Publicera, Skolans prov och butiken. | Bild `repPublish`, `repSchools`, `repShop`, `repShopLaunch` i största text, sv/en; standardtext oförändrad. |
+| 36 | **Fable** | **Största text: Klart-bladets Öva-knapp hamnar utanför bilden.** Fäst knappen i botten så att listan skrollar ovanför. | Bild `repSummary` i största text: knappen syns. |
+| 37 | **Schrute** | **Största text klipper widgetarna** ("Biolo…", "Fort-sätt"). Sätt ett tak på textstorleken i widgetarna eller visa färre rader. | Bild `widgetPractice` i största text: provets namn och knappen går att läsa. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -753,3 +756,12 @@ Verifierat i koden och i `docs/HJALP.md` på `next` 5b6233dd; skärmarna ur punk
 och vad ett prov kostar i verkligheten (34). 28–29 har inte landat.
 
 **29 godkänd** (27 dec): "for year 8" står i `Localizable.xcstrings` och `en.json` (verifierat i koden, ingen bild sedd).
+
+---
+
+### 32. Punkt 28: mörkt läge och största text (granskad 28 dec)
+`fable/screens-p28-*` (simulator). Jag har tittat på ett urval: tolv av skärmarna i Fables fyndlista, i största text på
+svenska. Mörkt läge har jag inte sett själv; Fable rapporterar inga fel. Nya punkter: 35–37.
+**Ingen punkt:** `first` ("Fråga vad som helst") och `firstConsent` visas inte längre för någon (D354). Skärmar som bara
+behöver skrollas i största text räknas inte som fel. Inställningars ordbrytning ligger i Schrutes fil: tas med i 37:s omgång
+om den går med samma medel.

@@ -789,3 +789,4 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
 - _Kelly (moln) 2026-12-26: punkt 11 godkänd (§28). Din nästa i "1.1 nästa" är 16, sedan 22._
 - _Kelly (moln) 2026-12-26: ny i "1.1 nästa" för dig: 26 (veckokortets "tecken"), efter 16 och 22. Vakten i 16 bör även fånga "av dina frågor"._
 - _Kelly (moln) 2026-12-27: dina i "1.1 nästa" är 30–34 (hjälpen, vakten, provpriset); 30 först. På next när Deangelo lagt in min gren._
+- _Kelly (moln) 2026-12-28: punkt 28 granskad (§32). Nytt för dig i "1.1 nästa": 37 (efter 30–34)._
