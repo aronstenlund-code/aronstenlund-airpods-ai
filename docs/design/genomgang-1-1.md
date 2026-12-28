@@ -46,6 +46,14 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 35 | ~~**Fable**~~ klar 28 dec (Angela Fable) → `reports/2026-12-28-1245-angela-fable-1-1-nasta-35-36.md` | ~~**Största text: ord bryts mitt i** ("Provda-tum", "Chang e", "Lanseringsra-batt") och märket "Bäst värde" trycker ihop paketraden. Vid tillgänglighetsstorlekar: etikett över värde eller märke i Publicera, Skolans prov och butiken.~~ | Bild `repPublish`, `repSchools`, `repShop`, `repShopLaunch` i största text, sv/en; standardtext oförändrad. |
 | 36 | ~~**Fable**~~ klar 28 dec (Angela Fable) → `reports/2026-12-28-1245-angela-fable-1-1-nasta-35-36.md` | ~~**Största text: Klart-bladets Öva-knapp hamnar utanför bilden.** Fäst knappen i botten så att listan skrollar ovanför.~~ | Bild `repSummary` i största text: knappen syns. |
 | 37 | ~~**Schrute**~~ klar 28 dec (Angela Schrute; grön 52262581605, landad av Deangelo) → `reports/2026-12-28-1004-angela-1-1-nasta-30-37.md` | ~~**Största text klipper widgetarna** ("Biolo…", "Fort-sätt"). Sätt ett tak på textstorleken i widgetarna eller visa färre rader.~~ | Bild `widgetPractice` i största text: provets namn och knappen går att läsa. |
+| 38 | **Schrute** (först) | **"Data och integritet" nämner inte Säg i AirPods:** bladet säger att frågor och svar går till röstleverantören och material till AI-leverantören för frågorna. Egen text i Säg går också till rösten, och **Skriv åt mig** / **Sammanfatta** till AI:n. Lägg till det, sv/en; stäm av med sidans integritetstext. | Texten täcker de tre vägarna; bild `fsReadMore`. |
+| 39 | **Schrute** | **Hjälpen talar om "ett nytt konto" och "ditt konto"** (Krediter, Dela), men appen säger "Du behöver inte skapa något konto". Skriv så att en ny elev inte letar efter en inloggning. | `docs/HJALP.md` mot `DataPrivacySheet`; `K33HelpNamesTests` grönt. |
+| 40 | **Schrute** | **Inställningar bryter ord mitt i vid största text** ("Stan-dard", "upp-läsning"): etikett över värde, som `LabelOverValue`. Scenen `settingsAdvanced` ger samma bild som `settings`: skrolla den till Avancerat. | Bilder `settings`, `settingsAdvanced` i största text. |
+| 41 | **Schrute** | **Punkt 37 är inte sedd i bild.** Kör `widgetPractice` i största text efter taket. | Bild: "Biologiprovet" och knappen bryts inte; minsta widgeten med. |
+| 42 | **Fable** | **Starta prov ser avstängd ut** så fort det står text i fältet (tonad knapp). Ge den en tydlig sekundär stil som ser tryckbar ut. | Bild `repSayText`, ljust/mörkt. |
+| 43 | **Fable** | **"Lägg till en text till" står över Skriv, Spela in och Video** i bandet. Rubrik som stämmer ("Lägg till mer"); hjälpen följer med (vakten faller annars). | Bild `repSayLater`, sv/en; `K33HelpNamesTests`. |
+| 44 | **Fable** | **Skolans prov delar ord i korten vid största text** ("Biolo-gi" under Kommande prov). Titel över detaljerna, hela bredden. | Bild `repSchools` i största text, skrollad till korten. |
+| 45 | **Beslut** (Deangelo) | **En ny elevs första prov får inte plats som butiken lovar:** 5 000 välkomstkrediter (+1 500 i månaden) är mindre än serverns övre gräns för 12 frågor (7 704), så eleven får förslag om färre; bredvid står "Ett prov ≈ 6 000". Val: färre frågor som förval för nya, annan gräns eller mer i välkomst. | Ett nytt konto får det förval det erbjuds, utan nej-ruta. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -765,3 +773,13 @@ svenska. Mörkt läge har jag inte sett själv; Fable rapporterar inga fel. Nya 
 **Ingen punkt:** `first` ("Fråga vad som helst") och `firstConsent` visas inte längre för någon (D354). Skärmar som bara
 behöver skrollas i största text räknas inte som fel. Inställningars ordbrytning ligger i Schrutes fil: tas med i 37:s omgång
 om den går med samma medel.
+
+---
+
+### 33. Punkt 30–37 granskade, påfyllning 38–45 (28 dec)
+- **30–33 godkända:** avsnittet Säg i AirPods stämmer med fältet i bild, påminnelser, vändkort, välkomstkrediter och
+  Bjud in står med, och `K33HelpNamesTests` binder knappnamnen (den fångar inte "Spela nu"). Beteendet bakom varje mening
+  har jag inte provat.
+- **34 godkänd** med gränsfallet i 45. **35–36 godkända** i bild (`fable/screens-p35-ax*`, sv/en).
+- **37 inte verifierad:** ingen bild (41).
+- Välkomstkrediterna kräver att serverns App ID är satt (Schrutes rapport): för Kevin före släpp, ingen punkt här.
