@@ -30,9 +30,11 @@ final class SettingsScrollTests: XCTestCase {
             // D180: nothing here reaches a server, and if something did it would be marked as test traffic.
             app.launchEnvironment["LUMEN_TEST_HEADER"] = "1"
             app.launch()
-            let top = app.descendants(matching: .any)["settings.appLanguage"]
+            // 1.1 nästa, point 40: the advanced scene starts at Avancerat, the language row is above the screen.
+            let topID = scene == "settingsAdvanced" ? "settings.advanced" : "settings.appLanguage"
+            let top = app.descendants(matching: .any)[topID]
             if !top.waitForExistence(timeout: 15) {
-                XCTFail("[\(prefix)] \(scene): the language row (settings.appLanguage) did not appear")
+                XCTFail("[\(prefix)] \(scene): the top row (\(topID)) did not appear")
                 record("MISS: \(scene) top row not seen")
             }
             pause(1)

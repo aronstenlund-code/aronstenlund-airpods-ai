@@ -211,6 +211,44 @@ final class D367AxTests: XCTestCase {
         app.terminate()
     }
 
+    /// Angela Fable 2026-12-28 23:05, points 42 to 44. The accent border (42) is for the eye, not for this test.
+    func testPoints42to44() {
+        continueAfterFailure = true
+        summarise()
+        func button(_ start: String) -> XCUIElement {
+            app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
+        }
+        // 42: with a text in the field "Starta prov" is still there to press.
+        launch("repSayText", large: false)
+        let start = button("Starta prov")
+        check(start.waitForExistence(timeout: 8) && start.isHittable && start.isEnabled, "42: 'Starta prov' can be pressed")
+        shot("p42")
+        app.terminate()
+
+        // 43: the band's heading.
+        launch("repSayLater", large: false)
+        let heading = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Lägg till mer'")).firstMatch
+        var swipes = 0
+        while !heading.waitForExistence(timeout: 3), swipes < 3 { app.swipeUp(); swipes += 1 }
+        check(heading.exists, "43: heading 'Lägg till mer'")
+        shot("p43")
+        app.terminate()
+
+        // 44: at the largest text "Lägg till" stands under the exam's title and details, not beside them.
+        launch("repSchoolsCards", large: true)
+        let add = button("Lägg till ")
+        check(add.waitForExistence(timeout: 8), "44: a 'Lägg till' button")
+        if add.exists {
+            let rows = app.buttons.matching(NSPredicate(format: "label CONTAINS ' · '")).allElementsBoundByIndex
+            let top = add.frame.minY
+            let above = rows.contains { $0.frame.maxY <= top + 1 && $0.frame.maxY > top - 60 }
+            lines.append("    add \(add.frame); rows \(rows.map { $0.frame })")
+            check(above, "44: 'Lägg till' under the title and details")
+        }
+        shot("p44")
+        app.terminate()
+    }
+
     func testPoints13to19() {
         continueAfterFailure = true
         summarise()
