@@ -53,7 +53,7 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 42 | **Fable** | **Starta prov ser avstängd ut** så fort det står text i fältet (tonad knapp). Ge den en tydlig sekundär stil som ser tryckbar ut. | Bild `repSayText`, ljust/mörkt. |
 | 43 | **Fable** | **"Lägg till en text till" står över Skriv, Spela in och Video** i bandet. Rubrik som stämmer ("Lägg till mer"); hjälpen följer med (vakten faller annars). | Bild `repSayLater`, sv/en; `K33HelpNamesTests`. |
 | 44 | **Fable** | **Skolans prov delar ord i korten vid största text** ("Biolo-gi" under Kommande prov). Titel över detaljerna, hela bredden. | Bild `repSchools` i största text, skrollad till korten. |
-| 45 | **Beslut** (Deangelo) | **En ny elevs första prov får inte plats som butiken lovar:** 5 000 välkomstkrediter (+1 500 i månaden) är mindre än serverns övre gräns för 12 frågor (7 704), så eleven får förslag om färre; bredvid står "Ett prov ≈ 6 000". Val: färre frågor som förval för nya, annan gräns eller mer i välkomst. | Ett nytt konto får det förval det erbjuds, utan nej-ruta. |
+| 45 | **Schrute (Beslut: förval som ryms, D371)** | **En ny elevs första prov får inte plats som butiken lovar:** 5 000 välkomstkrediter (+1 500 i månaden) är mindre än serverns övre gräns för 12 frågor (7 704), så eleven får förslag om färre; bredvid står "Ett prov ≈ 6 000". Val: färre frågor som förval för nya, annan gräns eller mer i välkomst. | Ett nytt konto får det förval det erbjuds, utan nej-ruta. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
