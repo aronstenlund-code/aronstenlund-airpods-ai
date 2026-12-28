@@ -21,7 +21,7 @@ enum RepetitionDemo {
                                       "repPlayThink", "repPlayAnswer", "repPaused", "repWaiting",
                                       "repShare", "moreModes",
                                       // A83/A84 (Angela Fable's request): Publicera prov, Prov från din skola, the voice.
-                                      "repPublish", "repSchools", "repSchoolsEmpty", "repPublication", "repVoice",
+                                      "repPublish", "repSchools", "repSchoolsEmpty", "repSchoolsCards", "repPublication", "repVoice",
                                       // A92: the help AI (MockHelp in the screenshot mode)
                                       "repHelp", "repHelpAnswer", "repHelpTry",
                                       // A94 (Kelly Ke55): the first start
@@ -1130,6 +1130,7 @@ enum RepetitionDemo {
                 NavigationStack { HelpTryView(model: model) {} }
             case "repPublish": PublishSheet(model: model, drill: drill)
             case "repSchools", "repSchoolsEmpty": NavigationStack { SchoolExamsView(model: model) }
+            case "repSchoolsCards": NavigationStack { SchoolExamsView(model: model, stagedScrolled: true) } // punkt 44
             case "repPublication": PublicationView(model: model, publication: DemoPublishing.results[0])
             case "repVoice":
                 NavigationStack {

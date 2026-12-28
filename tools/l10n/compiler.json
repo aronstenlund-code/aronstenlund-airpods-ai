@@ -11440,6 +11440,11 @@
 },
 {
 "comment": "",
+"file": "SayStart",
+"key": "Lägg till mer"
+},
+{
+"comment": "",
 "file": "PracticeSummaryViews",
 "key": "+%lld till"
 },

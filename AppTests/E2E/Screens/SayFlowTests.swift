@@ -969,7 +969,7 @@ final class SayFlowTests: XCTestCase {
         let tree = app.debugDescription
         let all = (Self.labels(in: tree, kind: "StaticText") + Self.labels(in: tree, kind: "Button") + Self.labels(in: tree, kind: "Link"))
             .map { $0.replacingOccurrences(of: "\u{00A0}", with: " ") }
-        let want = ["Fyll på", "100 krediter", "500 krediter", "2 000 krediter", "Bäst värde", "Ett prov ≈ 6 000 krediter.",
+        let want = ["Fyll på", "100 krediter", "500 krediter", "2 000 krediter", "Bäst värde", "Ett prov med 12 frågor ≈ 6 000 krediter.",
                     "Varje vecka", "Veckokort", "Bjud in", "Få 2 000 krediter", "Villkor", "Integritet", "Återställ köp"]
         let missing = want.filter { w in !all.contains { $0.localizedCaseInsensitiveContains(w) } }
         let buys = all.filter { $0.hasPrefix("Köp ") }
@@ -977,7 +977,7 @@ final class SayFlowTests: XCTestCase {
         screen("krediter-blad", "Krediter with Fyll på, Varje vecka, Bjud in (A134)")
         // Run 44253148974: without products from App Store (the StoreKit file does not reach a UI test: xcodebuild
         // takes it only from a test plan) Fyll på and Varje vecka are left out. Only the rest is required here.
-        let needsProducts = ["Fyll på", "100 krediter", "500 krediter", "2 000 krediter", "Bäst värde", "Ett prov ≈ 6 000 krediter.", "Varje vecka", "Veckokort"]
+        let needsProducts = ["Fyll på", "100 krediter", "500 krediter", "2 000 krediter", "Bäst värde", "Ett prov med 12 frågor ≈ 6 000 krediter.", "Varje vecka", "Veckokort"]
         let hard = missing.filter { !needsProducts.contains($0) }
         if !hard.isEmpty { ok = miss("Krediter lacks \(hard.joined(separator: ", "))") }
         if buys.isEmpty, !missing.isEmpty { note("no products in Krediter, so Fyll på and Varje vecka are not there (\(missing.joined(separator: ", ")))") }
