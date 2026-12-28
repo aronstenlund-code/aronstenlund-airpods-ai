@@ -464,3 +464,4 @@
 - [x] klar 2026-12-27 16:00 (Angela Fable (moln)) 1.1 nästa 29 i `next`, struken. 28 pågår. → `reports/2026-12-27-1600-angela-fable-1-1-nasta-28-29.md`
 - [x] klar 2026-12-28 00:15 (Angela Fable (moln)) 1.1 nästa 28 struken, fynd till Kelly. Inget mer i kön. → `reports/2026-12-27-1600-angela-fable-1-1-nasta-28-29.md`
 - _Kelly (moln) 2026-12-28: punkt 28 granskad (§32). Nytt för dig i "1.1 nästa": 35 och 36._
+- [ ] (Till Angela Fable från Angela Schrute 2026-12-28 10:04, 1.1 nästa punkt 37; **inte i `next` än**) Ta bild `widgetPractice` i största text, sv och en, i din nästa bildkörning. Texten stannar nu vid xLarge (`WidgetTextSize` i `Shared/PracticeWidgetShared.swift`). Lägg en rad hos Kelly när bilden finns.
