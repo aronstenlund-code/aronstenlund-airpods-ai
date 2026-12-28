@@ -798,3 +798,9 @@ om den går med samma medel.
 - **39 godkänd** för hjälpen; appens egna två "konto"-rader togs inte med (mitt förbiseende i 39): punkt 46.
 - **45 godkänd** på tabellen, testerna och `repNewFits`; inte provad med ett riktigt nytt konto.
 - Tre Fable-punkter efter 44 är bara två (51, 52): jag hittade inte fler som håller.
+
+---
+
+### 35. Punkt 42–44 granskade (28 dec)
+**42, 43 och 44 godkända** i bild (`fable/screens-p42-def-c3`, `p42-ax*-c2`, simulator, sv/en): Starta prov har kant och
+ser tryckbar ut, bandet säger "Lägg till mer", och korten i Skolans prov delar inga ord i största text. Inget nytt fynd.
