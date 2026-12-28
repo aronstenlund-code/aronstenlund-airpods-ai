@@ -1090,7 +1090,7 @@ enum RepetitionDemo {
             case "repSchoolSearchNone", "repSchoolSearchFailed":
                 SchoolPicker(model: model, title: "Välj skola", selected: nil, onSkip: nil, stagedQuery: "Kungsh", onPick: { _ in })
             case "repPublishFailed":
-                PublishSheet(model: model, drill: drill, stagedProblem: "Det gick inte att publicera just nu. Försök igen om en stund.")
+                PublishSheet(model: model, drill: drill, stagedProblem: demo("Det gick inte att publicera just nu. Försök igen om en stund.", "Couldn't publish right now. Try again in a moment."))
             case "repSoundMaking": NavigationStack { DrillView(model: model, drillID: chemistry.id) }
             case "repQuotaExam": NavigationStack { DrillView(model: model, drillID: history.id) }
             case "repExamOffline": NavigationStack { DrillView(model: model, drillID: drill.id) }

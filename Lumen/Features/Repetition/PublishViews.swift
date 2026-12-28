@@ -46,9 +46,20 @@ struct PublishSheet: View {
                     .foregroundStyle(.primary)
                     if typeSize.isAccessibilitySize {
                         // Punkt 35 (Kelly §32): the label above the menu, so "Choo…bject" is the whole word.
+                        // A Menu, not a menu Picker: the Picker keeps its value on one line and cut "Choose subject".
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Ämne")
-                            Picker("Ämne", selection: $subject) { subjectChoices }.labelsHidden()
+                            Menu {
+                                Picker("Ämne", selection: $subject) { subjectChoices }
+                            } label: {
+                                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                    Text(subject ?? String(localized: "Välj ämne")).multilineTextAlignment(.leading)
+                                    Image(systemName: "chevron.up.chevron.down").font(.footnote.weight(.semibold))
+                                        .accessibilityHidden(true)
+                                }
+                            }
+                            .accessibilityLabel(Text("Ämne"))
+                            .accessibilityValue(Text(subject ?? String(localized: "Välj ämne")))
                         }
                     } else {
                         Picker("Ämne", selection: $subject) { subjectChoices }
