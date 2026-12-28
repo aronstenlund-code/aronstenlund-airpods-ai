@@ -23,31 +23,54 @@ struct PublishSheet: View {
     @State private var isSending = false
     @State private var problem: String?
     @State private var loaded = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var isUpdate: Bool { drill.publication != nil }
+
+    @ViewBuilder private var subjectChoices: some View {
+        Text("Välj ämne").tag(String?.none)
+        ForEach(DrillPublishing.subjects, id: \.self) { Text($0).tag(String?.some($0)) }
+    }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
                     Button { choosingSchool = true } label: {
-                        LabeledContent("Skola", value: school?.name ?? String(localized: "Välj skola"))
+                        LabelOverValue {
+                            Text("Skola").foregroundStyle(Color.primary)
+                        } value: {
+                            Text(school?.name ?? String(localized: "Välj skola")).foregroundStyle(LumenColor.secondaryText)
+                        }
                     }
                     .foregroundStyle(.primary)
-                    Picker("Ämne", selection: $subject) {
-                        Text("Välj ämne").tag(String?.none)
-                        ForEach(DrillPublishing.subjects, id: \.self) { Text($0).tag(String?.some($0)) }
+                    if typeSize.isAccessibilitySize {
+                        // Punkt 35 (Kelly §32): the label above the menu, so "Choo…bject" is the whole word.
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Ämne")
+                            Picker("Ämne", selection: $subject) { subjectChoices }.labelsHidden()
+                        }
+                    } else {
+                        Picker("Ämne", selection: $subject) { subjectChoices }
                     }
                     if let date {
-                        DatePicker("Provdatum", selection: Binding(get: { date }, set: { self.date = $0 }),
-                                   in: DrillPublishing.dateRange(), displayedComponents: .date)
+                        let picker = DatePicker("Provdatum", selection: Binding(get: { date }, set: { self.date = $0 }),
+                                                in: DrillPublishing.dateRange(), displayedComponents: .date)
                             .environment(\.locale, AppLanguage.current.locale)
+                        if typeSize.isAccessibilitySize {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Provdatum")
+                                picker.labelsHidden()
+                            }
+                        } else {
+                            picker
+                        }
                     } else {
                         Button { date = Calendar.current.date(byAdding: .day, value: 7, to: Date()) } label: {
                             // Kelly Ke64 T3 (Toby V1): what is missing looks like something to tap.
-                            HStack {
+                            LabelOverValue {
                                 Text("Provdatum").foregroundStyle(Color.primary)
-                                Spacer()
+                            } value: {
                                 Text("Välj datum")
                             }
                         }
@@ -267,9 +290,10 @@ struct SchoolExamsView: View {
             }
             Section {
                 Button { choosingSchool = true } label: {
-                    HStack {
+                    // Punkt 35: at the largest sizes Byt goes under the school's name, so neither breaks mid-word.
+                    LabelOverValue {
                         Text(school?.name ?? String(localized: "Alla skolor")).foregroundStyle(Color.primary)
-                        Spacer()
+                    } value: {
                         Text("Byt").foregroundStyle(.tint)
                     }
                 }
@@ -658,6 +682,31 @@ struct PublishedRow: View {
             Button("Avbryt", role: .cancel) {}
         } message: {
             Text("Provet försvinner från listan för \(publication.school.name). Ditt eget prov finns kvar.")
+        }
+    }
+}
+
+/// Punkt 35 (Kelly §32): a row with a label and its value side by side, as in Settings. At the accessibility text
+/// sizes the value goes under the label, so neither is broken in the middle of a word ("Provda-tum", "Chang e").
+/// The standard sizes look as before.
+struct LabelOverValue<Label: View, Value: View>: View {
+    @ViewBuilder var label: Label
+    @ViewBuilder var value: Value
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 4) {
+                label
+                value
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            HStack {
+                label
+                Spacer()
+                value
+            }
         }
     }
 }

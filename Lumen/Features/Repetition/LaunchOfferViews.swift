@@ -34,6 +34,8 @@ struct LaunchOfferSheet: View {
             Text(verbatim: LaunchOfferText.title)
                 .font(.title2.weight(.semibold))
                 .multilineTextAlignment(.center)
+                .lineLimit(typeSize.isAccessibilitySize ? 1 : nil) // punkt 35: shrinks rather than "Lanseringsra-batt"
+                .minimumScaleFactor(typeSize.isAccessibilitySize ? 0.6 : 1)
                 .accessibilityAddTraits(.isHeader)
             Text(verbatim: LaunchOfferText.line(offer.percent, covers: covers))
                 .multilineTextAlignment(.center)
@@ -80,7 +82,10 @@ struct LaunchOfferRow: View {
             let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
                 : AnyLayout(HStackLayout(spacing: 8))
             layout {
+                // Punkt 35: one long word; at the largest sizes it shrinks a little rather than breaking mid-word.
                 Text(verbatim: LaunchOfferText.title).font(.subheadline.weight(.semibold))
+                    .lineLimit(typeSize.isAccessibilitySize ? 1 : nil)
+                    .minimumScaleFactor(typeSize.isAccessibilitySize ? 0.6 : 1)
                 Text(verbatim: LaunchOfferText.badge(offer.percent))
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(.tint)

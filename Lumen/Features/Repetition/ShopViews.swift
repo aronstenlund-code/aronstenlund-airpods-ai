@@ -113,7 +113,11 @@ struct ShopSections: View {
         let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
         return layout {
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 8) {
+                // Punkt 35 (Kelly §32): with the largest text "Bäst värde" goes under the name; beside it, it squeezed
+                // "2 000 krediter" and broke itself in two.
+                let titleLayout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                    : AnyLayout(HStackLayout(spacing: 8))
+                titleLayout {
                     Text(verbatim: title)
                     if let offer {
                         Text(verbatim: offer).font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(.tint)

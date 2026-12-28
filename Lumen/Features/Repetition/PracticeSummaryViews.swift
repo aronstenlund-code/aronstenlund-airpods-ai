@@ -20,7 +20,22 @@ struct PracticeSummarySheet: View {
     var body: some View {
         ViewThatFits(in: .vertical) {
             content
-            ScrollView { content }
+            // Punkt 36 (Kelly §32): at the largest text sizes the list scrolls and the buttons stay at the bottom,
+            // so Öva de 3 igen is always in sight.
+            ScrollView {
+                info
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 20)
+                    .padding(.bottom, 12)
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                buttons
+                    .padding(.horizontal, 24)
+                    .padding(.top, 12)
+                    .padding(.bottom, 20)
+                    .background(Color(.systemGroupedBackground))
+            }
         }
         .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
         .presentationDragIndicator(.visible)
@@ -35,6 +50,17 @@ struct PracticeSummarySheet: View {
     }
 
     private var content: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            info
+            Spacer(minLength: 4)
+            buttons
+        }
+        .padding(.horizontal, 24)
+        .padding(.vertical, 20)
+    }
+
+    /// What was heard and which answers were asked for.
+    private var info: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: PracticeSummaryText.title).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
@@ -65,7 +91,11 @@ struct PracticeSummarySheet: View {
                     }
                 }
             }
-            Spacer(minLength: 4)
+        }
+    }
+
+    private var buttons: some View {
+        VStack(spacing: 14) {
             if !summary.missed.isEmpty {
                 Button(action: onPractise) {
                     FilledButtonLabel {
@@ -84,8 +114,6 @@ struct PracticeSummarySheet: View {
             }
             .accessibilityIdentifier("practiceSummary.done")
         }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 20)
     }
 }
 
