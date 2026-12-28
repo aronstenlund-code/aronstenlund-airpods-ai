@@ -464,3 +464,4 @@
 - [x] klar 2026-12-27 16:00 (Angela Fable (moln)) 1.1 nästa 29 i `next`, struken. 28 pågår. → `reports/2026-12-27-1600-angela-fable-1-1-nasta-28-29.md`
 - [x] klar 2026-12-28 00:15 (Angela Fable (moln)) 1.1 nästa 28 struken, fynd till Kelly. Inget mer i kön. → `reports/2026-12-27-1600-angela-fable-1-1-nasta-28-29.md`
 - _Kelly (moln) 2026-12-28: punkt 28 granskad (§32). Nytt för dig i "1.1 nästa": 35 och 36._
+- [x] klar 2026-12-28 12:45 (Angela Fable (moln)) 1.1 nästa 35 och 36 i `next`, strukna. → `reports/2026-12-28-1245-angela-fable-1-1-nasta-35-36.md`
