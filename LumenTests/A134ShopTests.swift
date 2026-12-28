@@ -366,13 +366,24 @@ import Testing
 
     @Test func theWordsAreKellys() {
         #expect(ShopText.pack(100) == "100 krediter" && ShopText.pack(2000) == "2\u{00A0}000 krediter")
-        #expect(ShopText.bestValue == "Bäst värde" && ShopText.examLine == "Ett prov ≈ 6 000 krediter.")
+        #expect(ShopText.bestValue == "Bäst värde" && ShopText.examLine == "Ett prov med 12 frågor ≈ 6\u{00A0}000 krediter.")
         #expect(ShopText.weeklyLine(price: "79,00 kr", weekLimit: 20_000) == "79,00 kr i veckan · cirka 3 prov")
         #expect(ShopText.weeklyLine(price: "79,00 kr", weekLimit: nil) == "79,00 kr i veckan · cirka 3 prov")
         #expect(ShopText.terms(price: "79,00 kr").hasPrefix("Veckokortet kostar 79,00 kr i veckan och förnyas automatiskt tills du säger upp det"))
         #expect(ShopText.inviteTitle == "Få 2 000 krediter" && ShopText.inviteLine == "när en kompis har spelat sin första text")
         #expect(CreditShop.inviteText == "Plugga med EarMind. Du får 5 000 krediter att börja med.")
         #expect(ShopText.refill == "Fyll på" && ShopText.included == "Ingår" && ShopText.manage == "Hantera veckokortet")
+    }
+
+    /// 1.1 nästa, point 34: the number follows Nytt prov's standard and stands within what has been measured (K110:
+    /// 404–548 per question), below the server's upper bound; the weekly pass's "cirka 3 prov" holds at the dearest.
+    @Test func anExamsCreditsFollowTheStandardExam() {
+        let questions = Drill.defaultQuestionCount
+        #expect(ShopText.creditsPerExam == 6000 && questions == 12)
+        #expect((404 * questions...548 * questions).contains(ShopText.creditsPerExam))
+        let upperBound = 75 + Int((6.3 * Double(Drill.defaultLongWords)).rounded()) // `estimatedCostPerQuestion` on the server
+        #expect(upperBound == 642 && ShopText.creditsPerExam < upperBound * questions)
+        #expect(20_000 / ShopText.creditsPerExam == 3 && 20_000 / (548 * questions) == 3)
     }
 
     @Test func theWeeklyCardSaysItsDayAndWhatIsLeftOfTheWeek() throws {

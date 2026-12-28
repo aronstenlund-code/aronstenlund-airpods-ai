@@ -89,13 +89,23 @@ enum PracticeWidgetText {
     static var emptyLine: String { String(localized: "Skapa ett prov eller spela in själv i EarMind.") }
 }
 
+/// 1.1 nästa, point 37: a widget cannot grow with its text, and at the largest sizes the quiz's name was cut in the
+/// middle of a word ("Biolo…"). The text follows the phone's size up to here: one step more and "Biologiprovet" is
+/// wider than the small widget.
+enum WidgetTextSize {
+    static let largest = DynamicTypeSize.xLarge
+}
+
 /// The widget's face, small or medium. In `Shared/` so the app's pictures can show it too.
 struct PracticeWidgetView: View {
     let snapshot: PracticeWidgetSnapshot?
     var isMedium = false
 
     var body: some View {
-        if let snapshot { filled(snapshot) } else { empty }
+        Group {
+            if let snapshot { filled(snapshot) } else { empty }
+        }
+        .dynamicTypeSize(...WidgetTextSize.largest)
     }
 
     private func filled(_ snapshot: PracticeWidgetSnapshot) -> some View {
@@ -112,7 +122,7 @@ struct PracticeWidgetView: View {
                 Text(verbatim: PracticeWidgetText.title(snapshot))
                     .font(.headline)
                     .lineLimit(2)
-                    .minimumScaleFactor(0.85)
+                    .minimumScaleFactor(0.75)
                 Text(verbatim: PracticeWidgetText.line(snapshot))
                     .font(.subheadline)
                     .foregroundStyle(LumenColor.muted)
@@ -131,6 +141,8 @@ struct PracticeWidgetView: View {
                 Text(verbatim: PracticeWidgetText.button(snapshot))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(LumenColor.onBlue)
+                    .lineLimit(1)
+                    .fixedSize() // the word whole; the name to the left gives way
                     .padding(.horizontal, 16)
                     .frame(minHeight: 36)
                     .background(LumenColor.blue, in: Capsule())

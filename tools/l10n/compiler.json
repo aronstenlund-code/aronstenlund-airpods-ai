@@ -7311,7 +7311,7 @@
 {
 "comment": "",
 "file": "Purchases",
-"key": "Ett prov ≈ 6 000 krediter."
+"key": "Ett prov med %lld frågor ≈ %@ krediter."
 },
 {
 "comment": "",

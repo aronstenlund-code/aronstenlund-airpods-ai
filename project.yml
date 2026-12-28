@@ -158,6 +158,9 @@ targets:
       # A175/O: Oscar's crisis sentences with the server's verdicts; the app's test gives the same on the phone.
       - path: testdata/crisis/oscar-crisis-cases.json
         buildPhase: resources
+      # 1.1 nästa, point 33: the help's text; its button names are compared with the app's.
+      - path: docs/HJALP.md
+        buildPhase: resources
     dependencies:
       - target: Lumen
     settings:

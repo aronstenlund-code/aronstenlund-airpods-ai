@@ -8,26 +8,35 @@ Skriv med du-form och korta meningar. Använd knapparnas namn exakt som i appen.
 EarMind läser upp det du vill höra i dina AirPods: dina anteckningar, en text EarMind skriver åt dig, din egen inspelning eller ljudet från en video (**Säg i AirPods**, Say in AirPods). EarMind hjälper dig också att plugga inför prov. Du fotar eller lägger till ditt material. EarMind gör provfrågor med svar och läser upp dem i örat. Du styr med tryck på AirPods, utan att röra telefonen och utan mikrofon. Det är huvudläget. Med **Spela in själv** (Record it yourself) gör du egna frågor med din egen röst, helt gratis. Övriga lägen finns under **Fler lägen** (More modes) och är i beta.
 
 ## Säg i AirPods
-Överst i appen står frågan **Vad vill du höra i örat?** (What do you want to hear in your ear?) och tre val:
-- **Skriv eller klistra in** (Type or paste): skriv eller klistra in vad du vill höra, till exempel dina anteckningar, glosor eller formler.
-  - **Skriv åt mig** (Write it for me): skriv vad det ska handla om, till exempel ”fotosyntesen för åk 8”, och tryck **Skriv** (Write). EarMind skriver en kort text som du kan ändra. Du behöver aldrig spela in något själv.
-  - **Sammanfatta** (Summarize): för en lång text. Det viktigaste står kvar, och du kan ändra texten. **Ångra** (Undo) ger tillbaka din text.
-  - **eller fota en sida** (or snap a page): texten läses på telefonen, och bilden sparas inte.
-- **Spela in** (Record): tryck på den röda knappen och säg det du vill höra, och tryck igen för att sluta. Din egen röst spelas upp precis som den är. Det är gratis, och ljudet stannar på din telefon.
-- **Bifoga en video** (Attach a video): tryck **Välj video** (Choose video). EarMind tar ut ljudet på telefonen och spelar det i dina AirPods. Videon lämnar inte telefonen, och det är gratis.
+Överst på startsidan finns ett fält: **Skriv eller klistra in dina anteckningar** (Type or paste your notes). Skriv det du vill höra, till exempel anteckningar, glosor eller formler, och tryck **Spela i AirPods** (Play in AirPods).
 
-**När?** (When?): **Nu** (Now), **Om en timme** (In an hour) eller **Välj tid…** (Pick a time…), ett klockslag i dag eller i morgon.
-**Hur länge?** (How long?): **En gång** (Once), **I en kvart** (For 15 minutes), **I en timme** (For an hour), **Tills jag stoppar** (Until I stop) eller **Välj längd…** (Pick a length…). Nu och En gång är förvalda.
-Tryck sedan **Spela nu** (Play now). Knappen säger vad som händer, till exempel ”Spela nu, tills jag stoppar”.
+**Knapparna i fältet:**
+- **Klistra in** (Paste): lägger in text du har kopierat.
+- **Fota** (Snap): fota en sida. Texten läses på telefonen, och bilden sparas inte.
+- **Skriv åt mig** (Write it for me): skriv vad det ska handla om, till exempel ”fotosyntesen för åk 8”, och tryck **Skriv** (Write). EarMind skriver en kort text som du kan ändra.
+- **Sammanfatta** (Summarize): visas i stället för Skriv åt mig när texten är lång. Det viktigaste står kvar, och du kan ändra texten. **Ångra** (Undo) ger tillbaka din text.
 
-- **Bandet:** med **Lägg till fler** (Add more) lägger du till fler klipp: Skriv, Spela in eller Video. De spelas efter varandra. Med **…** på ett klipp kan du spela in igen, flytta upp, flytta ned eller ta bort det. I en kvart, I en timme och Tills jag stoppar spelar hela bandet om.
-- **Om en timme och Välj tid…:** EarMind ska börja själv när tiden kommer, också med låst skärm. Låsskärmen visar till exempel ”Startar om 59 min”. Ha dina AirPods i. Tar du ur dem väntar EarMind på dem i stället för att spela i högtalaren. Ett samtal pausar väntan. Med **Avbryt** (Cancel) i appen slutar väntan. Börjar det inte får du en påminnelse, ”Dags att lyssna”; tryck på den, så börjar det.
-- **Tryck på AirPods medan det spelar:** 1 tryck = paus och spela, 2 tryck = nästa stycke eller klipp, 3 tryck = förra.
-- **Siri:** säg ”Hej Siri, nästa klipp i EarMind” (Next clip in EarMind), ”Spela klippet igen i EarMind” (Play the clip again in EarMind), ”Stoppa EarMind” (Stop EarMind) eller ”Spela mitt band i EarMind” (Play my playlist in EarMind). Samma saker finns i appen Genvägar. EarMind använder inte mikrofonen för det; det är Siri som lyssnar. Spelas inget säger Siri ”Inget spelas i EarMind just nu.” Skulle bandet kosta krediter ber Siri dig öppna EarMind och trycka på Spela nu.
-- **Kostnad:** text som läses upp kostar lika många krediter som den har tecken som behöver nytt ljud. Appen visar det innan, till exempel ”Kostar 120 krediter. Upprepningar är gratis.” Egna inspelningar och videoljud kostar inget.
-- **Mer** (More): **Hur ska det låta?** (How should it sound?) och röst, **Komprimera** (Compress), **Lägg till fil** (Add file), **Hastighet** (Speed) och stycken. Är något där ändrat står det på knappen, till exempel ”Mer · Astrid · 1,5×”. **Skriv i takt** (Type along) läser lite långsammare med en paus efter varje fras, så att du hinner skriva. Orden i din text ändras aldrig.
-- **Stycken:** har texten tomma rader eller rubriker delas den i stycken. Du kan trycka på ett stycke för att spela därifrån.
-- **Rösten:** se Ljud och röst.
+**Fler sätt** (More ways), under det tomma fältet, öppnar en meny:
+- **Lägg till fil** (Add file): PDF, Word eller text.
+- **Klistra in länk** (Paste link): texten på en webbsida.
+- **Välj bilder** (Choose photos): text ur bilder i bildbiblioteket.
+- **Spela in** (Record): säg det du vill höra. Din egen röst spelas upp precis som den är. Det är gratis, och ljudet stannar på din telefon.
+- **Bifoga en video** (Attach a video): EarMind tar ut ljudet på telefonen och spelar det i dina AirPods. Videon lämnar inte telefonen, och det är gratis.
+
+**Ändra** (Change), på raden vid Spela i AirPods, öppnar **Uppspelning** (Playback):
+- **När?** (When?): **Nu** (Now), **Om en timme** (In an hour) eller **Välj tid…** (Pick a time…), ett klockslag i dag eller i morgon.
+- **Hur länge?** (How long?): **En gång** (Once), **I en kvart** (For 15 minutes), **I en timme** (For an hour), **Tills jag stoppar** (Until I stop) eller **Välj längd…** (Pick a length…). Nu och En gång är förvalda.
+- **Röst** (Voice): se Ljud och röst.
+- **Hastighet** (Speed): här finns också **Skriv i takt** (Type along), som läser lite långsammare med en paus efter varje fras, så att du hinner skriva. Orden i din text ändras aldrig.
+- **Mer** (More): **Hur ska det låta?** (How should it sound?) och **Delar** (Parts).
+
+- **Delar:** har texten tomma rader eller rubriker delas den i delar. Tryck på en del för att spela därifrån. Håll fingret på en del för **Upprepa varje del** (Repeat each part), **Komprimera delen** (Compress this part) eller **Ta bort delen** (Delete this part).
+- **Flera texter efter varandra:** med **Lägg till en text till** (Add another text) lägger du till fler klipp: text, inspelning eller video. De blir **Ditt band** (Your playlist) och spelas efter varandra. I en kvart, I en timme och Tills jag stoppar spelar hela bandet om.
+- **Om en timme och Välj tid…:** är det högst en timme kvar ska EarMind börja själv, också med låst skärm. Ha dina AirPods i. Tar du ur dem väntar EarMind på dem i stället för att spela i högtalaren. Ett samtal pausar väntan. Är det längre kvar får du en påminnelse när tiden kommer; tryck på den, så börjar det. Då måste aviseringar vara på för EarMind. Med **Avbryt** (Cancel) i appen slutar väntan.
+- **Tryck på AirPods medan det spelar:** 1 tryck = paus och spela, 2 tryck = nästa mening, 3 tryck = förra meningen.
+- **Siri:** säg ”Hej Siri, nästa klipp i EarMind” (Next clip in EarMind), ”Spela klippet igen i EarMind” (Play the clip again in EarMind), ”Stoppa EarMind” (Stop EarMind) eller ”Spela mitt band i EarMind” (Play my playlist in EarMind). Samma saker finns i appen Genvägar. EarMind använder inte mikrofonen för det; det är Siri som lyssnar. Spelas inget säger Siri ”Inget spelas i EarMind just nu.” Skulle bandet kosta krediter ber Siri dig öppna EarMind och spela därifrån.
+- **Senaste** (Recent): texter du har spelat ligger kvar, så att du kan spela dem igen. Stoppade du mitt i fortsätter du där du slutade.
+- **Kostnad:** text som läses upp kostar lika många krediter som den har tecken som behöver nytt ljud. Appen visar det innan. Upprepningar är gratis, och egna inspelningar och videoljud kostar inget.
 
 ## Nytt prov
 1. Tryck **Nytt prov** (New quiz) på startsidan.
@@ -64,7 +73,7 @@ Tryck sedan **Spela nu** (Play now). Knappen säger vad som händer, till exempe
 
 ## Ljud och röst
 - **Ljudet görs automatiskt** när frågorna är klara, i den ordning de spelas. Du ser förloppet som ”Ljud: 12 av 30 klara”. Den första frågan går att spela efter några sekunder.
-- **Rösten:** tryck **Välj röst** (Choose voice) innan ljudet görs. Det finns en lista med röster, svenska och engelska, och du kan **Provlyssna** (Preview) varje röst. Provlyssning kostar inget. En ny röst blir nytt ljud. När ljudet är gjort går rösten inte att byta för den texten eller det provet, eftersom ljudet görs med den. Vill du ha en annan röst gör du ett nytt prov.
+- **Rösten:** tryck **Välj röst** (Choose voice) innan ljudet görs. Det finns en lista med röster, svenska och engelska, och varje röst har en spelknapp. Provlyssna så mycket du vill, det kostar inget. En ny röst blir nytt ljud. När ljudet är gjort går rösten inte att byta för den texten eller det provet, eftersom ljudet görs med den. Vill du ha en annan röst gör du ett nytt prov.
 - **Telefonens röst:** kan rösten inte läsa upp just nu läser telefonens egen röst i stället, och appen säger ”Telefonens röst läser just nu.” Inga krediter dras för det.
 - **Tempo:** du ändrar det under Inställningar, från 0,50 till 1,5. Det kostar inget och ändrar inte ljudfilerna. Långsammare än 0,70 spelas rösten i 0,70 med längre pauser mellan meningarna, så att den inte låter konstig.
 - **Utan mikrofon:** repetitionsläget använder aldrig mikrofonen.
@@ -90,6 +99,19 @@ Tryck **Starta prov** (Start quiz). EarMind läser en fråga, väntar en stund s
 - **Gratis:** upprepningar, ljud som redan finns, prov som andra har delat eller publicerat, Komprimera, att provlyssna röster och **Spela in själv**.
 - **När krediterna inte räcker:** appen säger vad det kostar och hur många du har, och inget dras. Tryck **Fyll på** (Top up) för kreditpaket eller **Veckokort** (Weekly pass). Priserna står där. Du betalar med ditt Apple-konto.
 - **Lanseringsrabatt:** under lanseringsveckan är det 65 % rabatt på allt. Det syns i appen så länge veckan pågår.
+- **Välkomstkrediter:** med ett nytt konto får du 5 000 krediter att börja med, en gång per konto och telefon. De kommer när appen har kontrollerat telefonen, så det kan dröja en stund. I appen står de som ”välkomstkrediter”.
+- **Bjud in** (Invite): du får 2 000 krediter när en kompis har spelat sin första text eller sitt första prov. Kompisen måste vara ny i EarMind och ha en egen telefon. Du kan få det för högst 10 kompisar i månaden. Knappen finns där du fyller på krediter.
+- **Vad ett prov kostar:** ett prov med 12 frågor kostar ungefär 6 000 krediter. Kostnaden beror på hur långa svaren blir.
+
+## Vändkort
+- **Vändkort** (Flashcards) ligger överst i ett prov, ovanför frågorna. Du övar på provets frågor på skärmen, utan ljud. Det kostar inga krediter.
+- Tryck på kortet för att se svaret. Tryck sedan **Kan** (I know it) eller **Inte än** (Not yet). Korten du inte kan än går att öva igen.
+- Har provet inga frågor finns inga vändkort.
+
+## Påminnelser
+- Under Inställningar › **Påminnelser** (Reminders) slår du på **Påminn mig att plugga** (Remind me to study) och väljer tid.
+- Du får högst en påminnelse om dagen, och bara de dagar du inte har övat.
+- Kommer ingen påminnelse? Kolla att aviseringar är på för EarMind i telefonens inställningar.
 
 ## Dela ett prov
 - Tryck på **Dela** (Share), symbolen med pilen uppåt, uppe till höger i provet och skicka länken med till exempel Meddelanden.
@@ -123,7 +145,7 @@ Tryck **Starta prov** (Start quiz). EarMind läser en fråga, väntar en stund s
 
 ## Låst skärm
 - **Starta prov:** knapparna på låsskärmen gör samma sak som trycken på AirPods.
-- **Säg i AirPods:** ska spela vidare med låst skärm, och Om en timme och Välj tid… ska börja med låst skärm (se Säg i AirPods). Låsskärmen visar vilket stycke eller klipp som spelas.
+- **Säg i AirPods:** ska spela vidare med låst skärm, och Om en timme och Välj tid… ska börja med låst skärm (se Säg i AirPods). Låsskärmen visar vad som spelas.
 - **Spelas inget när skärmen är låst?** Lås upp telefonen, öppna EarMind och tryck spela igen.
 
 ## Fler lägen (beta)
@@ -139,7 +161,6 @@ De här lägena lyssnar med mikrofonen och är i beta:
 I Standardläget kan EarMind också sätta en timer eller ett larm, lägga in i kalendern eller påminnelser, göra anteckningar, ringa, öppna musik, översätta och söka på webben. Vissa saker kräver att du tillåter dem i appen först. Att styra Spotify kommer snart.
 
 ## Det här finns inte i EarMind
-- Egna påminnelser om att plugga. (I Standardläget, som är i beta, kan du be EarMind lägga in en påminnelse i appen Påminnelser.)
 - Flervalsfrågor, svårighetsgrad, att hoppa över en fråga eller gå tillbaka till förra frågan.
 - Export till andra appar eller som PDF, inloggning med Google och EarMind för Android. (Din egen röst finns med Spela in själv.)
 Frågar du om något som inte står här svarar hjälpen ”Det vet jag inte” och hänvisar till Inställningar › Om EarMind.
