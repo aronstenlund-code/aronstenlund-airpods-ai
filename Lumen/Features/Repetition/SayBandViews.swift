@@ -479,7 +479,7 @@ struct SayBandCard: View {
     @ViewBuilder
     private var addMore: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(verbatim: SayStartText.addMore)
+            Text(verbatim: SayStartText.addMoreHeading)
                 .font(.subheadline.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             ViewThatFits(in: .horizontal) {

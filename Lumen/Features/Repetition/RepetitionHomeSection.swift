@@ -519,8 +519,12 @@ struct RepetitionHomeSection: View {
                     } label: {
                         startLabel(saved)
                     }
+                    // Punkt 42 (Kelly): the toned-down button looked switched off. A clear secondary button: the
+                    // tinted fill with an accent outline, the words in the accent colour.
                     .buttonStyle(.bordered)
+                    .buttonBorderShape(.capsule)
                     .tint(.accentColor)
+                    .overlay(Capsule().strokeBorder(Color.accentColor, lineWidth: 1.5).allowsHitTesting(false))
                     .transition(SayMotion.appear)
                 } else {
                     Button {

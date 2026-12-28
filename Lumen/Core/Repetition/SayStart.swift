@@ -428,6 +428,8 @@ enum SayStartText {
     /// Kelly §19.8: the folded field while something plays.
     static var putInNew: String { String(localized: "Lägg in något nytt") }
     static var addMore: String { String(localized: "Lägg till en text till") } // Kelly §19.2
+    /// Punkt 43 (Kelly): the heading over Skriv, Spela in and Video on the band; they add more than a text.
+    static var addMoreHeading: String { String(localized: "Lägg till mer") }
     static var addToBand: String { String(localized: "Lägg till") }
     static var moveUp: String { String(localized: "Flytta upp") }
     static var moveDown: String { String(localized: "Flytta ned") }

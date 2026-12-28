@@ -293,8 +293,11 @@ struct SchoolExamsView: View {
     @State private var loaded = false
     @State private var hasColumn = false
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// The screenshots (punkt 44): the list scrolled to Kommande prov, so the cards are in the picture.
+    var stagedScrolled = false
 
     var body: some View {
+        ScrollViewReader { proxy in
         List {
             if typeSize.isAccessibilitySize || hasColumn { // Ke110 §2 (D335): in the column on a wide screen
                 Section { WrappingTitleRow(title: String(localized: "Skolans prov")) }
@@ -357,6 +360,14 @@ struct SchoolExamsView: View {
             if !upcoming.isEmpty { Section { ForEach(upcoming) { row($0) } } header: { Text("Kommande prov").foregroundStyle(LumenColor.secondaryText) } }
             if !earlier.isEmpty { Section { ForEach(earlier) { row($0) } } header: { Text("Tidigare").foregroundStyle(LumenColor.secondaryText) } }
         }
+        .onChange(of: results.count) {
+            guard stagedScrolled, let first = upcoming.first else { return }
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(300))
+                proxy.scrollTo(first.id, anchor: .top)
+            }
+        }
+        }
         .readableColumn() // Ke110 §2: in the column on a wide screen
         // Kelly (A169): the big heading is short enough not to be cut ("School quizzes"); the row on Start keeps
         // "Prov från din skola".
@@ -409,7 +420,11 @@ struct SchoolExamsView: View {
 
     private func row(_ p: DrillPublicationView) -> some View {
         let added = model.added(p) != nil
-        return HStack(alignment: .center, spacing: 12) {
+        // Punkt 44 (Kelly): with the largest text the title and details take the whole width and Lägg till goes
+        // under them ("Biolo-gi" was broken beside the button).
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: 12))
+        return layout {
             Button { opened = p } label: {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(p.title).fontWeight(.semibold).foregroundStyle(.primary)
