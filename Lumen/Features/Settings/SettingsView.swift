@@ -46,12 +46,22 @@ struct SettingsView: View {
     /// Kelly §22 (3): the screenshot scene settingsMoreModes opens Inställningar at "Fler lägen (beta)".
     static let moreModesAnchor = "settings.moreModes"
     static let startsAtMoreModesKey = "settings.startsAtMoreModes"
+    /// 1.1 nästa, point 40: and settingsAdvanced at Avancerat, folded out.
+    static let advancedAnchor = "settings.advancedRow"
+    static let startsAtAdvancedKey = "settings.startsAtAdvanced"
 
     var body: some View {
         ScrollViewReader { proxy in
             form.onAppear {
-                guard UserDefaults.standard.bool(forKey: Self.startsAtMoreModesKey) else { return }
-                Task { @MainActor in proxy.scrollTo(Self.moreModesAnchor, anchor: .top) }
+                let anchor: String
+                if UserDefaults.standard.bool(forKey: Self.startsAtMoreModesKey) {
+                    anchor = Self.moreModesAnchor
+                } else if UserDefaults.standard.bool(forKey: Self.startsAtAdvancedKey) {
+                    anchor = Self.advancedAnchor
+                } else {
+                    return
+                }
+                Task { @MainActor in proxy.scrollTo(anchor, anchor: .top) }
             }
         }
     }
@@ -103,6 +113,7 @@ struct SettingsView: View {
                     }
                 }
                 .accessibilityIdentifier("settings.advanced")
+                .id(Self.advancedAnchor)
             } footer: {
                 Text("Svarslängd, röstkommandon, minne, utseende, mikrofon och taligenkänning.")
             }
@@ -228,16 +239,18 @@ struct SettingsView: View {
                     showsReadingVoices = true
                 } label: {
                     // Kelly §22 (1): the value and the arrow, as the other rows that open something.
-                    HStack {
+                    LabelOverValue {
                         Text(String(localized: "Röst för uppläsning"))
-                        Spacer()
-                        Text(verbatim: repetition.sayVoiceName(readingVoice) ?? repetition.sayDefaultVoice
-                             ?? String(localized: "Standard"))
-                            .foregroundStyle(.secondary)
-                        Image(systemName: "chevron.right")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.tertiary)
-                            .accessibilityHidden(true)
+                    } value: {
+                        HStack {
+                            Text(verbatim: repetition.sayVoiceName(readingVoice) ?? repetition.sayDefaultVoice
+                                 ?? String(localized: "Standard"))
+                                .foregroundStyle(.secondary)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                                .accessibilityHidden(true)
+                        }
                     }
                 }
                 .foregroundStyle(LumenColor.ink)
@@ -675,12 +688,10 @@ struct SettingsView: View {
         @Bindable var study = model.study.settings
         Section {
             ForEach(ConversationMode.allCases) { target in
-                HStack {
+                SettingsSliderRow(value: String(format: "%.1f s", model.modeSettings.pause(for: target)), valueWidth: 44) {
                     Text(Self.modeName(target))
+                } slider: {
                     Slider(value: pauseBinding(target), in: ModeSettings.pauseRange, step: 0.1)
-                    Text(String(format: "%.1f s", model.modeSettings.pause(for: target)))
-                        .font(.footnote.monospacedDigit())
-                        .frame(width: 44, alignment: .trailing)
                 }
             }
         } header: {
@@ -703,12 +714,10 @@ struct SettingsView: View {
         studyProfileSection
         @Bindable var modes = model.modeSettings
         Section("Rizzläge and Socialt läge") {
-            HStack {
+            SettingsSliderRow(value: String(localized: "\(Int(modes.speakerThresholdDBFS)) dB"), valueWidth: 52) {
                 Text("Your voice is louder than")
+            } slider: {
                 Slider(value: $modes.speakerThresholdDBFS, in: -60 ... -10, step: 1)
-                Text(verbatim: String(localized: "\(Int(modes.speakerThresholdDBFS)) dB"))
-                    .font(.footnote.monospacedDigit())
-                    .frame(width: 52, alignment: .trailing)
             }
             Text("EarMind tells you from the other person by input level.")
                 .font(.footnote)

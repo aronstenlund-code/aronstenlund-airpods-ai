@@ -51,6 +51,8 @@ struct NewDrillView: View {
     @State private var scannedPDFPages: [Data] = []
     /// A89 (D162): the long answers' length comes from Inställningar › Avancerat (`model.newDrillSettings`).
     @State private var settings = DrillSettings()
+    /// D371: the user has set Antal frågor. Until then the number is what the credits cover, also when they change.
+    @State private var hasChosenCount = false
     /// A88 (D161): "Vilken årskurs?", the profile's grade chosen again.
     @State private var grade: StudyProfile.Grade?
     @State private var gradeLoaded = false
@@ -417,20 +419,22 @@ struct NewDrillView: View {
             await model.refreshQuota()
             fitsAfterNo = nil
             if costStopsSave { problem = nil; costStopsSave = false }
-            settings.questions = model.newDrillSettings.questions
+            hasChosenCount = false
             capQuestions()
         }
     }
 
     /// The stepper never stands above what is left (the quota may arrive after the form is shown).
     private func capQuestions() {
+        if !hasChosenCount, fitsAfterNo == nil { settings.questions = model.newDrillSettings.questions }
         let range = model.newDrillQuestionRange
         settings.questions = min(max(settings.questions, range.lowerBound), range.upperBound)
     }
 
     private var questionStepper: some View {
         // A99 (D175): never more questions than are left of the month's.
-        Stepper(value: $settings.questions, in: model.newDrillQuestionRange) {
+        Stepper(value: Binding(get: { settings.questions }, set: { settings.questions = $0; hasChosenCount = true }),
+                in: model.newDrillQuestionRange) {
             // T24 L4: no number until the month's quota has come, so 20 is not shown and then lowered.
             LabeledContent("Antal frågor") { Text(verbatim: model.quotaIsKnown ? "\(settings.questions)" : "").foregroundStyle(LumenColor.secondaryText) }.monospacedDigit()
         }
@@ -735,8 +739,8 @@ struct NewDrillView: View {
             }
             defer { ticks.cancel() }
             do throws(DrillMakingError) {
-                let made = try await model.make(material, settings: settings, correction: correction,
-                                                subject: summary?.subject, grade: gradeCode)
+                let made = try await model.makeWhatFits(material, settings: settings, isChosen: hasChosenCount, correction: correction,
+                                                        subject: summary?.subject, grade: gradeCode)
                 guard !Task.isCancelled else { return }
                 stepsDone = 3
                 draft = made

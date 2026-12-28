@@ -79,18 +79,51 @@ enum SettingsRow: String, CaseIterable, Sendable {
 struct SettingsRowLabel: View {
     let row: SettingsRow
     var value: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: row.title)
+                // 1.1 nästa, point 40: at the largest sizes the value has a line of its own, or words break in the middle.
+                if let value, typeSize.isAccessibilitySize {
+                    Text(verbatim: value).foregroundStyle(.secondary).monospacedDigit()
+                }
                 Text(verbatim: row.detail).font(.subheadline).foregroundStyle(.secondary)
             }
-            if let value {
+            if let value, !typeSize.isAccessibilitySize {
                 Spacer(minLength: 8)
                 Text(verbatim: value).foregroundStyle(.secondary).monospacedDigit()
             }
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// 1.1 nästa, point 40: a label, a slider and its value in a row; at the accessibility text sizes the label stands
+/// over the slider and the value under it. The standard sizes look as before.
+struct SettingsSliderRow<Label: View, Track: View>: View {
+    let value: String
+    let valueWidth: CGFloat
+    @ViewBuilder var label: Label
+    @ViewBuilder var slider: Track
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 4) {
+                label
+                slider
+                Text(verbatim: value).font(.footnote.monospacedDigit())
+            }
+        } else {
+            HStack {
+                label
+                slider
+                Text(verbatim: value)
+                    .font(.footnote.monospacedDigit())
+                    .frame(width: valueWidth, alignment: .trailing)
+            }
+        }
     }
 }

@@ -119,10 +119,14 @@ struct DataPrivacySheet: View {
                 Section("Det här skickas") {
                     Text("Foton, dokument och text du lägger till skickas en gång till vår server och vår AI-leverantör för att göra frågorna. De sparas inte.")
                     Text("Frågorna och svaren skickas till vår röstleverantör för att bli ljud.")
+                    // 1.1 nästa, point 38: the user's own text goes the same two ways (docs/legal/integritet.md).
+                    Text("Text du spelar med Säg i AirPods skickas till vår server och vår röstleverantör för att bli ljud.")
+                    Text("Skriv åt mig, Sammanfatta och Komprimera skickar ämnet eller texten till vår AI-leverantör, som skriver eller kortar den.")
                     Text("Använder du Gör med ChatGPT skickar du filerna till ChatGPT själv.")
                 }
                 Section("Det här sparas") {
                     Text("Dina prov, med frågor, svar och ljud, sparas hos EarMind tills du tar bort dem.")
+                    Text("Texter du har spelat sparas också, med ljudet, så att du kan spela dem igen.")
                 }
                 Section {
                     Text("Starta prov använder aldrig mikrofonen. Lägena som lyssnar finns under Fler lägen och frågar först.")

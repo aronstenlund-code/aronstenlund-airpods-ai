@@ -23484,6 +23484,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Skriv åt mig, Sammanfatta och Komprimera skickar ämnet eller texten till vår AI-leverantör, som skriver eller kortar den.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Write it for me, Summarize and Compress send the topic or the text to our AI provider, which writes or shortens it."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv åt mig, Sammanfatta och Komprimera skickar ämnet eller texten till vår AI-leverantör, som skriver eller kortar den."
+          }
+        }
+      },
+      "comment": "1.1 nästa, point 38: English by Angela Schrute, for Kelly's review."
+    },
     "Skriv, klistra in eller fota dina anteckningar": {
       "extractionState": "manual",
       "localizations": {
@@ -28227,6 +28245,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Text du spelar med Säg i AirPods skickas till vår server och vår röstleverantör för att bli ljud.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Text you play with Say in AirPods is sent to our server and our voice provider to become sound."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text du spelar med Säg i AirPods skickas till vår server och vår röstleverantör för att bli ljud."
+          }
+        }
+      },
+      "comment": "1.1 nästa, point 38: English by Angela Schrute, for Kelly's review."
+    },
     "Text · %@": {
       "extractionState": "manual",
       "localizations": {
@@ -28478,6 +28514,24 @@
         }
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Texter du har spelat sparas också, med ljudet, så att du kan spela dem igen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Texts you have played are saved too, with their sound, so you can play them again."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texter du har spelat sparas också, med ljudet, så att du kan spela dem igen."
+          }
+        }
+      },
+      "comment": "1.1 nästa, point 38: English by Angela Schrute, for Kelly's review."
     },
     "The audio system was reset. Tap Resume to continue.": {
       "extractionState": "manual",

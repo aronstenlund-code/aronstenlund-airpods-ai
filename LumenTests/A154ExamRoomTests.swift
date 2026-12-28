@@ -248,6 +248,52 @@ import Testing
         #expect(model.newDrillQuestionRange == 3...12 && model.newDrillRoomLine == nil)
     }
 
+    // MARK: D371 (1.1 nästa, point 45): the first exam fits, without a no
+
+    /// The balances Deangelo named: only the welcome, the welcome with the month's, and the bound of twelve itself.
+    /// The proposed number is the largest whose upper bound the credits cover, and the server says yes to it.
+    @Test func theProposedNumberIsTheLargestThatFits() async throws {
+        for (left, questions) in [(5000, 7), (6500, 10), (7703, 11), (7704, 12), (20_000, 12)] {
+            let maker = RefusingMaker()
+            maker.no = ExamRefusal(message: "", fits: left / 642, minQuestions: 3, perQuestion: 642, cost: 7704, left: left)
+            let model = try model("d371-\(left)", maker: maker)
+            var quota = Self.credits(left)
+            quota.exam = DrillQuota.Exam(per_question: 642, min_questions: 3, long_words: 90)
+            model.take(quota, askedLongWords: 90)
+            #expect(model.newDrillSettings.questions == questions, "\(left) credits")
+            #expect(questions * 642 <= left && (questions == 12 || (questions + 1) * 642 > left))
+            #expect(!model.newDrillHasNoRoom && model.newDrillQuestionRange.contains(questions))
+            let draft = try await model.make(DrillMaterial(text: "Fotosyntes."), settings: model.newDrillSettings)
+            #expect(maker.asked == [questions] && draft.items.count == questions, "asked once, and no no")
+        }
+    }
+
+    /// 1 500 credits, before the welcome has come: the server prices the answers shorter (67 words, 497 a question),
+    /// so that three questions fit. Before D371 the app did not use that price and asked for twelve.
+    @Test func theShorterAnswersPriceIsUsed() throws {
+        let json = #"{"unit":"chars","used":0,"limit":1500,"remaining":1500,"exam":{"per_question":497,"min_questions":3,"long_words":67,"fitted":true}}"#
+        let quota = try JSONDecoder().decode(DrillQuota.self, from: Data(json.utf8))
+        let model = try model("d371-fitted", maker: RefusingMaker())
+        model.take(quota, askedLongWords: 90)
+        #expect(!model.newDrillHasNoRoom && model.newDrillSettings.questions == 3)
+        #expect(model.newDrillRoomLine == "Krediterna räcker till 3 frågor.")
+    }
+
+    /// The credits were not known when Skapa frågor was pressed: made with what fits. A chosen number gets the no.
+    @Test func aNumberNobodyChoseIsLoweredWithoutANo() async throws {
+        let maker = RefusingMaker()
+        let no = ExamRefusal(message: "", fits: 7, minQuestions: 3, perQuestion: 642, cost: 7704, left: 5000)
+        maker.no = no
+        let model = try model("d371-retry", maker: maker)
+        let material = DrillMaterial(text: "Fotosyntes.")
+        let draft = try await model.makeWhatFits(material, settings: DrillSettings(), isChosen: false)
+        #expect(maker.asked == [12, 7] && draft.items.count == 7)
+        await #expect(throws: DrillMakingError.tooFewCredits(no)) {
+            _ = try await model.makeWhatFits(material, settings: DrillSettings(), isChosen: true)
+        }
+        #expect(maker.asked == [12, 7, 12])
+    }
+
     @Test func fewerThanThreeIsSaidWithFyllPa() async throws {
         let maker = RefusingMaker()
         maker.no = ExamRefusal(message: "Ett prov med 12 frågor kostar cirka 7 704 krediter. Du har 1 500 kvar, det räcker inte till ett prov (minst 3 frågor).",
