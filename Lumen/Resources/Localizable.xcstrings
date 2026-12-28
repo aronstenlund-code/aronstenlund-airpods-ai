@@ -8590,23 +8590,23 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Ett prov ≈ 6 000 krediter.": {
+    "Ett prov med %lld frågor ≈ %@ krediter.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "One quiz ≈ 6,000 credits."
+            "value": "A quiz with %lld questions ≈ %@ credits."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ett prov ≈ 6 000 krediter."
+            "value": "Ett prov med %lld frågor ≈ %@ krediter."
           }
         }
       },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+      "comment": "1.1 nästa, point 34: for how many questions."
     },
     "Ett svar utan fråga före.": {
       "extractionState": "manual",

@@ -50,6 +50,8 @@ on:
       # either builds the app, so a rule that the phone reads differently is a red build at once (K131).
       - "backend/supabase/functions/_shared/crisis-v1.json"
       - "testdata/crisis/**"
+      # 1.1 nästa, point 33: the app's test reads the help's button names.
+      - "docs/HJALP.md"
   pull_request:
     # A185 (D300): `paths` with "!" in the place of `paths-ignore`, which cannot take a path back. Everything
     # builds the app, except what is listed with "!" below; the last lines take back the two things under
@@ -93,6 +95,8 @@ on:
       # either builds the app, so a rule that the phone reads differently is a red build at once (K131).
       - "backend/supabase/functions/_shared/crisis-v1.json"
       - "testdata/crisis/**"
+      # 1.1 nästa, point 33: the app's test reads the help's button names.
+      - "docs/HJALP.md"
   workflow_dispatch:
 
 concurrency:

@@ -735,8 +735,16 @@ enum ShopText {
     // Toby T48 (his words; Kelly reviews).
     static var noProducts: String { String(localized: "Paketen kunde inte hämtas från App Store just nu.") }
     static var tryAgain: String { String(localized: "Försök igen") }
-    static var examLine: String { String(localized: "Ett prov ≈ 6 000 krediter.") }
-    static let creditsPerExam = 6000
+    /// 1.1 nästa, point 34: says how many questions the number is for (Nytt prov's own standard).
+    static var examLine: String {
+        String(localized: "Ett prov med \(Drill.defaultQuestionCount) frågor ≈ \(CreditText.number(creditsPerExam)) krediter.")
+    }
+    /// What a question with its long answer costs in characters of sound: 5 882 for 12 questions, measured on the
+    /// real server (Oscar O90, D239); K110 measured 404–548 per question. The server's own estimate before an exam is
+    /// an upper bound (642 at 90 words, `ExamRoom`), so it is not what an exam usually costs.
+    static let creditsPerQuestion = 490
+    /// An exam as Nytt prov suggests it, to the nearest thousand.
+    static let creditsPerExam = (Drill.defaultQuestionCount * creditsPerQuestion + 500) / 1000 * 1000
     static var weeklyTitle: String { String(localized: "Veckokort") }
     static var inviteTitle: String { String(localized: "Få 2 000 krediter") }
     static var inviteLine: String { String(localized: "när en kompis har spelat sin första text") }

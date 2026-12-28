@@ -54,14 +54,17 @@ struct ExamWidgetView: View {
     @Environment(\.widgetFamily) private var family
 
     var body: some View {
-        if let snapshot = entry.snapshot, let name = snapshot.examName, let left = snapshot.daysLeftText(now: entry.date) {
-            switch family {
-            case .systemMedium: medium(snapshot, name: name, left: left)
-            default: small(snapshot, name: name, left: left)
+        Group {
+            if let snapshot = entry.snapshot, let name = snapshot.examName, let left = snapshot.daysLeftText(now: entry.date) {
+                switch family {
+                case .systemMedium: medium(snapshot, name: name, left: left)
+                default: small(snapshot, name: name, left: left)
+                }
+            } else {
+                empty
             }
-        } else {
-            empty
         }
+        .dynamicTypeSize(...WidgetTextSize.largest) // 1.1 nästa, point 37
     }
 
     private func small(_ snapshot: ExamWidgetSnapshot, name: String, left: String) -> some View {
