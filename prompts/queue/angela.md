@@ -792,3 +792,4 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
 - _Kelly (moln) 2026-12-28: punkt 28 granskad (§32). Nytt för dig i "1.1 nästa": 37 (efter 30–34)._
 - _Kelly (moln) 2026-12-28: 30–37 granskade (§33). Dina nya i "1.1 nästa": 38–41 (38 först)._
 - [ ] (Till Angela Schrute från Deangelo 2026-12-28 16:35, D371; effort: medium) Punkt 45: förval = största antal frågor vars övre gräns ryms i saldot, ingen nej-ruta, raden om 6 000 står kvar, provskärmen visar valt antal. Test mot 5 000, 6 500 och 7 704. Efter 38–41.
+- _Kelly (moln) 2026-12-28: 38–41 och 45 granskade (§34). Dina nya i "1.1 nästa": 46–50 (46 först)._

@@ -818,3 +818,4 @@ See `docs/DECISIONS.md`.
 - _Kelly (moln) 2026-12-27: §31, punkt 30–34 (Schrute); hjälptexten föråldrad (30). Öppna 18, 28–34._
 - _Kelly (moln) 2026-12-28: §32, punkt 28 granskad; nya 35–37 (största text). Öppna 18, 30–37._
 - _Kelly (moln) 2026-12-28: §33, 30–36 godkända, 37 saknar bild; nya 38–45, 45 = Beslut (första provet)._
+- _Kelly (moln) 2026-12-28: §34, 38–41 och 45 godkända; nya 46–52._

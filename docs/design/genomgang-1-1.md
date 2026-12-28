@@ -54,6 +54,13 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 43 | **Fable** | **"Lägg till en text till" står över Skriv, Spela in och Video** i bandet. Rubrik som stämmer ("Lägg till mer"); hjälpen följer med (vakten faller annars). | Bild `repSayLater`, sv/en; `K33HelpNamesTests`. |
 | 44 | **Fable** | **Skolans prov delar ord i korten vid största text** ("Biolo-gi" under Kommande prov). Titel över detaljerna, hela bredden. | Bild `repSchools` i största text, skrollad till korten. |
 | 45 | ~~**Schrute**~~ klar 28 dec (Angela Schrute; grön 52327227114, landad av Deangelo) → `reports/2026-12-28-1634-angela-1-1-nasta-38-45.md` | ~~**En ny elevs första prov får inte plats som butiken lovar:** 5 000 välkomstkrediter (+1 500 i månaden) är mindre än serverns övre gräns för 12 frågor (7 704), så eleven får förslag om färre; bredvid står "Ett prov ≈ 6 000". Val: färre frågor som förval för nya, annan gräns eller mer i välkomst.~~ | Ett nytt konto får det förval det erbjuds, utan nej-ruta. |
+| 46 | **Schrute** (först) | **Appen talar fortfarande om konto:** AI-bladet "sparas på ditt konto" (`AIDisclosure.saved`) och dela-raden "De behöver ett gratis EarMind-konto" (`DrillView`). En ny elev har fått veta att inget konto behövs. Skriv om båda. | Bild `repAISheet` och delningen; sv/en. |
+| 47 | **Schrute** (test) | **Vakt för ordet konto:** ett test som faller när en ny text i appen säger "konto" utanför Apple-konto, Radera konto och en listad undantagsrad. | Testet faller på dagens två rader före 46. |
+| 48 | **Schrute** | **Hjälpen "Varför det blev färre frågor" nämner inte krediterna:** sedan D371 föreslår appen det antal som ryms i saldot. Skriv det, utan att lova ett visst antal. | `docs/HJALP.md`; `K33HelpNamesTests` grönt. |
+| 49 | **Schrute** | **Krediter skrivs på två sätt:** "2,0k krediter. Du har 1,5k" i Nytt prov, "1 236" och "120 krediter" på andra håll. Hela tal i meningar; kort form bara där det inte ryms. | Bild `repNewNoRoom` och `repUnstarted`; test på texten. |
+| 50 | **Schrute** | **Minsta widgeten utan prov klipper rubriken** ("Inget att öva…"), också i vanlig text. | Bild `widgetPractice`: hela rubriken i 148 × 148, sv/en. |
+| 51 | **Fable** | **Skolans prov utan prov ger ingen väg vidare:** texten säger "Publicera ditt nästa prov", men enda knappen är Hämta igen. Lägg en knapp eller säg var man publicerar. | Bild `repSchoolsEmpty`. |
+| 52 | **Fable** | **Välj skola säger "Sök på orten" två gånger** när inget hittas (rutan och raden under). Ta bort raden då. | Bild `repSchoolSearchNone`. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -783,3 +790,11 @@ om den går med samma medel.
 - **34 godkänd** med gränsfallet i 45. **35–36 godkända** i bild (`fable/screens-p35-ax*`, sv/en).
 - **37 inte verifierad:** ingen bild (41).
 - Välkomstkrediterna kräver att serverns App ID är satt (Schrutes rapport): för Kevin före släpp, ingen punkt här.
+
+---
+
+### 34. Punkt 38–41 och 45 granskade, nya 46–52 (28 dec)
+- **38, 40, 41 godkända** i bild (`fable/screens-p40-41-ax-a1`, `p38-45-a1`, simulator, sv i bild).
+- **39 godkänd** för hjälpen; appens egna två "konto"-rader togs inte med (mitt förbiseende i 39): punkt 46.
+- **45 godkänd** på tabellen, testerna och `repNewFits`; inte provad med ett riktigt nytt konto.
+- Tre Fable-punkter efter 44 är bara två (51, 52): jag hittade inte fler som håller.
