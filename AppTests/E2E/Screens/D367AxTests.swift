@@ -271,6 +271,26 @@ final class D367AxTests: XCTestCase {
         app.terminate()
     }
 
+    /// Angela Fable 2026-12-29 22:05, points 53 to 61. A UI test cannot hear announcements or see VoiceOver's custom
+    /// actions (P55To59VoiceOverTests in the build holds their words); here only what stays on screen without VoiceOver.
+    func testPoints59and61WithoutVoiceOver() {
+        continueAfterFailure = true
+        summarise()
+        launch("repText", large: false)
+        let hint = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS 'Tryck på en mening för att börja där.'")).firstMatch
+        var swipes = 0
+        while !hint.waitForExistence(timeout: 3), swipes < 5 { app.swipeUp(); swipes += 1 }
+        check(hint.exists, "59: without VoiceOver the line about pressing a sentence is there")
+        shot("p59")
+        app.terminate()
+
+        launch("repAISheet", large: false)
+        check(element("ai.saved").waitForExistence(timeout: 10), "61: the row about what is saved")
+        shot("p61")
+        app.terminate()
+    }
+
     func testPoints13to19() {
         continueAfterFailure = true
         summarise()
