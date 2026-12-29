@@ -471,7 +471,7 @@ struct DrillView: View {
             if model.audio.problem(for: drill) != nil { return String(localized: "Delas när ljudet är klart.") }
             return String(localized: "Delas när ljudet är klart (\(p.ready) av \(p.total)).")
         }
-        return String(localized: "Delar du provet får kompisarna samma frågor, svar och ljud. De behöver ett gratis EarMind-konto.")
+        return String(localized: "Delar du provet får kompisarna samma frågor, svar och ljud. De behöver bara ladda ner EarMind, och det är gratis.")
     }
 
     private func shareTapped(_ drill: Drill) {

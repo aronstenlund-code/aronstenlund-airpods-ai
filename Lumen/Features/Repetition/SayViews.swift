@@ -204,7 +204,7 @@ enum SayText {
 
     /// A132 (Ke72): the cost as two words by the button: "120 krediter", "0 krediter", or "120 krediter · du har 88".
     static func creditsLine(cost: Int, left: Int) -> String {
-        cost > left ? String(localized: "\(CreditText.credits(cost)) · du har \(CreditText.short(left, .down))") : CreditText.credits(cost)
+        cost > left ? String(localized: "\(CreditText.credits(cost)) · du har \(CreditText.number(left))") : CreditText.credits(cost)
     }
 
     /// A134 (Ke73 §3): the cost by the button with the weekly card. While the week covers the text it is "Ingår"; when

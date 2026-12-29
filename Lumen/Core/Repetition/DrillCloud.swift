@@ -275,12 +275,12 @@ struct DrillQuota: Decodable, Sendable, Equatable {
 
     /// D175: nothing left this month, said before the exam is made (not as a 402 afterwards).
     var isUsedUp: Bool { left == 0 }
-    /// "1,2k av 1,5k krediter kvar den här månaden". D365: always in credits (D351); the month's questions are gone.
+    /// "1 236 av 1 500 krediter kvar den här månaden". D365: always in credits (D351); the month's questions are gone.
     var line: String {
         // A154: with bought or given credits there is more left than the month's own (seen in the picture of Nytt
-        // prov: "3,3k av 1,5k krediter kvar"); then only what is left is said.
-        left > limit ? String(localized: "\(CreditText.have(left)) kvar")
-            : String(localized: "\(CreditText.short(left, .down)) av \(CreditText.short(limit, .down)) krediter kvar den här månaden") // A139
+        // prov: "3 300 av 1 500 krediter kvar"); then only what is left is said.
+        left > limit ? String(localized: "\(CreditText.credits(left)) kvar")
+            : String(localized: "\(CreditText.number(left)) av \(CreditText.number(limit)) krediter kvar den här månaden")
     }
 }
 
