@@ -1117,7 +1117,7 @@ enum RepetitionDemo {
                 NewDrillView(model: model, onSaved: { _ in },
                              stagedProblem: DrillMakingError.server("URLError -1005").userMessage)
             case "repList": NavigationStack { DrillView(model: model, drillID: drill.id) }
-            // Kelly B5: the Dela row in view, off (sound not ready) and ready.
+            // The line about Dela in view, before the sound is ready and after (point 60).
             case "repShare": NavigationStack { DrillView(model: model, drillID: history.id, showsShare: true) }
             case "repShareReady": NavigationStack { DrillView(model: model, drillID: drill.id, showsShare: true) }
             case "repEdit": DrillItemEditor(model: model, drill: drill, itemID: drill.items[0].id)

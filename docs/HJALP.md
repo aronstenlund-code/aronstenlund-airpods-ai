@@ -12,9 +12,15 @@ EarMind läser upp det du vill höra i dina AirPods: dina anteckningar, en text 
 
 **Knapparna i fältet:**
 - **Klistra in** (Paste): lägger in text du har kopierat.
-- **Fota** (Snap): fota en sida. Texten läses på telefonen, och bilden sparas inte.
+- **Fota** (Snap): fota en sida. Texten läses på telefonen, och bilden sparas inte. Sedan öppnas **Kolla texten** (Check the text), se nedan.
 - **Skriv åt mig** (Write it for me): skriv vad det ska handla om, till exempel ”fotosyntesen för åk 8”, och tryck **Skriv** (Write). EarMind skriver en kort text som du kan ändra.
 - **Sammanfatta** (Summarize): visas i stället för Skriv åt mig när texten är lång. Det viktigaste står kvar, och du kan ändra texten. **Ångra** (Undo) ger tillbaka din text.
+
+**När du har fotat** öppnas **Kolla texten** (Check the text) med texten från sidan. Prickade rader var svåra att läsa. Läs dem, tryck i texten och rätta det som blev fel. Samma ruta öppnas efter **Välj bilder** (Choose photos).
+- Tryck **Spela i AirPods** (Play in AirPods) när texten stämmer, så läses den upp direkt.
+- **Ändra texten först** (Edit the text first): lägger texten i fältet på startsidan utan att spela.
+- **Fota en sida till** (Snap another page): lägger till nästa sida efter texten.
+- Hittades ingen text? Fota rakt ovanifrån i bra ljus med **Fota igen** (Try again).
 
 **Fler sätt** (More ways), under det tomma fältet, öppnar en meny:
 - **Lägg till fil** (Add file): PDF, Word eller text.
@@ -92,6 +98,18 @@ Tryck **Starta prov** (Start quiz). EarMind läser en fråga, väntar en stund s
 - **Om ett tryck inte kommer fram:** kolla att båda AirPods sitter i öronen och är anslutna. Knapparna på låsskärmen fungerar alltid.
 - **Avbrott:** ett samtal eller Siri pausar provet. Provet fortsätter inte av sig självt när samtalet är slut, utan när du trycker igen.
 - **Spelar en annan app musik, till exempel Spotify:** då går trycken till den appen i stället för till EarMind. Starta EarMind igen från låsskärmen eller appen, så går trycken till EarMind igen.
+
+## VoiceOver
+Med VoiceOver når du det trycken gör också på skärmen, utan att trycka på AirPods:
+- **När ett prov spelas:** ställ dig på frågan. Svep uppåt eller nedåt med ett finger tills du hör **Långt svar** (Long answer), **Kort svar** (Short answer) eller **Paus** (Pause). Tryck sedan två gånger på skärmen. Under paus heter den sista **Fortsätt** (Continue).
+- **När en text spelas:** ställ dig på texten och gör likadant. Där finns **Nästa mening** (Next sentence) och **Förra meningen** (Previous sentence).
+- **Hör du inga åtgärder när du sveper?** Kolla att rotorn står på Åtgärder: vrid med två fingrar på skärmen tills du hör det.
+
+## Widget på hemskärmen
+- **Fortsätt öva** (Keep practicing) är en widget som visar det du höll på med sist, med provets namn och vilken fråga du var på. Tryck på den för att öppna provet i EarMind.
+- **Var det en text i Säg i AirPods:** då står det **Säg i AirPods** (Say in AirPods), och ett tryck öppnar startsidan, där du kan spela texten igen. Själva texten visas aldrig i widgeten.
+- **Så lägger du till den:** håll fingret på en tom plats på hemskärmen, tryck **Redigera** (Edit) uppe i hörnet och sedan **Lägg till widget** (Add Widget). Sök efter EarMind, välj storlek och tryck **Lägg till widget** igen.
+- Den finns i två storlekar, liten och mellan. Den drar inga krediter och fungerar utan nät.
 
 ## Krediter
 - **1 kredit = 1 tecken nytt ljud.** Det som kostar är ljud som görs nytt: frågor och svar i ett prov, och texten i Säg i AirPods.
