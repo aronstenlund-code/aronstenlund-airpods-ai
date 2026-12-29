@@ -30,8 +30,8 @@ import Testing
             ReadingParagraph(sentences: ["Syre blir över."], isHeading: false, continues: false),
         ]
         let starts = ReadingStarts.starts(parts)
-        #expect(starts.map(\.name) == ["Börja vid stycke 1", "Börja vid stycke 2", "Börja vid stycke 3"])
+        #expect(starts.map(\.name) == ["Börja vid del 1", "Börja vid del 2", "Börja vid del 3"])
         #expect(starts.map(\.sentence) == [0, 1, 3]) // the first sentence of each, counted through the whole text
-        #expect(en("Börja vid stycke %lld") == "Start at paragraph %lld")
+        #expect(en("Börja vid del %lld") == "Start at part %lld")
     }
 }

@@ -796,7 +796,7 @@ enum ReadingStarts {
         for part in parts {
             if !part.sentences.isEmpty {
                 let n = result.count + 1
-                result.append((String(localized: "Börja vid stycke \(n)"), sentence))
+                result.append((String(localized: "Börja vid del \(n)"), sentence))
             }
             sentence += part.sentences.count
         }

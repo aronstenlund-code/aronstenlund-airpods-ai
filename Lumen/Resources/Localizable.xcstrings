@@ -4068,19 +4068,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Börja vid stycke %lld": {
+    "Börja vid del %lld": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Start at paragraph %lld"
+            "value": "Start at part %lld"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Börja vid stycke %lld"
+            "value": "Börja vid del %lld"
           }
         }
       },
