@@ -61,6 +61,15 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 50 | ~~**Schrute**~~ klar 29 dec (Angela Schrute; grön 52497441858, landad av Deangelo) → `reports/2026-12-29-1003-angela-1-1-nasta-46-50.md` | ~~**Minsta widgeten utan prov klipper rubriken** ("Inget att öva…"), också i vanlig text.~~ | Bild `widgetPractice`: hela rubriken i 148 × 148, sv/en. |
 | 51 | ~~**Fable**~~ klar 29 dec (Angela Fable) → `reports/2026-12-29-1135-angela-fable-1-1-nasta-51-52.md` | ~~**Skolans prov utan prov ger ingen väg vidare:** texten säger "Publicera ditt nästa prov", men enda knappen är Hämta igen. Lägg en knapp eller säg var man publicerar.~~ | Bild `repSchoolsEmpty`. |
 | 52 | ~~**Fable**~~ klar 29 dec (Angela Fable) → `reports/2026-12-29-1135-angela-fable-1-1-nasta-51-52.md` | ~~**Välj skola säger "Sök på orten" två gånger** när inget hittas (rutan och raden under). Ta bort raden då.~~ | Bild `repSchoolSearchNone`. |
+| 53 | **Fable** (först) | **Siffran i "3 frågor" är kapad upptill** under provets rubrik medan ljudet görs (också "1 fråga"), redan i vanlig textstorlek. | Bild `repNumbers` och `repSoundMaking`, minsta, vanlig och största text. |
+| 54 | **Schrute** (först) | **Hjälpen nämner inte "Kolla texten"** efter Fota: prickade rader var svåra att läsa, man rättar och spelar. En ny elevs första foto går den vägen. | `docs/HJALP.md`; `K33HelpNamesTests` grönt. |
+| 55 | **Fable** | **VoiceOver får inte veta när ljudet är klart:** `DrillView` har ingen annonsering, knappen går tyst från "Gör ljudet …" till Starta prov. | Annonsering när första frågan är klar; test på texten. |
+| 56 | **Schrute** | **Hjälpen säger inget om VoiceOver:** i spelaren finns åtgärderna Långt svar, Kort svar och Paus. Skriv hur man når dem. | `docs/HJALP.md` mot `RepetitionPlayerView`. |
+| 57 | **Fable** | **VoiceOver får inte veta hur publicering och skolsökning gick** (`PublishViews` annonserar inget): fel, "Ingen skola heter så" och lyckad publicering. | Annonseringar; test på texterna. |
+| 58 | **Schrute** | **Hjälpen nämner inte widgetarna** (Fortsätt öva och Säg i AirPods). Vad de gör och hur man lägger till dem. | `docs/HJALP.md` mot `PracticeWidget`. |
+| 59 | **Fable** | **Läsa upp texten:** foten säger "Tryck på en mening för att börja där", men med VoiceOver är texten ett enda stycke. Ge åtgärder per stycke, eller visa inte raden när VoiceOver är på. | Kod och test: vad VoiceOver får. |
+| 60 | **Schrute** (test) | **Dela-raden är aldrig sedd i bild** (ligger under kanten i `repList`). Lägg en bildscen som skrollar dit. | Bild sv/en med hela raden. |
+| 61 | **Fable** | **AI-bladets rad om vad som sparas har en personikon**, som läses som ett konto. Byt till en neutral (t.ex. moln eller låda). | Bild `repAISheet`. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -804,3 +813,12 @@ om den går med samma medel.
 ### 35. Punkt 42–44 granskade (28 dec)
 **42, 43 och 44 godkända** i bild (`fable/screens-p42-def-c3`, `p42-ax*-c2`, simulator, sv/en): Starta prov har kant och
 ser tryckbar ut, bandet säger "Lägg till mer", och korten i Skolans prov delar inga ord i största text. Inget nytt fynd.
+
+---
+
+### 36. Punkt 46–52 granskade, nya 53–61 (29 dec)
+- **46–52 godkända.** Sett i bild (`fable/screens-p46-50-a1`, `p50-ax-a1`, `p42-s51-c2`, simulator): AI-bladet, hela tal,
+  hela widgetrubriken, Skolans prov och Välj skola. 47 och 48 på testerna i CI enligt Schrute. Dela-raden inte sedd (60).
+- Supportsidans "sparas på ditt konto … ny telefon" (min fil) är rättad, sv/en. Inte driftsatt av mig.
+- VoiceOver-punkterna (55, 57, 59) kommer ur koden. Ingen VoiceOver-körning på telefon.
+- Inga Beslut-punkter.

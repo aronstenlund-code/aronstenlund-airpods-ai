@@ -825,3 +825,4 @@ See `docs/DECISIONS.md`.
 - _Kelly (moln) 2026-12-28: §33, 30–36 godkända, 37 saknar bild; nya 38–45, 45 = Beslut (första provet)._
 - _Kelly (moln) 2026-12-28: §34, 38–41 och 45 godkända; nya 46–52._
 - _Kelly (moln) 2026-12-28: §35, 42–44 godkända. Öppna 18, 46–52._
+- _Kelly (moln) 2026-12-29: §36, 46–52 godkända; nya 53–61; supportsidans rad om ny telefon rättad (ej driftsatt av Kelly)._

@@ -122,7 +122,7 @@ T = {
             ("privacy", "Privacy", [
                 ("Is my material saved?", "No. Photos, documents and text are sent once to make the questions and are then deleted."),
                 ("Is any sound saved?", "EarMind never saves what the microphone hears. In More modes the sound is sent to ElevenLabs to be turned into text, and EarMind keeps only the text. Your own recordings in Record it yourself stay on your phone."),
-                ("What is saved?", "Your quizzes, with questions, answers and audio, are saved with your account so they're there on a new phone. You don't need to sign up with an email."),
+                ("What is saved?", "Your quizzes, with questions, answers and audio, are saved with EarMind and tied to the app on your phone. You don't need to sign up with an email."),
                 ("Where are my questions and answers from More modes?", "In <b>Settings › History</b>, on this phone only, for up to two years. You can search, play an answer again and delete it all."),
                 ("Can I delete everything?", "Yes. In the app: <b>Settings › Account › Delete account</b> deletes the account and everything on our server."),
             ]),
@@ -182,7 +182,7 @@ T = {
             ("privacy", "Integritet", [
                 ("Sparas mitt material?", "Nej. Foton, dokument och text skickas en gång för att göra frågorna och raderas sedan."),
                 ("Sparas något ljud?", "EarMind sparar aldrig det mikrofonen hör. I Fler lägen skickas ljudet till ElevenLabs för att bli text, och EarMind behåller bara texten. Dina egna inspelningar i Spela in själv stannar på telefonen."),
-                ("Vad sparas?", "Dina prov, med frågor, svar och ljud, sparas på ditt konto så att de finns kvar på en ny telefon. Du behöver inte registrera dig med e-post."),
+                ("Vad sparas?", "Dina prov, med frågor, svar och ljud, sparas hos EarMind, knutna till appen på din telefon. Du behöver inte registrera dig med e-post."),
                 ("Var finns mina frågor och svar från Fler lägen?", "Under <b>Inställningar › Historik</b>, bara på den här telefonen, i högst två år. Du kan söka, spela upp ett svar igen och radera allt."),
                 ("Kan jag radera allt?", "Ja. I appen: <b>Inställningar › Konto › Radera konto</b> raderar kontot och allt på vår server."),
             ]),
