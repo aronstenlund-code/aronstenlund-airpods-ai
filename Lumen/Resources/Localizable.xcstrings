@@ -4068,6 +4068,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Börja vid stycke %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Start at paragraph %lld"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Börja vid stycke %lld"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Början av texten": {
       "extractionState": "manual",
       "localizations": {
@@ -10718,6 +10736,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Första frågan är klar. Du kan starta provet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The first question is ready. You can start the quiz."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Första frågan är klar. Du kan starta provet."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Första meningen blir det korta svaret (2 tryck). Hela svaret är det långa (1 tryck).": {
       "extractionState": "manual",
       "localizations": {
@@ -13010,6 +13046,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ingen skola heter så"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Ingen skola heter så. Sök på orten i stället.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No school has that name. Search for the town instead."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingen skola heter så. Sök på orten i stället."
           }
         }
       },
@@ -16119,6 +16173,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ljudet för %@ kunde inte göras. EarMind försöker igen av sig själv."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Ljudet för texten är klart. Du kan starta.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sound for the text is ready. You can start."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ljudet för texten är klart. Du kan starta."
           }
         }
       },
@@ -20555,6 +20627,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Provet är avslutat."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Provet är publicerat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The quiz is published."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provet är publicerat."
           }
         }
       },
