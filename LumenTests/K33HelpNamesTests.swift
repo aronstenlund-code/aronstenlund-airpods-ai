@@ -11,7 +11,8 @@ import Testing
     static let notButtons: Set<String> = [
         "Uppdatera texten när en funktion ändras.", // to whoever edits the file
         "Menyn med tre punkter", "Ljudet görs automatiskt", "Trycken", "1 kredit = 1 tecken nytt ljud.",
-        "Spelas inget när skärmen är låst?",
+        "Spelas inget när skärmen är låst?", "När du har fotat", "Hör du inga åtgärder när du sveper?",
+        "Redigera", "Lägg till widget", // the iPhone's own, on the home screen
     ]
     /// Where the English on the screen is not the catalog's, or the brackets hold something else.
     static let otherBrackets: [String: String] = [

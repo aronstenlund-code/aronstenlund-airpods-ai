@@ -9,7 +9,8 @@ import UIKit
 struct DrillView: View {
     let model: RepetitionModel
     let drillID: UUID
-    /// Kept for the callers (the repShare screenshots). Dela is in the toolbar now.
+    /// For the pictures (repShare, repShareReady): the list opens at the line about Dela, under the questions, which is
+    /// below the edge otherwise (1.1 nästa, point 60).
     var showsShare = false
     @State private var editing: EditTarget?
     @State private var checkingControls = false
@@ -252,6 +253,7 @@ struct DrillView: View {
                 } label: {
                     Label("Lägg till fråga", systemImage: "plus.circle.fill")
                 }
+                .id(ShowsShareLine.row)
             } header: {
                 Text("Frågor").foregroundStyle(LumenColor.secondaryText)
             } footer: {
@@ -277,6 +279,7 @@ struct DrillView: View {
         .readableColumn() // Ke110 §2: in the column on a wide screen
         .listStyle(.insetGrouped)
         .environment(\.editMode, $editMode)
+        .modifier(ShowsShareLine(isOn: showsShare))
         .safeAreaInset(edge: .bottom) {
             // A100 (K62): when the sound cannot be made the button is grey with the reason under it, no spinner.
             // A112 (D200): while reading aloud is off the calm line stands under the button, also for an exam that is not
@@ -761,5 +764,26 @@ struct DrillItemEditor: View {
         }
         model.save(changed) // clears the sound whose text changed (only this question's)
         dismiss()
+    }
+}
+
+/// 1.1 nästa, point 60: brings the row over the line about Dela to the middle of the screen, for the pictures. The line
+/// itself is a footer, which a list cannot be asked to scroll to.
+private struct ShowsShareLine: ViewModifier {
+    static let row = "drill.addQuestion"
+    let isOn: Bool
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if isOn {
+            ScrollViewReader { scroll in
+                content.task {
+                    try? await Task.sleep(for: .milliseconds(400)) // the list has its rows
+                    scroll.scrollTo(Self.row, anchor: .center)
+                }
+            }
+        } else {
+            content
+        }
     }
 }
