@@ -249,6 +249,28 @@ final class D367AxTests: XCTestCase {
         app.terminate()
     }
 
+    /// Angela Fable 2026-12-29 12:20, points 51 and 52.
+    func testPoints51and52() {
+        continueAfterFailure = true
+        summarise()
+        func any(_ words: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
+        }
+        launch("repSchoolsEmpty", large: false)
+        check(any("Öppna ett av dina prov och välj Publicera prov i menyn med tre punkter").waitForExistence(timeout: 8),
+              "51: the empty list says where to publish")
+        check(!any("Publicera ditt nästa prov").exists, "51: the old text is gone")
+        check(app.buttons["Hämta igen"].exists, "51: Hämta igen")
+        shot("p51")
+        app.terminate()
+
+        launch("repSchoolSearchNone", large: false)
+        check(any("Sök på orten").waitForExistence(timeout: 8), "52: the empty state says to search the town")
+        check(!any("Hittar du inte skolan").exists, "52: no footer under the empty state")
+        shot("p52")
+        app.terminate()
+    }
+
     func testPoints13to19() {
         continueAfterFailure = true
         summarise()
