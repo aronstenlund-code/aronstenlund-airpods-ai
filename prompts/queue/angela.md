@@ -795,3 +795,4 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
 - _Kelly (moln) 2026-12-28: 38–41 och 45 granskade (§34). Dina nya i "1.1 nästa": 46–50 (46 först)._
 - _Kelly (moln) 2026-12-29: 46–52 godkända (§36). Dina nya i "1.1 nästa": 54, 56, 58, 60._
 - _Kelly (moln) 2026-12-29: 54, 56, 58, 60 godkända (§37). Dina nya i "1.1 nästa": 62–65 (62 först)._
+- _Kelly (moln) 2026-12-29: nya 68–69 i "1.1 nästa" (§38)._

@@ -44,6 +44,13 @@ struct DrillView: View {
     /// The title is the list's first row: with the largest text (SYSTEM §10) and on a wide screen (Ke110 §2).
     private var titleIsInList: Bool { typeSize.isAccessibilitySize || hasColumn }
 
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverOn
+    /// Punkt 55: the first question's (or the text's) sound, to say when it is ready.
+    private var firstSoundReady: Bool {
+        guard let drill else { return false }
+        return drill.isText ? model.audio.reading(for: drill, part: 0) != nil : model.audio.track(for: drill, at: 0) != nil
+    }
+
     var body: some View {
         Group {
             if let drill {
@@ -53,6 +60,9 @@ struct DrillView: View {
             }
         }
         .readsReadableColumn($hasColumn)
+        .onChange(of: firstSoundReady) { was, now in // punkt 55: VoiceOver hears it, the button changes silently
+            if !was, now, let drill { AccessibilityNotification.Announcement(ReadingStarts.soundReady(isText: drill.isText)).post() }
+        }
         // On a wide screen the bar's big title would stand at the window's edge, beside the column: the title is
         // the list's first row there, and the bar is empty.
         .navigationTitle(DrillText.barTitle(drill?.title ?? String(localized: "Prov"), inList: titleIsInList, largeText: typeSize.isAccessibilitySize))
@@ -173,7 +183,8 @@ struct DrillView: View {
                 if titleIsInList { WrappingTitleRow(title: drill.title) }
                 statusLine(drill)
                     .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
+                    // Punkt 53: room above, so the figures of "3 frågor" are not cut at the top under the title.
+                    .listRowInsets(EdgeInsets(top: 6, leading: 4, bottom: 0, trailing: 4))
                     .listRowSeparator(.hidden)
             }
 
@@ -317,7 +328,8 @@ struct DrillView: View {
                 if titleIsInList { WrappingTitleRow(title: drill.title) }
                 statusLine(drill)
                     .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
+                    // Punkt 53: room above, so the figures of "3 frågor" are not cut at the top under the title.
+                    .listRowInsets(EdgeInsets(top: 6, leading: 4, bottom: 0, trailing: 4))
                     .listRowSeparator(.hidden)
             }
 
@@ -345,9 +357,15 @@ struct DrillView: View {
                     .padding(.vertical, 6)
                     .accessibilityLabel(drill.readingParts.map { $0.sentences.joined(separator: " ") }.joined(separator: "\n"))
                     .accessibilityHint("Starta prov läser upp texten.")
+                    // Punkt 59: VoiceOver reads the text as one; an action per paragraph starts the reading there.
+                    .accessibilityActions {
+                        ForEach(ReadingStarts.starts(drill.readingParts), id: \.sentence) { start in
+                            Button(start.name) { begin(drill, at: start.sentence) }
+                        }
+                    }
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Tryck på en mening för att börja där.")
+                    if !voiceOverOn { Text("Tryck på en mening för att börja där.") } // punkt 59: VoiceOver has the actions
                     if !DrillShareGate.isOffered(drill) { Text(verbatim: DrillShareGate.startFirstLine) } // A110 (D198)
                 }
                 .foregroundStyle(LumenColor.secondaryText)
@@ -764,6 +782,28 @@ struct DrillItemEditor: View {
         }
         model.save(changed) // clears the sound whose text changed (only this question's)
         dismiss()
+    }
+}
+
+/// Punkt 55 and 59 (VoiceOver): what is said when the first sound is ready, and the actions that start a text at a
+/// paragraph.
+enum ReadingStarts {
+    static func soundReady(isText: Bool) -> String {
+        isText ? String(localized: "Ljudet för texten är klart. Du kan starta.") : String(localized: "Första frågan är klar. Du kan starta provet.")
+    }
+
+    /// One action per paragraph with words, named by its number; `sentence` is the first sentence's place in the text.
+    static func starts(_ parts: [ReadingParagraph]) -> [(name: String, sentence: Int)] {
+        var result: [(name: String, sentence: Int)] = []
+        var sentence = 0
+        for part in parts {
+            if !part.sentences.isEmpty {
+                let n = result.count + 1
+                result.append((String(localized: "Börja vid del \(n)"), sentence))
+            }
+            sentence += part.sentences.count
+        }
+        return result
     }
 }
 

@@ -11487,6 +11487,31 @@
 "comment": "",
 "file": "SayShare",
 "key": "Det du delade gick inte att läsa. Dela det igen, eller klistra in texten."
+},
+{
+"comment": "",
+"file": "DrillView",
+"key": "Ljudet för texten är klart. Du kan starta."
+},
+{
+"comment": "",
+"file": "DrillView",
+"key": "Första frågan är klar. Du kan starta provet."
+},
+{
+"comment": "",
+"file": "DrillView",
+"key": "Börja vid del %lld"
+},
+{
+"comment": "",
+"file": "PublishViews",
+"key": "Provet är publicerat."
+},
+{
+"comment": "",
+"file": "PublishViews",
+"key": "Ingen skola heter så. Sök på orten i stället."
 }
 ]
 },

@@ -7,6 +7,7 @@ Last updated: 2026-11-08 by Angela (builder).
 - Phase 0: initial analysis, architecture, roadmap, MVP definition, first coding assignment. → `reports/2026-11-03-1600-architect-initial-analysis.md`
 - EU restriction on AirPods high-quality recording verified in Apple docs; Phase 1 plan updated. → `reports/2026-11-03-1615-architect-eu-hq-restriction.md`
 - Open-source code audit: reusable components and licences. → `reports/open-source-code-audit.md`; assignments for Angela in `prompts/2026-11-03-oss-integration.md`
+- **Angela Fable (moln), 2026-12-29 22:05: 1.1 nästa 53, 55, 57, 59 och 61 i `next`.** Statusraden under provets rubrik har luft upptill (siffrorna hela i alla storlekar); VoiceOver säger när första frågan är klar och hur publicering och skolsökning gick; Läsa upp texten har åtgärden "Börja vid del N" per del; AI-bladets rad om vad som sparas har låd-ikon. Bygget 52615436784 grönt, bilder sv/en godkända, VoiceOver på riktig telefon otestat. → `reports/2026-12-29-2120-angela-fable-1-1-nasta-53-61.md`
 - **Angela Fable (moln), 2026-12-29 12:20: 1.1 nästa 51 och 52 i `next`.** Skolans prov utan prov säger var man publicerar (provets meny med tre punkter, Publicera prov); Välj skola visar inte "Sök på orten" två gånger när inget hittas. Bygget 52511491679 grönt, bilder sv/en godkända. → `reports/2026-12-29-1135-angela-fable-1-1-nasta-51-52.md`
 - **Angela Fable (moln), 2026-12-28 23:05: 1.1 nästa 42, 43 och 44 i `next`.** Starta prov är en sekundär knapp med accentkant när fältet har text; bandets rubrik heter "Lägg till mer" ("Add more"); Skolans prov-kort har titel över detaljer och Lägg till under i största text. Bygget 52382592243 grönt, bilder sv/en godkända. → `reports/2026-12-28-2050-angela-fable-1-1-nasta-42-44.md`
 - **Angela Fable (moln), 2026-12-28 12:45: 1.1 nästa 35 och 36 i `next`.** Största text: etikett över värde i Publicera, Skolans prov och butiken (inga ord bryts mitt i), Klart-bladets knappar fästa i botten; standardtext oförändrad. Bygget 52269187293 grönt, bilder `fable/screens-p35-*`. → `reports/2026-12-28-1245-angela-fable-1-1-nasta-35-36.md`
@@ -828,3 +829,4 @@ See `docs/DECISIONS.md`.
 - _Kelly (moln) 2026-12-28: §35, 42–44 godkända. Öppna 18, 46–52._
 - _Kelly (moln) 2026-12-29: §36, 46–52 godkända; nya 53–61; supportsidans rad om ny telefon rättad (ej driftsatt av Kelly)._
 - _Kelly (moln) 2026-12-29: §37, 54/56/58/60 godkända; nya 62–67 (62: kamerafrågan mot hjälpen)._
+- _Kelly (moln) 2026-12-29: §38, 53–61 godkända; nya 68–69._

@@ -102,7 +102,7 @@ struct AIDisclosureSheet: View {
 struct AIDisclosureFacts: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            row("person.crop.circle", AIDisclosureText.saved, identifier: "ai.saved")
+            row("externaldrive", AIDisclosureText.saved, identifier: "ai.saved") // punkt 61: a store, not a person (read as an account)
             Divider().padding(.leading, 54)
             row("iphone", AIDisclosureText.stays, identifier: "ai.stays")
         }

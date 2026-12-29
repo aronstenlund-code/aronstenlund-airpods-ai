@@ -159,7 +159,8 @@ struct PublishSheet: View {
         Task {
             do throws(DrillCloudError) {
                 try await model.publish(drill, school: school, subject: subject, examDate: date, displayName: shownName)
-                // T24 V2: no alert; the row Publicerat on the exam says it.
+                // T24 V2: no alert; the row Publicerat on the exam says it. Punkt 57: VoiceOver hears it.
+                PublishAnnouncement.say(PublishAnnouncement.published)
                 dismiss()
             } catch {
                 if case .offline = error {
@@ -169,6 +170,7 @@ struct PublishSheet: View {
                 } else {
                     problem = String(localized: "Det gick inte att publicera just nu. Försök igen om en stund.")
                 }
+                if let problem { PublishAnnouncement.say(problem) } // punkt 57
             }
             isSending = false
         }
@@ -267,6 +269,7 @@ struct SchoolPicker: View {
                 let found = try await model.schools(matching: q)
                 guard !Task.isCancelled else { return }
                 results = found
+                if found.isEmpty { PublishAnnouncement.say(PublishAnnouncement.noSchool) } // punkt 57
             } catch {
                 if case .offline = error {
                     isOffline = true
@@ -275,6 +278,7 @@ struct SchoolPicker: View {
                     isOffline = false
                     problem = String(localized: "Försök igen om en stund.")
                 }
+                if let problem { PublishAnnouncement.say(problem) } // punkt 57
             }
             searching = nil
         }
@@ -739,4 +743,11 @@ struct LabelOverValue<Label: View, Value: View>: View {
             }
         }
     }
+}
+
+/// Punkt 57: what VoiceOver hears when a publishing or a school search ends; the screen says the same.
+enum PublishAnnouncement {
+    static var published: String { String(localized: "Provet är publicerat.") }
+    static var noSchool: String { String(localized: "Ingen skola heter så. Sök på orten i stället.") }
+    static func say(_ text: String) { AccessibilityNotification.Announcement(text).post() }
 }
