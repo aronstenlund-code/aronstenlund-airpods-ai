@@ -595,26 +595,19 @@ enum CreditText {
     }
 
     /// A139 (D222, Aron 2026-11-17): short numbers. Under 1 000 as it is ("764"); from 1 000 one decimal and k
-    /// ("5,3k"); from 10 000 no decimal ("12k"). What one has is rounded down and what something costs is rounded
-    /// up, so the app never shows more than there is or less than it costs. The exact number is in the credits sheet.
-    enum Rounding { case down, up }
-    static func short(_ n: Int, _ rounding: Rounding) -> String {
+    /// ("5,3k"); from 10 000 no decimal ("12k"). Rounded down, so the app never shows more than there is.
+    /// D372 (1.1 nästa, point 49): only for the capsule, where the whole number has no room. Every sentence says it whole.
+    static func short(_ n: Int) -> String {
         guard n >= 1000 else { return String(max(0, n)) }
-        // Tenths of a thousand, rounded the way asked for.
-        let tenths = rounding == .down ? n / 100 : (n + 99) / 100
-        if tenths >= 100 { // 10 000 and up: whole thousands
-            let thousands = rounding == .down ? n / 1000 : (n + 999) / 1000
-            return String(localized: "\(number(thousands))k")
-        }
+        let tenths = n / 100
+        if tenths >= 100 { return String(localized: "\(number(n / 1000))k") } // 10 000 and up: whole thousands
         return "\(tenths / 10)\(AppLanguage.current.decimalSign)\(tenths % 10)k" // A157: "5,3k" / "5.3k"
     }
 
-    /// What one has: "88 krediter", "5,3k krediter" (rounded down).
-    static func have(_ n: Int) -> String { n == 1 ? String(localized: "1 kredit") : String(localized: "\(short(n, .down)) krediter") }
-    /// What something costs: "764 krediter", "1,3k krediter" (rounded up).
-    static func credits(_ n: Int) -> String { n == 1 ? String(localized: "1 kredit") : String(localized: "\(short(n, .up)) krediter") }
-    /// The exact number with its word, for the credits sheet: "1 500 krediter".
-    static func exact(_ n: Int) -> String { n == 1 ? String(localized: "1 kredit") : String(localized: "\(number(n)) krediter") }
+    /// What one has, for the capsule: "88 krediter", "5,3k krediter" (rounded down).
+    static func have(_ n: Int) -> String { n == 1 ? String(localized: "1 kredit") : String(localized: "\(short(n)) krediter") }
+    /// The whole number with its word, for every sentence: "1 500 krediter".
+    static func credits(_ n: Int) -> String { n == 1 ? String(localized: "1 kredit") : String(localized: "\(number(n)) krediter") }
 
     /// The capsule: "764 krediter kvar", "5,3k krediter kvar".
     static func capsule(_ left: Int) -> String { String(localized: "\(have(left)) kvar") }
@@ -632,12 +625,12 @@ enum CreditText {
     /// A154 (D241): Nytt prov, when they cover no exam at all (said with "Fyll på", before anything is made).
     /// Kelly (kop.md §7): what the smallest exam costs, and what one has.
     static func examHasNoRoom(cost: Int, left: Int, minQuestions: Int) -> String {
-        String(localized: "Ett prov med \(DrillText.questions(minQuestions)) kostar cirka \(credits(cost)). Du har \(short(left, .down)).")
+        String(localized: "Ett prov med \(DrillText.questions(minQuestions)) kostar cirka \(credits(cost)). Du har \(number(left)).")
     }
 
     /// The credits do not cover it (said before anything is saved or started).
     static func notEnough(cost: Int, left: Int, resetsDay: String?) -> String {
-        String(localized: "Det här kostar \(credits(cost)). Du har \(short(left, .down)) kvar.") + (resetsDay.map { String(localized: " Nya krediter den \($0).") } ?? "")
+        String(localized: "Det här kostar \(credits(cost)). Du har \(number(left)) kvar.") + (resetsDay.map { String(localized: " Nya krediter den \($0).") } ?? "")
     }
 
     /// The sheet's rows ("Så räknas det").
@@ -648,7 +641,7 @@ enum CreditText {
 
     /// The sheet's footnote, with the month's limit from the server.
     static func footnote(limit: Int, resetsDay: String?) -> String {
-        String(localized: "En text på 764 tecken kostar 764 krediter. Du får \(exact(limit)) varje månad.")
+        String(localized: "En text på 764 tecken kostar 764 krediter. Du får \(credits(limit)) varje månad.")
             + (resetsDay.map { String(localized: " Nya krediter den \($0).") } ?? "") + String(localized: " Oanvända krediter sparas inte.")
     }
 }

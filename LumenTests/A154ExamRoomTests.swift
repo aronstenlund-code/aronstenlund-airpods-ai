@@ -75,10 +75,10 @@ import Testing
     }
 
     @Test func moreLeftThanTheMonthsOwnIsSaidAsWhatIsLeft() {
-        // Under Skapa frågor: with the welcome's or bought credits "6,5k av 1,5k krediter kvar" would be wrong.
-        #expect(Self.credits(6500).line == "6,5k krediter kvar")
-        #expect(Self.credits(1200).line == "1,2k av 1,5k krediter kvar den här månaden", "as before (A139)")
-        #expect(Self.credits(1500).line == "1,5k av 1,5k krediter kvar den här månaden")
+        // Under Skapa frågor: with the welcome's or bought credits "6 500 av 1 500 krediter kvar" would be wrong.
+        #expect(Self.credits(6500).line == "6\u{00A0}500 krediter kvar")
+        #expect(Self.credits(1200).line == "1\u{00A0}200 av 1\u{00A0}500 krediter kvar den här månaden")
+        #expect(Self.credits(1500).line == "1\u{00A0}500 av 1\u{00A0}500 krediter kvar den här månaden")
     }
 
     @Test func theQuotaCanSayWhatAQuestionCosts() throws {
@@ -101,7 +101,7 @@ import Testing
         model.take(quota, askedLongWords: 90)
         #expect(model.quota == quota)
         #expect(model.newDrillFits == 2 && model.newDrillHasNoRoom)
-        #expect(model.newDrillRoomLine == "Ett prov med 3 frågor kostar cirka 2,0k krediter. Du har 1,5k.")
+        #expect(model.newDrillRoomLine == "Ett prov med 3 frågor kostar cirka 1\u{00A0}926 krediter. Du har 1\u{00A0}500.")
         // With the welcome's credits: ten fit, and ten are proposed.
         var more = Self.credits(6500)
         more.exam = quota.exam
@@ -305,8 +305,8 @@ import Testing
         }
         #expect(model.newDrillHasNoRoom, "said in Nytt prov, with Fyll på, instead of proposing an exam")
         // Kelly (kop.md §7): what the smallest exam costs (3 × 642), and what one has.
-        #expect(model.newDrillRoomLine == "Ett prov med 3 frågor kostar cirka 2,0k krediter. Du har 1,5k.")
-        #expect(CreditText.examHasNoRoom(cost: 1594, left: 1500, minQuestions: 3) == "Ett prov med 3 frågor kostar cirka 1,6k krediter. Du har 1,5k.")
+        #expect(model.newDrillRoomLine == "Ett prov med 3 frågor kostar cirka 1\u{00A0}926 krediter. Du har 1\u{00A0}500.")
+        #expect(CreditText.examHasNoRoom(cost: 1594, left: 1500, minQuestions: 3) == "Ett prov med 3 frågor kostar cirka 1\u{00A0}594 krediter. Du har 1\u{00A0}500.")
         #expect(model.newDrillQuestionRange == DrillSettings.questionRange, "nothing to choose between")
         // The welcome's 5 000 come: ten fit, and the standard is not above that.
         model.quota = Self.credits(6500)

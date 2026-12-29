@@ -56,7 +56,7 @@ EarMind läser upp det du vill höra i dina AirPods: dina anteckningar, en text 
 - **Hur många bilder:** upp till 40 bilder i ett prov.
 - **Bra foton:** fota rakt ovanifrån i bra ljus. Går texten inte att läsa säger EarMind det. Fota då igen, eller klistra in texten.
 - **Ditt material sparas inte:** foton, dokument och text skickas en gång för att göra frågorna, och sedan raderas de.
-- **Varför det blev färre frågor:** EarMind gör aldrig fler frågor än materialet räcker till. Är texten kort blir det färre frågor än du valde, och appen säger hur många det blev, till exempel ”Materialet räckte till 12 frågor”.
+- **Varför det blev färre frågor:** räcker krediterna inte till ett vanligt prov föreslår appen från början så många frågor som de räcker till, och säger det under **Antal frågor** (Number of questions). Har du fler krediter kan du välja fler. EarMind gör inte heller fler frågor än materialet räcker till. Är texten kort blir det färre frågor än du valde, och appen säger hur många det blev, till exempel ”Materialet räckte till 12 frågor”.
 - **Frågorna:** de är korta och tydliga när man bara hör dem. De flesta frågar varför och hur, inte bara vad något heter.
 - **Räcker krediterna inte:** appen säger hur många frågor de räcker till innan något görs. Minsta provet, tre frågor, görs då med kortare svar så att det ryms.
 

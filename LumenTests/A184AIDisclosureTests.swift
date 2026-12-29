@@ -79,7 +79,7 @@ import Testing
     @Test func theWordsAreKellys() {
         #expect(AIDisclosureText.title == "Så görs ljudet och texten")
         #expect(AIDisclosureText.body == "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
-        #expect(AIDisclosureText.saved == "Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.")
+        #expect(AIDisclosureText.saved == "Foton och dokument sparas inte. Det du vill spela igen sparas hos EarMind.")
         #expect(AIDisclosureText.stays == "Din egen inspelning, videor och telefonens egen modell stannar på telefonen.")
         #expect(AIDisclosureText.yes == "Jag förstår, fortsätt" && AIDisclosureText.notNow == "Inte nu")
         #expect(AIDisclosureText.readMore == "Läs mer om integritet")

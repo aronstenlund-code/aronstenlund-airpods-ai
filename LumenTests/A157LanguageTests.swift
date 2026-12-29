@@ -121,7 +121,7 @@ import Testing
         #expect(AppLanguage.sv.locale(phone: Locale(identifier: "en_US")).identifier == "sv_SE")
         #expect(AppLanguage.sv.dayAndMonth(month: 12, day: 1) == "1 december")
         #expect(AppLanguage.en.dayAndMonth(month: 12, day: 1) == "December 1") // the tests' phone is Swedish → en_US
-        #expect(CreditText.number(1236) == "1\u{00A0}236" && CreditText.short(5392, .up) == "5,4k")
+        #expect(CreditText.number(1236) == "1\u{00A0}236" && CreditText.short(5392) == "5,3k")
         // The server's Swedish day is not shown in English: the day is written from `resets` there.
         let json = #"{"unit":"chars","limit":1500,"used":264,"remaining":1236,"resets":"2026-12-01","resets_day":"1 december"}"#
         let quota = try JSONDecoder().decode(DrillQuota.self, from: Data(json.utf8))

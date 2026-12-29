@@ -62,6 +62,49 @@ import Testing
         #expect(Self.exceptions.subtracting(table.keys) == [])
     }
 
+    // MARK: Point 47: no account
+
+    /// Said to a new user: "Du behöver inte skapa något konto". So a text speaks of an account only here, by key.
+    static let accountTexts: Set<String> = [
+        // No account is needed.
+        "Du behöver inte skapa något konto. Du kan ta bort allt under Inställningar.",
+        "Inget konto. Testa nu betyder att du godkänner punkterna ovan.",
+        // Inställningar › Konto, where everything is deleted (App Store 5.1.1(v)).
+        "Konto", "Radera ditt konto och allt som hör till det.", "Radera kontot?", "Raderar kontot …", "Kontot är raderat",
+        "Det gick inte att radera kontot just nu. Försök igen om en stund.",
+        "Det gick inte att radera kontot, för telefonen har inget nät. Inget är raderat. Försök igen när du är uppkopplad.",
+        "Har du veckokortet? Det avslutas inte när kontot raderas. Säg upp det i Inställningar › ditt namn › Prenumerationer.",
+        // The school's own account at a web page.
+        ", kan kräva skolkonto", ", kan kräva skolkonto.",
+        // Only our own and the testers' phones.
+        "Det här kontot har ingen gräns",
+        "Servern tar inte emot testljud från det här kontot ännu. Inget ljud sparas eller skickas.",
+    ]
+    /// Always fine: Apple's account, and the name of the button that deletes everything.
+    static let accountNames = ["Apple-konto", "Apple Account", "Radera konto", "Delete account"]
+
+    static func accounts(in table: [String: [String]]) -> [String] {
+        table.filter { key, values in
+            !accountTexts.contains(key) && (values + [key]).contains { text in
+                let rest = accountNames.reduce(text) { $0.replacingOccurrences(of: $1, with: "") }
+                return ["konto", "account"].contains { rest.localizedCaseInsensitiveContains($0) }
+            }
+        }.keys.sorted()
+    }
+
+    @Test func noTextAsksForAnAccount() throws {
+        for language in ["sv", "en"] {
+            let table = try table(language)
+            #expect(Self.accounts(in: table) == [])
+            #expect(Self.accountTexts.subtracting(table.keys) == []) // an exception whose text is gone is taken off
+        }
+        // The guard itself: the two lines before point 46, and what may stand.
+        let old = "Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto."
+        let share = "Delar du provet får kompisarna samma frågor, svar och ljud. De behöver ett gratis EarMind-konto."
+        #expect(Self.accounts(in: [old: [old], share: [share], "Dela": ["Needs an account"]]) == ["Dela", share, old])
+        #expect(Self.accounts(in: ["Radera konto": ["Delete account"], "Betala med ditt Apple-konto.": ["Pay with your Apple Account."]]) == [])
+    }
+
     /// The guard itself: each word is found in the key and in either language's text, whatever its capitals.
     @Test func anOldWordThatComesBackIsFound() {
         #expect(Self.found(in: ["Stycke %lld av %lld": ["Part %lld of %lld"]]).count == 1)

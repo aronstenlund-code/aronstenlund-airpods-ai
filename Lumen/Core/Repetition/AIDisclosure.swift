@@ -80,8 +80,9 @@ enum AIDisclosureText {
         String(localized: "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
     }
     /// Kelly (2026-12-02 08:38, §1 rad 2 and §3): what is kept. D299 said "not saved with us", which is true only of
-    /// photos and documents; texts and their sound are kept on the account, to be played again.
-    static var saved: String { String(localized: "Foton och dokument sparas inte. Det du vill spela igen sparas på ditt konto.") }
+    /// photos and documents; texts and their sound are kept, to be played again.
+    /// 1.1 nästa, point 46: not "on your account"; a new user has been told that none is needed.
+    static var saved: String { String(localized: "Foton och dokument sparas inte. Det du vill spela igen sparas hos EarMind.") }
     static var stays: String { String(localized: "Din egen inspelning, videor och telefonens egen modell stannar på telefonen.") }
     /// D353 (a), Kelly (`docs/design/dela-till-earmind.md` §5): what happens to what is shared to EarMind. No line
     /// may say it never leaves the phone: a link and a Word document are read by the server. Not in the D299 sheet.

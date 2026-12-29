@@ -157,18 +157,32 @@ struct PracticeWidgetView: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// Point 50: the heading and the line are never cut. The smallest iPhone's small widget has no room for the logo
+    /// too, so it goes first, and the grey line after it.
     private var empty: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            LumenLogo(size: 22)
-            Spacer(minLength: 0)
-            Text(verbatim: PracticeWidgetText.emptyTitle).font(.headline).lineLimit(2)
-            Text(verbatim: PracticeWidgetText.emptyLine)
-                .font(.footnote)
-                .foregroundStyle(LumenColor.muted)
-                .lineLimit(3)
+        ViewThatFits(in: .vertical) {
+            emptyFace(logo: true, line: true)
+            emptyFace(logo: false, line: true)
+            emptyFace(logo: true, line: false)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .foregroundStyle(LumenColor.ink)
         .accessibilityElement(children: .combine)
+    }
+
+    private func emptyFace(logo: Bool, line: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if logo { LumenLogo(size: 22) }
+            Spacer(minLength: 0)
+            Text(verbatim: PracticeWidgetText.emptyTitle)
+                .font(.headline)
+                .fixedSize(horizontal: false, vertical: true)
+            if line {
+                Text(verbatim: PracticeWidgetText.emptyLine)
+                    .font(.footnote)
+                    .foregroundStyle(LumenColor.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
