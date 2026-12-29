@@ -20812,24 +20812,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Publicera ditt nästa prov, så kan klasskompisarna plugga på samma frågor.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Publish your next quiz, so your classmates can study the same questions."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Publicera ditt nästa prov, så kan klasskompisarna plugga på samma frågor."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Publicera prov": {
       "extractionState": "manual",
       "localizations": {
@@ -33090,6 +33072,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öppna Styr med dina AirPods"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Öppna ett av dina prov och välj Publicera prov i menyn med tre punkter, så kan klasskompisarna plugga på samma frågor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open one of your quizzes and choose Publish quiz in the menu with three dots, so your classmates can study the same questions."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna ett av dina prov och välj Publicera prov i menyn med tre punkter, så kan klasskompisarna plugga på samma frågor."
           }
         }
       },

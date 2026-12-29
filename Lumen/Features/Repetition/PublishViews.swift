@@ -234,7 +234,10 @@ struct SchoolPicker: View {
                         .accessibilityAddTraits(school == selected ? .isSelected : []) // A95
                     }
                 } footer: {
-                    Text("Hittar du inte skolan? Sök på orten.").foregroundStyle(LumenColor.secondaryText)
+                    // Punkt 52: when nothing matched, the empty state already says "Sök på orten".
+                    if !(results.isEmpty && searching == nil && problem == nil && query.trimmingCharacters(in: .whitespaces).count >= 2) {
+                        Text("Hittar du inte skolan? Sök på orten.").foregroundStyle(LumenColor.secondaryText)
+                    }
                 }
             }
             .readableColumn() // Ke110 §2: in the column on a wide screen
@@ -343,7 +346,8 @@ struct SchoolExamsView: View {
                         ContentUnavailableView {
                             Label("Inga prov här än", systemImage: "books.vertical")
                         } description: {
-                            Text("Publicera ditt nästa prov, så kan klasskompisarna plugga på samma frågor.").foregroundStyle(LumenColor.secondaryText)
+                            // Punkt 51: say where publishing is, so the text leads somewhere.
+                            Text("Öppna ett av dina prov och välj Publicera prov i menyn med tre punkter, så kan klasskompisarna plugga på samma frågor.").foregroundStyle(LumenColor.secondaryText)
                         } actions: {
                             Button(String(localized: "Hämta igen")) { Task { await load() } }
                         }
