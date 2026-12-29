@@ -59,8 +59,8 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 48 | **Schrute** | **Hjälpen "Varför det blev färre frågor" nämner inte krediterna:** sedan D371 föreslår appen det antal som ryms i saldot. Skriv det, utan att lova ett visst antal. | `docs/HJALP.md`; `K33HelpNamesTests` grönt. |
 | 49 | **Schrute** | **Krediter skrivs på två sätt:** "2,0k krediter. Du har 1,5k" i Nytt prov, "1 236" och "120 krediter" på andra håll. Hela tal i meningar; kort form bara där det inte ryms. | Bild `repNewNoRoom` och `repUnstarted`; test på texten. |
 | 50 | **Schrute** | **Minsta widgeten utan prov klipper rubriken** ("Inget att öva…"), också i vanlig text. | Bild `widgetPractice`: hela rubriken i 148 × 148, sv/en. |
-| 51 | **Fable** (Angela Fable tar 29 dec) | **Skolans prov utan prov ger ingen väg vidare:** texten säger "Publicera ditt nästa prov", men enda knappen är Hämta igen. Lägg en knapp eller säg var man publicerar. | Bild `repSchoolsEmpty`. |
-| 52 | **Fable** (Angela Fable tar 29 dec) | **Välj skola säger "Sök på orten" två gånger** när inget hittas (rutan och raden under). Ta bort raden då. | Bild `repSchoolSearchNone`. |
+| 51 | ~~**Fable**~~ klar 29 dec (Angela Fable) → `reports/2026-12-29-1135-angela-fable-1-1-nasta-51-52.md` | ~~**Skolans prov utan prov ger ingen väg vidare:** texten säger "Publicera ditt nästa prov", men enda knappen är Hämta igen. Lägg en knapp eller säg var man publicerar.~~ | Bild `repSchoolsEmpty`. |
+| 52 | ~~**Fable**~~ klar 29 dec (Angela Fable) → `reports/2026-12-29-1135-angela-fable-1-1-nasta-51-52.md` | ~~**Välj skola säger "Sök på orten" två gånger** när inget hittas (rutan och raden under). Ta bort raden då.~~ | Bild `repSchoolSearchNone`. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
