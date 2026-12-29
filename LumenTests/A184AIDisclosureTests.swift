@@ -89,7 +89,7 @@ import Testing
     @Test func theEnglishWordsAreKellys() {
         #expect(en("Så görs ljudet och texten") == "How the sound and text are made")
         #expect(en(AIDisclosureText.body) == "What you type is read aloud by **ElevenLabs**. Write it for me, Summarize, quiz questions, My answers and questions to the help are made by **Claude from Anthropic**. They get the text, or the photo you take, only to do this.")
-        #expect(en(AIDisclosureText.saved) == "Photos and documents aren't saved. What you want to play again is saved on your account.")
+        #expect(en(AIDisclosureText.saved) == "Photos and documents aren't saved. What you want to play again is saved with EarMind.")
         #expect(en(AIDisclosureText.stays) == "Your own recordings, videos and the phone's own model stay on your phone.")
         #expect(en("Jag förstår, fortsätt") == "I understand, continue" && en("Inte nu") == "Not now")
         #expect(en("Läs mer om integritet") == "Read more about privacy")
