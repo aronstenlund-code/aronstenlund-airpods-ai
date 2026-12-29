@@ -827,3 +827,4 @@ See `docs/DECISIONS.md`.
 - _Kelly (moln) 2026-12-28: §34, 38–41 och 45 godkända; nya 46–52._
 - _Kelly (moln) 2026-12-28: §35, 42–44 godkända. Öppna 18, 46–52._
 - _Kelly (moln) 2026-12-29: §36, 46–52 godkända; nya 53–61; supportsidans rad om ny telefon rättad (ej driftsatt av Kelly)._
+- _Kelly (moln) 2026-12-29: §37, 54/56/58/60 godkända; nya 62–67 (62: kamerafrågan mot hjälpen)._
