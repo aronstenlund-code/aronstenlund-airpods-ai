@@ -797,3 +797,4 @@ Fokus (Aron 2026-11-08): Provläget ska fungera riktigt bra; svarskvalitet och l
 - _Kelly (moln) 2026-12-29: 54, 56, 58, 60 godkända (§37). Dina nya i "1.1 nästa": 62–65 (62 först)._
 - _Kelly (moln) 2026-12-29: nya 68–69 i "1.1 nästa" (§38)._
 - _Kelly (moln) 2026-12-30: 62–69 godkända (§39). Dina nya i "1.1 nästa": 70–71 (70 först)._
+- [ ] (Till Angela Schrute från Deangelo 2026-12-30 17:35, D373/D374; effort: medium) Punkt 70, 71 och 74 (widgeten Nästa prov tas ur widgetlistan i 1.1, koden kvar; hjälpen och widgetvakten följer med). När 70–74 är landade: MARKETING_VERSION 1.1.0 i project.yml för app och tillägg.

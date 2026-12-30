@@ -82,7 +82,7 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 71 | **Schrute** (test) | **Vakt för butikstexterna:** knappnamnen i `docs/appstore/whats-new.md` "What to Test" sa länge **Spela nu** och "eller fota en sida". Ett test som faller när ett namn där inte finns i appen. | Testet listar namnen; grönt mot dagens text. |
 | 72 | **Fable** | **App Store-bilderna visar den gamla appen** (`docs/appstore/sv`, `en`, 10 dec: tre val, Spela nu, mörkt kort). Gör rena bildscener för nio nya: Start, text i fältet, Fota och Kolla texten, spelaren, bandet, Om en timme, frågor, spelat prov, butiken. Engelska scener med engelska prov. Kelly sätter rubrikerna och bygger bilderna. | Scenerna i sv/en utan testdata som inte hör dit. |
 | 73 | **Fable** | **Utan nät sägs samma sak två gånger** på provet: rutan överst och raden "Delas när du är uppkopplad." under frågorna. Behåll rutan. | Bild `repExamOffline`, skrollad till raden. |
-| 74 | **Beslut** (Deangelo) | **Widgeten Nästa prov hör till Fler lägen:** den ser inte elevens vanliga prov, säger "Har du prov snart?" och **Förhör mig** utan prov startar mikrofonläget (`quizFromShortcut`). Val: dölj den i 1.1, låt den visa vanliga prov, eller behåll. | Beslut i `DECISIONS.md`. |
+| 74 | **Schrute (Beslut: dölj i 1.1, D373)** | **Widgeten Nästa prov hör till Fler lägen:** den ser inte elevens vanliga prov, säger "Har du prov snart?" och **Förhör mig** utan prov startar mikrofonläget (`quizFromShortcut`). Val: dölj den i 1.1, låt den visa vanliga prov, eller behåll. | Beslut i `DECISIONS.md`. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
