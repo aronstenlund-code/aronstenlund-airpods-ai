@@ -74,8 +74,8 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 63 | **Schrute** | **Hjälpen nämner bara en widget:** appen har också Nästa prov (dagar kvar, Förhör mig). | `docs/HJALP.md`; test att varje widget i `LumenControls.swift` står med i hjälpen. |
 | 64 | **Schrute** | **Kameran stängs tyst vid fel:** `PageScanner` anropar `onCancel` när skanningen misslyckas. Säg vad som hände och vad eleven kan göra. | Test på felvägen; texten sv/en. |
 | 65 | **Schrute** (test) | **Widgeten Nästa prov är aldrig sedd i bild.** Lägg en scen, minsta och mellan, vanlig och största text; rätta det som klipps. | Bilder sv/en. |
-| 66 | **Fable** (Angela Fable tar 30 dec) | **Två Fota på samma gång** när en fil saknar text: länken "Fota sidorna" och knappen Fota under. Visa en. | Bild `repSayNoText`. |
-| 67 | **Fable** (Angela Fable tar 30 dec) | **Dela är grå utan att säga varför** för VoiceOver, och utan nät sägs det inte alls. Ge knappen en ledtråd och en rad utan nät. | Kod och test på texterna; bild utan nät. |
+| 66 | ~~**Fable**~~ klar 30 dec (Angela Fable) → `reports/2026-12-30-1020-angela-fable-1-1-nasta-66-67.md` | ~~**Två Fota på samma gång** när en fil saknar text: länken "Fota sidorna" och knappen Fota under. Visa en.~~ | Bild `repSayNoText`. |
+| 67 | ~~**Fable**~~ klar 30 dec (Angela Fable) → `reports/2026-12-30-1020-angela-fable-1-1-nasta-66-67.md` | ~~**Dela är grå utan att säga varför** för VoiceOver, och utan nät sägs det inte alls. Ge knappen en ledtråd och en rad utan nät.~~ | Kod och test på texterna; bild utan nät. |
 | 68 | **Schrute** | **Hjälpens VoiceOver-avsnitt saknar "Börja vid del N"** (punkt 59). | `docs/HJALP.md` mot `DrillView`; `K33HelpNamesTests` grönt. |
 | 69 | **Schrute** (test) | **`tools/l10n/sync.py` tar bort nyckeln `%@k`** ur `Localizable.xcstrings` vid varje körning (Fables rapport); en som missar att lägga tillbaka den tappar texten. | En körning utan ändringar ger tom diff. |
 
