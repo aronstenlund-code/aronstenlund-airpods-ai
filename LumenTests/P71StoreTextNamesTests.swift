@@ -34,7 +34,7 @@ import Testing
         }
     }
 
-    private func file() throws -> String {
+    private func storeText() throws -> String {
         // From the source, as the widget guard (point 63): the Simulator reads the Mac's files.
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("docs/appstore/whats-new.md")
@@ -42,7 +42,7 @@ import Testing
     }
 
     @Test func whatToTestUsesTheAppsNames() throws {
-        let file = try file()
+        let file = try storeText()
         let swedish = Self.whatToTest("svenska", in: file), english = Self.whatToTest("English", in: file)
         #expect(swedish.count > 400 && english.count > 400) // the file was read
         for name in Self.names {

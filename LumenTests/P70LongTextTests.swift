@@ -9,7 +9,7 @@ import Testing
     private func rows(_ text: String) throws -> [[String: Any]] {
         let drill = Drill.text(title: "Text", summary: DrillSummary(subject: "", grade: "", covers: ""), parts: SaidText.items(text))
         #expect(drill.textLines == SaidText.parts(text), "a divided line is still one line")
-        return try #require(DrillCloud.saveBody(drill)["items"] as? [[String: Any]])
+        return try #require(DrillCloudClient.saveBody(drill)["items"] as? [[String: Any]])
     }
 
     /// What the server would say no to, or cut without a word.
@@ -31,9 +31,11 @@ import Testing
         let after = SayFieldCut.after(long, cut: nil)
         #expect(after.text == String(long.prefix(40_000)))
         #expect(after.cut?.line == SayText.cutLine)
-        #expect(try refusals(rows(try #require(after.text))) == [])
+        let kept = try #require(after.text)
+        let sent = try rows(kept)
+        #expect(refusals(sent) == [])
         // The field's own change to the cut text keeps the line; the next edit that fits takes it away.
-        let settled = SayFieldCut.after(try #require(after.text), cut: after.cut)
+        let settled = SayFieldCut.after(kept, cut: after.cut)
         #expect(settled.text == nil && settled.cut == after.cut)
         #expect(SayFieldCut.after("Kort.", cut: after.cut) == SayFieldCut.After(text: nil, cut: nil))
     }
@@ -60,7 +62,9 @@ import Testing
         #expect(refusals(sent) == [])
         #expect(sent.count > 4)
         #expect(sent.compactMap { $0["text"] as? String }.joined(separator: " ") == "Fotosyntes " + long + " Slut.")
-        #expect(sent.map { $0["continues"] as? Bool == true } == [false, false] + Array(repeating: true, count: sent.count - 3) + [false])
+        let goesOn: [Bool] = sent.map { ($0["continues"] as? Bool) == true }
+        let expected: [Bool] = [false, false] + Array(repeating: true, count: max(0, sent.count - 3)) + [false]
+        #expect(goesOn == expected)
         #expect(sent.dropFirst().dropLast().allSatisfy { ($0["text"] as? String)?.hasSuffix(".") == true }, "divided between sentences")
         // Without sentences at a space, and without spaces anywhere.
         #expect(SaidText.pieces(String(repeating: "ord ", count: 1_000).trimmingCharacters(in: .whitespaces)).allSatisfy { $0.utf16.count <= 1500 && $0.hasSuffix("ord") })
@@ -74,7 +78,9 @@ import Testing
         let after = SayFieldCut.after(words.joined(separator: "\n"), cut: nil)
         #expect(after.text == words.prefix(150).joined(separator: "\n"))
         #expect(after.cut?.line == SayText.cutLinesLine(150))
-        #expect(try refusals(rows(try #require(after.text))) == [])
+        let kept = try #require(after.text)
+        let sent = try rows(kept)
+        #expect(refusals(sent) == [])
         #expect(SayText.cutLinesLine(150) == "Texten har för många rader. EarMind tar med de första 150.")
         #expect(String(format: AppLanguage.en.bundle.localizedString(forKey: "Texten har för många rader. EarMind tar med de första %lld.", value: "(missing)", table: nil), 150)
                 == "The text has too many lines. EarMind keeps the first 150.")
