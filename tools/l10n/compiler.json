@@ -11515,6 +11515,21 @@
 },
 {
 "comment": "",
+"file": "DrillView",
+"key": "Delas när du är uppkopplad."
+},
+{
+"comment": "",
+"file": "DrillView",
+"key": "Går att dela när ljudet är klart."
+},
+{
+"comment": "",
+"file": "DrillView",
+"key": "Går att dela när du är uppkopplad."
+},
+{
+"comment": "",
 "file": "ExamWidgetView",
 "key": "Svit: 1 dag"
 },
@@ -11576,46 +11591,6 @@
 "comment": "",
 "file": "ExamWidget",
 "key": "Biologiprovet"
-},
-{
-"comment": "",
-"file": "ExamWidgetView",
-"key": "Svit: 1 dag"
-},
-{
-"comment": "",
-"file": "ExamWidgetView",
-"key": "Svit: %lld dagar i rad"
-},
-{
-"comment": "",
-"file": "ExamWidgetView",
-"key": "%lld procent redo"
-},
-{
-"comment": "",
-"file": "ExamWidgetView",
-"key": "NÄSTA PROV"
-},
-{
-"comment": "",
-"file": "ExamWidgetView",
-"key": "redo"
-},
-{
-"comment": "",
-"file": "ExamWidgetView",
-"key": "Har du prov snart?"
-},
-{
-"comment": "",
-"file": "ExamWidgetView",
-"key": "Lägg till det i EarMind."
-},
-{
-"comment": "",
-"file": "ExamWidgetView",
-"key": "Förhör mig"
 },
 {
 "comment": "",
@@ -11796,6 +11771,46 @@
 "comment": "",
 "file": "PracticeWidgetShared",
 "key": "Skapa ett prov eller spela in själv i EarMind."
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "Svit: 1 dag"
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "Svit: %lld dagar i rad"
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "%lld procent redo"
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "NÄSTA PROV"
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "redo"
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "Har du prov snart?"
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "Lägg till det i EarMind."
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "Förhör mig"
 }
 ]
 }

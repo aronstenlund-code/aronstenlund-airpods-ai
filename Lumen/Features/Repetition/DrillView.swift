@@ -146,6 +146,8 @@ struct DrillView: View {
                     }
                     // D143: otherwise the receiver would make the same sound again. A104: a link needs the network.
                     .disabled(!model.isAudioReady(drill) || model.isOffline)
+                    // Punkt 67: a grey Dela says why to VoiceOver.
+                    .accessibilityHint(ShareHint.hint(audioReady: model.isAudioReady(drill), offline: model.isOffline) ?? "")
                 }
                 Menu {
                     if drill.isText {
@@ -492,6 +494,7 @@ struct DrillView: View {
             if model.audio.problem(for: drill) != nil { return String(localized: "Delas när ljudet är klart.") }
             return String(localized: "Delas när ljudet är klart (\(p.ready) av \(p.total)).")
         }
+        if model.isOffline { return ShareHint.offlineLine } // punkt 67: without a network Dela waits, and the line says so
         return String(localized: "Delar du provet får kompisarna samma frågor, svar och ljud. De behöver bara ladda ner EarMind, och det är gratis.")
     }
 
@@ -825,5 +828,17 @@ private struct ShowsShareLine: ViewModifier {
         } else {
             content
         }
+    }
+}
+
+/// Punkt 67: why Dela is grey, for VoiceOver, and the line under the questions without a network.
+enum ShareHint {
+    static var offlineLine: String { String(localized: "Delas när du är uppkopplad.") }
+
+    /// Nil when Dela can be pressed.
+    static func hint(audioReady: Bool, offline: Bool) -> String? {
+        if !audioReady { return String(localized: "Går att dela när ljudet är klart.") }
+        if offline { return String(localized: "Går att dela när du är uppkopplad.") }
+        return nil
     }
 }

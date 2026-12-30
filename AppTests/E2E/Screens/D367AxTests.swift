@@ -291,6 +291,29 @@ final class D367AxTests: XCTestCase {
         app.terminate()
     }
 
+    /// Angela Fable 2026-12-30 10:20, points 66 and 67. The hint on a grey Dela is for VoiceOver and is not read here.
+    func testPoints66and67() {
+        continueAfterFailure = true
+        summarise()
+        func any(_ words: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
+        }
+        launch("repSayNoText", large: false)
+        check(any("Fota sidorna i stället").waitForExistence(timeout: 8), "66: the message about a file without text")
+        check(element("say.snap").exists, "66: the camera button (say.snap)")
+        check(!app.buttons["Fota sidorna"].exists, "66: no second 'Fota sidorna' under the message")
+        shot("p66")
+        app.terminate()
+
+        launch("repExamOffline", large: false)
+        let line = any("Delas när du är uppkopplad.")
+        var swipes = 0
+        while !line.waitForExistence(timeout: 3), swipes < 5 { app.swipeUp(); swipes += 1 }
+        check(line.exists, "67: 'Delas när du är uppkopplad.' without a network")
+        shot("p67")
+        app.terminate()
+    }
+
     func testPoints13to19() {
         continueAfterFailure = true
         summarise()
