@@ -4,7 +4,7 @@ import WidgetKit
 
 /// The face of the widget "Nästa prov" (A44), small or medium. In `Shared/` so the app's pictures can show it too
 /// (1.1 nästa, point 65). The smallest iPhone's widgets are 148 high: what does not fit gives way in order, the logo
-/// first, and the exam's name, the days left and Förhör mig are never cut.
+/// and then the streak, and the exam's name, the days left and Förhör mig are never cut.
 struct ExamWidgetView: View {
     let snapshot: ExamWidgetSnapshot?
     var now = Date()
@@ -39,9 +39,12 @@ struct ExamWidgetView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Spacer(minLength: 0)
                 smallName(name)
-                HStack(spacing: 6) {
+                ViewThatFits(in: .horizontal) { // "14 dagar kvar" has no room for the streak beside it at 148
+                    HStack(spacing: 6) {
+                        badge(left)
+                        streak(days)
+                    }
                     badge(left)
-                    streak(days)
                 }
                 quizButton(true)
             }
@@ -141,6 +144,7 @@ struct ExamWidgetView: View {
         Text(verbatim: text)
             .font(LumenFont.text(13, .semibold))
             .lineLimit(1)
+            .minimumScaleFactor(0.75)
             .foregroundStyle(LumenColor.blue)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
