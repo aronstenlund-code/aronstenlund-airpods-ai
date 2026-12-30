@@ -18,9 +18,7 @@ import Testing
         #expect(ShareHint.hint(audioReady: false, offline: false) == "Går att dela när ljudet är klart.")
         #expect(ShareHint.hint(audioReady: false, offline: true) == "Går att dela när ljudet är klart.")
         #expect(ShareHint.hint(audioReady: true, offline: true) == "Går att dela när du är uppkopplad.")
-        #expect(ShareHint.offlineLine == "Delas när du är uppkopplad.")
         #expect(en("Går att dela när ljudet är klart.") == "Can be shared when the audio is ready.")
         #expect(en("Går att dela när du är uppkopplad.") == "Can be shared when you're online.")
-        #expect(en("Delas när du är uppkopplad.") == "Shared when you're online.")
     }
 }

@@ -39,7 +39,7 @@ enum RepetitionDemo {
                                       // A102 (K66 point 4): numbers and formulas shown as in a textbook
                                       "repNumbers", "repNumbersEdit",
                                       // A104 (Angela Fable): empty and error states; A103: no network
-                                      "repSchoolsOffline", "repSchoolsFailed", "repSchoolSearchNone", "repSchoolSearchFailed", "repPublishFailed", "repSoundMaking", "repQuotaExam", "repHelpTryUsedUp", "repNewOffline", "repExamOffline",
+                                      "repSchoolsOffline", "repSchoolsFailed", "repSchoolSearchNone", "repSchoolSearchFailed", "repPublishFailed", "repSoundMaking", "repQuotaExam", "repHelpTryUsedUp", "repNewOffline", "repExamOffline", "repExamOfflineLine",
                                       // A106 (Angela Fable, Kelly Ke63): a text read aloud
                                       "repText", "repTextMaking", "repTextPlay", "repTextPaused",
                                       "repTextEnd", "repTextWaiting", "repHomeText", "repTextControls",
@@ -358,7 +358,7 @@ enum RepetitionDemo {
         model.publishing = DemoPublishing(empty: name == "repSchoolsEmpty", failure: DemoPublishing.failure(for: name),
                                           noSchools: name == "repSchoolSearchNone")
         // A103/A104: no network, said before the user tries.
-        if ["repSchoolsOffline", "repNewOffline", "repExamOffline"].contains(name) { model.stageOffline(true) }
+        if ["repSchoolsOffline", "repNewOffline", "repExamOffline", "repExamOfflineLine"].contains(name) { model.stageOffline(true) }
         model.mySchool = name == "repSchoolsEmpty" ? nil : DemoPublishing.school
         if name == "repSchoolsEmpty" { model.mySchoolAsked = true }
         // A100: a new user without exams has not started one, so no Fler lägen row (set here, scenes share defaults).
@@ -1097,6 +1097,7 @@ enum RepetitionDemo {
             case "repSoundMaking": NavigationStack { DrillView(model: model, drillID: chemistry.id) }
             case "repQuotaExam": NavigationStack { DrillView(model: model, drillID: history.id) }
             case "repExamOffline": NavigationStack { DrillView(model: model, drillID: drill.id) }
+            case "repExamOfflineLine": NavigationStack { DrillView(model: model, drillID: drill.id, showsShare: true) } // punkt 73
             case "repFlashRow", "repFlashRowLeft": NavigationStack { DrillView(model: model, drillID: drill.id) }
             case "repHelpTryUsedUp": // the pushed stack showed an empty page in the pictures (43707813309)
                 NavigationStack { HelpTryView(model: model) {} }

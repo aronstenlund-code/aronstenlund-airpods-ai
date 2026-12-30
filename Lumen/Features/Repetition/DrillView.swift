@@ -494,7 +494,6 @@ struct DrillView: View {
             if model.audio.problem(for: drill) != nil { return String(localized: "Delas när ljudet är klart.") }
             return String(localized: "Delas när ljudet är klart (\(p.ready) av \(p.total)).")
         }
-        if model.isOffline { return ShareHint.offlineLine } // punkt 67: without a network Dela waits, and the line says so
         return String(localized: "Delar du provet får kompisarna samma frågor, svar och ljud. De behöver bara ladda ner EarMind, och det är gratis.")
     }
 
@@ -831,10 +830,8 @@ private struct ShowsShareLine: ViewModifier {
     }
 }
 
-/// Punkt 67: why Dela is grey, for VoiceOver, and the line under the questions without a network.
+/// Punkt 67: why Dela is grey, for VoiceOver. Punkt 73: without a network the box at the top says it, not a line too.
 enum ShareHint {
-    static var offlineLine: String { String(localized: "Delas när du är uppkopplad.") }
-
     /// Nil when Dela can be pressed.
     static func hint(audioReady: Bool, offline: Bool) -> String? {
         if !audioReady { return String(localized: "Går att dela när ljudet är klart.") }
