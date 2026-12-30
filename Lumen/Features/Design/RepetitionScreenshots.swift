@@ -16,7 +16,7 @@ enum RepetitionDemo {
         model.session.stageSaying(text, reader: reader, minutes: 10, lap: 1, waiting: waiting)
     }
 
-    static let scenes: Set<String> = ["repHome", "repHomeEmpty", "repMaterial", "repMaterialFirst", "repList", "repEdit", "repControls",
+    static let scenes: Set<String> = Set(appStoreScenes.keys).union(["repHome", "repHomeEmpty", "repMaterial", "repMaterialFirst", "repList", "repEdit", "repControls",
                                       "repControlsDone", "repControlsMissing", "repShareReady", "repMakeError", "repPlayFirst",
                                       "repPlayThink", "repPlayAnswer", "repPaused", "repWaiting",
                                       "repShare", "moreModes",
@@ -140,7 +140,42 @@ enum RepetitionDemo {
                                       // D298 (Ke107 §4): the band comes by its reminder ("Påminnelse i morgon 07:00")
                                       "repSayReminder",
                                       // A117 (D205, Ke69): the month's questions, visible
-                                      "repCredits", "repHomeCredits"]
+                                      "repCredits", "repHomeCredits"])
+
+    /// 1.1 nästa, punkt 72 (D374): the App Store pictures, nine clean scenes. Each is an ordinary scene with the
+    /// demo data in the app's language and nothing a picture should not show: every quiz's sound is ready (no
+    /// "Audio: 4 of 6 ready") and the photographed page is in the picture's language. Kelly sets the headings.
+    static let appStoreScenes: [String: String] = [
+        "appStoreStart": "repHome",          // Start
+        "appStoreText": "repSayText",        // text in the field
+        "appStoreSnap": "repNotesCheck",     // Fota and Kolla texten
+        "appStorePlayer": "repSayOnCard",    // the player
+        "appStoreBand": "repSayBand",        // the band
+        "appStoreLater": "repSayLater",      // Om en timme
+        "appStoreQuestions": "repList",      // the questions
+        "appStorePlayed": "repSummary",      // a played quiz
+        "appStoreShop": "repShop",           // the shop
+    ]
+
+    /// True for one of the App Store scenes; a launch shows one scene.
+    private(set) static var forAppStore = false
+
+    /// The ordinary scene an App Store scene is made from.
+    static func resolved(_ name: String) -> String {
+        guard let base = appStoreScenes[name] else { return name }
+        forAppStore = true
+        return base
+    }
+
+    /// Punkt 72: the photographed page in the picture's language (the tests' page is Swedish).
+    static var appStorePage: [ScannedLine] {
+        let lines = demo("Fotosyntesen|Växter gör socker och syre av koldioxid, vatten och ljus.|Cellandningen|Sockret bryts ner i mitokondrierna.|- ger energi (ATP)",
+                         "Photosynthesis|Plants make sugar and oxygen from carbon dioxide, water and light.|Cellular respiration|The sugar is broken down in the mitochondria.|- gives energy (ATP)")
+            .split(separator: "|").map(String.init)
+        return lines.enumerated().map { i, text in
+            ScannedLine(text: text, confidence: 0.97, box: CGRect(x: 0.1, y: 0.10 + Double(i) * 0.05, width: 0.8, height: 0.03))
+        }
+    }
 
     /// Ke111 §7: the staged accounts count in credits (D213), as every real one does. "12 frågor kvar" and
     /// "Räknas som 2 av dina 12" were only ever seen in these scenes.
@@ -325,6 +360,7 @@ enum RepetitionDemo {
 
     /// Once, before the first frame.
     static func seed(_ model: RepetitionModel, for name: String) {
+        let name = resolved(name) // punkt 72
         // A173: the band is kept on the phone; a scene starts without what an earlier scene put on it.
         model.band?.clear()
         SayText.stagedChoice = nil
@@ -437,7 +473,10 @@ enum RepetitionDemo {
                 }
             }
             let first = history.items[0]
-            for text in [first.question, first.short, first.long, history.items[1].question] {
+            // Punkt 72: in the App Store pictures every quiz is ready, so no line says how much sound is left.
+            let historyTexts = forAppStore ? history.items.flatMap { [$0.question, $0.short, $0.long] }
+                                           : [first.question, first.short, first.long, history.items[1].question]
+            for text in historyTexts {
                 try? WAVWriter.write(samples: silence, sampleRate: 16_000, to: audio.url(text: text))
             }
         }
@@ -1006,6 +1045,7 @@ enum RepetitionDemo {
 
     @ViewBuilder
     static func view(_ name: String, listening: ListeningModel) -> some View {
+        let name = resolved(name) // punkt 72
         if let model = listening.repetition {
             switch name {
             case "repReminderAsk":
@@ -1068,7 +1108,7 @@ enum RepetitionDemo {
             case "repNotesCheck", "repNotesNothing":
                 Color(.systemGroupedBackground).ignoresSafeArea()
                     .sheet(isPresented: .constant(true)) {
-                        CheckTextSheet(staged: name == "repNotesCheck" ? NoteScan.text(from: PretendNoteReader.page) : .none,
+                        CheckTextSheet(staged: name == "repNotesCheck" ? NoteScan.text(from: forAppStore ? appStorePage : PretendNoteReader.page) : .none,
                                        pages: name == "repNotesCheck" ? 1 : 0)
                     }
             case "repOwnDeck", "repOwnDeckNew", "repOwnRecording":
