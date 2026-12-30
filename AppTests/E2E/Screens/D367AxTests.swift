@@ -305,12 +305,13 @@ final class D367AxTests: XCTestCase {
         shot("p66")
         app.terminate()
 
-        launch("repExamOffline", large: false)
-        let line = any("Delas när du är uppkopplad.")
-        var swipes = 0
-        while !line.waitForExistence(timeout: 3), swipes < 5 { app.swipeUp(); swipes += 1 }
-        check(line.exists, "67: 'Delas när du är uppkopplad.' without a network")
-        shot("p67")
+        // 73 replaced 67's line: without a network the box at the top says it, and under the questions stands the
+        // ordinary line about what the friends get.
+        launch("repExamOfflineLine", large: false)
+        check(any("får kompisarna samma frågor").waitForExistence(timeout: 10), "73: the line about what the friends get")
+        check(!any("Delas när du är uppkopplad.").exists, "73: no second line about the network")
+        check(any("Ingen internetanslutning").exists, "73: the box about the network")
+        shot("p73")
         app.terminate()
     }
 
