@@ -87,8 +87,8 @@ EarMind läser upp det du vill höra i dina AirPods: dina anteckningar, en text 
 ## Starta prov och styr med AirPods
 Tryck **Starta prov** (Start quiz). EarMind läser en fråga, väntar en stund så att du kan tänka efter, och går sedan till nästa. Väntetiden är cirka 6 sekunder, och kortare i långa prov. När listan är slut börjar den om i samma ordning.
 
-**Trycken** (ordagrant): ”Medan frågan spelas: 1 tryck = det långa A-svaret. 2 tryck = det korta A-svaret, en till två meningar. 3 tryck = paus. Tryck igen för att fortsätta.”
-- **Långa och korta svaret:** det långa A-svaret får du med 1 tryck. Det korta A-svaret, en till två meningar, får du med 2 tryck. Trycken fungerar både medan frågan spelas och under betänketiden efter den. Svaren läses bara upp när du trycker, aldrig av sig själva. Trycker du inte går EarMind vidare till nästa fråga.
+**Trycken** (ordagrant): ”Medan frågan spelas: 1 tryck = det långa svaret på A-nivå. 2 tryck = det korta svaret på A-nivå, en till två meningar. 3 tryck = paus. Tryck igen för att fortsätta.”
+- **Långa och korta svaret:** det långa svaret på A-nivå får du med 1 tryck. Det korta svaret på A-nivå, en till två meningar, får du med 2 tryck. Trycken fungerar både medan frågan spelas och under betänketiden efter den. Svaren läses bara upp när du trycker, aldrig av sig själva. Trycker du inte går EarMind vidare till nästa fråga.
 
 - **Under paus:** vilket tryck som helst fortsätter från början av meningen där du slutade. Du behöver inte telefonen.
 - **Avsluta:** provet tar slut först när du trycker **Avsluta** (End) på telefonen. Annars börjar listan om.
@@ -176,7 +176,7 @@ De här lägena lyssnar med mikrofonen och är i beta:
 - **Socialt och Rizz:** förslag på vad du kan säga.
 - **Sömn:** sömnprat, snarkning och ljud under natten.
 
-**Aktiveringsordet:** i lyssnandet står ”Fråga du inte är beredd på? Säg [ … ] så aktiveras vår AI.” (Question you're not prepared for? Say [ … ] so our AI activates.) Skriv ett eller flera egna ord i fältet. När EarMind hör orden svarar den med ett A-svar på frågan som just ställdes.
+**Aktiveringsordet:** i lyssnandet står ”Fråga du inte är beredd på? Säg [ … ] så aktiveras vår AI.” (Question you're not prepared for? Say [ … ] so our AI activates.) Skriv ett eller flera egna ord i fältet. När EarMind hör orden svarar den på A-nivå på frågan som just ställdes.
 
 I Standardläget kan EarMind också sätta en timer eller ett larm, lägga in i kalendern eller påminnelser, göra anteckningar, ringa, öppna musik, översätta och söka på webben. Vissa saker kräver att du tillåter dem i appen först. Att styra Spotify kommer snart.
 
