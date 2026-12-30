@@ -1,0 +1,39 @@
+repSayOnCard: 9 issues (contrast 1, dynamicType 5, textClipped 3), audit 12 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Mening 2 av 2 · Varv 3 · 7:03 kvar' identifier='' frame={{86, 221}, {145, 52}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Stoppa' identifier='' frame={{243, 209.5}, {102, 44}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Vad vill du höra i örat?' identifier='say.question' frame={{20, 78}, {245.5, 82}}
+
+ISSUE 4 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Fotosyntes: koldioxid +…' identifier='' frame={{86, 182}, {112, 36}}
+
+ISSUE 5 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Nytt prov' identifier='' frame={{20, 624}, {157, 34}}
+
+ISSUE 6 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Fotosyntes: koldioxid +…' identifier='' frame={{86, 182}, {112, 36}}
+
+ISSUE 7 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Mening 2 av 2 · Varv 3 · 6:57 kvar' identifier='' frame={{86, 221}, {145, 52}}
+
+ISSUE 8 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Lägg in något nytt' identifier='' frame={{16, 301}, {343, 133.5}}
+
+ISSUE 9 [contrast] Contrast failed
+  Contrast failed for SwiftUI.AccessibilityNode
+  element: 48 label='5 frågor · cirka 1 min per varv' identifier='' frame={{32, 657.5}, {306.5, 116.5}}

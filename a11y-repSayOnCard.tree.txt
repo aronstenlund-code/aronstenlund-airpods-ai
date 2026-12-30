@@ -1,0 +1,71 @@
+Attributes: Application, 0x117b4af80, pid: 22419, label: 'EarMind'
+Element subtree:
+ →Application, 0x117b4af80, pid: 22419, label: 'EarMind'
+    Window (Main), 0x117b49f40, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x117b4a080, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x117b4a1c0, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x117b4a300, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x117b4a440, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x117b4a580, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x117b4a6c0, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Prov'
+                  Button, 0x117b4a800, {{20.0, 24.0}, {36.5, 36.0}}, identifier: 'start.more', label: 'Mer'
+                  StaticText, 0x117b4a940, {{187.0, 41.5}, {1.0, 1.0}}, label: 'Prov'
+                    Other, 0x117b4aa80, {{187.0, 41.5}, {1.0, 1.0}}
+                      Other, 0x117b49a40, {{187.0, 41.5}, {1.0, 1.0}}
+                  Button, 0x117b49cc0, {{317.5, 24.0}, {37.5, 36.0}}, label: 'Inställningar'
+                Other, 0x117b4abc0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x117b4b480, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x117b49900, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x117b4ad00, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x117b4ae40, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x117b49e00, {{-16.0, -1256.0}, {407.0, 1696.5}}
+                          Other, 0x117b4b200, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x117b48f00, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x117b49040, {{16.0, 78.0}, {343.0, 356.5}}
+                            Other, 0x117b49180, {{16.0, 78.0}, {343.0, 356.5}}
+                              Other, 0x117b492c0, {{16.0, 78.0}, {343.0, 356.5}}
+                                Other, 0x117b49400, {{16.0, 78.0}, {343.0, 356.5}}
+                            Other, 0x117b49540, {{16.0, 78.0}, {343.0, 356.5}}
+                              Other, 0x117b49680, {{16.0, 78.0}, {343.0, 356.5}}
+                                Other, 0x117b497c0, {{16.0, 78.0}, {343.0, 356.5}}
+                                  StaticText, 0x117b4b340, {{20.0, 78.0}, {245.5, 82.0}}, identifier: 'say.question', label: 'Vad vill du höra i örat?'
+                                  Button, 0x117b4b5c0, {{30.0, 209.5}, {44.0, 44.0}}, identifier: 'pause.fill', label: 'Pausa'
+                                  Button, 0x117b4b700, {{86.0, 182.0}, {145.0, 99.0}}, identifier: 'say.card', label: 'Spelar i AirPods med Astrid, 7 minuter kvar'
+                                    StaticText, 0x117b4b840, {{86.0, 182.0}, {112.0, 36.0}}, label: 'Fotosyntes: koldioxid +…'
+                                    Image, 0x117b4b980, {{205.0, 193.5}, {23.0, 13.5}}, identifier: 'chevron.up', label: 'Gå Uppåt'
+                                    StaticText, 0x117b4bac0, {{86.0, 221.0}, {145.0, 52.0}}, label: 'Mening 2 av 2 · Varv 3 · 7:07 kvar'
+                                    Other, 0x117b4bc00, {{86.0, 278.0}, {145.0, 3.0}}
+                                  Button, 0x117b4bd40, {{243.0, 209.5}, {102.0, 44.0}}, label: 'Stoppa'
+                                  Button, 0x117b4be80, {{16.0, 301.0}, {343.0, 133.5}}, identifier: 'say.field.folded', label: 'Lägg in något nytt'
+                                    Image, 0x117b70000, {{49.0, 319.5}, {34.0, 34.0}}, identifier: 'plus', label: 'Lägg Till'
+                                    StaticText, 0x117b70140, {{16.0, 301.0}, {343.0, 133.5}}, label: 'Lägg in något nytt'
+                          Other, 0x117b70280, {{-16.0, 440.5}, {407.0, 587.0}}
+                          Cell, 0x117b703c0, {{16.0, 446.5}, {343.0, 516.0}}
+                            Other, 0x117b70500, {{16.0, 446.5}, {343.0, 516.0}}
+                              Other, 0x117b70640, {{16.0, 446.5}, {343.0, 516.0}}
+                            Other, 0x117b70780, {{16.0, 446.5}, {343.0, 516.0}}
+                              Other, 0x117b708c0, {{16.0, 446.5}, {343.0, 516.0}}
+                                Other, 0x117b70a00, {{16.0, 446.5}, {343.0, 516.0}}
+                                  StaticText, 0x117b70b40, {{32.0, 467.5}, {306.5, 306.5}}, label: 'Nästa prov, Biologiprovet, 5 frågor · cirka 1 min per varv'
+                                    StaticText, 0x117b70c80, {{32.0, 467.5}, {201.0, 53.0}}, label: 'Nästa prov'
+                                    StaticText, 0x117b70dc0, {{32.0, 522.5}, {286.5, 133.0}}, label: 'Biologiprovet'
+                                    StaticText, 0x117b70f00, {{32.0, 657.5}, {306.5, 116.5}}, label: '5 frågor · cirka 1 min per varv'
+                                  Button, 0x117b71040, {{32.0, 786.0}, {311.0, 155.5}}, label: 'Starta prov'
+                                    Image, 0x117b71180, {{91.5, 845.5}, {33.0, 37.0}}, identifier: 'play.fill', label: 'Spela Upp'
+                                    StaticText, 0x117b712c0, {{32.0, 786.0}, {311.0, 155.5}}, label: 'Starta prov'
+                          Other, 0x117b71400, {{342.0, 74.0}, {30.0, 533.0}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                            Other, 0x117b71540, {{369.0, 597.0}, {3.0, 7.0}}
+                          Other, 0x117b71680, {{342.0, 74.0}, {30.0, 533.0}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                            Other, 0x117b717c0, {{369.0, 597.0}, {3.0, 7.0}}
+                        Button, 0x117b71900, {{20.0, 624.0}, {157.0, 34.0}}, label: 'Nytt prov'
+                          Image, 0x117b71a40, {{22.5, 626.5}, {29.0, 29.0}}, identifier: 'plus.circle.fill', label: 'Lägg Till'
+                          StaticText, 0x117b71b80, {{20.0, 624.0}, {157.0, 34.0}}, label: 'Nytt prov'
+                Other, 0x117b71cc0, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x117b71e00, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x117b4af80, pid: 22419, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x117b71f40, pid: 22419, label: 'EarMind'
+  }
