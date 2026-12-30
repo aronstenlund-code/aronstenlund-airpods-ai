@@ -78,6 +78,11 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 67 | ~~**Fable**~~ klar 30 dec (Angela Fable) → `reports/2026-12-30-1020-angela-fable-1-1-nasta-66-67.md` | ~~**Dela är grå utan att säga varför** för VoiceOver, och utan nät sägs det inte alls. Ge knappen en ledtråd och en rad utan nät.~~ | Kod och test på texterna; bild utan nät. |
 | 68 | ~~**Schrute**~~ klar 30 dec (Angela Schrute; grön 52729199921, landad av Deangelo) → `reports/2026-12-30-1005-angela-1-1-nasta-62-69.md` | ~~**Hjälpens VoiceOver-avsnitt saknar "Börja vid del N"** (punkt 59).~~ | `docs/HJALP.md` mot `DrillView`; `K33HelpNamesTests` grönt. |
 | 69 | ~~**Schrute**~~ klar 30 dec (Angela Schrute; grön 52729199921, landad av Deangelo) → `reports/2026-12-30-1005-angela-1-1-nasta-62-69.md` | ~~**`tools/l10n/sync.py` tar bort nyckeln `%@k`** ur `Localizable.xcstrings` vid varje körning (Fables rapport); en som missar att lägga tillbaka den tappar texten.~~ | En körning utan ändringar ger tom diff. |
+| 70 | **Schrute** (först) | **Lång text skriven eller inklistrad i fältet kapas inte:** 40 000-taket gäller fil, delning och Skriv åt mig, men inte fältet, och servern nekar längre text. Skriv testet först; stämmer det: kapa och säg det (`SayText.cutLine`). | Test med 40 001 tecken i fältet: samma rad som för en fil, ingen nej-ruta från servern. |
+| 71 | **Schrute** (test) | **Vakt för butikstexterna:** knappnamnen i `docs/appstore/whats-new.md` "What to Test" sa länge **Spela nu** och "eller fota en sida". Ett test som faller när ett namn där inte finns i appen. | Testet listar namnen; grönt mot dagens text. |
+| 72 | **Fable** | **App Store-bilderna visar den gamla appen** (`docs/appstore/sv`, `en`, 10 dec: tre val, Spela nu, mörkt kort). Gör rena bildscener för nio nya: Start, text i fältet, Fota och Kolla texten, spelaren, bandet, Om en timme, frågor, spelat prov, butiken. Engelska scener med engelska prov. Kelly sätter rubrikerna och bygger bilderna. | Scenerna i sv/en utan testdata som inte hör dit. |
+| 73 | **Fable** | **Utan nät sägs samma sak två gånger** på provet: rutan överst och raden "Delas när du är uppkopplad." under frågorna. Behåll rutan. | Bild `repExamOffline`, skrollad till raden. |
+| 74 | **Beslut** (Deangelo) | **Widgeten Nästa prov hör till Fler lägen:** den ser inte elevens vanliga prov, säger "Har du prov snart?" och **Förhör mig** utan prov startar mikrofonläget (`quizFromShortcut`). Val: dölj den i 1.1, låt den visa vanliga prov, eller behåll. | Beslut i `DECISIONS.md`. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -844,3 +849,11 @@ ser tryckbar ut, bandet säger "Lägg till mer", och korten i Skolans prov delar
 - **53 och 61 godkända** i bild (`fable/screens-p42-s53d-c3`, `-s53x-c1`, `-s53a-c2`, simulator).
 - **55, 57, 59 godkända** på testet `P55To59VoiceOverTests` och bygget; VoiceOver inte körd på telefon.
 - Nya: 68–69 (Schrute).
+
+---
+
+### 39. Punkt 62–69 granskade; läget för 1.1 (30 dec)
+- **62–69 godkända.** Sett i bild (simulator): 65 (`fable/screens-p65-a2`, `-ax-a2`), 66 och banderollen utan nät
+  (`p42-s66-c1`). 63 och 68 lästa; 62, 64, 67 och 69 på test och CI. Kamera och VoiceOver inte provade på telefon.
+- **Designen i appen är i stort sett färdig.** Mina senaste fynd är småsaker (73). Därför fem punkter och inte 8–10;
+  jag fyller inte på med påhittat. Det som står kvar finns i rapporten.

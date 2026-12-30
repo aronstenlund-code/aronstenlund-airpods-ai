@@ -21,22 +21,22 @@ Feedback-mejl till Apple fylls i av Aron i App Store Connect och skrivs aldrig h
 
 **What to Test, English**
 > Thanks for testing EarMind! Please try:
-> 1. Type or paste a text, tap Play now and listen in your AirPods. Try Once, For 15 minutes and Until I stop.
-> 2. Tap "or snap a page" and photograph your notes. Check the text before you play it.
-> 3. Record it yourself, and attach a short video. Both are free, and the sound stays on your phone.
-> 4. Add more and play your playlist in order.
-> 5. In an hour: start it, lock the screen and keep your AirPods in.
+> 1. Type or paste a text, tap Play in AirPods and listen. Under Change, try Once, For 15 minutes and Until I stop.
+> 2. Tap Snap and photograph your notes. Check the text before you play it.
+> 3. Under More ways: record it yourself, and attach a short video. Both are free, and the sound stays on your phone.
+> 4. Tap Add another text and play your playlist in order.
+> 5. Change, When?, In an hour: start it, lock the screen and keep your AirPods in.
 > 6. New quiz: take photos of a textbook page, tap Create questions, then press your AirPods for the answer.
 > Purchases in TestFlight are test purchases and cost nothing. Tell us what was hard to understand in
 > Settings › Feedback and suggestions.
 
 **What to Test, svenska**
 > Tack för att du testar EarMind! Prova gärna:
-> 1. Skriv eller klistra in en text, tryck Spela nu och lyssna i dina AirPods. Prova En gång, I en kvart och Tills jag stoppar.
-> 2. Tryck "eller fota en sida" och fota dina anteckningar. Kolla texten innan du spelar den.
-> 3. Spela in själv, och bifoga en kort video. Båda är gratis, och ljudet stannar på din telefon.
-> 4. Lägg till fler och spela ditt band i ordning.
-> 5. Om en timme: starta, lås skärmen och ha dina AirPods i.
+> 1. Skriv eller klistra in en text, tryck Spela i AirPods och lyssna. Prova En gång, I en kvart och Tills jag stoppar under Ändra.
+> 2. Tryck Fota och fota dina anteckningar. Kolla texten innan du spelar den.
+> 3. Under Fler sätt: spela in själv, och bifoga en kort video. Båda är gratis, och ljudet stannar på din telefon.
+> 4. Tryck Lägg till en text till och spela ditt band i ordning.
+> 5. Ändra, När?, Om en timme: starta, lås skärmen och ha dina AirPods i.
 > 6. Nytt prov: fota en sida i boken, tryck Skapa frågor och tryck sedan på dina AirPods för svaret.
 > Köp i TestFlight är testköp och kostar inget. Berätta vad som var svårt att förstå i
 > Inställningar › Feedback och förslag.

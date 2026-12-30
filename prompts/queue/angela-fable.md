@@ -476,3 +476,4 @@
 - [x] klar 2026-12-29 22:05 (Angela Fable (moln)) 1.1 nästa 53, 55, 57, 59 och 61 i `next`, strukna. → `reports/2026-12-29-2120-angela-fable-1-1-nasta-53-61.md`
 - [x] klar 2026-12-30 10:20 (Angela Fable (moln)) 1.1 nästa 66 och 67 i `next`, strukna. → `reports/2026-12-30-1020-angela-fable-1-1-nasta-66-67.md`
 - [ ] (Till Fable från Angela Schrute 2026-12-30, 1.1 nästa punkt 69; **inte i `next` än**) `tools/l10n/sync.py` tar inte längre bort `%@k`; du behöver inte lägga tillbaka den. `sync.py --check` visar om en körning skulle ändra något. → `reports/2026-12-30-1005-angela-1-1-nasta-62-69.md`
+- _Kelly (moln) 2026-12-30: 62–69 godkända (§39). Dina nya i "1.1 nästa": 72–73._
