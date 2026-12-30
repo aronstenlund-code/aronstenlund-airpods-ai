@@ -1,0 +1,114 @@
+name: Apptest D374 (1.1 full run in the Simulator)
+
+# Toby (moln), D374: the whole 1.1 run. `flows`: the app tests that make no real model call (D323) and no ElevenLabs
+# call (D180). `sweep`: a picture of every Debug scene in five looks, pushed to toby/d374-<look> (the artifacts cannot
+# be opened from the cloud sessions). One runner for each of the two jobs, so two machines at most (D217).
+# Manual only; dispatch on toby/next. Simulator only, never a device.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only these ids, space separated (empty = all)"
+        required: false
+        default: ""
+
+concurrency:
+  group: apptest-d374-${{ inputs.only || 'all' }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      flows: ${{ steps.pick.outputs.flows }}
+      sweep: ${{ steps.pick.outputs.sweep }}
+    steps:
+      - id: pick
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          sh = lambda *n: " && ".join(f"bash scripts/apptest/{x}.sh" for x in n)
+          flows = {"ax": "TEST=D367AxTests " + sh("t62"), "t57": sh("t57"), "t58": sh("t58", "t58ui"), "t59": sh("t59"),
+                   "t60": sh("t60"), "t64": sh("t64b", "t64"), "t65": sh("t65b", "t65"), "t66": sh("t66"), "t69": sh("t69"),
+                   "t70": sh("t70"), "t71": sh("t71"), "t72": sh("t72"), "t77": sh("t77"), "t78": sh("t78"), "t80": sh("t80"),
+                   "t81": sh("t81"), "t82": sh("t82"), "t83": sh("t83"), "t84": sh("t84"), "t85": sh("t85"),
+                   "states": sh("states"), "settings": sh("settings_scroll"), "ipad": sh("ipad")}
+          looks = ["sv-light", "en-light", "sv-dark", "sv-largest", "en-largest"]
+          only = os.environ.get("ONLY", "").split()
+          pick = lambda ids: [i for i in ids if not only or i in only] or ["none"]
+          print("flows=" + json.dumps({"include": [{"id": i, "run": flows.get(i, "true")} for i in pick(flows)]}))
+          print("sweep=" + json.dumps({"look": pick(looks)}))
+          PY
+
+  flows:
+    name: flow ${{ matrix.id }}
+    needs: plan
+    runs-on: macos-26
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.plan.outputs.flows) }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Select Xcode 26
+        run: |
+          XCODE_APP="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE_APP"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+      - run: brew install xcodegen
+      - name: ${{ matrix.id }}
+        env:
+          RUN: ${{ matrix.run }}
+        run: eval "$RUN"
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: apptest-d374-${{ matrix.id }}
+          path: |
+            apptest-out
+            !apptest-out/**/*.xcresult
+          if-no-files-found: ignore
+
+  sweep:
+    name: pictures ${{ matrix.look }}
+    needs: plan
+    runs-on: macos-26
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.plan.outputs.sweep) }}
+    steps:
+      - uses: actions/checkout@v5
+        if: matrix.look != 'none'
+      - name: Sweep
+        id: run
+        if: matrix.look != 'none'
+        env:
+          VARIANT: ${{ matrix.look }}
+        run: |
+          XCODE_APP="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
+          sudo xcode-select -s "$XCODE_APP"
+          brew install xcodegen
+          bash scripts/apptest/d374_sweep.sh
+      - name: Push the pictures
+        if: always() && matrix.look != 'none' && steps.run.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOOK: ${{ matrix.look }}
+        run: |
+          set -euo pipefail
+          cd "apptest-out/d374/$LOOK"
+          printf 'run: %s\ncommit: %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > RUN.txt
+          git init -q -b pictures
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "D374 $LOOK ${GITHUB_RUN_ID} [skip ci]"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "pictures:refs/heads/toby/d374-$LOOK"
