@@ -106,12 +106,11 @@ Med VoiceOver når du det trycken gör också på skärmen, utan att trycka på 
 - **På ett prov som är en text:** ställ dig på texten i provet. Där finns en åtgärd för varje del, till exempel **Börja vid del 2** (Start at part 2), som startar uppläsningen där.
 - **Hör du inga åtgärder när du sveper?** Kolla att rotorn står på Åtgärder: vrid med två fingrar på skärmen tills du hör det.
 
-## Widgetar på hemskärmen
+## Widget på hemskärmen
 - **Fortsätt öva** (Keep practicing) är en widget som visar det du höll på med sist, med provets namn och vilken fråga du var på. Tryck på den för att öppna provet i EarMind.
 - **Var det en text i Säg i AirPods:** då står det **Säg i AirPods** (Say in AirPods), och ett tryck öppnar startsidan, där du kan spela texten igen. Själva texten visas aldrig i widgeten.
-- **Nästa prov** (Next quiz) är en widget för **Fler lägen** (More modes). Den visar hur många dagar det är kvar till ditt närmaste prov, din svit (dagar i rad som du har övat) och, i den större storleken, hur redo du är. Provet lägger du till under **Fler lägen** med **Lägg till prov** (Add quiz). **Förhör mig** (Quiz me) på widgeten öppnar EarMind och startar ett förhör där du svarar högt. Då används mikrofonen.
-- **Så lägger du till en widget:** håll fingret på en tom plats på hemskärmen, tryck **Redigera** (Edit) uppe i hörnet och sedan **Lägg till widget** (Add Widget). Sök efter EarMind, välj storlek och tryck **Lägg till widget** igen.
-- Båda finns i två storlekar, liten och mellan. Att ha dem på hemskärmen drar inga krediter.
+- **Så lägger du till den:** håll fingret på en tom plats på hemskärmen, tryck **Redigera** (Edit) uppe i hörnet och sedan **Lägg till widget** (Add Widget). Sök efter EarMind, välj storlek och tryck **Lägg till widget** igen.
+- Den finns i två storlekar, liten och mellan. Att ha den på hemskärmen drar inga krediter.
 - **Kontrollcenter och låsskärmen:** för **Fler lägen** finns också knapparna **Starta EarMind** (Start EarMind), som öppnar appen och börjar lyssna, och **EarMind lyssnar** (EarMind listening), som pausar och fortsätter. Medan EarMind lyssnar syns det på låsskärmen, med knappar för **Pausa** (Pause) och **Avsluta** (End).
 
 ## Krediter

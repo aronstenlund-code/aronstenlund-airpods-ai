@@ -11435,6 +11435,11 @@
 },
 {
 "comment": "",
+"file": "SayViews",
+"key": "Texten har för många rader. EarMind tar med de första %lld."
+},
+{
+"comment": "",
 "file": "SayStart",
 "key": "Lägg till en text till"
 },

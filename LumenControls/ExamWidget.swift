@@ -5,6 +5,7 @@ import WidgetKit
 /// A44 (N2): the nearest exam on the home screen: the days left, the streak, and "Förhör mig" (opens Lumen in the
 /// quiz). Small: the exam and the button. Medium: also how ready the student is (A43). The app writes the snapshot
 /// (`ExamWidgetSnapshot`); the timeline turns over at midnight so the days left stay right without the app.
+/// D373: not in the widget list in 1.1 (`LumenControlsBundle`).
 struct ExamWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: ExamWidgetSnapshot.kind, provider: ExamWidgetProvider()) { entry in

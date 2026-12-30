@@ -52,6 +52,7 @@ on:
       - "testdata/crisis/**"
       # 1.1 nästa, point 33: the app's test reads the help's button names.
       - "docs/HJALP.md"
+      - "docs/appstore/whats-new.md" # point 71: and the store text's
   pull_request:
     # A185 (D300): `paths` with "!" in the place of `paths-ignore`, which cannot take a path back. Everything
     # builds the app, except what is listed with "!" below; the last lines take back the two things under
@@ -97,6 +98,7 @@ on:
       - "testdata/crisis/**"
       # 1.1 nästa, point 33: the app's test reads the help's button names.
       - "docs/HJALP.md"
+      - "docs/appstore/whats-new.md" # point 71: and the store text's
   workflow_dispatch:
 
 concurrency:
