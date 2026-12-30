@@ -837,3 +837,4 @@ See `docs/DECISIONS.md`.
 - _Kelly (moln) 2026-12-29: §37, 54/56/58/60 godkända; nya 62–67 (62: kamerafrågan mot hjälpen)._
 - _Kelly (moln) 2026-12-29: §38, 53–61 godkända; nya 68–69._
 - _Kelly (moln) 2026-12-30: §39, 62–69 godkända; nya 70–74; designen i stort sett färdig, kvar före släpp i rapporten._
+- _Kelly (moln) 2026-12-30 23:10: §41, 70/71/74 godkända; ord för punkt 18 (D375); ny felpunkt 75 (Schrute)._

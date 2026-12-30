@@ -83,6 +83,7 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 72 | **Fable** (Angela Fable tar 30 dec) | **App Store-bilderna visar den gamla appen** (`docs/appstore/sv`, `en`, 10 dec: tre val, Spela nu, mörkt kort). Gör rena bildscener för nio nya: Start, text i fältet, Fota och Kolla texten, spelaren, bandet, Om en timme, frågor, spelat prov, butiken. Engelska scener med engelska prov. Kelly sätter rubrikerna och bygger bilderna. | Scenerna i sv/en utan testdata som inte hör dit. |
 | 73 | ~~**Fable**~~ klar 30 dec (Angela Fable) → `reports/2026-12-30-1920-angela-fable-1-1-nasta-73.md` | ~~**Utan nät sägs samma sak två gånger** på provet: rutan överst och raden "Delas när du är uppkopplad." under frågorna. Behåll rutan.~~ | Bild `repExamOffline`, skrollad till raden. |
 | 74 | ~~**Schrute**~~ klar 30 dec (Angela Schrute; grön 52807470382, landad av Deangelo) → `reports/2026-12-30-1735-angela-1-1-nasta-70-71-74.md` | ~~**Widgeten Nästa prov hör till Fler lägen:** den ser inte elevens vanliga prov, säger "Har du prov snart?" och **Förhör mig** utan prov startar mikrofonläget (`quizFromShortcut`). Val: dölj den i 1.1, låt den visa vanliga prov, eller behåll.~~ | Beslut i `DECISIONS.md`. |
+| 75 | **Schrute** (fel) | **Text som kapas utan att det sägs:** "Skriv text" i Nytt prov skickar bara de första 40 000 tecknen, och en delning från en annan app kapas i tillägget. Visa `SayText.cutLine` på båda (ur Schrutes rapport 30 dec). | Test med 40 001 tecken på båda vägarna: raden syns. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -860,3 +861,9 @@ ser tryckbar ut, bandet säger "Lägg till mer", och korten i Skolans prov delar
 
 ### 40. Punkt 73 granskad (30 dec)
 - **Godkänd** (simulatorbild `fable/screens-p42-s73-c3`, sv/en): utan nät står ingen andra rad om nätet under frågorna. 70–72 och 74 inte landade.
+
+### 41. Punkt 70, 71 och 74 godkända; orden för punkt 18 (D375, 30 dec)
+- **70, 71, 74 godkända** på rapport, test och grönt bygge (52807470382). Ingen bild av den nya raden för många rader.
+- **Orden för 18**, sv: "Tryck 1 gång för svaret på A-nivå." / "Tryck 2 gånger för ett kort svar på A-nivå, en till två meningar."
+  En: "Press once for the long answer." / "Press twice for the short answer, one to two sentences." **Inte "A-level"** på
+  engelska: det är namnet på en brittisk examen. Hjälpen (även rad 90–91) och `HelpService` följer med.
