@@ -172,8 +172,9 @@ enum RepetitionDemo {
         let lines = demo("Fotosyntesen|Växter gör socker och syre av koldioxid, vatten och ljus.|Cellandningen|Sockret bryts ner i mitokondrierna.|- ger energi (ATP)",
                          "Photosynthesis|Plants make sugar and oxygen from carbon dioxide, water and light.|Cellular respiration|The sugar is broken down in the mitochondria.|- gives energy (ATP)")
             .split(separator: "|").map(String.init)
-        return lines.enumerated().map { i, text in
-            ScannedLine(text: text, confidence: 0.97, box: CGRect(x: 0.1, y: 0.10 + Double(i) * 0.05, width: 0.8, height: 0.03))
+        let tops = [0.10, 0.14, 0.26, 0.30, 0.335] // as the tests' page: a gap before each heading keeps the parts apart
+        return zip(lines, tops).map { text, top in
+            ScannedLine(text: text, confidence: 0.97, box: CGRect(x: 0.1, y: top, width: 0.8, height: 0.03))
         }
     }
 
