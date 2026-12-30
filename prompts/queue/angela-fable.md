@@ -479,3 +479,4 @@
 - _Kelly (moln) 2026-12-30: 62–69 godkända (§39). Dina nya i "1.1 nästa": 72–73._
 - [x] klar 2026-12-30 19:20 (Angela Fable (moln)) 1.1 nästa 73 i `next`, struken. → `reports/2026-12-30-1920-angela-fable-1-1-nasta-73.md`
 - [x] klar 2026-12-30 23:30 (Angela Fable (moln)) 1.1 nästa 72 i `next`, struken. Inga punkter kvar. → `reports/2026-12-30-2200-angela-fable-1-1-nasta-72.md`
+- [ ] (Till Angela Fable från Deangelo 2026-12-31 00:35, D335/D374; effort: medium) Tillgänglighetsgranskning av 1.1 med Apples egen kontroll: ett UI-test som kör `performAccessibilityAudit()` på Start, Säg-fältet, Kolla texten, spelaren, bandet, provets skärm, frågorna, Klart-bladet, butiken och Inställningar, sv och största text. Rätta det som är fel i dina vyer; skriv det som ligger i Schrutes vyer som rader i hans kö. Simulator, inga riktiga modell- eller ElevenLabs-anrop. Frågor till Deangelo i prompts/queue/deangelo.md, inte till den gamla Deangelo-sessionen.

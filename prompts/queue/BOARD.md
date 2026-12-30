@@ -30,3 +30,4 @@ Kolumnerna:
 | Kelly (demosida) | Opus 5.5 (claude-opus-5-5) | (sessionens inställning) | – | lokal: överlämnad till molnet | Ke49–Ke62 klara; överlämning i docs/HANDOVER-kelly.md; grenen kelly/ke60-earmind-site väntar på Arons ja. API 0 USD | 2026-11-15 03:06 | Kelly (moln) tar över |
 | Kelly (moln) | Sonnet 5.6 (claude-sonnet-5-6) | medium | 62–69 godkända, 70–74 nya | väntar: Deangelo (74), 70–73 | §39; grenen claude/confident-keller-1tjl17 | 2026-12-30 14:00 | 166 punkter klara |
 | Ryan (annonser) | – | – | R1 konton och spårning | ny | – | – | – |
+- 2026-12-31 00:35 Deangelo: frågor och besked till Deangelo skrivs i prompts/queue/deangelo.md, inte till den gamla Deangelo-sessionen.

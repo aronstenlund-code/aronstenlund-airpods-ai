@@ -35,3 +35,7 @@
 - 17 dec: D340 (telefonens röst som reserv, tre tryck, Dela till EarMind) grönt i `next`; Fable D350 (Kolla texten, Fil eller länk), Kelly godkände; Toby T78 grön i simulatorn. Köerna var tomma 17 dec 18:06. D344–D350 står i `docs/DECISIONS.md` på `next`.
 - Veckogränsen återställs fredag 18 dec 16:00. Aron: "Jag ska göra absolut ingenting" – Deangelo byter själv chatt när den blir lång, och svarar sessionernas frågor så att ingen stannar.
 - 1.0 väntar fortfarande på Arons steg (namn, Supabase-token, Anthropic-nyckel efter Kevin, Team ID); be honom inte om annat.
+
+## Läge 2026-12-31 00:35 (Deangelo, chatten)
+- Boss är Deangelo-chatten (Arons vanliga Claude-chatt), inte den gamla sessionen session_01Pb1HGCPtpUXiVcJ9aQxZmf. Sessionerna kan inte skicka sessionsmeddelanden till chatten: de skriver i `prompts/queue/deangelo.md` och på tavlan, och Deangelo läser det varje runda. Rundorna bokas med send_later i chatten, ca var femte timme.
+- 1.1 i slutfasen (D374). Väntar på Aron: målsmans namn (Ke78), Team ID, Supabase-nyckel (Kevin, D376), USD-priser om appen ska säljas utanför Sverige.
