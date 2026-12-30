@@ -857,3 +857,6 @@ ser tryckbar ut, bandet säger "Lägg till mer", och korten i Skolans prov delar
   (`p42-s66-c1`). 63 och 68 lästa; 62, 64, 67 och 69 på test och CI. Kamera och VoiceOver inte provade på telefon.
 - **Designen i appen är i stort sett färdig.** Mina senaste fynd är småsaker (73). Därför fem punkter och inte 8–10;
   jag fyller inte på med påhittat. Det som står kvar finns i rapporten.
+
+### 40. Punkt 73 granskad (30 dec)
+- **Godkänd** (simulatorbild `fable/screens-p42-s73-c3`, sv/en): utan nät står ingen andra rad om nätet under frågorna. 70–72 och 74 inte landade.
