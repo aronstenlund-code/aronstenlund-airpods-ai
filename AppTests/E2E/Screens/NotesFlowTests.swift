@@ -8,7 +8,7 @@ import XCTest
 /// (the Simulator has no camera; `scripts/apptest/t64.sh` puts `AppTests/E2E/Notes/t64-page.png`, a printed page of
 /// notes, there with `simctl addmedia`) → "Kolla texten" (`noteCheck.sheet`, `noteCheck.text`) → a correction typed
 /// into the text → Klar (`noteCheck.done`) → the round line (`say.round`, "3 stycken · ett varv ca 1 min") and the
-/// parts (`notes.part`) → a tap on part 2 plays from there ("Stycke 2 av 3" on the card) → Stoppa.
+/// parts (`notes.part`) → a tap on part 2 plays from there ("Del 2 av 3" on the card) → Stoppa.
 /// Two passes from the script: Apple's text recognition on the picture (`LUMEN_T64_MOCK` unset) and the pretend page
 /// (`-NoteScanMock 1`, the same text every time). Fake audio only (LUMEN_TEST_HEADER, D180: 0 ElevenLabs). Simulator,
 /// never a device test. Next/previous part, resuming after a restart and the phone's voice on 503 are A172's (part B).
@@ -62,7 +62,7 @@ final class NotesFlowTests: XCTestCase {
         guard section("Kolla texten: det telefonen läste", { checkText() }) else { return }
         guard section("Rätta: en rad till i texten", { correct() }) else { return }
         guard section("Klar: texten i fältet, raden före Spela och styckena", { parts() }) else { return }
-        section(phoneVoicePass ? "Utan röstkrediter: telefonens röst läser stycke 2 (K124)" : "Ett tryck på stycke 2 spelar därifrån (Stycke 2 av 3)",
+        section(phoneVoicePass ? "Utan röstkrediter: telefonens röst läser stycke 2 (K124)" : "Ett tryck på stycke 2 spelar därifrån (Del 2 av 3)",
                 { playFromPartTwo() })
         section("Stoppa", { stop() })
     }
@@ -281,7 +281,7 @@ final class NotesFlowTests: XCTestCase {
             }
             if let playing = playingLine() {
                 firstPlace = firstPlace ?? playing
-                if playing.contains("Stycke 2 av 3") {
+                if playing.contains("Del 2 av 3") {
                     place = playing
                     selected = rows.allElementsBoundByIndex.enumerated().filter { $0.element.isSelected }.map { $0.offset + 1 }
                     break
@@ -317,7 +317,7 @@ final class NotesFlowTests: XCTestCase {
         }
         guard let place else {
             log.append("first playing line: \(firstPlace ?? "-"); labels: \(texts())")
-            return miss("no 'Stycke 2 av 3' on the card's playing line within 75 s")
+            return miss("no 'Del 2 av 3' on the card's playing line within 75 s")
         }
         log.append("the card: \(place)\(firstPlace != place ? " (first seen: \(firstPlace ?? "-"))" : "")")
         var ok = true
@@ -338,7 +338,7 @@ final class NotesFlowTests: XCTestCase {
     /// The Säg card's line while a text plays: "Spelar i AirPods · Adam · Stycke 2 av 3" (A171), never a part's row.
     private func playingLine() -> String? {
         let match = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label BEGINSWITH[c] %@ AND label CONTAINS[c] %@", "Spelar i AirPods", "Stycke ")).firstMatch
+            .matching(NSPredicate(format: "label BEGINSWITH[c] %@ AND label CONTAINS[c] %@", "Spelar i AirPods", "Del ")).firstMatch
         return match.exists ? match.label : nil
     }
 
