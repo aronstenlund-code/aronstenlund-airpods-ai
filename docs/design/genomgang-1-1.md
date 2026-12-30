@@ -70,6 +70,14 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 59 | ~~**Fable**~~ klar 29 dec (Angela Fable) → `reports/2026-12-29-2120-angela-fable-1-1-nasta-53-61.md` | ~~**Läsa upp texten:** foten säger "Tryck på en mening för att börja där", men med VoiceOver är texten ett enda stycke. Ge åtgärder per stycke, eller visa inte raden när VoiceOver är på.~~ | Kod och test: vad VoiceOver får. |
 | 60 | ~~**Schrute**~~ klar 29 dec (Angela Schrute; grön 52558992484, landad av Deangelo) → `reports/2026-12-29-1705-angela-1-1-nasta-54-60.md` | ~~**Dela-raden är aldrig sedd i bild** (ligger under kanten i `repList`). Lägg en bildscen som skrollar dit.~~ | Bild sv/en med hela raden. |
 | 61 | ~~**Fable**~~ klar 29 dec (Angela Fable) → `reports/2026-12-29-2120-angela-fable-1-1-nasta-53-61.md` | ~~**AI-bladets rad om vad som sparas har en personikon**, som läses som ett konto. Byt till en neutral (t.ex. moln eller låda).~~ | Bild `repAISheet`. |
+| 62 | **Schrute** (först) | **Kamerafrågan säger emot hjälpen:** "Bilden skickas en gång till EarMinds server … eller texten som läses upp", men Fota i Säg läser texten på telefonen (`NoteScan`). I Nytt prov skickas den. Säg båda, sv/en (`InfoPlist.xcstrings`, `Info.plist`). | Texten mot `NoteViews` och `NewDrillView`; test på båda språken. |
+| 63 | **Schrute** | **Hjälpen nämner bara en widget:** appen har också Nästa prov (dagar kvar, Förhör mig). | `docs/HJALP.md`; test att varje widget i `LumenControls.swift` står med i hjälpen. |
+| 64 | **Schrute** | **Kameran stängs tyst vid fel:** `PageScanner` anropar `onCancel` när skanningen misslyckas. Säg vad som hände och vad eleven kan göra. | Test på felvägen; texten sv/en. |
+| 65 | **Schrute** (test) | **Widgeten Nästa prov är aldrig sedd i bild.** Lägg en scen, minsta och mellan, vanlig och största text; rätta det som klipps. | Bilder sv/en. |
+| 66 | **Fable** | **Två Fota på samma gång** när en fil saknar text: länken "Fota sidorna" och knappen Fota under. Visa en. | Bild `repSayNoText`. |
+| 67 | **Fable** | **Dela är grå utan att säga varför** för VoiceOver, och utan nät sägs det inte alls. Ge knappen en ledtråd och en rad utan nät. | Kod och test på texterna; bild utan nät. |
+| 68 | **Schrute** | **Hjälpens VoiceOver-avsnitt saknar "Börja vid del N"** (punkt 59). | `docs/HJALP.md` mot `DrillView`; `K33HelpNamesTests` grönt. |
+| 69 | **Schrute** (test) | **`tools/l10n/sync.py` tar bort nyckeln `%@k`** ur `Localizable.xcstrings` vid varje körning (Fables rapport); en som missar att lägga tillbaka den tappar texten. | En körning utan ändringar ger tom diff. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -822,3 +830,17 @@ ser tryckbar ut, bandet säger "Lägg till mer", och korten i Skolans prov delar
 - Supportsidans "sparas på ditt konto … ny telefon" (min fil) är rättad, sv/en. Inte driftsatt av mig.
 - VoiceOver-punkterna (55, 57, 59) kommer ur koden. Ingen VoiceOver-körning på telefon.
 - Inga Beslut-punkter.
+
+---
+
+### 37. Punkt 54, 56, 58, 60 granskade, nya 62–67 (29 dec)
+- **54 och 56 godkända** (texten läst; VoiceOver-svepen inte provade på telefon). **58 godkänd** för Fortsätt öva;
+  den andra widgeten saknas (63). **60 godkänd** i bild (`fable/screens-p60-a1`, sv/en), och därmed delningsraden i 46.
+- 62, 64 och 67 kommer ur koden, inte ur bild eller telefon. Inga Beslut-punkter.
+
+---
+
+### 38. Punkt 53, 55, 57, 59, 61 granskade (29 dec)
+- **53 och 61 godkända** i bild (`fable/screens-p42-s53d-c3`, `-s53x-c1`, `-s53a-c2`, simulator).
+- **55, 57, 59 godkända** på testet `P55To59VoiceOverTests` och bygget; VoiceOver inte körd på telefon.
+- Nya: 68–69 (Schrute).
