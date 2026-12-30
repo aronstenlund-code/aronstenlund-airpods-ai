@@ -310,8 +310,12 @@ final class D367AxTests: XCTestCase {
         launch("repExamOfflineLine", large: false)
         check(any("får kompisarna samma frågor").waitForExistence(timeout: 10), "73: the line about what the friends get")
         check(!any("Delas när du är uppkopplad.").exists, "73: no second line about the network")
-        check(any("Ingen internetanslutning").exists, "73: the box about the network")
         shot("p73")
+        // The scene opens at the share line; the box is at the top of the list, off the screen until scrolled back.
+        let box = any("Ingen internetanslutning")
+        var swipes = 0
+        while !box.waitForExistence(timeout: 3), swipes < 5 { app.swipeDown(); swipes += 1 }
+        check(box.exists, "73: the box about the network")
         app.terminate()
     }
 
