@@ -102,6 +102,8 @@ enum RepetitionDemo {
                                       "repSummary", "repSummaryNone", "repHomeLastPlayed",
                                       // A170: the widget "Fortsätt öva", small and medium (a quiz, a said text, empty)
                                       "widgetPractice",
+                                      // 1.1 nästa, point 65: the widget "Nästa prov"
+                                      "widgetExam",
                                       // A171 (D276, Ke98): notes in Säg i AirPods: the text as parts under the card
                                       // with the line before Spela, and the sheet Kolla texten after a photo (a
                                       // page read, and nothing found)
@@ -1043,6 +1045,7 @@ enum RepetitionDemo {
                 NavigationStack { HomeView(model: listening) }
             // A165 (D263): Spela in själv, a deck's screen as the sheet it is
             case "widgetPractice": WidgetPracticeStage()
+            case "widgetExam": WidgetExamStage()
             // A184: the card in Inställningar with the yes off, and on (the sheet itself comes up over Start)
             // The app's own sheet and its own cover, as they are presented in the app; the sheet about third-party
             // AI comes up in its window above them (staged as the core's question, `AIDisclosureDesk.stageSheet`).
@@ -1243,6 +1246,45 @@ struct WidgetPracticeStage: View {
         PracticeWidgetView(snapshot: snapshot, isMedium: medium)
             .padding(16)
             .frame(width: medium ? 364 : side, height: side)
+            .background(LumenColor.background, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
+    }
+}
+
+/// 1.1 nästa, point 65: the faces of the widget "Nästa prov": iPhone 17 Pro's sizes first, then the smallest iPhone's.
+/// (Its button is the real one and starts a quiz when it is pressed, so the pictures only look at it.)
+struct WidgetExamStage: View {
+    private func exam(_ name: String, days: Int, ready: Int?) -> ExamWidgetSnapshot {
+        ExamWidgetSnapshot(examName: name, examDate: Calendar.current.date(byAdding: .day, value: days, to: Date()),
+                           streak: 12, doneToday: true, readyPct: ready, updatedAt: Date())
+    }
+
+    var body: some View {
+        let short = exam(RepetitionDemo.drill.title, days: 5, ready: 68)
+        let long = exam("Engelska: The Gold Rush", days: 14, ready: nil)
+        ScrollView {
+            VStack(spacing: 12) {
+                HStack(spacing: 20) {
+                    face(short, medium: false)
+                    face(nil, medium: false)
+                }
+                face(short, medium: true)
+                HStack(spacing: 20) {
+                    face(long, medium: false, side: 148)
+                    face(nil, medium: false, side: 148)
+                }
+                face(short, medium: true, side: 148)
+            }
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color(.systemGroupedBackground))
+    }
+
+    private func face(_ snapshot: ExamWidgetSnapshot?, medium: Bool, side: CGFloat = 170) -> some View {
+        ExamWidgetView(snapshot: snapshot, isMedium: medium)
+            .padding(16)
+            .frame(width: medium ? (side == 148 ? 321 : 364) : side, height: side)
             .background(LumenColor.background, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
     }

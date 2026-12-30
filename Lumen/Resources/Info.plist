@@ -46,7 +46,7 @@
 	<key>NSAlarmKitUsageDescription</key>
 	<string>When you ask, EarMind sets timers and alarms. It asks before it sets an alarm.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Take a photo of the page you are studying. The photo is sent once to EarMind's server to make your questions or the text that is read aloud, and EarMind does not save it.</string>
+	<string>Take a photo of the page you are studying. In Say in AirPods the text is read on your phone, and the photo is not sent. When you make a quiz the photo is sent once to EarMind's server to make your questions. EarMind does not save it.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>EarMind uses the microphone when you record your own voice and when you start a listening mode. Recordings stay on your phone. In a listening mode the audio is sent to a speech recognition service to become text, and EarMind does not save the audio. Sleep mode keeps its clips only on your phone.</string>
 	<key>NSMotionUsageDescription</key>

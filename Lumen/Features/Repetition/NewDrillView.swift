@@ -189,6 +189,9 @@ struct NewDrillView: View {
                 isTakingPhotos = false
             } onCancel: {
                 isTakingPhotos = false
+            } onProblem: { line in
+                isTakingPhotos = false
+                problem = line
             }
         } else {
             PagePhotoPicker { image in
@@ -211,7 +214,8 @@ struct NewDrillView: View {
             if let problem { // first, so it is seen without scrolling
                 Section {
                     Text(verbatim: problem)
-                    if !material.isEmpty { Button("Försök igen") { create(correction: nil) } } // A85
+                    // A85. (Not when the camera failed: "try again" is then Fota sidor, not making the questions.)
+                    if !material.isEmpty, problem != PageScanner.problemLine { Button("Försök igen") { create(correction: nil) } }
                 }
             }
 
@@ -445,6 +449,7 @@ struct NewDrillView: View {
     private func takePhotos() {
         let status = AVCaptureDevice.authorizationStatus(for: .video)
         cameraDenied = status == .denied || status == .restricted
+        if problem == PageScanner.problemLine { problem = nil }
         if !cameraDenied { isTakingPhotos = true }
     }
 

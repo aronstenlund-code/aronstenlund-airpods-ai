@@ -2108,6 +2108,10 @@ struct SayInAirPodsField: View {
             isTakingPhotos = false
         } onCancel: {
             isTakingPhotos = false
+        } onProblem: { line in
+            isTakingPhotos = false
+            materialNote = line // read out by the onChange (D366)
+            materialStep = .photo
         }
     }
 

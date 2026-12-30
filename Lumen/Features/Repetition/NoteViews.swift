@@ -108,6 +108,8 @@ struct CheckTextSheet: View {
                 } else if !found {
                     ContentUnavailableView {
                         Label(NoteText.nothingFound, systemImage: "text.viewfinder")
+                    } description: {
+                        if let cameraNote { Text(verbatim: cameraNote) }
                     } actions: {
                         // Kelly (review of A171): air above it, and toned as "Fota en sida till".
                         Button { takeAnother() } label: { Label(NoteText.again, systemImage: "camera") }
@@ -140,10 +142,16 @@ struct CheckTextSheet: View {
                 waiting = taken
             } onCancel: {
                 isTaking = false
+            } onProblem: { line in
+                isTaking = false
+                cameraNote = line
             }
             .ignoresSafeArea()
         }
         .task(id: waiting) { await read() }
+        .onChange(of: cameraNote) { _, note in
+            if let note { AccessibilityNotification.Announcement(note).post() }
+        }
         .interactiveDismissDisabled(found) // a pull does not throw a corrected text away
         .accessibilityIdentifier("noteCheck.sheet")
     }
@@ -310,10 +318,12 @@ struct CheckTextSheet: View {
 struct NoteCamera: View {
     let onPages: ([Data]) -> Void
     let onCancel: () -> Void
+    /// Point 64: the camera failed; the line to show when its sheet is down.
+    let onProblem: (String) -> Void
 
     var body: some View {
         if PageScanner.isAvailable {
-            PageScanner { images in onPages(images.compactMap { ExamMaterials.jpeg($0) }) } onCancel: { onCancel() }
+            PageScanner { images in onPages(images.compactMap { ExamMaterials.jpeg($0) }) } onCancel: { onCancel() } onProblem: { onProblem($0) }
         } else {
             PagePhotoPicker { image in onPages([ExamMaterials.jpeg(image)].compactMap { $0 }) } onCancel: { onCancel() }
         }

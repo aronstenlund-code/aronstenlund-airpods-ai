@@ -13,6 +13,8 @@ import Testing
         "Menyn med tre punkter", "Ljudet görs automatiskt", "Trycken", "1 kredit = 1 tecken nytt ljud.",
         "Spelas inget när skärmen är låst?", "När du har fotat", "Hör du inga åtgärder när du sveper?",
         "Redigera", "Lägg till widget", // the iPhone's own, on the home screen
+        "Börja vid del 2", // "Börja vid del %lld": `theHelpNamesEveryWidget…` and P55To59 look at it
+        "Starta EarMind", "EarMind lyssnar", // the controls' own catalog: `theHelpNamesEveryWidget`
     ]
     /// Where the English on the screen is not the catalog's, or the brackets hold something else.
     static let otherBrackets: [String: String] = [
@@ -60,6 +62,43 @@ import Testing
         // An exception that is no longer in the text is taken off the list.
         let used = Set(Self.names(in: text).map(\.swedish))
         #expect(Self.notButtons.union(Self.otherBrackets.keys).subtracting(used) == [])
+    }
+
+    /// Point 63: everything the widget extension offers, and its name in the help. The live activity has no name; the
+    /// help says that the listening is shown on the lock screen.
+    static let widgets: [String: (help: String, english: String)] = [
+        "ExamWidget": ("Nästa prov", "Next quiz"),
+        "PracticeWidget": ("Fortsätt öva", "Keep practicing"),
+        "StartListeningControl": ("Starta EarMind", "Start EarMind"),
+        "ListeningControl": ("EarMind lyssnar", "EarMind listening"),
+        "ListeningLiveActivity": ("Pausa", "Pause"),
+    ]
+
+    /// The names in the extension's bundle: "ExamWidget() // A44" → ExamWidget.
+    static func bundled(in source: String) -> [String] {
+        guard let start = source.range(of: ": WidgetBundle {"), let end = source.range(of: "\n}", range: start.upperBound..<source.endIndex)
+        else { return [] }
+        return source[start.upperBound..<end.lowerBound].matches(of: /(?m)^\s+(\w+)\(\)/).map { String($0.output.1) }
+    }
+
+    @Test func theHelpNamesEveryWidget() throws {
+        let url = try #require(Bundle(for: Token.self).url(forResource: "LumenControls", withExtension: "swift"))
+        let offered = Self.bundled(in: try String(contentsOf: url, encoding: .utf8))
+        #expect(offered.count >= 5) // the file was read
+        #expect(Set(offered) == Set(Self.widgets.keys)) // a new widget is written in the help, and here
+        let text = try help()
+        for name in offered {
+            guard let widget = Self.widgets[name] else { continue }
+            #expect(text.contains("**\(widget.help)** (\(widget.english))"), "\(name) is not in the help")
+        }
+        // The controls' Swedish names, from the extension's own table.
+        let plugIns = try #require(Bundle.main.builtInPlugInsURL)
+        let table = plugIns.appendingPathComponent("LumenControls.appex/sv.lproj/Localizable.strings")
+        let swedish = try #require(try PropertyListSerialization.propertyList(from: Data(contentsOf: table), format: nil) as? [String: Any])
+        #expect(swedish["Start EarMind"] as? String == "Starta EarMind")
+        #expect(swedish["EarMind listening"] as? String == "EarMind lyssnar")
+        // Point 68: the action's name in the help is the app's.
+        #expect(String(localized: "Börja vid del \(2)") == "Börja vid del 2" && text.contains("**Börja vid del 2** (Start at part 2)"))
     }
 
     /// Point 41: a name of one word is never broken in the widgets; it shrinks on its one line.

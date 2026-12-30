@@ -14200,6 +14200,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Kameran kunde inte fota sidan. Försök igen, eller välj bilder ur bildbiblioteket.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The camera couldn't take the photo. Try again, or choose pictures from your photo library."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kameran kunde inte fota sidan. Försök igen, eller välj bilder ur bildbiblioteket."
+          }
+        }
+      },
+      "comment": "1.1 nästa, point 64: English by Angela Schrute, for Kelly's review."
+    },
     "Kan": {
       "extractionState": "manual",
       "localizations": {
@@ -17017,6 +17035,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Lägg till det i EarMind.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Add it in EarMind."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg till det i EarMind."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Lägg till dokument": {
       "extractionState": "manual",
       "localizations": {
@@ -18974,6 +19010,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nytt svar"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "NÄSTA PROV": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "NEXT QUIZ"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NÄSTA PROV"
           }
         }
       },
@@ -32424,6 +32478,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "pågår"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "redo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ready"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "redo"
           }
         }
       },

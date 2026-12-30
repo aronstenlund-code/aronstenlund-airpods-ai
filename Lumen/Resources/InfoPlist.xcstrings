@@ -75,13 +75,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Take a photo of the page you are studying. The photo is sent once to EarMind's server to make your questions or the text that is read aloud, and EarMind does not save it."
+            "value": "Take a photo of the page you are studying. In Say in AirPods the text is read on your phone, and the photo is not sent. When you make a quiz the photo is sent once to EarMind's server to make your questions. EarMind does not save it."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fota sidan du pluggar på. Bilden skickas en gång till EarMinds server för att göra dina frågor eller texten som läses upp, och EarMind sparar den inte."
+            "value": "Fota sidan du pluggar på. I Säg i AirPods läses texten på telefonen, och bilden skickas inte. När du gör ett prov skickas bilden en gång till EarMinds server för att göra dina frågor. EarMind sparar den inte."
           }
         }
       }

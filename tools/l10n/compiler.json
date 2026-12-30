@@ -11512,6 +11512,51 @@
 "comment": "",
 "file": "PublishViews",
 "key": "Ingen skola heter så. Sök på orten i stället."
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "Svit: 1 dag"
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "Svit: %lld dagar i rad"
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "%lld procent redo"
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "NÄSTA PROV"
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "redo"
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "Har du prov snart?"
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "Lägg till det i EarMind."
+},
+{
+"comment": "",
+"file": "ExamWidgetView",
+"key": "Förhör mig"
+},
+{
+"comment": "",
+"file": "PageScanner",
+"key": "Kameran kunde inte fota sidan. Försök igen, eller välj bilder ur bildbiblioteket."
 }
 ]
 },
@@ -11534,42 +11579,42 @@
 },
 {
 "comment": "",
-"file": "ExamWidget",
+"file": "ExamWidgetView",
 "key": "Svit: 1 dag"
 },
 {
 "comment": "",
-"file": "ExamWidget",
+"file": "ExamWidgetView",
 "key": "Svit: %lld dagar i rad"
 },
 {
 "comment": "",
-"file": "ExamWidget",
+"file": "ExamWidgetView",
 "key": "%lld procent redo"
 },
 {
 "comment": "",
-"file": "ExamWidget",
+"file": "ExamWidgetView",
 "key": "NÄSTA PROV"
 },
 {
 "comment": "",
-"file": "ExamWidget",
+"file": "ExamWidgetView",
 "key": "redo"
 },
 {
 "comment": "",
-"file": "ExamWidget",
+"file": "ExamWidgetView",
 "key": "Har du prov snart?"
 },
 {
 "comment": "",
-"file": "ExamWidget",
+"file": "ExamWidgetView",
 "key": "Lägg till det i EarMind."
 },
 {
 "comment": "",
-"file": "ExamWidget",
+"file": "ExamWidgetView",
 "key": "Förhör mig"
 },
 {

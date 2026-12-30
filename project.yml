@@ -161,6 +161,9 @@ targets:
       # 1.1 nästa, point 33: the help's text; its button names are compared with the app's.
       - path: docs/HJALP.md
         buildPhase: resources
+      # 1.1 nästa, point 63: the list of widgets, which the help must name. Read as text, not compiled here.
+      - path: LumenControls/LumenControls.swift
+        buildPhase: resources
     dependencies:
       - target: Lumen
     settings:

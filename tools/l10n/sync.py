@@ -2,7 +2,7 @@
 For every Swedish text in the code that is looked up in a catalog (a SwiftUI text, a String(localized:) or a key the
 compiler found) and has an English in en.json: the key with `en` (mine: needs_review, for Kelly) and `sv` (the key).
 With the compiler's list the keys are exact (%lld, %@ …); without it the specifiers are guessed and corrected by the
-next run. Entries that already have an English are left alone unless en.json says otherwise for one of mine."""
+next run. `--check` writes nothing and fails when a run would change a catalog. Entries that already have an English are left alone unless en.json says otherwise for one of mine."""
 from __future__ import annotations
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
@@ -20,7 +20,7 @@ def entry(key, english, reviewed=False):
     return e
 
 
-def main(compiler_path=None):
+def main(compiler_path=None, dry=False):
     comp = l10n.compiler_keys(compiler_path)
     en = l10n.load(l10n.EN, {})
     cats = {t: l10n.load(os.path.join(l10n.ROOT, c[0]), None) for t, c in l10n.CATALOGS.items()}
@@ -29,9 +29,15 @@ def main(compiler_path=None):
     produced = {t: set() for t in l10n.CATALOGS}
     for lit in l10n.area_literals(()):
         text = lit.text
-        if text not in en:
-            continue
         ctx = classify.context(lit)
+        if text not in en:
+            # A text the code still looks up keeps its entry when en.json has lost it (1.1 nästa, point 69: the
+            # expression in "\\(number(thousands))k" was reworded, and every run took "%@k" out of the catalog).
+            if ctx == "key" or l10n.is_localized(lit):
+                pat = l10n.pattern(lit.parts)
+                for target in l10n.target_of(lit.file):
+                    produced[target].update(k for k in cats[target]["strings"] if pat.match(k))
+            continue
         en_parts = l10n.parse(en[text])
         pat = l10n.pattern(lit.parts)
         base = os.path.basename(lit.file)[:-6]
@@ -67,14 +73,15 @@ def main(compiler_path=None):
         strings = cats[t]["strings"]
         for key in [k for k, e in strings.items() if e.get("comment") == NOTE and k not in produced[t]]:
             del strings[key]; removed += 1
-    for t, c in l10n.CATALOGS.items():
-        l10n.save_catalog(os.path.join(l10n.ROOT, c[0]), cats[t])
+    if not dry:
+        for t, c in l10n.CATALOGS.items():
+            l10n.save_catalog(os.path.join(l10n.ROOT, c[0]), cats[t])
     print(f"{added} added, {changed} changed, {removed} removed")
     for p in problems:
         print("PROBLEM", p)
-    return 1 if problems else 0
+    return 1 if problems or (dry and added + changed + removed) else 0
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    sys.exit(main(a[a.index("--compiler") + 1] if "--compiler" in a else None))
+    sys.exit(main(a[a.index("--compiler") + 1] if "--compiler" in a else None, "--check" in a))
