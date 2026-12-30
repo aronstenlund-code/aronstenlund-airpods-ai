@@ -334,11 +334,16 @@ final class D367AxTests: XCTestCase {
             launch("repHome", large: false)
             let paste = element("say.paste")
             guard paste.waitForExistence(timeout: 10) else { check(false, "70: no 'Klistra in' for \(what)"); app.terminate(); continue }
+            let enabled = paste.isEnabled
             paste.tap()
             for word in ["Tillåt klistra in", "Allow Paste", "Tillåt"] {
                 let button = springboard.buttons[word]
                 if button.waitForExistence(timeout: 2) { button.tap(); break }
             }
+            // Did anything arrive? Without this a paste the simulator did not do reads as a missing line.
+            pause(2)
+            let value = app.textViews.firstMatch.value as? String ?? "(no text view)"
+            check(value.contains(String(text.prefix(12))), "70: the pasted text is in the field, \(what) (button enabled \(enabled), field starts '\(value.prefix(40))')")
             let line = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
             var swipes = 0
             while !line.waitForExistence(timeout: 5), swipes < 3 { app.swipeUp(); swipes += 1 }

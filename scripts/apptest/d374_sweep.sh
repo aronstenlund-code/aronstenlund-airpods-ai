@@ -49,7 +49,8 @@ for s in $SCENES; do
   xcrun simctl launch --terminate-running-process "$UDID" se.earmind.app -LumenScreenshot "$s" \
     -AppleLanguages "$LANGS" -AppleLocale "$LOCALE" -stt.useCloud NO -consent.ai.answer yes >/dev/null 2>&1
   sleep 5
-  xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q se.earmind.app || DEAD="$DEAD $s"
+  # Not piped into grep -q: with pipefail it closes the pipe early and a running app counts as gone (52852906703).
+  case "$(xcrun simctl spawn "$UDID" launchctl list 2>/dev/null)" in *se.earmind.app*) ;; *) DEAD="$DEAD $s" ;; esac
   xcrun simctl io "$UDID" screenshot --type=jpeg "$OUT/$s.jpg" >/dev/null 2>&1
   sips -Z 1000 "$OUT/$s.jpg" >/dev/null 2>&1 || true
   N=$((N + 1))
