@@ -11512,6 +11512,21 @@
 "comment": "",
 "file": "PublishViews",
 "key": "Ingen skola heter så. Sök på orten i stället."
+},
+{
+"comment": "",
+"file": "DrillView",
+"key": "Delas när du är uppkopplad."
+},
+{
+"comment": "",
+"file": "DrillView",
+"key": "Går att dela när ljudet är klart."
+},
+{
+"comment": "",
+"file": "DrillView",
+"key": "Går att dela när du är uppkopplad."
 }
 ]
 },

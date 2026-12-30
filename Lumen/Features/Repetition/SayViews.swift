@@ -1480,7 +1480,8 @@ struct SayInAirPodsField: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .accessibilityElement(children: .combine)
-                if !isReadingMaterial, materialNote != nil, let materialStep { materialStepButton(materialStep) }
+                // Punkt 66: Fota is in the tools right under, so the line does not offer a second one.
+                if !isReadingMaterial, materialNote != nil, let materialStep, !materialStep.isInToolRow { materialStepButton(materialStep) }
             }
             toolRow
             if let note = compression.note, !isCompressing {
@@ -2535,6 +2536,9 @@ enum SayMaterialStep: Sendable {
         case .settings: String(localized: "Öppna Inställningar")
         }
     }
+
+    /// Punkt 66: the step the tool row already offers (Fota), so it is not shown twice.
+    var isInToolRow: Bool { self == .photo }
 
     var symbol: String {
         switch self {
