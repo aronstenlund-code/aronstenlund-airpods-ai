@@ -82,7 +82,9 @@ import Testing
     }
 
     @Test func theHelpNamesEveryWidget() throws {
-        let url = try #require(Bundle(for: Token.self).url(forResource: "LumenControls", withExtension: "swift"))
+        // The source as it was compiled: the Simulator reads the Mac's files (Xcode copies no .swift as a resource).
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("LumenControls/LumenControls.swift")
         let offered = Self.bundled(in: try String(contentsOf: url, encoding: .utf8))
         #expect(offered.count >= 5) // the file was read
         #expect(Set(offered) == Set(Self.widgets.keys)) // a new widget is written in the help, and here
