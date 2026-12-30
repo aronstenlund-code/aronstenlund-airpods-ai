@@ -10,7 +10,8 @@ struct LumenControlsBundle: WidgetBundle {
         ListeningLiveActivity()
         ListeningControl()
         StartListeningControl()
-        ExamWidget() // A44
+        // D373: ExamWidget (Nästa prov, A44) is not offered in 1.1. It only knows the exams in Fler lägen, and Förhör mig
+        // without an exam starts the microphone. The code stays; the line comes back when it shows the ordinary quizzes.
         PracticeWidget() // A170
     }
 }

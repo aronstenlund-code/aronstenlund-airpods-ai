@@ -1,5 +1,6 @@
 // Only in the LumenScreenTour UI-test target (AppTests/E2E/project-e2e.yml sets the flag), like ScreenTourTests.
 #if LUMEN_SCREEN_TOUR
+import UIKit
 import XCTest
 
 /// D367 (Angela Fable, 2c7e9840), her points in "1.1 nästa", through Debug scenes. Run by
@@ -305,13 +306,46 @@ final class D367AxTests: XCTestCase {
         shot("p66")
         app.terminate()
 
-        launch("repExamOffline", large: false)
-        let line = any("Delas när du är uppkopplad.")
+        // 73 replaced 67's line: without a network the box at the top says it, and under the questions stands the
+        // ordinary line about what the friends get.
+        launch("repExamOfflineLine", large: false)
+        check(any("får kompisarna samma frågor").waitForExistence(timeout: 10), "73: the line about what the friends get")
+        check(!any("Delas när du är uppkopplad.").exists, "73: no second line about the network")
+        shot("p73")
+        // The scene opens at the share line; the box is at the top of the list, off the screen until scrolled back.
+        let box = any("Ingen internetanslutning")
         var swipes = 0
-        while !line.waitForExistence(timeout: 3), swipes < 5 { app.swipeUp(); swipes += 1 }
-        check(line.exists, "67: 'Delas när du är uppkopplad.' without a network")
-        shot("p67")
+        while !box.waitForExistence(timeout: 3), swipes < 5 { app.swipeDown(); swipes += 1 }
+        check(box.exists, "73: the box about the network")
         app.terminate()
+    }
+
+    /// 1.1 nästa, point 70: a list of over 150 lines, and a text of over 40 000 characters, pasted in the field: it is
+    /// cut and the line under the field says so. Nothing is said or played (no server call).
+    func testPoints70() {
+        continueAfterFailure = true
+        summarise()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for (text, words, what) in [
+            ((1...200).map { "ord\($0) betyder sak\($0)" }.joined(separator: "\n"), "för många rader", "200 lines"),
+            (String(repeating: "Fotosyntesen gör socker av ljus. ", count: 1300), "Texten var för lång", "42 900 characters"),
+        ] {
+            UIPasteboard.general.string = text
+            launch("repHome", large: false)
+            let paste = element("say.paste")
+            guard paste.waitForExistence(timeout: 10) else { check(false, "70: no 'Klistra in' for \(what)"); app.terminate(); continue }
+            paste.tap()
+            for word in ["Tillåt klistra in", "Allow Paste", "Tillåt"] {
+                let button = springboard.buttons[word]
+                if button.waitForExistence(timeout: 2) { button.tap(); break }
+            }
+            let line = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
+            var swipes = 0
+            while !line.waitForExistence(timeout: 5), swipes < 3 { app.swipeUp(); swipes += 1 }
+            check(line.exists, "70: the line about the cut text, \(what)")
+            shot("p70")
+            app.terminate()
+        }
     }
 
     func testPoints13to19() {
