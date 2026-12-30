@@ -1127,7 +1127,7 @@ final class RepetitionModel {
         guard !parts.isEmpty else { return nil }
         var drill = saidDrill(for: text, sound: sound)
             ?? Drill.text(title: SaidText.title(text), summary: DrillSummary(subject: "", grade: "", covers: ""),
-                          parts: parts.map { DrillItem.textPart($0, part: .para) })
+                          parts: SaidText.items(text))
         // A136 (K95, K96): the server counts with the style and the voice, so a new sound shows its cost before Spela.
         if drill.serverID == nil { // the voice and the mix are locked on a saved text
             drill.style = sound.style
@@ -1198,7 +1198,7 @@ final class RepetitionModel {
             return store.drill(same.id) ?? same
         }
         var made = Drill.text(title: SaidText.title(text), summary: DrillSummary(subject: "", grade: "", covers: ""),
-                              parts: parts.map { DrillItem.textPart($0, part: .para) })
+                              parts: SaidText.items(text))
         made.audioStarted = false // nothing is asked for or counted until it is started, just below
         made.said = true // A132 (D215): kept as "Senaste" under the field, never as an exam on Start
         made.noteStarts = Self.noteStarts(text) // A171: where its parts begin
@@ -1296,7 +1296,7 @@ final class RepetitionModel {
         guard !parts.isEmpty else { return nil }
         if let same = saidDrill(for: text, sound: sound) { return same }
         var made = Drill.text(title: SaidText.title(text), summary: DrillSummary(subject: "", grade: "", covers: ""),
-                              parts: parts.map { DrillItem.textPart($0, part: .para) })
+                              parts: SaidText.items(text))
         made.audioStarted = false
         made.said = true
         made.noteStarts = Self.noteStarts(text)

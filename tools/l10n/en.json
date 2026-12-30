@@ -1514,6 +1514,7 @@
  "Texten blev inte kortare.": "The text didn't get shorter.",
  "Texten börjar": "The text begins",
  "Texten från delningen ligger i fältet.": "The shared text is in the field.",
+ "Texten har för många rader. EarMind tar med de första \\(lines).": "The text has too many lines. EarMind keeps the first \\(lines).",
  "Texten och ljudet försvinner från alla dina enheter. Kopior som du har delat finns kvar hos de andra.": "The text and the sound disappear from all your devices. Copies you have shared stay with the others.",
  "Texten raderas när vi har läst den. På telefonen sparas de i Historik i högst två år, och du kan radera dem där.": "The text is deleted once we have read it. On the phone they are saved in History for at most two years, and you can delete them there.",
  "Texten räknas som \\(DrillText.questions(counts))": "The text counts as \\(DrillText.questions(counts))",

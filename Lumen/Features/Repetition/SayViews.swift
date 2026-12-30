@@ -150,6 +150,9 @@ enum SayText {
     /// D366: a text longer than the server reads is cut, and the line says so.
     static var cutLine: String { String(localized: "Texten var för lång. EarMind tar med de första 40 000 tecknen.") }
 
+    /// 1.1 nästa, point 70: the server takes a text of at most so many lines.
+    static func cutLinesLine(_ lines: Int) -> String { String(localized: "Texten har för många rader. EarMind tar med de första \(lines).") }
+
     enum Wait: Equatable { case quiet, slow, gaveUp }
 
     /// What Spela shows after this long without an answer (or, with the answer, without any sound yet).
@@ -366,6 +369,29 @@ enum SayShareScreen {
     }
 }
 
+/// 1.1 nästa, point 70: what is written or pasted in the field is cut where the server stops, as a file is, and the line
+/// under the field says so for as long as the cut text stands there.
+struct SayFieldCut: Equatable {
+    /// The text as it was cut.
+    var text: String
+    var line: String
+
+    struct After: Equatable {
+        /// What the field shall hold instead; nil when the text stays as it is.
+        var text: String?
+        var cut: SayFieldCut?
+    }
+
+    @MainActor static func after(_ new: String, cut: SayFieldCut?) -> After {
+        let fitted = SaidText.fitted(new)
+        switch fitted.cut {
+        case .length: return After(text: fitted.text, cut: SayFieldCut(text: fitted.text, line: SayText.cutLine))
+        case .lines(let kept): return After(text: fitted.text, cut: SayFieldCut(text: fitted.text, line: SayText.cutLinesLine(kept)))
+        case nil: return After(text: nil, cut: cut?.text == new ? cut : nil)
+        }
+    }
+}
+
 struct SayInAirPodsField: View {
     let model: RepetitionModel
     /// Ke111 §2: what Start needs to know about the field (the bottom row, the credits in the bar).
@@ -447,6 +473,8 @@ struct SayInAirPodsField: View {
     @State private var link = ""
     @State private var isReadingMaterial = false
     @State private var materialNote: String?
+    /// Point 70: the text in the field was cut.
+    @State private var fieldCut: SayFieldCut?
     /// D366: the next step under `materialNote` when a reading failed (Fota, Försök igen, Inställningar).
     @State private var materialStep: SayMaterialStep?
     /// D366: the reading that failed for want of a network, to run again from Försök igen.
@@ -772,6 +800,7 @@ struct SayInAirPodsField: View {
             Log.repetition.info("Say: Spela \(line, privacy: .public)")
         }
         .onChange(of: text) { _, new in
+            fit(new) // point 70
             refused = nil
             canRetry = false
             compression.edited(new) // A163: an emptied field forgets the original
@@ -2372,12 +2401,21 @@ struct SayInAirPodsField: View {
     /// After what is already there, and never more than the server reads.
     private func add(_ more: String) {
         let joined = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? more : text + "\n" + more
-        text = String(joined.prefix(SaidText.maxChars))
         // D366: a text cut at the most the server reads says so, instead of losing its end without a word.
-        if joined.count > SaidText.maxChars {
-            materialNote = SayText.cutLine
-            materialStep = nil
-        }
+        if !fit(joined) { text = joined }
+    }
+
+    /// Point 70: a text longer than the server takes is cut, however it came into the field. True when it was.
+    @discardableResult
+    private func fit(_ new: String) -> Bool {
+        let after = SayFieldCut.after(new, cut: fieldCut)
+        if let line = fieldCut?.line, after.cut == nil, materialNote == line { materialNote = nil }
+        fieldCut = after.cut
+        guard let kept = after.text else { return false }
+        materialNote = after.cut?.line
+        materialStep = nil
+        text = kept
+        return true
     }
 
     /// "Spela om en timme": the text becomes the band's clip, and the band waits for its time. It is shown where

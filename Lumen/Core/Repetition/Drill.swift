@@ -521,6 +521,96 @@ enum SaidText {
 
     /// The server reads at most this much (K70).
     static let maxChars = 40_000
+    /// 1.1 nästa, point 70: at most this many parts, and characters in a part (`TEXT_LIMITS` on the server). More parts
+    /// are refused, and a longer part is cut there without a word.
+    static let maxParts = 150
+    static let maxPartChars = 1500
+
+    /// What of a text the server takes, and why the rest was left out.
+    struct Fitted: Equatable, Sendable {
+        enum Cut: Equatable, Sendable {
+            case length
+            /// How many lines were kept.
+            case lines(Int)
+        }
+        var text: String
+        var cut: Cut?
+    }
+
+    /// The text, or as much from its beginning as the server takes. Counted as the server counts (UTF-16).
+    static func fitted(_ text: String) -> Fitted {
+        var kept = text
+        var cut: Fitted.Cut?
+        if kept.utf16.count > maxChars {
+            var units = maxChars
+            var end = kept.utf16.index(kept.startIndex, offsetBy: units)
+            while units > 0, String.Index(end, within: kept) == nil { // never inside a character
+                units -= 1
+                end = kept.utf16.index(kept.startIndex, offsetBy: units)
+            }
+            kept = String(kept[..<end])
+            cut = .length
+        }
+        guard parts(kept).reduce(0, { $0 + pieces($1).count }) > maxParts else { return Fitted(text: kept, cut: cut) }
+        var lines: [String] = []
+        var sent = 0
+        var read = 0
+        for raw in kept.replacingOccurrences(of: "\r\n", with: "\n").components(separatedBy: .newlines) {
+            if let line = parts(raw).first {
+                sent += pieces(line).count
+                if sent > maxParts { break }
+                read += 1
+            }
+            lines.append(raw)
+        }
+        while let last = lines.last, parts(last).isEmpty { lines.removeLast() }
+        return Fitted(text: lines.joined(separator: "\n"), cut: .lines(read))
+    }
+
+    /// A line as the server takes it: whole, or divided after a sentence (else at a space) when it is too long.
+    static func pieces(_ line: String) -> [String] {
+        guard line.utf16.count > maxPartChars else { return [line] }
+        var out: [String] = []
+        var rest = Substring(line)
+        while rest.utf16.count > maxPartChars {
+            var used = 0
+            var end = rest.startIndex
+            var space: String.Index?
+            var sentence: String.Index?
+            var before: Character?
+            for i in rest.indices {
+                let size = rest[i].utf16.count
+                if used + size > maxPartChars {
+                    if rest[i].isWhitespace { space = i } // the word before ends right at the limit
+                    break
+                }
+                if rest[i].isWhitespace {
+                    space = i
+                    if let before, ".!?…".contains(before) { sentence = i }
+                }
+                before = rest[i]
+                used += size
+                end = rest.index(after: i)
+            }
+            let at = [sentence, space, end].compactMap { $0 }.first { $0 > rest.startIndex } ?? rest.index(after: rest.startIndex)
+            out.append(rest[..<at].trimmingCharacters(in: .whitespaces))
+            rest = rest[at...].drop(while: \.isWhitespace)
+        }
+        if !rest.isEmpty { out.append(String(rest)) }
+        return out
+    }
+
+    /// The text's lines as the exam's parts. A line in several pieces is still one line (`Drill.textLines`, D341).
+    static func items(_ text: String) -> [DrillItem] {
+        parts(text).flatMap { line in
+            pieces(line).enumerated().map { index, piece in
+                var item = DrillItem.textPart(piece, part: .para)
+                if index > 0 { item.continues = true }
+                return item
+            }
+        }
+    }
+
     /// A136 (K95): the server takes a style of at most this many characters.
     static let maxStyleChars = 80
 

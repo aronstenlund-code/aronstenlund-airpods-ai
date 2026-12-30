@@ -28605,6 +28605,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Texten har för många rader. EarMind tar med de första %lld.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The text has too many lines. EarMind keeps the first %lld."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texten har för många rader. EarMind tar med de första %lld."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Texten och ljudet försvinner från alla dina enheter. Kopior som du har delat finns kvar hos de andra.": {
       "extractionState": "manual",
       "localizations": {

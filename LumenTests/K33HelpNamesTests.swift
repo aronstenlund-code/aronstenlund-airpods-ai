@@ -67,14 +67,16 @@ import Testing
     /// Point 63: everything the widget extension offers, and its name in the help. The live activity has no name; the
     /// help says that the listening is shown on the lock screen.
     static let widgets: [String: (help: String, english: String)] = [
-        "ExamWidget": ("Nästa prov", "Next quiz"),
         "PracticeWidget": ("Fortsätt öva", "Keep practicing"),
         "StartListeningControl": ("Starta EarMind", "Start EarMind"),
         "ListeningControl": ("EarMind lyssnar", "EarMind listening"),
         "ListeningLiveActivity": ("Pausa", "Pause"),
     ]
 
-    /// The names in the extension's bundle: "ExamWidget() // A44" → ExamWidget.
+    /// D373: in the code but not offered, and so not in the help either.
+    static let hiddenWidgets = ["ExamWidget": "Nästa prov"]
+
+    /// The names in the extension's bundle: "PracticeWidget() // A170" → PracticeWidget.
     static func bundled(in source: String) -> [String] {
         guard let start = source.range(of: ": WidgetBundle {"), let end = source.range(of: "\n}", range: start.upperBound..<source.endIndex)
         else { return [] }
@@ -86,12 +88,15 @@ import Testing
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("LumenControls/LumenControls.swift")
         let offered = Self.bundled(in: try String(contentsOf: url, encoding: .utf8))
-        #expect(offered.count >= 5) // the file was read
+        #expect(offered.count >= 4) // the file was read
         #expect(Set(offered) == Set(Self.widgets.keys)) // a new widget is written in the help, and here
         let text = try help()
         for name in offered {
             guard let widget = Self.widgets[name] else { continue }
             #expect(text.contains("**\(widget.help)** (\(widget.english))"), "\(name) is not in the help")
+        }
+        for (name, title) in Self.hiddenWidgets {
+            #expect(!offered.contains(name) && !text.contains("**\(title)**"), "\(name) is hidden (D373)")
         }
         // The controls' Swedish names, from the extension's own table.
         let plugIns = try #require(Bundle.main.builtInPlugInsURL)
