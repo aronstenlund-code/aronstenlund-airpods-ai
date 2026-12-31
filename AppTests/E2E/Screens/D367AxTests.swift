@@ -342,8 +342,10 @@ final class D367AxTests: XCTestCase {
             }
             // Did anything arrive? Without this a paste the simulator did not do reads as a missing line.
             pause(2)
-            let value = app.textViews.firstMatch.value as? String ?? "(no text view)"
-            check(value.contains(String(text.prefix(12))), "70: the pasted text is in the field, \(what) (button enabled \(enabled), field starts '\(value.prefix(40))')")
+            // Either kind of field, and no crash when neither is there (52930425843): the message then says what is.
+            let field = [app.textViews.firstMatch, app.textFields.firstMatch].first { $0.exists }
+            let value = field?.value as? String ?? "(no field; app state \(app.state.rawValue), buttons \(app.buttons.allElementsBoundByIndex.prefix(8).map(\.label)))"
+            check(value.contains(String(text.prefix(12))), "70: the pasted text is in the field, \(what) (button enabled \(enabled), field starts '\(value.prefix(300))')")
             let line = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
             var swipes = 0
             while !line.waitForExistence(timeout: 5), swipes < 3 { app.swipeUp(); swipes += 1 }

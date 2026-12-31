@@ -22,7 +22,10 @@ def block(path, start):
     while depth:
         depth += {'[': 1, ']': -1}.get(s[j], 0); j += 1
     return re.sub(r'//.*', '', s[i:j])
-names = re.findall(r'"(\w+)"', block('Lumen/Features/Design/RepetitionScreenshots.swift', 'static let scenes: Set<String> = ['))
+swift = 'Lumen/Features/Design/RepetitionScreenshots.swift'
+# The set is `Set(appStoreScenes.keys).union([...])` since 1.1 nästa 72: the list, then the appStore names.
+names = re.findall(r'"(\w+)"', block(swift, 'static let scenes: Set<String> = Set(appStoreScenes.keys).union(['))
+names += re.findall(r'"(appStore\w+)"\s*:', open(swift).read())
 old = re.search(r'ALL="([^"]+)"', open('.github/workflows/screenshots.yml').read()).group(1).split()
 print(' '.join(dict.fromkeys(names + old)))
 PY

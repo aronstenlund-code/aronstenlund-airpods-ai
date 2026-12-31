@@ -1768,7 +1768,7 @@ final class SayEasyFlowTests: XCTestCase {
     /// 50474951862), so the first try taps its right part.
     private func choiceElement(_ id: String) -> XCUIElement? {
         let direct = element(id)
-        if direct.waitForExistence(timeout: 2), direct.isHittable { return direct }
+        if direct.waitForExistence(timeout: 2), onScreen(direct), direct.isHittable { return direct }
         let menu = element("say.choice.material")
         guard menu.waitForExistence(timeout: 6) else { log.append("no say.choice.material (Fler sätt)"); return nil }
         let label = id == "say.choice.video" ? "Bifoga en video" : "Spela in"
@@ -1776,11 +1776,17 @@ final class SayEasyFlowTests: XCTestCase {
         for n in 1...3 {
             if n == 2 { menu.tap() } else { menu.coordinate(withNormalizedOffset: CGVector(dx: n == 1 ? 0.85 : 0.3, dy: 0.5)).tap() }
             log.append("TAP Fler sätt (say.choice.material '\(menu.label)', try \(n))")
-            if direct.waitForExistence(timeout: 2), direct.isHittable { return direct }
-            if byLabel.exists, byLabel.isHittable { return byLabel }
+            if direct.waitForExistence(timeout: 2), onScreen(direct), direct.isHittable { return direct }
+            if byLabel.exists, onScreen(byLabel), byLabel.isHittable { return byLabel }
         }
         log.append("Fler sätt opened no menu with \(id); texts: \(texts())")
         return nil
+    }
+
+    /// isHittable itself fails the test on an element with no place on the screen (52930425843), so look first.
+    private func onScreen(_ element: XCUIElement) -> Bool {
+        let frame = element.frame
+        return !frame.isEmpty && app.windows.firstMatch.frame.contains(CGPoint(x: frame.midX, y: frame.midY))
     }
 
     private func addMore(_ kind: String) -> Bool {
