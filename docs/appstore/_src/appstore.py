@@ -26,29 +26,29 @@ W, H = 1320, 2868
 # (scen, rubrik, rad under) per språk. Ke90 (D253, D259, D262, D263): engelska först. Inget om låst skärm (D209) och
 # inget om 5 000 välkomstkrediter (D239). Sista bilden Spela in själv (A165, repOwnDeck).
 # Bild 8 aktiveringsordet: scenen listeningActivation (Angela Schrute, A166). Ke95: alla tio i samma körning.
+# Ke (D374, 2026-12-31): Fables nio butiksscener (punkt 72). "Om en timme" bara om provet med låst skärm gått igenom (D281).
 SHOTS = {
-    # Ke105 (D280/D281/D287): nya Säg i AirPods först. Fler lägen pausade (D276) → ingen bild på aktiveringsordet.
     "en": [
-        ("repSayStart", "What do you want to hear?", "Type it, record it or attach a video."),
-        ("repSaySimple", "Type or paste.", "Or tap Write it for me."),
-        ("repSayRecord", "Record it yourself.", "Your own voice, free."),
-        ("repSayVideo", "Attach a video.", "We take out the sound. The video stays on your phone."),
-        ("repSayBand", "Make a playlist.", "Add more and play them in order."),
-        ("repSayOnCard", "In your AirPods.", "Once, or again and again."),
-        ("repSayLater", "In an hour.", "It starts by itself. Keep your AirPods in."),  # bara om Arons prov gått igenom (D281)
-        ("repPlayAnswer", "Study for a quiz.", "Press for the answer."),
-        ("repShop", "Start free.", "1,500 credits are included every month."),
+        ("appStoreStart", "What do you want to hear?", "Type it, paste it or snap it."),
+        ("appStoreText", "Your notes, in your ear.", "Type or paste, then tap Play in AirPods."),
+        ("appStoreSnap", "Snap your notes.", "Check the text, then play it."),
+        ("appStorePlayer", "In your AirPods.", "Once, or again and again."),
+        ("appStoreBand", "Make a playlist.", "Add more and play them in order."),
+        ("appStoreLater", "In an hour.", "It starts by itself. Keep your AirPods in."),
+        ("appStoreQuestions", "Study for a quiz.", "Questions with answers, one press away."),
+        ("appStorePlayed", "Practice what\u2019s hard.", "Go again with the ones you asked about."),
+        ("appStoreShop", "Start free.", "1,500 credits are included every month."),
     ],
     "sv": [
-        ("repSayStart", "Vad vill du höra i örat?", "Skriv det, spela in eller bifoga en video."),
-        ("repSaySimple", "Skriv eller klistra in.", "Eller tryck Skriv åt mig."),
-        ("repSayRecord", "Spela in själv.", "Din egen röst, gratis."),
-        ("repSayVideo", "Bifoga en video.", "Vi tar ut ljudet. Videon stannar på din telefon."),
-        ("repSayBand", "Gör ett band.", "Lägg till fler och spela dem i ordning."),
-        ("repSayOnCard", "I dina AirPods.", "En gång, eller om och om igen."),
-        ("repSayLater", "Om en timme.", "Det börjar av sig självt. Ha dina AirPods i."),
-        ("repPlayAnswer", "Plugga inför provet.", "Tryck för svaret."),
-        ("repShop", "Börja gratis.", "1\u00a0500 krediter ingår varje månad."),
+        ("appStoreStart", "Vad vill du höra i örat?", "Skriv, klistra in eller fota."),
+        ("appStoreText", "Dina anteckningar i örat.", "Skriv eller klistra in och tryck Spela i AirPods."),
+        ("appStoreSnap", "Fota dina anteckningar.", "Kolla texten och spela den."),
+        ("appStorePlayer", "I dina AirPods.", "En gång, eller om och om igen."),
+        ("appStoreBand", "Gör ett band.", "Lägg till mer och spela i ordning."),
+        ("appStoreLater", "Om en timme.", "Det börjar av sig självt. Ha dina AirPods i."),
+        ("appStoreQuestions", "Plugga inför provet.", "Frågor med svar, ett tryck bort."),
+        ("appStorePlayed", "Öva på det svåra.", "Kör igen med dem du bad om svaret på."),
+        ("appStoreShop", "Börja gratis.", "1\u00a0500 krediter ingår varje månad."),
     ],
 }[LANG]
 

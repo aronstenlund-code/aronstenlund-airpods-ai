@@ -839,3 +839,4 @@ See `docs/DECISIONS.md`.
 - _Kelly (moln) 2026-12-29: §38, 53–61 godkända; nya 68–69._
 - _Kelly (moln) 2026-12-30: §39, 62–69 godkända; nya 70–74; designen i stort sett färdig, kvar före släpp i rapporten._
 - _Kelly (moln) 2026-12-30 23:10: §41, 70/71/74 godkända; ord för punkt 18 (D375); ny felpunkt 75 (Schrute)._
+- _Kelly (moln) 2026-12-31: §42, 72 godkänd; nya App Store-bilder sv/en byggda av 1.1, inte uppladdade._

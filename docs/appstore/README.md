@@ -13,22 +13,20 @@ Rubrik ovanför en oförändrad skärmbild ur appen (Apple-stil, D160): grå bak
 
 | # | Scen | English | Svenska |
 |---|---|---|---|
-| 1 | `repSayStart` | **What do you want to hear?** Type it, record it or attach a video. | **Vad vill du höra i örat?** Skriv det, spela in eller bifoga en video. |
-| 2 | `repSaySimple` | **Type or paste.** Or tap Write it for me. | **Skriv eller klistra in.** Eller tryck Skriv åt mig. |
-| 3 | `repSayRecord` | **Record it yourself.** Your own voice, free. | **Spela in själv.** Din egen röst, gratis. |
-| 4 | `repSayVideo` | **Attach a video.** We take out the sound. The video stays on your phone. | **Bifoga en video.** Vi tar ut ljudet. Videon stannar på din telefon. |
-| 5 | `repSayBand` | **Make a playlist.** Add more and play them in order. | **Gör ett band.** Lägg till fler och spela dem i ordning. |
-| 6 | `repSayOnCard` | **In your AirPods.** Once, or again and again. | **I dina AirPods.** En gång, eller om och om igen. |
-| 7 | `repSayLater` | **In an hour.** It starts by itself. Keep your AirPods in. | **Om en timme.** Det börjar av sig självt. Ha dina AirPods i. |
-| 8 | `repPlayAnswer` | **Study for a quiz.** Press for the answer. | **Plugga inför provet.** Tryck för svaret. |
-| 9 | `repShop` | **Start free.** 1,500 credits are included every month. | **Börja gratis.** 1 500 krediter ingår varje månad. |
+| 1 | `appStoreStart` | **What do you want to hear?** Type it, paste it or snap it. | **Vad vill du höra i örat?** Skriv, klistra in eller fota. |
+| 2 | `appStoreText` | **Your notes, in your ear.** Type or paste, then tap Play in AirPods. | **Dina anteckningar i örat.** Skriv eller klistra in och tryck Spela i AirPods. |
+| 3 | `appStoreSnap` | **Snap your notes.** Check the text, then play it. | **Fota dina anteckningar.** Kolla texten och spela den. |
+| 4 | `appStorePlayer` | **In your AirPods.** Once, or again and again. | **I dina AirPods.** En gång, eller om och om igen. |
+| 5 | `appStoreBand` | **Make a playlist.** Add more and play them in order. | **Gör ett band.** Lägg till mer och spela i ordning. |
+| 6 | `appStoreLater` | **In an hour.** It starts by itself. Keep your AirPods in. | **Om en timme.** Det börjar av sig självt. Ha dina AirPods i. |
+| 7 | `appStoreQuestions` | **Study for a quiz.** Questions with answers, one press away. | **Plugga inför provet.** Frågor med svar, ett tryck bort. |
+| 8 | `appStorePlayed` | **Practice what’s hard.** Go again with the ones you asked about. | **Öva på det svåra.** Kör igen med dem du bad om svaret på. |
+| 9 | `appStoreShop` | **Start free.** 1,500 credits are included every month. | **Börja gratis.** 1 500 krediter ingår varje månad. |
 
-**Ke105 (2026-12-01), slutliga:** bilderna följer nya Säg i AirPods (D280/D281/D287) och Fables Ke104 (en fylld
-knapp, stor fråga, kantade val) från main `a75bdb17`.
-- **Bild 7 ("In an hour")** bara om Arons prov med låst skärm har gått igenom (D281, morgonprov D1–D4); annars stryks den.
-- Skriv åt mig-bladet är inte med: Simulatorns tangentbordstips ("Speed up your typing …") ligger över det.
-- Aktiveringsordet har ingen bild längre (Fler lägen pausade, D276).
-Rådata: grenen `kelly/appstore-shots-ke105` (körning 46721086791).
+**D374 (2026-12-31):** nya bilder av 1.1 (Fables nio butiksscener, `next` 61c51d86, körning 52884156490, grenen
+`kelly/appstore-shots-d374`, 1320 × 2868). **Inget uppladdat.** Bild 6 ("Om en timme") bara om Arons prov med låst skärm
+har gått igenom (D281). De engelska bilderna visar priser i kronor; dollarpriser är inte beslutade. Raderna om Ke-bilder
+längre ner gäller de gamla 1.0-bilderna.
 
 ## 2. Texter, English (primärt språk; tecken räknade med Python)
 | Field | Limit | Text | Chars |
@@ -203,7 +201,7 @@ Mot `granskning.md` §1 och dagens main. [V] i koden eller beslut, [S] sett i Si
 
 ## Göra om bilderna
 ```
-gh workflow run kelly-appstore-shots.yml --ref main -f branch=kelly/appstore-shots-ke105 -f languages="en sv" -f screens="repSayStart repSaySimple repSayRecord repSayVideo repSayBand repSayOnCard repSayLater repPlayAnswer repShop"
+gh workflow run kelly-appstore-shots.yml --ref next -f branch=kelly/appstore-shots-d374 -f languages="en sv" -f screens="appStoreStart appStoreText appStoreSnap appStorePlayer appStoreBand appStoreLater appStoreQuestions appStorePlayed appStoreShop"
 python3 -I docs/appstore/_src/appstore.py <mapp med bilderna> en
 python3 -I docs/appstore/_src/appstore.py <mapp med bilderna> sv
 ```

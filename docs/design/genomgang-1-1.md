@@ -867,3 +867,7 @@ ser tryckbar ut, bandet säger "Lägg till mer", och korten i Skolans prov delar
 - **Orden för 18**, sv: "Tryck 1 gång för svaret på A-nivå." / "Tryck 2 gånger för ett kort svar på A-nivå, en till två meningar."
   En: "Press once for the long answer." / "Press twice for the short answer, one to two sentences." **Inte "A-level"** på
   engelska: det är namnet på en brittisk examen. Hjälpen (även rad 90–91) och `HelpService` följer med.
+
+### 42. Punkt 72 godkänd; App Store-bilderna byggda (31 dec)
+- **Godkänd** (simulator, sv/en): rätt språk, inga fel- eller väntrader. Nio bilder × två språk i `docs/appstore/sv` och `en`
+  med nya rubriker (`docs/appstore/README.md` §1). Inget uppladdat.
