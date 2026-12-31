@@ -871,6 +871,7 @@ struct SayInAirPodsField: View {
                     // A175 (D286): when the phone's own model wrote (the server's was down), the line says so.
                     let line = writer.note ?? SayStartText.written
                     materialNote = line // read out by the onChange below (D366)
+                    materialStep = nil // punkt 80 (Oscar L6): no old step button under the new line
                 }
             }
         }
@@ -2338,8 +2339,8 @@ struct SayInAirPodsField: View {
                 materialStep = .photo // D366: the pages can always be photographed
                 return
             }
-            await reading { try await model.maker.documentText(docx: data) } // iOS cannot read Word; the server does
-            if materialNote == nil { serverReads = SayShareText.documentIsReadByServer } // D353 (Kelly §5)
+            // iOS cannot read Word; the server does, and the line says so (D353, Kelly §5)
+            await reading(serverLine: SayShareText.documentIsReadByServer) { try await model.maker.documentText(docx: data) }
             return
         }
         if let text = try? DocumentText.read(url) {
@@ -2363,8 +2364,7 @@ struct SayInAirPodsField: View {
             materialStep = nil // D366: Klistra in stands right under the line
             return
         }
-        await reading { try await model.maker.fetchPage(address).text }
-        if materialNote == nil { serverReads = SayShareText.linkIsReadByServer } // D353 (Kelly §5)
+        await reading(serverLine: SayShareText.linkIsReadByServer) { try await model.maker.fetchPage(address).text } // D353
     }
 
     /// Runs one reading with "Läser materialet …", then puts the text in the field or says why not.
@@ -2389,20 +2389,27 @@ struct SayInAirPodsField: View {
 
     /// D366: every way it fails says what happened and the next step: without a network Försök igen (the same
     /// reading again); a page that could not be read points at Klistra in, the control right under the line.
-    private func reading(_ work: @escaping @MainActor () async throws -> String) async {
+    /// Punkt 80 (Oscar L6): `serverLine` ("läses av EarMinds server", D353) is set when the reading worked, also when
+    /// the text was cut and also when it worked on Försök igen.
+    private func reading(serverLine: String? = nil, _ work: @escaping @MainActor () async throws -> String) async {
         isReadingMaterial = true
         materialNote = nil
         materialStep = nil
         retryReading = nil
         do {
             let read = try await work()
-            if read.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { materialNote = FetchedPage.unreadableLine } else { add(read) }
+            if read.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                materialNote = FetchedPage.unreadableLine
+            } else {
+                add(read)
+                if let serverLine { serverReads = serverLine }
+            }
         } catch DrillMakingError.refused(let message) {
             materialNote = message // the server's own Swedish words (a blocked address, too big, not text …)
         } catch DrillMakingError.offline {
             materialNote = NetworkStatus.noNetworkLine
             materialStep = .retry
-            retryReading = { await reading(work) }
+            retryReading = { await reading(serverLine: serverLine, work) }
         } catch {
             materialNote = FetchedPage.unreadableLine
         }

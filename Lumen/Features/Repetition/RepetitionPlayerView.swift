@@ -57,8 +57,15 @@ struct RepetitionPlayerView: View {
     private func compactLine(_ player: RepetitionPlayer) -> some View {
         Group {
             if player.isPaused {
-                if player.pausedForLostOutput { Text(verbatim: PlayerLook.lostOutputNext) } // Kelly §25b
-                else { Text("Tryck på AirPods för att fortsätta") }
+                if player.pausedForLostOutput {
+                    // Kelly §25b; punkt 80 (Oscar L6): the title first, so "dem" has something to point at, and
+                    // VoiceOver hears it as in the usual player.
+                    VStack(spacing: 6) {
+                        Text(verbatim: PlayerLook.lostOutputTitle)
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(LumenColor.secondaryText)
+                        Text(verbatim: PlayerLook.lostOutputNext)
+                    }
+                } else { Text("Tryck på AirPods för att fortsätta") }
             } else {
                 switch player.phase {
                 case .thinking:
@@ -83,6 +90,9 @@ struct RepetitionPlayerView: View {
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity)
+        .onChange(of: player.pausedForLostOutput, initial: true) { _, lost in // punkt 80, as `status`
+            if lost { AccessibilityNotification.Announcement(PlayerLook.lostOutputTitle).post() }
+        }
     }
 
     /// The question and what happens now scroll when they are taller than the screen; the presses and Avsluta stay
