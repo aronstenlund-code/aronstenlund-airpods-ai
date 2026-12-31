@@ -160,7 +160,8 @@ struct TroubleE2ETests {
             out.notes.append("state \(model.state.label), card \(model.problem.map { "\($0): \($0.text) [\($0.actionTitle ?? "-")]" } ?? "none")")
             if !paused { wrong.append("did not pause (\(model.state.label))") }
             if model.problem != .airPodsLostPaused { wrong.append("card \(String(describing: model.problem)), not airPodsLostPaused") }
-            if model.problem?.actionTitle != "Lyssna vidare" { wrong.append("the card's button is \(model.problem?.actionTitle ?? "-"), not Lyssna vidare") }
+            // Kelly Ke95 (3): the card has no button of its own; the footer's "Lyssna igen" is the way on.
+            if let title = model.problem?.actionTitle { wrong.append("the card has a button of its own: \(title)") }
             model.act(on: .airPodsLostPaused)
             let on = await waitFor { model.isListening }
             out.notes.append("after Lyssna vidare: \(model.state.label), card \(model.problem.map { "\($0)" } ?? "none"), line \(model.listeningCondition.map { $0.line } ?? "none")")
