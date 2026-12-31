@@ -1049,7 +1049,7 @@ final class SayEasyFlowTests: XCTestCase {
             if let line = cardLine(), let place = Self.clip(in: line) {
                 of = place.of
                 if order.last != place.clip { order.append(place.clip); log.append("card: \(line)") }
-                if order.count >= 4, order.prefix(3) == [1, 2, 3], order[3] == 1 { break }
+                if Self.goesRound(order) { break }
             }
             pause(0.15)
         }
@@ -1068,10 +1068,15 @@ final class SayEasyFlowTests: XCTestCase {
         }
         shoot("bandet-spelar")
         if of != 3 { ok = miss("the card says 'of \(of)', not 3") }
-        if order.prefix(3) != [1, 2, 3] { ok = miss("the clips played as \(order), not 1, 2, 3") }
-        if !(order.count >= 4 && order[3] == 1) { ok = miss("the band did not begin again with Klipp 1 (I en kvart): \(order)") }
+        // Run 53010721123: the first look came at Klipp 2 ("2, 3, 1, 2, …"). The loop is what counts: 1, 2, 3, 1
+        // somewhere in what was seen.
+        if !Self.goesRound(order) { ok = miss("the band did not go 1, 2, 3 and 1 again (I en kvart): \(order)") }
         stopPlaying()
         return ok
+    }
+
+    private static func goesRound(_ order: [Int]) -> Bool {
+        order.indices.dropLast(3).contains { order[$0...($0 + 3)] == [1, 2, 3, 1] }
     }
 
     private func inTwoMinutes() -> Bool {

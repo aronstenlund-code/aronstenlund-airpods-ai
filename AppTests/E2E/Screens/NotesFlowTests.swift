@@ -188,7 +188,8 @@ final class NotesFlowTests: XCTestCase {
         log.append("read on the phone:\n\(read)\n--")
         log.append("lines on the sheet: \(texts())")
         var ok = true
-        if find(["Läst på telefonen. Bilden sparas inte."]) == nil { ok = miss("no line 'Läst på telefonen. Bilden sparas inte.'") }
+        // Ke111 §8: the line is "Bilden sparas inte.", with the sentence about the dots after it in the same text.
+        if find(["Bilden sparas inte*"]) == nil { ok = miss("no line 'Bilden sparas inte.'") }
         if find(["1 sida"]) == nil { note("no '1 sida' on the sheet") }
         if element("noteCheck.another").exists == false { ok = miss("no 'Fota en sida till' (noteCheck.another)") }
         let expected = pretend ? ["Fotosyntesen", "Cellandningen", "koldioxid", "- ger energi (ATP)"]
@@ -202,11 +203,17 @@ final class NotesFlowTests: XCTestCase {
         // Two parts: a blank line between the sections.
         if !read.contains("\n\n") { ok = miss("no blank line between the two sections of the page") }
         if pretend {
-            if find(["Prickade rader var svåra att läsa.", "Prickade ord var telefonen osäker på."]) == nil { ok = miss("no line about dotted words (the pretend page has one unsure line)") }
-        } else if find(["Prickade rader var svåra att läsa.", "Prickade ord var telefonen osäker på."]) != nil {
+            if !dottedLine() { ok = miss("no line about dotted words (the pretend page has one unsure line)") }
+        } else if dottedLine() {
             log.append("the phone was unsure of something on the printed page (dotted)")
         }
         return ok
+    }
+
+    private func dottedLine() -> Bool {
+        let predicate = NSPredicate(format: "label CONTAINS[c] %@ OR label CONTAINS[c] %@",
+                                    "Prickade rader var svåra att läsa", "Prickade ord var telefonen osäker på")
+        return app.descendants(matching: .any).matching(predicate).firstMatch.exists
     }
 
     private func correct() -> Bool {
