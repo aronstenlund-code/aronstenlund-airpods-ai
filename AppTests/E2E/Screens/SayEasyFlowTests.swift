@@ -1819,7 +1819,13 @@ final class SayEasyFlowTests: XCTestCase {
     private func stopPlaying() {
         // 46768274346: the label was read after the tap, when Stoppa was already gone; the test stopped there.
         // 51576241213: the band ended between the wait and the label read; a gone button is not tapped or read.
-        if let stop = wait(["Stoppa", "Avsluta"], 8), stop.exists { stop.tap(); log.append("TAP Stoppa/Avsluta"); pause(2) }
+        // 52993731575: the clip can end between the check and the tap; a Stoppa that is gone needs no tap.
+        if let stop = wait(["Stoppa", "Avsluta"], 8), stop.exists {
+            let options = XCTExpectedFailure.Options()
+            options.isStrict = false
+            XCTExpectFailure("Stoppa can be gone when the clip has ended", options: options) { stop.tap() }
+            log.append("TAP Stoppa/Avsluta"); pause(2)
+        }
         if let done = wait(["Klar"], 2), element("practiceSummary.sheet").exists { done.tap() }
         dismissReminder()
     }
