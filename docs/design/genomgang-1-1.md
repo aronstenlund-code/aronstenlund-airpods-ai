@@ -902,3 +902,10 @@ ser tryckbar ut, bandet säger "Lägg till mer", och korten i Skolans prov delar
 - **75, 78, 79 godkända** på Schrutes rapport och grönt bygge (52940584813); inte sedda i bild. **77 struken** med rätta:
   skärmen går inte att nå i 1.1.
 - 40-sidorsraden är punkt 84.
+
+### 48. Punkt 81–84 (31 dec)
+- **81 och 82 godkända** (`fable/screens-p81-a1`, sv/en): båda företagen namngivna, inget "leverantör" kvar i det som syns.
+- **83 godkänd** (`fable/screens-p83-ax-a1`): symbolen går inte in över orden.
+- **84: Schrutes ord står kvar** ("Filen har för många sidor. EarMind läser de första 40." och raden för Nytt prov). "Filen"
+  är lättare än mitt "Pdf:en". Ingen ny felrad. Läst i koden och `en.json`; raden är inte sedd i bild.
+- Inget kvar att granska. 1.1 är klar i designen (D374).
