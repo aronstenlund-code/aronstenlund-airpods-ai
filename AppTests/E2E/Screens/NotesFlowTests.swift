@@ -7,7 +7,7 @@ import XCTest
 /// (A171). From a new installation: Start → `+` on the Säg card → "Fota anteckningar" → a page from the photo library
 /// (the Simulator has no camera; `scripts/apptest/t64.sh` puts `AppTests/E2E/Notes/t64-page.png`, a printed page of
 /// notes, there with `simctl addmedia`) → "Kolla texten" (`noteCheck.sheet`, `noteCheck.text`) → a correction typed
-/// into the text → Klar (`noteCheck.done`) → the round line (`say.round`, "3 stycken · ett varv ca 1 min") and the
+/// into the text → Klar (`noteCheck.done`) → Ändra › Stycken (`say.parts`, "3 stycken · ett varv ca 1 min") and the
 /// parts (`notes.part`) → a tap on part 2 plays from there ("Del 2 av 3" on the card) → Stoppa.
 /// Two passes from the script: Apple's text recognition on the picture (`LUMEN_T64_MOCK` unset) and the pretend page
 /// (`-NoteScanMock 1`, the same text every time). Fake audio only (LUMEN_TEST_HEADER, D180: 0 ElevenLabs). Simulator,
@@ -244,17 +244,22 @@ final class NotesFlowTests: XCTestCase {
         guard element("noteCheck.sheet").waitForNonExistence(timeout: 8) else { return miss("the sheet stayed after Klar") }
         pause(1.5)
         var ok = true
-        // A173: the round line and the parts are under Mer (`say.more`).
-        if !element("say.round").exists, element("say.more").waitForExistence(timeout: 5) {
-            keyboardDown()
-            element("say.more").tap(); pause(1); log.append("TAP Mer")
-        }
-        let round = element("say.round")
-        if round.waitForExistence(timeout: 8) {
-            log.append("say.round: \(round.label)")
-            if !round.label.hasPrefix("3 stycken") { ok = miss("say.round says '\(round.label)', expected '3 stycken · …'") }
-        } else { ok = miss("no line before Spela (say.round)") }
+        // 1.1 (Ke111 §4): the round line and the parts are a row in the sheet behind Ändra (`say.change`):
+        // Uppspelning › Stycken (`say.parts`, the row's label holds the round line) › the list.
         keyboardDown()
+        let link = element("say.parts")
+        let change = element("say.change")
+        if !link.exists, change.waitForExistence(timeout: 8) {
+            if !change.isHittable { app.swipeUp(velocity: .slow); pause(0.5) }
+            change.tap(); log.append("TAP Ändra (say.change)")
+        }
+        _ = element("say.playback").waitForExistence(timeout: 5)
+        for _ in 0..<4 where !link.exists { app.swipeUp(); pause(0.5) }
+        if link.waitForExistence(timeout: 5) {
+            log.append("say.parts: \(link.label)")
+            if !link.label.contains("3 stycken") { ok = miss("say.parts says '\(link.label)', expected '3 stycken · …'") }
+            link.tap(); pause(1); log.append("TAP Stycken (say.parts)")
+        } else { ok = miss("no row Stycken (say.parts) in Uppspelning") }
         for _ in 0..<4 where !element("notes.part").exists { app.swipeUp(); pause(0.5) }
         let rows = app.descendants(matching: .any).matching(identifier: "notes.part")
         log.append("notes.part rows: \(rows.count): \(rows.allElementsBoundByIndex.map(\.label).joined(separator: " | "))")
