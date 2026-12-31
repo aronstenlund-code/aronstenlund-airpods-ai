@@ -342,6 +342,17 @@ final class D367AxTests: XCTestCase {
             }
             // Did anything arrive? Without this a paste the simulator did not do reads as a missing line.
             pause(2)
+            // The system's paste control has not reacted to a test's tap (52967724906): then the field's own menu pastes.
+            let typed = [app.textViews.firstMatch, app.textFields.firstMatch].first { $0.exists }
+            if let typed, !((typed.value as? String ?? "").contains(String(text.prefix(12)))) {
+                typed.tap()
+                typed.press(forDuration: 1.3)
+                let item = app.menuItems["Klistra in"]
+                if item.waitForExistence(timeout: 4) { item.tap() }
+                let allow = springboard.buttons["Tillåt klistra in"]
+                if allow.waitForExistence(timeout: 3) { allow.tap() }
+                pause(2)
+            }
             // Either kind of field, and no crash when neither is there (52930425843): the message then says what is.
             let field = [app.textViews.firstMatch, app.textFields.firstMatch].first { $0.exists }
             let value = field?.value as? String ?? "(no field; app state \(app.state.rawValue), buttons \(app.buttons.allElementsBoundByIndex.prefix(8).map(\.label)))"

@@ -83,8 +83,16 @@ final class NotesFlowTests: XCTestCase {
     private func snap() -> Bool {
         // A173 (D280, Angela Fable 2026-12-01 00:03): the Säg card asks "Vad vill du höra i örat?" with three choices;
         // under Skriv (`say.choice.write`) the link `say.snap` photographs a page. The + menu is under Mer now.
+        // Since 1.1 Fota stands in the field's tool row (`say.snap`), with no step before it.
+        let tool = element("say.snap")
+        if tool.waitForExistence(timeout: 10) {
+            tool.tap()
+            pause(2)
+            systemAlerts()
+            return pickPage()
+        }
         let write = element("say.choice.write")
-        if write.waitForExistence(timeout: 10) {
+        if write.waitForExistence(timeout: 2) {
             write.tap()
             pause(1)
             let snapLink = element("say.snap")

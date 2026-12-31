@@ -16,6 +16,7 @@ kostar dina krediter; samma text en gång till kostar inget.
 | 4 | Tryck 3 gånger, vänta, tryck 3 gånger igen. | Provet pausar och fortsätter. |
 | 5 | Ta ut en AirPod medan den läser, sätt in den igen. | Pausar och fortsätter. |
 | 5b | Spela in två korta klipp, välj **Ändra** › Hur länge? **Tills jag stoppar** och spela. | Klipp 1, 2, 1, 2 … (i simulatorn har testet bara sett klipp 1). |
+| 5c | Kopiera en lång lista (över 150 rader) och tryck **Klistra in** på start. | Texten kommer in i fältet och en rad säger att den kortades. (Testets tryck på systemknappen har inte gett någon text i simulatorn.) |
 
 ## Låst skärm
 
