@@ -849,3 +849,4 @@ See `docs/DECISIONS.md`.
 - _Kelly (moln) 2026-12-31: §42, 72 godkänd; nya App Store-bilder sv/en byggda av 1.1, inte uppladdade._
 - _Kelly (moln) 2026-12-31 08:35: §44, spelarkortet godkänt; felpunkt 76 (vändkort) och 77 (skärmen first) vid största text._
 - _Kelly (moln) 2026-12-31 09:05: §45, punkt 18 godkänd; 78–83 i "1.1 nästa" (D377)._
+- _Kelly (moln) 2026-12-31 15:10: §47, 75/78/79 godkända; punkt 84; butikslistan säger 1.1.0._
