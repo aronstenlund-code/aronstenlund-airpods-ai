@@ -1,0 +1,140 @@
+Attributes: Application, 0x11718fc00, pid: 21404, label: 'EarMind'
+Element subtree:
+ →Application, 0x11718fc00, pid: 21404, label: 'EarMind'
+    Window (Main), 0x11718fd40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11718fe80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x117187e80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x11778c000, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x11778c140, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11778c280, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x11778c3c0, {{0.0, 62.0}, {402.0, 106.0}}, identifier: 'Biologiprovet'
+                  Button, 0x11778c500, {{287.3, 66.0}, {38.7, 36.0}}, label: 'Dela'
+                  Button, 0x11778c640, {{342.0, 66.0}, {40.0, 36.0}}, label: 'Mer'
+                  StaticText, 0x11778c780, {{16.0, 119.7}, {209.7, 40.7}}, label: 'Biologiprovet'
+                Other, 0x11778c8c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11778ca00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11778cb40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11778cc80, {{0.0, 0.0}, {402.0, 874.0}}
+                        CollectionView, 0x11778cdc0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11778cf00, {{-16.0, -1580.0}, {434.0, 1817.7}}
+                          Other, 0x11778d040, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11778d180, {{0.0, 0.0}, {402.0, 874.0}}
+                          Cell, 0x11778d2c0, {{16.0, 168.0}, {370.0, 52.0}}
+                            Other, 0x11778d400, {{16.0, 168.0}, {370.0, 52.0}}
+                              Other, 0x11778d540, {{16.0, 168.0}, {370.0, 52.0}}
+                                Other, 0x11778d680, {{16.0, 168.0}, {370.0, 52.0}}
+                            Other, 0x11778d7c0, {{16.0, 168.0}, {370.0, 52.0}}
+                              Other, 0x11778d900, {{16.0, 168.0}, {370.0, 52.0}}
+                                Other, 0x11778da40, {{16.0, 168.0}, {370.0, 52.0}}
+                                  StaticText, 0x11778db80, {{16.0, 168.0}, {370.0, 52.0}}, label: '5 frågor · åk 9 · ljud klart'
+                          Other, 0x11778dcc0, {{-16.0, 237.7}, {434.0, 105.3}}
+                          Cell, 0x11778de00, {{16.0, 255.0}, {370.0, 70.3}}
+                            Other, 0x11778df40, {{16.0, 255.0}, {370.0, 70.3}}
+                              Other, 0x11778e080, {{16.0, 255.0}, {370.0, 70.3}}
+                            Other, 0x11778e1c0, {{16.0, 255.0}, {370.0, 70.3}}
+                              Other, 0x11778e300, {{16.0, 255.0}, {370.0, 70.3}}
+                                Other, 0x11778e440, {{16.0, 255.0}, {370.0, 70.3}}
+                                  Button, 0x11778e580, {{16.0, 255.0}, {370.0, 70.3}}, identifier: 'drill.flashcards', label: 'Vändkort, Öva utan ljud, ett kort i taget.'
+                                    Image, 0x11778e6c0, {{32.0, 275.3}, {30.0, 30.0}}, identifier: 'rectangle.on.rectangle', label: 'Skärmdelning'
+                                    StaticText, 0x11778e800, {{74.0, 270.0}, {68.7, 20.3}}, label: 'Vändkort'
+                                    StaticText, 0x11778e940, {{74.0, 292.3}, {199.3, 18.0}}, label: 'Öva utan ljud, ett kort i taget.'
+                                    Image, 0x11778ea80, {{362.7, 284.3}, {6.7, 11.7}}, identifier: 'chevron.forward', label: 'Framåt'
+                          Other, 0x11778ebc0, {{-16.0, 343.0}, {434.0, 549.7}}
+                          Cell, 0x11778ed00, {{16.0, 343.0}, {370.0, 40.3}}
+                            Other, 0x11778ee40, {{16.0, 343.0}, {370.0, 40.3}}
+                            Other, 0x11778ef80, {{16.0, 343.0}, {370.0, 40.3}}
+                              Other, 0x11778f0c0, {{16.0, 343.0}, {370.0, 40.3}}
+                                Other, 0x11778f200, {{16.0, 343.0}, {370.0, 40.3}}
+                                  StaticText, 0x11778f340, {{16.0, 343.0}, {370.0, 40.3}}, label: 'Frågor'
+                          Cell, 0x11778f480, {{16.0, 383.3}, {370.0, 70.3}}
+                            Other, 0x11778f5c0, {{16.0, 383.3}, {370.0, 70.3}}
+                              Other, 0x11778f700, {{16.0, 383.3}, {370.0, 70.3}}
+                            Other, 0x11778f840, {{16.0, 383.3}, {370.0, 70.3}}
+                              Other, 0x11778f980, {{16.0, 383.3}, {370.0, 70.3}}
+                                Other, 0x11778fac0, {{16.0, 383.3}, {370.0, 70.3}}
+                                  Button, 0x11778fc00, {{16.0, 383.3}, {370.0, 70.3}}, label: 'Fråga 1, Varför behövs klorofyll?, Klorofyll fångar ljuset som fotosyntesen behöver.'
+                                    StaticText, 0x11778fd40, {{32.0, 398.3}, {10.3, 20.3}}, label: 'Fråga 1'
+                                    StaticText, 0x11778fe80, {{54.3, 398.3}, {188.3, 20.3}}, label: 'Varför behövs klorofyll?'
+                                    StaticText, 0x117790000, {{54.3, 420.7}, {274.0, 18.0}}, label: 'Klorofyll fångar ljuset som fotosyntesen behöver.'
+                                    Image, 0x117790140, {{362.7, 404.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Cell, 0x117790280, {{16.0, 453.7}, {370.0, 70.3}}
+                            Other, 0x1177903c0, {{16.0, 453.7}, {370.0, 70.3}}
+                              Other, 0x117790500, {{16.0, 453.7}, {370.0, 70.3}}
+                            Other, 0x117790640, {{16.0, 453.7}, {370.0, 70.3}}
+                              Other, 0x117790780, {{16.0, 453.7}, {370.0, 70.3}}
+                                Other, 0x1177908c0, {{16.0, 453.7}, {370.0, 70.3}}
+                                  Button, 0x117790a00, {{16.0, 453.7}, {370.0, 70.3}}, label: 'Fråga 2, Vad bildas vid fotosyntesen?, Socker och syre bildas av koldioxid och vatten.'
+                                    StaticText, 0x117790b40, {{32.0, 468.7}, {10.3, 20.3}}, label: 'Fråga 2'
+                                    StaticText, 0x117790c80, {{54.3, 468.7}, {227.3, 20.3}}, label: 'Vad bildas vid fotosyntesen?'
+                                    StaticText, 0x117790dc0, {{54.3, 491.0}, {280.0, 18.0}}, label: 'Socker och syre bildas av koldioxid och vatten.'
+                                    Image, 0x117790f00, {{362.7, 474.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x117791040, {{32.0, 452.7}, {338.0, 1.0}}
+                          Cell, 0x117791180, {{16.0, 524.0}, {370.0, 92.3}}
+                            Other, 0x1177912c0, {{16.0, 524.0}, {370.0, 92.3}}
+                              Other, 0x117791400, {{16.0, 524.0}, {370.0, 92.3}}
+                            Other, 0x117791540, {{16.0, 524.0}, {370.0, 92.3}}
+                              Other, 0x117791680, {{16.0, 524.0}, {370.0, 92.3}}
+                                Other, 0x1177917c0, {{16.0, 524.0}, {370.0, 92.3}}
+                                  Button, 0x117791900, {{16.0, 524.0}, {370.0, 92.3}}, label: 'Fråga 3, Hur hänger fotosyntes och cellandning ihop?, Fotosyntesen bygger socker och cellandningen bryter ner det.'
+                                    StaticText, 0x117791a40, {{32.0, 539.0}, {10.3, 20.3}}, label: 'Fråga 3'
+                                    StaticText, 0x117791b80, {{54.3, 539.0}, {215.7, 42.3}}, label: 'Hur hänger fotosyntes och cellandning ihop?'
+                                    StaticText, 0x117791cc0, {{54.3, 583.3}, {279.7, 18.0}}, label: 'Fotosyntesen bygger socker och cellandningen bryter ner det.'
+                                    Image, 0x117791e00, {{362.7, 544.7}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x117791f40, {{32.0, 523.0}, {338.0, 1.0}}
+                          Cell, 0x117792080, {{16.0, 616.3}, {370.0, 92.3}}
+                            Other, 0x1177921c0, {{16.0, 616.3}, {370.0, 92.3}}
+                              Other, 0x117792300, {{16.0, 616.3}, {370.0, 92.3}}
+                            Other, 0x117792440, {{16.0, 616.3}, {370.0, 92.3}}
+                              Other, 0x117792580, {{16.0, 616.3}, {370.0, 92.3}}
+                                Other, 0x1177926c0, {{16.0, 616.3}, {370.0, 92.3}}
+                                  Button, 0x117792800, {{16.0, 616.3}, {370.0, 92.3}}, label: 'Fråga 4, Varför behöver cellen mitokondrier?, Där sker cellandningen som ger cellen energi.'
+                                    StaticText, 0x117792940, {{32.0, 631.3}, {10.3, 20.3}}, label: 'Fråga 4'
+                                    StaticText, 0x117792a80, {{54.3, 631.3}, {173.7, 42.3}}, label: 'Varför behöver cellen mitokondrier?'
+                                    StaticText, 0x117792bc0, {{54.3, 675.7}, {272.7, 18.0}}, label: 'Där sker cellandningen som ger cellen energi.'
+                                    Image, 0x117792d00, {{362.7, 637.0}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x117792e40, {{32.0, 615.3}, {338.0, 1.0}}
+                          Cell, 0x117792f80, {{16.0, 708.7}, {370.0, 70.3}}
+                            Other, 0x1177930c0, {{16.0, 708.7}, {370.0, 70.3}}
+                              Other, 0x117793200, {{16.0, 708.7}, {370.0, 70.3}}
+                            Other, 0x117793340, {{16.0, 708.7}, {370.0, 70.3}}
+                              Other, 0x117793480, {{16.0, 708.7}, {370.0, 70.3}}
+                                Other, 0x1177935c0, {{16.0, 708.7}, {370.0, 70.3}}
+                                  Button, 0x117793700, {{16.0, 708.7}, {370.0, 70.3}}, label: 'Fråga 5, Vad är en näringskedja?, Den visar vem som äter vem i ett ekosystem.'
+                                    StaticText, 0x117793840, {{32.0, 723.7}, {10.3, 20.3}}, label: 'Fråga 5'
+                                    StaticText, 0x117793980, {{54.3, 723.7}, {189.0, 20.3}}, label: 'Vad är en näringskedja?'
+                                    StaticText, 0x117793ac0, {{54.3, 746.0}, {279.3, 18.0}}, label: 'Den visar vem som äter vem i ett ekosystem.'
+                                    Image, 0x117793c00, {{362.7, 729.3}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x117793d40, {{32.0, 707.7}, {338.0, 1.0}}
+                          Cell, 0x117793e80, {{16.0, 778.7}, {370.0, 52.0}}
+                            Other, 0x117798000, {{16.0, 778.7}, {370.0, 52.0}}
+                              Other, 0x117798140, {{16.0, 778.7}, {370.0, 52.0}}
+                            Other, 0x117798280, {{16.0, 778.7}, {370.0, 52.0}}
+                              Other, 0x1177983c0, {{16.0, 778.7}, {370.0, 52.0}}
+                                Other, 0x117798500, {{16.0, 778.7}, {370.0, 52.0}}
+                                  Button, 0x117798640, {{16.0, 778.7}, {370.0, 52.0}}, label: 'Lägg till fråga'
+                                    Image, 0x117798780, {{33.3, 794.0}, {21.7, 21.7}}, identifier: 'plus.circle.fill', label: 'Lägg Till'
+                                    StaticText, 0x1177988c0, {{33.3, 794.0}, {142.3, 21.7}}, label: 'Lägg till fråga'
+                          Other, 0x117798a00, {{32.0, 777.7}, {338.0, 1.0}}
+                          Cell, 0x117798b40, {{16.0, 830.7}, {370.0, 61.7}}
+                            Other, 0x117798c80, {{16.0, 830.7}, {370.0, 61.7}}
+                            Other, 0x117798dc0, {{16.0, 830.7}, {370.0, 61.7}}
+                              Other, 0x117798f00, {{16.0, 830.7}, {370.0, 61.7}}
+                                Other, 0x117799040, {{16.0, 830.7}, {370.0, 61.7}}
+                                  StaticText, 0x117799180, {{16.0, 830.7}, {370.0, 61.7}}, label: 'Delar du provet får kompisarna samma frågor, svar och ljud. De behöver bara ladda ner EarMind, och det är gratis.'
+                          Other, 0x1177992c0, {{369.0, 116.0}, {30.0, 622.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x117799400, {{396.0, 728.0}, {3.0, 7.0}}
+                          Other, 0x117799540, {{369.0, 116.0}, {30.0, 622.0}}, label: 'Vertikal rullningslist, 2 sidor', value: 0 %
+                            Other, 0x117799680, {{396.0, 728.0}, {3.0, 7.0}}
+                        Button, 0x1177997c0, {{20.0, 758.0}, {362.0, 50.3}}, label: 'Starta prov'
+                          Image, 0x117799900, {{147.0, 775.7}, {13.3, 15.0}}, identifier: 'play.fill', label: 'Spela Upp'
+                          StaticText, 0x117799a40, {{20.0, 758.0}, {362.0, 50.3}}, label: 'Starta prov'
+                        StaticText, 0x117799b80, {{57.8, 816.3}, {286.3, 15.7}}, label: 'Spelas i dina AirPods. Mikrofonen används inte.'
+                Other, 0x117799cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x117799e00, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x11718fc00, pid: 21404, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x117799f40, pid: 21404, label: 'EarMind'
+  }

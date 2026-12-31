@@ -1,0 +1,38 @@
+Attributes: Application, 0x117186e40, pid: 17738, label: 'EarMind'
+Element subtree:
+ →Application, 0x117186e40, pid: 17738, label: 'EarMind'
+    Window (Main), 0x117186f80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1171870c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x117187200, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x117187340, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x117187480, {{0.0, 0.0}, {402.0, 874.0}}
+              ScrollView, 0x1171875c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x117187700, {{0.0, 62.0}, {402.0, 668.0}}
+                  StaticText, 0x117187840, {{20.0, 82.0}, {362.0, 25.7}}, label: 'Fråga 2 av 5 · Varv 2, Biologiprovet'
+                    Other, 0x117187980, {{20.0, 82.0}, {362.0, 4.0}}
+                    StaticText, 0x117187ac0, {{20.0, 92.0}, {125.0, 15.7}}, label: 'Fråga 2 av 5 · Varv 2'
+                    StaticText, 0x117187c00, {{302.3, 92.0}, {79.7, 15.7}}, label: 'Biologiprovet'
+                  StaticText, 0x11718c000, {{86.2, 328.5}, {229.7, 81.7}}, label: 'Vad bildas vid fotosyntesen?'
+                  StaticText, 0x11718c140, {{22.0, 424.2}, {358.0, 64.3}}, label: 'Långt svar: Socker och syre bildas av koldioxid och vatten. Sockret ger växten energi och byggmaterial, och syret används av djur i cellandningen.'
+                  Other, 0x11718c280, {{147.3, 508.5}, {109.5, 20.3}}, label: 'Långt svar'
+                    Image, 0x11718c3c0, {{147.3, 510.0}, {16.3, 18.0}}, identifier: 'waveform', label: 'waveform'
+                    StaticText, 0x11718c500, {{147.3, 508.5}, {109.5, 20.3}}, label: 'Långt svar'
+                Other, 0x11718c640, {{369.0, 62.0}, {30.0, 668.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                  Other, 0x11718c780, {{396.0, 65.0}, {3.0, 662.0}}
+                Other, 0x11718c8c0, {{369.0, 62.0}, {30.0, 668.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                  Other, 0x11718ca00, {{396.0, 65.0}, {3.0, 662.0}}
+              StaticText, 0x11718cb40, {{70.0, 750.0}, {262.0, 15.7}}, label: 'Långt svar: 1 tryck. Kort svar: 2 tryck. Paus: 3 tryck.'
+                StaticText, 0x11718cc80, {{70.0, 751.2}, {10.3, 13.3}}, label: 'Långt svar, 1 tryck på AirPods'
+                StaticText, 0x11718cdc0, {{86.3, 750.0}, {66.3, 15.7}}, label: 'Långt svar, 1 tryck på AirPods'
+                StaticText, 0x11718cf00, {{168.7, 751.2}, {20.7, 13.3}}, label: 'Kort svar, 2 tryck på AirPods'
+                StaticText, 0x11718d040, {{195.3, 750.0}, {54.3, 15.7}}, label: 'Kort svar, 2 tryck på AirPods'
+                StaticText, 0x11718d180, {{265.7, 751.2}, {31.0, 13.3}}, label: 'Paus, 3 tryck på AirPods'
+                StaticText, 0x11718d2c0, {{302.7, 750.0}, {29.3, 15.7}}, label: 'Paus, 3 tryck på AirPods'
+              Button, 0x11718d400, {{20.0, 781.7}, {362.0, 50.3}}, label: 'Avsluta'
+Path to element:
+ →Application, 0x117186e40, pid: 17738, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x11718d540, pid: 17738, label: 'EarMind'
+  }

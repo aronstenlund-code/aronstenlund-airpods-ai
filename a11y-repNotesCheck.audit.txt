@@ -1,0 +1,15 @@
+repNotesCheck: 3 issues (dynamicType 3), audit 2 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Ändra texten först' identifier='noteCheck.done' frame={{20, 792}, {362, 44}}
+
+ISSUE 2 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 9 label='Avbryt' identifier='' frame={{19.999999999999993, 82}, {73.333333333333314, 36}}
+
+ISSUE 3 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Spela i AirPods' identifier='' frame={{20, 730}, {362, 60}}

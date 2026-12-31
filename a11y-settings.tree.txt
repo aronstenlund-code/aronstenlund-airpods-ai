@@ -1,0 +1,146 @@
+Attributes: Application, 0x1183b3e80, pid: 23970, label: 'EarMind'
+Element subtree:
+ →Application, 0x1183b3e80, pid: 23970, label: 'EarMind'
+    Window (Main), 0x1183b1540, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1183b1680, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1183b17c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1183b1900, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1183b1a40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1183b1b80, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x1183b1cc0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Inställningar'
+                  StaticText, 0x1183b1e00, {{151.7, 73.7}, {98.3, 20.7}}, label: 'Inställningar'
+                Other, 0x1183b1f40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1183b3c00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1183b2300, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x1183b2e40, {{0.0, 0.0}, {402.0, 874.0}}
+                        CollectionView, 0x1183b2f80, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1183b30c0, {{-16.0, -1632.0}, {434.0, 1883.7}}
+                          Other, 0x1183b3200, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1183b3340, {{0.0, 0.0}, {402.0, 874.0}}
+                          Cell, 0x1183b3480, {{16.0, 116.0}, {370.0, 40.3}}
+                            Other, 0x1183b35c0, {{16.0, 116.0}, {370.0, 40.3}}
+                            Other, 0x1183b3700, {{16.0, 116.0}, {370.0, 40.3}}
+                              Other, 0x1183b3840, {{16.0, 116.0}, {370.0, 40.3}}
+                                Other, 0x1183b3980, {{16.0, 116.0}, {370.0, 40.3}}
+                                  StaticText, 0x1183b3ac0, {{16.0, 116.0}, {370.0, 40.3}}, label: 'Språk'
+                          Cell, 0x1183b21c0, {{16.0, 156.3}, {370.0, 61.0}}
+                            Other, 0x1183b2440, {{16.0, 156.3}, {370.0, 61.0}}
+                              Other, 0x1183b2580, {{16.0, 156.3}, {370.0, 61.0}}
+                            Other, 0x1183b26c0, {{16.0, 156.3}, {370.0, 61.0}}
+                              Other, 0x1183b2800, {{16.0, 156.3}, {370.0, 61.0}}
+                                Other, 0x1183b2940, {{16.0, 156.3}, {370.0, 61.0}}
+                                  SegmentedControl, 0x1183b2a80, {{32.0, 171.3}, {338.0, 31.0}}, identifier: 'settings.appLanguage'
+                                    Button, 0x1183b2bc0, {{32.0, 171.3}, {169.0, 32.0}}, label: 'English'
+                                    Button, 0x1183b2d00, {{201.0, 171.3}, {169.0, 32.0}}, label: 'Svenska', Selected
+                          Cell, 0x1183b2080, {{16.0, 217.3}, {370.0, 34.3}}
+                            Other, 0x1183b4000, {{16.0, 217.3}, {370.0, 34.3}}
+                            Other, 0x1183b4140, {{16.0, 217.3}, {370.0, 34.3}}
+                              Other, 0x1183b4280, {{16.0, 217.3}, {370.0, 34.3}}
+                                Other, 0x1183b43c0, {{16.0, 217.3}, {370.0, 34.3}}
+                                  StaticText, 0x1183b4500, {{16.0, 217.3}, {370.0, 34.3}}, label: 'Gäller appens texter och EarMinds svar.'
+                          Other, 0x1183b4640, {{-16.0, 251.7}, {434.0, 178.0}}
+                          Cell, 0x1183b4780, {{16.0, 269.3}, {370.0, 52.0}}
+                            Other, 0x1183b48c0, {{16.0, 269.3}, {370.0, 52.0}}
+                              Other, 0x1183b4a00, {{16.0, 269.3}, {370.0, 52.0}}
+                            Other, 0x1183b4b40, {{16.0, 269.3}, {370.0, 52.0}}
+                              Other, 0x1183b4c80, {{16.0, 269.3}, {370.0, 52.0}}
+                                Other, 0x1183b4dc0, {{16.0, 269.3}, {370.0, 52.0}}
+                                  Button, 0x1183b4f00, {{16.0, 269.3}, {370.0, 52.0}}, identifier: 'settings.readingVoice', label: 'Röst för uppläsning, Standard'
+                                    StaticText, 0x1183b5040, {{32.0, 285.2}, {147.3, 20.3}}, label: 'Röst för uppläsning'
+                                    StaticText, 0x1183b5180, {{282.7, 285.2}, {69.7, 20.3}}, label: 'Standard'
+                                    Image, 0x1183b52c0, {{362.7, 289.7}, {6.7, 11.7}}, identifier: 'chevron.right', label: 'Framåt'
+                          Cell, 0x1183b5400, {{16.0, 321.3}, {370.0, 52.0}}
+                            Other, 0x1183b5540, {{16.0, 321.3}, {370.0, 52.0}}
+                              Other, 0x1183b5680, {{16.0, 321.3}, {370.0, 52.0}}
+                            Other, 0x1183b57c0, {{16.0, 321.3}, {370.0, 52.0}}
+                              Other, 0x1183b5900, {{16.0, 321.3}, {370.0, 52.0}}
+                                Other, 0x1183b5a40, {{16.0, 321.3}, {370.0, 52.0}}
+                                  StaticText, 0x1183b5b80, {{32.0, 337.2}, {73.7, 20.3}}, label: 'Hastighet'
+                                  Button, 0x1183b5cc0, {{32.0, 330.3}, {338.0, 34.3}}, identifier: 'settings.readingSpeed', label: 'Hastighet, Normal'
+                                    StaticText, 0x1183b5e00, {{298.3, 337.3}, {55.3, 20.3}}, label: 'Normal'
+                          Other, 0x1183b5f40, {{32.0, 320.3}, {338.0, 1.0}}
+                          Cell, 0x1183b6080, {{16.0, 373.3}, {370.0, 56.3}}
+                            Other, 0x1183b61c0, {{16.0, 373.3}, {370.0, 56.3}}
+                            Other, 0x1183b6300, {{16.0, 373.3}, {370.0, 56.3}}
+                              Other, 0x1183b6440, {{16.0, 373.3}, {370.0, 56.3}}
+                                Other, 0x1183b6580, {{16.0, 373.3}, {370.0, 56.3}}
+                                  StaticText, 0x1183b66c0, {{16.0, 373.3}, {370.0, 56.3}}, label: 'Hur fort EarMind läser upp. Gäller nästa uppspelning.'
+                          Other, 0x1183b6800, {{-16.0, 429.7}, {434.0, 105.3}}
+                          Cell, 0x1183b6940, {{16.0, 447.0}, {370.0, 70.3}}
+                            Other, 0x1183b6a80, {{16.0, 447.0}, {370.0, 70.3}}
+                              Other, 0x1183b6bc0, {{16.0, 447.0}, {370.0, 70.3}}
+                            Other, 0x1183b6d00, {{16.0, 447.0}, {370.0, 70.3}}
+                              Other, 0x1183b6e40, {{16.0, 447.0}, {370.0, 70.3}}
+                                Other, 0x1183b6f80, {{16.0, 447.0}, {370.0, 70.3}}
+                                  Button, 0x1183b70c0, {{16.0, 447.0}, {370.0, 70.3}}, identifier: 'settings.credits', label: 'Krediter, Vad du har kvar, vad saker kostar och fyll på.'
+                                    StaticText, 0x1183b7200, {{32.0, 462.0}, {60.7, 20.3}}, label: 'Krediter'
+                                    StaticText, 0x1183b7340, {{32.0, 484.3}, {305.0, 18.0}}, label: 'Vad du har kvar, vad saker kostar och fyll på.'
+                          Other, 0x1183b7480, {{-16.0, 535.0}, {434.0, 214.7}}
+                          Cell, 0x1183b75c0, {{16.0, 535.0}, {370.0, 40.3}}
+                            Other, 0x1183b7700, {{16.0, 535.0}, {370.0, 40.3}}
+                            Other, 0x1183b7840, {{16.0, 535.0}, {370.0, 40.3}}
+                              Other, 0x1183b7980, {{16.0, 535.0}, {370.0, 40.3}}
+                                Other, 0x1183b7ac0, {{16.0, 535.0}, {370.0, 40.3}}
+                                  StaticText, 0x1183b7c00, {{16.0, 535.0}, {370.0, 40.3}}, label: 'Påminnelser'
+                          Cell, 0x1183b7d40, {{16.0, 575.3}, {370.0, 52.0}}
+                            Other, 0x1183b7e80, {{16.0, 575.3}, {370.0, 52.0}}
+                              Other, 0x1183d4000, {{16.0, 575.3}, {370.0, 52.0}}
+                            Other, 0x1183d4140, {{16.0, 575.3}, {370.0, 52.0}}
+                              Other, 0x1183d4280, {{16.0, 575.3}, {370.0, 52.0}}
+                                Other, 0x1183d43c0, {{16.0, 575.3}, {370.0, 52.0}}
+                                  Switch, 0x1183d4500, {{16.0, 575.3}, {370.0, 52.0}}, label: 'Påminn mig att plugga', value: 1
+                                    StaticText, 0x1183d4640, {{32.0, 591.2}, {170.0, 20.3}}, label: 'Påminn mig att plugga'
+                                    Switch, 0x1183d4780, {{309.0, 587.3}, {63.0, 28.0}}, value: 1
+                          Cell, 0x1183d48c0, {{16.0, 627.3}, {370.0, 66.0}}
+                            Other, 0x1183d4a00, {{16.0, 627.3}, {370.0, 66.0}}
+                              Other, 0x1183d4b40, {{16.0, 627.3}, {370.0, 66.0}}
+                            Other, 0x1183d4c80, {{16.0, 627.3}, {370.0, 66.0}}
+                              Other, 0x1183d4dc0, {{16.0, 627.3}, {370.0, 66.0}}
+                                Other, 0x1183d4f00, {{16.0, 627.3}, {370.0, 66.0}}
+                                  StaticText, 0x1183d5040, {{32.0, 650.2}, {24.0, 20.3}}, label: 'Tid'
+                                  DatePicker, 0x1183d5180, {{300.0, 642.3}, {70.0, 36.0}}
+                                    Button, 0x1183d52c0, {{300.0, 642.3}, {70.0, 36.0}}, label: 'Tidväljare', value: 18:00
+                          Other, 0x1183d5400, {{32.0, 626.3}, {338.0, 1.0}}
+                          Cell, 0x1183d5540, {{16.0, 693.3}, {370.0, 56.3}}
+                            Other, 0x1183d5680, {{16.0, 693.3}, {370.0, 56.3}}
+                            Other, 0x1183d57c0, {{16.0, 693.3}, {370.0, 56.3}}
+                              Other, 0x1183d5900, {{16.0, 693.3}, {370.0, 56.3}}
+                                Other, 0x1183d5a40, {{16.0, 693.3}, {370.0, 56.3}}
+                                  StaticText, 0x1183d5b80, {{16.0, 693.3}, {370.0, 56.3}}, label: 'Högst en gång om dagen, och bara de dagar du inte har övat.'
+                          Other, 0x1183d5cc0, {{-16.0, 749.7}, {434.0, 195.7}}
+                          Cell, 0x1183d5e00, {{16.0, 767.0}, {370.0, 70.3}}
+                            Other, 0x1183d5f40, {{16.0, 767.0}, {370.0, 70.3}}
+                              Other, 0x1183d6080, {{16.0, 767.0}, {370.0, 70.3}}
+                            Other, 0x1183d61c0, {{16.0, 767.0}, {370.0, 70.3}}
+                              Other, 0x1183d6300, {{16.0, 767.0}, {370.0, 70.3}}
+                                Other, 0x1183d6440, {{16.0, 767.0}, {370.0, 70.3}}
+                                  Button, 0x1183d6580, {{16.0, 767.0}, {370.0, 70.3}}, identifier: 'settings.history', label: 'Historik, Dina frågor och svar: sök och spela upp igen.'
+                                    StaticText, 0x1183d66c0, {{32.0, 782.0}, {308.3, 40.3}}, label: 'Historik, Dina frågor och svar: sök och spela upp igen.'
+                                      StaticText, 0x1183d6800, {{32.0, 782.0}, {58.3, 20.3}}, label: 'Historik'
+                                      StaticText, 0x1183d6940, {{32.0, 804.3}, {308.3, 18.0}}, label: 'Dina frågor och svar: sök och spela upp igen.'
+                                    Image, 0x1183d6a80, {{360.7, 796.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                          Cell, 0x1183d6bc0, {{16.0, 837.3}, {370.0, 90.3}}
+                            Other, 0x1183d6d00, {{16.0, 837.3}, {370.0, 90.3}}
+                              Other, 0x1183d6e40, {{16.0, 837.3}, {370.0, 90.3}}
+                            Other, 0x1183d6f80, {{16.0, 837.3}, {370.0, 90.3}}
+                              Other, 0x1183d70c0, {{16.0, 837.3}, {370.0, 90.3}}
+                                Other, 0x1183d7200, {{16.0, 837.3}, {370.0, 90.3}}
+                                  Button, 0x1183d7340, {{16.0, 837.3}, {370.0, 90.3}}, identifier: 'settings.privacy', label: 'Integritet och samtycke, Vad som skickas och sparas, och hur du tar tillbaka samtycket.'
+                                    StaticText, 0x1183d7480, {{32.0, 852.3}, {301.3, 60.3}}, label: 'Integritet och samtycke, Vad som skickas och sparas, och hur du tar tillbaka samtycket.'
+                                      StaticText, 0x1183d75c0, {{32.0, 852.3}, {178.7, 20.3}}, label: 'Integritet och samtycke'
+                                      StaticText, 0x1183d7700, {{32.0, 874.7}, {301.3, 38.0}}, label: 'Vad som skickas och sparas, och hur du tar tillbaka samtycket.'
+                                    Image, 0x1183d7840, {{360.7, 876.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                          Other, 0x1183d7980, {{32.0, 836.3}, {338.0, 1.0}}
+                          Other, 0x1183d7ac0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                            Other, 0x1183d7c00, {{396.0, 802.0}, {3.0, 7.0}}
+                          Other, 0x1183d7d40, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertikal rullningslist, 3 sidor', value: 0 %
+                            Other, 0x1183d7e80, {{396.0, 802.0}, {3.0, 7.0}}
+                Other, 0x1183dc000, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1183dc140, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1183b3e80, pid: 23970, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x1183dc280, pid: 23970, label: 'EarMind'
+  }

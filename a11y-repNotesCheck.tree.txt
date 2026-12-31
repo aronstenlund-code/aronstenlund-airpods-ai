@@ -1,0 +1,50 @@
+Attributes: Application, 0x1165c7480, pid: 15936, label: 'EarMind'
+Element subtree:
+ →Application, 0x1165c7480, pid: 15936, label: 'EarMind'
+    Window (Main), 0x1165c75c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1165c7700, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1165c7840, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1165c7980, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x1165c7ac0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1165c7c00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1165c7d40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1165c7e80, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x1165c8000, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x1165c8140, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x1165c8280, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x1165c83c0, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x1165c8500, {{0.0, 62.0}, {402.0, 812.0}}
+                  Other, 0x1165c8640, {{0.0, 62.0}, {402.0, 812.0}}, identifier: 'noteCheck.sheet'
+                    NavigationBar, 0x1165c8780, {{0.0, 78.0}, {402.0, 54.0}}, identifier: 'Kolla texten'
+                      Other, 0x1165c88c0, {{20.0, 82.0}, {73.3, 36.0}}, label: 'Avbryt'
+                        Other, 0x1165c8a00, {{20.0, 82.0}, {73.3, 36.0}}
+                          Button, 0x1165c8b40, {{20.0, 82.0}, {73.3, 36.0}}, label: 'Avbryt'
+                      StaticText, 0x1165c8c80, {{154.3, 89.7}, {93.0, 20.7}}, label: 'Kolla texten'
+                    Other, 0x1165c8dc0, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x1165c8f00, {{0.0, 62.0}, {402.0, 812.0}}
+                        Other, 0x1165c9040, {{0.0, 62.0}, {402.0, 812.0}}
+                          Other, 0x1165c9180, {{0.0, 62.0}, {402.0, 812.0}}
+                            StaticText, 0x1165c92c0, {{20.0, 140.0}, {313.0, 15.7}}, label: 'Bilden sparas inte. Prickade rader var svåra att läsa.'
+                            TextView, 0x1165c9400, {{28.0, 165.7}, {346.0, 500.0}}, identifier: 'noteCheck.text', label: 'Kolla texten', value: Fotosyntesen
+Växte...
+                              Other, 0x1165c9540, {{341.0, 165.7}, {30.0, 500.0}}, label: 'Vertikal rullningslist, 1 sida', value: 0 %
+                                Other, 0x1165c9680, {{368.0, 468.7}, {3.0, 194.0}}
+                              Other, 0x1165c97c0, {{28.0, 632.7}, {346.0, 30.0}}, label: 'Horisontell rullningslist, 1 sida', value: 0 %
+                                Other, 0x1165c9900, {{31.0, 659.7}, {340.0, 3.0}}
+                            Button, 0x1165c9a40, {{20.0, 675.7}, {170.7, 34.3}}, identifier: 'noteCheck.another', label: 'Fota en sida till'
+                              Image, 0x1165c9b80, {{34.0, 684.7}, {20.7, 16.0}}, identifier: 'camera', label: 'Kamera'
+                              StaticText, 0x1165c9cc0, {{20.0, 675.7}, {170.7, 34.3}}, label: 'Fota en sida till'
+                            StaticText, 0x1165c9e00, {{345.3, 685.0}, {36.7, 15.7}}, label: '1 sida'
+                            Button, 0x1165c9f40, {{20.0, 730.0}, {362.0, 60.0}}, identifier: 'noteCheck.play', label: 'Spela i AirPods'
+                              Image, 0x1165ca080, {{121.7, 751.0}, {15.7, 17.7}}, identifier: 'play.fill', label: 'Spela Upp'
+                              StaticText, 0x1165ca1c0, {{20.0, 730.0}, {362.0, 60.0}}, label: 'Spela i AirPods'
+                            Button, 0x1165ca300, {{20.0, 792.0}, {362.0, 44.0}}, identifier: 'noteCheck.done', label: 'Ändra texten först'
+                    Other, 0x1165ca440, {{0.0, 62.0}, {402.0, 812.0}}
+                      Other, 0x1165ca580, {{0.0, 62.0}, {402.0, 812.0}}
+Path to element:
+ →Application, 0x1165c7480, pid: 15936, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x1165ca6c0, pid: 15936, label: 'EarMind'
+  }
