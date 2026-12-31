@@ -1362,49 +1362,23 @@ struct SayInAirPodsField: View {
     private func playCard(_ reader: ReadingPlayer, _ drill: Drill) -> some View {
         let waiting = reader.phase == .waitingForAudio && !reader.hasSounded
         VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 12) {
-                if waiting {
-                    // Kelly Ke83: nothing is heard yet, so there is nothing to pause. A small spinner stands where the
-                    // pause button will be; Stoppa is there all the time.
-                    ProgressView()
-                        .controlSize(.small)
-                        .frame(width: 44, height: 44)
-                        .background(SayText.toned, in: Circle())
-                        .accessibilityHidden(true) // the row beside it says "Gör ljudet"
-                        .transition(SayMotion.appear)
-                } else {
-                    Button {
-                        model.session.press(.long)
-                    } label: {
-                        Image(systemName: reader.isPaused ? "play.fill" : "pause.fill")
-                            .contentTransition(.symbolEffect(.replace)) // A150: the symbol changes in place
-                            .font(.headline)
-                            .foregroundStyle(LumenColor.onBlue)
-                            .frame(width: 44, height: 44)
-                            .background(SayText.accent, in: Circle())
+            // The largest text (audit 2026-12-31): beside the round button and Stoppa the words had a third of
+            // the row, so the name and the time left were cut. Then the buttons stand on a row of their own above.
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 12) {
+                        playCardPause(reader, waiting: waiting)
+                        Spacer(minLength: 0)
+                        playCardStop
                     }
-                    .buttonStyle(.pressFeedbackRound)
-                    .accessibilityLabel(reader.isPaused ? String(localized: "Fortsätt") : String(localized: "Pausa"))
-                    .transition(SayMotion.appear)
+                    playCardButton(reader, drill, waiting: waiting)
                 }
-                Button {
-                    Log.repetition.info("Say: the card pressed (the player opens)")
-                    model.showsPlayer = true
-                } label: {
-                    playCardWords(reader, drill, waiting: waiting)
+            } else {
+                HStack(spacing: 12) {
+                    playCardPause(reader, waiting: waiting)
+                    playCardButton(reader, drill, waiting: waiting)
+                    playCardStop
                 }
-                .buttonStyle(.pressFeedback) // A150: answers the touch on the way down
-                .accessibilityHint("Öppnar spelaren med meningarna")
-                .accessibilityIdentifier("say.card")
-                Button {
-                    model.end()
-                } label: {
-                    Text("Stoppa").font(.body).lineLimit(1).fixedSize()
-                        .frame(minHeight: 44) // A150: a whole finger's height to hit
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.pressFeedback)
-                .foregroundStyle(SayText.accent)
             }
             if waiting, let waitNote {
                 Text(verbatim: waitNote)
@@ -1421,6 +1395,61 @@ struct SayInAirPodsField: View {
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
+    /// The round pause button, or a spinner while the sound is made.
+    @ViewBuilder
+    private func playCardPause(_ reader: ReadingPlayer, waiting: Bool) -> some View {
+        if waiting {
+            // Kelly Ke83: nothing is heard yet, so there is nothing to pause. A small spinner stands where the
+            // pause button will be; Stoppa is there all the time.
+            ProgressView()
+                .controlSize(.small)
+                .frame(width: 44, height: 44)
+                .background(SayText.toned, in: Circle())
+                .accessibilityHidden(true) // the row beside it says "Gör ljudet"
+                .transition(SayMotion.appear)
+        } else {
+            Button {
+                model.session.press(.long)
+            } label: {
+                Image(systemName: reader.isPaused ? "play.fill" : "pause.fill")
+                    .contentTransition(.symbolEffect(.replace)) // A150: the symbol changes in place
+                    .font(.headline)
+                    .foregroundStyle(LumenColor.onBlue)
+                    .frame(width: 44, height: 44)
+                    .background(SayText.accent, in: Circle())
+            }
+            .buttonStyle(.pressFeedbackRound)
+            .accessibilityLabel(reader.isPaused ? String(localized: "Fortsätt") : String(localized: "Pausa"))
+            .transition(SayMotion.appear)
+        }
+    }
+
+    /// The card itself: a press opens the player.
+    private func playCardButton(_ reader: ReadingPlayer, _ drill: Drill, waiting: Bool) -> some View {
+        Button {
+            Log.repetition.info("Say: the card pressed (the player opens)")
+            model.showsPlayer = true
+        } label: {
+            playCardWords(reader, drill, waiting: waiting)
+        }
+        .buttonStyle(.pressFeedback) // A150: answers the touch on the way down
+        .accessibilityHint("Öppnar spelaren med meningarna")
+        .accessibilityIdentifier("say.card")
+    }
+
+    /// Stoppa, always there (Ke72).
+    private var playCardStop: some View {
+        Button {
+            model.end()
+        } label: {
+            Text("Stoppa").font(.body).lineLimit(1).fixedSize()
+                .frame(minHeight: 44) // A150: a whole finger's height to hit
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressFeedback)
+        .foregroundStyle(SayText.accent)
+    }
+
     /// The card's words: the name of what plays (a text is called by its first line; a band's clip by its own name)
     /// with a small arrow that says the card opens, the line of where it is, and the thin line.
     private func playCardWords(_ reader: ReadingPlayer, _ drill: Drill, waiting: Bool) -> some View {
@@ -1429,7 +1458,7 @@ struct SayInAirPodsField: View {
                 Text(verbatim: model.playingBandClip != nil ? reader.currentSection?.title ?? SayText.name(drill.saidText) : SayText.name(drill.saidText))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(SayText.ink)
-                    .lineLimit(1)
+                    .lineLimit(typeSize.isAccessibilitySize ? 3 : 1) // the largest text: the name is read, not "Fotosy…"
                 Image(systemName: "chevron.up")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(SayText.dim)
@@ -1440,8 +1469,9 @@ struct SayInAirPodsField: View {
                     .font(.footnote)
                     .foregroundStyle(SayText.dim)
                     .monospacedDigit()
-                    .lineLimit(typeSize.isAccessibilitySize ? 2 : 1) // the largest text: the time left has its own row
-                    .minimumScaleFactor(0.8)
+                    // The largest text: the whole line, on as many rows as it needs (the audit found the time cut).
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.8)
             }
             if !waiting {
                 // Ke111 §6: where it is, as a line of 3 points (the player's own line, a little thinner).
