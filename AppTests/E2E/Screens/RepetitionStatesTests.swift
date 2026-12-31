@@ -42,8 +42,8 @@ final class RepetitionStatesTests: XCTestCase {
         check("repSayServerNo", "(5) the server said no: Försök igen (D366)", has: ["Försök igen"], hasNot: []) // the main button, no id of its own
         check("repSayLinkOffline", "(5) a link without a network: Försök igen", has: ["Försök igen"], hasNot: [],
               ids: ["say.material.retry"])
-        check("repSayNoText", "(5) a PDF without text: Fota sidorna", has: ["*Fota sidorna i stället*"], hasNot: [],
-              ids: ["say.material.photo"])
+        // Punkt 66 (1.1 nästa): Fota stands in the tool row, so the line has no second camera button.
+        check("repSayNoText", "(5) a PDF without text: the line, one Fota", has: ["*Fota sidorna i stället*", "Fota"], hasNot: [])
         check("repSayCamera", "(5) the camera refused: Öppna Inställningar", has: ["*får inte använda kameran*"], hasNot: [],
               ids: ["say.material.settings"])
         check("repSayShareFailed", "(5) what was shared could not be read", has: ["Det du delade gick inte att läsa*"], hasNot: [])
