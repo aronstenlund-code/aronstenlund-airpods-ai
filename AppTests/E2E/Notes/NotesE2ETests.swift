@@ -128,6 +128,14 @@ struct NotesE2ETests {
             await hub.route(.previous)
             check(await waitFor(10) { (repetition.session.reader?.sentenceIndex ?? -1) < after }, "previous → back a sentence (now \((repetition.session.reader?.sentenceIndex ?? -1) + 1))")
         }
+        // Presses step by sentence (D339), so "previous" can leave the reader in part 1: go on into part 2, where the
+        // rest of the test (pause, the saved place, Fortsätt after a restart) takes place.
+        var steps = 0
+        while (repetition.sayingPart?.0 ?? 0) < 2, steps < 12 {
+            await hub.route(.next)
+            try await Task.sleep(for: .seconds(1))
+            steps += 1
+        }
         await hub.route(.pause)
         check(await waitFor(5) { repetition.session.reader?.isPaused == true }, "pause pauses")
         await hub.route(.pause)
