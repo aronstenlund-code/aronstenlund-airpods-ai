@@ -1,0 +1,21 @@
+run: 52884156490
+commit: 61c51d86e11d0c20439eabbb4e050adbc7ad72dc
+device: iPhone 17 Pro Max
+appStoreBand.png: 1320 2868 
+appStoreLater.png: 1320 2868 
+appStorePlayed.png: 1320 2868 
+appStorePlayer.png: 1320 2868 
+appStoreQuestions.png: 1320 2868 
+appStoreShop.png: 1320 2868 
+appStoreSnap.png: 1320 2868 
+appStoreStart.png: 1320 2868 
+appStoreText.png: 1320 2868 
+en-appStoreBand.png: 1320 2868 
+en-appStoreLater.png: 1320 2868 
+en-appStorePlayed.png: 1320 2868 
+en-appStorePlayer.png: 1320 2868 
+en-appStoreQuestions.png: 1320 2868 
+en-appStoreShop.png: 1320 2868 
+en-appStoreSnap.png: 1320 2868 
+en-appStoreStart.png: 1320 2868 
+en-appStoreText.png: 1320 2868 
