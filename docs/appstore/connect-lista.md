@@ -14,7 +14,7 @@ Varje rad säger var texten finns och om något väntar. Engelska är primärt s
 | Privacy Policy URL | https://earmind.vercel.app/integritet | Ke78 | **Arons ja till Ke78** (TILL-ARON #30), inte publicerad |
 | License agreement | Apples standard-EULA | README §2 | – |
 
-## 2. Versionen 1.0 (per språk: English (U.S.), Swedish)
+## 2. Versionen 1.1.0 (per språk: English (U.S.), Swedish)
 | Fält | Var | Väntar på |
 |---|---|---|
 | Screenshots 6.9" (10 per språk) | `docs/appstore/en/`, `docs/appstore/sv/` (README §1) | att Fables Ke104-ändringar är byggda, sedan tas bilderna om (Ke105) |
@@ -24,8 +24,8 @@ Varje rad säger var texten finns och om något väntar. Engelska är primärt s
 | Keywords | README §2 / §2b | – |
 | Support URL | https://earmind.vercel.app/support (sv: /sv/support) | sidan har ett kontaktformulär (Ke109, D305) som skickar till /feedback (Kevin K136); ingen mejladress visas |
 | Marketing URL | https://earmind.vercel.app | – |
-| Version / Copyright | 1.0 / "2026 EarMind" (D305) | – |
-| What's New | visas inte för 1.0 (otestat antagande); texten i `whats-new.md` används som TestFlight-text | – |
+| Version / Copyright | 1.1.0 / "2026 EarMind" (D305) | – |
+| What's New | visas inte för första versionen (otestat antagande); texten i `whats-new.md` används som TestFlight-text | – |
 
 ## 3. App Privacy
 Svaren att klicka in: `granskning.md` §2b (engelska som i formuläret). Tracking: No. Ändras inte av D280–D287

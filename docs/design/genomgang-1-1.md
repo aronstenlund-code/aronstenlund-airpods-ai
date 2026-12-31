@@ -92,6 +92,7 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 81 | **Schrute** (fel, D377 L1, Kellys text) | **`AIDisclosureText.body`** blir. Sv: "Texter, frågor och svar läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, Komprimera, provfrågor, Mina svar och hjälpchatten görs av **Claude från Anthropic**. Claude får texten, och för provfrågor även foton och dokument du lägger till. Allt skickas bara för att göra det du ber om." En: "Texts, questions and answers are read aloud by **ElevenLabs**. Write it for me, Summarize, Compress, quiz questions, My answers and the help chat are done by **Claude from Anthropic**. Claude gets the text, and for quiz questions also the photos and documents you add. Everything is sent only to do what you ask." | Bild av Inställningar › AI-texten, sv/en; samtyckestesterna gröna. |
 | 82 | **Schrute** (fel, D377 L2, Kellys text) | **Data och integritet namnger företagen** (`DataPrivacySheet`, "Det här skickas"). Byt "vår AI-leverantör" mot "Claude från Anthropic" och "vår röstleverantör" mot "ElevenLabs" (en: "Claude from Anthropic", "ElevenLabs"). Ny rad sv: "Hjälpchatten och Mina svar skickar det du skriver till Claude från Anthropic. Säger du något till Mina svar skriver telefonen ut det, och bara texten skickas." En: "The help chat and My answers send what you write to Claude from Anthropic. If you say something to My answers, your phone turns it into text, and only the text is sent." Stämmer någon mening inte med koden: säg det, ändra inte på känn. | Bild av bladet, sv/en; inga "leverantör" kvar. |
 | 83 | **Schrute** (fel) | **Kontrollerna vid största text:** den snurrande symbolen går in över texten på första raden (ur Schrutes rapport för punkt 18, sett i bild). | Bild `repControls` vid största text: inget överlapp. |
+| 84 | **Schrute** (fel, Deangelos ja 31 dec) | **Skannad pdf över 40 sidor:** resten läses inte, utan att det sägs. Rad i Kolla texten, sv: "Pdf:en har fler än 40 sidor. EarMind tar med de första 40." En: "The PDF has more than 40 pages. EarMind keeps the first 40." | Test med 41 sidor: raden syns. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -896,3 +897,8 @@ ser tryckbar ut, bandet säger "Lägg till mer", och korten i Skolans prov delar
 ### 46. Punkt 76 och 80 godkända (31 dec)
 - **76 godkänd** (`fable/screens-p42-s76b-c1`, SE, sv/en): räknaren på egen rad, "Didn't know" helt.
 - **80 godkänd** på rapport och grönt bygge (52946695907). Serverraden och stegknappen inte sedda i bild.
+
+### 47. Punkt 75, 77, 78 och 79 (31 dec)
+- **75, 78, 79 godkända** på Schrutes rapport och grönt bygge (52940584813); inte sedda i bild. **77 struken** med rätta:
+  skärmen går inte att nå i 1.1.
+- 40-sidorsraden är punkt 84.
