@@ -892,3 +892,7 @@ ser tryckbar ut, bandet säger "Lägg till mer", och korten i Skolans prov delar
 - **Godkänd** (`fable/screens-p18-a2`, sv/en, vanlig text): "svaret på A-nivå" och "the long answer" står hela.
   Vid största text (`-p18-ax-a1`) syns bara början av listan; överlappet med symbolen är punkt 83.
 - 78–80 enligt D377; 81–82 är Oscars L1 och L2 med mina ord; 83 ur Schrutes rapport.
+
+### 46. Punkt 76 och 80 godkända (31 dec)
+- **76 godkänd** (`fable/screens-p42-s76b-c1`, SE, sv/en): räknaren på egen rad, "Didn't know" helt.
+- **80 godkänd** på rapport och grönt bygge (52946695907). Serverraden och stegknappen inte sedda i bild.
