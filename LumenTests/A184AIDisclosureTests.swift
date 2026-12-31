@@ -78,7 +78,7 @@ import Testing
     /// so the line about what stays on the phone is as before.
     @Test func theWordsAreKellys() {
         #expect(AIDisclosureText.title == "Så görs ljudet och texten")
-        #expect(AIDisclosureText.body == "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.")
+        #expect(AIDisclosureText.body == "Texter, frågor och svar läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, Komprimera, provfrågor, Mina svar och hjälpchatten görs av **Claude från Anthropic**. Claude får texten, och för provfrågor även foton och dokument du lägger till. Allt skickas bara för att göra det du ber om.")
         #expect(AIDisclosureText.saved == "Foton och dokument sparas inte. Det du vill spela igen sparas hos EarMind.")
         #expect(AIDisclosureText.stays == "Din egen inspelning, videor och telefonens egen modell stannar på telefonen.")
         #expect(AIDisclosureText.yes == "Jag förstår, fortsätt" && AIDisclosureText.notNow == "Inte nu")
@@ -88,7 +88,7 @@ import Testing
 
     @Test func theEnglishWordsAreKellys() {
         #expect(en("Så görs ljudet och texten") == "How the sound and text are made")
-        #expect(en(AIDisclosureText.body) == "What you type is read aloud by **ElevenLabs**. Write it for me, Summarize, quiz questions, My answers and questions to the help are made by **Claude from Anthropic**. They get the text, or the photo you take, only to do this.")
+        #expect(en(AIDisclosureText.body) == "Texts, questions and answers are read aloud by **ElevenLabs**. Write it for me, Summarize, Compress, quiz questions, My answers and the help chat are done by **Claude from Anthropic**. Claude gets the text, and for quiz questions also the photos and documents you add. Everything is sent only to do what you ask.")
         #expect(en(AIDisclosureText.saved) == "Photos and documents aren't saved. What you want to play again is saved with EarMind.")
         #expect(en(AIDisclosureText.stays) == "Your own recordings, videos and the phone's own model stay on your phone.")
         #expect(en("Jag förstår, fortsätt") == "I understand, continue" && en("Inte nu") == "Not now")

@@ -99,6 +99,9 @@ final class ExamMaterials {
     nonisolated static let longestSide: CGFloat = 1_600
     nonisolated static let maxPages = 40
 
+    /// D377: the pdf has more pages than `pages(from:)` takes.
+    nonisolated static func isTooLong(_ url: URL) -> Bool { (PDFDocument(url: url)?.pageCount ?? 0) > maxPages }
+
     /// JPEG pages from a PDF or one photo.
     nonisolated static func pages(from url: URL) async -> [Data] {
         let scoped = url.startAccessingSecurityScopedResource()

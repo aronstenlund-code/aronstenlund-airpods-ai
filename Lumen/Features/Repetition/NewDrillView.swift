@@ -63,6 +63,8 @@ struct NewDrillView: View {
     @State private var isPickingPhotos = false // punkt 19: Välj bilder is a choice in Fler sätt
     @State private var isImporting = false
     @State private var isAddingText = false
+    /// D377: a scanned pdf had more pages than are read.
+    @State private var scanIsCut = false
     @State private var draft: DrillDraft?
     @State private var correction = ""
     @State private var problem: String?
@@ -297,7 +299,17 @@ struct NewDrillView: View {
                     added(documents[i].name, String(localized: "Dokument")) { documents.remove(at: i) }
                 }
                 if !scannedPDFPages.isEmpty {
-                    added(String(localized: "Skannad PDF"), String(localized: "\(scannedPDFPages.count) sidor")) { scannedPDFPages = [] }
+                    added(String(localized: "Skannad PDF"), String(localized: "\(scannedPDFPages.count) sidor")) {
+                        scannedPDFPages = []
+                        scanIsCut = false
+                    }
+                }
+                if scanIsCut || material.pagesAreCut { // D377: a scan's pages, or all the pages together
+                    Text(verbatim: scanIsCut ? SayFile.pagesCutLine : Self.pagesCutLine)
+                        .font(.footnote)
+                        .foregroundStyle(LumenColor.secondaryText)
+                        .accessibilityIdentifier("newDrill.pagesCut")
+                        .onAppear { AccessibilityNotification.Announcement(scanIsCut ? SayFile.pagesCutLine : Self.pagesCutLine).post() }
                 }
                 if material.textIsCut { // point 75: said here, before the questions are made
                     Text(verbatim: SayText.cutLine)
@@ -533,6 +545,9 @@ struct NewDrillView: View {
             .accessibilityHidden(true)
     }
 
+    /// Photos and scans together are more pages than the server takes (`DrillClient.maxPages`).
+    static var pagesCutLine: String { String(localized: "Det är för många sidor. EarMind läser de första 40.") }
+
     /// A93 point 2: an answer from ChatGPT pasted under Skriv text is shown as "Hittade n frågor med svar" and saved
     /// as it is, instead of being sent as material. The prompt itself (its example lines) is not an answer.
     private func offerImport() {
@@ -676,6 +691,7 @@ struct NewDrillView: View {
                 if url.pathExtension.lowercased() == "pdf" {
                     // A scanned PDF has no text: its pages go as photos.
                     let scanned = await ExamMaterials.pages(from: url)
+                    if !scanned.isEmpty, ExamMaterials.isTooLong(url) { scanIsCut = true }
                     if scanned.isEmpty { problem = String(localized: "\(name) har ingen text som går att läsa. Fota sidorna i stället.") } else { scannedPDFPages += scanned }
                 } else {
                     problem = String(localized: "\(name) har ingen text som går att läsa. Fota sidorna i stället.")

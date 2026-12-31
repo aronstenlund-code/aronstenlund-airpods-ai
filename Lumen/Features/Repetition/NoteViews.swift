@@ -12,6 +12,8 @@ struct NoteCheck: Identifiable {
     var pages: [Data]
     /// Point 78: the scanned pdf the pages come from, for the line when the phone finds no text in it.
     var file: String?
+    /// The scan had more pages than are read: said over the text.
+    var isCut = false
 }
 
 /// "Kolla texten": the text of the photographed pages, read on the phone, in an ordinary field that can be
@@ -23,6 +25,8 @@ struct NoteCheck: Identifiable {
 /// field and plays nothing (what Klar at the top did before).
 struct CheckTextSheet: View {
     let reader: any NoteReading
+    /// The scan had more pages than are read.
+    var isCut = false
     /// Point 78: the scanned pdf that is read; nil for photos, and once a page has been photographed instead.
     @State private var file: String?
     /// "Spela i AirPods": the text, as corrected, to play at once. Nil where nothing can play it.
@@ -40,8 +44,9 @@ struct CheckTextSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(pages: [Data], file: String? = nil, reader: any NoteReading, onPlay: ((String) -> Void)? = nil, onDone: @escaping (String) -> Void) {
+    init(pages: [Data], file: String? = nil, isCut: Bool = false, reader: any NoteReading, onPlay: ((String) -> Void)? = nil, onDone: @escaping (String) -> Void) {
         self.reader = reader
+        self.isCut = isCut
         self.onPlay = onPlay
         self.onDone = onDone
         _waiting = State(initialValue: pages)
@@ -242,6 +247,14 @@ struct CheckTextSheet: View {
                     .foregroundStyle(LumenColor.secondaryText)
                     .padding(.horizontal, 20)
             }
+            if isCut {
+                Text(verbatim: SayFile.pagesCutLine)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .font(.footnote)
+                    .foregroundStyle(LumenColor.secondaryText)
+                    .padding(.horizontal, 20)
+                    .accessibilityIdentifier("noteCheck.cut")
+            }
             CheckedTextView(text: $text, scan: scan, lines: lines)
                 .padding(.horizontal, 12)
                 .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -309,7 +322,7 @@ struct CheckTextSheet: View {
         pages += read.pages
         waiting = []
         isReading = false
-        AccessibilityNotification.Announcement(all.isEmpty ? nothingFoundLine : NoteText.checkTitle).post()
+        AccessibilityNotification.Announcement(all.isEmpty ? nothingFoundLine : isCut ? NoteText.checkTitle + ". " + SayFile.pagesCutLine : NoteText.checkTitle).post()
     }
 }
 

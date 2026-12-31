@@ -159,14 +159,16 @@ struct ControlCheckView: View {
             VStack(spacing: 0) {
                 // Kelly K1: lower case after the colon, as Aron wrote it
                 row(.one, forText ? String(localized: "Tryck 1 gång för att pausa eller fortsätta.") : String(localized: "Tryck 1 gång för svaret på A-nivå."))
-                Divider().padding(.leading, 52)
+                Divider().padding(.leading, markWidth + 24)
                 row(.two, forText ? String(localized: "Tryck 2 gånger för nästa mening.") : String(localized: "Tryck 2 gånger för ett kort svar på A-nivå, en till två meningar."))
-                Divider().padding(.leading, 52)
+                Divider().padding(.leading, markWidth + 24)
                 row(.three, forText ? String(localized: "Tryck 3 gånger för förra meningen.") : String(localized: "Tryck 3 gånger för att pausa. Tryck igen för att fortsätta."))
             }
             .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
         }
     }
+
+    private var markWidth: CGFloat { typeSize.isAccessibilitySize ? 44 : 28 }
 
     private func row(_ step: ControlCheck.Step, _ text: String) -> some View {
         HStack(spacing: 12) {
@@ -182,7 +184,10 @@ struct ControlCheckView: View {
                 }
             }
             .font(.title3)
-            .frame(width: 28)
+            // Point 83: at the largest text the spinner grew over the words. The mark has a wider place there and stops
+            // growing at it; the words have the room.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+            .frame(width: markWidth)
             .accessibilityHidden(true) // A95: the state is read as words ("Kom fram", "Väntar på ditt tryck")
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: text)

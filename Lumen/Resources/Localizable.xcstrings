@@ -5226,24 +5226,6 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "What you type is read aloud by **ElevenLabs**. Write it for me, Summarize, quiz questions, My answers and questions to the help are made by **Claude from Anthropic**. They get the text, or the photo you take, only to do this."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Det du skriver läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, provfrågor, Mina svar och frågor till hjälpen görs av **Claude från Anthropic**. De får texten, eller bilden du fotar, bara för att göra det."
-          }
-        }
-      },
-      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
-    },
     "Det där var fel": {
       "extractionState": "manual",
       "localizations": {
@@ -5995,6 +5977,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Det vet jag inte. Skriv till oss under Inställningar › Om EarMind."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Det är för många sidor. EarMind läser de första 40.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "There are too many pages. EarMind reads the first 40."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det är för många sidor. EarMind läser de första 40."
           }
         }
       },
@@ -8972,6 +8972,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Filen har för många sidor. EarMind läser de första 40.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The file has too many pages. EarMind reads the first 40."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filen har för många sidor. EarMind läser de första 40."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Filen har ingen text som går att läsa.": {
       "extractionState": "manual",
       "localizations": {
@@ -9476,19 +9494,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Foton, dokument och text du lägger till skickas en gång till vår server och vår AI-leverantör för att göra frågorna. De sparas inte.": {
+    "Foton, dokument och text du lägger till skickas en gång till vår server och Claude från Anthropic för att göra frågorna. De sparas inte.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Photos, documents and text you add are sent once to our server and our AI provider to make the questions. They aren't saved."
+            "value": "Photos, documents and text you add are sent once to our server and Claude from Anthropic to make the questions. They aren't saved."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Foton, dokument och text du lägger till skickas en gång till vår server och vår AI-leverantör för att göra frågorna. De sparas inte."
+            "value": "Foton, dokument och text du lägger till skickas en gång till vår server och Claude från Anthropic för att göra frågorna. De sparas inte."
           }
         }
       },
@@ -10106,19 +10124,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Frågorna och svaren skickas till vår röstleverantör för att bli ljud.": {
+    "Frågorna och svaren skickas till ElevenLabs för att bli ljud.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "The questions and answers are sent to our voice provider to become sound."
+            "value": "The questions and answers are sent to ElevenLabs to become sound."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frågorna och svaren skickas till vår röstleverantör för att bli ljud."
+            "value": "Frågorna och svaren skickas till ElevenLabs för att bli ljud."
           }
         }
       },
@@ -11873,6 +11891,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hjälp oss välja logga"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Hjälpchatten och Mina svar skickar det du skriver till Claude från Anthropic. Säger du något till Mina svar skriver telefonen ut det, och bara texten skickas.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "The help chat and My answers send what you write to Claude from Anthropic. If you say something to My answers, your phone turns it into text, and only the text is sent."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hjälpchatten och Mina svar skickar det du skriver till Claude från Anthropic. Säger du något till Mina svar skriver telefonen ut det, och bara texten skickas."
           }
         }
       },
@@ -23664,23 +23700,23 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Skriv åt mig, Sammanfatta och Komprimera skickar ämnet eller texten till vår AI-leverantör, som skriver eller kortar den.": {
+    "Skriv åt mig, Sammanfatta och Komprimera skickar ämnet eller texten till Claude från Anthropic, som skriver eller kortar den.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Write it for me, Summarize and Compress send the topic or the text to our AI provider, which writes or shortens it."
+            "value": "Write it for me, Summarize and Compress send the topic or the text to Claude from Anthropic, which writes or shortens it."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skriv åt mig, Sammanfatta och Komprimera skickar ämnet eller texten till vår AI-leverantör, som skriver eller kortar den."
+            "value": "Skriv åt mig, Sammanfatta och Komprimera skickar ämnet eller texten till Claude från Anthropic, som skriver eller kortar den."
           }
         }
       },
-      "comment": "1.1 nästa, point 38: English by Angela Schrute, for Kelly's review."
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
     "Skriv, klistra in eller fota dina anteckningar": {
       "extractionState": "manual",
@@ -28425,23 +28461,23 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Text du spelar med Säg i AirPods skickas till vår server och vår röstleverantör för att bli ljud.": {
+    "Text du spelar med Säg i AirPods skickas till vår server och ElevenLabs för att bli ljud.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Text you play with Say in AirPods is sent to our server and our voice provider to become sound."
+            "value": "Text you play with Say in AirPods is sent to our server and ElevenLabs to become sound."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Text du spelar med Säg i AirPods skickas till vår server och vår röstleverantör för att bli ljud."
+            "value": "Text du spelar med Säg i AirPods skickas till vår server och ElevenLabs för att bli ljud."
           }
         }
       },
-      "comment": "1.1 nästa, point 38: English by Angela Schrute, for Kelly's review."
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
     "Text · %@": {
       "extractionState": "manual",
@@ -28730,6 +28766,24 @@
         }
       },
       "comment": "1.1 nästa, point 38: English by Angela Schrute, for Kelly's review."
+    },
+    "Texter, frågor och svar läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, Komprimera, provfrågor, Mina svar och hjälpchatten görs av **Claude från Anthropic**. Claude får texten, och för provfrågor även foton och dokument du lägger till. Allt skickas bara för att göra det du ber om.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Texts, questions and answers are read aloud by **ElevenLabs**. Write it for me, Summarize, Compress, quiz questions, My answers and the help chat are done by **Claude from Anthropic**. Claude gets the text, and for quiz questions also the photos and documents you add. Everything is sent only to do what you ask."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texter, frågor och svar läses upp av **ElevenLabs**. Skriv åt mig, Sammanfatta, Komprimera, provfrågor, Mina svar och hjälpchatten görs av **Claude från Anthropic**. Claude får texten, och för provfrågor även foton och dokument du lägger till. Allt skickas bara för att göra det du ber om."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
     "The audio system was reset. Tap Resume to continue.": {
       "extractionState": "manual",
