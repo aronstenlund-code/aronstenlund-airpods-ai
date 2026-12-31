@@ -84,6 +84,8 @@ Punkt 13–19 (26 dec): ny elevs väg, äldre bilder för skärmar som inte fota
 | 73 | ~~**Fable**~~ klar 30 dec (Angela Fable) → `reports/2026-12-30-1920-angela-fable-1-1-nasta-73.md` | ~~**Utan nät sägs samma sak två gånger** på provet: rutan överst och raden "Delas när du är uppkopplad." under frågorna. Behåll rutan.~~ | Bild `repExamOffline`, skrollad till raden. |
 | 74 | ~~**Schrute**~~ klar 30 dec (Angela Schrute; grön 52807470382, landad av Deangelo) → `reports/2026-12-30-1735-angela-1-1-nasta-70-71-74.md` | ~~**Widgeten Nästa prov hör till Fler lägen:** den ser inte elevens vanliga prov, säger "Har du prov snart?" och **Förhör mig** utan prov startar mikrofonläget (`quizFromShortcut`). Val: dölj den i 1.1, låt den visa vanliga prov, eller behåll.~~ | Beslut i `DECISIONS.md`. |
 | 75 | **Schrute** (fel) | **Text som kapas utan att det sägs:** "Skriv text" i Nytt prov skickar bara de första 40 000 tecknen, och en delning från en annan app kapas i tillägget. Visa `SayText.cutLine` på båda (ur Schrutes rapport 30 dec). | Test med 40 001 tecken på båda vägarna: raden syns. |
+| 76 | **Fable** (fel) | **Vändkorten vid största text:** räknaren "1 of 3" bryts till en bokstav per rad och "Didn't know" kapas ("Didn't k…"). Räknaren på egen rad; de två knapparna under varandra. | Bild `flipCards` och `flipCardsBack` vid största text, sv/en: inget kapat. |
+| 77 | **Schrute** (fel) | **Skärmen "Ask anything" (scen `first`) vid största text:** rubriken ligger bakom Fortsätt. Gör sidan skrollbar med knappen underst. Går skärmen inte att nå i 1.1: säg det och stryk. | Bild `first` vid största text: rubrik, text och knapp syns eller går att skrolla till. |
 
 **Väntar, tas inte ur listan:** första ljudets fördröjning (Schrute bygger först om Toby mäter över 5 s efter Kevins
 driftsättning), rubrikens kapade "V" i bandet (kräver Xcode) och alla telefonprov.
@@ -875,3 +877,7 @@ ser tryckbar ut, bandet säger "Lägg till mer", och korten i Skolans prov delar
 ### 43. Taken för största text (Fables fråga, 31 dec)
 - **Behåll taken (AX1/AX2) i 1.1**; rätta bara text som klipps (D374). Kostnaden: den med större text än så får inte
   större text på de skärmarna, så SYSTEM.md §10 uppfylls inte helt. Lyfts i versionen efter 1.1, skärm för skärm.
+
+### 44. Spelarkortet godkänt; två fel vid största text (31 dec)
+- **Spelarkortet godkänt** (`fable/screens-p42-sax2-c1`, SE, sv/en): knapparna på egen rad, tiden syns hel.
+- **Fel, sett i Tobys bilder** (`toby/d374-en-largest`): punkt 76 och 77.
