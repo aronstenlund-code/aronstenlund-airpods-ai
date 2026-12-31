@@ -96,7 +96,8 @@ import UIKit
 
     // MARK: 75
 
-    private var tooLong: String { String(repeating: "Växterna tar upp koldioxid. ", count: 1_600).trimmingCharacters(in: .whitespaces) } // 44 799
+    /// 44 801 characters. (The "1" first: character 40 001 is then a letter, not a space, which the share trims away.)
+    private var tooLong: String { "1" + String(repeating: "Växterna tar upp koldioxid. ", count: 1_600) }
 
     @Test(arguments: [40_001, 44_000]) func aShareThatIsTooLongSaysSo(_ count: Int) throws {
         let words = String(tooLong.prefix(count))
