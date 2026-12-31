@@ -62,8 +62,12 @@ struct FlipCardsView: View {
                 IconButton(systemName: "xmark", label: String(localized: "Stäng"), action: onClose)
                 Spacer()
                 VStack(spacing: 2) {
+                    // Punkt 76: at the largest text "Flashcards" and the quiz's name were cut ("Flashca…"); they
+                    // may shrink a little first, and the name may take two rows.
                     Text("Vändkort").font(LumenFont.text(17, .semibold, relativeTo: .headline))
+                        .lineLimit(1).minimumScaleFactor(0.6)
                     Text(plan.name).font(LumenFont.text(13, relativeTo: .footnote)).foregroundStyle(LumenColor.muted)
+                        .lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.center)
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
