@@ -539,18 +539,24 @@ enum SaidText {
 
     /// The text, or as much from its beginning as the server takes. Counted as the server counts (UTF-16).
     static func fitted(_ text: String) -> Fitted {
-        var kept = text
-        var cut: Fitted.Cut?
-        if kept.utf16.count > maxChars {
-            var units = maxChars
-            var end = kept.utf16.index(kept.startIndex, offsetBy: units)
-            while units > 0, String.Index(end, within: kept) == nil { // never inside a character
-                units -= 1
-                end = kept.utf16.index(kept.startIndex, offsetBy: units)
-            }
-            kept = String(kept[..<end])
-            cut = .length
+        let kept = clipped(text)
+        let cut: Fitted.Cut? = kept == nil ? nil : .length
+        return fittedLines(kept ?? text, cut: cut)
+    }
+
+    /// The first 40 000 of a text, as the server counts (UTF-16) and never inside a character; nil when all of it fits.
+    static func clipped(_ text: String) -> String? {
+        guard text.utf16.count > maxChars else { return nil }
+        var units = maxChars
+        var end = text.utf16.index(text.startIndex, offsetBy: units)
+        while units > 0, String.Index(end, within: text) == nil {
+            units -= 1
+            end = text.utf16.index(text.startIndex, offsetBy: units)
         }
+        return String(text[..<end])
+    }
+
+    private static func fittedLines(_ kept: String, cut: Fitted.Cut?) -> Fitted {
         guard parts(kept).reduce(0, { $0 + pieces($1).count }) > maxParts else { return Fitted(text: kept, cut: cut) }
         var lines: [String] = []
         var sent = 0

@@ -59,6 +59,8 @@ struct ExamWidgetSnapshot: Codable, Equatable, Sendable {
 /// Runs with the app open, like every intent that switches the microphone on (D58).
 struct StartQuizIntent: AppIntent {
     static let title: LocalizedStringResource = "Förhör mig"
+    /// D377 (Oscar's L3): not offered in Genvägar in 1.1, as its widget is not (D373): it starts Fler lägen's quiz.
+    static let isDiscoverable = false
     static let supportedModes: IntentModes = .foreground
 
     init() {}

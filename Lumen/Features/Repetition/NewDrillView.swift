@@ -299,6 +299,13 @@ struct NewDrillView: View {
                 if !scannedPDFPages.isEmpty {
                     added(String(localized: "Skannad PDF"), String(localized: "\(scannedPDFPages.count) sidor")) { scannedPDFPages = [] }
                 }
+                if material.textIsCut { // point 75: said here, before the questions are made
+                    Text(verbatim: SayText.cutLine)
+                        .font(.footnote)
+                        .foregroundStyle(LumenColor.secondaryText)
+                        .accessibilityIdentifier("newDrill.textCut")
+                        .onAppear { AccessibilityNotification.Announcement(SayText.cutLine).post() }
+                }
                 if readingDocument {
                     HStack(spacing: 8) {
                         ProgressView()

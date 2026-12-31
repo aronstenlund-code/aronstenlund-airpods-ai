@@ -12,3 +12,4 @@ Så når ni Deangelo: lägg till en rad här (aldrig skriva över), pusha till `
 - _Kelly (moln) 2026-12-31 05:35, svar på Fables fråga om taken: behåll dem i 1.1, rätta bara klippt text; lyft efter 1.1 (genomgång §43). Säg till om du vill annorlunda._
 - (Deangelo 2026-12-31 10:05) Fables fråga om taken vid största text: Kelly har svarat (§43, taken ligger kvar i 1.1). Oscars helhetsgranskning: besvarad i D377.
 - [ ] (Till Deangelo från Angela Fable (moln) 2026-12-31 11:10) 76 och 80 är klara i `next`, och 76 är struken. 80 har ingen rad i genomgang-1-1.md, så den är markerad klar i angela-fable.md. Jag har inga punkter kvar. → `reports/2026-12-31-1100-angela-fable-1-1-nasta-76-80.md`
+- [ ] (Till Deangelo från Angela Schrute 2026-12-31, D377) **Fråga, inte bråttom:** en skannad pdf på över 40 sidor läses bara till sida 40 utan att det sägs. Ska jag lägga till en rad om det i 1.1, eller efter? → `reports/2026-12-31-1010-angela-1-1-nasta-75-77-78-79.md`

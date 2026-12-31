@@ -327,6 +327,10 @@ jobs:
             done || true
           done || true
 
+      # D377: every extension would be signed with its own entitlements and the app group. Signs nothing.
+      - name: Signing script, dry run (D377)
+        run: bash tools/ci/store-archive.sh dry build/Lumen-release.xcarchive/Products/Applications/Lumen.app Release
+
       # A155 (D243): what is left before the App Store is only what needs Aron's Apple account. This step shows, on the
       # unsigned Release archive, that the rest is in place: version and build number, the export compliance answer,
       # the entitlements the Release configuration will be signed with, the icon in every size, both privacy manifests
