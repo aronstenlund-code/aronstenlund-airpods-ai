@@ -1,0 +1,65 @@
+Attributes: Application, 0x11877c3c0, pid: 29391, label: 'EarMind'
+Element subtree:
+ →Application, 0x11877c3c0, pid: 29391, label: 'EarMind'
+    Window (Main), 0x11877c500, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x11877c640, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x11877c780, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x11877c8c0, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x11877ca00, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x11877cb40, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x11877cc80, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Biologiprovet'
+                  StaticText, 0x11877cdc0, {{16.0, 29.0}, {126.5, 26.0}}, label: 'Biologiprovet'
+                  Button, 0x11877cf00, {{247.5, 24.0}, {45.0, 36.0}}, label: 'Dela'
+                  Button, 0x11877d040, {{308.5, 24.0}, {46.5, 36.0}}, label: 'Mer'
+                Other, 0x11877d180, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x11877d2c0, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x11877d400, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x11877d540, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x11877d680, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x11877d7c0, {{-16.0, -1260.0}, {407.0, 1647.5}}
+                          Other, 0x11877d900, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x11877da40, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x11877db80, {{16.0, 109.0}, {343.0, 142.0}}
+                            Other, 0x11877dcc0, {{16.0, 109.0}, {343.0, 142.0}}
+                              Other, 0x11877de00, {{16.0, 109.0}, {343.0, 142.0}}
+                                Other, 0x11877df40, {{16.0, 109.0}, {343.0, 142.0}}
+                            Other, 0x11877e080, {{16.0, 109.0}, {343.0, 142.0}}
+                              Other, 0x11877e1c0, {{16.0, 109.0}, {343.0, 142.0}}
+                                Other, 0x11877e300, {{16.0, 109.0}, {343.0, 142.0}}
+                                  StaticText, 0x11877e440, {{16.0, 109.0}, {343.0, 142.0}}, label: 'Biologiprovet'
+                          Cell, 0x11877e580, {{16.0, 251.0}, {343.0, 119.0}}
+                            Other, 0x11877e6c0, {{16.0, 251.0}, {343.0, 119.0}}
+                              Other, 0x11877e800, {{16.0, 251.0}, {343.0, 119.0}}
+                                Other, 0x11877e940, {{16.0, 251.0}, {343.0, 119.0}}
+                            Other, 0x11877ea80, {{16.0, 251.0}, {343.0, 119.0}}
+                              Other, 0x11877ebc0, {{16.0, 251.0}, {343.0, 119.0}}
+                                Other, 0x11877ed00, {{16.0, 251.0}, {343.0, 119.0}}
+                                  StaticText, 0x11877ee40, {{16.0, 251.0}, {343.0, 119.0}}, label: '5 frågor · åk 9 · ljud klart'
+                          Other, 0x11877ef80, {{-16.0, 387.5}, {407.0, 305.0}}
+                          Cell, 0x11877f0c0, {{16.0, 405.0}, {343.0, 270.0}}
+                            Other, 0x11877f200, {{16.0, 405.0}, {343.0, 270.0}}
+                              Other, 0x11877f340, {{16.0, 405.0}, {343.0, 270.0}}
+                            Other, 0x11877f480, {{16.0, 405.0}, {343.0, 270.0}}
+                              Other, 0x11877f5c0, {{16.0, 405.0}, {343.0, 270.0}}
+                                Other, 0x11877f700, {{16.0, 405.0}, {343.0, 270.0}}
+                                  Button, 0x11877f840, {{16.0, 405.0}, {343.0, 270.0}}, identifier: 'drill.flashcards', label: 'Vändkort, Öva utan ljud, ett kort i taget.'
+                                    StaticText, 0x11877f980, {{32.0, 420.0}, {202.5, 63.5}}, label: 'Vändkort'
+                                    StaticText, 0x11877fac0, {{32.0, 485.5}, {251.0, 174.5}}, label: 'Öva utan ljud, ett kort i taget.'
+                                    Image, 0x11877fc00, {{318.0, 520.5}, {22.5, 39.0}}, identifier: 'chevron.forward', label: 'Framåt'
+                          Other, 0x11877fd40, {{342.0, 74.0}, {30.0, 437.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x11877fe80, {{369.0, 501.0}, {3.0, 7.0}}
+                          Other, 0x1187b8000, {{342.0, 74.0}, {30.0, 437.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x1187b8140, {{369.0, 501.0}, {3.0, 7.0}}
+                        Button, 0x1187b8280, {{20.0, 531.0}, {335.0, 63.5}}, label: 'Starta prov'
+                          Image, 0x1187b83c0, {{105.5, 553.0}, {17.5, 19.5}}, identifier: 'play.fill', label: 'Spela Upp'
+                          StaticText, 0x1187b8500, {{20.0, 531.0}, {335.0, 63.5}}, label: 'Starta prov'
+                        StaticText, 0x1187b8640, {{20.8, 602.5}, {333.5, 56.5}}, label: 'Spelas i dina AirPods. Mikrofonen används inte.'
+                Other, 0x1187b8780, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1187b88c0, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x11877c3c0, pid: 29391, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x1187b8a00, pid: 29391, label: 'EarMind'
+  }

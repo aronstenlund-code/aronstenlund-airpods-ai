@@ -1,0 +1,81 @@
+Attributes: Application, 0x11856fd40, pid: 28468, label: 'EarMind'
+Element subtree:
+ →Application, 0x11856fd40, pid: 28468, label: 'EarMind'
+    Window (Main), 0x11856fe80, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x11856ebc0, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x11856ed00, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x11856ee40, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x11856ef80, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x11856f0c0, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x11856f200, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Prov'
+                  Button, 0x11856f340, {{20.0, 24.0}, {36.5, 36.0}}, identifier: 'start.more', label: 'Mer'
+                  StaticText, 0x11856f480, {{187.0, 41.5}, {1.0, 1.0}}, label: 'Prov'
+                    Other, 0x11856f5c0, {{187.0, 41.5}, {1.0, 1.0}}
+                      Other, 0x11856f700, {{187.0, 41.5}, {1.0, 1.0}}
+                  Button, 0x11856f840, {{317.5, 24.0}, {37.5, 36.0}}, label: 'Inställningar'
+                Other, 0x11856f980, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x118574000, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x118574140, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x118574280, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x1185743c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x118574500, {{-16.0, -1256.0}, {407.0, 2217.0}}
+                          Other, 0x118574640, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x118574780, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x1185748c0, {{16.0, 78.0}, {343.0, 877.0}}
+                            Other, 0x118574a00, {{16.0, 78.0}, {343.0, 877.0}}
+                              Other, 0x118574b40, {{16.0, 78.0}, {343.0, 877.0}}
+                                Other, 0x118574c80, {{16.0, 78.0}, {343.0, 877.0}}
+                            Other, 0x118574dc0, {{16.0, 78.0}, {343.0, 877.0}}
+                              Other, 0x118574f00, {{16.0, 78.0}, {343.0, 877.0}}
+                                Other, 0x118575040, {{16.0, 78.0}, {343.0, 877.0}}
+                                  StaticText, 0x118575180, {{20.0, 78.0}, {245.5, 82.0}}, identifier: 'say.question', label: 'Vad vill du höra i örat?'
+                                  Other, 0x1185752c0, {{16.0, 172.0}, {343.0, 783.0}}, identifier: 'say.band'
+                                    StaticText, 0x118575400, {{32.0, 188.0}, {294.5, 72.0}}, identifier: 'say.band.summary', label: 'Ditt band · 2 klipp · ca 1 min'
+                                    Other, 0x118575540, {{32.0, 272.0}, {311.0, 114.0}}, identifier: 'say.band.clip'
+                                      Image, 0x118575680, {{41.5, 301.5}, {55.5, 55.5}}, identifier: 'square.and.pencil', label: 'Skapa'
+                                      StaticText, 0x1185757c0, {{107.0, 272.0}, {154.5, 79.5}}, label: 'Fotosyntesen, ca 15 s'
+                                      StaticText, 0x118575900, {{107.0, 353.5}, {86.0, 32.5}}, label: 'ca 15 s'
+                                      Button, 0x118575a40, {{299.0, 307.0}, {44.0, 44.0}}, identifier: 'say.band.clip.more', label: 'Mer om klippet, Fotosyntesen'
+                                        Button, 0x118575b80, {{299.0, 307.0}, {44.0, 44.0}}
+                                          Image, 0x118575cc0, {{299.0, 307.0}, {44.0, 44.0}}, identifier: 'ellipsis', label: 'Mer'
+                                    Other, 0x118575e00, {{32.0, 386.0}, {311.0, 0.5}}
+                                    Other, 0x118575f40, {{32.0, 386.5}, {311.0, 114.0}}, identifier: 'say.band.clip'
+                                      Image, 0x118576080, {{41.5, 416.0}, {55.5, 55.5}}, identifier: 'square.and.pencil', label: 'Skapa'
+                                      StaticText, 0x1185761c0, {{107.0, 386.5}, {177.5, 79.5}}, label: 'Glosor vecka 12: hund –…, ca 5 s'
+                                      StaticText, 0x118576300, {{107.0, 468.0}, {69.5, 32.5}}, label: 'ca 5 s'
+                                      Button, 0x118576440, {{299.0, 421.5}, {44.0, 44.0}}, identifier: 'say.band.clip.more', label: 'Mer om klippet, Glosor vecka 12: hund –…'
+                                        Button, 0x118576580, {{299.0, 421.5}, {44.0, 44.0}}
+                                          Image, 0x1185766c0, {{299.0, 421.5}, {44.0, 44.0}}, identifier: 'ellipsis', label: 'Mer'
+                                    Other, 0x118576800, {{32.0, 512.5}, {311.0, 204.0}}, identifier: 'say.band.add'
+                                      StaticText, 0x118576940, {{32.0, 512.5}, {166.5, 36.0}}, label: 'Lägg till mer'
+                                      Button, 0x118576a80, {{32.0, 556.5}, {311.0, 48.0}}, identifier: 'say.band.add.write', label: 'Skriv eller klistra in'
+                                        Image, 0x118576bc0, {{136.5, 564.5}, {32.5, 32.5}}, identifier: 'square.and.pencil', label: 'Skapa'
+                                        StaticText, 0x118576d00, {{32.0, 556.5}, {311.0, 48.0}}, label: 'Skriv'
+                                      Button, 0x118576e40, {{32.0, 612.5}, {311.0, 48.0}}, identifier: 'say.band.add.record', label: 'Spela in'
+                                        Image, 0x118576f80, {{119.0, 620.0}, {23.5, 33.0}}, identifier: 'mic', label: 'Mikrofon'
+                                        StaticText, 0x1185770c0, {{32.0, 612.5}, {311.0, 48.0}}, label: 'Spela in'
+                                      Button, 0x118577200, {{32.0, 668.5}, {311.0, 48.0}}, identifier: 'say.band.add.video', label: 'Bifoga en video'
+                                        Image, 0x118577340, {{127.5, 680.0}, {37.5, 25.0}}, identifier: 'video', label: 'Video'
+                                        StaticText, 0x118577480, {{32.0, 668.5}, {311.0, 48.0}}, label: 'Video'
+                                    Button, 0x1185775c0, {{32.0, 728.5}, {311.0, 118.5}}, identifier: 'say.play', label: 'Spela i AirPods'
+                                      Image, 0x118577700, {{108.0, 775.0}, {23.0, 26.0}}, identifier: 'play.fill', label: 'Spela Upp'
+                                      StaticText, 0x118577840, {{32.0, 728.5}, {311.0, 118.5}}, label: 'Spela i AirPods'
+                                    Other, 0x118577980, {{62.5, 859.0}, {250.0, 80.0}}, identifier: 'say.line'
+                                      StaticText, 0x118577ac0, {{62.5, 859.0}, {250.0, 36.0}}, label: 'Nu, en gång · Astrid'
+                                      Button, 0x118577c00, {{146.5, 895.0}, {82.5, 44.0}}, identifier: 'say.change', label: 'Ändra'
+                          Other, 0x118577d40, {{342.0, 74.0}, {30.0, 533.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x118577e80, {{369.0, 597.0}, {3.0, 7.0}}
+                          Other, 0x118590000, {{342.0, 74.0}, {30.0, 533.0}}, label: 'Vertikal rullningslist, 4 sidor', value: 0 %
+                            Other, 0x118590140, {{369.0, 597.0}, {3.0, 7.0}}
+                        Button, 0x118590280, {{20.0, 624.0}, {157.0, 34.0}}, label: 'Nytt prov'
+                          Image, 0x1185903c0, {{22.5, 626.5}, {29.0, 29.0}}, identifier: 'plus.circle.fill', label: 'Lägg Till'
+                          StaticText, 0x118590500, {{20.0, 624.0}, {157.0, 34.0}}, label: 'Nytt prov'
+                Other, 0x118590640, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x118590780, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x11856fd40, pid: 28468, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x1185908c0, pid: 28468, label: 'EarMind'
+  }

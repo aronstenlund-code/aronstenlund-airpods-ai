@@ -1,0 +1,11 @@
+settings: 2 issues (dynamicType 1, textClipped 1), audit 2 s
+
+
+
+ISSUE 1 [dynamicType] Dynamic Type font sizes are partially unsupported
+  User will not be able to change the font size of this SwiftUI.AccessibilityNode
+  element: 48 label='Språk' identifier='' frame={{32, 172.5}, {130.5, 63.5}}
+
+ISSUE 2 [textClipped] Text clipped
+  Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+  element: 48 label='Språk' identifier='' frame={{32, 172.5}, {130.5, 63.5}}

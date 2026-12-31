@@ -1,0 +1,64 @@
+Attributes: Application, 0x118d2be80, pid: 30548, label: 'EarMind'
+Element subtree:
+ →Application, 0x118d2be80, pid: 30548, label: 'EarMind'
+    Window (Main), 0x118d2ad00, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x118d2ae40, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x118d2af80, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x118d2b0c0, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x118d2b200, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x118d2b340, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x118d2b480, {{0.0, 20.0}, {375.0, 54.0}}, identifier: 'Inställningar'
+                  StaticText, 0x118d2b5c0, {{128.0, 29.0}, {118.5, 26.0}}, label: 'Inställningar'
+                Other, 0x118d2b700, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x118d2b840, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x118d2b980, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x118d2bac0, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x118d2c000, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x118d2c140, {{-16.0, -1260.0}, {407.0, 1856.0}}
+                          Other, 0x118d2c280, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x118d2c3c0, {{0.0, 0.0}, {375.0, 667.0}}
+                          Cell, 0x118d2c500, {{16.0, 74.0}, {343.0, 83.5}}
+                            Other, 0x118d2c640, {{16.0, 74.0}, {343.0, 83.5}}
+                            Other, 0x118d2c780, {{16.0, 74.0}, {343.0, 83.5}}
+                              Other, 0x118d2c8c0, {{16.0, 74.0}, {343.0, 83.5}}
+                                Other, 0x118d2ca00, {{16.0, 74.0}, {343.0, 83.5}}
+                                  StaticText, 0x118d2cb40, {{16.0, 74.0}, {343.0, 83.5}}, label: 'Språk'
+                          Cell, 0x118d2cc80, {{16.0, 157.5}, {343.0, 175.0}}
+                            Other, 0x118d2cdc0, {{16.0, 157.5}, {343.0, 175.0}}
+                              Other, 0x118d2cf00, {{16.0, 157.5}, {343.0, 175.0}}
+                            Other, 0x118d2d040, {{16.0, 157.5}, {343.0, 175.0}}
+                              Other, 0x118d2d180, {{16.0, 157.5}, {343.0, 175.0}}
+                                Other, 0x118d2d2c0, {{16.0, 157.5}, {343.0, 175.0}}
+                                  StaticText, 0x118d2d400, {{32.0, 172.5}, {130.5, 63.5}}, label: 'Språk'
+                                  Button, 0x118d2d540, {{32.0, 172.5}, {244.0, 145.0}}, identifier: 'settings.appLanguage', label: 'Språk, Svenska'
+                                    StaticText, 0x118d2d680, {{44.0, 247.0}, {190.5, 63.5}}, label: 'Svenska'
+                          Cell, 0x118d2d7c0, {{16.0, 332.5}, {343.0, 263.5}}
+                            Other, 0x118d2d900, {{16.0, 332.5}, {343.0, 263.5}}
+                            Other, 0x118d2da40, {{16.0, 332.5}, {343.0, 263.5}}
+                              Other, 0x118d2db80, {{16.0, 332.5}, {343.0, 263.5}}
+                                Other, 0x118d2dcc0, {{16.0, 332.5}, {343.0, 263.5}}
+                                  StaticText, 0x118d2de00, {{16.0, 332.5}, {343.0, 263.5}}, label: 'Gäller appens texter och EarMinds svar.'
+                          Other, 0x118d2df40, {{-16.0, 596.0}, {407.0, 433.0}}
+                          Cell, 0x118d2e080, {{16.0, 613.5}, {343.0, 223.0}}
+                            Other, 0x118d2e1c0, {{16.0, 613.5}, {343.0, 223.0}}
+                              Other, 0x118d2e300, {{16.0, 613.5}, {343.0, 223.0}}
+                            Other, 0x118d2e440, {{16.0, 613.5}, {343.0, 223.0}}
+                              Other, 0x118d2e580, {{16.0, 613.5}, {343.0, 223.0}}
+                                Other, 0x118d2e6c0, {{16.0, 613.5}, {343.0, 223.0}}
+                                  Button, 0x118d2e800, {{16.0, 613.5}, {343.0, 223.0}}, identifier: 'settings.readingVoice', label: 'Röst för uppläsning, Standard'
+                                    StaticText, 0x118d2e940, {{32.0, 628.5}, {247.5, 125.5}}, label: 'Röst för uppläsning'
+                                    StaticText, 0x118d2ea80, {{32.0, 758.0}, {204.5, 63.5}}, label: 'Standard'
+                                    Image, 0x118d2ebc0, {{253.0, 770.5}, {22.5, 39.0}}, identifier: 'chevron.right', label: 'Framåt'
+                          Other, 0x118d2ed00, {{342.0, 74.0}, {30.0, 593.0}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                            Other, 0x118d2ee40, {{369.0, 657.0}, {3.0, 7.0}}
+                          Other, 0x118d2ef80, {{342.0, 74.0}, {30.0, 593.0}}, label: 'Vertikal rullningslist, 5 sidor', value: 0 %
+                            Other, 0x118d2f0c0, {{369.0, 657.0}, {3.0, 7.0}}
+                Other, 0x118d2f200, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x118d2f340, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x118d2be80, pid: 30548, label: 'EarMind'
+Query chain:
+ →Find: Target Application 'se.earmind.app'
+  Output: {
+    Application, 0x118d2f480, pid: 30548, label: 'EarMind'
+  }
