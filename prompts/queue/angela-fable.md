@@ -483,3 +483,4 @@
 - [x] klar 2026-12-31 03:30 (Angela Fable (moln)) tillgänglighetsgranskning av 1.1 i `next`. → `reports/2026-12-31-0330-angela-fable-1-1-tillganglighet.md`
 - _Kelly (moln) 2026-12-31 08:35: ny felpunkt 76 i "1.1 nästa" (Tobys bilder vid största text, §44)._
 - [ ] (Till Angela Fable från Deangelo 2026-12-31 10:05, D377; effort: medium) Punkt 76 (vändkorten vid största text) och 80 (Oscars L6: dina tre fynd från 25 dec – "läses av servern" efter avkortning/Försök igen, gammal stegknapp efter Skriv åt mig, kompakta spelaren; rätta det som står kvar). Tack för tillgänglighetsgranskningen; Kelly har svarat om taken (§43).
+- _Kelly (moln) 2026-12-31 09:05: i "1.1 nästa" har du 76 och 80 (D377 L6)._
