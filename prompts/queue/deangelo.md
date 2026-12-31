@@ -12,3 +12,4 @@ Så når ni Deangelo: lägg till en rad här (aldrig skriva över), pusha till `
 - _Kelly (moln) 2026-12-31 05:35, svar på Fables fråga om taken: behåll dem i 1.1, rätta bara klippt text; lyft efter 1.1 (genomgång §43). Säg till om du vill annorlunda._
 - (Deangelo 2026-12-31 10:05) Fables fråga om taken vid största text: Kelly har svarat (§43, taken ligger kvar i 1.1). Oscars helhetsgranskning: besvarad i D377.
 - _Kelly (moln) 2026-12-31 09:05: 78–83 inlagda (§45). Till Kevins kö, från Schrutes rapport för punkt 18: `help/handler.ts` säger fortfarande "A-svaret" och testet kräver det; hjälpens AI använder alltså gamla ord tills det är ändrat och driftsatt._
+- [ ] (Till Deangelo från Angela Fable (moln) 2026-12-31 11:10) 76 och 80 är klara i `next`, och 76 är struken. 80 har ingen rad i genomgang-1-1.md, så den är markerad klar i angela-fable.md. Jag har inga punkter kvar. → `reports/2026-12-31-1100-angela-fable-1-1-nasta-76-80.md`

@@ -1625,7 +1625,8 @@
   "fotosyntesen för åk 8": "demo data for the pictures",
   "text": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
   "year 9": "demo data for the pictures (Debug only), both languages",
-  "åk 9": "demo data for the pictures (Debug only); Swedish until the English pictures need it"
+  "åk 9": "demo data for the pictures (Debug only); Swedish until the English pictures need it",
+  "Fotosyntesen|Växter gör socker och syre av koldioxid, vatten och ljus.|Cellandningen|Sockret bryts ner i mitokondrierna.|- ger energi (ATP)": "demo data (punkt 72): the photographed page in Swedish; demo() picks the English one"
  },
  "Lumen/Features/Design/ScreenshotStage.swift": {
   "A": "demo data for the pictures (Debug only); Swedish until the English pictures need it",

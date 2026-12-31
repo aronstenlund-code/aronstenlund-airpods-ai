@@ -17,6 +17,7 @@ struct FlipCardsView: View {
     @State private var turn: Double = 0
     @State private var isTurning = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(plan: ExamPlan, deck: FlipDeck, onMark: @escaping (StudyCard, Bool) -> Void, onClose: @escaping () -> Void,
          onKeep: @escaping (FlipDeck) -> Void = { _ in }) {
@@ -61,23 +62,40 @@ struct FlipCardsView: View {
                 IconButton(systemName: "xmark", label: String(localized: "Stäng"), action: onClose)
                 Spacer()
                 VStack(spacing: 2) {
+                    // Punkt 76: at the largest text "Flashcards" and the quiz's name were cut ("Flashca…"); they
+                    // may shrink a little first, and the name may take two rows.
                     Text("Vändkort").font(LumenFont.text(17, .semibold, relativeTo: .headline))
+                        .lineLimit(1).minimumScaleFactor(0.6)
                     Text(plan.name).font(LumenFont.text(13, relativeTo: .footnote)).foregroundStyle(LumenColor.muted)
+                        .lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.center)
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
                 Spacer()
-                Text(deck.isFinished ? "" : deck.position)
-                    .font(LumenFont.text(15, .semibold, relativeTo: .subheadline))
-                    .foregroundStyle(LumenColor.muted)
-                    .monospacedDigit()
-                    .frame(width: 44, alignment: .trailing)
-                    .accessibilityLabel(deck.isFinished ? "" : "Kort \(deck.position)")
+                if !typeSize.isAccessibilitySize {
+                    counter.frame(width: 44, alignment: .trailing)
+                } else {
+                    Color.clear.frame(width: 44, height: 1) // the title stays in the middle
+                }
+            }
+            // Punkt 76: at the largest text "1 av 3" had 44 points and broke into a letter a row. It has a row of its own.
+            if typeSize.isAccessibilitySize, !deck.isFinished {
+                counter.frame(maxWidth: .infinity, alignment: .trailing)
             }
             ProgressView(value: Double(deck.index), total: Double(max(deck.cards.count, 1)))
                 .tint(LumenColor.blue)
                 .accessibilityHidden(true)
         }
+    }
+
+    /// "1 av 3", where the round is.
+    private var counter: some View {
+        Text(deck.isFinished ? "" : deck.position)
+            .font(LumenFont.text(15, .semibold, relativeTo: .subheadline))
+            .foregroundStyle(LumenColor.muted)
+            .monospacedDigit()
+            .lineLimit(1)
+            .accessibilityLabel(deck.isFinished ? "" : "Kort \(deck.position)")
     }
 
     private func face(_ card: StudyCard) -> some View {
@@ -115,7 +133,10 @@ struct FlipCardsView: View {
     private var buttons: some View {
         Group {
             if deck.isFlipped {
-                HStack(spacing: 12) {
+                // Punkt 76: at the largest text "Kunde inte" was cut beside "Kunde"; then they stand one above the
+                // other, the main button "Kunde" at the bottom where the thumb is.
+                let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
+                layout {
                     Button("Kunde inte") { mark(false) }
                         .buttonStyle(SystemButton(kind: .secondary))
                     Button("Kunde") { mark(true) }
