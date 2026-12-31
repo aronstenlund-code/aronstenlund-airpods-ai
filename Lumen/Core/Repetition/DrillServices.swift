@@ -17,6 +17,9 @@ struct DrillMaterial: Sendable {
     }
     var textIsCut: Bool { SaidText.clipped(text.trimmingCharacters(in: .whitespacesAndNewlines)) != nil }
 
+    /// Only the first `DrillClient.maxPages` are sent (D377).
+    var pagesAreCut: Bool { pages.count > DrillClient.maxPages }
+
     var isEmpty: Bool { pages.isEmpty && text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 }
 
@@ -281,7 +284,7 @@ final class DrillClient: DrillMaking {
 
     /// K53: up to 4 photos go as base64 in the drill itself; more are uploaded first (at most 40).
     static let inlinePages = 4
-    static let maxPages = 40
+    nonisolated static let maxPages = 40
     static let parallelUploads = 4
 
     /// K53: pre-signed URLs from `/exam upload_urls`, a PUT per photo (4 at a time, no auth headers), each tried twice.

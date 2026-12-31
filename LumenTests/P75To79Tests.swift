@@ -44,7 +44,7 @@ import UIKit
     @Test func aScannedPdfIsReadOnThePhone() async throws {
         let url = try scan(["Fotosyntesen", "Cellandningen"])
         defer { try? FileManager.default.removeItem(at: url) }
-        guard case .pages(let pages) = await SayFile.read(url) else { Issue.record("a scan gives its pages"); return }
+        guard case .pages(let pages, cut: false) = await SayFile.read(url) else { Issue.record("a scan gives its pages"); return }
         #expect(pages.count == 2 && pages.allSatisfy { UIImage(data: $0) != nil })
         let line = ScannedLine(text: "Växter gör socker av ljus.", confidence: 0.9, box: CGRect(x: 0.1, y: 0.1, width: 0.8, height: 0.03))
         let reader = CountingReader([line])
@@ -57,7 +57,7 @@ import UIKit
     @Test func applesReaderFindsTheWordsOfAScan() async throws {
         let url = try scan(["Fotosyntesen gör socker av ljus och vatten."])
         defer { try? FileManager.default.removeItem(at: url) }
-        guard case .pages(let pages) = await SayFile.read(url) else { Issue.record("a scan gives its pages"); return }
+        guard case .pages(let pages, cut: false) = await SayFile.read(url) else { Issue.record("a scan gives its pages"); return }
         let read = try #require(await NoteScan.read(pages, after: .none, with: VisionNoteReader()))
         #expect(read.pages == 1 && read.text.text.localizedCaseInsensitiveContains("socker"), "\(read.text.text)")
     }
@@ -67,6 +67,22 @@ import UIKit
         #expect(read.pages == 0 && read.text.isEmpty)
         #expect(SayFile.noTextLine("Blad.pdf") == "Blad.pdf har ingen text som går att läsa. Fota sidorna i stället.")
         #expect(SayMaterialStep.photo.title == "Fota sidorna")
+    }
+
+    /// D377: only the first forty pages of a scan are read, and that is said.
+    @Test func aScanOfMoreThanFortyPagesSaysSo() async throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("lang-\(UUID().uuidString).pdf")
+        defer { try? FileManager.default.removeItem(at: url) }
+        let bounds = CGRect(x: 0, y: 0, width: 60, height: 80)
+        for (count, cut) in [(40, false), (41, true)] {
+            try UIGraphicsPDFRenderer(bounds: bounds).pdfData { context in for _ in 0..<count { context.beginPage() } }.write(to: url)
+            guard case .pages(let pages, let isCut) = await SayFile.read(url) else { Issue.record("empty pages are a scan"); return }
+            #expect(pages.count == 40 && isCut == cut)
+        }
+        #expect(ExamMaterials.maxPages == 40 && DrillClient.maxPages == 40) // the number in the two lines
+        #expect(SayFile.pagesCutLine == "Filen har för många sidor. EarMind läser de första 40.")
+        #expect(DrillMaterial(pages: Array(repeating: Data([1]), count: 41)).pagesAreCut)
+        #expect(!DrillMaterial(pages: Array(repeating: Data([1]), count: 40)).pagesAreCut)
     }
 
     @Test func aTextFileAndAFileThatCannotBeRead() async throws {
@@ -118,6 +134,17 @@ import UIKit
         #expect(long.textIsCut && long.sentText.count == 40_000)
         let fits = DrillMaterial(text: String(repeating: "a", count: 40_000) + "\n")
         #expect(!fits.textIsCut && fits.sentText.count == 40_000)
+    }
+
+    // MARK: 82
+
+    /// "Data och integritet" names the companies.
+    @Test func noTextSaysOnlyProvider() throws {
+        let path = try #require(Bundle.main.path(forResource: "sv", ofType: "lproj"))
+        let data = try Data(contentsOf: URL(fileURLWithPath: path).appendingPathComponent("Localizable.strings"))
+        let table = try #require(try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
+        #expect(table.count > 1_000)
+        #expect(table.values.compactMap { $0 as? String }.filter { $0.localizedCaseInsensitiveContains("leverantör") } == [])
     }
 
     // MARK: 79

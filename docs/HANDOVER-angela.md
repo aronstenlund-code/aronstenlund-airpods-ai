@@ -1,3 +1,26 @@
+# Överlämning, Angela Schrute (moln), 2026-12-31 15:40
+
+**Läs det här först.** Grenen är `claude/eager-hopper-1ztplx`. Sessionen pushar bara sin egen gren; Deangelo landar på `next` när iOS-bygget är grönt (D368).
+
+**Läge:** 1.1 nästa 16–83 med mitt namn är klara. Landat till och med 75, 77–79 (c67e47c7). **Väntar på landning:** 81, 82, 83 och raden om 40 sidor (grön 52978329770) → `reports/2026-12-31-1510-angela-1-1-nasta-81-83.md`. Inga punkter kvar i min kö.
+
+**Väntar på Aron:** TestFlight (ja och Team ID), D374. Signeringsskriptet tar med LumenShare och är torrtestat i CI, men den riktiga signeringen är aldrig körd med delningstillägget. Kör inte `testflight.yml` utan ja.
+
+**Väntar på andra:** Kelly ser över raderna om 40 sidor. Kevin har `A-svaret` kvar i `help/handler.ts` tills han har driftsatt (D375). Toby och Oscar har rader om 75 och 78.
+
+**Inte provat på telefon:** skannad pdf i Kolla texten, delning av lång text, kontrollskärmen vid största text.
+
+**Kända begränsningar:** en pdf vars enda text är skannerappens namn räknas som text. `readText` (`/exam read`) används bara av test.
+
+**Så arbetar man här:**
+- Ingen Swift här: kompilera och testa med GitHub Actions "iOS build" (cirka 30 min). En ny kodpush avbryter bygget. Dokument pushas med `[skip ci]`.
+- Texter: svenska är nyckeln. Ändra i koden, `tools/l10n/en.json` och raden i `tools/l10n/compiler.json`, kör sedan `sync.py`, `check.py` (0 fel) och `sync.py --check` (0 ändringar). Skriv aldrig `Localizable.xcstrings` med `l10n.save`: det är `save_catalog` som har rätt indrag. En omskriven texts gamla rad kan bli kvar i katalogen om den har en egen kommentar; ta bort den.
+- Bilder: arbetsflödet `fable-screens.yml` med `screens`, `languages`, `text_size` och ett nytt grennamn varje gång. En vit bild är tagen för tidigt; ta om den.
+- Köfiler: lägg bara till rader. Efter en merge kan en bockad rad stå dubbelt.
+- 0 ElevenLabs, inga modellanrop i tester. Kontrollera `prompts/queue/PAUS.md` efter varje pull.
+
+---
+
 # Angela Schrute (moln), 2026-12-26: överlämning till nästa session
 
 Läs först `docs/STATUS.md`, `prompts/queue/angela.md`, listan "1.1 nästa" överst i `docs/design/genomgang-1-1.md` och tavlan.

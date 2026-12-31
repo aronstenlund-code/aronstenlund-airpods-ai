@@ -11141,6 +11141,11 @@
 {
 "comment": "",
 "file": "WelcomeView",
+"key": "Hjälpchatten och Mina svar skickar det du skriver till Claude från Anthropic. Säger du något till Mina svar skriver telefonen ut det, och bara texten skickas."
+},
+{
+"comment": "",
+"file": "WelcomeView",
 "key": "Läs mer"
 },
 {
@@ -11166,22 +11171,22 @@
 {
 "comment": "",
 "file": "WelcomeView",
-"key": "Foton, dokument och text du lägger till skickas en gång till vår server och vår AI-leverantör för att göra frågorna. De sparas inte."
+"key": "Foton, dokument och text du lägger till skickas en gång till vår server och Claude från Anthropic för att göra frågorna. De sparas inte."
 },
 {
 "comment": "",
 "file": "WelcomeView",
-"key": "Frågorna och svaren skickas till vår röstleverantör för att bli ljud."
+"key": "Frågorna och svaren skickas till ElevenLabs för att bli ljud."
 },
 {
 "comment": "",
 "file": "WelcomeView",
-"key": "Text du spelar med Säg i AirPods skickas till vår server och vår röstleverantör för att bli ljud."
+"key": "Text du spelar med Säg i AirPods skickas till vår server och ElevenLabs för att bli ljud."
 },
 {
 "comment": "",
 "file": "WelcomeView",
-"key": "Skriv åt mig, Sammanfatta och Komprimera skickar ämnet eller texten till vår AI-leverantör, som skriver eller kortar den."
+"key": "Skriv åt mig, Sammanfatta och Komprimera skickar ämnet eller texten till Claude från Anthropic, som skriver eller kortar den."
 },
 {
 "comment": "",
