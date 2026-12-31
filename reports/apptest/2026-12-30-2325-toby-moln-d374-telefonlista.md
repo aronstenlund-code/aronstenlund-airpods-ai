@@ -36,6 +36,7 @@ kostar dina krediter; samma text en gång till kostar inget.
 | 14 | Samma text: sök åtgärden "Börja vid del …" och välj den. | Läsningen börjar vid den delen. |
 | 15 | I ett prov, sätt markören på frågan och svep upp eller ned. | Långt svar, Kort svar och Paus (Fortsätt under paus) finns. |
 | 16 | Dela ett prov med kompisar: stå på Dela-knappen när den är grå, och när ljudet blir klart. | VoiceOver säger varför den är grå, och säger till när ljudet är klart. |
+| 16b | Lägg två texter i bandet och svep dig igenom en rad. | Namn och längd läses i ett stopp; längden kommer inte en gång till. (Simulatorns träd visar två.) |
 
 ## Kamera
 

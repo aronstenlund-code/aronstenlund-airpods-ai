@@ -759,6 +759,12 @@ final class D338ReadAloudTests: XCTestCase {
             change.tap(); log.append("TAP Ändra (say.change)")
             _ = element("say.playback").waitForExistence(timeout: 5)
             pause(1)
+            // Kelly §19.6: the rows lie under "Mer", one row with an arrow until it is tapped (52852906703).
+            if wait(["Lägg till fil"], 2) == nil {
+                if !element("say.more").isHittable { element("say.playback").swipeUp(velocity: .slow); pause(0.7) }
+                let fold = element("say.more")
+                if fold.exists { fold.tap(); log.append("TAP Mer (say.more)"); pause(1) }
+            }
             if wait(["Lägg till fil"], 2)?.isHittable != true { element("say.playback").swipeUp(velocity: .slow); pause(1) }
             return wait(["Lägg till fil"], 3) != nil || miss("no 'Lägg till fil' in the sheet Uppspelning")
         }
