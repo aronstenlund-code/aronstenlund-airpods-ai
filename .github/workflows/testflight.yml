@@ -200,7 +200,7 @@ jobs:
           bash tools/ci/store-archive.sh check build/signed/Payload/Lumen.app "$CONFIG" "$APPLE_TEAM_ID" store
           {
             echo "### Signerat bygge ($CONFIG)"
-            echo "Version 1.0.0, bygge ${GITHUB_RUN_ID}, commit \`${GITHUB_SHA::7}\`, $(du -h "$IPA" | cut -f1). Signerat för App Store med teamets certifikat hos Apple."
+            echo "Version $(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" build/signed/Payload/Lumen.app/Info.plist), bygge ${GITHUB_RUN_ID}, commit \`${GITHUB_SHA::7}\`, $(du -h "$IPA" | cut -f1). Signerat för App Store med teamets certifikat hos Apple."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload to TestFlight

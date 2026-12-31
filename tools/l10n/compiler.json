@@ -1491,7 +1491,7 @@
 {
 "comment": "",
 "file": "ControlCheckView",
-"key": "Tryck 1 gång för frågans A-svar."
+"key": "Tryck 1 gång för svaret på A-nivå."
 },
 {
 "comment": "",
@@ -1501,7 +1501,7 @@
 {
 "comment": "",
 "file": "ControlCheckView",
-"key": "Tryck 2 gånger för ett kort A-svar på en till två meningar."
+"key": "Tryck 2 gånger för ett kort svar på A-nivå, en till två meningar."
 },
 {
 "comment": "",
@@ -3671,7 +3671,7 @@
 {
 "comment": "",
 "file": "HelpService",
-"key": "Medan frågan spelas: tryck 1 gång för frågans A-svar. Tryck 2 gånger för ett kort A-svar på en till två meningar. Tryck 3 gånger för att pausa. Tryck igen för att fortsätta."
+"key": "Medan frågan spelas: tryck 1 gång för svaret på A-nivå. Tryck 2 gånger för ett kort svar på A-nivå, en till två meningar. Tryck 3 gånger för att pausa. Tryck igen för att fortsätta."
 },
 {
 "comment": "",

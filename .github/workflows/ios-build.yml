@@ -344,10 +344,12 @@ jobs:
           fail() { echo "::error::$1"; exit 1; }
 
           echo "== Version and build number"
+          VERSION="$(sed -nE 's/^ *MARKETING_VERSION: "([^"]+)".*/\1/p' project.yml | sort -u)" # D374: one number, for all three
+          [ "$(echo "$VERSION" | wc -w)" -eq 1 ] || fail "project.yml has not one MARKETING_VERSION: $VERSION"
           for BUNDLE in "$APP" "$APPEX" "$SHARE"; do
             V="$(plist "$BUNDLE/Info.plist" CFBundleShortVersionString)"; B="$(plist "$BUNDLE/Info.plist" CFBundleVersion)"
             echo "  $(basename "$BUNDLE"): version $V, build $B"
-            [ "$V" = "1.0.0" ] || fail "$(basename "$BUNDLE") has version '$V', not 1.0.0"
+            [ "$V" = "$VERSION" ] || fail "$(basename "$BUNDLE") has version '$V', not $VERSION"
             [ "$B" = "${GITHUB_RUN_ID}" ] || fail "$(basename "$BUNDLE") has build '$B', not this run's id ${GITHUB_RUN_ID}"
           done
           [ "$(plist "$APP/Info.plist" LumenGitSHA)" = "${GITHUB_SHA::7}" ] || fail "The archive does not say which commit it is"
@@ -434,7 +436,7 @@ jobs:
 
           {
             echo "### Release archive (A155)"
-            echo "Version 1.0.0, build ${GITHUB_RUN_ID}, commit \`${GITHUB_SHA::7}\`. Unsigned: version, export compliance, entitlements, icon, privacy manifests and test hooks checked. Signing, Team ID and the upload are Aron's."
+            echo "Version $VERSION, build ${GITHUB_RUN_ID}, commit \`${GITHUB_SHA::7}\`. Unsigned: version, export compliance, entitlements, icon, privacy manifests and test hooks checked. Signing, Team ID and the upload are Aron's."
           } >> "$GITHUB_STEP_SUMMARY"
 
       # A142: the build for TestFlight and our testers (Beta) on request: it must compile and must have the test mode.

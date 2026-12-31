@@ -108,6 +108,20 @@ import Testing
         #expect(String(localized: "Börja vid del \(2)") == "Börja vid del 2" && text.contains("**Börja vid del 2** (Start at part 2)"))
     }
 
+    /// Point 18 (D375, Aron): "svar på A-nivå", never "A-svar", in the app and in the help.
+    @Test func theAnswerIsCalledAnAnswerOnALevel() throws {
+        let text = try help()
+        #expect(text.contains("1 tryck = det långa svaret på A-nivå. 2 tryck = det korta svaret på A-nivå, en till två meningar."))
+        #expect(!text.localizedCaseInsensitiveContains("A-svar"))
+        let path = try #require(Bundle.main.path(forResource: "sv", ofType: "lproj"))
+        let data = try Data(contentsOf: URL(fileURLWithPath: path).appendingPathComponent("Localizable.strings"))
+        let table = try #require(try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
+        #expect(table.count > 1_000) // the app's own table was read
+        #expect(table.values.compactMap { $0 as? String }.filter { $0.localizedCaseInsensitiveContains("A-svar") } == [])
+        #expect(Self.english("Tryck 1 gång för svaret på A-nivå.") == "Press once for the long answer.")
+        #expect(Self.english("Tryck 2 gånger för ett kort svar på A-nivå, en till två meningar.") == "Press twice for the short answer, one to two sentences.")
+    }
+
     /// Point 41: a name of one word is never broken in the widgets; it shrinks on its one line.
     @Test func aOneWordNameHasOneLine() {
         #expect(WidgetTextSize.lines("Biologiprovet") == 1 && WidgetTextSize.lines("The biology quiz") == 2)

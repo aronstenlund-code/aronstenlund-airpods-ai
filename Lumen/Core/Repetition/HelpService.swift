@@ -167,7 +167,7 @@ final class MockHelp: HelpAnswering {
     func answer(_ question: String, history: [HelpTurn]) async throws(HelpError) -> HelpAnswer {
         let q = question.lowercased()
         if q.contains("tryck") || q.contains("airpods") {
-            let text = String(localized: "Medan frågan spelas: tryck 1 gång för frågans A-svar. Tryck 2 gånger för ett kort A-svar på en till två meningar. Tryck 3 gånger för att pausa. Tryck igen för att fortsätta.")
+            let text = String(localized: "Medan frågan spelas: tryck 1 gång för svaret på A-nivå. Tryck 2 gånger för ett kort svar på A-nivå, en till två meningar. Tryck 3 gånger för att pausa. Tryck igen för att fortsätta.")
             return HelpAnswer(text: text, place: .controls)
         }
         if q.contains("fota") || q.contains("nytt prov") {
