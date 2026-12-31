@@ -4,6 +4,7 @@ Single overview page. Update it at the end of every session.
 Last updated: 2026-11-08 by Angela (builder).
 
 ## Completed
+- **Angela Schrute (moln), 2026-12-31 11:12: 1.1 nästa 78, 79 och 75 klara, 77 struken (D377)** på `claude/eager-hopper-1ztplx`, iOS build 52940584813 grönt, klar att landa. En inskannad pdf i Säg läses på telefonen, aldrig via `/exam read`. Signeringsskriptet tar med LumenShare; torrtestat utan signering, inget uppladdat. Inte provat på telefon. → `reports/2026-12-31-1010-angela-1-1-nasta-75-77-78-79.md`
 - Phase 0: initial analysis, architecture, roadmap, MVP definition, first coding assignment. → `reports/2026-11-03-1600-architect-initial-analysis.md`
 - EU restriction on AirPods high-quality recording verified in Apple docs; Phase 1 plan updated. → `reports/2026-11-03-1615-architect-eu-hq-restriction.md`
 - Open-source code audit: reusable components and licences. → `reports/open-source-code-audit.md`; assignments for Angela in `prompts/2026-11-03-oss-integration.md`
