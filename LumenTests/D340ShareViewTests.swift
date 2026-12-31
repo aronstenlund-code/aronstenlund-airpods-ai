@@ -19,7 +19,7 @@ import Testing
         #expect(SayShare.fieldText(SharedToSay(id: UUID(), text: "  Fotosyntesen\n")) == "Fotosyntesen")
         #expect(SayShare.fieldText(SharedToSay(id: UUID(), link: "https://example.com/sida")) == "") // the page is read into it
         let long = String(repeating: "a", count: SaidText.maxChars + 10)
-        #expect(SayShare.fieldText(SharedToSay(id: UUID(), text: long)).count == SaidText.maxChars)
+        #expect(SaidText.fitted(SayShare.fieldText(SharedToSay(id: UUID(), text: long))).cut == .length) // point 75: said
     }
 
     /// T78 (Toby): Kolla texten's "Spela i AirPods" plays the page, not the text that stood in the field before it.
@@ -32,7 +32,7 @@ import Testing
         // The same page again is not said twice.
         #expect(SayShare.textToPlay(field: "Sidan", page: "Sidan", recent: []) == "Sidan")
         let long = String(repeating: "a", count: SaidText.maxChars)
-        #expect(SayShare.textToPlay(field: "Skriven", page: long, recent: []).count == SaidText.maxChars)
+        #expect(SaidText.fitted(SayShare.textToPlay(field: "Skriven", page: long, recent: [])).cut == .length) // point 75: said
     }
 
     /// Ke111 §16 (Kelly): the row "Din förra text ligger i Senaste · Ångra" when the page took a played text's place.

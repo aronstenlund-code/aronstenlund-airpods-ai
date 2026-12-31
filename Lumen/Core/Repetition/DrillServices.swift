@@ -10,6 +10,13 @@ struct DrillMaterial: Sendable {
     var pages: [Data] = []
     var text: String = ""
 
+    /// 1.1 nästa, point 75: what of the text is sent; Nytt prov says so when it is not all of it.
+    var sentText: String {
+        let whole = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return SaidText.clipped(whole) ?? whole
+    }
+    var textIsCut: Bool { SaidText.clipped(text.trimmingCharacters(in: .whitespacesAndNewlines)) != nil }
+
     var isEmpty: Bool { pages.isEmpty && text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 }
 
@@ -337,8 +344,8 @@ final class DrillClient: DrillMaking {
         } else if !material.pages.isEmpty {
             body["pages"] = material.pages.map { ["media_type": "image/jpeg", "data": $0.base64EncodedString()] }
         }
-        let text = material.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !text.isEmpty { body["text"] = String(text.prefix(40_000)) }
+        let text = material.sentText
+        if !text.isEmpty { body["text"] = text }
         if let subject, !subject.isEmpty { body["subject"] = subject }
         if let grade, !grade.isEmpty { body["grade"] = grade }
         if let correction, !correction.isEmpty { body["correction"] = correction }
@@ -421,8 +428,8 @@ final class DrillClient: DrillMaking {
         } else if !material.pages.isEmpty {
             body["pages"] = material.pages.map { ["media_type": "image/jpeg", "data": $0.base64EncodedString()] }
         }
-        let text = material.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !text.isEmpty { body["text"] = String(text.prefix(40_000)) }
+        let text = material.sentText
+        if !text.isEmpty { body["text"] = text }
         if let subject, !subject.isEmpty { body["subject"] = subject }
         if let grade, !grade.isEmpty { body["grade"] = grade }
         if let title, !title.isEmpty { body["title"] = title }

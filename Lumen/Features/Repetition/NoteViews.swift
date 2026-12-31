@@ -10,6 +10,8 @@ import UIKit
 struct NoteCheck: Identifiable {
     let id = UUID()
     var pages: [Data]
+    /// Point 78: the scanned pdf the pages come from, for the line when the phone finds no text in it.
+    var file: String?
 }
 
 /// "Kolla texten": the text of the photographed pages, read on the phone, in an ordinary field that can be
@@ -21,6 +23,8 @@ struct NoteCheck: Identifiable {
 /// field and plays nothing (what Klar at the top did before).
 struct CheckTextSheet: View {
     let reader: any NoteReading
+    /// Point 78: the scanned pdf that is read; nil for photos, and once a page has been photographed instead.
+    @State private var file: String?
     /// "Spela i AirPods": the text, as corrected, to play at once. Nil where nothing can play it.
     let onPlay: ((String) -> Void)?
     /// "Ändra texten först": the text, as corrected, into the field.
@@ -36,11 +40,12 @@ struct CheckTextSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(pages: [Data], reader: any NoteReading, onPlay: ((String) -> Void)? = nil, onDone: @escaping (String) -> Void) {
+    init(pages: [Data], file: String? = nil, reader: any NoteReading, onPlay: ((String) -> Void)? = nil, onDone: @escaping (String) -> Void) {
         self.reader = reader
         self.onPlay = onPlay
         self.onDone = onDone
         _waiting = State(initialValue: pages)
+        _file = State(initialValue: file)
     }
 
     #if DEBUG
@@ -57,6 +62,7 @@ struct CheckTextSheet: View {
     }
     #endif
 
+    private var nothingFoundLine: String { file.map(SayFile.noTextLine) ?? NoteText.nothingFound }
     private var found: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
     /// Ke111 §8: what stands at the sheet's foot.
@@ -107,12 +113,12 @@ struct CheckTextSheet: View {
                     .accessibilityElement(children: .combine)
                 } else if !found {
                     ContentUnavailableView {
-                        Label(NoteText.nothingFound, systemImage: "text.viewfinder")
+                        Label(nothingFoundLine, systemImage: "text.viewfinder")
                     } description: {
                         if let cameraNote { Text(verbatim: cameraNote) }
                     } actions: {
                         // Kelly (review of A171): air above it, and toned as "Fota en sida till".
-                        Button { takeAnother() } label: { Label(NoteText.again, systemImage: "camera") }
+                        Button { takeAnother() } label: { Label(file == nil ? NoteText.again : SayMaterialStep.photo.title, systemImage: "camera") }
                             .buttonStyle(.bordered)
                             .buttonBorderShape(.capsule)
                             .tint(.accentColor)
@@ -139,6 +145,7 @@ struct CheckTextSheet: View {
         .sheet(isPresented: $isTaking) {
             NoteCamera { taken in
                 isTaking = false
+                file = nil
                 waiting = taken
             } onCancel: {
                 isTaking = false
@@ -294,22 +301,15 @@ struct CheckTextSheet: View {
             return
         }
         isReading = true
-        var texts: [ScannedText] = [text == scan.text ? scan : ScannedText(text: text, uncertain: [])]
-        var readPages = 0
-        for page in pagesToRead {
-            let one = NoteScan.text(from: await reader.lines(of: page))
-            if NoteScan.found(one) {
-                texts.append(one)
-                readPages += 1
-            }
-        }
-        let all = NoteScan.joined(texts)
+        let before = text == scan.text ? scan : ScannedText(text: text, uncertain: [])
+        guard let read = await NoteScan.read(pagesToRead, after: before, with: reader) else { return } // the sheet was closed
+        let all = read.text
         scan = all
         text = all.text
-        pages += readPages
+        pages += read.pages
         waiting = []
         isReading = false
-        AccessibilityNotification.Announcement(all.isEmpty ? NoteText.nothingFound : NoteText.checkTitle).post()
+        AccessibilityNotification.Announcement(all.isEmpty ? nothingFoundLine : NoteText.checkTitle).post()
     }
 }
 

@@ -840,7 +840,7 @@ struct SayInAirPodsField: View {
             playsAfterCheck = false
             if !isEmpty, !isStarting, !tooMany { play() }
         }) { check in
-            CheckTextSheet(pages: check.pages, reader: model.noteReader, onPlay: { read in
+            CheckTextSheet(pages: check.pages, file: check.file, reader: model.noteReader, onPlay: { read in
                 playChecked(read)
             }, onDone: { add($0) })
         }
@@ -879,7 +879,9 @@ struct SayInAirPodsField: View {
         .fileImporter(isPresented: $isImporting,
                       allowedContentTypes: [.pdf, .plainText, .text, UTType("org.openxmlformats.wordprocessingml.document") ?? .data],
                       allowsMultipleSelection: false) { result in
-            if case .success(let urls) = result, let url = urls.first { Task { await addFile(url) } }
+            if case .success(let urls) = result, let url = urls.first {
+                Task { await checkPages(await addFile(url), file: url.lastPathComponent) }
+            }
         }
         .alert("Klistra in länk", isPresented: $askingLink) {
             TextField("https://", text: $link)
@@ -2215,15 +2217,19 @@ struct SayInAirPodsField: View {
         }
         Log.repetition.info("Share: placed (text \((shared.text?.isEmpty ?? true) ? 0 : 1), link \(shared.link == nil ? 0 : 1), pages \(shared.pages.count), files \(shared.files.count))")
         focused = false
-        let new = SayShare.fieldText(shared)
+        let whole = SayShare.fieldText(shared)
+        let new = SaidText.fitted(whole).text
         replacedByShare = keepEarlier(SayShare.replaced(earlier: text, by: new, recent: model.recentSaid.prefix(3).map(\.noteText)))
         if text != new { text = new }
         materialNote = nil
+        fit(whole) // point 75: a share that was too long says so
         stage?.shareArrivals += 1
         if let link = shared.link { await addLink(link) }
-        for file in shared.files { await addFile(file) }
-        if !shared.pages.isEmpty {
-            noteCheck = NoteCheck(pages: shared.pages) // as Fota: Kolla texten, with Spela i AirPods at its foot
+        var pages = shared.pages
+        for file in shared.files { pages += await addFile(file) } // point 78: a scan's pages, read on the phone too
+        if !pages.isEmpty {
+            // As Fota: Kolla texten, with Spela i AirPods at its foot.
+            noteCheck = NoteCheck(pages: pages, file: shared.pages.isEmpty && shared.files.count == 1 ? shared.files.first?.lastPathComponent : nil)
         } else if !isEmpty {
             // VoiceOver: to the button, and what happened. (A little later, so the words are not cut by the move.)
             playIsFocused = true
@@ -2318,17 +2324,9 @@ struct SayInAirPodsField: View {
         if !pages.isEmpty { noteCheck = NoteCheck(pages: pages) } // A171: read on the phone, as the camera's pages
     }
 
-    /// Photos are read by the server (`/exam read`, K70): the pages' text, cleaned for reading aloud. Nothing is
-    /// saved and nothing is counted by reading; the photos are not kept.
-    private func readPages(_ pages: [Data]) async {
-        guard !pages.isEmpty else { return }
-        await reading {
-            let draft = try await model.readText(DrillMaterial(pages: pages))
-            return draft.parts.map(\.long).joined(separator: "\n")
-        }
-    }
-
-    private func addFile(_ url: URL) async {
+    /// A file's text goes into the field. Point 78 (D377): a scan's pages come back instead, for `checkPages`: they are
+    /// read on the phone and never sent.
+    private func addFile(_ url: URL) async -> [Data] {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         let name = url.lastPathComponent
@@ -2336,24 +2334,30 @@ struct SayInAirPodsField: View {
             guard let data = try? Data(contentsOf: url) else {
                 materialNote = String(localized: "\(name) gick inte att öppna.")
                 materialStep = .photo // D366: the pages can always be photographed
-                return
+                return []
             }
             await reading { try await model.maker.documentText(docx: data) } // iOS cannot read Word; the server does
             if materialNote == nil { serverReads = SayShareText.documentIsReadByServer } // D353 (Kelly §5)
-            return
+            return []
         }
-        if let text = try? DocumentText.read(url) {
-            add(text)
-        } else if url.pathExtension.lowercased() == "pdf" {
-            let scanned = await ExamMaterials.pages(from: url) // a scanned PDF has no text: its pages go as photos
-            if scanned.isEmpty {
-                materialNote = String(localized: "\(name) har ingen text som går att läsa. Fota sidorna i stället.")
-                materialStep = .photo // D366
-            } else { await readPages(scanned) }
-        } else {
-            materialNote = String(localized: "\(name) har ingen text som går att läsa. Fota sidorna i stället.")
+        isReadingMaterial = true // drawing a scan's pages can take a moment
+        let read = await SayFile.read(url)
+        isReadingMaterial = false
+        switch read {
+        case .text(let text): add(text)
+        case .pages(let pages): return pages
+        case .nothing:
+            materialNote = SayFile.noTextLine(name)
             materialStep = .photo // D366
         }
+        return []
+    }
+
+    /// Point 78: a scan's pages to Kolla texten, once the file picker is down (two sheets cannot change places at once).
+    private func checkPages(_ pages: [Data], file: String?) async {
+        guard !pages.isEmpty else { return }
+        for _ in 0..<30 where SayShareScreen.somethingIsOver() { try? await Task.sleep(for: .milliseconds(100)) }
+        noteCheck = NoteCheck(pages: pages, file: file)
     }
 
     /// D204 (Kevin's K81): the server reads the page; only its readable text comes back.
@@ -2415,7 +2419,8 @@ struct SayInAirPodsField: View {
         let recent = model.recentSaid.prefix(3).map(\.noteText)
         // Ke111 §16 (Kelly): the row says where the earlier text is, as after a share.
         let earlier = SayShare.replacedByPage(field: text, page: read, recent: recent)
-        text = SayShare.textToPlay(field: text, page: read, recent: recent)
+        let whole = SayShare.textToPlay(field: text, page: read, recent: recent)
+        if !fit(whole) { text = whole } // point 75: pages that were too long say so
         shareRowIsForPage = earlier != nil
         replacedByShare = earlier
         playsAfterCheck = true

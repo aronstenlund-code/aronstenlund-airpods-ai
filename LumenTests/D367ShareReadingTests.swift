@@ -52,7 +52,7 @@ struct D367ShareReadingTests {
     @Test func aTooLongTextIsCutAtTheFieldsLimit() {
         var gathered = ShareReading.Gathered()
         gathered.addText(String(repeating: "a", count: ShareInbox.maxChars + 500))
-        #expect(gathered.material.text?.count == ShareInbox.maxChars)
+        #expect(gathered.material.text?.count == ShareInbox.maxChars + 500) // point 75: the field cuts it, and says so
     }
 
     @Test func picturesAndFilesStopAtTheInboxsLimits() {

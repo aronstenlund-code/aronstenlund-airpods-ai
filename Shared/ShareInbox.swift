@@ -12,7 +12,7 @@ import UniformTypeIdentifiers
 struct SharedMaterial: Codable, Equatable, Sendable {
     var id = UUID()
     var date = Date()
-    /// A shared text, at most `ShareInbox.maxChars`.
+    /// A shared text, at most `ShareInbox.keptChars`.
     var text: String?
     /// A shared page (Safari): its address. The app reads it as a pasted link is read today.
     var link: String?
@@ -40,7 +40,7 @@ struct SharedMaterial: Codable, Equatable, Sendable {
                 words.append(trimmed)
             }
         }
-        let joined = String(words.joined(separator: "\n").prefix(ShareInbox.maxChars))
+        let joined = String(words.joined(separator: "\n").prefix(ShareInbox.keptChars))
         if let address = addresses.first, joined.count < headingChars { return (nil, address) }
         return (joined.isEmpty ? nil : joined, nil)
     }
@@ -71,6 +71,9 @@ struct ShareInbox: Sendable {
     static let itemName = "item.json"
     /// As the Säg field (`SaidText.maxChars`).
     static let maxChars = 40_000
+    /// 1.1 nästa, point 75: a little more than the field takes is kept, so the field sees that the text was too long
+    /// and says so when it cuts it. (Cut here at the field's own limit, the end was lost without a word.)
+    static let keptChars = maxChars + 1_000
     static let maxFiles = 3
     static let maxPages = 10
     static let maxFileBytes = 30_000_000
