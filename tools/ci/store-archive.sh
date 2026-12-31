@@ -3,6 +3,7 @@
 #
 #   store-archive.sh setup                              Xcode 26 and the generated project
 #   store-archive.sh archive <Beta|Release> <team id>   build/Lumen-store.xcarchive, ad hoc signed with the entitlements
+#   store-archive.sh dry <Lumen.app> <Beta|Release>     what each bundle would be signed with; signs nothing
 #   store-archive.sh check <Lumen.app> <Beta|Release> <team id> [store]
 #
 # Why the archive is not signed by Xcode: on a new CI machine "xcodebuild archive" with automatic signing asks Apple
@@ -24,6 +25,48 @@ entitlements_file() {
   # -target, without a scheme and without -derivedDataPath (xcodebuild refuses that pair, run 44594095250).
   xcodebuild -project Lumen.xcodeproj -target "$1" -configuration "$2" -showBuildSettings 2>/dev/null \
     | awk '$1 == "CODE_SIGN_ENTITLEMENTS" { print $3 }'
+}
+
+# Every extension in the app, one per line, as "<target> <bundle>". (LumenShare was missed when they were named here one
+# by one: added 13 Dec, it would have been exported without its app group.) A target has its product's name.
+extensions() {
+  local one
+  for one in "$1"/PlugIns/*.appex; do
+    [ -d "$one" ] || continue
+    echo "$(basename "$one" .appex) $one"
+  done
+}
+
+# The two extensions the app has; without this an empty PlugIns folder would pass the loops.
+need_extensions() {
+  local name
+  for name in LumenControls LumenShare; do
+    [ -d "$1/PlugIns/$name.appex" ] || fail "$name.appex is missing from the app"
+  done
+}
+
+# The entitlements file of a target, or a stop: it must be there and carry the app group.
+checked_entitlements() {
+  local file
+  file="$(entitlements_file "$1" "$2")"
+  [ -n "$file" ] && plutil -lint "$file" >/dev/null || fail "No readable entitlements file for $1 ($2)"
+  [ "$(plist "$file" com.apple.security.application-groups:0)" = "$GROUP" ] || fail "$file ($1) has not the app group $GROUP"
+  echo "$file"
+}
+
+# The dry run (D377): the same bundles and files as the signing takes, on an unsigned app. No codesign, no team, no upload.
+dry() {
+  local app="$1" config="$2" target bundle file id
+  need_extensions "$app"
+  echo "== What would be ad hoc signed ($config), from the inside out; nothing is signed"
+  while read -r target bundle; do
+    file="$(checked_entitlements "$target" "$config")"
+    id="$(plist "$bundle/Info.plist" CFBundleIdentifier)"
+    [[ "$id" = se.earmind.app.* ]] || fail "$(basename "$bundle") has the bundle identifier '$id', not one under se.earmind.app"
+    echo "  $(basename "$bundle") ($id) with $file"
+  done < <(extensions "$app")
+  file="$(checked_entitlements Lumen "$config")"
+  echo "  $(basename "$app") ($(plist "$app/Info.plist" CFBundleIdentifier)) with $file"
 }
 
 # Ad hoc: no certificate, no team's key. The two identifiers are the ones Xcode adds when it signs.
@@ -89,7 +132,12 @@ archive() {
           echo "  ad hoc signed: $(basename "$one")"
         done
   fi
-  sign_ad_hoc "$app/PlugIns/LumenControls.appex" "$(entitlements_file LumenControls "$config")" "$team"
+  need_extensions "$app"
+  local target bundle file
+  while read -r target bundle; do
+    file="$(checked_entitlements "$target" "$config")"
+    sign_ad_hoc "$bundle" "$file" "$team"
+  done < <(extensions "$app")
   sign_ad_hoc "$app" "$(entitlements_file Lumen "$config")" "$team"
   codesign --verify --deep --strict "$app"
   check "$app" "$config" "$team"
@@ -99,12 +147,15 @@ check() {
   local app="$1" config="$2" team="$3" store="${4:-}"
   local appex="$app/PlugIns/LumenControls.appex" bundle file id
   test -d "$app" && test -d "$appex"
+  need_extensions "$app"
+  local bundles=("$app") target
+  while read -r target bundle; do bundles+=("$bundle"); done < <(extensions "$app")
 
   echo "== Version and build number"
   local wanted
   wanted="$(sed -nE 's/^ *MARKETING_VERSION: "([^"]+)".*/\1/p' project.yml | sort -u)" # D374: one number, for all three
   [ "$(echo "$wanted" | wc -w)" -eq 1 ] || fail "project.yml has not one MARKETING_VERSION: $wanted"
-  for bundle in "$app" "$appex" "$app/PlugIns/LumenShare.appex"; do
+  for bundle in "${bundles[@]}"; do
     local version build
     version="$(plist "$bundle/Info.plist" CFBundleShortVersionString)"; build="$(plist "$bundle/Info.plist" CFBundleVersion)"
     echo "  $(basename "$bundle"): version $version, build $build"
@@ -113,16 +164,17 @@ check() {
   done
   [ "$(plist "$app/Info.plist" CFBundleIdentifier)" = "se.earmind.app" ] || fail "Unexpected bundle identifier of the app"
   [ "$(plist "$appex/Info.plist" CFBundleIdentifier)" = "se.earmind.app.controls" ] || fail "Unexpected bundle identifier of the widget"
+  [ "$(plist "$app/PlugIns/LumenShare.appex/Info.plist" CFBundleIdentifier)" = "se.earmind.app.share" ] || fail "Unexpected bundle identifier of the share extension"
   [ "$(plist "$app/Info.plist" ITSAppUsesNonExemptEncryption)" = "false" ] || fail "ITSAppUsesNonExemptEncryption must be false"
 
   echo "== What each bundle is signed with"
-  for bundle in "$app" "$appex"; do
+  for bundle in "${bundles[@]}"; do
     id="$(plist "$bundle/Info.plist" CFBundleIdentifier)"
     file="$(signed_entitlements "$bundle")"
     echo "  $(basename "$bundle"): $(/usr/libexec/PlistBuddy -c 'Print' "$file" | tr -s ' \n' ' ')"
     [ "$(plist "$file" application-identifier)" = "$team.$id" ] || fail "$(basename "$bundle") is not signed as $id of the team"
     [ "$(plist "$file" com.apple.developer.team-identifier)" = "$team" ] || fail "$(basename "$bundle") is signed for another team"
-    [ "$(plist "$file" com.apple.security.application-groups:0)" = "$GROUP" ] || fail "$(basename "$bundle") lost the app group the widget reads"
+    [ "$(plist "$file" com.apple.security.application-groups:0)" = "$GROUP" ] || fail "$(basename "$bundle") lost the app group the extensions share with the app"
     [ "$(plist "$file" get-task-allow)" != "true" ] || fail "$(basename "$bundle") can be debugged (get-task-allow): not a store build"
     if [ -n "$store" ]; then
       test -f "$bundle/embedded.mobileprovision" || fail "$(basename "$bundle") has no provisioning profile"
@@ -150,6 +202,7 @@ check() {
 case "${1:-}" in
   setup) setup ;;
   archive) [ $# -eq 3 ] || fail "usage: store-archive.sh archive <Beta|Release> <team id>"; archive "$2" "$3" ;;
+  dry) [ $# -eq 3 ] || fail "usage: store-archive.sh dry <Lumen.app> <Beta|Release>"; dry "$2" "$3" ;;
   check) [ $# -ge 4 ] || fail "usage: store-archive.sh check <Lumen.app> <Beta|Release> <team id> [store]"; check "$2" "$3" "$4" "${5:-}" ;;
-  *) fail "usage: store-archive.sh setup|archive|check ..." ;;
+  *) fail "usage: store-archive.sh setup|archive|dry|check ..." ;;
 esac

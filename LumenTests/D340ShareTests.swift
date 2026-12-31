@@ -70,7 +70,7 @@ struct D340ShareTests {
         let two = SharedMaterial.chosen(texts: ["Första.", "  ", "Andra."], links: [])
         #expect(two.text == "Första.\nAndra.")
         let long = SharedMaterial.chosen(texts: [String(repeating: "a", count: ShareInbox.maxChars + 500)], links: [])
-        #expect(long.text?.count == ShareInbox.maxChars)
+        #expect(long.text?.count == ShareInbox.maxChars + 500) // point 75: the field cuts it, and says so
         #expect(ShareInbox.maxChars == SaidText.maxChars)
     }
 

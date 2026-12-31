@@ -84,6 +84,19 @@ enum NoteScan {
         return ScannedText(text: out, uncertain: uncertain)
     }
 
+    /// Reads the pages on the phone, one after the other, and puts their text after `before`. Gives the text and how
+    /// many pages had any; nil when the sheet was closed meanwhile (a scan can have forty pages).
+    static func read(_ pages: [Data], after before: ScannedText, with reader: any NoteReading) async -> (text: ScannedText, pages: Int)? {
+        var texts = [before]
+        for page in pages {
+            if Task.isCancelled { return nil }
+            let one = text(from: await reader.lines(of: page))
+            if found(one) { texts.append(one) }
+        }
+        if Task.isCancelled { return nil }
+        return (text: joined(texts), pages: texts.count - 1)
+    }
+
     /// A page with too little on it counts as nothing found.
     static func found(_ page: ScannedText) -> Bool {
         page.text.filter { !$0.isWhitespace }.count >= fewest

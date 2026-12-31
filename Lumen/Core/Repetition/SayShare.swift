@@ -28,10 +28,10 @@ enum SayShare {
         waits && startIsShown && !somethingIsOver && !busy
     }
 
-    /// What stands in the field before a link, files or pages have been read: the shared text, or nothing. Never
-    /// more than the field holds.
+    /// What stands in the field before a link, files or pages have been read: the shared text, or nothing. The field
+    /// cuts what it does not hold, and says so (`SayFieldCut`, point 75).
     static func fieldText(_ shared: SharedToSay) -> String {
-        String((shared.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines).prefix(SaidText.maxChars))
+        (shared.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     /// A text that a share replaced. It is kept so that one press on Ångra gives it back.
@@ -57,9 +57,9 @@ enum SayShare {
     /// that was written but never played is nowhere else: it is kept, and the page comes after it, as before.
     static func textToPlay(field: String, page: String, recent: [String]) -> String {
         guard let earlier = replaced(earlier: field, by: page, recent: recent) else {
-            return String(page.prefix(SaidText.maxChars))
+            return page
         }
-        return String((earlier.isInRecent ? page : field + "\n" + page).prefix(SaidText.maxChars))
+        return earlier.isInRecent ? page : field + "\n" + page
     }
 
     /// Ke111 §16 (Kelly): when the page took the place of a text that has been played, the row says where that text
