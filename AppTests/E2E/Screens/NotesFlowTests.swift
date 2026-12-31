@@ -245,7 +245,7 @@ final class NotesFlowTests: XCTestCase {
         pause(1.5)
         var ok = true
         // 1.1 (Ke111 §4): the round line and the parts are a row in the sheet behind Ändra (`say.change`):
-        // Uppspelning › Stycken (`say.parts`, the row's label holds the round line) › the list.
+        // Uppspelning › Mer › Stycken (`say.parts`, the row's label holds the round line) › the list.
         keyboardDown()
         let link = element("say.parts")
         let change = element("say.change")
@@ -254,6 +254,13 @@ final class NotesFlowTests: XCTestCase {
             change.tap(); log.append("TAP Ändra (say.change)")
         }
         _ = element("say.playback").waitForExistence(timeout: 5)
+        // The row is under the sheet's own "Mer" (`say.more`, folded until tapped, Kelly §19.6).
+        let more = element("say.more")
+        for _ in 0..<4 where !link.exists && !more.exists { app.swipeUp(); pause(0.5) }
+        if !link.exists, more.exists {
+            if !more.isHittable { app.swipeUp(); pause(0.5) }
+            more.tap(); pause(1); log.append("TAP Mer (say.more)")
+        }
         for _ in 0..<4 where !link.exists { app.swipeUp(); pause(0.5) }
         if link.waitForExistence(timeout: 5) {
             log.append("say.parts: \(link.label)")
