@@ -871,3 +871,7 @@ ser tryckbar ut, bandet säger "Lägg till mer", och korten i Skolans prov delar
 ### 42. Punkt 72 godkänd; App Store-bilderna byggda (31 dec)
 - **Godkänd** (simulator, sv/en): rätt språk, inga fel- eller väntrader. Nio bilder × två språk i `docs/appstore/sv` och `en`
   med nya rubriker (`docs/appstore/README.md` §1). Inget uppladdat.
+
+### 43. Taken för största text (Fables fråga, 31 dec)
+- **Behåll taken (AX1/AX2) i 1.1**; rätta bara text som klipps (D374). Kostnaden: den med större text än så får inte
+  större text på de skärmarna, så SYSTEM.md §10 uppfylls inte helt. Lyfts i versionen efter 1.1, skärm för skärm.
