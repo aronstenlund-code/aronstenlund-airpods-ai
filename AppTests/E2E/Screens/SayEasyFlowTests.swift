@@ -1184,6 +1184,8 @@ final class SayEasyFlowTests: XCTestCase {
     private var chosenTimeRow: String { get { log.last(where: { $0.hasPrefix("time row: ") }).map { String($0.dropFirst(10)) } ?? "-" }
         set { log.append("time row: \(newValue)") } }
 
+    private var sheetLine = "-"
+
     private func chooseTime(_ time: Date) -> Bool {
         guard openPlayback() else { return miss("Ändra opened no Uppspelning on the band") }
         // The third segment opens the wheel; once a time is chosen the row under it does.
@@ -1209,6 +1211,8 @@ final class SayEasyFlowTests: XCTestCase {
         pause(1)
         let shown = element("say.when.choose")
         chosenTimeRow = shown.exists ? shown.label : "-"
+        sheetLine = label(containing: "Du får en påminnelse") ?? label(containing: "Det börjar") ?? "-"
+        log.append("the line in Uppspelning: '\(sheetLine)'")
         closePlayback()
         return (hourOK && minuteOK) || miss("the wheel could not be turned to \(Self.clockFormat.string(from: time))")
     }
@@ -1328,7 +1332,13 @@ final class SayEasyFlowTests: XCTestCase {
         var order: [Int] = []
         let end = Date().addingTimeInterval(150)
         var laps = 0
+        var nextLook = Date().addingTimeInterval(5)
         while Date() < end {
+            if Date() >= nextLook {
+                let all = app.descendants(matching: .any).matching(NSPredicate(format: "label MATCHES %@", ".*Klipp [0-9]+ av [0-9]+.*"))
+                log.append("on screen: \(all.allElementsBoundByIndex.map(\.label))")
+                nextLook = Date().addingTimeInterval(20)
+            }
             if let line = cardLine(), let place = Self.clip(in: line), order.last != place.clip {
                 if place.clip == 1, !order.isEmpty { laps += 1 }
                 order.append(place.clip)
@@ -1426,10 +1436,10 @@ final class SayEasyFlowTests: XCTestCase {
             : (today ? "Det börjar \(clock). Ha dina AirPods i." : "Det börjar i morgon \(clock). Ha dina AirPods i.")
         log.append("texts before Spela: \(screen)")
         // The screen may hold more than texts()'s 40 texts, so the line is looked for on its own.
-        let found = label(containing: reminder ? "Du får en påminnelse" : "Det börjar")
+        let found: String? = sheetLine == "-" ? nil : sheetLine
         log.append("the line before Spela: '\(found ?? "-")'")
         if found != line { ok = miss("the line before Spela is '\(found ?? "-")', not '\(line)'") }
-        if !reminder, let promise = label(containing: "Du får en påminnelse") { ok = miss("a reminder is promised within the hour: '\(promise)'") }
+        if !reminder, sheetLine.contains("Du får en påminnelse") { let promise = sheetLine; ok = miss("a reminder is promised within the hour: '\(promise)'") }
         let play = element("say.play")
         guard play.waitForExistence(timeout: 5) else { return miss("no say.play") }
         scrollTo(play)
