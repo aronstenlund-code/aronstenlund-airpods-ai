@@ -847,3 +847,4 @@ See `docs/DECISIONS.md`.
 - _Kelly (moln) 2026-12-30 23:10: §41, 70/71/74 godkända; ord för punkt 18 (D375); ny felpunkt 75 (Schrute)._
 - _Kelly (moln) 2026-12-31: §42, 72 godkänd; nya App Store-bilder sv/en byggda av 1.1, inte uppladdade._
 - _Kelly (moln) 2026-12-31 08:35: §44, spelarkortet godkänt; felpunkt 76 (vändkort) och 77 (skärmen first) vid största text._
+- _Kelly (moln) 2026-12-31 09:05: §45, punkt 18 godkänd; 78–83 i "1.1 nästa" (D377)._
