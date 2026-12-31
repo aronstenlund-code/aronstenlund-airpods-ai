@@ -16,7 +16,12 @@ Körningen är inte ett enda pass på ett och samma bygge: flöden som föll på
 | t84 | **röd**: bandets rad läser namn och längd i två stopp i simulatorns träd (känt sedan 23 dec). VoiceOver otestat, telefonsteg 16b. |
 | t64 (anteckningar ur en bild) | **inte klar**, se nedan |
 | t65 (Säg enkelt) | **inte klar**: bandet går runt, men testet började räkna mitt i varvet. Testet ändrat, omkörningen pågår. |
-| Utan nät | Scenerna för utan nät gröna (states `repSayLinkOffline`, ax `repExamOfflineLine`). Hela provet utan nät (`offline.sh`, T27) fanns inte i körningen; nu tillagt, **inte kört än**. |
+| Utan nät | Scenerna gröna, och hela provet utan nät (`offline.sh`, T27, körning 53047789124): spela, tryck och omstart utan nät **gröna**. **Röd** sista punkten: när nätet kom tillbaka var **Dela** fortfarande grå efter cirka en minut. |
+
+### Dela efter att nätet kommit tillbaka
+
+Appen hade startats om utan nät före punkten, och i simulatorn blir den då ett nytt anonymt konto (nyckelringen går inte
+att läsa, loggen visar det). Det är troligen därför Dela är grå (otestat antagande). Kontrolleras på telefon, steg 16c.
 
 ### t64
 
@@ -46,5 +51,5 @@ den ordning Aron gör det). 1 500-teckensstycket som ska läsas till slutet (pun
 
 ## Kvar
 
-1. Omkörningen av t65, sedan t64 och `offline`. Resultatet läggs till här.
+1. En sista omkörning av t64 och t65. Resultatet läggs till här.
 2. Inte i körningen: det som landat efter 70–74 utöver det flödena råkar gå igenom (75–84, D377). Raderna står kvar i min kö.

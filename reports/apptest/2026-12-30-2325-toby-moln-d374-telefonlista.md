@@ -40,6 +40,12 @@ kostar dina krediter; samma text en gång till kostar inget.
 | 16 | Dela ett prov med kompisar: stå på Dela-knappen när den är grå, och när ljudet blir klart. | VoiceOver säger varför den är grå, och säger till när ljudet är klart. |
 | 16b | Lägg två texter i bandet och svep dig igenom en rad. | Namn och längd läses i ett stopp; längden kommer inte en gång till. (Simulatorns träd visar två.) |
 
+## Utan nät
+
+| | Gör | Ska hända |
+|---|---|---|
+| 16c | Flygplansläge: stäng appen, öppna den och starta ett prov som redan har ljud. Slå av flygplansläget, vänta en halv minut och öppna provet. | Provet spelar utan nät. Efteråt går **Dela** att trycka på. |
+
 ## Kamera
 
 | | Gör | Ska hända |
