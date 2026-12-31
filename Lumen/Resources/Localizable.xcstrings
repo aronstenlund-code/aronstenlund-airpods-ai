@@ -18025,19 +18025,19 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Medan frågan spelas: tryck 1 gång för frågans A-svar. Tryck 2 gånger för ett kort A-svar på en till två meningar. Tryck 3 gånger för att pausa. Tryck igen för att fortsätta.": {
+    "Medan frågan spelas: tryck 1 gång för svaret på A-nivå. Tryck 2 gånger för ett kort svar på A-nivå, en till två meningar. Tryck 3 gånger för att pausa. Tryck igen för att fortsätta.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "While the question plays: press once for the question's top-grade answer. Press twice for a short top-grade answer of one to two sentences. Press three times to pause. Press again to continue."
+            "value": "While the question plays: press once for the long answer. Press twice for the short answer, one to two sentences. Press three times to pause. Press again to continue."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Medan frågan spelas: tryck 1 gång för frågans A-svar. Tryck 2 gånger för ett kort A-svar på en till två meningar. Tryck 3 gånger för att pausa. Tryck igen för att fortsätta."
+            "value": "Medan frågan spelas: tryck 1 gång för svaret på A-nivå. Tryck 2 gånger för ett kort svar på A-nivå, en till två meningar. Tryck 3 gånger för att pausa. Tryck igen för att fortsätta."
           }
         }
       },
@@ -29258,37 +29258,37 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Tryck 1 gång för frågans A-svar.": {
+    "Tryck 1 gång för svaret på A-nivå.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Press once for the question's top-grade answer."
+            "value": "Press once for the long answer."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tryck 1 gång för frågans A-svar."
+            "value": "Tryck 1 gång för svaret på A-nivå."
           }
         }
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
-    "Tryck 2 gånger för ett kort A-svar på en till två meningar.": {
+    "Tryck 2 gånger för ett kort svar på A-nivå, en till två meningar.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Press twice for a short top-grade answer of one to two sentences."
+            "value": "Press twice for the short answer, one to two sentences."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tryck 2 gånger för ett kort A-svar på en till två meningar."
+            "value": "Tryck 2 gånger för ett kort svar på A-nivå, en till två meningar."
           }
         }
       },

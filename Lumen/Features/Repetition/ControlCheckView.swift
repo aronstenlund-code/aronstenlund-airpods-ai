@@ -148,7 +148,8 @@ struct ControlCheckView: View {
 
     // MARK: The three steps
 
-    /// A90 (Aron 23:13): the controls in exactly these words, one sentence per row.
+    /// A90 (Aron 23:13): the controls in exactly these words, one sentence per row. D375 (Aron 2026-12-30): "svar på
+    /// A-nivå", not "A-svar".
     private var steps: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(forText ? String(localized: "Medan texten läses:") : String(localized: "Medan frågan spelas:"))
@@ -157,9 +158,9 @@ struct ControlCheckView: View {
                 .padding(.leading, 12)
             VStack(spacing: 0) {
                 // Kelly K1: lower case after the colon, as Aron wrote it
-                row(.one, forText ? String(localized: "Tryck 1 gång för att pausa eller fortsätta.") : String(localized: "Tryck 1 gång för frågans A-svar."))
+                row(.one, forText ? String(localized: "Tryck 1 gång för att pausa eller fortsätta.") : String(localized: "Tryck 1 gång för svaret på A-nivå."))
                 Divider().padding(.leading, 52)
-                row(.two, forText ? String(localized: "Tryck 2 gånger för nästa mening.") : String(localized: "Tryck 2 gånger för ett kort A-svar på en till två meningar."))
+                row(.two, forText ? String(localized: "Tryck 2 gånger för nästa mening.") : String(localized: "Tryck 2 gånger för ett kort svar på A-nivå, en till två meningar."))
                 Divider().padding(.leading, 52)
                 row(.three, forText ? String(localized: "Tryck 3 gånger för förra meningen.") : String(localized: "Tryck 3 gånger för att pausa. Tryck igen för att fortsätta."))
             }

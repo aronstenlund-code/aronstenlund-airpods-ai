@@ -101,11 +101,14 @@ check() {
   test -d "$app" && test -d "$appex"
 
   echo "== Version and build number"
-  for bundle in "$app" "$appex"; do
+  local wanted
+  wanted="$(sed -nE 's/^ *MARKETING_VERSION: "([^"]+)".*/\1/p' project.yml | sort -u)" # D374: one number, for all three
+  [ "$(echo "$wanted" | wc -w)" -eq 1 ] || fail "project.yml has not one MARKETING_VERSION: $wanted"
+  for bundle in "$app" "$appex" "$app/PlugIns/LumenShare.appex"; do
     local version build
     version="$(plist "$bundle/Info.plist" CFBundleShortVersionString)"; build="$(plist "$bundle/Info.plist" CFBundleVersion)"
     echo "  $(basename "$bundle"): version $version, build $build"
-    [ "$version" = "1.0.0" ] || fail "$(basename "$bundle") has version '$version', not 1.0.0"
+    [ "$version" = "$wanted" ] || fail "$(basename "$bundle") has version '$version', not $wanted"
     [ "$build" = "${GITHUB_RUN_ID}" ] || fail "$(basename "$bundle") has build '$build', not this run's id ${GITHUB_RUN_ID}"
   done
   [ "$(plist "$app/Info.plist" CFBundleIdentifier)" = "se.earmind.app" ] || fail "Unexpected bundle identifier of the app"
