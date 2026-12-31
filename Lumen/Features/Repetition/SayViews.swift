@@ -840,7 +840,7 @@ struct SayInAirPodsField: View {
             playsAfterCheck = false
             if !isEmpty, !isStarting, !tooMany { play() }
         }) { check in
-            CheckTextSheet(pages: check.pages, file: check.file, reader: model.noteReader, onPlay: { read in
+            CheckTextSheet(pages: check.pages, file: check.file, isCut: check.isCut, reader: model.noteReader, onPlay: { read in
                 playChecked(read)
             }, onDone: { add($0) })
         }
@@ -2227,10 +2227,16 @@ struct SayInAirPodsField: View {
         stage?.shareArrivals += 1
         if let link = shared.link { await addLink(link) }
         var pages = shared.pages
-        for file in shared.files { pages += await addFile(file) } // point 78: a scan's pages, read on the phone too
+        var isCut = false
+        for file in shared.files { // point 78: a scan's pages, read on the phone too
+            let scan = await addFile(file)
+            pages += scan.pages
+            isCut = isCut || scan.cut
+        }
         if !pages.isEmpty {
             // As Fota: Kolla texten, with Spela i AirPods at its foot.
-            noteCheck = NoteCheck(pages: pages, file: shared.pages.isEmpty && shared.files.count == 1 ? shared.files.first?.lastPathComponent : nil)
+            noteCheck = NoteCheck(pages: pages, file: shared.pages.isEmpty && shared.files.count == 1 ? shared.files.first?.lastPathComponent : nil,
+                                  isCut: isCut)
         } else if !isEmpty {
             // VoiceOver: to the button, and what happened. (A little later, so the words are not cut by the move.)
             playIsFocused = true
@@ -2327,7 +2333,7 @@ struct SayInAirPodsField: View {
 
     /// A file's text goes into the field. Point 78 (D377): a scan's pages come back instead, for `checkPages`: they are
     /// read on the phone and never sent.
-    private func addFile(_ url: URL) async -> [Data] {
+    private func addFile(_ url: URL) async -> (pages: [Data], cut: Bool) {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         let name = url.lastPathComponent
@@ -2335,30 +2341,30 @@ struct SayInAirPodsField: View {
             guard let data = try? Data(contentsOf: url) else {
                 materialNote = String(localized: "\(name) gick inte att öppna.")
                 materialStep = .photo // D366: the pages can always be photographed
-                return []
+                return ([], false)
             }
             // iOS cannot read Word; the server does, and the line says so (D353, Kelly §5)
             await reading(serverLine: SayShareText.documentIsReadByServer) { try await model.maker.documentText(docx: data) }
-            return []
+            return ([], false)
         }
         isReadingMaterial = true // drawing a scan's pages can take a moment
         let read = await SayFile.read(url)
         isReadingMaterial = false
         switch read {
         case .text(let text): add(text)
-        case .pages(let pages): return pages
+        case .pages(let pages, let cut): return (pages, cut)
         case .nothing:
             materialNote = SayFile.noTextLine(name)
             materialStep = .photo // D366
         }
-        return []
+        return ([], false)
     }
 
     /// Point 78: a scan's pages to Kolla texten, once the file picker is down (two sheets cannot change places at once).
-    private func checkPages(_ pages: [Data], file: String?) async {
-        guard !pages.isEmpty else { return }
+    private func checkPages(_ scan: (pages: [Data], cut: Bool), file: String?) async {
+        guard !scan.pages.isEmpty else { return }
         for _ in 0..<30 where SayShareScreen.somethingIsOver() { try? await Task.sleep(for: .milliseconds(100)) }
-        noteCheck = NoteCheck(pages: pages, file: file)
+        noteCheck = NoteCheck(pages: scan.pages, file: file, isCut: scan.cut)
     }
 
     /// D204 (Kevin's K81): the server reads the page; only its readable text comes back.

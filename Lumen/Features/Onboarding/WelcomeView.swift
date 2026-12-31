@@ -117,11 +117,13 @@ struct DataPrivacySheet: View {
         NavigationStack {
             List {
                 Section("Det här skickas") {
-                    Text("Foton, dokument och text du lägger till skickas en gång till vår server och vår AI-leverantör för att göra frågorna. De sparas inte.")
-                    Text("Frågorna och svaren skickas till vår röstleverantör för att bli ljud.")
+                    Text("Foton, dokument och text du lägger till skickas en gång till vår server och Claude från Anthropic för att göra frågorna. De sparas inte.")
+                    Text("Frågorna och svaren skickas till ElevenLabs för att bli ljud.")
                     // 1.1 nästa, point 38: the user's own text goes the same two ways (docs/legal/integritet.md).
-                    Text("Text du spelar med Säg i AirPods skickas till vår server och vår röstleverantör för att bli ljud.")
-                    Text("Skriv åt mig, Sammanfatta och Komprimera skickar ämnet eller texten till vår AI-leverantör, som skriver eller kortar den.")
+                    Text("Text du spelar med Säg i AirPods skickas till vår server och ElevenLabs för att bli ljud.")
+                    Text("Skriv åt mig, Sammanfatta och Komprimera skickar ämnet eller texten till Claude från Anthropic, som skriver eller kortar den.")
+                    // Point 82 (D377 L2, Kelly's words): the two are named, and so are the help chat and Mina svar.
+                    Text("Hjälpchatten och Mina svar skickar det du skriver till Claude från Anthropic. Säger du något till Mina svar skriver telefonen ut det, och bara texten skickas.")
                     Text("Använder du Gör med ChatGPT skickar du filerna till ChatGPT själv.")
                 }
                 Section("Det här sparas") {
