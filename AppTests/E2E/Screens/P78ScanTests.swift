@@ -149,11 +149,21 @@ final class P78ScanTests: XCTestCase {
             print("picker: " + tree.suffix(60).joined(separator: "\npicker: "))
         }
         guard let item else { shot("filval-\(file)"); check(false, "\(file): not in the file picker"); return false }
+        print("DIAG item \(item.label) type \(item.elementType.rawValue) hittable \(item.isHittable) frame \(item.frame)")
+        tree("before tap")
         item.tap()
+        pause(2); tree("2 s after tap")
         // Nytt prov takes several files: "Öppna" (the button itself, not "Öppna länk" behind the picker).
         let open = app.buttons["Öppna"].firstMatch
-        if open.waitForExistence(timeout: 2), open.isHittable { open.tap() }
+        if open.waitForExistence(timeout: 2), open.isHittable { open.tap(); print("DIAG tapped Öppna") }
+        for n in 1...4 { pause(8); tree("\(n * 8) s after") }
         return true
+    }
+
+    private func tree(_ when: String) {
+        let rows = app.debugDescription.components(separatedBy: "\n").filter { $0.contains("label:") || $0.contains("identifier:") }
+            .map { String($0.trimmingCharacters(in: .whitespaces).prefix(170)) }
+        print("DIAG == \(when) state \(app.state.rawValue)\nDIAG " + rows.prefix(140).joined(separator: "\nDIAG "))
     }
 
     // MARK: Helpers
