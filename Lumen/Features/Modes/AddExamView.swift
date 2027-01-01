@@ -171,7 +171,7 @@ struct AddExamView: View {
                     Rectangle().fill(LumenColor.line).frame(height: 1)
                     DatePicker("Datum", selection: $date, in: Calendar.current.startOfDay(for: Date())..., displayedComponents: .date)
                         .font(LumenFont.text(17, .semibold))
-                        .environment(\.locale, Locale(identifier: "sv_SE"))
+                        .environment(\.locale, AppLanguage.current.locale)
                         .frame(minHeight: 52)
                     Rectangle().fill(LumenColor.line).frame(height: 1)
                     HStack {
@@ -315,7 +315,7 @@ struct AddExamView: View {
                 }
                 DatePicker("Välj datum", selection: $date, in: today..., displayedComponents: .date)
                     .labelsHidden()
-                    .environment(\.locale, Locale(identifier: "sv_SE"))
+                    .environment(\.locale, AppLanguage.current.locale)
                     .onChange(of: date) { pickedDate = true }
                     .accessibilityLabel("Välj datum")
             }

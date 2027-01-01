@@ -180,6 +180,18 @@ struct SystemButton: PrimitiveButtonStyle {
     }
 }
 
+extension View {
+    /// A long text in a `SystemButton` that must be read whole at the largest text (Toby 2026-12-31: "Start practice
+    /// int…"). It takes the rows it needs, and grows to AX2 so that a long word is not broken in the middle.
+    func wrapsInButton() -> some View {
+        lineLimit(nil)
+            .minimumScaleFactor(1)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+    }
+}
+
 /// A square 44 pt icon button (settings, close, back).
 struct IconButton: View {
     let systemName: String

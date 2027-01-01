@@ -179,6 +179,7 @@ struct FirstQuestionView: View {
     /// which Lumen asks aloud.
     @State private var advanced = false
     @Environment(AppearanceSettings.self) private var appearance
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         if microphoneDenied {
@@ -203,6 +204,8 @@ struct FirstQuestionView: View {
 
                 card
 
+                // The largest text (Toby 2026-12-31): at the bottom the note took the screen and hid the title.
+                if typeSize.isAccessibilitySize { microphoneNote }
             }
             .padding(.horizontal, 20)
             .padding(.top, 24)
@@ -221,10 +224,7 @@ struct FirstQuestionView: View {
                         .foregroundStyle(LumenColor.muted)
                         .frame(maxWidth: .infinity, minHeight: 50)
                 }
-                Text("iOS frågar om mikrofonen första gången. Ljudet blir text och sparas inte av EarMind. Sömnläget sparar klippen bara på din telefon.") // A73 (D138) // A30 (Kelly Ke20): the intro's words
-                    .font(LumenFont.text(14, relativeTo: .footnote))
-                    .foregroundStyle(LumenColor.muted)
-                    .multilineTextAlignment(.center)
+                if !typeSize.isAccessibilitySize { microphoneNote }
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 16)
@@ -242,6 +242,13 @@ struct FirstQuestionView: View {
                 onContinue()
             }
         }
+    }
+
+    private var microphoneNote: some View {
+        Text("iOS frågar om mikrofonen första gången. Ljudet blir text och sparas inte av EarMind. Sömnläget sparar klippen bara på din telefon.") // A73 (D138) // A30 (Kelly Ke20): the intro's words
+            .font(LumenFont.text(14, relativeTo: .footnote))
+            .foregroundStyle(LumenColor.muted)
+            .multilineTextAlignment(.center)
     }
 
     private var isPaused: Bool { !model.isListening && !starting && !model.isStarting }

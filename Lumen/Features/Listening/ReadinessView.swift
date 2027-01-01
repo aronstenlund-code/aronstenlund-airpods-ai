@@ -103,7 +103,7 @@ struct ReadinessView: View {
             Text("redo för \(plan.name.lowercased())")
                 .font(LumenFont.text(20, .semibold, relativeTo: .title3))
                 .multilineTextAlignment(.center)
-            if let explain = readiness.explain, !explain.isEmpty {
+            if let explain = Self.explain(readiness), !explain.isEmpty {
                 Text(explain)
                     .font(LumenFont.text(15))
                     .foregroundStyle(LumenColor.muted)
@@ -142,9 +142,25 @@ struct ReadinessView: View {
         }
     }
 
-    /// K33's reasons, with a capital letter.
+    /// How the percent was counted. The server writes it in Swedish only; the numbers are here, so the app says it in
+    /// its own language. Without the numbers the server's line is shown.
+    nonisolated static func explain(_ readiness: StudyPlanAPI.Readiness) -> String? {
+        guard let total = readiness.total, let practiced = readiness.practiced else { return readiness.explain }
+        guard total > 0 else { return String(localized: "Inga begrepp i provet än.") }
+        return String(localized: "Räknat på \(total) begrepp, \(practiced) övade. Ett begrepp räknas fullt när du har haft rätt tre gånger i rad.")
+    }
+
+    /// K33's reasons (the server's words, Swedish) in the app's language; one that is new is shown with a capital.
     nonisolated static func reason(_ why: String) -> String {
-        guard let first = why.first else { return why }
-        return first.uppercased() + why.dropFirst()
+        switch why {
+        case "inte övat än": return String(localized: "Inte övat än")
+        case "fel senast": return String(localized: "Fel senast")
+        case "dags att repetera": return String(localized: "Dags att repetera")
+        case "sitter": return String(localized: "Sitter")
+        case "rätt, men behöver fler gånger": return String(localized: "Rätt, men behöver fler gånger")
+        default:
+            guard let first = why.first else { return why }
+            return first.uppercased() + why.dropFirst()
+        }
     }
 }

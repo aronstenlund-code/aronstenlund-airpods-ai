@@ -54,7 +54,7 @@ struct InterviewSetupView: View {
                 ModeHeader(mode: .interview, title: String(localized: "Intervjuläge"),
                            text: String(localized: "Till för träning: en kompis ställer frågan och du hör ett färdigt svar. Använd det inte i en riktig intervju utan att den andra vet om det."))
                 VStack(alignment: .leading, spacing: 8) {
-                    FieldLabel(text: "Roll eller jobbannons")
+                    FieldLabel(text: String(localized: "Roll eller jobbannons"))
                     TextField("Klistra in annonsen eller skriv rollen", text: $settings.interviewSetup, axis: .vertical)
                         .lineLimit(4...10)
                         .textFieldStyle(LumenFieldStyle())
@@ -63,7 +63,7 @@ struct InterviewSetupView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     FieldLabel(text: String(localized: "CV"), detail: String(localized: "Läses på telefonen och sparas bara här. Högst 2 000 tecken skickas, utan e-post, telefonnummer, personnummer och adress."))
                     if settings.interviewCV.isEmpty {
-                        Button("Lägg till CV (PDF eller text)") { isPickingCV = true }
+                        Button { isPickingCV = true } label: { Text("Lägg till CV (PDF eller text)").wrapsInButton() }
                             .buttonStyle(SystemButton(kind: .secondary))
                     } else {
                         Text(settings.interviewCVName.isEmpty ? String(localized: "CV inläst") : settings.interviewCVName)
@@ -86,15 +86,15 @@ struct InterviewSetupView: View {
         }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 8) {
-                Button("Starta övningsintervju") {
+                Button {
                     dismiss()
                     Task { await model.startHandsFree(.interview) }
-                }
+                } label: { Text("Starta övningsintervju").wrapsInButton() }
                 .buttonStyle(SystemButton())
-                Button("Förbered frågor och svar") {
+                Button {
                     dismiss()
                     model.prepareInterview()
-                }
+                } label: { Text("Förbered frågor och svar").wrapsInButton() }
                 .buttonStyle(SystemButton(kind: .secondary))
             }
             .disabled(!settings.hasInterviewSetup)
@@ -180,11 +180,11 @@ struct LiveStartView: View {
             .padding(.top, 16)
         }
         .safeAreaInset(edge: .bottom) {
-            Button("De vet att appen lyssnar. Starta") {
+            Button {
                 settings.confirmLiveStart(mode)
                 dismiss()
                 Task { await model.startHandsFree(mode) }
-            }
+            } label: { Text("De vet att appen lyssnar. Starta").wrapsInButton() }
             .buttonStyle(SystemButton())
             .padding(.horizontal, 20)
             .padding(.bottom, 12)

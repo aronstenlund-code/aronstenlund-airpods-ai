@@ -215,7 +215,7 @@ struct MyAnswerRecordView: View {
     @ViewBuilder
     private var mainAction: some View {
         if answer.state == .recording {
-            MainActionBar(title: "Stoppa", systemImage: "stop.fill") { recording.stopAnswer() }
+            MainActionBar(title: String(localized: "Stoppa"), systemImage: "stop.fill") { recording.stopAnswer() }
         } else if answer.state == .recorded || isMakingAnswer {
             MainActionBar(title: isMakingAnswer ? String(localized: "Gör ett svar …") : String(localized: "Klar"),
                           isBusy: isMakingAnswer,

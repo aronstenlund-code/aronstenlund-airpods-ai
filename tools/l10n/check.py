@@ -24,6 +24,36 @@ def _in_done(files, done):
     return False
 
 
+def _plain_arguments(skip):
+    """A Swedish text given straight to a view of our own that takes a String ("FieldLabel(text: …)") is never looked
+    up. The compiler's list names only the file, so the same words as a Button in that file hid it (D374)."""
+    sources = {}
+    for folder, _, names in os.walk(os.path.join(l10n.ROOT, "Lumen")):
+        for name in names:
+            if name.endswith(".swift"):
+                path = os.path.join(folder, name)
+                sources[os.path.relpath(path, l10n.ROOT)] = open(path, encoding="utf-8").read()
+    views = collections.defaultdict(set)
+    for s in sources.values():
+        for m in re.finditer(r"struct (\w+)(?:<[^>]*>)?: View\b[^{]*\{", s):
+            head = s[m.end():].split("var body", 1)[0]
+            views[m.group(1)].update(re.findall(r"(?:let|var) (\w+): String\b", head))
+    found = []
+    for path, s in sources.items():
+        for name, props in views.items():
+            for m in re.finditer(r"\b%s\([^()\n]*?\b(\w+): \"([^\"\n]+)\"" % name, s):
+                text = m.group(2)
+                if m.group(1) in props and (SWEDISH.search(text) or classify.language(text) == "sv" or "sv" == _known(text)) \
+                        and text not in skip.get(path, {}) and "/Design/" not in path:
+                    found.append(f"{path}:{s.count(chr(10), 0, m.start()) + 1}: a plain String given to {name}, never looked up: {text!r}")
+    return found
+
+
+def _known(text):
+    """Is it a Swedish text that has an English already?"""
+    return "sv" if text in l10n.load(l10n.EN, {}) else None
+
+
 def main(compiler_path=None, areas=False, everything=False):
     comp = l10n.compiler_keys(compiler_path)
     skip = l10n.load(l10n.SKIP, {})
@@ -86,6 +116,7 @@ def main(compiler_path=None, areas=False, everything=False):
                 plain["/".join(lit.file.split("/")[:3])] += 1
                 if any(lit.file.startswith(d) for d in done):
                     errors.append(f"{lit.file}:{lit.line}: a Swedish text that is never looked up: {lit.text!r}")
+    errors += _plain_arguments(skip)
     for target, strings in comp.items():
         for key in strings:
             if key not in cats.get(target, {}) and (SWEDISH.search(key) or classify.language(key) == "sv") and (

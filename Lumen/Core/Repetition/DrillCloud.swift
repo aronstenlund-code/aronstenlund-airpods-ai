@@ -754,7 +754,13 @@ extension Drill {
             let byID = local?.items.firstIndex { $0.serverID != nil && $0.serverID == remote.id }
             // Before the first save the phone's parts are the lines; a continuation has no part of its own there.
             let byPlace = local.flatMap { $0.items.indices.contains(line) && $0.items[line].serverID == nil && remote.continues != true ? line : nil }
-            if let local, let index = byID ?? byPlace, !taken.contains(index) {
+            // Saved as new under another account (404, D183): every part has a new id there, and the phone's parts
+            // still have the old ones. The same text is the same part, so the sound on the phone stays with it.
+            // (Before, the exam lost its sound: Dela went away and Starta prov asked for it all again.)
+            let byText = local.flatMap { mine in
+                mine.serverID == nil ? mine.items.indices.first { !taken.contains($0) && mine.items[$0].sameText(as: item) } : nil
+            }
+            if let local, let index = byID ?? byPlace ?? byText, !taken.contains(index) {
                 taken.insert(index)
                 let mine = local.items[index]
                 item.id = mine.id

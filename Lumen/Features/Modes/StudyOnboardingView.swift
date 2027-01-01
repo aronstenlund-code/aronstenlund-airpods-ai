@@ -62,7 +62,7 @@ struct StudyOnboardingView: View {
             if pickingDate {
                 DatePicker("Datum", selection: $laterDate, in: Date()..., displayedComponents: .date)
                     .datePickerStyle(.graphical)
-                    .environment(\.locale, Locale(identifier: "sv_SE"))
+                    .environment(\.locale, AppLanguage.current.locale)
                 Button("Välj datumet") {
                     profile.examDate = Calendar.current.startOfDay(for: laterDate)
                     profile.noExam = false

@@ -172,8 +172,14 @@ struct ListeningScreen: View {
     private var title: String { plan?.name ?? mode.shortName.replacingOccurrences(of: " 18+", with: "") }
 
     private var subtitle: String {
-        if let plan { return "Provläge, " + ExamPlan.shortDate(plan.date).lowercased() }
+        if let plan { return Self.provLine(ExamPlan.shortDate(plan.date)) }
         return mode.tagline
+    }
+
+    /// "Provläge, fre 20 nov". English keeps its capitals: "Quiz mode, Fri, Nov 20".
+    static func provLine(_ date: String, language: AppLanguage = .current) -> String {
+        let shown = language == .sv ? date.lowercased() : date
+        return String(localized: "Provläge, \(shown)", table: nil, bundle: language.bundle, locale: language.locale, comment: nil)
     }
 
     private var stateTitle: String {
@@ -457,6 +463,7 @@ struct ModeSwitchSheet: View {
     /// Start: Sömnläge (A49), not a listening mode, under the modes.
     var onSleep: (() -> Void)?
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// A50: Standardläge first on Start (the default); Provläge first on Lyssnar, as before.
     private var order: [ConversationMode] {
@@ -497,7 +504,7 @@ struct ModeSwitchSheet: View {
                                     // Kelly S1 / Ke53 point 11: BETA is said once in the footnote, not on every row
                                     // (in the largest text the badge broke the names: "Stan/dardl/äge").
                                     Text(mode.shortName).font(LumenFont.text(17, .semibold))
-                                        .lineLimit(1).minimumScaleFactor(0.7) // Kelly S1b: never "Standard / läge"
+                                        .lineLimit(1).minimumScaleFactor(typeSize.isAccessibilitySize ? 0.5 : 0.7) // Kelly S1b: never "Standard / läge"; at the largest text never "Standard m…"
                                     Text(mode == .prov ? String(localized: "Förhör med rösten") : mode.tagline) // Kelly N4
                                         .font(LumenFont.text(14)).foregroundStyle(LumenColor.muted)
                                 }

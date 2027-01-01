@@ -11577,6 +11577,121 @@
 "comment": "",
 "file": "PageScanner",
 "key": "Kameran kunde inte fota sidan. Försök igen, eller välj bilder ur bildbiblioteket."
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Plugg"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Vardag"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Musik och samtal"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Mer"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Alarm"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Kontakter"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Styra Spotify (spela, pausa, nästa låt)"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Socialt och Rizz"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Översätta"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Söka på webben"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Spela in dina egna svar på provfrågorna i Provläget"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Byt till Intervju så får du färdiga svar på intervjufrågor"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Byt till Socialt eller Rizz så föreslår jag vad du kan säga"
+},
+{
+"comment": "",
+"file": "CapabilitiesView",
+"key": "Tryck Sov på kvällen, så får du en morgonrapport när du vaknar"
+},
+{
+"comment": "",
+"file": "ListeningScreen",
+"key": "Provläge, %@"
+},
+{
+"comment": "",
+"file": "ReadinessView",
+"key": "Inga begrepp i provet än."
+},
+{
+"comment": "",
+"file": "ReadinessView",
+"key": "Räknat på %lld begrepp, %lld övade. Ett begrepp räknas fullt när du har haft rätt tre gånger i rad."
+},
+{
+"comment": "",
+"file": "ReadinessView",
+"key": "Inte övat än"
+},
+{
+"comment": "",
+"file": "ReadinessView",
+"key": "Fel senast"
+},
+{
+"comment": "",
+"file": "ReadinessView",
+"key": "Dags att repetera"
+},
+{
+"comment": "",
+"file": "ReadinessView",
+"key": "Sitter"
+},
+{
+"comment": "",
+"file": "ReadinessView",
+"key": "Rätt, men behöver fler gånger"
+},
+{
+"comment": "",
+"file": "SleepViews",
+"key": "batteri %lld %%"
 }
 ]
 },

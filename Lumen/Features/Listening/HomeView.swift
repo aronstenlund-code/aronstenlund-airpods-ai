@@ -367,6 +367,7 @@ struct HomeView: View {
                         Text(model.selectedMode.shortName)
                             .font(LumenFont.text(16, .semibold))
                             .foregroundStyle(LumenColor.ink)
+                            .lineLimit(1).minimumScaleFactor(0.5) // the largest text: never "Standard m…"
                     }
                     if !typeSize.isAccessibilitySize {
                         Text("·").font(LumenFont.text(16)).foregroundStyle(LumenColor.muted)

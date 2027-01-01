@@ -12,6 +12,16 @@ struct LumenCapability: Identifiable, Equatable, Sendable {
         case everyday = "Vardag"
         case musicAndCalls = "Musik och samtal"
         case more = "Mer"
+
+        /// The heading, in the language the app shows (Toby 2026-12-31: the English page had "Plugg" and "Vardag").
+        var title: String {
+            switch self {
+            case .study: String(localized: "Plugg")
+            case .everyday: String(localized: "Vardag")
+            case .musicAndCalls: String(localized: "Musik och samtal")
+            case .more: String(localized: "Mer")
+            }
+        }
     }
 
     /// What has to happen first.
@@ -31,6 +41,16 @@ struct LumenCapability: Identifiable, Equatable, Sendable {
         case alarms = "Alarm"
         /// A58: "ring mamma" looks the name up in Kontakter.
         case contacts = "Kontakter"
+
+        /// Its name on the screen, in the language the app shows.
+        var title: String {
+            switch self {
+            case .calendar: String(localized: "Kalender")
+            case .reminders: String(localized: "Påminnelser")
+            case .alarms: String(localized: "Alarm")
+            case .contacts: String(localized: "Kontakter")
+            }
+        }
 
         /// A77 (K44): the name in `Shared/capabilities.json` and in `context.capabilities`.
         var key: String {
@@ -58,7 +78,9 @@ struct LumenCapability: Identifiable, Equatable, Sendable {
 
     /// A77 (K44, D118): the one list, `Shared/capabilities.json`, shared with the server, so the screen and the spoken
     /// "kan du …?" answer say the same thing. `fallback` only if the file is missing from the bundle.
-    static let all: [LumenCapability] = CapabilityList.load().map(\.rows) ?? fallback
+    /// The file is read once; the rows are made when asked for, so they follow a change of language in Inställningar.
+    static var all: [LumenCapability] { list.map(\.rows) ?? fallback }
+    private static let list = CapabilityList.load()
 
     /// A188 (D319 point 4): the App Store build lists only what is built. A row that says "Kommer snart" (Spotify) is
     /// for us and our testers (Debug and Beta), until the feature exists.
@@ -67,7 +89,7 @@ struct LumenCapability: Identifiable, Equatable, Sendable {
     }
 
     /// The rows the screen "Vad kan EarMind?" shows in this build.
-    static let listed: [LumenCapability] = visible(all, forTesters: TestModeBuild.showsTesterRows)
+    static var listed: [LumenCapability] { visible(all, forTesters: TestModeBuild.showsTesterRows) }
 
     /// The app's own part of a row: the symbol, and the place for rows that are done in the app, not said.
     static let symbols: [String: String] = [
@@ -148,8 +170,44 @@ struct CapabilityList: Decodable, Sendable {
         else if let key = item.permission, let permission = LumenCapability.Permission(key: key) { setup = .permission(permission) }
         else if let place = LumenCapability.places[item.id] { setup = .place(place) }
         else { setup = .nothing }
-        return LumenCapability(id: item.id, group: group, title: item.name, symbol: LumenCapability.symbols[item.id] ?? "sparkles",
-                               say: spoken(item.say), setup: setup)
+        return LumenCapability(id: item.id, group: group, title: title(item), symbol: LumenCapability.symbols[item.id] ?? "sparkles",
+                               say: say(item), setup: setup)
+    }
+
+    /// The list is in Swedish (the server speaks it); the screen shows a row's name in the app's language. An id that
+    /// is not here yet shows the list's own name.
+    static func title(_ item: Item) -> String {
+        switch item.id {
+        case "questions": String(localized: "Svar på frågor")
+        case "quiz": String(localized: "Förhör")
+        case "myAnswers": String(localized: "Mina svar")
+        case "calendar": String(localized: "Kalender")
+        case "reminders": String(localized: "Påminnelser")
+        case "timer": String(localized: "Timer")
+        case "alarm": String(localized: "Larm")
+        case "notes": String(localized: "Anteckningar")
+        case "training": String(localized: "Träning")
+        case "call": String(localized: "Ring")
+        case "spotify": String(localized: "Styra Spotify (spela, pausa, nästa låt)")
+        case "music": String(localized: "Öppna musik")
+        case "interview": String(localized: "Intervju")
+        case "social": String(localized: "Socialt och Rizz")
+        case "sleep": String(localized: "Sömn")
+        case "translate": String(localized: "Översätta")
+        case "web": String(localized: "Söka på webben")
+        default: item.name
+        }
+    }
+
+    /// What you do, in the app's language. What you say (in quotes) stays as it is said: Swedish, like the commands.
+    static func say(_ item: Item) -> String {
+        switch item.id {
+        case "myAnswers": String(localized: "Spela in dina egna svar på provfrågorna i Provläget")
+        case "interview": String(localized: "Byt till Intervju så får du färdiga svar på intervjufrågor")
+        case "social": String(localized: "Byt till Socialt eller Rizz så föreslår jag vad du kan säga")
+        case "sleep": String(localized: "Tryck Sov på kvällen, så får du en morgonrapport när du vaknar")
+        default: spoken(item.say)
+        }
     }
 
     /// "Lumen, …" from the server's list is something to say, so it is quoted, with the name the app shows (D308:
@@ -214,7 +272,7 @@ enum CapabilityAccess: Equatable, Sendable {
         case .permission(let permission):
             switch access ?? .notAsked {
             case .allowed: return (String(localized: "✓ Tillåtet"), false)
-            case .notAsked: return (String(localized: "Behöver tillgång till \(permission.rawValue)"), true)
+            case .notAsked: return (String(localized: "Behöver tillgång till \(permission.title)"), true)
             case .denied: return (String(localized: "Avstängt i Inställningar"), true)
             }
         }
@@ -250,7 +308,7 @@ struct CapabilitiesView: View {
             ForEach(LumenCapability.Group.allCases, id: \.self) { group in
                 let rows = LumenCapability.listed.filter { $0.group == group }
                 if !rows.isEmpty { // A188: no heading over nothing
-                    Section(group.rawValue) {
+                    Section(group.title) {
                         ForEach(rows) { item in
                             row(item)
                         }
@@ -294,7 +352,7 @@ struct CapabilitiesView: View {
                     .font(LumenFont.text(15, .semibold))
                     .buttonStyle(.bordered)
                     .buttonBorderShape(.capsule)
-                    .accessibilityLabel("Tillåt \(permission.rawValue)")
+                    .accessibilityLabel("Tillåt \(permission.title)")
             }
         }
         .padding(.vertical, 4)

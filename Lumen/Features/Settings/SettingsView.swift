@@ -379,9 +379,11 @@ struct SettingsView: View {
                     ForEach(AppLanguage.allCases) { Text(verbatim: $0.nativeName).tag($0) }
                 }
                 .accessibilityIdentifier("settings.appLanguage")
-                // Kelly 2026-12-09: the two segments do not grow with the largest text sizes; a menu row does.
+                // Kelly 2026-12-09: the two segments do not grow with the largest text sizes. The menu row did, but its
+                // words were cut on the SE (Fable's audit 2026-12-31): the two languages stand as two rows there, the
+                // chosen one with a tick, and the section's heading says "Språk".
                 if dynamicTypeSize.isAccessibilitySize {
-                    picker.pickerStyle(.menu)
+                    picker.pickerStyle(.inline).labelsHidden()
                 } else {
                     picker.pickerStyle(.segmented)
                 }

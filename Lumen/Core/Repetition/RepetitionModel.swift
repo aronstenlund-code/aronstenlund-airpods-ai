@@ -239,7 +239,7 @@ final class RepetitionModel {
         self.defaults = defaults
         self.flashcards = FlashcardStore(file: store.flashcardsURL)
         self.practice = PracticeTracker(defaults: defaults)
-        watchNetwork()
+        watchNetwork(NetworkStatus.shared.changes())
         wirePractice()
     }
 
@@ -254,16 +254,19 @@ final class RepetitionModel {
     private var isOfflineStaged = false
     #endif
 
-    private func watchNetwork() {
+    /// Not private: the tests turn the network off and on with a stream of their own.
+    func watchNetwork(_ changes: AsyncStream<Bool>) {
         Task { [weak self] in
-            for await online in NetworkStatus.shared.changes() {
+            for await online in changes {
                 guard let self else { return }
                 #if DEBUG
                 if self.isOfflineStaged { continue }
                 #endif
                 let cameBack = online && self.isOffline
                 self.isOffline = !online
-                if cameBack { await self.refresh() } // the sound that was waiting goes on
+                // The sound that was waiting goes on. Not waited for here: a slow answer would hold back the next
+                // change, and Dela would look open after the network had gone again.
+                if cameBack { Task { await self.refresh() } }
             }
         }
     }

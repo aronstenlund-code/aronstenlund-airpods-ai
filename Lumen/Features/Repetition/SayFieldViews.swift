@@ -516,9 +516,13 @@ struct SayPlaybackSheet<Parts: View>: View {
             DisclosureGroup(isExpanded: Binding(get: { moreIsOpen }, set: { showsMore = $0 })) {
                 moreRows
             } label: {
+                // The id is on the row's own words. On the whole group it was put on every row under it too, and
+                // wrote over theirs (`say.parts`, `say.round`, Toby T64 2026-12-31).
                 Text(verbatim: SayStartText.more)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                    .accessibilityIdentifier("say.more")
             }
-            .accessibilityIdentifier("say.more")
         }
     }
 

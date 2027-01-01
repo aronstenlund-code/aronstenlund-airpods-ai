@@ -8,7 +8,22 @@ struct SleepView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Spacer()
+            // The largest text (Toby 2026-12-31): the three lines were cut to "Put the pho…". What does not fit scrolls;
+            // otherwise it stands in the middle as before.
+            ViewThatFits(in: .vertical) {
+                words
+                ScrollView { words }
+            }
+            .frame(maxHeight: .infinity)
+            Button("Vakna") { sleep.stop() }
+                .buttonStyle(SystemButton())
+        }
+        .padding(20)
+        .lumenScreen()
+    }
+
+    private var words: some View {
+        VStack(spacing: 20) {
             Image(systemName: "moon.stars")
                 .font(.system(size: 56, weight: .regular))
                 .foregroundStyle(LumenColor.blue)
@@ -29,12 +44,8 @@ struct SleepView: View {
             if let problem = sleep.problem {
                 Text(problem).font(LumenFont.text(15)).foregroundStyle(LumenColor.red)
             }
-            Spacer()
-            Button("Vakna") { sleep.stop() }
-                .buttonStyle(SystemButton())
         }
-        .padding(20)
-        .lumenScreen()
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -89,7 +100,7 @@ struct SleepReportView: View {
         var parts = [night.snoreMinutes == 0 ? String(localized: "Ingen snarkning") : String(localized: "Snarkade \(night.snoreMinutes) min")]
         let restless = night.restlessPeriods
         parts.append(restless == 0 ? String(localized: "lugn natt") : (restless == 1 ? String(localized: "1 orolig period") : String(localized: "\(restless) oroliga perioder")))
-        if let battery = night.batteryUsed { parts.append(String(format: "batteri %.0f %%", battery)) }
+        if let battery = night.batteryUsed { parts.append(String(localized: "batteri \(Int(battery.rounded())) %")) }
         return parts.joined(separator: " · ")
     }
 

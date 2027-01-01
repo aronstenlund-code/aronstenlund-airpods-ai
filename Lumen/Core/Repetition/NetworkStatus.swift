@@ -27,9 +27,8 @@ final class NetworkStatus: @unchecked Sendable {
         let changed = self.satisfied != satisfied
         self.satisfied = satisfied
         self.kind = kind
-        let targets = changed ? Array(listeners.values) : []
+        if changed { for listener in listeners.values { listener.yield(satisfied) } } // inside the lock: in order
         lock.unlock()
-        for listener in targets { listener.yield(satisfied) }
     }
 
     /// A103: online (true) or not, now and at every change, for a view that says it before the user tries.
@@ -38,9 +37,9 @@ final class NetworkStatus: @unchecked Sendable {
             let id = UUID()
             lock.lock()
             listeners[id] = continuation
-            let now = satisfied
+            // Said before a change can be: otherwise an older "online" could come after the newer "offline".
+            continuation.yield(satisfied)
             lock.unlock()
-            continuation.yield(now)
             continuation.onTermination = { [weak self] _ in
                 guard let self else { return }
                 self.lock.lock()

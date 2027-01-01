@@ -2521,6 +2521,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Alarm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alarms"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarm"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Alla": {
       "extractionState": "manual",
       "localizations": {
@@ -3906,6 +3924,42 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Byt till Intervju så får du färdiga svar på intervjufrågor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Switch to Interview to get ready-made answers to interview questions"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byt till Intervju så får du färdiga svar på intervjufrågor"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Byt till Socialt eller Rizz så föreslår jag vad du kan säga": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Switch to Social or Rizz and I'll suggest what you can say"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byt till Socialt eller Rizz så föreslår jag vad du kan säga"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Byt ämne": {
       "extractionState": "manual",
       "localizations": {
@@ -4500,6 +4554,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dags att plugga"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Dags att repetera": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Time to review"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dags att repetera"
           }
         }
       },
@@ -8900,6 +8972,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Fel senast": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wrong last time"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fel senast"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Fel svar, skicka till utvecklarna": {
       "extractionState": "manual",
       "localizations": {
@@ -12763,6 +12853,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Inga begrepp i provet än.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No concepts in the quiz yet."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inga begrepp i provet än."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Inga fel sedan appen startade.": {
       "extractionState": "manual",
       "localizations": {
@@ -13795,6 +13903,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inte än"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Inte övat än": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Not practiced yet"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inte övat än"
           }
         }
       },
@@ -14919,6 +15045,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Komprimerar …"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Kontakter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Contacts"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakter"
           }
         }
       },
@@ -18620,6 +18764,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Musik och samtal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Music and calls"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik och samtal"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Mycket lång": {
       "extractionState": "manual",
       "localizations": {
@@ -20166,6 +20328,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Plugg": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Study"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plugg"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Plugga %@ med mig i EarMind": {
       "extractionState": "manual",
       "localizations": {
@@ -21009,6 +21189,24 @@
         }
       },
       "comment": "A157: English after Kelly's answers (Ke86, docs/design/engelska.md §7)."
+    },
+    "Provläge, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Quiz mode, %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provläge, %@"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
     "Provsessionen är som på riktigt: EarMind svarar bara på ”EarMind, …”: uppgift sju, ledtråd, rätta jag fick …, nästa, starta provtid nittio minuter, hur gick det, avsluta provet.": {
       "extractionState": "manual",
@@ -21955,6 +22153,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Räknat på %lld begrepp, %lld övade. Ett begrepp räknas fullt när du har haft rätt tre gånger i rad.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Based on %lld concepts, %lld practiced. A concept counts in full once you've been right three times in a row."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Räknat på %lld begrepp, %lld övade. Ett begrepp räknas fullt när du har haft rätt tre gånger i rad."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Rätt": {
       "extractionState": "manual",
       "localizations": {
@@ -21968,6 +22184,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rätt"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Rätt, men behöver fler gånger": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Right, but needs more rounds"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rätt, men behöver fler gånger"
           }
         }
       },
@@ -23142,6 +23376,24 @@
         }
       }
     },
+    "Sitter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "You know this"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sitter"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Skannad PDF": {
       "extractionState": "manual",
       "localizations": {
@@ -24204,6 +24456,24 @@
       },
       "comment": "A157: English after Kelly's answers (Ke86, docs/design/engelska.md §7)."
     },
+    "Socialt och Rizz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Social and Rizz"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Socialt och Rizz"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Socker och syre bildas av koldioxid och vatten med hjälp av ljus.": {
       "extractionState": "manual",
       "localizations": {
@@ -24996,6 +25266,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spela in dina egna frågor och svar – helt gratis."
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Spela in dina egna svar på provfrågorna i Provläget": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Record your own answers to the quiz questions in Quiz mode"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela in dina egna svar på provfrågorna i Provläget"
           }
         }
       },
@@ -26477,6 +26765,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Styra Spotify (spela, pausa, nästa låt)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Control Spotify (play, pause, next song)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Styra Spotify (spela, pausa, nästa låt)"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Ställ en fråga om appen och få svar direkt.": {
       "extractionState": "manual",
       "localizations": {
@@ -27581,6 +27887,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sök skola eller ort"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Söka på webben": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Search the web"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Söka på webben"
           }
         }
       },
@@ -29438,6 +29762,24 @@
       },
       "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
     },
+    "Tryck Sov på kvällen, så får du en morgonrapport när du vaknar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tap Sleep in the evening and get a morning report when you wake up"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryck Sov på kvällen, så får du en morgonrapport när du vaknar"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
     "Tryck Sov på kvällen. Morgonrapport när du vaknar": {
       "extractionState": "manual",
       "localizations": {
@@ -30528,6 +30870,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Var säker (starkare modell)"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Vardag": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Everyday"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vardag"
           }
         }
       },
@@ -31794,6 +32154,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "avbrutet"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "batteri %lld %%": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "battery %lld%%"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "batteri %lld %%"
           }
         }
       },
@@ -33756,6 +34134,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Överallt"
+          }
+        }
+      },
+      "comment": "A157: English by Angela Fable, for Kelly's review (Ke86)."
+    },
+    "Översätta": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Translate"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Översätta"
           }
         }
       },
