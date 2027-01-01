@@ -48,7 +48,7 @@ final class P75To84ViewTests: XCTestCase {
 
     /// 80 (Oscar L6, third finding): the compact player names what went away before "dem".
     func testPoint80() {
-        for scene in ["repPausedLostOutput", "repTextLostOutput"] {
+        for scene in ["repPausedLostOutput"] { // the quiz player; a read text has its own line (ReadingViews)
             launch(scene, large: true)
             let title = find("Ljudet till dina AirPods försvann"), next = find("Sätt tillbaka dem")
             check(title != nil && next != nil, "80 \(scene): both lines")
@@ -62,15 +62,17 @@ final class P75To84ViewTests: XCTestCase {
     func testPoints81and82() {
         launch("settings", large: false)
         let privacy = element("settings.privacy")
-        for _ in 0..<8 where !element("settings.ai").exists { app.swipeUp(); pause(0.5) }
-        let ai = find("Claude från Anthropic")
-        check(ai != nil, "81: Inställningar names Claude från Anthropic")
-        check(find("ElevenLabs") != nil, "81: Inställningar names ElevenLabs")
-        shot("p81")
         for _ in 0..<8 where !(privacy.exists && privacy.isHittable) { app.swipeUp(); pause(0.5) }
         for _ in 0..<8 where !(privacy.exists && privacy.isHittable) { app.swipeDown(); pause(0.5) }
         guard privacy.exists, privacy.isHittable else { check(false, "82: no settings.privacy row"); return }
         privacy.tap(); pause(1.5)
+        // 81: the AI card stands on this screen ("Integritet och samtycke"), not on Inställningar itself.
+        let card = element("settings.ai")
+        for _ in 0..<6 where !card.exists { app.swipeUp(); pause(0.5) }
+        check(card.exists, "81: the AI card (settings.ai)")
+        check(find("Låt ElevenLabs och Claude göra ljud och text") != nil, "81: the switch names ElevenLabs and Claude")
+        shot("p81")
+        for _ in 0..<6 { app.swipeDown() }
         var seen = Set<String>()
         for page in 0..<6 {
             for label in app.staticTexts.allElementsBoundByIndex.map(\.label) { seen.insert(label) }
