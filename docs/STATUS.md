@@ -4,7 +4,11 @@ Single overview page. Update it at the end of every session.
 Last updated: 2026-11-08 by Angela (builder).
 
 ## Completed
+<<<<<<< HEAD
 - **Angela Schrute (moln), 2027-01-01 13:15: rättelserna efter D374** på `claude/happy-bell-t31vl5`, iOS build 53129774024 grönt, klara att landa. Engelska lyssnarsidor utan svenska, kapad text vid största text rättad, Delar under Mer och Dela efter avbrott rättade; utan nät grönt, t64 del A röd bara på testets gamla ord (53129780321). Inte provat på telefon. → `reports/2027-01-01-1315-angela-d374-rattelser.md`
+=======
+- **Toby (moln), 2027-01-01 14:10: 1.1 nästa 75–84 i simulatorn.** Inskannad pdf läses på telefonen utan `/exam read` (78), 18, 76, 80–82 gröna. Öppet: raden om 40 sidor (84). Inget på telefon. → `reports/apptest/2027-01-01-1430-toby-moln-1-1-nasta-75-84.md`
+>>>>>>> origin/next
 - **Toby (moln), 2027-01-01 03:00: D374, simulatorkörningen av 1.1 klar.** Rött: inklistring av lång text (ax), VoiceOver-raden i bandet (t84), styckelistan och bildläsningen (t64), Dela grå efter att nätet kommit tillbaka. t65 grönt i delar (ett test ostadigt). Inget prövat på telefon. → `reports/apptest/2026-12-31-2320-toby-moln-d374-full-korning.md`
 - Phase 0: initial analysis, architecture, roadmap, MVP definition, first coding assignment. → `reports/2026-11-03-1600-architect-initial-analysis.md`
 - EU restriction on AirPods high-quality recording verified in Apple docs; Phase 1 plan updated. → `reports/2026-11-03-1615-architect-eu-hq-restriction.md`
