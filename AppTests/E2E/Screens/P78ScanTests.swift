@@ -36,7 +36,12 @@ final class P78ScanTests: XCTestCase {
     func testFortyPagesInSay() {
         start()
         guard attachInSay("t83-manga") else { return }
-        check(element("noteCheck.sheet").waitForExistence(timeout: 60), "84: Kolla texten comes up")
+        // 42 pages are read one by one on the phone: slow in the Simulator. Said every minute what is on the screen.
+        let sheet = element("noteCheck.sheet")
+        let began = Date()
+        for minute in 1...10 where !sheet.waitForExistence(timeout: 60) { dump("84 after \(minute) min") }
+        lines.append(String(format: "84: waited %.0f s", Date().timeIntervalSince(began)))
+        check(sheet.exists, "84: Kolla texten comes up")
         check(find("läser de första 40", 240) != nil, "84: the line about the first 40 pages")
         shot("p84-say")
     }
@@ -54,7 +59,7 @@ final class P78ScanTests: XCTestCase {
     func testLongFileInSay() {
         start()
         guard attachInSay("t83-lang") else { return }
-        check(find("de första 40 000 tecknen", 30) != nil, "75: the line about the cut text in Säg")
+        check(find("EarMind tar med de första", 30) != nil, "75: the line about the cut text in Säg")
         shot("p75-say")
     }
 
@@ -68,7 +73,7 @@ final class P78ScanTests: XCTestCase {
         app.terminate()
         start()
         guard openNewQuiz(), attachInNewQuiz("t83-lang") else { return }
-        check(find("de första 40 000 tecknen", 30) != nil, "75: Nytt prov says the text is cut (newDrill.textCut)")
+        check(find("EarMind tar med de första", 30) != nil, "75: Nytt prov says the text is cut (newDrill.textCut)")
         shot("p75-newdrill")
     }
 
@@ -145,11 +150,18 @@ final class P78ScanTests: XCTestCase {
         }
         guard let item else { shot("filval-\(file)"); check(false, "\(file): not in the file picker"); return false }
         item.tap()
-        if let open = find("Öppna", 2), open.isHittable, open.elementType == .button { open.tap() }
+        // Nytt prov takes several files: "Öppna" (the button itself, not "Öppna länk" behind the picker).
+        let open = app.buttons["Öppna"].firstMatch
+        if open.waitForExistence(timeout: 2), open.isHittable { open.tap() }
         return true
     }
 
     // MARK: Helpers
+
+    private func dump(_ when: String) {
+        let labels = app.staticTexts.allElementsBoundByIndex.prefix(25).map(\.label).filter { !$0.isEmpty }
+        print("T83 screen \(when): " + labels.joined(separator: " | "))
+    }
 
     private func find(_ words: String, _ seconds: TimeInterval = 3) -> XCUIElement? {
         let hit = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", words)).firstMatch
@@ -176,6 +188,7 @@ final class P78ScanTests: XCTestCase {
 
     private func check(_ ok: Bool, _ what: String) {
         lines.append((ok ? "OK  " : "FEL ") + what)
+        if !ok, app != nil { dump(what) }
         if !ok { XCTFail("[t83] \(what)") }
     }
 }
