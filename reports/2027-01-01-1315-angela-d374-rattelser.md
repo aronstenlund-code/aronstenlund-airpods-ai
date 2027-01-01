@@ -16,7 +16,7 @@ Gren `claude/happy-bell-t31vl5`, kod i 949e7b1c. Bara rättelser, ingen ny desig
 - `tools/l10n/check.py` har en ny regel som hittar svensk text som skickas in som vanlig sträng. Körd mot de två gamla filerna hittade den "Stoppa" och "Roll eller jobbannons".
 
 **3. Tobys D374-körning**
-- **Stycken under Ändra › Mer:** `say.more` satt på hela gruppen. Den sitter nu på radens etikett, så `say.parts` bör behålla sitt namn. Väntar på t64.
+- **Stycken under Ändra › Mer:** `say.more` satt på hela gruppen. Den sitter nu på radens etikett, så `say.parts` behåller sitt namn. Bekräftat i t64: testet når raden och ser tre delar i listan.
 - **Dela efter avbrott:** utan omstart öppnas Dela när nätet är tillbaka. Två brister rättade: en uppdatering som pågår spärrar inte nästa nätändring, och nätändringar kommer i rätt ordning.
 - Ett prov som sparas som nytt efter 404 (nytt konto) behåller sitt lokala ljud.
 
@@ -35,17 +35,23 @@ Allt i simulator. Inget är prövat på telefon eller AirPods. Inga modell- elle
 | Bilder, engelska, iPhone SE, största text | 53129773242 | grönt, granskade |
 | Bilder, engelska | 53129775790 | grönt, granskade |
 | Apples audit i Inställningar, SE, största text | 53129777897 | `dynamicType` borta; två `textClipped` utan namngivet element kvar, inget kapat syns i bilden |
-| t64 och utan nät | 53129780321 | **inte klart**: t64 kör, utan nät står i kö |
+| Utan nät (`OfflineFlowTests`) | 53129780321 | grönt |
+| t64 del B (`NotesE2ETests`) | 53129780321 | grönt |
+| t64 del A (`NotesFlowTests`) | 53129780321 | **rött**, av testets egna förväntningar, se nedan |
 | `check.py`, `sync.py --check` | lokalt | 0 fel, 0 ändringar |
 
 ## Kända begränsningar
 - Citerade röstkommandon är fortfarande svenska på den engelska sidan (tidigare beslut i `skip.json`).
 - "Standard mode" blir mindre än "Quiz mode" vid största text, men är helt.
-- **Obekräftat antagande:** Dela var grå i Tobys körning för att appen startades om och fick ett nytt konto. Provet räknas då som inte startat, och Dela döljs tills man har startat det (D198). I så fall kan Tobys flöde fortsätta vara rött vid "Online igen" utan att det är ett fel i appen.
+
+## t64 del A, det som är rött
+- **"3 stycken":** raden finns och säger "Delar, 3 delar · ett varv ca 1 min". Testet väntar sig det gamla ordet "3 stycken". Appen har rätt ord ("stycke" heter "del" sedan D367 punkt 16), så testet behöver ändras. Testet stannar där, så uppspelning från del 2 och Stoppa är **fortfarande oprövade** i del A.
+- **Passet `vision`, "Ingen text hittades":** bara information, gör inte körningen röd. Samma läsare (`VisionNoteReader`) hittar texten i en bild i enhetstestet `applesReaderFindsTheWordsOfAScan`, som är grönt i 53129774024. Appens läsning fungerar alltså i simulatorn. Troligen väljer testet fel bild: loggen säger "the grid's first cell, not in the tree". Inte bekräftat.
 
 ## Kvar
-- Läs t64 och utan nät i 53129780321 och rätta det som är rött i appen.
+- Toby: ändra "3 stycken" till "3 delar" (och rubriken "Stycken · 3") i `NotesFlowTests` och kör om t64.
 - Kelly ser över de engelska texterna.
+- Kameran och läsning av en riktig sida på telefon (telefonsteg 18 och 18b).
 
 ## Nästa session
-Börja med 53129780321. Resten är klart att landa.
+Inget kvar i appen från D374. Landa grenen och vänta på nya fel.

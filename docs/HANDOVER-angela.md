@@ -2,7 +2,7 @@
 
 **Session:** session_01Pb1HGBc7FwXo1xR7iRbgqz (tar över från sessionen nedan). Grenen är `claude/happy-bell-t31vl5`, från `next` d7794ed8. Deangelo landar på `next` (D368).
 
-**Läge (13:15):** rättelserna efter D374 är klara att landa (kod 949e7b1c, iOS build 53129774024 grönt, bilder granskade) → `reports/2027-01-01-1315-angela-d374-rattelser.md`. **Kvar:** läs t64 och utan nät i 53129780321 och rätta det som är rött i appen.
+**Läge (13:40):** rättelserna efter D374 är klara att landa (kod 949e7b1c, iOS build 53129774024 grönt, bilder granskade) → `reports/2027-01-01-1315-angela-d374-rattelser.md`. Utan nät är grönt; t64 del A är röd bara för att testet väntar sig "3 stycken" (Toby ändrar). Inga punkter kvar.
 
 **Bra att veta:** artefakter går inte att hämta härifrån (blob-värden är spärrad), men jobbloggar (`gh api …/actions/jobs/<id>/logs`) och bildgrenar går bra. Slå inte ihop `main` i grenen: `apptest-d374.yml` krockar.
 
