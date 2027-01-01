@@ -130,3 +130,5 @@ privata adress står i dag bara i väntelistans text på sajten; säg om den ska
 Rizz ger flörtförslag och lyssnar på en annan person, och appen riktar sig till elever från 13 år. Apple granskar både åldersgränsen och att den andra personen inte har samtyckt. **Välj:** (a) Socialt och Rizz döljs i första App Store-versionen och kommer senare (Deangelos rekommendation, minst risk), (b) appen får 17+, (c) de finns kvar med 13+ och vi tar risken.
 
 ## #40 ~~Vem står som ansvarig i integritetspolicyn?~~ Beslutat 2026-12-05 (D306): ingen koppling till bolaget. Vårdnadshavaren skapar utvecklarkontot som individ och står som ansvarig i integritetspolicyn; namnet fylls i av Aron vid publiceringen och skrivs aldrig i repot.
+
+- **K62 ElevenLabs-krediterna 2027-01: under 20 % kvar** (ElevenLabs-krediter (K62):** 17 553 av 90 000 kvar (20%)  senast sett 2026-12-01 08:31 UTC, se reports/storage/latest.md). Testning använder aldrig krediter (D180). Fyll på eller byt plan: elevenlabs.io › Subscription. Att låta servern läsa saldot: elevenlabs.io › Developers › API Keys › nyckeln › User: Read.
