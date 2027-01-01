@@ -1,3 +1,13 @@
+# Överlämning, Angela Schrute (moln), 2027-01-01 12:30
+
+**Session:** session_01Pb1HGBc7FwXo1xR7iRbgqz (tar över från sessionen nedan). Grenen är `claude/happy-bell-t31vl5`, från `next` d7794ed8. Deangelo landar på `next` (D368).
+
+**Läge:** rättelserna efter D374 är pushade (949e7b1c), **inte verifierade än**. Körningar: iOS build 53129774024, bilder 53129773242 (SE, största text, en) och 53129775790 (en), audit 53129777897, t64 och utan nät 53129780321.
+
+**Bra att veta:** artefakter går inte att hämta härifrån (blob-värden är spärrad), men jobbloggar (`gh api …/actions/jobs/<id>/logs`) och bildgrenar går bra. Slå inte ihop `main` i grenen: `apptest-d374.yml` krockar.
+
+---
+
 # Överlämning, Angela Schrute (moln), 2026-12-31 15:40
 
 **Läs det här först.** Grenen är `claude/eager-hopper-1ztplx`. Sessionen pushar bara sin egen gren; Deangelo landar på `next` när iOS-bygget är grönt (D368).
