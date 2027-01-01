@@ -10,9 +10,10 @@ final class P78ScanTests: XCTestCase {
     private var app: XCUIApplication!
     private var lines: [String] = []
 
-    override func setUp() { continueAfterFailure = true }
-
-    override func tearDown() { print(lines.map { "T83 " + $0 }.joined(separator: "\n")) }
+    override func setUp() async throws {
+        continueAfterFailure = true
+        addTeardownBlock { @MainActor [weak self] in print((self?.lines ?? []).map { "T83 " + $0 }.joined(separator: "\n")) }
+    }
 
     /// 78: a scanned PDF is read on the phone and comes up in Kolla texten.
     func testScannedPdfIsReadOnThePhone() {

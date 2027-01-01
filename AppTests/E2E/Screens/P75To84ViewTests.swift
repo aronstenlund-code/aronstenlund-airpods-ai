@@ -10,10 +10,9 @@ final class P75To84ViewTests: XCTestCase {
     private var app: XCUIApplication!
     private var lines: [String] = []
 
-    override func setUp() { continueAfterFailure = true }
-
-    override func tearDown() {
-        print(lines.map { "P7584 " + $0 }.joined(separator: "\n"))
+    override func setUp() async throws {
+        continueAfterFailure = true
+        addTeardownBlock { @MainActor [weak self] in print((self?.lines ?? []).map { "P7584 " + $0 }.joined(separator: "\n")) }
     }
 
     /// 18 (D375) and 83: the control check says "svar på A-nivå"; at the largest text a picture of the symbols.
