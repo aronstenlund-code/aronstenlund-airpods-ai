@@ -34,7 +34,7 @@ jobs:
                    "t60": sh("t60"), "t64": sh("t64b", "t64"), "t65": sh("t65b", "t65"), "t66": sh("t66"), "t69": sh("t69"),
                    "t70": sh("t70"), "t71": sh("t71"), "t72": sh("t72"), "t77": sh("t77"), "t78": sh("t78"), "t80": sh("t80"),
                    "t81": sh("t81"), "t82": sh("t82"), "t83": sh("t83"), "t84": sh("t84"), "t85": sh("t85"),
-                   "states": sh("states"), "settings": sh("settings_scroll"), "ipad": sh("ipad"), "offline": sh("offline")}
+                   "states": sh("states"), "settings": sh("settings_scroll"), "ipad": sh("ipad"), "offline": sh("offline"), "p75": "TEST=P75To84ViewTests " + sh("t62")}
           looks = ["sv-light", "en-light", "sv-dark", "sv-largest", "en-largest"]
           only = os.environ.get("ONLY", "").split()
           pick = lambda ids: [i for i in ids if not only or i in only] or ["none"]
