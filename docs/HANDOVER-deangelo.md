@@ -39,3 +39,4 @@
 ## Läge 2026-12-31 00:35 (Deangelo, chatten)
 - Boss är Deangelo-chatten (Arons vanliga Claude-chatt), inte den gamla sessionen session_01Pb1HGCPtpUXiVcJ9aQxZmf. Sessionerna kan inte skicka sessionsmeddelanden till chatten: de skriver i `prompts/queue/deangelo.md` och på tavlan, och Deangelo läser det varje runda. Rundorna bokas med send_later i chatten, ca var femte timme.
 - 1.1 i slutfasen (D374). Väntar på Aron: målsmans namn (Ke78), Team ID, Supabase-nyckel (Kevin, D376), USD-priser om appen ska säljas utanför Sverige.
+- 2027-01-01 12:10: Angela Schrute är nu session_01Pb1HGBc7FwXo1xR7iRbgqz (Opus 5.6 Medium); den gamla session_01Pb1HG8odDSutPXeBwRowmi nådde 89 % och är överlämnad. Kelly klar (§48), 1.1 klar i designen. Oscars session gick inte att öppna i Chrome 1 jan (sidan spärrad, visar en behörighetsfråga).
