@@ -4,6 +4,7 @@ Single overview page. Update it at the end of every session.
 Last updated: 2026-11-08 by Angela (builder).
 
 ## Completed
+- **Angela Schrute (moln), 2027-01-01 16:15: punkt 84, skannad pdf på 42 sidor** på `claude/happy-bell-t31vl5`, iOS build 53152863794 grönt, klar att landa. Sidorna ritas en i taget (förut omkring 280 MB extra minne). Tobys fynd: filväljaren i simulatorn lämnar aldrig filen till appen, orsak okänd. Inte provat på telefon. → `reports/2027-01-01-1615-angela-84-lang-skannad-pdf.md`
 <<<<<<< HEAD
 - **Angela Schrute (moln), 2027-01-01 13:15: rättelserna efter D374** på `claude/happy-bell-t31vl5`, iOS build 53129774024 grönt, klara att landa. Engelska lyssnarsidor utan svenska, kapad text vid största text rättad, Delar under Mer och Dela efter avbrott rättade; utan nät grönt, t64 del A röd bara på testets gamla ord (53129780321). Inte provat på telefon. → `reports/2027-01-01-1315-angela-d374-rattelser.md`
 =======
