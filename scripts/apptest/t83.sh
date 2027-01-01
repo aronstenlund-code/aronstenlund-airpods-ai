@@ -44,13 +44,33 @@ ls "$STORE" "$DATA/Documents"
 xcrun simctl spawn "$UDID" log stream --style compact --level info \
   --predicate 'subsystem == "se.earmind.app"' > "$OUT/logs/app.log" 2>&1 &
 LOGPID=$!
-trap 'kill "$LOGPID" 2>/dev/null' EXIT
+trap 'kill "$LOGPID" "${WATCHER:-}" 2>/dev/null' EXIT
+# The test asks for the files after the app has started (installing for the test can empty the containers).
+rm -f "$OUT"/t83-plant.*
+(
+  while true; do
+    if [ -f "$OUT/t83-plant.request" ]; then
+      rm -f "$OUT/t83-plant.request"
+      {
+        DATA="$(perl -e 'alarm 20; exec @ARGV' xcrun simctl get_app_container "$UDID" se.earmind.app data)"
+        [ -n "$DATA" ] && mkdir -p "$DATA/Documents" && cp AppTests/E2E/Notes/t83-* "$DATA/Documents/" && echo "planted $DATA/Documents"
+        find "$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Containers" -maxdepth 4 -type d -name "File Provider Storage" 2>/dev/null \
+          | while read -r d; do cp AppTests/E2E/Notes/t83-* "$d/" && echo "planted $d"; done
+      } >> "$OUT/logs/plant.log" 2>&1
+      touch "$OUT/t83-plant.done"
+    fi
+    sleep 1
+  done
+) &
+WATCHER=$!
+TEST_RUNNER_LUMEN_T83_OUT="$OUT" \
 xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreenTour \
   -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$DD" -resultBundlePath "$OUT/logs/t83.xcresult" \
   -only-testing:"LumenScreenTour/P78ScanTests" CODE_SIGNING_ALLOWED=NO > "$OUT/logs/test.log" 2>&1
 STATUS=$?
 sleep 2
 grep -E "T83 |picker:|error:|passed|failed" "$OUT/logs/test.log" | tail -n 60
+cat "$OUT/logs/plant.log" | tail -n 8
 echo "--- app log: exam calls"
 grep -E "exam [a-z_]+:" "$OUT/logs/app.log" | cut -c1-220 | tail -n 30
 echo "app log lines: $(wc -l < "$OUT/logs/app.log")"
