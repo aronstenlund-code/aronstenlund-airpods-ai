@@ -4,7 +4,7 @@ Single overview page. Update it at the end of every session.
 Last updated: 2026-11-08 by Angela (builder).
 
 ## Completed
-- **Toby (moln), 2026-12-31 23:20: D374, simulatorkörningen av 1.1.** 19 av 23 flöden gröna; ax (inklistring) och t84 (VoiceOver-rad) röda, t64 och t65 körs om efter testfixar, hela provet utan nät inte kört än. Inget prövat på telefon. → `reports/apptest/2026-12-31-2320-toby-moln-d374-full-korning.md`
+- **Toby (moln), 2027-01-01 03:00: D374, simulatorkörningen av 1.1 klar.** Rött: inklistring av lång text (ax), VoiceOver-raden i bandet (t84), styckelistan och bildläsningen (t64), Dela grå efter att nätet kommit tillbaka. t65 grönt i delar (ett test ostadigt). Inget prövat på telefon. → `reports/apptest/2026-12-31-2320-toby-moln-d374-full-korning.md`
 - Phase 0: initial analysis, architecture, roadmap, MVP definition, first coding assignment. → `reports/2026-11-03-1600-architect-initial-analysis.md`
 - EU restriction on AirPods high-quality recording verified in Apple docs; Phase 1 plan updated. → `reports/2026-11-03-1615-architect-eu-hq-restriction.md`
 - Open-source code audit: reusable components and licences. → `reports/open-source-code-audit.md`; assignments for Angela in `prompts/2026-11-03-oss-integration.md`

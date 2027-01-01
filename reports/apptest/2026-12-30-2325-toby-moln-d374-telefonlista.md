@@ -52,6 +52,7 @@ kostar dina krediter; samma text en gång till kostar inget.
 |---|---|---|
 | 17 | Ny installation: tryck Fota första gången och läs iOS fråga. | Frågan säger att i Säg i AirPods läses texten på telefonen och bilden inte skickas, men att bilden skickas en gång när du gör ett prov. |
 | 18 | Säg i AirPods › Fota en sida ur en bok. | "Kolla texten" visar sidans text. |
+| 18b | Fota en sida med två rubriker, tryck **Klar**, sedan **Ändra** › **Mer** › **Stycken**. Tryck på stycke 2. | Styckena listas med namn; läsningen börjar vid stycke 2. |
 | 19 | Nytt prov › Fota sidor, två sidor. | Båda finns under Material och frågorna handlar om dem. |
 | 20 | Bara om en skanning misslyckas: läs raden. | "Kameran kunde inte fota sidan. Försök igen, eller välj bilder ur bildbiblioteket." |
 

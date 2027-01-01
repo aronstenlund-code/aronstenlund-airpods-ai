@@ -1,10 +1,10 @@
 # D374: full testkörning av 1.1 i simulatorn
 
-Toby (moln), 2026-12-31 23:20. Allt nedan är **prövat i simulatorn i CI**, ingenting på telefon. 0 ElevenLabs-anrop och
+Toby (moln), 2026-12-31 23:20, avslutad 2027-01-01 03:00. Allt nedan är **prövat i simulatorn i CI**, ingenting på telefon. 0 ElevenLabs-anrop och
 0 modellanrop (D180, D323).
 
 Körningen är inte ett enda pass på ett och samma bygge: flöden som föll på gamla tester kördes om efter ändringen
-(körningar 52852906703, 52930425843, 52967724906, 52993731575, 53010721123, 53024191056, 53033470361).
+(körningar 52852906703, 52930425843, 52967724906, 52993731575, 53010721123, 53024191056, 53033470361, 53047789124, 53057651699).
 
 ## Flödena
 
@@ -14,8 +14,8 @@ Körningen är inte ett enda pass på ett och samma bygge: flöden som föll på
 | states, settings, ipad | gröna |
 | ax (D367AxTests) | **röd i punkt 70**: klistra in över 40 000 tecken och över 150 rader. Ingen text kommer in i fältet, varken med systemknappen eller med långtryck › Klistra in. Sannolikt testets begränsning (otestat antagande). Telefonsteg 5c. |
 | t84 | **röd**: bandets rad läser namn och längd i två stopp i simulatorns träd (känt sedan 23 dec). VoiceOver otestat, telefonsteg 16b. |
-| t64 (anteckningar ur en bild) | **inte klar**, se nedan |
-| t65 (Säg enkelt) | **inte klar**: bandet går runt, men testet började räkna mitt i varvet. Testet ändrat, omkörningen pågår. |
+| t64 (anteckningar ur en bild) | **röd**, se nedan |
+| t65 (Säg enkelt) | **grönt i delar**: huvudflödet med bandet som går runt (1, 2, 3, 1) grönt i sista körningen. Spela in, ta bort, spela in igen var grönt i två körningar och avbröts efter 4 av 6 delar i den sista (ostadigt; orsaken inte utredd). |
 | Utan nät | Scenerna gröna, och hela provet utan nät (`offline.sh`, T27, körning 53047789124): spela, tryck och omstart utan nät **gröna**. **Röd** sista punkten: när nätet kom tillbaka var **Dela** fortfarande grå efter cirka en minut. |
 
 ### Dela efter att nätet kommit tillbaka
@@ -25,12 +25,13 @@ att läsa, loggen visar det). Det är troligen därför Dela är grå (otestat a
 
 ### t64
 
-Testet hade två gamla förväntningar, båda ändrade: raden heter nu "Bilden sparas inte.", och styckena ligger under
-**Ändra** › Stycken. Första ändringen är bekräftad grön i tre av fyra pass (53033470361), den andra är inte körd än.
+Rader som ändrats i testet och bekräftats: "Bilden sparas inte." (Kolla texten grön i pretend-passen).
 
-I passet `vision` (telefonens egen läsning av en riktig bild) säger appen "Ingen text hittades" i båda körningarna.
-Oklart varför: testet kan ha valt fel bild i simulatorns bildbibliotek (bilderna i körningen går inte att hämta härifrån).
-Inte bevisat något fel i appen, och inte bevisat att det fungerar. Telefonsteg 18.
+- **Styckelistan:** testet hittar inte raden **Stycken** under Ändra › Mer i uppspelningsbladet, så listan, "3
+  stycken" och uppspelning från stycke 2 är **oprövade** i 1.1. Möjlig orsak (otestat antagande): `say.more` på hela
+  gruppen skriver över radens `say.parts`. Inte visat att raden saknas i appen. Telefonsteg 18b.
+- **Passet `vision`** (telefonens egen läsning av en riktig bild): "Ingen text hittades" i alla körningar. Oklart
+  varför; testet kan ha valt fel bild. Telefonsteg 18.
 
 ## Språk, största text, mörkt läge
 
@@ -51,5 +52,7 @@ den ordning Aron gör det). 1 500-teckensstycket som ska läsas till slutet (pun
 
 ## Kvar
 
-1. En sista omkörning av t64 och t65. Resultatet läggs till här.
-2. Inte i körningen: det som landat efter 70–74 utöver det flödena råkar gå igenom (75–84, D377). Raderna står kvar i min kö.
+1. t64: få testet att nå Stycken-raden (eller Angela Fable ger den ett eget id utanför `say.more`), och ta reda på
+   vilken bild `vision`-passet väljer.
+2. Inte i körningen: det som landat efter 70–74 utöver det flödena råkar gå igenom (75–84, D377). Raderna står kvar i
+   min kö.
