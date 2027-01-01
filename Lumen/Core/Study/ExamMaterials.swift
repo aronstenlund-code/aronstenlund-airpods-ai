@@ -110,11 +110,14 @@ final class ExamMaterials {
             guard let document = PDFDocument(url: url) else { return [] }
             var out: [Data] = []
             for index in 0..<min(document.pageCount, maxPages) {
-                guard let page = document.page(at: index) else { continue }
-                let bounds = page.bounds(for: .mediaBox)
-                let scale = longestSide / max(bounds.width, bounds.height, 1)
-                let image = page.thumbnail(of: CGSize(width: bounds.width * scale, height: bounds.height * scale), for: .mediaBox)
-                if let data = image.jpegData(compressionQuality: 0.7) { out.append(data) }
+                // Each page's picture is let go before the next is drawn: forty at once took 280 MB (point 84, Toby).
+                autoreleasepool {
+                    guard let page = document.page(at: index) else { return }
+                    let bounds = page.bounds(for: .mediaBox)
+                    let scale = longestSide / max(bounds.width, bounds.height, 1)
+                    let image = page.thumbnail(of: CGSize(width: bounds.width * scale, height: bounds.height * scale), for: .mediaBox)
+                    if let data = image.jpegData(compressionQuality: 0.7) { out.append(data) }
+                }
             }
             return out
         }
