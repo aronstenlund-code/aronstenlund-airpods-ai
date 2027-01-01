@@ -4,6 +4,7 @@ Single overview page. Update it at the end of every session.
 Last updated: 2026-11-08 by Angela (builder).
 
 ## Completed
+- **Toby (moln), 2027-01-01 14:10: 1.1 nästa 75–84 i simulatorn.** Inskannad pdf läses på telefonen utan `/exam read` (78), 18, 76, 80–82 gröna. Öppet: raden om 40 sidor (84). Inget på telefon. → `reports/apptest/2027-01-01-1430-toby-moln-1-1-nasta-75-84.md`
 - **Toby (moln), 2027-01-01 03:00: D374, simulatorkörningen av 1.1 klar.** Rött: inklistring av lång text (ax), VoiceOver-raden i bandet (t84), styckelistan och bildläsningen (t64), Dela grå efter att nätet kommit tillbaka. t65 grönt i delar (ett test ostadigt). Inget prövat på telefon. → `reports/apptest/2026-12-31-2320-toby-moln-d374-full-korning.md`
 - Phase 0: initial analysis, architecture, roadmap, MVP definition, first coding assignment. → `reports/2026-11-03-1600-architect-initial-analysis.md`
 - EU restriction on AirPods high-quality recording verified in Apple docs; Phase 1 plan updated. → `reports/2026-11-03-1615-architect-eu-hq-restriction.md`
