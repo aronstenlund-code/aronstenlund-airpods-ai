@@ -34,6 +34,13 @@ if [ -z "$STORE" ]; then
 fi
 test -n "$STORE" || { echo "::error::no File Provider Storage"; exit 1; }
 cp AppTests/E2E/Notes/t83-* "$STORE/"
+# The app's own Documents folder shows in the picker as "På min iPhone › EarMind" (UIFileSharingEnabled).
+APP="$(find "$DD/Build/Products/Debug-iphonesimulator" -maxdepth 1 -name '*.app' ! -name '*Runner*' | head -n 1)"
+echo "app: $APP"
+xcrun simctl install "$UDID" "$APP" || echo "::warning::install failed"
+DATA="$(xcrun simctl get_app_container "$UDID" se.earmind.app data)"
+mkdir -p "$DATA/Documents" && cp AppTests/E2E/Notes/t83-* "$DATA/Documents/"
+ls "$STORE" "$DATA/Documents"
 xcrun simctl spawn "$UDID" log stream --style compact --level info \
   --predicate 'subsystem == "se.earmind.app"' > "$OUT/logs/app.log" 2>&1 &
 LOGPID=$!
@@ -43,7 +50,7 @@ xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreen
   -only-testing:"LumenScreenTour/P78ScanTests" CODE_SIGNING_ALLOWED=NO > "$OUT/logs/test.log" 2>&1
 STATUS=$?
 sleep 2
-grep -E "T83 |error:|passed|failed" "$OUT/logs/test.log" | tail -n 60
+grep -E "T83 |picker:|error:|passed|failed" "$OUT/logs/test.log" | tail -n 60
 echo "--- app log: exam calls"
 grep -E "exam [a-z_]+:" "$OUT/logs/app.log" | cut -c1-220 | tail -n 30
 echo "app log lines: $(wc -l < "$OUT/logs/app.log")"

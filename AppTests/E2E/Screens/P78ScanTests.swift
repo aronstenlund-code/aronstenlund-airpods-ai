@@ -122,7 +122,14 @@ final class P78ScanTests: XCTestCase {
         if item == nil {
             for tab in ["Bläddra", "Browse"] { if let t = find(tab, 2), t.isHittable { t.tap(); pause(2); break } }
             for place in ["På min iPhone", "On My iPhone"] { if let p = find(place, 2), p.isHittable { p.tap(); pause(2); break } }
-            item = find("\(file)", 10)
+            item = find("\(file)", 5)
+            if item == nil, let folder = find("EarMind", 3), folder.isHittable { folder.tap(); pause(2); item = find("\(file)", 8) }
+        }
+        if item == nil {
+            let tree = app.debugDescription.components(separatedBy: "\n")
+                .filter { $0.contains("label:") || $0.contains("identifier:") }
+                .map { $0.trimmingCharacters(in: .whitespaces).prefix(160) }
+            print("picker: " + tree.suffix(60).joined(separator: "\npicker: "))
         }
         guard let item else { shot("filval-\(file)"); check(false, "\(file): not in the file picker"); return false }
         item.tap()
