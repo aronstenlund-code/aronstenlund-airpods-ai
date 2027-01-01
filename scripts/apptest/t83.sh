@@ -66,10 +66,9 @@ WATCHER=$!
 TEST_RUNNER_LUMEN_T83_OUT="$OUT" \
 xcodebuild test-without-building -project LumenE2E.xcodeproj -scheme LumenScreenTour \
   -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath "$DD" -resultBundlePath "$OUT/logs/t83.xcresult" \
-  -only-testing:"LumenScreenTour/P78ScanTests/testFortyPagesInSay" -only-testing:"LumenScreenTour/P78ScanTests/testNyttProv" CODE_SIGNING_ALLOWED=NO > "$OUT/logs/test.log" 2>&1
+  -only-testing:"LumenScreenTour/P78ScanTests" CODE_SIGNING_ALLOWED=NO > "$OUT/logs/test.log" 2>&1
 STATUS=$?
 sleep 2
-grep -E "DIAG" "$OUT/logs/test.log"; echo "--- APPLOG"; cut -c1-300 "$OUT/logs/app.log"
 grep -E "T83 |picker:|error:|passed|failed" "$OUT/logs/test.log" | tail -n 60
 cat "$OUT/logs/plant.log" | tail -n 8
 echo "--- app log: exam calls"
