@@ -85,6 +85,18 @@ final class P78ScanTests: XCTestCase {
         }
         pause(2)
         check(find("Nytt prov", 20) != nil, "Start is shown")
+        plant()
+    }
+
+    /// Asks `t83.sh` to copy the files into the app's Documents and "På min iPhone".
+    private func plant() {
+        guard let out = ProcessInfo.processInfo.environment["LUMEN_T83_OUT"] else { return }
+        let done = out + "/t83-plant.done"
+        try? FileManager.default.removeItem(atPath: done)
+        FileManager.default.createFile(atPath: out + "/t83-plant.request", contents: Data())
+        let end = Date().addingTimeInterval(30)
+        while !FileManager.default.fileExists(atPath: done), Date() < end { pause(0.5) }
+        check(FileManager.default.fileExists(atPath: done), "the files were put on the phone")
     }
 
     private func attachInSay(_ file: String) -> Bool {
