@@ -6,6 +6,8 @@
 
 **Punkt 84 (16:15):** lång skannad pdf rättad (83382dd7, iOS build 53152863794 grönt), klar att landa → `reports/2027-01-01-1615-angela-84-lang-skannad-pdf.md`. Inga punkter kvar.
 
+**Dela-testet (2027-01-02 11:36):** rättat (ca024b8b, iOS build 53281988776 grönt), klart att landa → `reports/2027-01-02-1136-angela-natets-lyssnare.md`. Inga punkter kvar.
+
 **Bra att veta:** artefakter går inte att hämta härifrån (blob-värden är spärrad), men jobbloggar (`gh api …/actions/jobs/<id>/logs`) och bildgrenar går bra. Slå inte ihop `main` i grenen: `apptest-d374.yml` krockar.
 
 ---
