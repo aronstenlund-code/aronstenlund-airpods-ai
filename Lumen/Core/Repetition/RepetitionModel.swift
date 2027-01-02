@@ -254,11 +254,15 @@ final class RepetitionModel {
     private var isOfflineStaged = false
     #endif
 
-    /// Not private: the tests turn the network off and on with a stream of their own.
+    /// One watcher at a time: with two, the older one's "online" could come last and write over the newer "offline".
+    @ObservationIgnored private var networkWatch: Task<Void, Never>?
+
+    /// Not private: the tests turn the network off and on with a stream of their own, in place of the phone's.
     func watchNetwork(_ changes: AsyncStream<Bool>) {
-        Task { [weak self] in
+        networkWatch?.cancel()
+        networkWatch = Task { [weak self] in
             for await online in changes {
-                guard let self else { return }
+                guard let self, !Task.isCancelled else { return }
                 #if DEBUG
                 if self.isOfflineStaged { continue }
                 #endif

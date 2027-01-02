@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import Testing
 @testable import Lumen
 
@@ -20,8 +21,9 @@ import Testing
                                sharing: DrillShareClient(cloud: cloud), remote: RemoteCommandHub(), cloud: cloud)
     }
 
-    private func until(_ condition: () -> Bool) async {
-        for _ in 0..<400 where !condition() { try? await Task.sleep(for: .milliseconds(5)) }
+    /// Waits for the change itself, however slow the machine is (the test's time limit ends it if it never comes).
+    private func wait(_ model: RepetitionModel, offline: Bool) async {
+        for await now in Observations({ model.isOffline }) where now == offline { return }
     }
 
     /// An exam that is played and saved, as it is on the phone before the network goes.
@@ -39,7 +41,7 @@ import Testing
     }
 
     /// The same run of the app: the network goes and comes back. What greys Dela (`isOffline`, the sound) is as before.
-    @Test func shareOpensAgainWhenTheNetworkComesBackWithoutARestart() async throws {
+    @Test(.timeLimit(.minutes(1))) func shareOpensAgainWhenTheNetworkComesBackWithoutARestart() async throws {
         let folder = try A79A81RepetitionTests.folder("d374a")
         let store = DrillStore(url: folder.appendingPathComponent("drills.json"))
         let cloud = HeldListCloud()
@@ -51,16 +53,39 @@ import Testing
         model.watchNetwork(changes)
 
         network.yield(false)
-        await until { model.isOffline }
+        await wait(model, offline: true)
         #expect(model.isOffline && model.isAudioReady(drill))
         network.yield(true)
-        await until { !model.isOffline }
+        await wait(model, offline: false)
         #expect(!model.isOffline && model.isAudioReady(drill) && DrillShareGate.isOffered(drill), "Dela can be pressed")
 
         // The list from the server is still on its way (it never answers here): the next change is seen all the same.
         network.yield(false)
-        await until { model.isOffline }
+        await wait(model, offline: true)
         #expect(model.isOffline, "a slow answer does not hold back that the network is gone")
+        network.finish()
+    }
+
+    /// What made the test above red on `next` (53170004088): the model already listened to the phone's own network, and
+    /// its "online" could come after the test's "offline". A new stream takes the old one's place.
+    @Test(.timeLimit(.minutes(1))) func aNewNetworkStreamReplacesTheOldOne() async throws {
+        let folder = try A79A81RepetitionTests.folder("d374c")
+        let store = DrillStore(url: folder.appendingPathComponent("drills.json"))
+        let cloud = HeldListCloud()
+        let model = try model(store, CloudDrillAudio(cloud: cloud, store: store, folder: folder, pollInterval: .milliseconds(1), maxPolls: 5), cloud)
+        let (old, oldNetwork) = AsyncStream.makeStream(of: Bool.self)
+        let (ended, end) = AsyncStream.makeStream(of: Void.self)
+        oldNetwork.onTermination = { _ in end.finish() }
+        oldNetwork.yield(true)
+        model.watchNetwork(old)
+        let (changes, network) = AsyncStream.makeStream(of: Bool.self)
+        model.watchNetwork(changes)
+        network.yield(false)
+
+        for await _ in ended {} // nobody listens to the old stream any more
+        await wait(model, offline: true)
+        #expect(model.isOffline)
+        guard case .terminated = oldNetwork.yield(true) else { Issue.record("the old stream is still open"); return }
         network.finish()
     }
 
